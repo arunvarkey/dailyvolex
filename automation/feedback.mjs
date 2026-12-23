@@ -15,6 +15,8 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, basename } from 'node:path';
 import { owedBetter } from './lib/better.mjs';
+import { lineUp, reelsOf, seven, owedForSeven } from './lib/board.mjs';
+import { AT_SEVEN } from './lib/timing.mjs';
 import { record, waiting, answer, receipt, labelOf, said, owed } from './lib/feedback.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -40,6 +42,11 @@ async function main() {
     const five = owedBetter();
     if (five) console.log(`owed — ${five}`);
     for (const l of owed(await Promise.all(shown.map(b => read(`${b.dir}/edition.json`))))) console.log(`owed — ${l}`);
+    // Two or three Reels at seven in India, every day.
+    const eds = (await Promise.all([today?.regular, ...(today?.earlier || []).slice(0, 2), ...(today?.breaking || [])].filter(b => b?.dir).map(b => read(`${b.dir}/edition.json`)))).filter(Boolean);
+    const ledger = (await read('data/ledger.json'))?.posted || [], line = lineUp({ held: (await read('data/held.json'))?.held || [], ledger, editions: eds });
+    const forSeven = owedForSeven(seven({ waiting: line, ledger, ready: reelsOf({ editions: eds, ledger, waiting: line }).ready }), { least: AT_SEVEN.least });
+    if (forSeven) console.log(`owed — ${forSeven}`);
     if (!list.length) { console.log('nothing is waiting for an answer'); return; }
     for (const e of list) {
       console.log(`\n${e.id}  ${e.at.slice(0, 16)}Z  ${e.edition} ${e.post || '(the edition)'}  — ${labelOf(e.kind)}`);

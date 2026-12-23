@@ -690,7 +690,7 @@ body.in-editor #installHint{display:none!important}
 .rs-acts a{min-height:40px;display:flex;align-items:center;justify-content:flex-end;color:var(--tp);font-size:.82rem;font-weight:700;text-decoration:none}
 .rl-maker{margin-top:.6rem;border-top:1px solid var(--ui-border2);padding-top:.4rem}
 .rl-maker>summary{cursor:pointer;padding:.8rem 0;font-weight:700;font-size:1rem;color:var(--ui-strong)}
-/* What goes out, day by day: the six places, what is in each, and what is proposed for one still free. */
+/* What is approved and about to go out, and what has gone out today. */
 .today-six{margin:.4rem 0 1.2rem;padding:.8rem;border:1px solid var(--ui-border2);border-radius:14px;background:var(--ui-card)}
 .today-six h3{margin:0 0 .5rem}
 .today-six ol{list-style:none;margin:0 0 .7rem;padding:0}
@@ -709,28 +709,12 @@ body.in-editor #installHint{display:none!important}
 .six-day[open]>summary h4::before{content:'▾'}
 .six-day>summary h4 span{margin-left:auto}
 .today-six li a.six-other{display:flex;align-items:center;text-decoration:none}
-.today-six li.six-free{opacity:.75}
-.today-six li.six-prop{background:var(--ui-tint);border-radius:9px;padding:.5rem .4rem}
 .six-out{margin:.2rem 0 .3rem}
 .six-out>summary{cursor:pointer;font-size:.84rem;font-weight:600;color:#2E6B4F;padding:.4rem 0}
 .six-out ul{list-style:none;margin:0;padding:0}
 .six-head{font-size:.9rem;line-height:1.3;color:var(--ui-strong)}
 .six-what{font-size:.76rem;color:var(--ui-muted)}
 .today-six .today-whennote{margin:.6rem 0 0}
-.today-six .six-routine{margin:0 0 .7rem;padding:.55rem .7rem;border-radius:10px;background:var(--ui-bg)}
-.today-six .six-routine li,.today-six .six-gone li{display:block;padding:.22rem 0;border:0;font-size:.86rem;line-height:1.35}
-.today-six .six-routine b{margin-right:.35rem}
-.today-six .six-routine .is-done{opacity:.55}
-.today-six .six-routine .is-done b::before{content:'✓ '}
-.today-six .six-gone{list-style:none;margin:0 0 .5rem;padding:0}
-.today-six .six-gone li{display:grid;grid-template-columns:auto 1fr auto;gap:.6rem;align-items:baseline;border-top:1px solid var(--ui-border);padding:.45rem 0}
-.today-six .six-gone span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.today-six .six-gone i{font-style:normal;font-size:.76rem;color:var(--ui-muted)}
-.today-six .six-gone i a{color:var(--ui-accent,#B23A14)}
-.today-six .six-gone .is-out i a{color:#2E6B4F}
-.today-six .six-stock{display:flex;flex-wrap:wrap;gap:.35rem .5rem;align-items:center;margin:.3rem 0 .4rem;font-size:.8rem;color:var(--ui-muted)}
-.today-six .six-stock span{border:1px solid var(--ui-border2);border-radius:999px;padding:.12rem .55rem}
-.today-six .six-stock .is-full{border-color:#2E6B4F;color:#2E6B4F}
 .six-other{flex:0 0 auto;min-height:44px;padding:0 .5rem;border:0;background:transparent;color:var(--tp);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
 /* What failed: red, first. */
 .today-fail{list-style:none;margin:.3rem 0 1rem;padding:.3rem .85rem;border-radius:12px;background:var(--bad-bg)}
@@ -1829,7 +1813,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-23-d'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-23-g'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6195,7 +6179,7 @@ let todayTurn = 0, todayDrawn = null;
 const todayState = () => {
   let sent = ''; try { sent = localStorage.getItem('dv-sent') || ''; } catch (e) {}
   // Ten minutes at a time: "20 minutes ago" and the times still open are read by the clock.
-  return [sent, [...(window.__sixSkip || [])].join(), Math.floor(Date.now() / 600000)].join('|');
+  return [sent, Math.floor(Date.now() / 600000)].join('|');
 };
 /** The first list of a visit: the one on the phone at once, then what is new. */
 async function openToday() {
@@ -6540,9 +6524,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
           </summary>
           <div class="tp-body">
             <div class="today-reel"><video src="${esc(vid.files[0])}${ov}" controls playsinline preload="none" poster="${esc(vid.small || vid.cover || '')}${ov}"></video></div>
-            <a class="today-btn today-approve" target="_blank" rel="noopener" href="${ask('evening')}">Post at 7 pm India time</a>
-            <a class="today-btn ghost" target="_blank" rel="noopener" href="${ask('now')}">Post it now</a>
-            <p class="today-whennote">7 pm India is 1:30 pm in the UK: the evening, when most readers are on their phones. Approved now, it waits and goes out then by itself.</p>
+            <a class="today-btn today-approve" target="_blank" rel="noopener" href="${ask('now')}">Post it now</a>
           </div>
         </details>`;
       }
@@ -6618,11 +6600,8 @@ async function loadToday({ quiet = false, saved = false } = {}) {
     if (w.late) notOut.push(w);
     if (w.edition === data.id) heldPosts.set(w.id, { due: w.due, runUrl: w.runUrl, failed: w.failed });
   }
-  // What went out today, in India's day, has used one of the day's six (timing.mjs, SIX).
-  const dayStart = T && T.indiaMidnight ? T.indiaMidnight(Date.now()).getTime() : Date.now() - 86400000;
-  const outToday = [...new Set([...posted.values(), ...postedAll])].filter(row => row.posted && row.as !== 'story'
-    && Date.parse(row.posted) >= Math.max(dayStart, T && T.SIX_FROM && T.SIX_FROM < Date.now() ? T.SIX_FROM : 0));
-  for (const row of outToday) spokenFor.push(row.posted);
+  // The next post keeps a few minutes clear of the last one out (timing.mjs, GAP_MINUTES).
+  for (const row of new Set([...posted.values(), ...postedAll])) if (row.posted && row.as !== 'story' && Date.now() - Date.parse(row.posted) < 3600000) spokenFor.push(row.posted);
 
   /* A time, by the clock on this phone — and what that is in India, if the
      phone is somewhere else. It used to be India's time first, and on a row
@@ -6763,8 +6742,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
       <p class="today-whennote">Goes out the minute you press Create on GitHub — no waiting for the morning.</p>`;
     const go = wouldGo([post.id]);
     const when = !go ? ''
-      : go.held ? `Goes out <b>${esc(whenSay(go.first.due))}</b>, ${esc(T.fromNow(go.first.due))} —
-          ${esc((T && T.EVERY) || 'one at a time')}, ${esc((T && T.HOURS) ? 'in the hours India is on its phone: ' + T.HOURS : 'through the day in India')}.`
+      : go.held ? `Goes out <b>${esc(T.fromNow(go.first.due))}</b>, just after the one before it.`
       : 'Goes out straight away.';
     return `<a class="today-btn today-approve" data-approve="${esc(post.id)}" target="_blank" rel="noopener"
        href="${approveUrl(what)}">Approve &amp; post${post.reel ? ' (with the reel)' : post.isClip ? ' the Reel' : ''}</a>
@@ -7039,88 +7017,57 @@ async function loadToday({ quiet = false, saved = false } = {}) {
   // A post that has been sent is not one still waiting for a decision.
   const waiting = todo.filter(x => !sentAt(x.p) && !heldAt(x.p));
   const holding = todo.filter(x => heldAt(x.p) && !lapsed(heldAt(x.p)));
-  // ("Post all 24 checked" stood here until 2026-12-22: six a day, and the app proposes them.)
   /* The Reels ready to post, side by side at the top, a breaking story's first — each to watch and post this
      minute ("every reel … we need to post immediately", 2026-12-16). What is ready, waiting and out is worked
      out in one place for this page and the Reels page (automation/lib/board.mjs). */
   const shelf = B ? B.reelsOf({ editions: [data, ...breakingEds], ledger: postedAll, waiting: waitingAll }) : { ready: [], waiting: [], checking: [], posted: [] };
   const readyReels = shelf.ready.filter(x => !x.own && !(x.edition === data.id && sentAt({ id: x.id })));
-  const groupOf = s => (T && T.groupOf ? T.groupOf(s) : s === 'india' || s === 'world' ? s : 'other');
-  const GROUPS = [['india', 'India'], ['world', 'International'], ['other', 'Sport, business and more']];
-  const nextFree = wouldGo(['x']);
   const askFor = (edition, words) => `https://github.com/${REPO}/issues/new?title=${encodeURIComponent('/approve ' + words)}`
     + `&body=${encodeURIComponent(`edition: ${edition}\n\nApproved from the DailyVolex app.`)}`;
+  /* Two or three Reels at seven in India's evening, every day (the owner, 2026-12-23): offered until seven, one by one
+     or together, and how many are set is said. */
+  const evening = !!T && !!T.beforeSeven && T.beforeSeven(), sevenNow = B && B.seven ? B.seven({ waiting: waitingAll, ledger: postedAll, ready: readyReels }) : null;
+  const forSeven = evening ? readyReels.filter(x => x.kind !== 'clip' && x.edition === data.id).slice(0, Math.max(0, 3 - (sevenNow ? sevenNow.set : 0))) : [];
+  const sevenHtml = () => !sevenNow || !evening ? '' : `${forSeven.length > 1 ? `<a class="today-btn today-approve today-seven" data-approve="${forSeven.map(x => esc(x.id)).join(' ')}" target="_blank" rel="noopener"
+        href="${askFor(data.id, forSeven.map(x => x.id).join(' ') + ' evening')}">Post these ${forSeven.length} at 7 pm India</a>` : ''}
+      <p class="today-whennote">For 7 pm India tonight${abroad ? ` (${esc(dvPlain(here(sevenNow.at)))} ${dvZone})` : ''}: <b>${sevenNow.set || 'none'}</b> set. Two or three every day.</p>`;
   const reelCard = x => {
     const v = '?v=' + encodeURIComponent(x.v), mark = x.edition === data.id ? ` data-approve="${esc(x.id)}"` : '';
     return `<div class="today-reelcard" data-reel="${esc(x.key)}">
           <video src="${esc(x.file)}${v}" controls playsinline preload="none" poster="${esc(x.cover)}${v}"></video>
           <p>${x.breaking ? '<b class="is-breaking">Breaking</b> · ' : x.kind === 'five' ? '<b>The 5 Ws</b> · ' : ''}${esc(String(x.head).slice(0, 90))}${x.seconds ? ` · ${esc(String(x.seconds))}s` : ''}</p>
           <a class="today-btn today-approve"${mark} target="_blank" rel="noopener" href="${askFor(x.edition, x.id + ' now')}">Post it now</a>
-          ${x.breaking ? `<a class="today-btn ghost" target="_blank" rel="noopener" href="${askFor(x.edition, x.id + ' evening')}">Post at 7 pm India</a>`
-            : x.kind !== 'clip' && nextFree && nextFree.held ? `<a class="today-btn ghost"${mark} target="_blank" rel="noopener" href="${askFor(x.edition, x.id)}">Post ${esc(whenShort(nextFree.first.due).replace(/^today /, 'at '))} India</a>` : ''}
+          ${evening ? `<a class="today-btn ghost"${mark} target="_blank" rel="noopener" href="${askFor(x.edition, x.id + ' evening')}">Post at 7 pm India</a>` : ''}
         </div>`;
   };
   document.querySelector('.mob-tab[data-panel="reels"]')?.classList.toggle('has-new', readyReels.length > 0);
   const reelsReadyHtml = `<section class="today-reels" aria-label="Reels ready to post">
       <h3 class="today-part">Reels ready to post<span>${readyReels.length || 'none'}</span></h3>
       ${readyReels.length ? `<div class="today-reelrow">${readyReels.map(reelCard).join('')}</div>
+      ${sevenHtml()}
       <p class="today-whennote">Tap play and listen, then tap <b>Post it now</b> and the green <b>Create</b> on the next page.</p>`
-        : `<p class="today-whennote">${shelf.waiting.length ? `You have approved them all: ${shelf.waiting.length} wait for their time, below.` : 'New ones are being made.'}</p>`}
+        : `<p class="today-whennote">${shelf.waiting.length ? `You have approved them all: ${shelf.waiting.length} about to go out, below.` : 'New ones are being made.'}</p>`}
     </section>`;
 
-  /* WHAT GOES OUT, day by day: today's six places with what is in each, then the days after. It was a sentence
-     with a number in it, and a button that would have posted twenty at once. For a place still free the app
-     proposes a Reel (automation/lib/timing.mjs, propose — the publisher's own file); one tap approves what is
-     proposed, in order. Only a Reel that has been looked at is proposed; the owner approves, as ever. */
-  const skip = (sameEdition && window.__sixSkip) || new Set();
-  window.__sixSkip = skip;
+  /* WHAT IS GOING OUT: approved and about to, with a way to send it this minute or stop it, and what is out today.
+     Six places a day stood here for a day and a half, and the owner found Tuesday's news in Friday's (2026-12-23:
+     "whatever comes today we post today … there is no number to the post, send it as soon as it is ready"). */
   const sixHtml = (() => {
-    if (!T || !T.places || !B || (data.kind && data.kind !== 'daily')) return '';
-    const days = B.dayPlan({ waiting: waitingAll, ledger: postedAll, T });
-    const free = T.places(6, { now: Date.now(), taken: spokenFor });
-    const open = free.filter(p => B.indiaDay(p.due) === B.indiaDay((free[0] || {}).due || Date.now()));
-    const plainName = x => String(x || '').replace(/ \((?:reel|the 5 ws)\)$/i, '').trim().toLowerCase();
-    const spoken = new Set([...outToday.map(r => r.title), ...waitingAll.map(w => w.label)].map(plainName));
-    const tier = x => ({ lead: 0, significant: 1 }[((posts.find(p => p.id === x.of) || {}).stories || [{}])[0].tier] ?? 2) * 10;
-    // One command names one list, so what is proposed together is of this one; a breaking Reel is above, to go out at once.
-    // …and never one made from a link: that goes out the minute the owner says so, not at a place in the day.
-    const items = readyReels.filter(x => x.kind !== 'clip' && x.edition === data.id && !skip.has(x.id) && !spoken.has(plainName(x.story)))
-      .map(x => ({ id: x.id, story: x.story, group: groupOf(x.section), form: x.kind === 'five' ? 'five' : 'reel', rank: tier(x), x }));
-    const plan = open.length ? T.propose(open, items, { done: days[0].rows.filter(r => r.state === 'waiting').concat(days[0].out).map(r => groupOf(r.section)) }) : [];
-    const put = new Map(plan.map(p => [p.place.due, p.item])), ids = plan.map(p => p.item.id);
+    if (!T || !B || (data.kind && data.kind !== 'daily')) return '';
+    const days = B.dayPlan({ waiting: waitingAll, ledger: postedAll }), out = days[0].out, coming = days.flatMap(d => d.rows);
     const small = r => { const p = r.edition === data.id && posts.find(p => p.id === r.id || (p.clips || []).some(c => c.id === r.id)); const c = p && (p.clips || []).find(c => c.id === r.id);
       return r.cover || (c && (c.small || c.cover)) || (p && p.small) || B.coverOf(r.edition, r.id); };
     const form = r => (r.kind === 'five' ? 'The 5 Ws' : r.kind === 'cards' ? 'Cards' : 'Reel');
-    const clock = iso => `<b class="six-when">${esc(inIndia(iso))}${abroad ? `<i>${esc(dvPlain(here(iso)))} ${dvZone}</i>` : ''}</b>`;
+    const clock = iso => `<b class="six-when">${B.dayWords(iso) === 'Today' ? '' : `<i>${esc(B.dayWords(iso))}</i>`}${esc(inIndia(iso))}${abroad ? `<i>${esc(dvPlain(here(iso)))} ${dvZone}</i>` : ''}</b>`;
     const pic = src => `<img src="${esc(src)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
-    const row = r => {
-      if (r.state === 'free') {
-        const it = put.get(r.at);
-        return it ? `<li class="six-prop">${clock(r.at)}${pic(it.x.cover)}<div><span class="six-head">${esc(it.x.head)}</span><span class="six-what">Suggested · ${form(it.x)}</span></div>
-            <button type="button" class="six-other" data-skip="${esc(it.id)}">Another</button></li>`
-          : `<li class="six-free">${clock(r.at)}<div><span class="six-what">Free</span></div></li>`;
-      }
-      return `<li>${clock(r.at)}${pic(small(r))}<div><span class="six-head">${esc(r.label)}</span><span class="six-what">${form(r)} · approved</span></div>
-          ${r.runUrl ? `<a class="six-other" target="_blank" rel="noopener" href="${esc(r.runUrl)}">Stop</a>` : ''}</li>`;
-    };
-    const dayHtml = (d, i) => {
-      const n = d.rows.filter(r => r.state === 'waiting').length, f = d.rows.length - n;
-      const outHtml = d.out.length ? `<details class="six-out"><summary>${d.out.length} already out today</summary><ul>${d.out.map(r =>
+    const row = r => `<li data-out="${esc(r.key)}">${clock(r.at)}${pic(small(r))}<div><span class="six-head">${esc(r.label)}</span><span class="six-what">${form(r)} · approved</span></div>
+          <span class="rs-acts">${Date.parse(r.at) - Date.now() > 10 * 60000 ? `<a target="_blank" rel="noopener" href="${askFor(r.edition, r.id + ' now')}">Post now</a>` : ''}${r.runUrl ? `<a target="_blank" rel="noopener" href="${esc(r.runUrl)}">Stop</a>` : ''}</span></li>`;
+    const outHtml = out.length ? `<details class="six-out"><summary>${out.length} already out today</summary><ul>${out.map(r =>
         `<li>${clock(r.at)}<div><span class="six-head">${esc(r.label)}</span></div>${r.link ? `<a class="six-other" target="_blank" rel="noopener" href="${esc(r.link)}">See it</a>` : ''}</li>`).join('')}</ul></details>` : '';
-      const mine = d.rows.some(r => r.state === 'free' && put.has(r.at));
-      const list = `<ol>${d.rows.map(row).join('')}</ol>${mine ? `<a class="today-btn today-approve today-six-go" data-approve="${ids.map(esc).join(' ')}" target="_blank" rel="noopener"
-           href="${approveUrl(ids.join(' '))}">Approve ${ids.length === 1 ? 'the suggested one' : `the ${ids.length} suggested`}</a>` : ''}${outHtml}`;
-      const count = [n ? `${n} to go out` : '', f ? `${f} free` : ''].filter(Boolean).join(' · ') || 'nothing more today';
-      const date = new Date(d.key + 'T00:00:00Z').toLocaleDateString('en-GB', { ...(/^To/.test(d.name) ? {} : { weekday: 'long' }), day: 'numeric', month: 'long', timeZone: 'UTC' })
-        .replace(/^/, /^To/.test(d.name) ? d.name + ', ' : '');
-      return i === 0 || mine ? `<div class="six-day" data-day="${d.key}"><h4>${esc(date)}<span>${esc(count)}</span></h4>${list}</div>`
-        : `<details class="six-day" data-day="${d.key}"><summary><h4>${esc(date)}<span>${esc(count)}</span></h4></summary>${list}</details>`;
-    };
-    const total = waitingAll.filter(w => !w.late).length;
-    return `<section class="today-six" aria-label="What goes out, day by day">
-      <h3 class="today-part">What goes out<span>${total ? `${total} approved` : 'nothing approved yet'}</span></h3>
-      ${days.map(dayHtml).join('')}
-      <p class="today-whennote">Nothing goes out until you press the green <b>Create</b> on GitHub. To stop one, tap <b>Stop</b>, then <b>Cancel workflow</b>; what you approved in the same tap stops with it.</p>
+    return `<section class="today-six" aria-label="What is going out">
+      <h3 class="today-part">Going out<span>${coming.length ? `${coming.length} approved` : 'nothing waiting'}</span></h3>
+      ${coming.length ? `<ol>${coming.map(row).join('')}</ol>` : ''}${outHtml}
+      <p class="today-whennote">A post goes out as soon as you approve it: tap the button, then the green <b>Create</b> on GitHub. Several approved together go out ${T.GAP_MINUTES} minutes apart.${coming.length ? ' To stop one, tap <b>Stop</b>, then <b>Cancel workflow</b>; what you approved in the same tap stops with it.' : ''}</p>
     </section>`;
   })();
 
@@ -7266,7 +7213,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
     <p class="today-sub">${esc(counts)}${waiting.length > 1
       ? '. Tap the circle to pick several, or open one to look first.' : ''}</p>
     <p class="today-key" aria-label="What the colours mean"><span><i></i>Not posted</span><span><i
-      class="k-lined"></i>Approved, waiting its turn</span><span><i class="k-posted"></i>Posted</span></p>
+      class="k-lined"></i>Approved, about to go out</span><span><i class="k-posted"></i>Posted</span></p>
     ${todo.length ? '' : `<div class="today-empty">Everything in this edition has gone out.<br>
       The next one is made ${esc(nextMade)}.</div>`}
     ${blocks}
@@ -7323,8 +7270,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
       if (note) {
         note.innerHTML = !w ? ''
           : (w.held || ids.length > 1
-              ? `${ids.length > 1 ? ((T && T.EVERY) ? T.EVERY[0].toUpperCase() + T.EVERY.slice(1) + ': ' : '') : ''}${w.held ? 'from' : 'now, then to'} <b>${esc(w.held ? bothClocks(w.first.due) : here(w.last.due))}</b>${
-                  w.held && ids.length > 1 ? `, the last at ${esc(here(w.last.due))}` : ''}.`
+              ? `${w.held ? `The first ${esc(T.fromNow(w.first.due))}` : 'The first goes out now'}${ids.length > 1 ? `, then one every ${T.GAP_MINUTES} minutes, the last at <b>${esc(here(w.last.due))}</b>` : ''}.`
               : 'Goes out straight away.')
             + (w.held ? ` <a data-approve="${esc(ids.join(' '))}" target="_blank" rel="noopener"
                  href="${approveUrl(ids.join(' ') + ' now')}">Post now instead</a>` : '');
@@ -7338,10 +7284,6 @@ async function loadToday({ quiet = false, saved = false } = {}) {
     const id = b.dataset.pick;
     if (picked.has(id)) picked.delete(id); else picked.add(id);
     syncPicked();
-  }));
-  body.querySelectorAll('.six-other').forEach(b => b.addEventListener('click', () => {
-    if (b.dataset.skip) window.__sixSkip.add(b.dataset.skip); else window.__sixSkip.clear();
-    loadToday();
   }));
   const clear = document.getElementById('pickClear');
   if (clear) clear.addEventListener('click', () => { picked.clear(); syncPicked(); });
@@ -7911,20 +7853,18 @@ async function loadReels() {
      eight approved: it knew only of Reels made from a link ("I cant find the reel in dv", 2026-12-23). */
   const abroad = !!T && here(Date.now()) !== T.indiaClock(Date.now());
   const whenSay = iso => !T || !B ? here(iso) : `${B.dayWords(iso)}, ${dvPlain(T.indiaClock(iso))} India${abroad ? ` (${dvPlain(here(iso))} ${dvZone})` : ''}`;
-  const free = T && T.places ? T.places(1, { now: Date.now(), taken: [...waitingAll.map(w => w.due), ...posts0.filter(r => r.posted && r.as !== 'story').map(r => r.posted)] })[0] : null;
   const RKEY = 'dv-reel-sent', sentOf = () => { const m = get(RKEY, {}), now = Date.now(); return Object.fromEntries(Object.entries(m).filter(([, t]) => now - t < 10 * 60000)); };
   const KIND = { five: 'The 5 Ws', clip: 'Reel from X', reel: 'Reel' };
   const shelfHtml = () => {
     const sent = sentOf();
-    const readyCard = x => { const v = '?v=' + encodeURIComponent(x.v), later = x.breaking || x.own ? { words: x.id + ' evening', say: 'Post at 7 pm India' }
-        : free ? { words: x.id, say: `Post ${B.dayWords(free.due).replace(/^Today$/, 'at').replace(/^To/, 'to')} ${dvPlain(T.indiaClock(free.due))} India` } : null;
+    const readyCard = x => { const v = '?v=' + encodeURIComponent(x.v);
       return `<article class="rs-card" data-key="${esc(x.key)}">
         <video controls preload="none" poster="${esc(x.cover)}${v}" src="${esc(x.file)}${v}"></video>
         <div class="rs-side"><p class="rs-kick">${x.breaking ? '<b class="is-breaking">Breaking</b> · ' : ''}${esc(KIND[x.kind] || 'Reel')}${x.seconds ? ` · ${esc(String(Math.round(x.seconds)))}s` : ''}</p>
           <h4>${esc(x.head)}</h4>
           ${sent[x.key] ? `<p class="today-sent">Opened on GitHub. Press the green <b>Create</b> there. <a target="_blank" rel="noopener" href="${approveUrl(x.edition, x.id + ' now')}">Open it again</a></p>`
             : `<a class="today-btn today-approve" data-sends="${esc(x.key)}" target="_blank" rel="noopener" href="${approveUrl(x.edition, x.id + ' now')}">Post it now</a>
-          ${later ? `<a class="today-btn ghost" data-sends="${esc(x.key)}" target="_blank" rel="noopener" href="${approveUrl(x.edition, later.words)}">${esc(later.say)}</a>` : ''}`}
+          ${T && T.beforeSeven && T.beforeSeven() && x.kind !== 'clip' ? `<a class="today-btn ghost" data-sends="${esc(x.key)}" target="_blank" rel="noopener" href="${approveUrl(x.edition, x.id + ' evening')}">Post at 7 pm India</a>` : ''}`}
         </div></article>`; };
     const line = (x, meta, acts) => `<li><img src="${esc(x.cover || B.coverOf(x.edition || '', x.id || ''))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
         <div><span class="six-head">${esc(x.head)}</span><span class="six-what">${meta}</span></div>${acts}</li>`;
@@ -7933,7 +7873,7 @@ async function loadReels() {
       <section class="rs-part" id="rsReady"><h3 class="today-part">Ready to post<span>${shelf.ready.filter(x => x.kind !== 'clip').length || 'none'}</span></h3>
         ${shelf.ready.filter(x => x.kind !== 'clip').map(readyCard).join('') || `<p class="today-whennote">${shelf.waiting.length ? 'You have approved every one that is made. More are on the way.' : 'New ones are being made.'}</p>`}
         ${shelf.checking.length ? `<p class="today-whennote">${shelf.checking.length} more ${shelf.checking.length === 1 ? 'is' : 'are'} made and being checked before you see ${shelf.checking.length === 1 ? 'it' : 'them'}.</p>` : ''}</section>
-      <section class="rs-part" id="rsWaiting"><h3 class="today-part">Approved, waiting<span>${shelf.waiting.length || 'none'}</span></h3>
+      <section class="rs-part" id="rsWaiting"><h3 class="today-part">Approved, about to go out<span>${shelf.waiting.length || 'none'}</span></h3>
         ${shelf.waiting.length ? `<ul class="rs-list">${shelf.waiting.map(x => line(x, x.late ? '<b class="is-late">Did not go out</b>' : `Goes out <b>${esc(whenSay(x.due))}</b>`,
           `<span class="rs-acts"><a target="_blank" rel="noopener" data-sends="${esc(x.key)}" href="${approveUrl(x.edition, x.id + ' now')}">Post now</a>${x.runUrl ? `<a target="_blank" rel="noopener" href="${esc(x.runUrl)}">Stop</a>` : ''}</span>`)).join('')}</ul>` : ''}</section>
       <section class="rs-part" id="rsPosted"><h3 class="today-part">Posted this week<span>${list.length || 'none'}</span></h3>

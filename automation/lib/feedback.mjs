@@ -195,7 +195,7 @@ export function owed(editions = []) {
     if (hookless.length) out.push(`${e.id}: told, but without a hook, so no Reel is made (told.mjs --hook): ${hookless.join(', ')}`);
     if (part.length) out.push(`${e.id}: told, but not whole: which sentence is the news, and which says why it matters (told.mjs --news N --matters N, or tell it again): ${part.join(', ')}`);
     if (unseen.length) out.push(`${e.id}: Reels not looked at, one frame a second (motion.mjs --checked --reels …, or --drop): ${unseen.join(', ')}`);
-    if (e.kind === 'daily' || !e.kind) out.push(`${e.id}: Reels ready for the six (3 India, 2 world, 1 other a day): India ${ready.india}, world ${ready.world}, other ${ready.other}`);
+    if (e.kind === 'daily' || !e.kind) out.push(`${e.id}: Reels ready to post: India ${ready.india}, world ${ready.world}, other ${ready.other}`);
   }
   return out;
 }

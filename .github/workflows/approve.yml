@@ -10,12 +10,10 @@ name: Publish on approval
 #     and GitHub will prefill a new issue from a link. Two taps, no typing,
 #     and the gate is the same one.
 #
-# An approval means "post this at its time", unless it says `now`. The owner
-# approves when it suits them; the first three posts this channel made went
-# out at half past one in the morning in India. And the channel posts one an
-# hour through the day: ten approved at seven go out at seven, eight, nine …
-# So the run the approval started does not post at once: it works out the
-# times (automation/lib/timing.mjs), WAITS, and posts each at its own.
+# An approval means "post this now". Several approved together go out five
+# minutes apart, so that they do not land as one heap: the run the approval
+# started works out the times (automation/lib/timing.mjs), waits what little
+# there is to wait, and posts each at its own.
 # Nothing else was added that can publish — no schedule, no queue that a
 # second workflow drains. What goes out is still worked out from the owner's
 # own words, by the run those words started.
@@ -185,9 +183,9 @@ jobs:
             console.log('labels=' + p.labels);
           " >> "$GITHUB_OUTPUT"
 
-      # When. Decided by automation/lib/timing.mjs: the next free of six places
-      # in India's day; past six, the next day's; `now`, a breaking story and a
-      # correction never wait.
+      # When. Decided by automation/lib/timing.mjs: at once, and several
+      # approved together five minutes apart. Nothing is lined up for another
+      # day (the owner, 2026-12-23: "send it as soon as it is ready, always").
       #
       # The times are written to data/held/ so the app can say them, the next
       # approval keeps clear of them, and the turns that post can each say

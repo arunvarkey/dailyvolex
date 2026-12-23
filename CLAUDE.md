@@ -132,10 +132,15 @@ The rules below win over them, and nothing is ever made up.
 
 ## 4. What goes out
 
-- Six a day at India's hours, 8 am, 11 am, 1 pm, 5 pm, 7 pm and 9:30 pm:
-  3 India, 2 world, 1 other. The owner approves twice a day, before 5 pm India
-  and after 9:30 pm India (11:30 am and 4 pm UK in winter): good Reels are
-  ready before both.
+- **News goes out when it is ready** (2026-12-23: "whatever comes today we post
+  today … there is no number to the post, send it as soon as it is ready, always,
+  when there is a news we post it"). An approval posts at once, any hour; several
+  together, five minutes apart. No number a day, and nothing lined up for another
+  day. (Six a day at India's hours lasted a day and a half: it put Tuesday's news
+  in Friday's.) So the reading comes first and fast: a story read and passed the
+  hour it breaks is worth more than one made perfect by the evening.
+- **Two or three Reels at 7 pm India every day** (1:30 pm UK; the same day): passed
+  and sent to the owner by 5 pm India, so there is time to tap **Post at 7 pm India**.
 - Two newsrooms at least. Everything is read before the owner is offered it.
 - Our own headline, our own line, our own telling. Every Reel opens on a hook.
 - **A protest is told from where the protesters stand** ("the news should favour the

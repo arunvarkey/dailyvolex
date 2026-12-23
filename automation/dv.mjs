@@ -39,7 +39,7 @@ import { plan } from './lib/plan.mjs';
 import { whatToAskAgain } from './lib/askagain.mjs';
 import { record } from './lib/ledger.mjs';
 import { decide, sayWhen, indiaClock, indiaMidnight, GAP_MINUTES } from './lib/timing.mjs';
-import { entryFor, takeBack, takenTimes, indexOf, isStale, next, claim, settled, turnsFor, TURN_MS } from './lib/held.mjs';
+import { entryFor, takeBack, bringForward, takenTimes, indexOf, isStale, next, claim, settled, turnsFor, TURN_MS } from './lib/held.mjs';
 import { sleepUntil } from './lib/wait.mjs';
 import { roundupCatchUp } from './lib/roundup.mjs';
 import { readFeed, fillIn, FEED } from './lib/readmore.mjs';
@@ -268,10 +268,9 @@ async function cmdPrune() {
 
 /* ── Holding an approval until its time ───────────────────────────
  *
- * An approval is "post this at its time" — the next free of six a day, in
- * India's day — unless it says `now`. lib/timing.mjs decides the times;
- * these commands are how the run that the owner's approval started carries
- * them out, one post a turn:
+ * An approval goes out at once, and several together five minutes apart
+ * (lib/timing.mjs); these commands are how the run that the owner's approval
+ * started carries them out, one post a turn:
  *
  *   hold    work out the times and write them down
  *   due     this turn's post: the next one still lined up
@@ -279,6 +278,7 @@ async function cmdPrune() {
  *   claim   say this turn is taking it, the moment before it is sent
  *   settle  afterwards: record what went out, and how the turn went
  *   release the run was cancelled: stop holding what is left
+ *   sooner  bring what is lined up forward, to when its run next looks
  *
  * The times are kept in data/held/. The posts are not: they are worked out
  * again from the owner's words by the job that publishes.
@@ -440,6 +440,23 @@ async function cmdRelease() {
   console.log(`no longer holding anything for run ${run}`);
 }
 
+/* Bring what is approved and lined up forward. A run asleep cannot be woken:
+   it looks at this file each time a turn of it begins, five hours apart at
+   most, and posts what is due. So a post is given the time its run next looks
+   (--at "<run>=<iso>,…"), five minutes between one and the next; and a time is
+   only ever made sooner. WHAT goes out is not touched: that is the approval's. */
+async function cmdSooner() {
+  const at = Object.fromEntries(String(arg('at', '')).split(',').filter(Boolean).map(x => { const i = x.indexOf('='); return [x.slice(0, i).trim(), x.slice(i + 1).trim()]; }));
+  const ledger = (await readJson(join(ROOT, 'data/ledger.json'), { posted: [] })).posted || [];
+  const out = bringForward(await heldEntries(), at, ledger, { gapMinutes: GAP_MINUTES });
+  for (const e of out) {
+    await writeFile(join(ROOT, HELD_DIR, `${e.run}.json`), JSON.stringify(e, null, 2) + '\n', 'utf8');
+    for (const p of e.posts) if (!p.state) console.log(`${p.id}: ${indiaClock(p.due)} IST, ${p.due}`);
+  }
+  await writeHeldIndex();
+  console.log(`${out.length} approval(s) brought forward`);
+}
+
 async function cmdSettle() {
   // What went out is recorded — only what went out, so a post that failed
   // is left free to be approved again.
@@ -595,7 +612,7 @@ async function cmdHeldIndex() {
 const COMMANDS = { offer: cmdOffer, reoffer: cmdReoffer, supersede: cmdSupersede, plan: cmdPlan, withdraw: cmdWithdraw, 'held-index': cmdHeldIndex,
                    record: cmdRecord, prune: cmdPrune, day: cmdDay, stamp: cmdStamp,
                    hold: cmdHold, due: cmdDue, until: cmdUntil, settle: cmdSettle,
-                   release: cmdRelease, catchup: cmdCatchup, claim: cmdClaim,
+                   release: cmdRelease, sooner: cmdSooner, catchup: cmdCatchup, claim: cmdClaim,
                    breaking: cmdBreaking, roundupdue: cmdRoundupDue, readfeed: cmdReadFeed, askagain: cmdAskAgain };
 
 async function main() {

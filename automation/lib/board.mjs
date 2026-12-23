@@ -45,20 +45,31 @@ export function lineUp({ held = [], ledger = [], editions = [], now = Date.now()
     .filter(p => !seen.has(p.key) && seen.add(p.key));
 }
 
-/* Day by day: what went out today, what is lined up, and today's places that
-   are free. `T` is the publisher's own timing (lib/timing.mjs). */
-export function dayPlan({ waiting = [], ledger = [], T, now = Date.now() }) {
+/* Day by day: what went out today, and what is approved and about to. There are
+   no places to fill any more (lib/timing.mjs): a post goes out when it is approved. */
+export function dayPlan({ waiting = [], ledger = [], now = Date.now() }) {
   const today = indiaDay(now), days = new Map();
   const day = k => days.get(k) || days.set(k, { key: k, name: dayWords(k + 'T06:00:00Z', now), out: [], rows: [] }).get(k);
   day(today);
   for (const r of ledger || []) if (r.posted && r.as !== 'story' && indiaDay(r.posted) === today)
     day(today).out.push({ state: 'out', at: r.posted, label: r.head || clean(r.title), link: r.permalink || '', edition: r.edition, id: r.post, cover: r.cover || '', ...partsOf(r.post) });
   for (const w of waiting) if (!w.late) day(indiaDay(w.due)).rows.push({ state: 'waiting', at: w.due, ...w });
-  const taken = [...waiting.map(w => w.due), ...(ledger || []).filter(r => r.posted && r.as !== 'story').map(r => r.posted)];
-  if (T?.dayPlaces) for (const d of days.values())
-    for (const p of T.dayPlaces(d.key + 'T06:00:00Z', { now, taken })) if (p.open) d.rows.push({ state: 'free', at: p.due, want: p.want });
   for (const d of days.values()) { d.rows.sort((a, b) => ms(a.at) - ms(b.at)); d.out.sort((a, b) => ms(b.at) - ms(a.at)); }
   return [...days.values()].sort((a, b) => a.key < b.key ? -1 : 1);
+}
+
+/* The Reels of seven in India's evening today: `set` approved for it, `out` gone out in it, `ready` that could be.
+   The owner, 2026-12-23: "try to post at least 2 or 3 reels everyday at 7 pm". */
+export function seven({ waiting = [], ledger = [], ready = [], now = Date.now() }) {
+  const at = ms(indiaDay(now) + 'T13:30:00Z'), its = t => ms(t) >= at - 60000 && ms(t) < at + 60 * 60000;
+  return { at: new Date(at).toISOString(), set: waiting.filter(w => w.kind !== 'cards' && !w.late && its(w.due)).length,
+    out: ledger.filter(r => r.kind === 'video' && r.as !== 'story' && r.posted && its(r.posted)).length, ready: ready.filter(x => x.kind !== 'clip').length };
+}
+/* What is owed for it: from noon in India until seven, when fewer than two are set and too few are ready to make it up. */
+export function owedForSeven(s, { now = Date.now(), least = 2 } = {}) {
+  const left = ms(s.at) - ms(now);
+  return left > 0 && left < 7 * 3600000 && s.set + s.ready < least
+    ? `Reels for seven in India tonight: ${s.set} set and ${s.ready} ready, ${least} at least` : null;
 }
 
 /* Every Reel, by what can be done with it: `ready` to post, `waiting` for its

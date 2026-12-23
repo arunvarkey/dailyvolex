@@ -18,7 +18,7 @@
  * evidence and the owner is the one deciding.
  */
 
-import { EVERY, HOURS } from './timing.mjs';
+import { EVERY, GAP_MINUTES } from './timing.mjs';
 import { footageLine } from './footage.mjs';
 import { posts as allPosts } from './edition.mjs';
 import { doubtsAbout } from './doubts.mjs';
@@ -282,12 +282,8 @@ function dailyIssueAt(edition, { raw, read }, detail) {
             + ` or \`/approve ${first ? first.id : 'india'}\` for everything under ${first ? first.label : 'INDIA'}.`,
           '`/approve all` posts everything. A bare `/approve` posts '
             + (hasTop ? 'Top stories only.' : `the first one only (\`${eg}\`).`),
-          /* When, which is no longer "that second". Said here because this
-             is where the words are typed, and a post that does not appear
-             the moment it is approved otherwise looks like one that failed. */
-          `The channel posts **${EVERY}**, in the hours India is on its phone — ${HOURS}:`
-            + ' each one approved takes the next free time, and past six, the next day’s.'
-            + ` Put \`now\` on the end to post this minute: \`/approve ${eg} now\`.`,
+          /* When. Said here because this is where the words are typed. */
+          `A post goes out **${EVERY}**. Several approved together go out ${GAP_MINUTES} minutes apart.`,
           reels.length
             ? `Add \`reel\` to post the reel as well — \`/approve ${first ? first.id : 'india'} reel\`.`
               + ' A reel never goes out on its own, because Instagram accepts no description on one.'

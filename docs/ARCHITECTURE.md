@@ -3462,6 +3462,26 @@ is built, tested when it is, and written up here when it lands.
     Jekyll first, which nothing here uses, and on 2026-12-23 that step asked a
     server that was down and a fixed app did not go online.
 
+114. **News goes out when it is ready (2026-12-23).** The owner, of thirteen
+    posts approved on Tuesday night and lined up from Thursday to Saturday:
+    "these are news so it is only good when it reaches to person on time why
+    are you planning the posting to 2 days … whatever comes today we post
+    today … who is making this rule, make the rules correct … there is no
+    number to the post, send it as soon as it is ready, always". Six a day
+    (item 90) is gone, with its places, its plan in the app and its three of
+    India and two of the world: `decide` gives an approval this minute, and
+    several five minutes apart. What was wrong with six was not the number but
+    what it did with the seventh: a rule about how much to post had become one
+    about how old the news would be. *Two or three Reels at seven* in India's
+    evening is the one hour kept, asked for the same day; the app offers it
+    until seven (`evening`), says how many are set, and `feedback.mjs
+    --waiting` says from noon when there are too few (`owedForSeven`).
+    *Bringing a line forward.* An approval's run sleeps in turns of five hours
+    and cannot be woken; it reads `data/held/<run>.json` as each turn begins.
+    `dv.mjs sooner --at "<run>=<iso>,<run>/<post>=<iso>"` gives what is lined
+    up the time its run next looks, never a later one (`bringForward`). It
+    changes when, never what: the approval is still the owner's.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

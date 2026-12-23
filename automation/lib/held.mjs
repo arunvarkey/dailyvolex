@@ -132,6 +132,23 @@ export function takeBack(entries, edition, postId, now = Date.now()) {
       : { ...p, state: 'withdrawn', at: new Date(now).toISOString() }) }));
 }
 
+/* Approved posts lined up for later, brought forward (the owner, 2026-12-23:
+   "whatever comes today we post today"). `at` is when each run next looks, by
+   its number, or by "run/post" for one post of it; a run not named is left as it is. In the order they stood, none
+   nearer the one before it than `gapMinutes`, whichever run it is in, and none
+   ever made later. The entries that change, changed. */
+export function bringForward(entries, at, ledgerRows = [], { gapMinutes = 5 } = {}) {
+  const when = (e, p) => at[e.run + '/' + p.id] ?? at[e.run];
+  const open = (entries || []).filter(Boolean).flatMap(e => (e.posts || []).filter(p => !finished(p, e.edition, ledgerRows) && !p.state)
+    .map(p => ({ run: e.run, id: p.id, was: ms(p.due), from: ms(when(e, p)) }))).filter(p => Number.isFinite(p.from))
+    .sort((a, b) => a.from - b.from || a.was - b.was);
+  let last = -Infinity;
+  const due = new Map();
+  for (const p of open) { const t = Math.max(p.from, last + gapMinutes * MIN); last = t; if (t < p.was) due.set(p.run + '|' + p.id, new Date(t).toISOString()); }
+  return (entries || []).filter(e => e && (e.posts || []).some(p => due.has(e.run + '|' + p.id)))
+    .map(e => ({ ...e, posts: e.posts.map(p => due.has(e.run + '|' + p.id) ? { ...p, due: due.get(e.run + '|' + p.id) } : p) }));
+}
+
 /* ── One post a turn ──────────────────────────────────────────── */
 
 const byDue = (a, b) => ms(a.due) - ms(b.due);

@@ -48,8 +48,8 @@ import { doubtsAbout } from './lib/doubts.mjs';
 import { fetchAll } from './lib/rss.mjs';
 import { questionFor } from './caption.mjs';
 import { buildOf, fingerprint, nextBuild, isStamped, stamp } from './lib/appversion.mjs';
-import { WINDOWS, HOURS, GAP_MINUTES, MIN_GAP_MINUTES, windowAt, nextGoodTime, slots, decide,
-         indiaClock, fromNow, sayWhen, waits, EVERY, SIX, SHARE, places, dayPlaces, propose, indiaMidnight, groupOf } from './lib/timing.mjs';
+import { WINDOWS, GAP_MINUTES, MIN_GAP_MINUTES, windowAt, nextGoodTime, slots, decide,
+         indiaClock, fromNow, sayWhen, waits, EVERY, indiaMidnight, groupOf } from './lib/timing.mjs';
 import { entryFor, takenTimes, turnsFor, indexOf, isStale, next, claim, settled, alreadyPosted, lastDue } from './lib/held.mjs';
 import { nextTick, awake as isAwake, plan as clockPlan, TICK_MINUTES } from './lib/clock.mjs';
 import { sleepUntil } from './lib/wait.mjs';
@@ -4990,9 +4990,8 @@ await (async () => {
       smallName('a/b/moving-cover.jpg') === 'a/b/moving-cover-small.jpg' && smallCanvas().includes(`c.width = ${CARD_SMALL}`)
       && smallCover('/nowhere', 'none.jpg') === '' && smallCover('/nowhere', '') === '');
     const page = readFileSync(join(TEST_ROOT, 'index.html'), 'utf8');
-    ok('what goes out is shown day by day, and no story out or approved already is proposed, from whatever list; nothing posts them all at once',
-      /const spoken = new Set\(\[\.\.\.outToday\.map\(r => r\.title\), \.\.\.waitingAll\.map\(w => w\.label\)\]/.test(page) && page.includes('!spoken.has(plainName(x.story))')
-      && page.includes('B.dayPlan(') && page.includes('six-out') && !/Post all \$\{/.test(page));
+    ok('what is going out is shown, and what is out today; the app plans no day, keeps no place, and the one later time it offers is seven in India, for a Reel',
+      page.includes('B.dayPlan(') && page.includes('six-out') && !/T\.propose|T\.places/.test(page) && (page.match(/' evening'/g) || []).length === 3);
     ok('the list draws the small copy where a post has one, and the card itself where it has not',
       page.includes('esc(post.small || slides[0])') && /cover: p\.small \|\| p\.cover \|\| ''/.test(readFileSync(join(TEST_ROOT, 'automation/lib/board.mjs'), 'utf8')) && page.includes("esc(c.small || c.cover || '')"));
     const from = page.slice(page.indexOf('async function loadToday('), page.indexOf("document.getElementById('refreshTop');"));
@@ -5331,52 +5330,36 @@ ok('a posted story is recorded with what the app needs to show it', (() => {
     nextGoodTime(at('2026-12-04T20:06:00Z')).toISOString() === '2026-12-04T20:06:00.000Z'
     && nextGoodTime(at('2026-12-05T17:30:00Z')).toISOString() === '2026-12-05T17:30:00.000Z');
   const clocks = (n, now, opts = {}) => slots(n, { now: at(now), ...opts }).map(indiaClock).join(', ');
-  ok('a quarter of an hour between posts',
-    GAP_MINUTES === 15 && MIN_GAP_MINUTES === 15);
-  ok('three approved in the night: the first at once, the others a quarter of an hour apart',
-    clocks(3, '2026-12-04T20:06:00Z') === '1:36 am, 1:51 am, 2:06 am');
-  ok('a time already given out is kept a quarter of an hour clear of, and so is a post just gone out',
-    clocks(1, '2026-12-05T01:30:00Z', { taken: ['2026-12-05T01:30:00Z'] }) === '7:15 am'
-    && clocks(2, '2026-12-05T02:40:00Z', { taken: ['2026-12-05T02:35:00Z'] }) === '8:20 am, 8:35 am');
+  ok('five minutes between posts',
+    GAP_MINUTES === 5 && MIN_GAP_MINUTES === 5);
+  ok('three approved in the night: the first at once, the others five minutes apart',
+    clocks(3, '2026-12-04T20:06:00Z') === '1:36 am, 1:41 am, 1:46 am');
+  ok('a time already given out is kept five minutes clear of, and so is a post just gone out',
+    clocks(1, '2026-12-05T01:30:00Z', { taken: ['2026-12-05T01:30:00Z'] }) === '7:05 am'
+    && clocks(2, '2026-12-05T02:40:00Z', { taken: ['2026-12-05T02:38:00Z'] }) === '8:13 am, 8:18 am');
   const morning = slots(10, { now: at('2026-12-05T01:15:00Z') }).map(d => d.toISOString());
-  ok('and nothing is ever given a time within fifteen minutes of another',
+  ok('and nothing is ever given a time within five minutes of another',
     (() => { const second = slots(5, { now: at('2026-12-05T03:35:00Z'), taken: morning }).map(d => d.toISOString());
       const third = slots(4, { now: at('2026-12-05T03:40:00Z'), taken: [...morning, ...second] }).map(d => d.toISOString());
       const all = [...morning, ...second, ...third].map(Date.parse).sort((x, y) => x - y);
-      return all.slice(1).every((x, i) => (x - all[i]) / 60000 >= 15); })());
+      return all.slice(1).every((x, i) => (x - all[i]) / 60000 >= 5); })());
   ok('no two times in one sitting are the same',
     new Set(slots(9, { now: at('2026-12-04T20:06:00Z') }).map(Number)).size === 9);
-  /* SIX A DAY (the owner, 2026-12-22: "yes switch to six posts a day"), after 53 posts on one day. */
-  const due = (n, now, taken = []) => decide([...'abcdefghij'].slice(0, n), { now: at(now), taken }).map(x => indiaClock(x.due)).join(', ');
-  ok('an approval takes the next free of six places in India’s day, and the seventh is the next day’s',
-    SIX.map(s => indiaClock(indiaMidnight(at('2026-12-05T06:00:00Z')).getTime() + s.at * 60000)).join() === '8:00 am,11:00 am,1:00 pm,5:00 pm,7:00 pm,9:30 pm'
-    && due(7, '2026-12-04T20:06:00Z') === '8:00 am, 11:00 am, 1:00 pm, 5:00 pm, 7:00 pm, 9:30 pm, 8:00 am'
-    && decide([...'abcdefg'], { now: at('2026-12-04T20:06:00Z') })[6].due === '2026-12-06T02:30:00.000Z' && EVERY === 'six a day' && /9:30 pm/.test(HOURS));
-  ok('what is out or lined up already has used one of the six, at its own time or not',
-    due(4, '2026-12-23T10:50:00Z', ['2026-12-23T07:43:00Z', '2026-12-23T09:56:00Z']) === '5:00 pm, 7:00 pm, 9:30 pm, 8:00 am'
-    && due(3, '2026-12-23T10:50:00Z', ['2026-12-23T03:00:00Z', '2026-12-23T04:00:00Z', '2026-12-23T05:00:00Z', '2026-12-23T06:00:00Z', '2026-12-23T07:00:00Z']) === '5:00 pm, 8:00 am, 11:00 am'
-    && due(1, '2026-12-23T10:50:00Z', ['2026-12-23T11:30:00Z']) === '7:00 pm');
-  ok('what went out before the six began does not use up that day’s places',
-    due(3, '2026-12-22T10:50:00Z', ['2026-12-22T07:43:00Z', '2026-12-22T09:56:00Z', '2026-12-22T01:00:00Z', '2026-12-22T00:10:00Z', '2026-12-22T00:20:00Z', '2026-12-22T00:30:00Z']) === '5:00 pm, 7:00 pm, 9:30 pm');
-  ok('a place missed by less than an hour is still open, and goes out at once',
-    (() => { const x = decide(['a', 'b'], { now: at('2026-12-23T11:45:00Z') }); return !x[0].held && x[0].due === '2026-12-23T11:45:00.000Z' && x[1].due === '2026-12-23T13:30:00.000Z'; })()
-    && due(1, '2026-12-23T12:35:00Z') === '7:00 pm');
-  ok('no day is ever given more than six, however many are approved, one batch after another',
-    (() => { let taken = []; for (const n of [4, 5, 7]) taken = [...taken, ...decide([...'abcdefghij'].slice(0, n), { now: at('2026-12-23T01:00:00Z'), taken }).map(x => x.due)];
-      const by = {}; for (const x of taken) by[+indiaMidnight(x)] = (by[+indiaMidnight(x)] || 0) + 1;
-      return taken.length === 16 && new Set(taken).size === 16 && Object.values(by).join() === '6,6,4'; })());
-  const item = (id, group, form, rank, story = id) => ({ id, group, form, rank, story });
-  ok('for each place the app proposes the kind it is for: three of India, two of the world, one other, the 5 Ws in the evening, no story twice',
-    (() => { const items = [item('i1', 'india', 'reel', 0), item('i2', 'india', 'reel', 10), item('i3', 'india', 'cards', 20), item('i1c', 'india', 'cards', 0, 'i1'), item('w1', 'world', 'reel', 10),
-        item('w5', 'world', 'five', 20), item('s1', 'other', 'reel', 20), item('i4', 'india', 'reel', 20)];
-      const got = propose(dayPlaces(at('2026-12-22T01:00:00Z'), { now: at('2026-12-22T01:00:00Z') }), items).map(x => x.item.id);
-      return got.join() === 'i1,w1,i3,s1,w5,i2'; })(),
-    propose(dayPlaces(at('2026-12-22T01:00:00Z'), { now: at('2026-12-22T01:00:00Z') }), [item('i1', 'india', 'reel', 0), item('w5', 'world', 'five', 20)]).map(x => x.item.id).join());
-  ok('with two of India’s out already the next proposed are the world’s, and a place is left empty rather than a post repeated',
-    (() => { const open = places(3, { now: at('2026-12-22T10:50:00Z') });
-      const items = [item('i1', 'india', 'reel', 0), item('w1', 'world', 'cards', 20), item('i2', 'india', 'reel', 0)];
-      return propose(open, items, { done: ['india', 'india', 'india'] })[0].item.id === 'w1' && propose(open, [items[0]]).length === 1 && propose(open, []).length === 0; })()
-    && groupOf('sports') === 'other' && Object.values(SHARE).reduce((x, y) => x + y) === SIX.length);
+  /* No number a day (the owner, 2026-12-23, of Tuesday's news lined up for Friday: "whatever comes today we post today …
+     there is no number to the post, send it as soon as it is ready, always"). Six a day stood here for a day and a half. */
+  const due = (n, now, taken = []) => decide([...'abcdefghijklmnopqrst'].slice(0, n), { now: at(now), taken });
+  ok('an approval goes out at once, whatever the hour in India and however many went out before it',
+    ['2026-12-23T00:10:00Z', '2026-12-23T11:45:00Z', '2026-12-23T18:29:00Z', '2026-12-23T20:06:00Z'].every(now => {
+      const taken = Array.from({ length: 30 }, (_, i) => new Date(Date.parse(now) - (i + 1) * 20 * 60000).toISOString());
+      const [x] = due(1, now, taken); return !x.held && Date.parse(x.due) === Date.parse(now); }) && EVERY === 'as soon as it is approved');
+  ok('twenty approved together are all out within two hours, five minutes apart, and none is put off to another day',
+    (() => { const x = due(20, '2026-12-23T11:45:00Z').map(p => Date.parse(p.due)); return x[0] === Date.parse('2026-12-23T11:45:00Z') && x.slice(1).every((t, i) => t - x[i] === 5 * 60000) && x[19] - x[0] < 2 * 3600000; })());
+  ok('what is lined up for another day never holds a new one back',
+    (() => { const [x] = due(1, '2026-12-23T11:45:00Z', ['2026-12-24T02:30:00Z', '2026-12-25T02:30:00Z', '2026-12-26T02:30:00Z']); return !x.held; })());
+  ok('one approved just after another waits only what is left of its five minutes',
+    (() => { const [x] = due(1, '2026-12-23T11:45:00Z', ['2026-12-23T11:43:00Z']); return x.held && x.due === '2026-12-23T11:48:00.000Z'; })());
+  ok('and there is no number a day, and no places, left in the rules', (() => { const t = readFileSync(join(TEST_ROOT, 'automation/lib/timing.mjs'), 'utf8');
+    return !/export const (?:SIX|SHARE|HOURS)\b|export function (?:places|dayPlaces|propose)\b/.test(t) && groupOf('sports') === 'other' && groupOf('india') === 'india'; })());
   ok('`now` posts this minute whatever the hour',
     decide(['a', 'b'], { now: at('2026-12-04T20:06:00Z'), rightNow: true })
       .every(x => !x.held && x.due === '2026-12-04T20:06:00.000Z'));
@@ -6107,7 +6090,7 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
   ok('it says less, and says where the rest is',
     /too long to print in full here/.test(issue.body) && /\/approve india-70/.test(issue.body)
     && /india-70 card 1/.test(issue.body) && !/india-70 card 2/.test(issue.body));
-  ok('and it says the pace the channel posts at', /six a day/.test(issue.body));
+  ok('and it says a post goes out as soon as it is approved', /as soon as it is approved/.test(issue.body) && !/a day\*\*/.test(issue.body));
 }
 
 
@@ -11335,8 +11318,8 @@ ok('and the word above the headline follows the desk',
   const nowWins = T.decide(['a'], { now: at('2026-12-21T22:50:00Z'), evening: true, rightNow: true });
   const ed = { id: 'x', kind: 'breaking', sections: [{ id: 'india', posts: [{ id: 'india-1', kind: 'video', files: ['v.mp4'] }] }] };
   const p = P.plan(ed, '/approve india-1 evening');
-  ok('`evening` holds a post for seven in India, the next ones a quarter hour apart; inside the evening it goes at once, and `now` wins',
-    early[0].due === '2026-12-22T13:30:00.000Z' && early[0].held && Date.parse(early[1].due) - Date.parse(early[0].due) >= 15 * 60000
+  ok('`evening` holds a post for seven in India, the next ones five minutes apart; inside the evening it goes at once, and `now` wins',
+    early[0].due === '2026-12-22T13:30:00.000Z' && early[0].held && Date.parse(early[1].due) - Date.parse(early[0].due) >= 5 * 60000
     && during[0].held === false && late[0].due === '2026-12-23T13:30:00.000Z'
     && nowWins[0].held === false && p.evening === true && !p.error && p.posts.map(x => x.id).join() === 'india-1',
     JSON.stringify({ early, during, late, p: p.error }));
@@ -11588,12 +11571,24 @@ ok('and the word above the headline follows the desk',
   ok('a time always has its day: today, tomorrow, then the day by name, by India\'s calendar',
     [B.dayWords('2026-12-23T02:30:00Z', now), B.dayWords('2026-12-24T02:30:00Z', now), B.dayWords('2026-12-25T02:30:00Z', now), B.dayWords('2026-12-23T19:00:00Z', now)].join('|') === 'Today|Tomorrow|Fri 25 Dec|Tomorrow',
     [B.dayWords('2026-12-25T02:30:00Z', now), B.dayWords('2026-12-23T19:00:00Z', now)].join('|'));
-  const days = B.dayPlan({ waiting: w, ledger, T, now });
-  ok('the days are laid out: today\'s free places, what is out, and the days after with what goes out in them',
-    days[0].name === 'Today' && days[0].out.length === 1 && days[0].rows.filter(x => x.state === 'free').length === 6 && days[1].key === '2026-12-25' && days[1].rows.some(x => x.state === 'waiting' && x.id === 'world-2-moving'), JSON.stringify(days.map(d => [d.key, d.out.length, d.rows.map(x => x.state)])));
-  const taken = H.takenTimes(H.takeBack(held, ED, 'world-4', now).concat([]), ledger, { now, since: T.indiaMidnight(now) });
-  ok('a place kept for a post already out, or withdrawn, is given to the next one approved; and a post of the small hours uses up none of the day\'s six',
-    T.places(6, { now, taken }).map(p => p.due.slice(0, 16)).join() === '2026-12-23T02:30,2026-12-23T05:30,2026-12-23T07:30,2026-12-23T11:30,2026-12-23T13:30,2026-12-23T16:00', JSON.stringify(taken));
+  const days = B.dayPlan({ waiting: w, ledger, now });
+  ok('what is going out is laid out by its day, with what is out today, and no place is held open for anything',
+    days[0].name === 'Today' && days[0].out.length === 1 && days.every(d => d.rows.every(x => x.state === 'waiting')) && days[1].key === '2026-12-25' && days[1].rows.some(x => x.state === 'waiting' && x.id === 'world-2-moving'), JSON.stringify(days.map(d => [d.key, d.out.length, d.rows.map(x => x.state)])));
+  /* Lined up for Thursday to Saturday, and brought forward to the evening they were asked about. */
+  const line = [{ run: '1', edition: ED, posts: [{ id: 'a', due: '2026-12-24T02:30:00Z' }, { id: 'b', due: '2026-12-24T05:30:00Z' }, { id: 'gone', due: '2026-12-24T06:30:00Z', state: 'withdrawn' }] },
+    { run: '2', edition: ED, posts: [{ id: 'c', due: '2026-12-25T02:30:00Z' }] }, { run: '3', edition: ED, posts: [{ id: 'd', due: '2026-12-26T02:30:00Z' }] }, { run: '4', edition: ED, posts: [{ id: 'e', due: '2026-12-23T13:00:00Z' }] }];
+  const fwd = H.bringForward(line, { 1: '2026-12-23T13:14:00Z', 2: '2026-12-23T13:15:00Z', 4: '2026-12-23T15:00:00Z' }, []), dueNow = id => fwd.flatMap(e => e.posts).find(p => p.id === id)?.due;
+  ok('what is lined up can be brought forward to when its run next looks, five minutes apart, never made later, and what was taken back stays so',
+    dueNow('a') === '2026-12-23T13:14:00.000Z' && dueNow('b') === '2026-12-23T13:19:00.000Z' && dueNow('c') === '2026-12-23T13:24:00.000Z' && dueNow('gone') === '2026-12-24T06:30:00Z' && !dueNow('d') && !dueNow('e') && fwd.length === 2, JSON.stringify(fwd));
+  const one = H.bringForward(line, { 1: '2026-12-23T13:14:00Z', '1/b': '2026-12-23T13:30:00Z' }, []).flatMap(e => e.posts);
+  ok('and one post of an approval can be given a time of its own', one.find(p => p.id === 'a').due === '2026-12-23T13:14:00.000Z' && one.find(p => p.id === 'b').due === '2026-12-23T13:30:00.000Z');
+  /* "try to post at least 2 or 3 reels everyday at 7 pm" (the owner, 2026-12-23). */
+  const noon = Date.parse('2026-12-23T08:00:00Z'), reelAt = (id, due) => ({ kind: 'reel', id, due });
+  const s7 = B.seven({ waiting: [reelAt('a-1-moving', '2026-12-23T13:30:00Z'), reelAt('a-2-moving', '2026-12-23T13:35:00Z'), { kind: 'cards', due: '2026-12-23T13:40:00Z' }, reelAt('a-3-moving', '2026-12-23T15:00:00Z')], ledger: [], ready: [], now: noon });
+  ok('the Reels set for seven in India are counted, cards and other hours are not, and fewer than two is owed until seven',
+    s7.set === 2 && s7.at === '2026-12-23T13:30:00.000Z' && !B.owedForSeven(s7, { now: noon }) && /1 set and 0 ready/.test(B.owedForSeven({ ...s7, set: 1 }, { now: noon }) || '')
+      && !B.owedForSeven({ ...s7, set: 1, ready: 1 }, { now: noon }) && !B.owedForSeven({ ...s7, set: 0 }, { now: Date.parse('2026-12-23T14:00:00Z') })
+      && T.beforeSeven(noon) && !T.beforeSeven(Date.parse('2026-12-23T13:31:00Z')) && T.AT_SEVEN.least === 2);
   const back = H.takeBack(held, ED, 'world-2', now);
   ok('a story withdrawn takes its Reel out of the line with it, wherever it is lined up, and no other story\'s',
     back.length === 1 && back[0].posts[0].state === 'withdrawn' && !back[0].posts[1].state && H.takeBack(held, 'another', 'world-2').length === 0
