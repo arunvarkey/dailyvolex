@@ -5898,7 +5898,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-23T16:55:33.115Z",
+            "at": "2026-12-23T17:20:38.550Z",
             "made": "world-7-moving"
           },
           "pictureHold": [
@@ -6166,7 +6166,8 @@
             "92fc3cb130b0f9b8",
             "91911938f9b89731",
             "30347a6454dd73b2"
-          ]
+          ],
+          "movingTried": "2026-12-23T17:20:38.550Z"
         },
         {
           "headline": "Trump to sign first farm bill since 2018 at Mar-a-Lago",
@@ -7321,11 +7322,11 @@
           "caption": "data/editions/2026-12-23-evening/caption-world-7-moving.txt",
           "alts": "",
           "coverKey": "1|Finland shoots down a suspected drone",
-          "drawn": "2026-12-23T16:55:33.115Z",
+          "drawn": "2026-12-23T17:20:38.550Z",
           "seconds": 39,
           "checked": null,
           "motion": {
-            "made": "2026-12-23T16:55:33.115Z",
+            "made": "2026-12-23T17:20:38.550Z",
             "script": "A Finnish fighter jet has shot down a suspected drone that the air force says flew in from Russia, but who sent it is not known.",
             "headline": "Finland shoots down a suspected drone that flew in from Russia",
             "figures": [],
@@ -7351,9 +7352,55 @@
             },
             "hook": "Finland had not done this since the Second World War.",
             "heard": 0.9818181818181818,
-            "look": "top",
+            "look": "frame",
             "mood": "conflict",
             "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                2
+              ],
+              [
+                3.2,
+                0
+              ],
+              [
+                5.8,
+                6
+              ],
+              [
+                9.2,
+                1
+              ],
+              [
+                11.8,
+                3
+              ],
+              [
+                14.6,
+                4
+              ],
+              [
+                17.8,
+                5
+              ],
+              [
+                19.8,
+                7
+              ],
+              [
+                24.6,
+                2
+              ],
+              [
+                28.9,
+                8
+              ],
+              [
+                33.1,
+                0
+              ]
+            ],
             "narration": "Finland had not done this since the Second World War. On Wednesday its fighter jets shot something out of its sky, a drone or perhaps a missile, and the air force says it had flown in from Russia. The jets followed it for a long time, and waited until it was over a forest where few people live, so nobody below would be hurt. But nobody has said who sent it, Russia or Ukraine, or whether it was carrying explosives, and the wreck is still being searched for. Finland joined Nato in 2023 and shares 1,340 kilometres of border with Russia, so what came down matters far beyond that forest.",
             "scenes": [
               {
@@ -7411,12 +7458,6 @@
                 "middle": "510521b2338f4383"
               },
               {
-                "url": "https://cdn3.wionews.com/prod/wion/images/2026/20260409/image-1775727531651.jpg?imwidth=1200&imheight=900",
-                "pageUrl": "https://www.wionews.com/world/finland-shoots-down-suspected-drone-after-airspace-intrusion-origin-remains-unknown-1798028881608",
-                "look": "f3b7e7efef676763",
-                "middle": "693367e74fc7e7c3"
-              },
-              {
                 "url": "https://cdn-attachments.timesofmalta.com/aebcf973530290e5e0252ab8e98235396577bb8d-1798039049-1cd782d5-1200x630.jpg",
                 "pageUrl": "https://timesofmalta.com/article/finland-air-force-shoots-unmanned-object-crossed-russia.1139008",
                 "look": "0505072f2e221234",
@@ -7445,7 +7486,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 2
+            "tries": 3
           }
         },
         {
@@ -10328,6 +10369,6 @@
     "13 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T16:05:25.636Z",
-  "revisedAt": "2026-12-23T17:11:34.828Z",
+  "revisedAt": "2026-12-23T17:20:38.550Z",
   "checkedAt": "2026-12-23T16:05:25.636Z"
 }
