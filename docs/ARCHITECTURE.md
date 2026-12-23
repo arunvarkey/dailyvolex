@@ -3454,6 +3454,9 @@ is built, tested when it is, and written up here when it lands.
     story out of the line, and what goes out before 6 am in India uses up
     none of that day's six (`DAY_OPENS`). Before an app change is sent, every
     page is photographed at phone size with the real lists, and looked at.
+    And `test-app.mjs` is run after `test-clip.mjs`, as the builder runs them:
+    only there is there a Reel made from a link, which the new plan had
+    proposed for a place in the day (it goes out when the owner says).
 
 ## What still grows
 

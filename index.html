@@ -1829,7 +1829,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-23-c'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-23-d'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -7057,7 +7057,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
           <p>${x.breaking ? '<b class="is-breaking">Breaking</b> · ' : x.kind === 'five' ? '<b>The 5 Ws</b> · ' : ''}${esc(String(x.head).slice(0, 90))}${x.seconds ? ` · ${esc(String(x.seconds))}s` : ''}</p>
           <a class="today-btn today-approve"${mark} target="_blank" rel="noopener" href="${askFor(x.edition, x.id + ' now')}">Post it now</a>
           ${x.breaking ? `<a class="today-btn ghost" target="_blank" rel="noopener" href="${askFor(x.edition, x.id + ' evening')}">Post at 7 pm India</a>`
-            : nextFree && nextFree.held ? `<a class="today-btn ghost"${mark} target="_blank" rel="noopener" href="${askFor(x.edition, x.id)}">Post ${esc(whenShort(nextFree.first.due).replace(/^today /, 'at '))} India</a>` : ''}
+            : x.kind !== 'clip' && nextFree && nextFree.held ? `<a class="today-btn ghost"${mark} target="_blank" rel="noopener" href="${askFor(x.edition, x.id)}">Post ${esc(whenShort(nextFree.first.due).replace(/^today /, 'at '))} India</a>` : ''}
         </div>`;
   };
   document.querySelector('.mob-tab[data-panel="reels"]')?.classList.toggle('has-new', readyReels.length > 0);
@@ -7083,13 +7083,14 @@ async function loadToday({ quiet = false, saved = false } = {}) {
     const spoken = new Set([...outToday.map(r => r.title), ...waitingAll.map(w => w.label)].map(plainName));
     const tier = x => ({ lead: 0, significant: 1 }[((posts.find(p => p.id === x.of) || {}).stories || [{}])[0].tier] ?? 2) * 10;
     // One command names one list, so what is proposed together is of this one; a breaking Reel is above, to go out at once.
-    const items = readyReels.filter(x => x.edition === data.id && !skip.has(x.id) && !spoken.has(plainName(x.story)))
+    // …and never one made from a link: that goes out the minute the owner says so, not at a place in the day.
+    const items = readyReels.filter(x => x.kind !== 'clip' && x.edition === data.id && !skip.has(x.id) && !spoken.has(plainName(x.story)))
       .map(x => ({ id: x.id, story: x.story, group: groupOf(x.section), form: x.kind === 'five' ? 'five' : 'reel', rank: tier(x), x }));
     const plan = open.length ? T.propose(open, items, { done: days[0].rows.filter(r => r.state === 'waiting').concat(days[0].out).map(r => groupOf(r.section)) }) : [];
     const put = new Map(plan.map(p => [p.place.due, p.item])), ids = plan.map(p => p.item.id);
     const small = r => { const p = r.edition === data.id && posts.find(p => p.id === r.id || (p.clips || []).some(c => c.id === r.id)); const c = p && (p.clips || []).find(c => c.id === r.id);
       return r.cover || (c && (c.small || c.cover)) || (p && p.small) || B.coverOf(r.edition, r.id); };
-    const form = r => (r.kind === 'five' ? 'The 5 Ws' : r.kind === 'reel' ? 'Reel' : 'Cards');
+    const form = r => (r.kind === 'five' ? 'The 5 Ws' : r.kind === 'cards' ? 'Cards' : 'Reel');
     const clock = iso => `<b class="six-when">${esc(inIndia(iso))}${abroad ? `<i>${esc(dvPlain(here(iso)))} ${dvZone}</i>` : ''}</b>`;
     const pic = src => `<img src="${esc(src)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
     const row = r => {
