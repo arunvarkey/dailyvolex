@@ -151,6 +151,8 @@ export function fileByAddress(url, published, { days = 7 } = {}) {
   // and Business Standard's "/2026-09/11/"
   const m = path.match(/\/(20\d\d)\/(0[1-9]|1[0-2])(?:\/(0[1-9]|[12]\d|3[01]))?\//) || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\//)
     || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[01])\//)
+    // and WION's, one word: "/2026/20260409/", a missile of April under Finland's drone (2026-12-23)
+    || path.match(/\/(20\d\d)(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\//)
     // and The Hindu's file name, the moment it was taken: "/2026-06-09T050542Z"
     || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T\d{4,6}Z?(?:[/._-]|$)/);
   const at = typeof published === 'number' ? published : Date.parse(published || '');

@@ -11032,6 +11032,9 @@ ok('and the word above the headline follows the desk',
       JSON.stringify(got.map(g => g.title)) === '["Shubman Gill","Supreme Court of India"]' && got.length <= FP.MOST_FILE
       && got[0].role === 'Indian cricketer' && got[1].role === ''
       && /prop=pageimages%7Cpageprops%7Cdescription/.test(FP.wikiQuery(['A'])), JSON.stringify(got.map(g => g.title)));
+    ok('a date written as one word in an address is read: a missile of April is not December\'s news', await (async () => {
+      const { fileByAddress } = await import('./lib/newspics.mjs'), on = '2026-12-23T12:00:00Z';
+      return fileByAddress('https://cdn3.wionews.com/prod/wion/images/2026/20260409/image-1775727531651.jpg', on) && !fileByAddress('https://cdn3.wionews.com/prod/wion/images/2026/20261223/image-1.jpg', on); })());
     ok('a website\'s own mark on a plain ground is no picture, by how flat it is and by its address; a pale sky with a jet in it is', await (async () => {
       const AI = await import('./lib/articleimage.mjs'), n = 160 * 120, mark = new Uint8Array(n).fill(40), sky = new Uint8Array(n);
       for (let i = 0; i < n; i++) { if (i % 160 > 70 && i % 160 < 84 && i > 7000 && i < 12000) mark[i] = 255; sky[i] = i % 160 > 40 && i % 160 < 90 && i > 6000 && i < 11000 ? 90 : 205 + Math.round(i / n * 24); }
