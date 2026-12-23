@@ -3638,7 +3638,7 @@
           "coverKey": "1|One protest over wages, 11 cases",
           "drawn": "2026-12-23T15:45:25.030Z",
           "seconds": 41,
-          "checked": null,
+          "checked": "2026-12-23T15:46:36.537Z",
           "motion": {
             "made": "2026-12-23T15:45:25.030Z",
             "script": "The Allahabad High Court has given bail to journalist Satyam Verma, activist Akriti Chaudhary and five others, the last ones accused in the Noida workers' protest cases.",
@@ -3725,7 +3725,43 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 2
+            "tries": 2,
+            "whole": true
+          },
+          "against": {
+            "better": [
+              "Shorter",
+              "Sharper pictures",
+              "A steadier speaking pace",
+              "Told as a story, one thing running into the next",
+              "Plainer words",
+              "Numbers right from the moment they show",
+              "Drawings that come in as they are said",
+              "A line that shows how little is left",
+              "Drawings that move",
+              "A last page that says what happened"
+            ],
+            "best": [
+              "A quicker opening line",
+              "More pictures",
+              "Bigger pictures",
+              "Bigger words",
+              "A clearer voice",
+              "Fewer words on the cover",
+              "A better ending",
+              "Nothing too long for one breath",
+              "An opening line that is not the headline again",
+              "Nothing said twice",
+              "An opening that fills the screen",
+              "No empty moment after the opening line",
+              "Numbers that stand out",
+              "The person stays in the picture",
+              "A whole story: what is new, and why it matters"
+            ],
+            "behind": [
+              "Quicker cuts",
+              "No shot seen twice"
+            ]
           }
         }
       ]
@@ -7808,7 +7844,14 @@
           "filesAlso": [
             "Magnus Carlsen"
           ],
-          "openWith": "Gukesh_in_2025"
+          "openWith": "Gukesh_in_2025",
+          "pictureAt": [
+            {
+              "match": "Magnus_Carlsen",
+              "say": 4,
+              "word": "Carlsen"
+            }
+          ]
         },
         {
           "headline": "Japan’s Akira Santillan given record seven-year tennis doping ban",

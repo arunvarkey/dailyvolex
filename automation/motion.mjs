@@ -50,7 +50,7 @@ import { candidates, stale, bareOf, spec as specOf, movingIdOf, isMoving, script
   distinctPictures, samePhoto, passedOver, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, splitOf, isSplit } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
-import { titlesFor, wikiQuery, filePictures, galleryQuery, galleryPick } from './lib/filepics.mjs';
+import { MOST_FILE, titlesFor, wikiQuery, filePictures, galleryQuery, galleryPick } from './lib/filepics.mjs';
 import { BOT_AGENT } from './lib/agent.mjs';
 import { score, wav } from './lib/score.mjs';
 import { imagesFromArticle, isFurniture, biggerVariants } from './lib/articleimage.mjs';
@@ -507,7 +507,8 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     if (r.ok) answer = await r.json(); else say(`  file pictures: Wikipedia answered ${r.status}`);
   } catch (e) { say(`  file pictures: Wikipedia did not answer (${e.message})`); }
   const why = [], gallery = [];
-  const files = filePictures(asked, answer, { why, gallery });
+  // Somebody asked for by name is over and above the three: a city and two champions had left no room for Carlsen (2026-12-23).
+  const files = filePictures(asked, answer, { why, gallery, most: MOST_FILE + (story.filesAlso || []).length });
   why.forEach(w => say(`  file picture, none for ${w}`));
   for (const g of gallery) {
     try {

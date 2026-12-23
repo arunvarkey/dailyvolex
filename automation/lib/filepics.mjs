@@ -94,7 +94,7 @@ const WHERE = /\b(?:city|town|village|country|district|river|island|region|capit
    photograph, and that photograph is big enough to fill the frame. Returns [{title, name, url, file, width}]. */
 const ACCUSES = /\b(?:criminal|terrorist|gangster|mobster|crime|drug|fugitive|convict(?:ed)?|murder(?:er)?|killer|rapist|offender|fraudster|smuggler|militant|extremist|warlord|dictator)/i;
 export const LEAST_FILE = 400;     // a portrait is shown framed, not stretched (motion-frame.html), so smaller will do
-export function filePictures(asked, answer, { least = LEAST_FILE, why = null, gallery = null } = {}) {
+export function filePictures(asked, answer, { least = LEAST_FILE, most = MOST_FILE, why = null, gallery = null } = {}) {
   const pages = answer?.query?.pages || [];
   const redirect = new Map((answer?.query?.redirects || []).map(r => [r.from, r.to]));
   const normal = new Map((answer?.query?.normalized || []).map(r => [r.from, r.to]));
@@ -132,7 +132,7 @@ export function filePictures(asked, answer, { least = LEAST_FILE, why = null, ga
     const role = isPlace ? placeLine(p.description)
       : person && !ACCUSES.test(p.description) ? String(p.description).replace(/\s*\((?:born|b\.)[^)]*\)\s*$/i, '').trim() : '';
     out.push({ title: t, name: a.name, url: thumb.source, file: name, width: thumb.width, height: thumb.height, role: role.length <= 60 ? role : '', ...(isPlace ? { place: true } : {}), ...(person ? { person: true } : {}) });
-    if (out.length >= MOST_FILE) break;
+    if (out.length >= most) break;
   }
   return out;
 }

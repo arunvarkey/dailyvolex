@@ -11032,6 +11032,11 @@ ok('and the word above the headline follows the desk',
       JSON.stringify(got.map(g => g.title)) === '["Shubman Gill","Supreme Court of India"]' && got.length <= FP.MOST_FILE
       && got[0].role === 'Indian cricketer' && got[1].role === ''
       && /prop=pageimages%7Cpageprops%7Cdescription/.test(FP.wikiQuery(['A'])), JSON.stringify(got.map(g => g.title)));
+    ok('a portrait asked for by name has room beyond the three', (() => {
+      const four = ['A One', 'B Two', 'C Three', 'D Four'].map(t => ({ title: t, name: t }));
+      const back = { query: { pages: four.map((x, i) => ({ title: x.title, description: 'Chess player', pageimage: `${i}.jpg`, thumbnail: { source: `https://upload.wikimedia.org/a/${i}.jpg`, width: 1200, height: 1600 } })) } };
+      return FP.filePictures(four, back).length === FP.MOST_FILE && FP.filePictures(four, back, { most: FP.MOST_FILE + 1 }).length === 4
+        && /most: MOST_FILE \+ \(story\.filesAlso \|\| \[\]\)\.length/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')); })());
     const parts = ['Japan approved a five-year plan with 66.3 trillion yen in military spending, a 54% rise.', 'Japan overhauled its national security strategy on Friday, the government announced.',
       'On Friday, Prime Minister Sanae Takaichi said it came from a strong sense of crisis.', 'Takaichi told reporters Japan had not changed its basic stance on the three principles.']
       .map(t => ({ text: t, seconds: t.split(' ').length / 2.6 }));
