@@ -6300,7 +6300,11 @@
               "match": "0cc33570-97e4-4694",
               "at": 0.62
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-23T18:24:04.720Z",
+            "made": "world-8-moving"
+          }
         },
         {
           "headline": "Trump to sign first farm bill since 2018 at Mar-a-Lago",
@@ -7677,6 +7681,173 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-8-moving",
+          "of": "world-8",
+          "story": "Mahmood Habibi, the American missing in Kabul since 2022, is confirmed dead",
+          "files": [
+            "data/editions/2026-12-23-evening/world/8/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-23-evening/world/8/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23-evening/world/8/moving-cover.jpg",
+          "small": "data/editions/2026-12-23-evening/world/8/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23-evening/caption-world-8-moving.txt",
+          "alts": "",
+          "coverKey": "1|Missing in Kabul for four years",
+          "drawn": "2026-12-23T18:24:04.720Z",
+          "seconds": 40,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-23T18:24:04.720Z",
+            "script": "Mahmood Habibi, an American born in Afghanistan who disappeared in Kabul in 2022, is dead, the US says after DNA tests.",
+            "headline": "Mahmood Habibi, the American missing in Kabul since 2022, is confirmed dead",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 14,
+            "asked": "[\"2024/09/Habibi.jpg\",[{\"match\":\"2025/08/10/3459795\",\"say\":4,\"word\":\"family\"}],null,[{\"match\":\"2024/09/Habibi.jpg\",\"at\":0.6},{\"match\":\"0cc33570-97e4-4694\",\"at\":0.62}]]",
+            "better": [
+              "A number is right from the moment it shows, where it counted up through wrong ones",
+              "What is drawn comes in as the voice says it: a year, a name, a place",
+              "A line by the picture fills as the story is told, so you see how little is left",
+              "A drawing moves closer while you read it, where it stood still",
+              "The last page has a bigger picture, and what happened or a question under it"
+            ],
+            "measured": {
+              "shot": 4.34,
+              "wpm": 175,
+              "sharp": 800,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "For four years, nobody would say where he was.",
+            "heard": 0.9739130434782609,
+            "look": "paper",
+            "mood": "grief",
+            "music": "news bed, sombre",
+            "shown": [
+              [
+                0,
+                1
+              ],
+              [
+                3.4,
+                0
+              ],
+              [
+                6.5,
+                3
+              ],
+              [
+                9.3,
+                0
+              ],
+              [
+                12.9,
+                1
+              ],
+              [
+                16.1,
+                3
+              ],
+              [
+                20.5,
+                4
+              ],
+              [
+                23.6,
+                5
+              ],
+              [
+                27.4,
+                0
+              ],
+              [
+                30.8,
+                1
+              ],
+              [
+                32.8,
+                2
+              ],
+              [
+                35.8,
+                3
+              ]
+            ],
+            "narration": "For four years, nobody would say where he was. Now the US has confirmed that Mahmood Habibi, an American born in Afghanistan, is dead, from DNA samples that the Taliban handed over. He had once run civil aviation in Afghanistan, and he was working for a telecoms company when he was taken from his car near his home in Kabul in 2022. But the Taliban always denied holding him or knowing where he was, while the US says it was the Taliban who detained him. How he died has not been said, and his family will not rest until his remains are handed over for an Islamic burial.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "Kabul",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "af",
+                    "label": "Afghanistan"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "denied",
+                "kind": "list",
+                "title": "Who held him? Two answers",
+                "items": [
+                  {
+                    "label": "Taliban say: it was not us",
+                    "icon": "ban"
+                  },
+                  {
+                    "label": "US says: it was the Taliban",
+                    "icon": "flag"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://gdb.rferl.org/0cc33570-97e4-4694-9592-08dd5c87a9a5_cx0_cy4_cw0_w1200_h630.jpg",
+                "pageUrl": "https://www.rferl.org/a/afghanistan-american-detained-family-search-taliban/33729615.html",
+                "look": "175d56b6163626c6",
+                "middle": "767a332129d9d153",
+                "file": true
+              },
+              {
+                "url": "https://amu.tv/wp-content/uploads/2024/09/Habibi.jpg",
+                "pageUrl": "https://amu.tv/259425",
+                "look": "5473393d372ced4d",
+                "middle": "326a6c66f6e4cd8e",
+                "file": true
+              },
+              {
+                "url": "https://apicms.thestar.com.my/uploads/images/2025/08/10/3459795.jpg",
+                "pageUrl": "https://www.thestar.com.my/news/world/2025/08/10/how-a-cia-hit-on-al-qaeda-ensnared-a-us-citizen-in-afghanistan",
+                "look": "e3450c3416140039",
+                "middle": "e1c68e7636160135",
+                "file": true,
+                "who": "Ahmad and Mahmood Habibi",
+                "whoAt": 0.5
+              },
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/dcaf8f7f632a5369a64ba9a1758417129ad87c59f9b1d77a810654b5f936846a/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_hill_articles_341%2Fea322002865133828a6bae11f4e7f7b0",
+                "pageUrl": "https://www.yahoo.com/news/articles/opinion-cia-must-pull-weight-130000132.html",
+                "look": "93b1e9296b3bad65",
+                "middle": "3b30e86c6d2564d2",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -10538,6 +10709,6 @@
     "13 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T16:05:25.636Z",
-  "revisedAt": "2026-12-23T18:00:38.569Z",
+  "revisedAt": "2026-12-23T18:24:04.720Z",
   "checkedAt": "2026-12-23T16:05:25.636Z"
 }
