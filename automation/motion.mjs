@@ -67,6 +67,7 @@ import { groupOf } from './lib/timing.mjs';
 import { endingOf } from './caption.mjs';
 import { betterOf, measure, against, lastOut, reelOut } from './lib/better.mjs';
 import { sceneBeats } from './lib/scenes.mjs';
+import { carriedTo } from './lib/plan.mjs';
 import { toldAlready } from './lib/select.mjs';
 import { wholeOf, whyChoppy } from './lib/ours.mjs';
 import { reportFor } from './reports.mjs';
@@ -986,9 +987,24 @@ async function takeOff(now, { only = null } = {}) {
 /* Put what was made into the lists as they are NOW. Each is checked against
    its story again: still on offer, the same headline and line, none of its
    pictures passed over since, and its Reel not held or posted meanwhile. */
+/* A story carried into the next list while its Reel was being made: the Reel goes with it. On 2026-12-23 the evening
+   list took four stories at noon, and a Reel that had been twenty minutes in the making was thrown away. */
+export async function followed(m, read = id => load(ROOT, id).catch(() => null)) {
+  let { edition, of } = m;
+  for (let i = 0; i < 4; i++) {
+    // Its cards are gone from the list it left: the story is known by its headline.
+    const story = ((await read(edition))?.sections || []).flatMap(s => s.stories || []).find(st => m.story && (st.display || st.headline) === m.story && carriedTo(st.withdrawn));
+    const on = carriedTo(story?.withdrawn);
+    if (!on) break;
+    edition = on.edition; of = on.post;
+  }
+  if (edition !== m.edition) say(`  ${m.edition} ${m.of}: its story is in ${edition} now, as ${of}`);
+  return edition === m.edition ? m : { ...m, edition, of };
+}
 async function attach(now) {
   const kept = await readJson(MADE, { made: [] });
-  const made = kept.made || [];
+  const made = [];
+  for (const m of kept.made || []) made.push(await followed(m));
   // A story tried and not made, for want of pictures, is not tried again for a while (lib/motion.mjs, TRIED_HOURS).
   const triedOn = new Map();
   for (const t of kept.tried || []) {

@@ -62,6 +62,9 @@ async function carry(fromId, postId, toId, port) {
   if (film) {
     await copyFile(join(ROOT, film.files[0]), join(ROOT, dir, 'moving.mp4'));
     await copyFile(join(ROOT, film.cover), join(ROOT, dir, 'moving-cover.jpg'));
+    // Its voice too: without it a carried Reel with one picture to change was said again from the start, twenty minutes for five.
+    const voice = join(ROOT, dirname(film.files[0]), 'moving-voice.json');
+    if (existsSync(voice)) await copyFile(voice, join(ROOT, dir, 'moving-voice.json'));
     section.posts.splice(at++, 0, {
       ...film, id, of: c.post, story: carousel.story,
       files: [`${dir}/moving.mp4`], cover: `${dir}/moving-cover.jpg`, poster: `${dir}/moving-cover.jpg`,

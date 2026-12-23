@@ -11634,6 +11634,16 @@ ok('and the word above the headline follows the desk',
       && H.indexOf(back, now, ledger).held.flatMap(e => e.posts).map(p => p.id).join() === 'world-4');
 }
 
+/* A Reel twenty minutes in the making was thrown away because its story had been carried into the evening list meanwhile (2026-12-23). */
+{
+  const { followed } = await import('./motion.mjs'), { carriedTo } = await import('./lib/plan.mjs');
+  const lists = { a: { sections: [{ id: 'business', stories: [{ display: 'China fines', withdrawn: 'Carried into 2026-12-23-evening as business-1' }, { display: 'Off', withdrawn: 'talk' }] }] }, '2026-12-23-evening': { sections: [{ id: 'business', stories: [{ display: 'China fines' }] }] } };
+  const go = m => followed(m, async id => lists[id] || null), moved = await go({ edition: 'a', of: 'business-3', story: 'China fines', film: 'f' }), off = await go({ edition: 'a', of: 'business-4', story: 'Off' }), gone = await go({ edition: 'nowhere', of: 'x-1', story: 'Z' });
+  ok('a Reel goes into the list its story was carried to while it was made, under its number there; one whose story was taken off goes nowhere else',
+    moved.edition === '2026-12-23-evening' && moved.of === 'business-1' && moved.film === 'f' && off.edition === 'a' && off.of === 'business-4' && gone.edition === 'nowhere' && carriedTo('taken off by the owner') === null);
+  ok('and a Reel carried takes its voice with it, so that a new picture is five minutes and not twenty', /moving-voice\.json/.test(readFileSync(join(TEST_ROOT, 'automation/carry-reels.mjs'), 'utf8')));
+}
+
 /* The picture a Reel opens on, chosen by whoever looked (scenes.mjs --open): Clint Eastwood's opened on the woman who was once his wife, 2026-12-23. */
 {
   const MO = await import('./lib/motion.mjs'), read = f => readFileSync(join(TEST_ROOT, f), 'utf8');

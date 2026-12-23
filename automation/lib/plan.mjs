@@ -45,6 +45,9 @@ const WORDS = { ALL: 'all', REEL: 'reel', NOW: 'now', EVENING: 'evening' };
 /* A story that left a list by being carried into the next one (lib/edition.mjs, carryInto). */
 export const movedOn = why => (/^Carried into (\d{4}-\d{2}-\d{2}[\w-]*) as /.exec(String(why || '')) || [])[1] || null;
 
+/* …and where in it: { edition, post }, or null. */
+export const carriedTo = why => { const m = /^Carried into (\d{4}-\d{2}-\d{2}[\w-]*) as ([a-z]+-\d+)$/.exec(String(why || '')); return m ? { edition: m[1], post: m[2] } : null; };
+
 /* Decide what an approval comment asks for.
  *
  * Pure. `exists` is injected so the caller can check the files are really
