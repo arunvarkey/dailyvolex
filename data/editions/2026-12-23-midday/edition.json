@@ -2624,7 +2624,11 @@
               "small": "is what it lives on",
               "icon": "tree-pine"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-23T11:20:41.008Z",
+            "made": "world-4-moving"
+          }
         }
       ],
       "posts": [
@@ -2824,6 +2828,130 @@
             ],
             "ear": {
               "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
+        },
+        {
+          "kind": "video",
+          "id": "world-4-moving",
+          "of": "world-4",
+          "story": "Mistletoe has more DNA than anything else ever fully read",
+          "files": [
+            "data/editions/2026-12-23-midday/world/4/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-23-midday/world/4/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23-midday/world/4/moving-cover.jpg",
+          "small": "data/editions/2026-12-23-midday/world/4/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23-midday/caption-world-4-moving.txt",
+          "alts": "",
+          "coverKey": "1|This plant just broke a world record",
+          "drawn": "2026-12-23T11:20:41.008Z",
+          "seconds": 41,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-23T11:20:41.008Z",
+            "script": "European mistletoe has the largest genome ever read and put in order, with 94 billion letters of DNA, taking the record from the South American lungfish.",
+            "headline": "Mistletoe has more DNA than anything else ever fully read",
+            "figures": [
+              "94"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 13,
+            "better": [
+              "The opening picture fills the whole screen, where the foot of it was black",
+              "No empty moment: the opening line stays until the next words come",
+              "Numbers stand out: half as big again as the words round them, as they are said",
+              "A picture that comes back is a new, nearer shot, not the same one again",
+              "The person in a picture stays in it while the shot moves"
+            ],
+            "measured": {
+              "shot": 4.55,
+              "wpm": 184,
+              "sharp": 930,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "The plant people kiss under has broken a world record.",
+            "heard": 0.9563108038914491,
+            "look": "top",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "narration": "The plant people kiss under has broken a world record. Mistletoe has the longest DNA of any living thing ever fully read, a chain of 94 billion letters. That is more than 30 times yours, and the DNA from a single cell, pulled straight, would stretch for 60 metres. But most of it has no use that anybody knows of, and the plant lives on about 0.05 per cent. It took the title from a fish, the South American lungfish, and scientists hope that reading it will show how mistletoe works, and whether it could be of use in medicine. A fern may have even more, but nobody has yet put its DNA in order.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "30",
+                "kind": "bars",
+                "title": "Letters of DNA, in billions",
+                "items": [
+                  {
+                    "n": 94,
+                    "label": "Mistletoe"
+                  },
+                  {
+                    "n": 91,
+                    "label": "Lungfish"
+                  },
+                  {
+                    "n": 3,
+                    "label": "You"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "0.05",
+                "kind": "number",
+                "big": "0.05%",
+                "small": "is what it lives on",
+                "icon": "tree-pine"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/7131/live/021d8bf0-f940-11f1-8195-9b194497d3ab.jpg",
+                "pageUrl": "https://www.bbc.co.uk/news/articles/c8r4gyq79eygo?at_medium=RSS&at_campaign=rss",
+                "look": "4b1a535949113a2a",
+                "middle": "8c9099ba2a747ccc"
+              },
+              {
+                "url": "https://news.exeter.ac.uk/wp-content/uploads/2026/12/Mistletoe-resized.jpg",
+                "pageUrl": "https://news.exeter.ac.uk/uncategorized/mistletoe-genome-claims-guinness-world-records-title/",
+                "look": "92dedc5cc1d99203",
+                "middle": "393c3f2e84386848"
+              },
+              {
+                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/2035/live/7be05a80-f940-11f1-a11e-7d1d67700488.jpg",
+                "pageUrl": "https://www.bbc.co.uk/news/articles/c8r4gyq79eygo?at_medium=RSS&at_campaign=rss",
+                "look": "3e2d4b1e1e4d8f12",
+                "middle": "eb4e0c263e2686b2"
+              },
+              {
+                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/39db/live/6ef8ac50-f940-11f1-a177-cdd300155b36.jpg",
+                "pageUrl": "https://www.bbc.co.uk/news/articles/c8r4gyq79eygo?at_medium=RSS&at_campaign=rss",
+                "look": "353d6e2634808381",
+                "middle": "7376cdc361208080"
+              },
+              {
+                "url": "https://www.rte.ie/images/00259046-1600.jpg",
+                "pageUrl": "https://www.rte.ie/news/newslens/2026/1223/1603879-mistletoe-guinness-records/",
+                "look": "979fc3839fdf0f0f",
+                "middle": "75250111352d4f85"
+              },
+              {
+                "url": "https://cdn.britannica.com/01/180901-050-347556BE/European-mistletoe-apple-tree.jpg",
+                "pageUrl": "https://bytewire.news/european-mistletoe-breaks-genome-record-94-billion-dna-letters/",
+                "look": "914ad6ad11896b1b",
+                "middle": "3ac9b3a43448dd1d"
+              }
+            ],
+            "ear": {
+              "heard": 0.982,
               "bad": []
             },
             "tries": 1
@@ -4092,10 +4220,6 @@
             "now:https://www.cricketworld.com/mandhana-and-verma-centuries-power-india-to-154-run-win-over-south-africa-in-3rd-odi/114937.htm",
             "now:https://www.india.com/sports/cricket/india-vs-south-africa-3rd-womens-odi-smriti-mandhana-shafali-verma-smash-centuries-as-india-post-378-5-8555872/"
           ],
-          "moving": {
-            "at": "2026-12-23T10:55:54.402Z",
-            "made": "sports-3-moving"
-          },
           "photoPassed": [
             "https://womencricket.com/wp-content/uploads/2026/12/India-Women-clean-sweep-South-Africa-Women-in-three-match-ODI-series.webp",
             "https://th-i.thgim.com/public/incoming/68p8z8/article71846839.ece/alternates/LANDSCAPE_1200/IMG_TH11SMRITI_2_1_I9GTQL08.jpg"
@@ -4147,127 +4271,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "sports-3-moving",
-          "of": "sports-3",
-          "story": "Mandhana equals the world record, Shafali hits her first, India win 3-0",
-          "files": [
-            "data/editions/2026-12-23-midday/sports/3/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-23-midday/sports/3/moving-cover.jpg",
-          "poster": "data/editions/2026-12-23-midday/sports/3/moving-cover.jpg",
-          "small": "data/editions/2026-12-23-midday/sports/3/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-23-midday/caption-sports-3-moving.txt",
-          "alts": "",
-          "coverKey": "1|One more, and the record is hers",
-          "drawn": "2026-12-23T10:55:54.402Z",
-          "seconds": 43,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-23T10:55:54.402Z",
-            "script": "India's women have beaten South Africa by 154 runs to win the one-day series 3-0, with 137 from Smriti Mandhana and 131 from Shafali Verma.",
-            "headline": "Mandhana equals the world record, Shafali hits her first, India win 3-0",
-            "figures": [
-              "154",
-              "137"
-            ],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 13,
-            "better": [
-              "The opening picture fills the whole screen, where the foot of it was black",
-              "No empty moment: the opening line stays until the next words come",
-              "Numbers stand out: half as big again as the words round them, as they are said",
-              "A picture that comes back is a new, nearer shot, not the same one again",
-              "The person in a picture stays in it while the shot moves"
-            ],
-            "measured": {
-              "shot": 6.62,
-              "wpm": 164,
-              "sharp": 800,
-              "asks": 2,
-              "again": 0,
-              "blank": 0
-            },
-            "hook": "One equalled a world record, the other made her first hundred.",
-            "heard": 0.9229309515516411,
-            "look": "paper",
-            "mood": "sport",
-            "music": "news bed, light",
-            "narration": "One equalled a world record, the other made her first hundred. Smriti Mandhana's 137 was her 15th century in one-day cricket, and no woman has made more, though Meg Lanning of Australia made just as many. At the other end Shafali Verma had never made one at all, until she hit 131 in the same innings and took India to 378 in Bloemfontein on Tuesday. Then she took the ball as well, with four wickets for 31 runs, and South Africa were all out for 224. So India won by 154 runs and took the series three-nil, away from home. One more hundred, and the record is Mandhana's alone.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "15th",
-                "kind": "bars",
-                "title": "Women's one-day hundreds",
-                "items": [
-                  {
-                    "n": 15,
-                    "label": "Smriti Mandhana"
-                  },
-                  {
-                    "n": 15,
-                    "label": "Meg Lanning"
-                  }
-                ]
-              },
-              {
-                "say": 3,
-                "word": "four",
-                "kind": "number",
-                "big": "4 for 31",
-                "small": "Shafali, after her 131",
-                "icon": "trophy"
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://th-i.thgim.com/public/incoming/68p8z8/article71846839.ece/alternates/LANDSCAPE_1200/IMG_TH11SMRITI_2_1_I9GTQL08.jpg",
-                "pageUrl": "https://www.thehindu.com/sport/cricket/mandhana-shafalis-hit-centuries-as-india-complete-3-0-clean-sweep-of-south-africa/article71846820.ece",
-                "look": "b93b71650d5d353b",
-                "middle": "6ced91644e9ae6a4"
-              },
-              {
-                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTIxNWJkZmUwLWZlM2YtMTFmMS1iN2EyLTFkODBiNWVkMDQxMy5qcGc=",
-                "pageUrl": "https://www.tribuneindia.com/news/sports/india-women-sweep-south-africa-3-0-with-commanding-154-run-victory-in-bloemfontein/",
-                "look": "87d11251d1929484",
-                "middle": "05b131b4b81a9682"
-              },
-              {
-                "url": "https://d199tu0k5bsq7o.cloudfront.net/website-cms/427125-1798007221153-large.webp",
-                "pageUrl": "https://www.indiasportshub.com/articles/smriti-mandhana-and-shafali-verma-script-historic-double-century-show-as-india-sweep-south-africa-3-0",
-                "look": "1d9955351393d391",
-                "middle": "5e18da3a31393b2a"
-              },
-              {
-                "url": "https://media.telanganatoday.com/wp-content/uploads/2026/12/india-break-350-run-barrier-in-sweep-0308565e.jpg",
-                "pageUrl": "https://telanganatoday.com/india-break-350-run-barrier-in-sweep",
-                "look": "6a4a4e4c196d0b18",
-                "middle": "8c949586aa2e0959"
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/1a2d62aceea0f88147610b0abbbaa1512c8d1d27a89d2fc4d0682cbf13e95aa0/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fwillow_sports_articles_673%2F54eb241f38f727c5ec5e9b3ab71558a4.jpg",
-                "pageUrl": "https://sports.yahoo.com/general/articles/smriti-mandhana-shafali-verma-shine-065400479.html",
-                "look": "234d4d4c4aca4a6c",
-                "middle": "4886068e89899a86"
-              },
-              {
-                "url": "https://womencricket.com/wp-content/uploads/2026/12/India-Women-clean-sweep-South-Africa-Women-in-three-match-ODI-series.webp",
-                "pageUrl": "https://womencricket.com/2026/12/23/sa-w-vs-ind-w-shafali-vermas-record-breaking-performance-help-india-clean-sweep-south-africa-in-the-odi-series/",
-                "look": "010101c0838e8c8f",
-                "middle": "000001b5aa4b0d96"
-              }
-            ],
-            "ear": {
-              "heard": 0.99,
-              "bad": []
-            },
-            "tries": 1
-          }
         }
       ]
     }
@@ -4287,6 +4290,6 @@
     "3 of 10 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T10:24:02.353Z",
-  "revisedAt": "2026-12-23T10:55:54.402Z",
+  "revisedAt": "2026-12-23T11:20:41.008Z",
   "checkedAt": "2026-12-23T10:24:02.353Z"
 }
