@@ -548,7 +548,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-23T16:47:45.616Z",
+            "at": "2026-12-23T17:22:04.250Z",
             "made": "india-1-moving"
           },
           "photoPassed": [
@@ -606,11 +606,11 @@
           "caption": "data/editions/2026-12-23-breaking-1602/caption-india-1-moving.txt",
           "alts": "",
           "coverKey": "1|Civilians killed in air strikes on Afghanistan",
-          "drawn": "2026-12-23T16:47:45.616Z",
+          "drawn": "2026-12-23T17:22:04.250Z",
           "seconds": 39,
           "checked": null,
           "motion": {
-            "made": "2026-12-23T16:47:45.616Z",
+            "made": "2026-12-23T17:22:04.250Z",
             "script": "India has condemned Pakistan's air strikes on Afghanistan, which the United Nations says killed at least eight civilians; Pakistan says it hit militants.",
             "headline": "India condemns Pakistan’s air strikes that killed civilians in Afghanistan",
             "figures": [
@@ -620,7 +620,7 @@
             "pace": 1,
             "cut": 3,
             "form": 14,
-            "asked": "[null,[{\"match\":\"msid-136988149\",\"say\":4,\"word\":\"India\"}],null]",
+            "asked": "[\"202612/afghanistan-23525121\",[{\"match\":\"msid-136988149\",\"say\":4,\"word\":\"India\"}],null]",
             "better": [
               "A number is right from the moment it shows, where it counted up through wrong ones",
               "What is drawn comes in as the voice says it: a year, a name, a place",
@@ -631,16 +631,62 @@
             "measured": {
               "shot": 4.54,
               "wpm": 179,
-              "sharp": 1074,
+              "sharp": 1200,
               "asks": 2,
               "again": 0,
               "blank": 0
             },
             "hook": "Who was killed in Pakistan's air strikes on Afghanistan?",
             "heard": 0.9279693486590037,
-            "look": "paper",
+            "look": "frame",
             "mood": "grief",
             "music": "news bed, sombre",
+            "shown": [
+              [
+                0,
+                1
+              ],
+              [
+                3.4,
+                2
+              ],
+              [
+                6.4,
+                3
+              ],
+              [
+                10.4,
+                7
+              ],
+              [
+                14.9,
+                4
+              ],
+              [
+                17.6,
+                5
+              ],
+              [
+                21,
+                8
+              ],
+              [
+                24.8,
+                6
+              ],
+              [
+                28.1,
+                0
+              ],
+              [
+                30.5,
+                1
+              ],
+              [
+                33.4,
+                2
+              ]
+            ],
             "narration": "Who was killed in Pakistan's air strikes on Afghanistan? The United Nations says at least eight civilians were, and 19 more people were hurt, children among them, when bombs fell on Paktika, in the east, early on Wednesday. Afghanistan's rulers, the Taliban, say it was 12 people, most of them women and children, in three homes. But Pakistan says it hit militants and killed 19 of them, because it blames groups based there for an attack this month on a mine that killed eight people. India has condemned the strikes, the second on Afghanistan this month, and the United Nations is asking both sides to keep civilians safe.",
             "scenes": [
               {
@@ -690,28 +736,10 @@
                 "middle": "f52dab629999af4b"
               },
               {
-                "url": "https://gdb.rferl.org/1695b93d-593a-40de-436f-08de3c92853e_cx0_cy4_cw0_w1200_h630.jpg",
-                "pageUrl": "https://www.rferl.org/a/afghanistan-taliban-pakistan-air-strikes-civilians/33926377.html",
-                "look": "6c6c363c2c2c2c23",
-                "middle": "c4def52f6e47c7d3"
-              },
-              {
-                "url": "https://imagedelivery.net/qIvImu8MgTZD-kGvW-i83w/production.gdh/uploads/news/2d12a67e-ad2b-48cb-bce8-9f506ebc7b32.jpg/w=1200,h=630,fit=cover,gravity=auto,quality=85",
-                "pageUrl": "https://clashreport.com/world/articles/taliban-says-pakistani-strikes-kill-12-civilians-islamabad-claims-19-militants-5xpwdfzp9s3",
-                "look": "ac87c3d47498b26c",
-                "middle": "c6062974565c74a7"
-              },
-              {
-                "url": "https://imagedelivery.net/qIvImu8MgTZD-kGvW-i83w/production.gdh/uploads/news/5279b694-bbff-493f-8ee2-0977722707b6.jpg/public",
-                "pageUrl": "https://clashreport.com/world/articles/taliban-says-pakistani-strikes-kill-12-civilians-islamabad-claims-19-militants-5xpwdfzp9s3",
-                "look": "8d47f57d59704d1f",
-                "middle": "4e8bb5753df58e1f"
-              },
-              {
-                "url": "https://images.euronews.com/articles/stories/10/04/59/60/1200x675_cmsv2_9b713348-9841-5ed8-9cc3-a75e046279a3-10045960.jpg",
-                "pageUrl": "https://www.euronews.com/2026/12/23/afghanistan-says-12-civilians-killed-in-pakistani-airstrikes-as-islamabad-reports-19-milit",
-                "look": "0d0b8e9a06264313",
-                "middle": "1d1d1a3a87c39132"
+                "url": "https://gdb.voanews.com/5E611EE9-31DB-4A0B-8579-9E483476F809_w1200_h630.jpg",
+                "pageUrl": "https://www.voanews.com/a/un-says-at-least-8-civilians-killed-in-pakistani-strike-in-eastern-afghanistan/8239279.html",
+                "look": "b2587bae9e073232",
+                "middle": "7918d9cd2563b1b9"
               },
               {
                 "url": "https://th-i.thgim.com/public/incoming/k53llj/article71847770.ece/alternates/LANDSCAPE_1200/Nearby_Shape-wiGNGGJ4P52.3.jpg.jpg",
@@ -720,16 +748,16 @@
                 "middle": "b0cbe7c5e171939f"
               },
               {
-                "url": "https://i.abcnewsfe.com/a/b3546853-5f2e-489f-b31b-405913c9c3be/wirestory_dd9fcdd4d49f620ac556dcf2e74ca467_16x9.jpg?w=1200",
-                "pageUrl": "https://abcnews.com/International/wireStory/afghan-officials-new-pakistani-airstrikes-killed-12-people-139139934",
-                "look": "3cb6c48ca9aa98b2",
-                "middle": "2a59830dc6c51925"
+                "url": "https://www.timeslive.co.za/resizer/v2/MUGQJJYB2FHHTAVKRX6FOZ7LPU.JPG?smart=true&auth=46c9717d4a7133c189d75e928465d0378204a851a3009bc13e31aedbca6e6844&width=1200&height=630",
+                "pageUrl": "https://www.timeslive.co.za/news/world/2026-12-23-pakistani-airstrike-in-afghanistan-kills-12-taliban-says-amid-mine-attack-tensions/",
+                "look": "3d1dc9b9a1a19140",
+                "middle": "ff3f0664c0e62090"
               },
               {
-                "url": "https://gsmglobalnews.com/images/news/d20261223-paktika1.jpg",
-                "pageUrl": "https://gsmglobalnews.com/article/d20261223-paktika1.html",
-                "look": "391902d275db3df2",
-                "middle": "793d09a9769b3cf3"
+                "url": "https://www.timeslive.co.za/resizer/v2/BP4OUVCJSFHCXOOFJWFI2YOF5Q.JPG?auth=da9d5cae479480ac869b8d495d42ad436414a3ee4e7220a89ffe3b1fc7c0d557&width=1200&height=668&smart=true",
+                "pageUrl": "https://www.timeslive.co.za/news/world/2026-12-23-pakistani-airstrike-in-afghanistan-kills-12-taliban-says-amid-mine-attack-tensions/",
+                "look": "132323032b3b333f",
+                "middle": "71ace884dc5cd955"
               },
               {
                 "url": "https://assets.maestronewsroom.com/media/276c92c3-d1b1-4810-a5a9-8c5a6a4488ae/proxies/cbe9e179-02b4-404d-9d62-1b086c441ced.webp",
@@ -742,7 +770,7 @@
               "heard": 0.991,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -751,6 +779,6 @@
   "warnings": [
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-23T16:47:45.616Z",
+  "revisedAt": "2026-12-23T17:22:04.250Z",
   "checkedAt": "2026-12-23T16:02:28.296Z"
 }
