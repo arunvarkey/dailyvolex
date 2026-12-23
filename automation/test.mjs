@@ -10751,6 +10751,16 @@ ok('and the word above the headline follows the desk',
         && /not said in sentence 2/.test(bad([{ ...good[0], word: 'forest' }])) && /no icon/.test(bad([{ ...good[0], icon: 'zebra' }])) && /has a scene already/.test(bad([good[0], good[0]]))
         && /drawScene/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8')) && SC.KINDS.every(k => readFileSync(join(TEST_ROOT, 'automation/scene-draw.js'), 'utf8').includes(`${k}(g, w, h, s, t`));
     })());
+    ok('a town is pinned where it is, not in the middle of its state, and one the table has not needs its place given', await (async () => {
+      const SC = await import('./lib/scenes.mjs'), MAPS = JSON.parse(readFileSync(join(TEST_ROOT, 'automation/explain/maps.json'), 'utf8'));
+      const at = (id, label, more = {}) => ({ say: 1, kind: 'map', map: 'india', marks: [{ id, label, ...more }] }), xy = s => SC.pinned(s).marks[0].xy;
+      const st = { headline: 'x', hook: 'x', told: ['It is in Bhendi Bazaar, Mumbai, and in Shirur, Maharashtra.', 'y'] };
+      const why = s => SC.whyNotScenes([s], st, { maps: MAPS }).join(' | '), [x, y] = xy(at('mh', 'Bhendi Bazaar, Mumbai'));
+      // Maharashtra's outline runs from 93 to 266 across and 364 to 507 down: Mumbai is on its western edge.
+      return x > 93 && x < 101 && y > 425 && y < 440 && !xy(at('mh', 'Maharashtra')) && xy(at('mh', 'Shirur, Maharashtra', { ll: [18.83, 74.38] }))[0] > x + 25
+        && /state's middle/.test(why(at('mh', 'Shirur, Maharashtra'))) && !/middle/.test(why(at('mh', 'Bhendi Bazaar, Mumbai'))) && /latitude/.test(why(at('mh', 'Shirur, Maharashtra', { ll: [74.38, 18.83] })))
+        && /xy/.test(readFileSync(join(TEST_ROOT, 'automation/scene-draw.js'), 'utf8')) && /pinned\(drawn\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'));
+    })());
     ok('told a storyteller\'s way it starts slow and quiet with longer rests, and builds; the opening line stays loud, and the timeline takes the rests', (() => {
       const t = ['In 1963, India arrested a Chinese soldier as a spy.', 'His name was Wang Qi.', 'Remember that name.', 'After prison, he stayed, and he married a local woman.', 'That should be the end of the story.', 'It is not.', 'His grandchildren asked for one piece of paper.', 'It opens college places, and government jobs.'];
       const a = MO.arcOf(t), last = a[a.length - 1];

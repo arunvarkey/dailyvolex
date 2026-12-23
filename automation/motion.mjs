@@ -66,7 +66,7 @@ import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiv
 import { groupOf } from './lib/timing.mjs';
 import { endingOf } from './caption.mjs';
 import { betterOf, measure, against, lastOut, reelOut } from './lib/better.mjs';
-import { sceneBeats } from './lib/scenes.mjs';
+import { sceneBeats, pinned } from './lib/scenes.mjs';
 import { carriedTo } from './lib/plan.mjs';
 import { toldAlready } from './lib/select.mjs';
 import { wholeOf, whyChoppy } from './lib/ours.mjs';
@@ -530,7 +530,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     } catch (e) { say(`  file picture of ${f.title}: not fetched (${e.message})`); continue; }
     say(`  file picture of ${f.title}: ${f.file}`);
     const pic = { path: out, url: f.url, pageUrl: `https://en.wikipedia.org/wiki/${encodeURIComponent(f.title.replace(/ /g, '_'))}`,
-      ...sizeOf(out), hash: hashOf(out), middle: hashOf(out, true), file: true, name: f.name, role: f.role || '', ...(f.place ? { place: true } : {}) };
+      ...sizeOf(out), hash: hashOf(out), middle: hashOf(out, true), file: true, name: f.name, role: f.role || '', ...(f.place ? { place: true } : {}), ...(f.person ? { person: true } : {}) };
     if (!pic.hash || kept.some(x => samePhoto(x, pic))) continue;
     kept.push(pic);
   }
@@ -765,7 +765,8 @@ async function coverFor(chrome, port, { story, five = false, desk, pics }) {
    each, and twenty minutes of each was the voice saying the same words.
    null when there is none, or its words or its voice are not these. */
 /* A drawing with the time each thing in it comes in, as it is said (lib/scenes.mjs, sceneBeats). */
-const beating = (tl, scene, pic) => {
+const beating = (tl, drawn, pic) => {
+  const scene = pinned(drawn);
   const k = (tl.cuts || []).findIndex(c => c.pic === pic); if (k < 0) return scene;
   const beats = sceneBeats(tl, scene, tl.cuts[k].at, tl.cuts[k + 1]?.at ?? tl.endAt);
   return beats ? { ...scene, beats } : scene;
@@ -839,7 +840,7 @@ async function makeAll(jobs, outDir) {
             ...(heard?.[r.parts[i]] ? { times: alignWords(pieces(text).flat(), heard[r.parts[i]], secs[r.parts[i]]).times } : {}) })) };
         const tl = voicedTimeline(r.view, { open: said.open, close: said.close,
           ...(TOLD ? { rests: arcOf(r.told).map(a => a.rest) } : {}),
-          pictures: [...r.pics.map(p => ({ name: p.who?.name || (p.file ? p.name : null), once: !!(p.who || p.own) })), ...(r.story.scenes || []).map(scene => ({ scene }))],
+          pictures: [...r.pics.map(p => ({ name: p.who?.name || (p.file ? p.name : null), once: !!(p.who || p.own || p.person) })), ...(r.story.scenes || []).map(scene => ({ scene }))],
           parts: r.told.map((text, i) => ({ text, ...said.parts[i] })) });
         const mood = moodOf(r.story, r.section.id);
         const variant = variantFor(mood, { breaking: r.edition.kind === 'breaking' });
@@ -850,7 +851,7 @@ async function makeAll(jobs, outDir) {
         look = nextLook(look);
         const ours = r.story.scenes || [];
         const s = specOf(r.view, { desk, open: r.story.openWith ? r.pics.findIndex(p => String(p.url || '').includes(r.story.openWith)) : null, photo: web[0], photos: [...web, ...ours.map(() => null)], scenes: [...web.map(() => null), ...ours.map((sc, i) => beating(tl, sc, r.pics.length + i))], files: r.pics.map(p => !!p.file),
-          straps: r.pics.map(p => p.who || (p.file && p.role ? { name: p.name, role: p.role } : null)), timeline: tl, look,
+          straps: r.pics.map(p => p.who || (p.file && (p.role || p.person) ? { name: p.name, role: p.role || '' } : null)), timeline: tl, look,
           clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by, fps: p.fps || 30, own: !!p.own } : null)),
           where: r.pics.find(p => p.place)?.name || r.pics.where || null, ask: endingOf(r.story) });
         const dir = outDir(r);

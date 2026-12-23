@@ -3523,6 +3523,9 @@ is built, tested when it is, and written up here when it lands.
     not true: "You already posted this story today", wrong thirteen times in
     the last twenty (`sameWarned`), and what other newsrooms' headlines claim,
     once ours is the one on the card.
+118. **A town is pinned where it is** (2026-12-23). A map's dot went to the middle of its state: "Bhendi Bazaar, Mumbai" was shown two hundred miles inland. `lib/scenes.mjs` has the towns (`TOWNS`) and where a latitude and longitude fall on the map (`onIndia`); any other place in a state is given `ll: [latitude, longitude]`, or is refused.
+119. **A face from the files is shown once** (2026-12-23), as its name is said. Dawood Ibrahim's came back under "two people … said there is a mosque", and its strap read "Indian criminal and terrorist", the encyclopaedia's words. A strap never accuses (`ACCUSES`, `lib/filepics.mjs`): the name stands alone, and the picture is not blown up past one and a half times.
+120. **Posting starts sooner** (2026-12-23). Both halves of `approve.yml` fetched five gigabytes of old films, about two minutes each, before anything could post. They take the history without the films now (`filter: blob:none`), and what an approved commit holds is fetched when it is checked out, tried twice.
 
 ## What still grows
 

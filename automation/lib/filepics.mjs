@@ -92,6 +92,7 @@ const WHERE = /\b(?:city|town|village|country|district|river|island|region|capit
    asked, the thumbnail of its lead picture — when the page exists, is not a
    disambiguation page, is a person or a named body, leads with a
    photograph, and that photograph is big enough to fill the frame. Returns [{title, name, url, file, width}]. */
+const ACCUSES = /\b(?:criminal|terrorist|gangster|mobster|crime|drug|fugitive|convict(?:ed)?|murder(?:er)?|killer|rapist|offender|fraudster|smuggler|militant|extremist|warlord|dictator)/i;
 export const LEAST_FILE = 400;     // a portrait is shown framed, not stretched (motion-frame.html), so smaller will do
 export function filePictures(asked, answer, { least = LEAST_FILE, why = null, gallery = null } = {}) {
   const pages = answer?.query?.pages || [];
@@ -125,9 +126,12 @@ export function filePictures(asked, answer, { least = LEAST_FILE, why = null, ga
     /* Who they are, for the strap under them: Wikipedia's own line for a
        person ("Prime Minister of Japan since 2025") or a place ("Capital of
        Ukraine"), never for a body. */
+    const person = !isPlace && !a.body && PERSON.test(p.description || '');
+    // "Indian criminal and terrorist" stood under Dawood Ibrahim's face (2026-12-23). What somebody is wanted for is the
+    // story's to say, with who says it; the strap has the name alone.
     const role = isPlace ? placeLine(p.description)
-      : !a.body && PERSON.test(p.description || '') ? String(p.description).replace(/\s*\((?:born|b\.)[^)]*\)\s*$/i, '').trim() : '';
-    out.push({ title: t, name: a.name, url: thumb.source, file: name, width: thumb.width, height: thumb.height, role: role.length <= 60 ? role : '', ...(isPlace ? { place: true } : {}) });
+      : person && !ACCUSES.test(p.description) ? String(p.description).replace(/\s*\((?:born|b\.)[^)]*\)\s*$/i, '').trim() : '';
+    out.push({ title: t, name: a.name, url: thumb.source, file: name, width: thumb.width, height: thumb.height, role: role.length <= 60 ? role : '', ...(isPlace ? { place: true } : {}), ...(person ? { person: true } : {}) });
     if (out.length >= MOST_FILE) break;
   }
   return out;

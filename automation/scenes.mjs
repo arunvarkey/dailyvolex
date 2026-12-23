@@ -19,7 +19,7 @@ import { dirname, join } from 'node:path';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { load, saveInPlace, validate } from './lib/edition.mjs';
 import { find } from './lib/revise.mjs';
-import { whyNotScenes } from './lib/scenes.mjs';
+import { whyNotScenes, pinned } from './lib/scenes.mjs';
 import { reportFor } from './reports.mjs';
 import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
@@ -76,6 +76,6 @@ export async function main() {
     if (wrong.length) throw new Error(`the edition is not fit to offer after the change: ${wrong.join('; ')}`);
     console.log(`${post}: ${(story.scenes || []).length} drawn picture(s), ${(story.picturePages || []).length} more page(s) to look on`);
   }
-  if (into != null) { await look(story.scenes || [], join(ROOT, into || 'work/scene')); console.log(`drawn into ${into || 'work/scene'}`); }
+  if (into != null) { await look((story.scenes || []).map(pinned), join(ROOT, into || 'work/scene')); console.log(`drawn into ${into || 'work/scene'}`); }
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) main().then(() => process.exit(0), err => { console.error(`scenes: ${err.message}`); process.exit(1); });

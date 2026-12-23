@@ -129,7 +129,7 @@
       for (const r of Object.values(m.regions)) { const p = r.path || (r.path = new Path2D(r.d)); g.fill(p); g.stroke(p); }
       s.marks.forEach((k, i) => { const a = out((t - beat(s, i, 0.4 + i) + 0.15) / 0.5); if (a > 0) { g.globalAlpha = a; g.fillStyle = i === s.marks.length - 1 ? RUST : INK; g.fill(m.regions[k.id].path); g.globalAlpha = 1; } });
       g.restore();
-      const at = b => [w / 2 + (b.x + b.width / 2 - (x1 + x2) / 2) * z, h / 2 + (b.y + b.height / 2 - (y1 + y2) / 2) * z], pts = boxes.map(at);
+      const at = b => [w / 2 + (b.x + b.width / 2 - (x1 + x2) / 2) * z, h / 2 + (b.y + b.height / 2 - (y1 + y2) / 2) * z], pts = boxes.map((b, i) => at(s.marks[i].xy ? { x: s.marks[i].xy[0], y: s.marks[i].xy[1], width: 0, height: 0 } : b));   // xy: a town, where it is (lib/scenes.mjs, pinned)
       if (s.journey && pts.length > 1) {
         const k = out((t - Math.max(0.5, beat(s, 1, 1.4) - 0.7)) / 1), [a, b] = [pts[0], pts[1]], c = [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 130];
         g.strokeStyle = RUST; g.lineWidth = 9; g.lineCap = 'round'; g.setLineDash([4, 22]); g.beginPath(); g.moveTo(...a);

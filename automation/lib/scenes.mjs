@@ -50,10 +50,30 @@ export function whyNotScenes(scenes, story, { maps = null, icons = null } = {}) 
       for (const m of s.marks || []) {
         if (NO_MAP.has(`${s.map}:${m.id}`)) why.push(`${at}: ${m.id} is not drawn: its borders are disputed`);
         if (maps && !maps[s.map]?.regions?.[m.id]) why.push(`${at}: the ${s.map} map has no ${m.id}`);
+        if (m.ll && !(Array.isArray(m.ll) && m.ll[0] > 6 && m.ll[0] < 38 && m.ll[1] > 68 && m.ll[1] < 98)) why.push(`${at}: ll is [latitude, longitude], in India`);
+        else if (s.map === 'india' && /,/.test(String(m.label || '')) && !m.ll && !townIn(m.label)) why.push(`${at}: “${m.label}” is a place in the state, and the dot would go to the state's middle: give it ll: [latitude, longitude]`);
       }
     }
   });
   return why;
+}
+
+/* Where a town is on the map of India. The dot went to the middle of its state: "Bhendi Bazaar, Mumbai" was shown two
+   hundred miles inland (2026-12-23). A label that names one of these is pinned there; any other place in a state is
+   given its `ll: [latitude, longitude]`. The outlines are Mercator; the two lines were fitted to the borders of ten
+   states and are out by under two units in 612. Pure. */
+export const TOWNS = { Mumbai: [18.96, 72.83], Delhi: [28.61, 77.21], Kolkata: [22.57, 88.36], Chennai: [13.08, 80.27], Bengaluru: [12.97, 77.59], Hyderabad: [17.39, 78.49], Pune: [18.52, 73.86],
+  Nagpur: [21.15, 79.09], Nashik: [20.0, 73.79], Ahmedabad: [23.02, 72.57], Surat: [21.17, 72.83], Vadodara: [22.31, 73.18], Jaipur: [26.91, 75.79], Jodhpur: [26.24, 73.02], Kota: [25.21, 75.86], Lucknow: [26.85, 80.95],
+  Kanpur: [26.45, 80.33], Varanasi: [25.32, 82.97], Prayagraj: [25.44, 81.85], Agra: [27.18, 78.01], Meerut: [28.98, 77.71], Noida: [28.54, 77.39], Patna: [25.59, 85.14], Gaya: [24.79, 85.0], Ranchi: [23.34, 85.31],
+  Bhopal: [23.26, 77.41], Indore: [22.72, 75.86], Gwalior: [26.22, 78.18], Raipur: [21.25, 81.63], Bhubaneswar: [20.3, 85.82], Puri: [19.81, 85.83], Guwahati: [26.14, 91.74], Imphal: [24.82, 93.94], Shillong: [25.58, 91.89],
+  Chandigarh: [30.73, 76.78], Amritsar: [31.63, 74.87], Ludhiana: [30.9, 75.86], Shimla: [31.1, 77.17], Dehradun: [30.32, 78.03], Visakhapatnam: [17.69, 83.22], Vijayawada: [16.51, 80.65], Tirupati: [13.63, 79.42],
+  Mysuru: [12.3, 76.64], Mangaluru: [12.91, 74.86], Kochi: [9.93, 76.27], Kozhikode: [11.26, 75.78], Thiruvananthapuram: [8.52, 76.94], Sabarimala: [9.43, 77.08], Coimbatore: [11.02, 76.96], Madurai: [9.93, 78.12], Panaji: [15.49, 73.83] };
+const mercator = lat => (Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) * 180) / Math.PI;
+export const onIndia = ([lat, lon]) => [+(20.937 * lon - 1427.64).toFixed(1), +(837.81 - 20.9725 * mercator(lat)).toFixed(1)];
+const townIn = label => TOWNS[Object.keys(TOWNS).find(t => new RegExp(`\\b${t}\\b`).test(String(label || '')))] || null;
+export function pinned(scene) {
+  if (scene?.kind !== 'map' || scene.map !== 'india') return scene;
+  return { ...scene, marks: (scene.marks || []).map(m => { const ll = m.ll || townIn(m.label); return ll ? { ...m, xy: onIndia(ll) } : m; }) };
 }
 
 /* When a scene comes in: on its word, or as its sentence begins. `tl` has the captions and when each sentence is said. */

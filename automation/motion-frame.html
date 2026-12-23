@@ -203,7 +203,7 @@ function drawPhoto(t) {
       ctx.save(); ctx.filter = 'blur(28px) brightness(0.55)';
       cover(l.img, x0 - 60, PHOTO_Y - 60, w0 + 120, PHOTO_H + 120, 1.1, 0.5, 0.4);
       ctx.restore();
-      const k = Math.min((w0 - 2 * PAD) / l.img.width, (PHOTO_H - 56) / l.img.height) * (0.98 + 0.06 * (l.zoom - 1) / 0.22);
+      const k = Math.min((w0 - 2 * PAD) / l.img.width, (PHOTO_H - 56) / l.img.height, 1.5) * (0.98 + 0.06 * (l.zoom - 1) / 0.22);
       const dw = l.img.width * k, dh = l.img.height * k, dx = x0 + (w0 - dw) / 2, dy = PHOTO_Y + (PHOTO_H - dh) / 2;
       ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 10;
       ctx.drawImage(l.img, dx, dy, dw, dh); ctx.restore();
@@ -236,7 +236,7 @@ function drawPhoto(t) {
       const bw = Math.min(w0 - 2 * PAD, Math.max(nw, rw) + 64), bx = x0 + PAD - (1 - k) * 60, by = L.strapY;
       ctx.fillStyle = PAPER; round(bx, by, bw, 112, 10); ctx.fill();
       ctx.fillStyle = RUST; ctx.fillRect(bx, by, 10, 112);
-      ctx.fillStyle = INK; ctx.font = `800 44px ${SANS}`; ctx.fillText(strap.name, bx + 32, by + 52);
+      ctx.fillStyle = INK; ctx.font = `800 44px ${SANS}`; ctx.fillText(strap.name, bx + 32, by + (strap.role ? 52 : 71));
       ctx.fillStyle = SOFT; ctx.font = `600 28px ${SANS}`; ctx.fillText(strap.role, bx + 32, by + 92);
     }
   }

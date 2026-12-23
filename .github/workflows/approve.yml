@@ -80,8 +80,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           # The whole history, so the commit an edition was published at can
-          # be found from the edition itself. It is 1.2 MB since the prune.
+          # be found from the edition itself — without the films in it, which
+          # had grown to five gigabytes and two minutes before anything posted.
+          # What an older commit holds is fetched when it is asked for.
           fetch-depth: 0
+          filter: blob:none
 
       - uses: actions/setup-node@v4
         with:
@@ -160,7 +163,7 @@ jobs:
           git fetch -q origin main 2>/dev/null || true
           git show "origin/main:data/editions/$EDITION/edition.json" > work/edition-now.json 2>/dev/null \
             || rm -f work/edition-now.json
-          git checkout "$SHA" -- data/
+          git checkout "$SHA" -- data/ || { sleep 5; git checkout "$SHA" -- data/; }
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
 
       # What `/approve top business` means is decided by automation/lib/plan.mjs,
@@ -333,8 +336,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           # The whole history, so the commit an edition was published at can
-          # be found from the edition itself. It is 1.2 MB since the prune.
+          # be found from the edition itself — without the films in it, which
+          # had grown to five gigabytes and two minutes before anything posted.
+          # What an older commit holds is fetched when it is asked for.
           fetch-depth: 0
+          filter: blob:none
 
       - uses: actions/setup-node@v4
         with:
@@ -413,7 +419,7 @@ jobs:
           git fetch -q origin main 2>/dev/null || true
           git show "origin/main:data/editions/$EDITION/edition.json" > work/edition-now.json 2>/dev/null \
             || rm -f work/edition-now.json
-          git checkout "$SHA" -- data/
+          git checkout "$SHA" -- data/ || { sleep 5; git checkout "$SHA" -- data/; }
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
 
       # What `/approve top business` means is decided by automation/lib/plan.mjs,
