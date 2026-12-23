@@ -6225,6 +6225,21 @@
           },
           "scenes": [
             {
+              "say": 1,
+              "word": "DNA",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "2022",
+                  "t": "Taken in Kabul"
+                },
+                {
+                  "y": "2026",
+                  "t": "Confirmed dead"
+                }
+              ]
+            },
+            {
               "say": 2,
               "word": "Kabul",
               "kind": "map",
@@ -6259,7 +6274,8 @@
             "https://static.internazionale.it/assets/img/home-summary-img-substitute.png",
             "https://cdn.sanity.io/images/83r2m4ky/production/5c378361c83a1f89b7f1eacf1aaf864e21829e14-1800x1200.jpg?w=1200&fit=max&fm=jpg&q=65",
             "https://www.sowetan.co.za/resizer/v2/JBPVDVUZ35HVTJNXQKK2LHHEBI.JPG?smart=true&auth=892c5f964dccca2833215f8f0f6be72453ca85710584647698a044deaadc612e&width=1200&height=630",
-            "https://media.cnn.com/api/v1/images/stellar/prod/2026-12-23t154408z-1267377800-rc2kdpakyxak-rtrmadp-3-usa-afghanistan-habibi.JPG?c=16x9&q=w_800,c_fill"
+            "https://media.cnn.com/api/v1/images/stellar/prod/2026-12-23t154408z-1267377800-rc2kdpakyxak-rtrmadp-3-usa-afghanistan-habibi.JPG?c=16x9&q=w_800,c_fill",
+            "https://s.yimg.com/lo/mysterio/api/dcaf8f7f632a5369a64ba9a1758417129ad87c59f9b1d77a810654b5f936846a/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_hill_articles_341%2Fea322002865133828a6bae11f4e7f7b0"
           ],
           "photoPassedLooks": [
             "6060646464506430",
@@ -6273,7 +6289,9 @@
             "91911938f9b89731",
             "30347a6454dd73b2",
             "9d8d8fcedf1e9e0f",
-            "1e0e6f07191d1d0f"
+            "1e0e6f07191d1d0f",
+            "93b1e9296b3bad65",
+            "3b30e86c6d2564d2"
           ],
           "openWith": "2024/09/Habibi.jpg",
           "pictureWho": [
@@ -6298,13 +6316,18 @@
             },
             {
               "match": "0cc33570-97e4-4694",
-              "at": 0.62
+              "at": 0.8
             }
           ],
           "moving": {
             "at": "2026-12-23T18:24:04.720Z",
             "made": "world-8-moving"
-          }
+          },
+          "onlyPictures": [
+            "0cc33570-97e4-4694",
+            "2024/09/Habibi.jpg",
+            "2025/08/10/3459795"
+          ]
         },
         {
           "headline": "Trump to sign first farm bill since 2018 at Mar-a-Lago",
