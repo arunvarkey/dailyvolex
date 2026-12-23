@@ -691,6 +691,7 @@ body.in-editor #installHint{display:none!important}
 /* Post now, Schedule, Delete: the same three on every post, wherever it is shown, and the sheet two of them open. */
 .dv-acts{display:flex;flex-direction:column;gap:.5rem}
 .dv-acts .today-btn{margin:0}
+.today-btn+.dv-acts{margin-top:.5rem}
 .dv-small{display:flex;gap:.45rem}
 .dv-small>*{flex:1;min-width:0;min-height:44px;padding:.5rem .3rem;border-radius:10px;border:1px solid var(--ui-border2);background:transparent;color:var(--ui-text);
   font:inherit;font-size:.84rem;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
@@ -1858,7 +1859,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-23-m'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-23-n'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6908,7 +6909,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
       ${dvActs({ edition: data.id, id: post.id, head: headOf(post), now: null })}
       <p class="today-whennote">Goes out the minute you press Create on GitHub.</p>`;
     return `<a class="today-btn today-approve" data-approve="${esc(post.id)}" target="_blank" rel="noopener"
-       href="${approveUrl(what + ' now')}">Post now${post.reel ? ' (with the reel)' : post.isClip ? ' the Reel' : ''}</a>
+       href="${approveUrl(what + ' now')}">${post.reel ? 'Post now, with the reel' : post.isClip ? 'Post the Reel now' : 'Post now'}</a>
       ${dvActs({ edition: data.id, id: post.id, head: headOf(post), now: null, seven: !!post.isClip && !!T && !!T.beforeSeven && T.beforeSeven(), mark: post.id })}
       <p class="today-whennote">Then press the green <b>Create</b> on GitHub. It is out in about five minutes.</p>`;
   };
@@ -7071,7 +7072,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
           : 'Goes out ' + esc(whenShort(held.due))}</i>`
       : sent ? `<i class="tp-state wait">${Date.now() - sent > SENT_SLOW ? 'Not received' : 'Sent'}</i>`
       : unread ? `<i class="tp-state unread">Not read yet${st0.addedAt ? ' · ' + esc(here(st0.addedAt)) : ''}</i>`
-      : fresh ? `<i class="tp-state new">New · ${esc(here(st0.addedAt))}</i>` : '';
+      : fresh ? `<i class="tp-state new">New · ${esc(inIndia(st0.addedAt))}${abroad ? ' India' : ''}</i>` : '';
     const reelState = (post.clips || []).filter(c => (c.files || []).length).map(c => {
       const h = heldAt({ id: c.id }), what = c.explain ? '5 Ws' : 'Reel';
       return postedHere.get(c.id) ? `<i class="tp-state ok">${what} posted</i>` : h ? `<i class="tp-state wait">${what} ${lapsed(h) ? 'did not go out' : esc(whenShort(h.due))}</i>`
