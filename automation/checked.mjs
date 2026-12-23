@@ -28,7 +28,9 @@ if (args.includes('--shown')) {
 if (!ids.length) { console.error('which edition? --shown, or --edition <id>'); process.exit(2); }
 
 for (const id of ids) {
-  const edition = await load(ROOT, id);
+  // One the app's list still names after its folder was cleared away stopped the stamp for every list after it (2026-12-23).
+  const edition = await load(ROOT, id).catch(e => { if (/no edition/.test(e.message)) return null; throw e; });
+  if (!edition) { console.log(`${id}: it is not here any more`); continue; }
   const at = readUpTo(edition);
   if (!at) { console.log(`${id}: nothing to stamp — it says neither when it was made nor when it was added to`); continue; }
   if (edition.checkedAt === at) { console.log(`${id}: already read up to ${at}`); continue; }

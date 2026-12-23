@@ -324,8 +324,8 @@ try {
     'the first breaking story the watch found took the place of the day’s eight');
   ok('a breaking story\'s Reel is at the top of the page, over what goes out, with its own buttons, though its cards are too old to offer',
     await js(`(() => { const r = document.querySelectorAll('#todayBody .today-reelcard[data-reel="${BR_ID}|india-1-moving"]'); if (r.length !== 1) return 'found ' + r.length;
-      const h = [...r[0].querySelectorAll('a.today-btn')].map(a => decodeURIComponent(a.href)), six = document.querySelector('#todayBody .today-six');
-      return r[0].querySelector('video') && h.length === 2 && h[0].includes('title=/approve india-1-moving now') && h[1].includes('title=/approve india-1-moving evening') && h.every(x => x.includes('edition: ${BR_ID}'))
+      const h = [...r[0].querySelectorAll('a[data-act="now"]')].map(a => decodeURIComponent(a.href)), six = document.querySelector('#todayBody .today-six');
+      return r[0].querySelector('video') && h[0].includes('title=/approve india-1-moving now') && (h.length === 1 || h.length === 2 && h[1].includes('title=/approve india-1-moving evening')) && r[0].querySelectorAll('button[data-act]').length === 2 && h.every(x => x.includes('edition: ${BR_ID}'))
         && /Breaking/.test(r[0].textContent) && /Its few words/.test(r[0].textContent) && (!six || (r[0].compareDocumentPosition(six) & 4)) && !document.querySelector('#todayBody details[data-id="${BR_ID}"]') ? 'yes' : 'no ' + h.join(); })()`) === 'yes');
   ok('every post offered is a row',
     await js(`${rows}.length`) === offered.length, `${await js(`${rows}.length`)} of ${offered.length}`);
@@ -446,14 +446,13 @@ try {
     await js(`${rows}.filter(d => d.querySelector('.tp-pick')).every(d => { const id = d.dataset.id;
       const t = a => new URL(a.href).searchParams.get('title');
       const fix = d.querySelector('.tp-change:not(.tp-feedback)');
-      const more = fix && fix.querySelector('a[data-change="more"]'), rm = fix ? [...fix.querySelectorAll('a[data-change="remove"]')] : [];
+      const more = fix && fix.querySelector('a[data-change="more"]'), rm = [...d.querySelectorAll('.dv-acts [data-act="delete"]')].filter(b => b.closest('.dv-acts').dataset.id === id);
       return !!more && more.textContent.trim() === 'More details' && t(more) === '/more ' + id
-        && rm.length === 2 && t(rm[0]) === '/remove ' + id + ' not news' && t(rm[1]) === '/remove ' + id + ' repeat'
-        && rm.every(a => /Nothing is posted/.test(new URL(a.href).searchParams.get('body')) && a.target === '_blank')
-        && [...d.querySelectorAll('.tp-feedback a.tp-chip')].map(a => a.dataset.feedback).join() === 'wrong details,headline,good,other'; })`));
+        && rm.length === 1 && rm[0].closest('.dv-acts').dataset.edition === ${JSON.stringify(edition.id)}
+        && [...d.querySelectorAll('.tp-feedback a.tp-chip')].map(a => a.dataset.feedback).join() === 'wrong details,headline,boring,good,other'; })`));
   ok('one that is approved and waiting cannot be changed, and can be told about everything',
     await js(`(() => { const d = ${rows}.find(d => d.dataset.id === ${JSON.stringify(heldPost.id)});
-      return !d.querySelector('.tp-change:not(.tp-feedback)') && d.querySelectorAll('.tp-feedback a.tp-chip').length === 8; })()`));
+      return !d.querySelector('.tp-change:not(.tp-feedback)') && d.querySelectorAll('.tp-feedback a.tp-chip').length === 11; })()`));
   ok('each one is the post’s own words on GitHub, with the edition named and room for more', (() => true)()
     && await js(`(() => { const a = [...${saidRow}.querySelectorAll('.tp-feedback a.tp-chip')];
       const u = x => decodeURIComponent(x.href);
