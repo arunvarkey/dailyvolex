@@ -3578,6 +3578,9 @@ is built, tested when it is, and written up here when it lands.
      Three things decide what may go: the words (`waitsFor`, wide on purpose, no override), the mark of whoever looked
      (`p.alone`, gone when the film is made again), and never one picked before, stopped or failed: it may be on Instagram.
      Tests that said "only approve.yml posts" now say those two and no third.
+135. **A country's name is the tag, not its people's** (2026-12-23). Finland's drone went on offer with #Finnish, which nobody
+     searches. `COUNTRY_OF` and `countryIn` (`lib/tags.mjs`): a world story carries the country it is in, once. Not America's
+     ("South American", "an American born in Afghanistan"), nor India's, which every post would carry.
 
 ## What still grows
 

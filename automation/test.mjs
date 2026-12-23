@@ -5041,6 +5041,12 @@ await (async () => {
     && mine('Cristiano Ronaldo scored for Al-Nassr in Riyadh against Al-Fayha.', { desk: 'sports', topic: 'sports' }).endsWith('#Sports')
     && TG.tagLine([{ desk: 'india', ours: 'The Supreme Court ruled.' }, { desk: 'world', ours: 'Paris voted.' }]) === '#dailyvolex #IndiaNews #WorldNews'
     && TG.asTag('Strait of Hormuz') === '#StraitOfHormuz' && TG.asTag('ICC') === '#ICC' && TG.asTag('Live 8') === '#Live8');
+  ok('a world story is tagged with the country\'s name, never its people\'s: nobody searches #Finnish',
+    mine('A Finnish fighter jet has shot down a suspected drone that the air force says flew in from Russia, but who sent it is not known.', { desk: 'world' }) === '#dailyvolex #Russia #Finland #WorldNews'
+    && mine('Russia and Ukraine have begun a 48-hour ceasefire for Christmas.', { desk: 'world' }) === '#dailyvolex #Ukraine #Russia #WorldNews'
+    && mine('Mistletoe took the record from the South American lungfish.', { desk: 'world' }) === '#dailyvolex #WorldNews'
+    && !/#Finnish|#Danish|#Welsh/.test(['Finnish', 'Danish', 'Welsh'].map(w => mine(`The ${w} team won in Pune.`)).join())
+    && TG.countryIn('South Korean police said') === 'South Korea' && TG.countryIn('Nothing here') === null);
   ok('a sentence that opens on somebody\'s is a name; one that opens on today\'s is not',
     mine('Japan\'s five-year defence plan is its biggest military buildup since World War Two.', { desk: 'world' })
       === '#dailyvolex #Japan #WorldWarTwo #WorldNews'
@@ -5061,7 +5067,7 @@ await (async () => {
     // A people is no tag (#Somali, #Sudanese, #Iraqi): a story is about some of them, not all.
     && mine('The US cleared the way to deport Somali refugees from Minnesota.', { desk: 'world' }) === '#dailyvolex #US #Minnesota #WorldNews'
     && mine('Floods in the western Ecuadorian towns of San Vicente and Manta killed 11.', { desk: 'world' })
-      === '#dailyvolex #SanVicente #Manta #WorldNews'
+      === '#dailyvolex #SanVicente #Manta #Ecuador #WorldNews'
     && mine('China cancelled the premiere of Dune: Part Three after its designer named the Dalai Lama.',
       { desk: 'world', details: ['The film was to open in China on New Year’s Eve.'] }) === '#dailyvolex #China #Dune #DalaiLama #WorldNews');
   /* 2026-12-20: the Manipur ambush gave #Kuki; earlier lists gave #Hindus and #Maratha (4 of 270 captions). */
@@ -5099,7 +5105,7 @@ await (async () => {
     && mine('It was attended by Prime Minister Narendra Modi and Home Minister Amit Shah.') === '#dailyvolex #NarendraModi #AmitShah #IndiaNews'
     && mine('The order was passed by US District Judge Margaret Garnett.', { desk: 'world' }) === '#dailyvolex #MargaretGarnett #WorldNews'
     && mine('The US Justice Department charged him in Ohio.', { desk: 'world' }) === '#dailyvolex #USJusticeDepartment #Ohio #WorldNews'
-    && mine('He spoke with the South Korean leader in Seoul.', { desk: 'world' }) === '#dailyvolex #Seoul #WorldNews'
+    && mine('He spoke with the South Korean leader in Seoul.', { desk: 'world' }) === '#dailyvolex #Seoul #SouthKorea #WorldNews'
     && mine('Defender Mathias Laborda scored in Vancouver.', { desk: 'sports', topic: 'sports' }) === '#dailyvolex #MathiasLaborda #Vancouver #Sports'
     && mine('The order came from then-Homeland Security Secretary Kristi Noem and Commerce Secretary Howard Lutnick.', { desk: 'world' })
       === '#dailyvolex #KristiNoem #HowardLutnick #WorldNews'

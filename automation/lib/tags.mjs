@@ -61,6 +61,27 @@ const PEOPLES = new Set(['Indian', 'Indians', 'Chinese', 'Israeli', 'Israelis', 
   'Ahmadis', 'Jat', 'Jats', 'Maratha', 'Marathas', 'Patidar', 'Patidars', 'Lingayat', 'Lingayats', 'Vokkaliga', 'Vokkaligas',
   'Brahmin', 'Brahmins', 'Bodo', 'Bodos', 'Santhal', 'Santhals', 'Gorkha', 'Gorkhas', 'Pashtun', 'Pashtuns', 'Baloch', 'Sindhi',
   'Tamils', 'Sinhalese', 'Hazara', 'Hazaras', 'Copt', 'Copts', 'Coptic', 'Bedouin', 'Romani']);
+/* The country of a people. Nobody searches #Finnish; they search #Finland (2026-12-23, the Finnish drone's Reel). India's is left
+   out, as every Indian post would carry it, and America's ("South American", "an American born in Afghanistan"), and so is any people with no one country, or whose side is part of the story. */
+const COUNTRY_OF = { Finnish: 'Finland', Swedish: 'Sweden', Norwegian: 'Norway', Danish: 'Denmark', Icelandic: 'Iceland', Estonian: 'Estonia', Latvian: 'Latvia', Lithuanian: 'Lithuania',
+  Polish: 'Poland', Czech: 'Czechia', Slovak: 'Slovakia', Hungarian: 'Hungary', Austrian: 'Austria', German: 'Germany', Dutch: 'Netherlands', Belgian: 'Belgium', French: 'France', Swiss: 'Switzerland',
+  Italian: 'Italy', Spanish: 'Spain', Portuguese: 'Portugal', Greek: 'Greece', Turkish: 'Turkey', Irish: 'Ireland', Scottish: 'Scotland', Welsh: 'Wales', British: 'UK', Serbian: 'Serbia', Croatian: 'Croatia',
+  Romanian: 'Romania', Bulgarian: 'Bulgaria', Ukrainian: 'Ukraine', Russian: 'Russia', Georgian: 'Georgia', Armenian: 'Armenia', Chinese: 'China', Japanese: 'Japan', 'South Korean': 'South Korea',
+  'North Korean': 'North Korea', Taiwanese: 'Taiwan', Vietnamese: 'Vietnam', Thai: 'Thailand', Filipino: 'Philippines', Indonesian: 'Indonesia', Malaysian: 'Malaysia', Singaporean: 'Singapore', Burmese: 'Myanmar',
+  Pakistani: 'Pakistan', Bangladeshi: 'Bangladesh', Nepali: 'Nepal', Nepalese: 'Nepal', 'Sri Lankan': 'Sri Lanka', Afghan: 'Afghanistan', Iranian: 'Iran', Iraqi: 'Iraq', Syrian: 'Syria', Lebanese: 'Lebanon',
+  Israeli: 'Israel', Saudi: 'Saudi Arabia', Emirati: 'UAE', Yemeni: 'Yemen', Egyptian: 'Egypt', Sudanese: 'Sudan', 'South Sudanese': 'South Sudan', Somali: 'Somalia', Kenyan: 'Kenya', Ethiopian: 'Ethiopia', Ugandan: 'Uganda',
+  Tanzanian: 'Tanzania', Nigerian: 'Nigeria', Ghanaian: 'Ghana', 'South African': 'South Africa', Congolese: 'Congo', Moroccan: 'Morocco', Tunisian: 'Tunisia', Algerian: 'Algeria', Libyan: 'Libya', Canadian: 'Canada',
+  Mexican: 'Mexico', Cuban: 'Cuba', Haitian: 'Haiti', Venezuelan: 'Venezuela', Colombian: 'Colombia', Ecuadorian: 'Ecuador', Peruvian: 'Peru', Brazilian: 'Brazil', Argentine: 'Argentina', Chilean: 'Chile', Bolivian: 'Bolivia',
+  Paraguayan: 'Paraguay', Australian: 'Australia', 'New Zealander': 'New Zealand' };
+/* Where a world story is: the first country its line names, or names the people of. */
+export function countryIn(line) {
+  const t = flat(line), us = t.search(/(?<![\p{L}-])(?:US|United States)(?![\p{L}])/u); let best = us < 0 ? null : { at: us, w: 2, country: null };
+  for (const [people, country] of Object.entries(COUNTRY_OF)) for (const w of [people, country]) {
+    const m = new RegExp(`(?<![\\p{L}-])${w}(?:s)?(?![\\p{L}])`, 'u').exec(t);
+    if (m && (!best || m.index < best.at || (m.index === best.at && w.length > best.w))) best = { at: m.index, w: w.length, country };
+  }
+  return best?.country || null;
+}
 // A title before a name is not part of it: "MLA Tharahai Cuthbert" is #TharahaiCuthbert.
 const TITLES = new Set(['MLA', 'MP', 'PM', 'CM', 'President', 'Senator', 'Justice', 'Judge', 'Minister', 'Mayor', 'Governor', 'Dr', 'Mr', 'Ms',
   'Mrs', 'Sir', 'Comedian', 'Actor', 'Producer', 'Director', 'General', 'Gen', 'Colonel', 'Captain', 'Professor', 'Prof', 'Chief',
@@ -108,7 +129,7 @@ export function namesIn(sentence, text = '') {
       while (run.length && (joins(run[0]) || TITLES.has(run[0]) || (NOT_NAMES.has(run[0]) && !placeStart(run)))) run.shift();
       // A people is not a name, alone or with its side: "Indian", "South Korean".
       // A word made from a country is a people too: Ecuadorian, Chilean, Sudanese.
-      const peopleWord = w => PEOPLES.has(w) || /^[A-Z][a-z]{3,}(?:ian|ean|ese)$/.test(w);
+      const peopleWord = w => PEOPLES.has(w) || w in COUNTRY_OF || /^[A-Z][a-z]{3,}(?:ian|ean|ese)$/.test(w);
       const people = run.length && run.every(w => peopleWord(w) || PLACE_START.has(w));
       if (run.length && !people) out.push(run.join(' '));
       run = [];
@@ -221,6 +242,11 @@ export function tagLine(stories) {
     if (t && !where.includes(t)) where.push(t);
   }
   const own = all.length === 1 ? ownTags(all[0]) : [];
+  // A world story says where it is, by the country's name.
+  if (all.length === 1 && where.includes('#WorldNews')) {
+    const c = countryIn(all[0].ours || ''), t = c && asTag(c);
+    if (t && !own.some(o => o.toLowerCase() === t.toLowerCase())) own.splice(own.length < MOST_OWN ? own.length : MOST_OWN - 1, own.length < MOST_OWN ? 0 : 1, t);
+  }
   const tags = ['#dailyvolex', ...own, ...where];
   const seen = new Set();
   return tags.filter(t => !seen.has(t.toLowerCase()) && seen.add(t.toLowerCase())).slice(0, MOST_TAGS).join(' ');
