@@ -600,7 +600,11 @@
                 }
               ]
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-23T10:39:43.160Z",
+            "made": "world-1-moving"
+          }
         }
       ],
       "posts": [
@@ -621,6 +625,161 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-1-moving",
+          "of": "world-1",
+          "story": "Clint Eastwood, who played Dirty Harry, has died at 96",
+          "files": [
+            "data/editions/2026-12-23-breaking-0231/world/1/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-23-breaking-0231/world/1/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23-breaking-0231/world/1/moving-cover.jpg",
+          "small": "data/editions/2026-12-23-breaking-0231/world/1/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23-breaking-0231/caption-world-1-moving.txt",
+          "alts": "",
+          "coverKey": "1|Clint Eastwood has died at 96",
+          "drawn": "2026-12-23T10:39:43.160Z",
+          "seconds": 43,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-23T10:39:43.160Z",
+            "script": "Clint Eastwood has died at 96 of natural causes, a spokesperson for his family says, after making films well into his 90s.",
+            "headline": "Clint Eastwood, who played Dirty Harry, has died at 96",
+            "figures": [
+              "96"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 13,
+            "better": [
+              "The opening picture fills the whole screen, where the foot of it was black",
+              "No empty moment: the opening line stays until the next words come",
+              "Numbers stand out: half as big again as the words round them, as they are said",
+              "A picture that comes back is a new, nearer shot, not the same one again",
+              "The person in a picture stays in it while the shot moves"
+            ],
+            "measured": {
+              "shot": 4.86,
+              "wpm": 181,
+              "sharp": 1024,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "Clint Eastwood has died, two years after his last film.",
+            "heard": 0.9765512265512267,
+            "look": "frame",
+            "mood": "grief",
+            "music": "news bed, sombre",
+            "narration": "Clint Eastwood has died, two years after his last film. He died of natural causes on Tuesday at his home in Carmel, the California town that once made him its mayor. On television he was a cowboy until an Italian director, Sergio Leone, cast him as the man with no name, and those westerns made him a star. Then he was Dirty Harry, the San Francisco policeman, but his Oscars came as a director, for Unforgiven and Million Dollar Baby. He was 74 when he won the second time, and nobody older has ever been named best director. For almost twenty more years he kept going, and his last film, a courtroom drama, came out when he was 94.",
+            "scenes": [
+              {
+                "say": 3,
+                "word": "Oscars",
+                "kind": "number",
+                "big": "4 Oscars",
+                "small": "for the films he directed",
+                "icon": "trophy"
+              },
+              {
+                "say": 5,
+                "word": "twenty",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "1930",
+                    "t": "Born in San Francisco"
+                  },
+                  {
+                    "y": "1986",
+                    "t": "Mayor of Carmel"
+                  },
+                  {
+                    "y": "1992",
+                    "t": "Unforgiven"
+                  },
+                  {
+                    "y": "2004",
+                    "t": "Million Dollar Baby"
+                  },
+                  {
+                    "y": "2024",
+                    "t": "His last film"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://s.france24.com/media/display/1d88bda0-fe73-11f1-81e9-93f4f5b28d02/w:1024/p:16x9/AP20149804255157.jpg",
+                "pageUrl": "https://www.france24.com/en/culture/20261223-hollywood-star-and-oscar-winning-director-clint-eastwood-dies-at-96",
+                "look": "846626a6cecc8c88",
+                "middle": "06c7a367c5444624"
+              },
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/38006bbd181216d37020fb9c7a301bd7cf5d7db2617b1da71b75ba98be56f91c?t=og",
+                "pageUrl": "https://www.straitstimes.com/world/clint-eastwood-famed-tough-guy-actor-and-oscar-winning-director-dies-at-96",
+                "look": "0c0c0c0c06064f2c",
+                "middle": "0c0c068f8b0b8bcc"
+              },
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/b604e9b91f91659e48c5e6dd49883fe20082b1f4baa6498b9a5e9b8d78322fc1",
+                "pageUrl": "https://www.straitstimes.com/world/clint-eastwood-famed-tough-guy-actor-and-oscar-winning-director-dies-at-96",
+                "look": "18d8c9a4643434b0",
+                "middle": "38984856e2e36260"
+              },
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/668466252713139b97fbee924a49c151062feed316c2241558b8ecae8466c487",
+                "pageUrl": "https://www.straitstimes.com/world/clint-eastwood-famed-tough-guy-actor-and-oscar-winning-director-dies-at-96",
+                "look": "c3dff3fb9ccbc312",
+                "middle": "d5bff3d93a498929"
+              },
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/5d28afaecb72762218f549ba7f0385be4929ddd9cc1b608145512434f8220453",
+                "pageUrl": "https://www.straitstimes.com/world/clint-eastwood-famed-tough-guy-actor-and-oscar-winning-director-dies-at-96",
+                "look": "30dc8c8ccce24140",
+                "middle": "709c2c0c8e4121a0"
+              },
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/99d24ed65a688ed141eceb8529ae62c29206c674629cd598bf6910189d357e2a",
+                "pageUrl": "https://www.straitstimes.com/world/clint-eastwood-famed-tough-guy-actor-and-oscar-winning-director-dies-at-96",
+                "look": "1616151515515b61",
+                "middle": "12133292923499c2"
+              },
+              {
+                "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/23/b605f10e-08cf-442d-bdde-0bf3030ffc5a_e07e4c8f.jpg?itok=nttW6kWw&v=1797991980",
+                "pageUrl": "https://www.scmp.com/news/world/united-states-canada/article/3379053/clint-eastwood-iconic-movie-star-and-oscar-winning-director-dead-96",
+                "look": "0c0e0e0e064c2c3b",
+                "middle": "0fcf4f0f8b07eedc"
+              },
+              {
+                "url": "https://media.telanganatoday.com/wp-content/uploads/2026/12/clint-eastwood-dies-at-96-ba1daf49.jpg",
+                "pageUrl": "https://telanganatoday.com/clint-eastwood-dies-at-96",
+                "look": "3e8b53c3d9d99c9e",
+                "middle": "5fccb0b4be189d26"
+              },
+              {
+                "url": "https://img.etimg.com/thumb/width-1200,height-675,imgsize-169342,resizemode-75,msid-136967290/entertainment/hollywood/what-happened-to-clint-eastwood-cause-of-death-revealed-after-hollywood-legend-dies-at-96.jpg",
+                "pageUrl": "https://m.economictimes.com/entertainment/hollywood/what-happened-to-clint-eastwood-cause-of-death-revealed-after-hollywood-legend-dies-at-96/articleshow/136967290.cms",
+                "look": "fe7c2a2b333379cd",
+                "middle": "fdedcd4c6870dc86"
+              },
+              {
+                "url": "https://images-luxe.outlookindia.com/2026/12/23114923/PFWH-2026-12-23T114907.160.jpg",
+                "pageUrl": "https://luxe.outlookindia.com/people/clint-eastwood-dies-at-96-remembering-the-hollywood-icon-who-redefined-cinema",
+                "look": "d91879d99cfc1c0c",
+                "middle": "1c3cdc5c0fdb7617"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     }
@@ -630,6 +789,6 @@
     "Feeds that failed: india-today: HTTP 403; newslaundry: answered, with no stories in it",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-23T10:21:04.807Z",
+  "revisedAt": "2026-12-23T10:39:43.160Z",
   "checkedAt": "2026-12-23T02:31:49.955Z"
 }
