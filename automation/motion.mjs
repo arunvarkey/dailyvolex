@@ -339,7 +339,10 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   const dir = join(WORK, 'pics');
   await mkdir(dir, { recursive: true });
   const found = [];
+  // Only these, where somebody has looked at them and said so (scenes.mjs --only).
+  const only = story.onlyPictures || [];
   const take = (path, url, pageUrl) => {
+    if (only.length && url && !only.some(x => String(url).includes(x))) return;
     const { width, height } = sizeOf(path);
     found.push({ path, url: url || path, pageUrl: pageUrl || null, width, height, hash: hashOf(path), middle: hashOf(path, true) });
   };
@@ -829,7 +832,7 @@ async function makeAll(jobs, outDir) {
         const desk = r.edition.kind === 'breaking' ? 'BREAKING NEWS' : r.story.category || r.section.label;
         look = nextLook(look);
         const ours = r.story.scenes || [];
-        const s = specOf(r.view, { desk, photo: web[0], photos: [...web, ...ours.map(() => null)], scenes: [...web.map(() => null), ...ours], files: r.pics.map(p => !!p.file),
+        const s = specOf(r.view, { desk, open: r.story.openWith ? r.pics.findIndex(p => String(p.url || '').includes(r.story.openWith)) : null, photo: web[0], photos: [...web, ...ours.map(() => null)], scenes: [...web.map(() => null), ...ours], files: r.pics.map(p => !!p.file),
           straps: r.pics.map(p => p.who || (p.file && p.role ? { name: p.name, role: p.role } : null)), timeline: tl, look,
           clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by, fps: p.fps || 30, own: !!p.own } : null)),
           where: r.pics.find(p => p.place)?.name || r.pics.where || null, ask: endingOf(r.story) });

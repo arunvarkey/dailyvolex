@@ -606,6 +606,8 @@ const LIFT = 0.35;                      // the hook lifting away: lib/motion.mjs
 function openingPicture() {
   // The owner's own film opens its Reel, moving, however dark the night it was taken in.
   if ((S.clips || [])[0]?.own) return 0;
+  // Chosen by whoever looked at the pictures (scenes.mjs --open): Clint Eastwood's opened on the woman who was once his wife.
+  if (Number.isInteger(S.open) && S.open >= 0 && IMGS[S.open]) return S.open;
   const c = document.createElement('canvas'); c.width = 32; c.height = 20;
   const g = c.getContext('2d', { willReadFrequently: true });
   const light = IMGS.map((img, i) => {

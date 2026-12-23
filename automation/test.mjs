@@ -11600,5 +11600,14 @@ ok('and the word above the headline follows the desk',
       && H.indexOf(back, now, ledger).held.flatMap(e => e.posts).map(p => p.id).join() === 'world-4');
 }
 
+/* The picture a Reel opens on, chosen by whoever looked (scenes.mjs --open): Clint Eastwood's opened on the woman who was once his wife, 2026-12-23. */
+{
+  const MO = await import('./lib/motion.mjs'), read = f => readFileSync(join(TEST_ROOT, f), 'utf8');
+  const s = open => MO.spec({ display: 'A headline', headline: 'A headline', ours: 'A line.' }, { desk: 'x', photo: 'a', open }).open;
+  ok('the opening picture can be chosen, and one not among those found leaves the choice to the light as before', s(3) === 3 && s(-1) === null && s(null) === null
+    && /Number\.isInteger\(S\.open\)/.test(read('automation/motion-frame.html')) && /story\.onlyPictures/.test(read('automation/motion.mjs')) && /story\.openWith/.test(read('automation/scenes.mjs')));
+  ok('a short bar\'s figure stands beside it, whole', /const fits = bw > g\.measureText\(v\)\.width/.test(read('automation/scene-draw.js')));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

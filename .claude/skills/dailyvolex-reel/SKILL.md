@@ -104,6 +104,9 @@ sentence that begins with a word the last one ended on.
   the name is said, held on them), or drop it. Several people close together and a
   caption that says only "centre": drop it. A face is never how we tell who it is.
 - Bad: `motion.mjs --drop --edition E --post P --picture N`, highest first.
+- The opening one is looked at as the cover is: who is in it, under those words. Choose it with
+  `scenes.mjs --open "part of its address"`; `--only "part,part"` uses those looked at and no others.
+  For a death: that person, alone, looking as people knew them; no former partner, no party's stage.
 
 **The owner sends a video of a news event.** Find out what it shows (place, day,
 who; two newsrooms; search in Hindi too when it is India), listen to what is

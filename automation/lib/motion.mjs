@@ -918,13 +918,13 @@ export function nextLook(last) {
 }
 
 /* What the page is told to draw. */
-export function spec(story, { scenes = null, desk, photo, photos = null, files = null, straps = null, timeline: tl = null, look = 'paper', clips = null, where = null, ask = null }) {
+export function spec(story, { scenes = null, desk, photo, photos = null, files = null, straps = null, timeline: tl = null, look = 'paper', clips = null, where = null, ask = null, open = null }) {
   const nums = hookOf(story);
   return {
     // Where it happened, as television puts it on the first shot (motion-frame.html, drawWhere).
     where: where ? String(where).toUpperCase() : null,
     look: LOOKS.includes(look) ? look : 'paper',
-    ask: ask || null,
+    ask: ask || null, open: Number.isInteger(open) && open >= 0 ? open : null,
     clips: clips || [], scenes: scenes || [],
     desk: String(desk || '').toUpperCase(),
     headline: story.display || story.headline,
