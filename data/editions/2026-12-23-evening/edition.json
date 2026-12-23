@@ -1722,6 +1722,18 @@
           },
           "scenes": [
             {
+              "say": 1,
+              "word": "Bhendi",
+              "kind": "map",
+              "map": "india",
+              "marks": [
+                {
+                  "id": "mh",
+                  "label": "Bhendi Bazaar, Mumbai"
+                }
+              ]
+            },
+            {
               "say": 2,
               "word": "1970s",
               "kind": "years",
@@ -1743,13 +1755,39 @@
                   "t": "The court's decision"
                 }
               ]
+            },
+            {
+              "say": 4,
+              "word": "three",
+              "kind": "number",
+              "big": "3 weeks",
+              "small": "to go to the Supreme Court",
+              "icon": "landmark"
             }
           ],
           "carriedFrom": "2026-12-23-midday india-13",
           "moving": {
             "at": "2026-12-23T12:17:35.098Z",
             "made": "india-9-moving"
-          }
+          },
+          "photoPassed": [
+            "https://images.thedailyjagran.com/images/2026/12/23/template/image/Dawood-Ibrahim-1798022506495.webp",
+            "https://im.rediff.com/1200-630/news/2026/sep/court-justice-02.png"
+          ],
+          "photoPassedLooks": [
+            "1e3d2537f37369ad",
+            "1b5a66656474e466",
+            "b1b5b5b9b99ca5a1",
+            "6666666e491d4762"
+          ],
+          "picturePages": [
+            "now:https://www.millenniumpost.in/nation/bmc-starts-demolition-of-building-linked-to-dawood-ibrahim-in-mumbai-683809",
+            "now:https://tmv.in/article/bmc-begins-demolition-of-dawood-ibrahims-former-residence-in-south-mumbai",
+            "now:https://www.indiatvnews.com/maharashtra/bombay-high-court-dismisses-plea-challenging-demolition-of-musafirkhana-building-in-mumbai-bhendi-bazaar-2026-12-23-1062641",
+            "now:https://www.siasat.com/hc-dismisses-plea-against-razing-of-dawoods-former-home-in-mumbai-3606704/",
+            "now:https://www.newsdrum.in/national/dawood-ibrahim-musafirkhana-demolition-bombay-high-court-supreme-court-12939988",
+            "now:https://www.deccanherald.com/india/maharashtra/bombay-high-court-dismisses-plea-against-demolition-of-dawoods-former-residence-in-mumbai-4265012"
+          ]
         }
       ],
       "posts": [
@@ -2601,7 +2639,7 @@
           "coverKey": "1|42 days without a single case",
           "drawn": "2026-12-23T12:17:35.098Z",
           "seconds": 41,
-          "checked": null,
+          "checked": "2026-12-23T12:18:32.892Z",
           "motion": {
             "made": "2026-12-23T12:17:35.098Z",
             "script": "Kenya has declared its Ebola outbreak over after 42 days without a new case, with nine people infected and two dead.",
@@ -2689,7 +2727,43 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 3
+            "tries": 3,
+            "whole": true
+          },
+          "against": {
+            "better": [
+              "More pictures",
+              "Sharper pictures",
+              "A clearer voice",
+              "An opening that fills the screen",
+              "No empty moment after the opening line",
+              "Numbers that stand out",
+              "The person stays in the picture",
+              "A whole story: what is new, and why it matters",
+              "Numbers right from the moment they show",
+              "Drawings that come in as they are said",
+              "A line that shows how little is left",
+              "Drawings that move",
+              "A last page that says what happened"
+            ],
+            "best": [
+              "Shorter",
+              "A quicker opening line",
+              "Bigger pictures",
+              "Bigger words",
+              "A steadier speaking pace",
+              "Fewer words on the cover",
+              "A better ending",
+              "Nothing too long for one breath",
+              "Plainer words",
+              "Nothing said twice",
+              "No shot seen twice"
+            ],
+            "behind": [
+              "Quicker cuts",
+              "Told as a story, one thing running into the next",
+              "An opening line that is not the headline again"
+            ]
           }
         },
         {
