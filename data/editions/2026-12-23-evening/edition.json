@@ -2770,10 +2770,6 @@
               "icon": "scale"
             }
           ],
-          "moving": {
-            "at": "2026-12-23T14:38:44.745Z",
-            "made": "india-16-moving"
-          },
           "photoPassed": [
             "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTUyYWE2OTAwLWE3MDktMTFmMS1hYjA2LTUzMzhlZGIwMWEwZS5qcGc=",
             "https://maktoobmedia.com/og/7545cb86261bd4851eaa79d937cebf20fafdb655.jpg"
@@ -3187,105 +3183,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "india-16-moving",
-          "of": "india-16",
-          "story": "Everyone accused over the Noida workers’ protest now has bail",
-          "files": [
-            "data/editions/2026-12-23-evening/india/16/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-23-evening/india/16/moving-cover.jpg",
-          "poster": "data/editions/2026-12-23-evening/india/16/moving-cover.jpg",
-          "small": "data/editions/2026-12-23-evening/india/16/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-23-evening/caption-india-16-moving.txt",
-          "alts": "",
-          "coverKey": "1|One protest over wages, 11 cases",
-          "drawn": "2026-12-23T14:38:44.745Z",
-          "seconds": 41,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-23T14:38:44.745Z",
-            "script": "The Allahabad High Court has given bail to journalist Satyam Verma, activist Akriti Chaudhary and five others, the last ones accused in the Noida workers' protest cases.",
-            "headline": "Everyone accused over the Noida workers’ protest now has bail",
-            "figures": [
-              "5"
-            ],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 14,
-            "better": [
-              "A number is right from the moment it shows, where it counted up through wrong ones",
-              "What is drawn comes in as the voice says it: a year, a name, a place",
-              "A line by the picture fills as the story is told, so you see how little is left",
-              "A drawing moves closer while you read it, where it stood still",
-              "The last page has a bigger picture, and what happened or a question under it"
-            ],
-            "measured": {
-              "shot": 4.14,
-              "wpm": 180,
-              "sharp": 800,
-              "asks": 2,
-              "again": 0,
-              "blank": 0
-            },
-            "hook": "One protest over wages, and 11 criminal cases against one activist.",
-            "heard": 0.969668219193836,
-            "look": "paper",
-            "mood": "justice",
-            "music": "news bed, standard",
-            "narration": "One protest over wages, and 11 criminal cases against one activist. Thousands of workers came out in Noida in April to ask for better pay, and when some of it turned violent the police opened case after case. The activist is Akriti Chaudhary, and a journalist, Satyam Verma, was accused with her, because police say they stirred up the violence. But this month the High Court threw out an order holding Verma under the National Security Act, which needs no trial, and told the state to pay him Rs 10 lakh. Now it has given bail to both of them and five others, so everyone named has it. The cases themselves go on.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "Noida",
-                "kind": "map",
-                "map": "india",
-                "marks": [
-                  {
-                    "id": "up",
-                    "label": "Noida"
-                  }
-                ]
-              },
-              {
-                "say": 3,
-                "word": "10",
-                "kind": "number",
-                "big": "Rs 10 lakh",
-                "small": "to be paid to Satyam Verma",
-                "icon": "scale"
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://m.thewire.in/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhld2lyZS1pbi1wcm9kLXNvcnRkL21lZGlhZTY2MmYxNjAtZmVkMS0xMWYxLTkyMTAtZDk0MjlkZTgxZGY2LmpwZw==",
-                "pageUrl": "https://m.thewire.in/topic/law/noida-workers-protest-satyam-verma-akriti-chaudhary-allahabad-high-court-firs",
-                "look": "29353123235b7959",
-                "middle": "6c62302523dafad8"
-              },
-              {
-                "url": "https://maktoobmedia.com/og/7545cb86261bd4851eaa79d937cebf20fafdb655.jpg",
-                "pageUrl": "https://maktoobmedia.com/post?id=117223&slug=after-eight-months-in-jail-journalist-satyam-verma-activist-akriti-choudhary-and-five-others-get-bail-in-noida-workers-protest-cases",
-                "look": "9b3b3934d8561317",
-                "middle": "3eb4b4b91993b292"
-              },
-              {
-                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTUyYWE2OTAwLWE3MDktMTFmMS1hYjA2LTUzMzhlZGIwMWEwZS5qcGc=",
-                "pageUrl": "https://www.tribuneindia.com/news/india/noida-workers-protest-hc-quashes-former-du-students-nsa-detention/",
-                "look": "f8233b79f5c8f1e1",
-                "middle": "48e85ed4a60d60c4",
-                "file": true
-              }
-            ],
-            "ear": {
-              "heard": 1,
-              "bad": []
-            },
-            "tries": 1
-          }
         }
       ]
     },
@@ -4301,7 +4198,11 @@
               "small": "for a loud alarm clock",
               "icon": "clock"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-23T14:42:04.942Z",
+            "made": "world-5-moving"
+          }
         },
         {
           "headline": "As cyberattacks rise in Canada, government tells bank consumers to hold cash",
@@ -5147,6 +5048,98 @@
             ],
             "ear": {
               "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
+        },
+        {
+          "kind": "video",
+          "id": "world-5-moving",
+          "of": "world-5",
+          "story": "Austrian lorry driver fined €150 because his alarm clock was too loud",
+          "files": [
+            "data/editions/2026-12-23-evening/world/5/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-23-evening/world/5/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23-evening/world/5/moving-cover.jpg",
+          "small": "data/editions/2026-12-23-evening/world/5/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23-evening/caption-world-5-moving.txt",
+          "alts": "",
+          "coverKey": "1|Fined for a loud alarm clock",
+          "drawn": "2026-12-23T14:42:04.942Z",
+          "seconds": 39,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-23T14:42:04.942Z",
+            "script": "A lorry driver in Austria has been fined €150 after a neighbour complained that his alarm clock was too loud.",
+            "headline": "Austrian lorry driver fined €150 because his alarm clock was too loud",
+            "figures": [
+              "€150"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 14,
+            "better": [
+              "A number is right from the moment it shows, where it counted up through wrong ones",
+              "What is drawn comes in as the voice says it: a year, a name, a place",
+              "A line by the picture fills as the story is told, so you see how little is left",
+              "A drawing moves closer while you read it, where it stood still",
+              "The last page has a bigger picture, and what happened or a question under it"
+            ],
+            "measured": {
+              "shot": 4.11,
+              "wpm": 197,
+              "sharp": 1200,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "Could the noise that wakes you up get you fined?",
+            "heard": 0.9625652125652127,
+            "look": "top",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "narration": "Could the noise that wakes you up get you fined? It did for a lorry driver in Austria, who often has to be up as early as five for work, and who thought the letter was a joke. But it was real, and it told him to pay 150 euros, because a neighbour had complained about his alarm clock. Police came and other neighbours said the same: it rang loudly on several different days, and could be heard in their flats and on the stairs. The state government says it does not usually fine anybody just because an alarm rings, and calls this case very unusual. He has appealed, so whether he pays is not settled yet.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Austria",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "at",
+                    "label": "Austria"
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "150",
+                "kind": "number",
+                "big": "150 euros",
+                "small": "for a loud alarm clock",
+                "icon": "clock"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/435b66947dd23628a60467ccd527799281c98cceca4bff702f54b9760a539377?t=og",
+                "pageUrl": "https://www.straitstimes.com/world/europe/rude-awakening-austrian-man-fined-209-over-noisy-alarm-clock",
+                "look": "0381a0181d8d0f8c",
+                "middle": "000080101b9b9716"
+              },
+              {
+                "url": "https://www.cp24.com/resizer/v2/FK3PBSLMDBWY666TIR3UBOK2VE.jpg?smart=true&auth=6cb312e88d626e5d1e4482dccc49250d289144af15c87316cb9f9a400fbe4151&width=1200&height=630",
+                "pageUrl": "https://www.cp24.com/news/world/2026/12/23/austrian-man-fined-150-euros-over-loud-alarm-clock/",
+                "look": "5baf8634a5a1a3a1",
+                "middle": "98cf4127b7d0c0e0"
+              }
+            ],
+            "ear": {
+              "heard": 0.992,
               "bad": []
             },
             "tries": 1
@@ -6694,7 +6687,11 @@
               "small": "the longest it has ever given",
               "icon": "ban"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-23T14:42:04.942Z",
+            "made": "sports-3-moving"
+          }
         }
       ],
       "posts": [
@@ -6899,6 +6896,153 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "sports-3-moving",
+          "of": "sports-3",
+          "story": "Tennis player Akira Santillan is banned for seven years over doping",
+          "files": [
+            "data/editions/2026-12-23-evening/sports/3/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-23-evening/sports/3/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23-evening/sports/3/moving-cover.jpg",
+          "small": "data/editions/2026-12-23-evening/sports/3/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23-evening/caption-sports-3-moving.txt",
+          "alts": "",
+          "coverKey": "1|Seven years out of tennis",
+          "drawn": "2026-12-23T14:42:04.942Z",
+          "seconds": 42,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-23T14:42:04.942Z",
+            "script": "Akira Santillan, a tennis player from Japan, has been banned for seven years after admitting doping and tampering offences.",
+            "headline": "Tennis player Akira Santillan is banned for seven years over doping",
+            "figures": [
+              "7"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 14,
+            "better": [
+              "A number is right from the moment it shows, where it counted up through wrong ones",
+              "What is drawn comes in as the voice says it: a year, a name, a place",
+              "A line by the picture fills as the story is told, so you see how little is left",
+              "A drawing moves closer while you read it, where it stood still",
+              "The last page has a bigger picture, and what happened or a question under it"
+            ],
+            "measured": {
+              "shot": 4.54,
+              "wpm": 168,
+              "sharp": 945,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "The drug was only half of what got him banned.",
+            "heard": 0.98183908045977,
+            "look": "paper",
+            "mood": "sport",
+            "music": "news bed, light",
+            "narration": "The drug was only half of what got him banned. Akira Santillan, a tennis player from Japan, has admitted using clenbuterol, which is banned, and having infusions into his veins that the rules do not allow, back in 2019. Nobody knew for years, until investigators went through phones and other digital records. But what made it so much worse is that he had also given them false medical evidence, and that is an offence of its own. So he has been banned for seven years, the longest that the body which polices doping in tennis has ever given. He is 29, and he cannot play again until December 2033.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "2019",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "2019",
+                    "t": "The banned drug and the infusions"
+                  },
+                  {
+                    "y": "2026",
+                    "t": "Banned for seven years"
+                  },
+                  {
+                    "y": "2033",
+                    "t": "When he can play again"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "seven",
+                "kind": "number",
+                "big": "7 years",
+                "small": "the longest it has ever given",
+                "icon": "ban"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/1293/live/16684270-fea0-11f1-a986-a1980be45793.jpg",
+                "pageUrl": "https://www.bbc.co.uk/sport/tennis/articles/c3j44dgpv5p2o?at_medium=RSS&at_campaign=rss",
+                "look": "4f4f4f6f4f6fcfcf",
+                "middle": "9f9f9f4f4fcf1b8f"
+              },
+              {
+                "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/getty_6b2bb06a28-1798025322.jpg?resize=1920%2C1440",
+                "pageUrl": "https://www.aljazeera.com/sports/2026/12/23/japans-akira-santillan-given-record-seven-year-tennis-doping-ban?traffic_source=rss",
+                "look": "06252560ce6d6948",
+                "middle": "072626a5cdcce484"
+              },
+              {
+                "url": "https://e0.365dm.com/26/12/1600x900/skysports-akira-santillan_7440323.jpg?20261223084459&outputformat&#x3D;webp",
+                "pageUrl": "https://www.skysports.com/tennis/news/13627010/japanese-tennis-player-akira-santillan-handed-longest-ever-ban-for-doping-after-admitting-to-breaches",
+                "look": "8b797bda717971d1",
+                "middle": "0c99d838d9e82834"
+              },
+              {
+                "url": "https://i0.wp.com/astig.ph/wp-content/uploads/2026/12/kv_santillan_dec22.jpg?fit=1200%2C675&#038;ssl=1",
+                "pageUrl": "https://astig.ph/akira-santillan-seven-year-doping-ban-itia-2026/",
+                "look": "4e4e5a7c5c59276f",
+                "middle": "8d891adb93104bcd"
+              },
+              {
+                "url": "https://ss-i.thgim.com/public/incoming/nymqat/article71846313.ece/alternates/LANDSCAPE_1200/AFP__20190822__1169625787__v1__HighRes__2019UsOpenQualifyingTraining.jpg",
+                "pageUrl": "https://sportstar.thehindu.com/tennis/tennis-player-akira-santillan-banned-seven-years-itia-longest-doping-sanction-clenbuterol/article71846244.ece",
+                "look": "06060e4747676547",
+                "middle": "070b098947c6a78b"
+              },
+              {
+                "url": "https://imgy.pro/jordannews/993x560/12202623113455674956484.jpg",
+                "pageUrl": "https://www.jordannews.jo/Section-126/SPORTS/Tennis-Player-Akira-Santillan-Banned-for-Seven-Years-60418",
+                "look": "331a190f0617270e",
+                "middle": "605c9c977363c30f"
+              },
+              {
+                "url": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/12/23/580756.jpg?v=3.1",
+                "pageUrl": "https://www.japantimes.co.jp/sports/2026/12/23/tennis/akira-santillan-ban-itia/",
+                "look": "24a70727c6cf0e9b",
+                "middle": "26274b43874e0b59"
+              },
+              {
+                "url": "https://r.testifier.nl/Acbs8526SDKI/resizing_type:fill/width:1200/height:630/plain/https%3A%2F%2Fs3-newsifier.ams3.digitaloceanspaces.com%2Ftennisuptodate.com%2Fimages%2F2026-11%2Fgeneraltennisballs2-6af724d665bfa.jpg",
+                "pageUrl": "https://tennisuptodate.com/atp/doping-was-only-part-of-it-akira-santillan-hit-with-record-seven-year-ban-after-misleading-investigators",
+                "look": "999b8b8b8b8aa0a8",
+                "middle": "180819091c84808c"
+              },
+              {
+                "url": "https://r.testifier.nl/Acbs8526SDKI/resizing_type:fit/width:1200/height:630/plain/https://s3-newsifier.ams3.digitaloceanspaces.com/tennisuptodate.com/images/2023-07/citi-open-stadium-64a7df8840862.jpg@webp",
+                "pageUrl": "https://tennisuptodate.com/atp/doping-was-only-part-of-it-akira-santillan-hit-with-record-seven-year-ban-after-misleading-investigators",
+                "look": "67478d49870b9545",
+                "middle": "82870f4d13152696"
+              },
+              {
+                "url": "https://r.testifier.nl/Acbs8526SDKI/resizing_type:fill/width:1200/height:900/plain/https://s3-newsifier.ams3.digitaloceanspaces.com/tennisuptodate.com/images/2026-11/generaltennisballs2-6af724d665bfa.jpg@webp",
+                "pageUrl": "https://tennisuptodate.com/atp/doping-was-only-part-of-it-akira-santillan-hit-with-record-seven-year-ban-after-misleading-investigators",
+                "look": "31198b0b0b42606c",
+                "middle": "3418190999c9c8cc"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     }
@@ -6918,6 +7062,6 @@
     "10 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T14:03:06.811Z",
-  "revisedAt": "2026-12-23T14:41:10.680Z",
+  "revisedAt": "2026-12-23T14:42:04.942Z",
   "checkedAt": "2026-12-23T14:03:06.811Z"
 }
