@@ -47,6 +47,13 @@ export function missing(rows = [], up = {}) {
   return out;
 }
 
+/* What is on the account and not in our record: posted by hand, or published by Instagram as it answered with an error
+   (the Chinese soldier's Reel, 2026-12-23: "an unexpected error … retry later", at the last step). Pure. */
+export function unrecorded(rows = [], media = [], { now = Date.now(), hours = 48 } = {}) {
+  const ours = new Set(rows.map(r => String(r?.mediaId || '')));
+  return media.filter(x => x?.id && !ours.has(String(x.id)) && now - Date.parse(x.timestamp) <= hours * 3600000);
+}
+
 /* What Meta's answer about one post means, in a few words. Pure. */
 export function verdict(answer) {
   if (!answer) return 'not answered';
@@ -88,7 +95,13 @@ async function main() {
   say(`${rows.length} posts in the record from the last ${days} days`);
 
   if (ig && igUser) {
-    try { up.instagram = (await listAll(GRAPH, `${igUser}/media`, { fields: 'id,timestamp', limit: '100', access_token: ig })).ids; say(`Instagram: ${up.instagram.size} posts up on the account`); }
+    try {
+      const all = await listAll(GRAPH, `${igUser}/media`, { fields: 'id,timestamp,permalink,caption', limit: '100', access_token: ig });
+      up.instagram = all.ids; say(`Instagram: ${up.instagram.size} posts up on the account`);
+      const more = unrecorded(rows, [...all.extra.values()]);
+      say(`UP ON INSTAGRAM AND NOT IN THE RECORD, last two days: ${more.length}`);
+      for (const x of more) say(`  ${x.timestamp} ${x.permalink} — ${String(x.caption || '').split('\n')[0].slice(0, 90)}`);
+    }
     catch (e) { say(`Instagram: could not list — ${e.message}`); }
   }
   let page = null;
