@@ -3458,6 +3458,10 @@ is built, tested when it is, and written up here when it lands.
     only there is there a Reel made from a link, which the new plan had
     proposed for a place in the day (it goes out when the owner says).
 
+    `.nojekyll`: the site is served as it stands. GitHub ran every file through
+    Jekyll first, which nothing here uses, and on 2026-12-23 that step asked a
+    server that was down and a fixed app did not go online.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
