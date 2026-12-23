@@ -463,7 +463,7 @@
             "https://static.toiimg.com/photo/msid-136971277,imgsize-477776.cms"
           ],
           "photoError": "no picture — the owner’s choice",
-          "revised": 10,
+          "revised": 12,
           "ours": "Nine labourers have been found dead in a rented house in Odisha's Kandhamal district, and police suspect fumes from a generator running indoors.",
           "looked": [
             {
@@ -488,73 +488,106 @@
               ]
             }
           ],
-          "picturePages": [
-            "now:https://www.thequint.com/news/breaking-news/workers-die-generator-fume-suffocation-odisha",
-            "now:https://www.india.com/news/india/odisha-accident-kandhamal-tregedy-mohan-charan-majhi-chief-minister-purana-sahi-nayagarh-region-sarangagarh-breaking-news-8555981/",
-            "now:https://www.newsx.com/regionals/9-workers-switch-on-generator-after-power-cut-go-to-sleep-in-locked-room-all-found-dead-next-morning-in-odisha-what-went-wrong-300814/",
-            "now:https://www.dynamitenews.com/national/odisha-horror-9-labourers-die-after-suspected-generator-fume-inhalation-cm-mohan-majhi-orders-probe",
-            "now:https://thecsrjournal.in/odisha-nine-workers-found-dead-inside-home-investigation-underway"
-          ],
           "theirHeadline": "9 workers found dead at Odisha home, suffocation from generator fumes suspected",
           "ownHeadline": true,
-          "coverLine": "Nine men, one generator, a closed house",
-          "hook": "Nine men went to sleep with a generator running indoors.",
-          "told": [
-            "They were masons and labourers in Kandhamal in Odisha, and when the power went they switched it on and shut the doors and windows.",
-            "On Wednesday morning all nine were found dead, and police suspect the fumes filled the house while they slept.",
-            "A generator's exhaust carries carbon monoxide, a gas with no colour and no smell, so nobody asleep in a closed room can know that it is there.",
-            "The men had come from Nayagarh for the work, and the state has ordered an investigation and Rs 4 lakh for each family.",
-            "If you run one this winter, keep it outdoors, over 20 feet from any door or window."
-          ],
-          "whole": {
-            "news": "On Wednesday morning all nine were found dead, and police suspect the fumes filled the house while they slept.",
-            "matters": "A generator's exhaust carries carbon monoxide, a gas with no colour and no smell, so nobody asleep in a closed room can know that it is there."
-          },
-          "scenes": [
-            {
-              "say": 1,
-              "word": "Odisha",
-              "kind": "map",
-              "map": "india",
-              "marks": [
-                {
-                  "id": "or",
-                  "label": "Kandhamal, Odisha"
-                }
-              ]
-            },
-            {
-              "say": 3,
-              "word": "carbon",
-              "kind": "list",
-              "title": "Carbon monoxide",
-              "items": [
-                {
-                  "label": "No colour",
-                  "icon": "wind"
-                },
-                {
-                  "label": "No smell",
-                  "icon": "wind"
-                },
-                {
-                  "label": "Can kill people as they sleep",
-                  "icon": "triangle-alert"
-                }
-              ]
-            },
-            {
-              "say": 5,
-              "word": "20",
-              "kind": "number",
-              "big": "20 feet",
-              "small": "from any door or window",
-              "icon": "house"
-            }
-          ],
           "moving": {
             "at": "2026-12-23T11:20:41.008Z",
             "made": "india-1-moving"
+          },
+          "fivew": {
+            "form": 5,
+            "hook": "Why did nine Odisha workers never wake up?",
+            "parts": [
+              {
+                "w": "who",
+                "say": [
+                  "Nine masons and labourers from Nayagarh, sharing a rented house."
+                ],
+                "chips": [
+                  {
+                    "text": "nine workers",
+                    "icon": "users"
+                  },
+                  {
+                    "text": "a rented house",
+                    "icon": "house"
+                  }
+                ]
+              },
+              {
+                "w": "what",
+                "say": [
+                  "In a power cut they ran a generator inside, shut the doors and windows, and slept.",
+                  "All nine were found dead."
+                ],
+                "chips": [
+                  {
+                    "text": "a generator running indoors",
+                    "icon": "zap"
+                  },
+                  {
+                    "text": "doors and windows shut",
+                    "icon": "door-open"
+                  }
+                ]
+              },
+              {
+                "w": "when",
+                "say": [
+                  "On Wednesday morning, in Kandhamal."
+                ],
+                "chips": [
+                  {
+                    "text": "Kandhamal district",
+                    "icon": "map-pin"
+                  }
+                ]
+              },
+              {
+                "w": "why",
+                "say": [
+                  "Police suspect its fumes.",
+                  "A generator gives off carbon monoxide, with no colour and no smell, so nobody asleep can know."
+                ],
+                "chips": [
+                  {
+                    "text": "carbon monoxide",
+                    "icon": "wind"
+                  },
+                  {
+                    "text": "no colour, no smell",
+                    "icon": "ban"
+                  }
+                ]
+              },
+              {
+                "w": "now",
+                "say": [
+                  "An investigation is ordered.",
+                  "If you run one, keep it outdoors, more than 20 feet from any door or window."
+                ],
+                "chips": [
+                  {
+                    "text": "keep it outdoors",
+                    "icon": "house"
+                  },
+                  {
+                    "text": "20 feet from any door",
+                    "icon": "door-open"
+                  }
+                ]
+              }
+            ],
+            "date": "2026-12-23",
+            "time": null,
+            "place": {
+              "map": "india",
+              "id": "or",
+              "name": "Odisha",
+              "pin": "Kandhamal"
+            },
+            "count": null,
+            "at": "2026-12-23T11:22:55.491Z"
           }
         }
       ],
@@ -578,160 +611,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "india-1-moving",
-          "of": "india-1",
-          "story": "Nine workers in Odisha found dead after sleeping with a generator on indoors",
-          "files": [
-            "data/editions/2026-12-23-breaking-0631/india/1/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-23-breaking-0631/india/1/moving-cover.jpg",
-          "poster": "data/editions/2026-12-23-breaking-0631/india/1/moving-cover.jpg",
-          "small": "data/editions/2026-12-23-breaking-0631/india/1/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-23-breaking-0631/caption-india-1-moving.txt",
-          "alts": "",
-          "coverKey": "1|Nine men, one generator, a closed house",
-          "drawn": "2026-12-23T11:20:41.008Z",
-          "seconds": 41,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-23T11:20:41.008Z",
-            "script": "Nine labourers have been found dead in a rented house in Odisha's Kandhamal district, and police suspect fumes from a generator running indoors.",
-            "headline": "Nine workers in Odisha found dead after sleeping with a generator on indoors",
-            "figures": [
-              "9"
-            ],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 13,
-            "better": [
-              "The opening picture fills the whole screen, where the foot of it was black",
-              "No empty moment: the opening line stays until the next words come",
-              "Numbers stand out: half as big again as the words round them, as they are said",
-              "A picture that comes back is a new, nearer shot, not the same one again",
-              "The person in a picture stays in it while the shot moves"
-            ],
-            "measured": {
-              "shot": 4.14,
-              "wpm": 190,
-              "sharp": 750,
-              "asks": 2,
-              "again": 0,
-              "blank": 0
-            },
-            "hook": "Nine men went to sleep with a generator running indoors.",
-            "heard": 0.9512546967257113,
-            "look": "paper",
-            "mood": "grief",
-            "music": "news bed, sombre",
-            "narration": "Nine men went to sleep with a generator running indoors. They were masons and labourers in Kandhamal in Odisha, and when the power went they switched it on and shut the doors and windows. On Wednesday morning all nine were found dead, and police suspect the fumes filled the house while they slept. A generator's exhaust carries carbon monoxide, a gas with no colour and no smell, so nobody asleep in a closed room can know that it is there. The men had come from Nayagarh for the work, and the state has ordered an investigation and Rs 4 lakh for each family. If you run one this winter, keep it outdoors, over 20 feet from any door or window.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "Odisha",
-                "kind": "map",
-                "map": "india",
-                "marks": [
-                  {
-                    "id": "or",
-                    "label": "Kandhamal, Odisha"
-                  }
-                ]
-              },
-              {
-                "say": 3,
-                "word": "carbon",
-                "kind": "list",
-                "title": "Carbon monoxide",
-                "items": [
-                  {
-                    "label": "No colour",
-                    "icon": "wind"
-                  },
-                  {
-                    "label": "No smell",
-                    "icon": "wind"
-                  },
-                  {
-                    "label": "Can kill people as they sleep",
-                    "icon": "triangle-alert"
-                  }
-                ]
-              },
-              {
-                "say": 5,
-                "word": "20",
-                "kind": "number",
-                "big": "20 feet",
-                "small": "from any door or window",
-                "icon": "house"
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://img.mathrubhumi.com/view/acePublic/alias/contentid/1vydghh0dde8j00vlom/0/death-png.jpeg?$p=f162f31&f=16%3A9&w=1200&q=1",
-                "pageUrl": "https://english.mathrubhumi.com/news/india/nine-workers-die-of-suffocation-after-generator-fumes-fill-rented-house-in-odishas-kandhamal-y8mi3t6n",
-                "look": "fb3d8c3d67eee670",
-                "middle": "ed7e0e67c3c5c5e5"
-              },
-              {
-                "url": "https://img.republicworld.com/all_images/2026/12/odisha-tragedy-9-labourers-found-dead-in-rented-house-generator-fumes-suspected-to-have-caused-suffocation-1798007331984-1280x720.webp",
-                "pageUrl": "https://www.republicworld.com/india/odisha-tragedy-9-labourers-found-dead-in-rented-house-generator-fumes-suspected-to-have-caused-suffocation-2026-12-23-143956",
-                "look": "e06241808818161c",
-                "middle": "c0c080211890312e"
-              },
-              {
-                "url": "https://static.india.com/wp-content/uploads/2026/12/Masked-Rescue-Team-Outside-Rural-Shack.png",
-                "pageUrl": "https://www.india.com/news/india/odisha-accident-kandhamal-tregedy-mohan-charan-majhi-chief-minister-purana-sahi-nayagarh-region-sarangagarh-breaking-news-8555981/",
-                "look": "91637266c6d69e8e",
-                "middle": "119092939ba1390f"
-              },
-              {
-                "url": "https://static.india.com/wp-content/uploads/userphoto/550-whatsapp-image-2026-09-23-at-12-12-46-pm.jpeg?impolicy=Medium_Widthonly&w=1200",
-                "pageUrl": "https://www.india.com/news/india/odisha-accident-kandhamal-tregedy-mohan-charan-majhi-chief-minister-purana-sahi-nayagarh-region-sarangagarh-breaking-news-8555981/",
-                "look": "d298d0d28c44c4c0",
-                "middle": "9218d0d28ec6c6c0"
-              },
-              {
-                "url": "https://assets-news-bcdn.dailyhunt.in/cmd/resize/1200x630_75/fetchdata20/images/a0/a3/f7/a0a3f78e9d9ae86a8c917ccd9c13e2964200c0b8aa6110bd511a2b57d4c04297.webp",
-                "pageUrl": "https://m.dailyhunt.in/news/india/english/orange+prime+news+english-epaper-orngpmen/odisha+nine+workers+die+of+suspected+suffocation+after+generator+fumes+fill+house+in+kandhamal-newsid-n737553888",
-                "look": "0707078787878793",
-                "middle": "03030303030362e2"
-              },
-              {
-                "url": "https://cms.patrika.com/wp-content/uploads/2026/12/Odisha-workers-suffocation_558520.webp",
-                "pageUrl": "https://www.patrika.com/en/national-news/odisha-masons-killed-sleeping-generator-fumes-kandhamal-21285623",
-                "look": "4f4fc6c6e6e68682",
-                "middle": "0682038381830101"
-              },
-              {
-                "url": "https://d3jde0c4xcko0v.cloudfront.net/production/23-12-26/news/60g4r3mxzpqdjy.webp",
-                "pageUrl": "https://udayavani.com/national/nine-workers-die-of-suffocation-in-odishas-kandhamal-district-police-302849?lang=en",
-                "look": "8363668793191c04",
-                "middle": "01e1e361211d1f13"
-              },
-              {
-                "url": "https://www.newsx.com/wp-content/uploads/2026/12/odisha-workers-death.jpg",
-                "pageUrl": "https://www.newsx.com/regionals/9-workers-switch-on-generator-after-power-cut-go-to-sleep-in-locked-room-all-found-dead-next-morning-in-odisha-what-went-wrong-300814/",
-                "look": "96962c0d0bf3773f",
-                "middle": "13166e0d0df9f33d"
-              },
-              {
-                "url": "https://s3.ap-south-1.amazonaws.com/static.dynamitenews.com/wp-content/uploads/2026/12/Odisha.jpg",
-                "pageUrl": "https://www.dynamitenews.com/national/odisha-horror-9-labourers-die-after-suspected-generator-fume-inhalation-cm-mohan-majhi-orders-probe",
-                "look": "32929190504a193c",
-                "middle": "70703031b29c1ade"
-              }
-            ],
-            "ear": {
-              "heard": 0.991,
-              "bad": []
-            },
-            "tries": 1
-          }
         }
       ]
     }
@@ -742,6 +621,6 @@
     "no photo — no picture — the owner’s choice",
     "Feeds that failed: gnews-nation: HTTP 429; et-markets: HTTP 403"
   ],
-  "revisedAt": "2026-12-23T11:20:41.008Z",
+  "revisedAt": "2026-12-23T11:22:55.492Z",
   "checkedAt": "2026-12-23T06:31:32.109Z"
 }

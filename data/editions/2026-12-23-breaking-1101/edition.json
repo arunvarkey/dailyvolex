@@ -419,35 +419,15 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “China weighs broader rare earth curbs in response to US chip Bill: Sources”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “China weighs broader rare earth curbs in response to US chip Bill: Sources”. The card carries the photograph published with the report.",
+          "withdrawn": "unnamed people on what a government might do: nothing has been decided"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "world-1",
-          "story": "China weighs broader rare earth curbs in response to US chip Bill: Sources",
-          "files": [
-            "data/editions/2026-12-23-breaking-1101/world/1/slide-1.jpg",
-            "data/editions/2026-12-23-breaking-1101/world/1/slide-2.jpg",
-            "data/editions/2026-12-23-breaking-1101/world/1/slide-3.jpg",
-            "data/editions/2026-12-23-breaking-1101/world/1/slide-4.jpg",
-            "data/editions/2026-12-23-breaking-1101/world/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-23-breaking-1101/world/1/slide-1.jpg",
-          "small": "data/editions/2026-12-23-breaking-1101/world/1/small.jpg",
-          "drawn": "2026-12-23T11:02:09.643Z",
-          "alts": "data/editions/2026-12-23-breaking-1101/world/1/alt.json",
-          "caption": "data/editions/2026-12-23-breaking-1101/caption-world-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
-    "Feeds that failed: gnews-world: HTTP 429; indian-express: HTTP 429; gnews-india: HTTP 429",
-    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "Feeds that failed: gnews-world: HTTP 429; indian-express: HTTP 429; gnews-india: HTTP 429"
+  ],
+  "revisedAt": "2026-12-23T11:22:39.112Z"
 }
