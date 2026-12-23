@@ -10739,6 +10739,12 @@ ok('and the word above the headline follows the desk',
       const mine = tl.cuts.filter(c => c.pic === 2), said = tl.captions.find(c => c.words.some(w => /^Luque/.test(w)));
       return mine.length === 1 && mine[0].move === 'named' && Math.abs(mine[0].at - said.at) < 0.011 && tl.cuts.filter(c => c.pic < 2).length >= 3;
     })());
+    ok('a photograph named for one of the people in a story is shown as that name is said, never under another\'s', (() => {
+      const two = [{ name: 'Viswanathan Anand' }, { name: 'D Gukesh' }, { name: 'Magnus Carlsen' }, { name: 'Chennai', place: true }];
+      return MO.faceIn('https://im.rediff.com/1200-630/sports/2024/nov/14carlsen.gif', two) === 'Magnus Carlsen' && MO.faceIn('https://a.com/img/viswanathan-anand-vijay_1200x800.jpeg?x=carlsen', two) === 'Viswanathan Anand'
+        && MO.faceIn('https://a.com/anand-carlsen.jpg', two) === null && MO.faceIn('https://a.com/Mandhana-Shafali-centuries.jpg', [{ name: 'Smriti Mandhana' }, { name: 'Shafali Verma' }]) === null && MO.faceIn('https://a.com/chennai.jpg', two) === null && MO.faceIn('https://a.com/100%25-carlsen%zz.jpg', two) === 'Magnus Carlsen' && MO.faceIn('https://a.com/eastwood.jpg', [{ name: 'Clint Eastwood' }]) === null
+        && /faceIn\(p\.url, people\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'));
+    })());
     ok('a picture of our own comes in on its word, once, and stays to be read; it says nothing the story does not, and draws no disputed border', await (async () => {
       const SC = await import('./lib/scenes.mjs');
       const st = { headline: 'x', ours: 'x', hook: 'India arrested this man in 1963 as a spy.', told: ['Wang Qi was a Chinese army surveyor who lost his way in a forest near the border and ended up in India.', 'He was jailed for spying, and spent six years in prison until a court freed him in 1969, long after the war.', 'When he came out he settled in a village in Madhya Pradesh, where he married a local woman and raised a family.'] };

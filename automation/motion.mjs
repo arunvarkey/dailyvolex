@@ -60,7 +60,7 @@ import { coverageFeeds, otherReports, isStockish, fileWanted, fileByAddress } fr
 import { downloadImage } from './lib/imagery.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
-import { clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
+import { faceIn, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
 import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiveStale, fiveIdOf, isFive,
   FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { groupOf } from './lib/timing.mjs';
@@ -312,7 +312,7 @@ const findArticle = () => (FINDER ||= finder({ most: 60 }));
 /* A picture a computer made, known by its address: some say so in it, and some hide the address that says so inside
    another, in base64. On 2026-12-23 two of eight in the gallium Reel were such, one of them from ".../ai_generated/…"
    wrapped that way, and only the eye that looked at the frames caught them. */
-const MADE_UP = /ai[-_ ]?generat|generated[-_ ](?:by[-_ ])?ai|gemini[-_ ]generated|chatgpt[-_ ]image|dall[-_·]?e[-_ \d]|midjourney|\baigc\b|firefly[-_ ]|\/\/(?:[^/]*\.)?ua\.news\//i;
+const MADE_UP = /ai[-_ ]?generat|generated[-_ ](?:by[-_ ])?ai|gemini[-_ ]generated|chatgpt[-_ ]image|dall[-_·]?e[-_ \d]|midjourney|\baigc\b|firefly[-_ ]|\/\/(?:[^/]*\.)?(?:ua\.news|karlobag\.eu)\//i;
 export const madeUp = url => {
   const inside = (String(url).match(/[A-Za-z0-9_-]{24,}={0,2}/g) || []).map(x => { try { return Buffer.from(x, 'base64url').toString('latin1'); } catch { return ''; } }).filter(x => /^https?:|\/[\w-]+\//.test(x));
   let plain = String(url); try { plain = decodeURIComponent(plain); } catch {}
@@ -838,9 +838,11 @@ async function makeAll(jobs, outDir) {
         const said = r.kept ? { open: r.kept.open, close: r.kept.close, parts: r.kept.parts }
           : { open: r.open ? secs[r.open] || 0 : 0, close: secs[close] || 0, parts: r.told.map((text, i) => ({ seconds: secs[r.parts[i]] || 0,
             ...(heard?.[r.parts[i]] ? { times: alignWords(pieces(text).flat(), heard[r.parts[i]], secs[r.parts[i]]).times } : {}) })) };
+        const people = titlesFor(r.told, { desk: r.section?.id });
         const tl = voicedTimeline(r.view, { open: said.open, close: said.close,
           ...(TOLD ? { rests: arcOf(r.told).map(a => a.rest) } : {}),
-          pictures: [...r.pics.map(p => ({ name: p.who?.name || (p.file ? p.name : null), once: !!(p.who || p.own || p.person) })), ...(r.story.scenes || []).map(scene => ({ scene }))],
+          pictures: [...r.pics.map((p, i) => { const face = i && !p.who && !p.file && !p.own ? faceIn(p.url, people) : null;
+            return { name: p.who?.name || (p.file ? p.name : face), once: !!(p.who || p.own || p.person || face) }; }), ...(r.story.scenes || []).map(scene => ({ scene }))],
           parts: r.told.map((text, i) => ({ text, ...said.parts[i] })) });
         const mood = moodOf(r.story, r.section.id);
         const variant = variantFor(mood, { breaking: r.edition.kind === 'breaking' });

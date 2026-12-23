@@ -401,6 +401,18 @@ export function voicedTimeline(story, { open = 0, line = 0, parts = null, close 
   return tl;
 }
 
+/* Whose face a photograph is, where its address says so and the story names two people or more: Carlsen's
+   ("14carlsen.gif") was on the screen as the voice said "Viswanathan Anand" (2026-12-23). One named for one of
+   them comes in as that name is said, and once; one named for two, or for nobody, is anybody's shot. Pure. */
+export function faceIn(url, people) {
+  const file = decodeURIComponent(String(url || '').split(/[?#]/)[0].split('/').pop().replace(/%(?![0-9a-f]{2})/gi, '')).toLowerCase();
+  const all = [...new Set((people || []).filter(p => p && !p.place && !p.body).map(p => p.name))];
+  if (all.length < 2) return null;
+  const its = all.filter(n => { const last = n.split(/\s+/).pop().toLowerCase(); return last.length > 4 && file.includes(last); });
+  // "Mandhana-Shafali-centuries": two people, though the second goes by her first name.
+  return its.length === 1 && !all.some(n => n !== its[0] && n.toLowerCase().split(/\s+/).some(w => w.length > 4 && file.includes(w))) ? its[0] : null;
+}
+
 /* The shots of a voiced Reel (the owner, 2026-12-19: "always try to get more
    pictures or videos"). The first holds the story's own photograph through
    the headline; after it, a cut each time a caption starts once the shot
