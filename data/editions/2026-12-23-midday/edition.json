@@ -5337,8 +5337,110 @@
           "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Rajasthan Royals pass to a group led by Aditya Mittal”.",
           "theirHeadline": "Rajasthan Royals officially change ownership as Aditya Mittal takes charge, Adar Poonawalla acquires 19% stake",
           "ownHeadline": true,
-          "revised": 2,
-          "ours": "Rajasthan Royals have changed hands, with a group led by Aditya Mittal taking over the team that won the first IPL in 2008."
+          "revised": 8,
+          "ours": "Rajasthan Royals have changed hands, with a group led by Aditya Mittal taking over the team that won the first IPL in 2008.",
+          "looked": [
+            {
+              "say": "Aditya Mittal is the son of the steel billionaire Lakshmi Mittal, and their family's company has completed its purchase of Rajasthan Royals.",
+              "from": [
+                "https://www.business-standard.com/sports/business/aditya-mittal-s-westview-completes-acquisition-of-rajasthan-royals-poonawalla-takes-19-stake-126122300158_1.html",
+                "https://www.billionaires.africa/2026/12/23/steel-billionaire-lakshmi-mittals-family-buys-cricket-team-rajasthan-royals-for-1-65-billion/"
+              ]
+            },
+            {
+              "say": "An American group had agreed in March to buy the team for 1.63 billion dollars, but that deal fell through.",
+              "from": [
+                "https://www.cricexec.com/rajasthan-royals-sold-to-mittal-family-in-us-1-65-billion-deal-after-prior-agreement-collapses/689572572/",
+                "https://www.theweek.in/news/sports/2026/03/24/ipl-2026-who-is-kal-somani-us-based-entrepreneur-led-consortium-to-buy-rajasthan-royals-for-this-sum.html"
+              ]
+            },
+            {
+              "say": "The Mittals' own agreement, in May, valued the Royals and two sister teams, in South Africa and Barbados, at about 1.65 billion dollars.",
+              "from": [
+                "https://www.cricexec.com/rajasthan-royals-sold-to-mittal-family-in-us-1-65-billion-deal-after-prior-agreement-collapses/689572572/",
+                "https://www.socialsamosa.com/industry-updates/cci-1-65-bn-acquisition-rajasthan-royals-two-franchises-mittal-poonawalla-12547373"
+              ]
+            },
+            {
+              "say": "The Royals have won one title, the first IPL in 2008.",
+              "from": [
+                "https://heavy.com/sports/cricket/ipl-winners-list-trophy-runners-up/",
+                "https://www.outlookindia.com/sports/cricket/rcb-vs-gtipl-2026-final-royal-challengers-bengaluru-v-gujarat-titans-narendra-modi-stadium-ahmedabad-in-pics"
+              ]
+            }
+          ],
+          "coverLine": "The first IPL champions have a new owner",
+          "hook": "Who now owns the team that won the first IPL?",
+          "told": [
+            "Aditya Mittal does, the son of the steel billionaire Lakshmi Mittal, after their family's company completed its purchase of Rajasthan Royals.",
+            "It was almost somebody else's, because an American group had agreed in March to buy the team for 1.63 billion dollars, but that deal fell through.",
+            "The Mittals' own agreement, in May, valued the Royals and two sister teams, in South Africa and Barbados, at about 1.65 billion dollars.",
+            "Now he says he wants the team's next chapter to be its most successful, and fans have waited long enough, as that first title in 2008 is still its only one."
+          ],
+          "toldAt": "2026-12-23T23:26:13.236Z",
+          "whole": {
+            "news": "Aditya Mittal does, the son of the steel billionaire Lakshmi Mittal, after their family's company completed its purchase of Rajasthan Royals.",
+            "matters": "Now he says he wants the team's next chapter to be its most successful, and fans have waited long enough, as that first title in 2008 is still its only one."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "March",
+              "kind": "list",
+              "title": "How it changed hands",
+              "items": [
+                {
+                  "label": "March: an American group agrees",
+                  "icon": "handshake"
+                },
+                {
+                  "label": "Then that deal falls through",
+                  "icon": "file-text"
+                },
+                {
+                  "label": "May: the Mittals agree to buy",
+                  "icon": "handshake"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "sister",
+              "kind": "list",
+              "title": "Three teams, one deal",
+              "items": [
+                {
+                  "label": "Rajasthan Royals, India",
+                  "icon": "trophy"
+                },
+                {
+                  "label": "Paarl Royals, South Africa",
+                  "icon": "trophy"
+                },
+                {
+                  "label": "Barbados Royals",
+                  "icon": "trophy"
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "2008",
+              "kind": "number",
+              "big": "1 title",
+              "small": "the first IPL, in 2008",
+              "icon": "trophy"
+            }
+          ],
+          "picturePages": [
+            "now:https://www.business-standard.com/sports/business/aditya-mittal-s-westview-completes-acquisition-of-rajasthan-royals-poonawalla-takes-19-stake-126122300158_1.html",
+            "now:https://www.newsbytesapp.com/news/sports/aditya-mittal-to-serve-as-lead-owner-of-rajasthan-royals/story",
+            "now:https://www.timesofsports.com/cricket/news/aditya-mittal-closes-1-65b-rajasthan-royals-takeover-deal/",
+            "now:https://www.nationpress.com/sports/mittals-complete-rajasthan-royals-takeover",
+            "now:https://www.billionaires.africa/2026/12/23/steel-billionaire-lakshmi-mittals-family-buys-cricket-team-rajasthan-royals-for-1-65-billion/",
+            "now:https://www.sportscapemagazine.com/blog/aditya-mittals-westview-sports-completes-acquisition-of-rajasthan-royals-adar-poonawalla-takes-19-stake",
+            "https://www.cricexec.com/rajasthan-royals-sold-to-mittal-family-in-us-1-65-billion-deal-after-prior-agreement-collapses/689572572/"
+          ]
         },
         {
           "headline": "Olympic champion Beatrice Chebet named International Event Ambassador for Mumbai Marathon",
@@ -5747,7 +5849,7 @@
           ],
           "cover": "data/editions/2026-12-23-midday/sports/1/slide-1.jpg",
           "small": "data/editions/2026-12-23-midday/sports/1/small.jpg",
-          "drawn": "2026-12-23T10:29:19.351Z",
+          "drawn": "2026-12-23T23:26:07.859Z",
           "alts": "data/editions/2026-12-23-midday/sports/1/alt.json",
           "caption": "data/editions/2026-12-23-midday/caption-sports-1.txt",
           "commentOn": "",
@@ -5773,6 +5875,6 @@
     "2 of 9 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T11:35:05.210Z",
-  "revisedAt": "2026-12-23T23:08:20.712Z",
+  "revisedAt": "2026-12-23T23:26:13.236Z",
   "checkedAt": "2026-12-23T11:35:05.210Z"
 }
