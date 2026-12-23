@@ -11664,6 +11664,9 @@ ok('and the word above the headline follows the desk',
       return a.kind === 'boring' && a.note === 'taken off the list: too much text' && b.kind === 'voice' && b.post === 'india-3-moving' && b.note === 'Reel taken off the list: too robotic' && c.kind === 'repeat' && o.kind === 'other' && /family asked/.test(o.note) && plain.kind === 'not-news'
         && F2.whyDeleted(fb, { now }).map(x => x.label + x.n).join() === 'Voice or sound bad2,Old or a repeat1' && R2.asked('/remove india-3 boring — too much text').why === 'boring — too much text' && R2.asked('/remove india-3 repeat').why === 'old or a repeat'; })());
   const back = H.takeBack(held, ED, 'world-2', now);
+  ok('a story with an approval waiting is not withdrawn by whoever tidies a list, only with the owner\'s word; one that is out already is not taken for one waiting',
+    H.takeBack(held, ED, 'world-2', now, [{ edition: ED, post: 'world-2-moving' }]).every(e => e.posts.every(p => p.id !== 'world-2-moving' || !p.state))
+      && /back\.length && !process\.argv\.includes\('--approved'\)\) throw/.test(readFileSync(join(TEST_ROOT, 'automation/dv.mjs'), 'utf8')));
   ok('a story withdrawn takes its Reel out of the line with it, wherever it is lined up, and no other story\'s',
     back.length === 1 && back[0].posts[0].state === 'withdrawn' && !back[0].posts[1].state && H.takeBack(held, 'another', 'world-2').length === 0
       && H.indexOf(back, now, ledger).held.flatMap(e => e.posts).map(p => p.id).join() === 'world-4');

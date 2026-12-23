@@ -608,13 +608,19 @@ async function cmdWithdraw() {
   const edition = await load(ROOT, id);
   // Which headline it is, said — and, with --expect, checked — before it goes.
   const named = (edition.sections || []).flatMap(s => s.posts || []).find(p => p.id === post && p.kind === 'carousel');
+  /* The owner has approved it and it is waiting its turn. That is theirs to take back, not whoever is tidying a list:
+     on 2026-12-23 an older Reel was withdrawn for a newer one, and with it, unasked, went cards with an approval on
+     them (they had gone out the night before, so nothing was lost). `--approved` when they have said so, or when it
+     is wrong and must not go out. */
+  const rows = (await readJson(join(ROOT, 'data/ledger.json'), { posted: [] })).posted || [];
+  const back = takeBack(await heldEntries(), id, post, Date.now(), rows);
+  if (back.length && !process.argv.includes('--approved')) throw new Error(`${post} is approved and waiting to go out (${back.map(e => e.runUrl || e.run).join(', ')}): only the owner takes it back — with their word, or if it is wrong, add --approved`);
   if (!withdraw(edition, post, why, { expect })) throw new Error(`${post} is not on offer in ${id}`);
   // The app is told to fetch this edition afresh; the phone is not pointed
   // at it (it may not be today's).
   edition.revisedAt = new Date().toISOString();
   await saveInPlace(ROOT, edition);
   // Lined up already: passed over, and its place in the day is free again.
-  const back = takeBack(await heldEntries(), id, post);
   for (const e of back) await writeFile(join(ROOT, HELD_DIR, `${e.run}.json`), JSON.stringify(e, null, 2) + '\n', 'utf8');
   await writeHeldIndex();
   console.log(`${post} (“${named?.story || '?'}”) is withdrawn from ${id}: ${why}${back.length ? ' — it was lined up, and its place is free again' : ''}`);

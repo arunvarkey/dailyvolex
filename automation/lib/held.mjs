@@ -127,10 +127,10 @@ export const finished = (p, edition, ledgerRows = []) =>
 
 /* The story of a post was withdrawn: it, and anything made from it, is passed
    over wherever it is lined up. The entries that change, changed. */
-export function takeBack(entries, edition, postId, now = Date.now()) {
-  const its = id => id === postId || String(id).startsWith(postId + '-');
-  return (entries || []).filter(e => e && e.edition === edition && (e.posts || []).some(p => !p.state && its(p.id)))
-    .map(e => ({ ...e, posts: e.posts.map(p => p.state || !its(p.id) ? p
+export function takeBack(entries, edition, postId, now = Date.now(), ledgerRows = []) {
+  const its = p => !p.state && (p.id === postId || String(p.id).startsWith(postId + '-')) && !alreadyPosted(p, edition, ledgerRows);
+  return (entries || []).filter(e => e && e.edition === edition && (e.posts || []).some(its))
+    .map(e => ({ ...e, posts: e.posts.map(p => !its(p) ? p
       : { ...p, state: 'withdrawn', at: new Date(now).toISOString() }) }));
 }
 
