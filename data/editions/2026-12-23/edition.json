@@ -4683,7 +4683,7 @@
           ],
           "toldAt": "2026-12-23T22:42:12.468Z",
           "moving": {
-            "at": "2026-12-23T22:40:43.099Z",
+            "at": "2026-12-23T23:08:20.712Z",
             "made": "world-7-moving"
           },
           "photoPassed": [
@@ -6366,11 +6366,11 @@
           "caption": "data/editions/2026-12-23/caption-world-7-moving.txt",
           "alts": "",
           "coverKey": "1|Two days without war, for Christmas",
-          "drawn": "2026-12-23T22:40:43.099Z",
+          "drawn": "2026-12-23T23:08:20.712Z",
           "seconds": 37,
           "checked": null,
           "motion": {
-            "made": "2026-12-23T22:40:43.099Z",
+            "made": "2026-12-23T23:08:20.712Z",
             "script": "Russia and Ukraine have begun a 48-hour ceasefire for Christmas, and both say they will answer if the other side breaks it.",
             "headline": "Russia and Ukraine begin a 48-hour ceasefire for Christmas",
             "figures": [],
@@ -6387,15 +6387,15 @@
               "The last page has a bigger picture, and what happened or a question under it"
             ],
             "measured": {
-              "shot": 4.66,
-              "wpm": 193,
-              "sharp": 767,
+              "shot": 4.12,
+              "wpm": 194,
+              "sharp": 1024,
               "asks": 2,
               "again": 0,
               "blank": 0
             },
             "hook": "Can a war stop for 48 hours for Christmas?",
-            "heard": 0.9768518518518519,
+            "heard": 0.9925925925925926,
             "look": "paper",
             "mood": "conflict",
             "music": "news bed, urgent",
@@ -6409,39 +6409,43 @@
                 1
               ],
               [
-                6,
-                10
+                5.9,
+                6
               ],
               [
-                9.6,
+                9.4,
                 2
               ],
               [
-                13.7,
-                11
-              ],
-              [
-                17.4,
+                12.2,
                 3
               ],
               [
-                20.2,
+                14,
+                7
+              ],
+              [
+                18.1,
                 4
               ],
               [
-                23,
-                12
-              ],
-              [
-                27.6,
+                20.8,
                 5
               ],
               [
-                30.8,
-                6
+                24.9,
+                8
+              ],
+              [
+                28.3,
+                0
+              ],
+              [
+                31.4,
+                1
               ]
             ],
-            "narration": "Can a war stop for 48 hours for Christmas? Russia and Ukraine have said theirs will, from the start of 24 December, in the first Christmas ceasefire of a war that has lasted nearly five years. It was agreed with help from the US, and two more pauses are planned, over New Year and over the Orthodox Christmas in January. But only on Tuesday, a Russian air attack on the city of Zaporizhzhia killed six people, two of them after a supermarket was hit. So both sides say they will answer if the other breaks it, and people there have two days to find out if the sky stays quiet.",
+            "narration": "Can a war stop for 48 hours for Christmas? Russia and Ukraine have said theirs will, from the start of 24 December, in the first Christmas ceasefire of a war that has lasted nearly five years. It was agreed with help from the US, and two more pauses are planned, over New Year and over the Orthodox Christmas in January. But in the hours before it began, Russian missiles and drones hit cities across Ukraine, and at least 16 people were killed. So both sides say they will answer if the other breaks it, and people there have two days to find out if the sky stays quiet.",
             "scenes": [
               {
                 "say": 1,
@@ -6473,15 +6477,11 @@
               },
               {
                 "say": 3,
-                "word": "Zaporizhzhia",
-                "kind": "map",
-                "map": "world",
-                "marks": [
-                  {
-                    "id": "ua",
-                    "label": "Ukraine"
-                  }
-                ]
+                "word": "16",
+                "kind": "number",
+                "big": "16 killed",
+                "small": "in the hours before it began",
+                "icon": "flame"
               }
             ],
             "pictures": [
@@ -6492,58 +6492,34 @@
                 "middle": "13385a599168d898"
               },
               {
-                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/addd/live/296f2e00-fe10-11f1-946f-6352b676968a.jpg",
-                "pageUrl": "https://www.bbc.co.uk/news/articles/cre33wvjq8qno?at_medium=RSS&at_campaign=rss",
-                "look": "e468d8d8ac6c6e0e",
-                "middle": "eadc9436cec78707"
-              },
-              {
-                "url": "https://static.dw.com/image/75225060_6.jpg",
-                "pageUrl": "https://www.dw.com/en/could-russia-ukraine-christmas-truce-lead-to-a-longer-ceasefire/a-80281193?maca=en-rss-en-world-4025-rdf",
-                "look": "b7b6b6b62e0e3915",
-                "middle": "7172b37165ddb992"
-              },
-              {
-                "url": "https://static.dw.com/image/75225060_804.jpg",
-                "pageUrl": "https://www.dw.com/en/could-russia-ukraine-christmas-truce-lead-to-a-longer-ceasefire/a-80281193?maca=en-rss-en-world-4025-rdf",
-                "look": "b6333a193527595a",
-                "middle": "b6333a193527595a"
-              },
-              {
                 "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/0cfd/live/29ff7320-feec-11f1-83aa-1be806eb3ef7.jpg",
                 "pageUrl": "https://www.bbc.com/news/articles/cqgkk722013zo",
                 "look": "1e4e262626266646",
                 "middle": "35ad6566676befa1"
               },
               {
-                "url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/24/thumbs_b_c_fa223addabbc7ae7c895a0b196c667d3.jpg",
-                "pageUrl": "https://aa.com.tr/en/russia-ukraine-war/christmas-ceasefire-between-russia-ukraine-goes-into-effect/4169217",
-                "look": "978f2f371399150a",
-                "middle": "33076f6b3138b404"
+                "url": "https://img.ksl.com/slc/3211/321172/32117293.jpg?filter=kslv2/responsive_story_lg",
+                "pageUrl": "https://www.ksl.com/article/51654088/an-hourslong-russian-barrage-on-the-eve-of-a-christmas-ceasefire-kills-16-in-ukraine",
+                "look": "8747070604000014",
+                "middle": "0703072e2bc15259"
               },
               {
-                "url": "https://assets.kyivindependent.com/content/images/2026/12/AP26357324536687_20261223-130540_20261223-170315-16x9.jpg",
-                "pageUrl": "https://kyivindependent.com/christmas-ceasefire-to-begin-at-11-01-p-m-kyiv-time-as-russias-mass-attack-continues/",
-                "look": "96d6d652a625f96b",
-                "middle": "3b9bb1b1e3e6bccc"
+                "url": "https://www.local10.com/resizer/v2/JDKJIPI4XWCTV7YKHPMVU7LUVA.jpg?auth=fa8b3dcffbc5450eca101d0a9b4673bfbc7135737b55909ba8bfbfe5073f7e68&width=1200",
+                "pageUrl": "https://www.local10.com/business/2026/12/23/death-toll-in-hourslong-russian-barrage-on-ukraine-reaches-16/",
+                "look": "989082c8c9e9990f",
+                "middle": "0c1215c8c8ccb42d"
               },
               {
-                "url": "https://assets.kyivindependent.com/content/images/2026/12/AP26357324536687_20261223-130540_20261223-170315-4x3.jpg",
-                "pageUrl": "https://kyivindependent.com/christmas-ceasefire-to-begin-at-11-01-p-m-kyiv-time-as-russias-mass-attack-continues/",
-                "look": "8e3696a6a66df1eb",
-                "middle": "2f77b62223cdf9cb"
+                "url": "https://s.yimg.com/lo/mysterio/api/cc6ed106c6e46c69f766593b4ed4f1544f971be24b4f13d161b467a39c2b59c7/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fafp.com%2Fd1f51c7d42db54648433cd37e0126546.jpg_up.jpg",
+                "pageUrl": "https://www.yahoo.com/news/world/articles/ukraine-truce-starts-day-massive-211231285.html",
+                "look": "4909a94a5c1c8e05",
+                "middle": "8c0c4ccc9e561716"
               },
               {
                 "url": "https://images.globalplayer.com/images/864533?crop=16_9&width=1200&signature=sv83kMJjcIt_nHGG6gT_HmU22O0=",
                 "pageUrl": "https://www.lbc.co.uk/article/russia-ukraine-christmas-ceasefire-5HjdprP_2/",
                 "look": "5a4e2e1a1b59c971",
                 "middle": "9b9b9e9c9ebe06e0"
-              },
-              {
-                "url": "https://www.rte.ie/images/00258422-1600.jpg",
-                "pageUrl": "https://www.rte.ie/news/world/2026/1214/1602912-ukraine-russia-ceasefire/",
-                "look": "06636411121647c5",
-                "middle": "928da591b1339151"
               }
             ],
             "ear": {
@@ -8744,5 +8720,5 @@
     "41 of 52 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T06:33:29.557Z",
-  "revisedAt": "2026-12-23T22:49:54.847Z"
+  "revisedAt": "2026-12-23T23:08:20.712Z"
 }
