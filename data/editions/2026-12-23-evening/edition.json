@@ -5015,7 +5015,7 @@
         },
         {
           "headline": "Finland’s air force shoots down suspected drone in latest security incident",
-          "display": "Finland’s fighter jets shoot down a suspected drone deep inside the country",
+          "display": "Finland shoots down a suspected drone that flew in from Russia",
           "original": "Finland’s air force shoots down suspected drone in latest security incident",
           "truncated": false,
           "lostAttribution": false,
@@ -5165,11 +5165,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Finland’s fighter jets shoot down a suspected drone deep inside the country”. The card carries the photograph published with the report.",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Finland shoots down a suspected drone that flew in from Russia”. The card carries the photograph published with the report.",
           "theirHeadline": "Finland’s air force shoots down suspected drone in latest security incident",
           "ownHeadline": true,
-          "revised": 9,
-          "ours": "A Finnish fighter jet has shot down a suspected drone over central Finland, and nobody has said yet where it came from.",
+          "revised": 18,
+          "ours": "A Finnish fighter jet has shot down a suspected drone that the air force says flew in from Russia, but who sent it is not known.",
           "picturePages": [
             "now:https://www.lbc.co.uk/article/nato-fighter-jet-shoots-down-drone-finland-5Hjdpqd_2/",
             "now:https://www.trtworld.com/article/44fff12ff8b4",
@@ -5178,29 +5178,48 @@
             "now:https://www.examiner.com.au/story/9413791/finland-fighter-jet-shoots-down-unmanned-aircraft/"
           ],
           "coverLine": "Finland shoots down a suspected drone",
-          "hook": "Whose drone did Finland just shoot out of its sky?",
+          "hook": "Finland had not done this since the Second World War.",
           "ask": "Had you heard about these drones?",
           "told": [
-            "It was a suspected drone, the air force says, and its jets had followed it for a long time before one opened fire on Wednesday, just before noon.",
-            "They waited until it was over a part of central Finland where few people live, so that nobody below would be hurt.",
-            "But where it came from has not been said, and the border guard is looking into it and is in touch with Russia's side.",
-            "That border is 1,340 kilometres long, and Finland joined Nato in 2023, after Russia invaded Ukraine.",
-            "Drones have strayed in several times this year, and Nato jets have shot some down over Latvia and Lithuania too."
+            "On Wednesday its fighter jets shot something out of its sky, a drone or perhaps a missile, and the air force says it had flown in from Russia.",
+            "The jets followed it for a long time, and waited until it was over a forest where few people live, so nobody below would be hurt.",
+            "But nobody has said who sent it, Russia or Ukraine, or whether it was carrying explosives, and the wreck is still being searched for.",
+            "Finland joined Nato in 2023 and shares 1,340 kilometres of border with Russia, so what came down matters far beyond that forest."
           ],
           "whole": {
-            "news": "It was a suspected drone, the air force says, and its jets had followed it for a long time before one opened fire on Wednesday, just before noon.",
-            "matters": "Drones have strayed in several times this year, and Nato jets have shot some down over Latvia and Lithuania too."
+            "news": "On Wednesday its fighter jets shot something out of its sky, a drone or perhaps a missile, and the air force says it had flown in from Russia.",
+            "matters": "Finland joined Nato in 2023 and shares 1,340 kilometres of border with Russia, so what came down matters far beyond that forest."
           },
           "scenes": [
             {
-              "say": 2,
-              "word": "central",
+              "say": 1,
+              "word": "sky",
               "kind": "map",
               "map": "world",
               "marks": [
                 {
                   "id": "fi",
                   "label": "Finland"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "sent",
+              "kind": "list",
+              "title": "What nobody has said",
+              "items": [
+                {
+                  "label": "Who sent it",
+                  "icon": "search"
+                },
+                {
+                  "label": "If it was a drone or a missile",
+                  "icon": "rocket"
+                },
+                {
+                  "label": "If it had explosives",
+                  "icon": "bomb"
                 }
               ]
             },
@@ -5221,8 +5240,43 @@
             {
               "match": "ce2eed3cfe98bafd4313ad9062b65dc7",
               "at": 0.78
+            },
+            {
+              "match": "images/864481",
+              "at": 0.6
             }
-          ]
+          ],
+          "looked": [
+            {
+              "say": "The air force says the object flew into Finland from Russia, and that it may have been a drone or a missile.",
+              "from": [
+                "https://www.news4jax.com/news/world/2026/12/23/finnish-fighter-jets-shoot-down-suspected-drone-or-missile-in-countrys-airspace/",
+                "https://demokraatti.fi/ilmavoimat-alasammuttu-lentolaite-tuli-venajan-puolelta"
+              ]
+            },
+            {
+              "say": "Officials have not said whether it was sent by Russia or by Ukraine, or whether it was carrying explosives.",
+              "from": [
+                "https://www.news4jax.com/news/world/2026/12/23/finnish-fighter-jets-shoot-down-suspected-drone-or-missile-in-countrys-airspace/",
+                "https://www.verkkouutiset.fi/a/suomessa-alas-ammuttu-kohde-saattoi-olla-ohjus/"
+              ]
+            },
+            {
+              "say": "It is believed to be the first time since the Second World War that Finland has opened fire on a hostile target inside its own borders.",
+              "from": [
+                "https://www.news4jax.com/news/world/2026/12/23/finnish-fighter-jets-shoot-down-suspected-drone-or-missile-in-countrys-airspace/",
+                "https://demokraatti.fi/ilmavoimat-alasammuttu-lentolaite-tuli-venajan-puolelta"
+              ]
+            },
+            {
+              "say": "The wreck is being searched for.",
+              "from": [
+                "https://www.news4jax.com/news/world/2026/12/23/finnish-fighter-jets-shoot-down-suspected-drone-or-missile-in-countrys-airspace/",
+                "https://demokraatti.fi/ilmavoimat-alasammuttu-lentolaite-tuli-venajan-puolelta"
+              ]
+            }
+          ],
+          "openWith": "images/864481"
         }
       ],
       "posts": [
@@ -6247,7 +6301,7 @@
         {
           "kind": "carousel",
           "id": "world-7",
-          "story": "Finland’s fighter jets shoot down a suspected drone deep inside the country",
+          "story": "Finland shoots down a suspected drone that flew in from Russia",
           "files": [
             "data/editions/2026-12-23-evening/world/7/slide-1.jpg",
             "data/editions/2026-12-23-evening/world/7/slide-2.jpg",
@@ -6257,7 +6311,7 @@
           ],
           "cover": "data/editions/2026-12-23-evening/world/7/slide-1.jpg",
           "small": "data/editions/2026-12-23-evening/world/7/small.jpg",
-          "drawn": "2026-12-23T15:08:24.388Z",
+          "drawn": "2026-12-23T15:59:47.310Z",
           "alts": "data/editions/2026-12-23-evening/world/7/alt.json",
           "caption": "data/editions/2026-12-23-evening/caption-world-7.txt",
           "commentOn": "",
@@ -6268,7 +6322,7 @@
           "kind": "video",
           "id": "world-7-moving",
           "of": "world-7",
-          "story": "Finland’s fighter jets shoot down a suspected drone deep inside the country",
+          "story": "Finland shoots down a suspected drone that flew in from Russia",
           "files": [
             "data/editions/2026-12-23-evening/world/7/moving.mp4"
           ],
@@ -8298,6 +8352,13 @@
           ],
           "filesAlso": [
             "Sanju Samson"
+          ],
+          "pictureAt": [
+            {
+              "match": "Sanju_Samson",
+              "say": 4,
+              "word": "Samson"
+            }
           ]
         }
       ],
@@ -8955,7 +9016,7 @@
     "INTERNATIONAL: no photo — every candidate failed to download (only 3 KB — furniture, not a photograph; HTTP 401)",
     "INTERNATIONAL: no photo — every candidate failed to download (only 5 KB — furniture, not a photograph; HTTP 401)",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
-    "INTERNATIONAL: \"Finland’s fighter jets shoot down a suspecte…\" — The headline keeps this as somebody’s account; The Straits Times states it as fact: “Finland fighter jet shoots down drone in latest security scare”.",
+    "INTERNATIONAL: \"Finland shoots down a suspected drone that f…\" — The headline keeps this as somebody’s account; The Straits Times states it as fact: “Finland fighter jet shoots down drone in latest security scare”.",
     "BUSINESS: also carried by CNA — not counted as corroboration.",
     "SPORTS: also carried by The Hindu, The Tribune — not counted as corroboration.",
     "SPORTS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
@@ -8965,6 +9026,6 @@
     "12 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T15:03:25.057Z",
-  "revisedAt": "2026-12-23T15:56:33.928Z",
+  "revisedAt": "2026-12-23T15:59:52.379Z",
   "checkedAt": "2026-12-23T15:03:25.057Z"
 }

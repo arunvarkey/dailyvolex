@@ -523,7 +523,8 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   for (const f of files) {
     if (kept.length >= MOST_IN_REEL) break;
     // Three of the news itself are enough: a portrait from years ago, small and soft, came round three times in the Fraser-McGurk Reel (2026-12-22).
-    if (kept.filter(p => !p.file).length >= ENOUGH_NEWS) break;
+    // One asked for by name is wanted all the same: Sanju Samson was named over somebody else's face (2026-12-23).
+    if (kept.filter(p => !p.file).length >= ENOUGH_NEWS && !(story.filesAlso || []).includes(f.name)) continue;
     if (passedOver(story, f.url)) continue;
     if (!fileWanted(f, story) && !(story.filesAlso || []).includes(f.name)) { say(`  file picture of ${f.title}: not the one the story is about${f.place ? ' (a place)' : ''}`); continue; }
     const raw = join(dir, `${key}-f${k}.raw`), out = join(dir, `${key}-f${k}.jpg`);
