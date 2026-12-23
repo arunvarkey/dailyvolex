@@ -1,0 +1,3668 @@
+{
+  "id": "2026-12-23-evening",
+  "kind": "daily",
+  "slot": "evening",
+  "builtAt": "2026-12-23T12:02:51.663Z",
+  "pool": 2045,
+  "feedErrors": [],
+  "refusals": {
+    "read": 2045,
+    "published": 11,
+    "refused": 1047,
+    "consideredNotChosen": 987,
+    "byRule": {
+      "older than the window": {
+        "count": 707,
+        "samples": [
+          {
+            "title": "SpaceX makes historic double catch of Starship rocket",
+            "source": "BBC News"
+          },
+          {
+            "title": "New Israeli PM Eisenkot meets Trump for first time, with Iran high on agenda",
+            "source": "BBC News"
+          },
+          {
+            "title": "Spain's Supreme Court upholds Luis Rubiales conviction over World Cup kiss",
+            "source": "BBC News"
+          },
+          {
+            "title": "What we know about Ukraine's new ballistic missile",
+            "source": "BBC News"
+          },
+          {
+            "title": "Houthis and Yemen government trade blame after strike kills 17",
+            "source": "BBC News"
+          },
+          {
+            "title": "Iran blames US for deadly drone strike in Iraq",
+            "source": "BBC News"
+          },
+          {
+            "title": "India bans foreigners from joining anti-government protests",
+            "source": "BBC News"
+          },
+          {
+            "title": "Johannesburg mayor cuts services to Nigerian diplomatic mission over unpaid bill",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 215,
+        "samples": [
+          {
+            "title": "Serbia students pick ex-central bank chief Soskic for PM in wake of deadly munitions blast",
+            "source": "Reuters"
+          },
+          {
+            "title": "Europe bets on factory know-how in AI robot race against US, China",
+            "source": "Reuters"
+          },
+          {
+            "title": "Reactions to the death of Hollywood great Clint Eastwood",
+            "source": "Reuters"
+          },
+          {
+            "title": "Morning Bid: The good, the bad and the AI",
+            "source": "Reuters"
+          },
+          {
+            "title": "'Go ahead, make my day' and other quotes from Clint Eastwood characters",
+            "source": "Reuters"
+          },
+          {
+            "title": "Remembering Clint Eastwood, Hollywood star and Oscar-winning director, in photos",
+            "source": "AP News"
+          },
+          {
+            "title": "Families grieving Ebola deaths in Congo wish for a little Christmas joy",
+            "source": "AP News"
+          },
+          {
+            "title": "The making of Sweden’s iconic wooden horse",
+            "source": "AP News"
+          }
+        ]
+      },
+      "not news": {
+        "count": 48,
+        "samples": [
+          {
+            "title": "Global shares rise ahead of US inflation data as AI doubts linger",
+            "source": "Reuters"
+          },
+          {
+            "title": "Protests in Beirut intensify and Israeli strikes kill 3 in Gaza, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "Why sale of the US Red Cross building to Trump foundation prompted backlash",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "US backs Israel on Hamas: Key takeaways from Trump-Eisenkot meeting",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Labour defends police cuts plan, amid reports number of forces will be halved – UK politics live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "School assembly news headlines today- December 24: Top national, sports and world news curated for you",
+            "source": "India Today"
+          },
+          {
+            "title": "Video. Latest news bulletin",
+            "source": "Euronews"
+          },
+          {
+            "title": "News in Pics | December 23, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 24,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "NVIDIA Corp.",
+            "source": "AP News"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 12,
+        "samples": [
+          {
+            "title": "An uncontacted tribe has emerged from the Amazon in Brazil. What should happen now?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Xiang Biao on why China needs a rethink to give young people purpose",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Opinion: India's Trade Bonanza Comes With A Hidden 'Bill' For States",
+            "source": "NDTV"
+          },
+          {
+            "title": "What Shreyas Iyer’s appointment as captain means for India’s ODI team",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Why we must prepare for a back-to-back bad monsoon",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "What Shreyas Iyer’s appointment as captain means for India’s ODI team",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Backstory: Lessons from a day I failed to spot a leopard",
+            "source": "Scroll"
+          },
+          {
+            "title": "LTM Launches BlueVerse™ QuantumAssure™ to Address Cryptographic Risk in the AI and Quantum Era",
+            "source": "TheWire.in"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 11,
+        "samples": [
+          {
+            "title": "Keralam Chief Minister V.D. Satheesan stresses need for scientific approach on adoption of AI in governance",
+            "source": "The Hindu"
+          },
+          {
+            "title": "'I Was Promoting Indian Carpets': PM Responds To Priyanka Gandhi's Trump Jibe",
+            "source": "NDTV"
+          },
+          {
+            "title": "India built by contributions of great personalities like Chaudhary Charan Singh: PM Modi",
+            "source": "DD News"
+          },
+          {
+            "title": "‘Productive conversation’: PM Modi meets Muslim World League Secretary-General in Delhi",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Modi highlights India's agricultural export potential and benefits of new trade agreements",
+            "source": "India Today"
+          },
+          {
+            "title": "'Nehru Blamed Korean War, We Shield Farmers From Global Shocks': PM Modi’s Hapur Rally Pitch",
+            "source": "News18"
+          },
+          {
+            "title": "‘I Promoted Your Carpets In US’: PM Modi Hits Out At Congress, SP Over Trump Remarks Row",
+            "source": "News18"
+          },
+          {
+            "title": "'Charan Singh Sahib's Soul Must Be Blessing Us': PM Modi Says Agriculture Recorded 4.5% Growth In A Decade",
+            "source": "News18"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 9,
+        "samples": [
+          {
+            "title": "Bid to defame ‘demolished’: Congress shares 1982 The Hindu news report on Sonia Gandhi’s name deletion from voter roll",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Bid to defame ‘demolished’: Congress shares 1982 The Hindu news report on Sonia Gandhi’s name deletion from voter roll",
+            "source": "The Hindu"
+          },
+          {
+            "title": "ProMarket’s Favorite Political Economy Books From 2026",
+            "source": "ProMarket"
+          },
+          {
+            "title": "Spanish State Research Agency funds six VHIO health research projects",
+            "source": "VHIO"
+          },
+          {
+            "title": "Spanish State Research Agency funds six VHIO health research projects",
+            "source": "VHIO"
+          },
+          {
+            "title": "India's Biggest Health Concerns: 10 Takeaways From The NDTV Lifeline Summit 2026",
+            "source": "NDTV"
+          },
+          {
+            "title": "6 Common Health Beliefs That Experts Challenged At The NDTV Lifeline Summit 2026",
+            "source": "NDTV"
+          },
+          {
+            "title": "England cricket tour of South Africa: Venues, dates and squads with three Test matches and three one-day internationals live on Sky Sports",
+            "source": "Sky Sports"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "UN Security Council recommends Catherine Pollard as caretaker secretary general",
+            "source": "Dawn"
+          },
+          {
+            "title": "AI is upending India’s legal sector and could reshape the profession’s future",
+            "source": "Scroll"
+          },
+          {
+            "title": "Shukra Medtech Board Recommends 1:1 Bonus Issue and Declares 50% Interim Dividend",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "Can India Build a $1 Trillion Green Economy by 2047? Fortune India Boardroom",
+            "source": "Fortune India"
+          },
+          {
+            "title": "Multibagger stocks: Sensex, Nifty down 3% but these 10 stocks rallied up to 430% in 2026. Do you own any?",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Negative Breakout: These 7 stocks closed below their 200-DMAs",
+            "source": "Economic Times"
+          },
+          {
+            "title": "King box office prediction: Shah Rukh Khan fails to recreate Pathaan, Jawan magic; will still beat Dhurandhar, Chhaava with ₹45 crore start",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "End taxi monopoly, fix poor infrastructure: Harsh Goenka’s five-point plan to revive Goa tourism",
+            "source": "Mint"
+          },
+          {
+            "title": "Delhi fog: Air India, IndiGo issue advisories as over 150 flights face delays at IGI Airport",
+            "source": "Mint"
+          },
+          {
+            "title": "Delhi weather today: IMD forecasts moderate fog, temperatures to reach 23°C; AQI remains very poor",
+            "source": "Mint"
+          },
+          {
+            "title": "Nvidia to overhaul compliance, says CEO Jensen Huang",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Telangana SIR: Final voter roll sees 20% names removed",
+            "source": "The News Minute"
+          },
+          {
+            "title": "BITS Pilani receives $1 million pledge to advance women’s education, AI research",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Today News Headlines for School Assembly, December 24, 2026: Chennai to host Total Chess World Championship next year",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "India look to seal series, but bowling concerns linger as Sri Lanka face must-win challenge",
+            "source": "Press Trust of India"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "A month after ex-fiancée marries another man, software engineer kills her during 'talks' over broken rela",
+            "source": "The Times of India"
+          },
+          {
+            "title": "A Texas couple built a technology business together, but their divorce turned on a collection of 9,600 di",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Udit Narayan kisses Pakistani actress Fiza Ali after she sings for him in London, netizens say, 'Kabhi to",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Makers of Salman Khan's next film with Vamshi Paidipally shut down rumours about shoot being put on hold for a rehaul after Maatrubhumi",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "'SVC63' makers clarify on Salman Khan and Vamshi Paidipally's film amid rumours",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "ADDRESS BY THE HON’BLE PRESIDENT OF INDIA SMT DROUPADI MURMU ON THE OCCASION OF CALL ON BY THE OFFICER TRAINEES OF THE INDIAN REVENUE SERVICE (CUSTOMS & INDIRECT TAXES) AND THE INDIAN NAVAL ARMAMENT",
+            "source": "presidentofindia.nic.in"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 26,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 11,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 14,
+    "newslaundry": 2,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 18,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 26,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 21,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 9,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Delhi HC grants custody parole to Kuldeep Sengar for medical check-up",
+          "display": "Delhi HC grants custody parole to Kuldeep Sengar for medical check-up",
+          "original": "Unnao rape case | Delhi HC grants custody parole to Kuldeep Sengar for medical check-up",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "Unnao rape case | Delhi HC grants custody parole to Kuldeep Sengar for medical check-up",
+                "link": "https://www.deccanherald.com/india/unnao-rape-case-delhi-hc-grants-custody-parole-to-kuldeep-sengar-for-medical-check-up-4265090",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NDTV",
+                "title": "Kuldeep Sengar Gets Custody Parole Till January 4 In Unnao Rape Case",
+                "link": "https://www.ndtv.com/india-news/kuldeep-singh-sengar-gets-custody-parole-till-january-4-in-unnao-rape-case-12504015#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Bar and Bench",
+                "title": "Delhi High Court grants custody parole to Kuldeep Sengar in Unnao rape case for medical check-up",
+                "link": "https://www.barandbench.com/news/litigation/delhi-high-court-grants-custody-parole-to-kuldeep-sengar-in-unnao-rape-case-for-medical-check-up",
+                "owner": "Bar & Bench",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "LiveLaw",
+                "title": "Unnao Rape Case: Delhi High Court Grants 7-Days Custody Parole To Kuldeep Singh Sengar On Medical Grounds",
+                "link": "https://www.livelaw.in/high-court/delhi-high-court/unnao-rape-case-delhi-high-court-grants-7-days-custody-parole-to-kuldeep-singh-sengar-on-medical-grounds-563830",
+                "owner": "LiveLaw Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; LiveLaw reports it as somebody’s claim: “Unnao Rape Case: Delhi High Court Grants 7-Days Custody Parole To Kuldeep Singh Sengar On Medical Grounds”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · Deccan Herald · LiveLaw",
+          "sourceNames": [
+            "NDTV",
+            "Deccan Herald",
+            "LiveLaw",
+            "Bar and Bench"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Printers (Mysore)",
+            "LiveLaw Media",
+            "Bar & Bench"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.deccanherald.com/india/unnao-rape-case-delhi-hc-grants-custody-parole-to-kuldeep-sengar-for-medical-check-up-4265090",
+          "summary": "His counsel submitted that 61-year-old Kuldeep Sengar was suffering from various ailments and had been in prolonged incarceration.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "His counsel submitted that 61-year-old Kuldeep Sengar was suffering from various ailments and had been in prolonged incarceration.",
+            "The Court has directed that Kuldeep Singh Sengar be taken to AIIMS for his medical assessment.A detailed copy of the same is awaited."
+          ],
+          "readFrom": "LiveLaw",
+          "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-23/l2lio3x8/Kuldeep-Singh-Sengar",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/india-news/kuldeep-singh-sengar-gets-custody-parole-till-january-4-in-unnao-rape-case-12504015#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://i.ndtvimg.com/i/2018-04/kuldeep-singh-sengar-pti-650_650x400_61523763141.jpg?im=FitAndFill,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/unnao-rape-case-delhi-hc-grants-custody-parole-to-kuldeep-sengar-for-medical-check-up-4265090",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-23/l2lio3x8/Kuldeep-Singh-Sengar"
+            },
+            {
+              "link": "https://www.livelaw.in/high-court/delhi-high-court/unnao-rape-case-delhi-high-court-grants-7-days-custody-parole-to-kuldeep-singh-sengar-on-medical-grounds-563830",
+              "source": "LiveLaw",
+              "feedImage": "https://www.livelaw.in/h-upload/2025/08/13/615195-kuldeep-singh-sengar.webp"
+            },
+            {
+              "link": "https://www.barandbench.com/news/litigation/delhi-high-court-grants-custody-parole-to-kuldeep-sengar-in-unnao-rape-case-for-medical-check-up",
+              "source": "Bar and Bench",
+              "feedImage": "https://cf-images.assettype.com/barandbench/2026-01-19/mkx3y0a4/Kuldeep-Singh-Sengar-Delhi-HC"
+            }
+          ],
+          "published": "2026-12-23T11:28:45.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 11.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: Deccan Herald",
+            "license": "publisher",
+            "pageUrl": "https://www.deccanherald.com/india/unnao-rape-case-delhi-hc-grants-custody-parole-to-kuldeep-sengar-for-medical-check-up-4265090",
+            "query": "(the feed)",
+            "url": "https://cf-images.assettype.com/deccanherald/2026-12-23/l2lio3x8/Kuldeep-Singh-Sengar",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Delhi HC grants custody parole to Kuldeep Sengar for medical check-up”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Sabarimala: Kerala High Court Flags Waste Pile-Up, Water Shortage & Fake Darshan Passes Amid Heavy Pilgrim Influx",
+          "display": "Sabarimala: Kerala High Court Flags Waste Pile-Up, Water Shortage & Fake Darshan Passes Amid Heavy Pilgrim Influx",
+          "original": "Sabarimala: Kerala High Court Flags Waste Pile-Up, Water Shortage & Fake Darshan Passes Amid Heavy Pilgrim Influx",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "LiveLaw",
+                "title": "Sabarimala: Kerala High Court Flags Waste Pile-Up, Water Shortage & Fake Darshan Passes Amid Heavy Pilgrim Influx",
+                "link": "https://www.livelaw.in/high-court/kerala-high-court/kerala-high-court-urgent-waste-clearance-at-nilakkal-and-sannidhanam-sabarimala-563840",
+                "owner": "LiveLaw Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hindu",
+                "title": "Kerala HC flags overcrowding, waste accumulation and fake passes at Sabarimala",
+                "link": "https://www.thehindu.com/news/national/kerala/kerala-hc-flags-overcrowding-waste-accumulation-and-fake-passes-at-sabarimala/article71848488.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Bar and Bench",
+                "title": "Sabarimala overcrowding: Kerala High Court orders action on fake passes, waste accumulation",
+                "link": "https://www.barandbench.com/news/sabarimala-overcrowding-kerala-high-court-orders-action-on-fake-passes-waste-accumulation",
+                "owner": "Bar & Bench",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The Hindu states it as fact: “Kerala HC flags overcrowding, waste accumulation and fake passes at Sabarimala”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · LiveLaw · Bar and Bench",
+          "sourceNames": [
+            "The Hindu",
+            "LiveLaw",
+            "Bar and Bench"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "LiveLaw Media",
+            "Bar & Bench"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.livelaw.in/high-court/kerala-high-court/kerala-high-court-urgent-waste-clearance-at-nilakkal-and-sannidhanam-sabarimala-563840",
+          "summary": "Court notes that high influx of pilgrims is overextending Sabarimala’s existing infrastructure, and accumulated waste is attracting wildlife into human habitats",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Court notes that high influx of pilgrims is overextending Sabarimala’s existing infrastructure, and accumulated waste is attracting wildlife into human habitats",
+            "The Kerala High Court has flagged severe overcrowding and waste accumulation at the Sabarimala Sannidhanam during the ongoing pilgrimage season.",
+            "The Division Bench of Justices V. Raja Vijayaraghavan and K.V. Jayakumar expressed concern over a large number of pilgrims seeking darshan and some being scammed by “certain individuals” with fake passes."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The court was informed that water scarcity was affecting the incinerator operation at Nilackal and Sannidhanam.",
+              "The court directed the Additional District Magistrate and the District Collector to take urgent steps for the waste removal.",
+              "The Water Resources Department Secretary was directed to ensure a steady supply of water to the Sannidhanam."
+            ]
+          ],
+          "feedImage": "https://www.livelaw.in/h-upload/2024/02/27/524799-750x450523895-750x450386119-sabarimala-kerala-high-court.webp",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/kerala/kerala-hc-flags-overcrowding-waste-accumulation-and-fake-passes-at-sabarimala/article71848488.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/news/national/kerala/38mems/article71848541.ece/alternates/LANDSCAPE_1200/Kerala%20HC%20%20%20-%20R%20K%20Nithin.jpg"
+            },
+            {
+              "link": "https://www.livelaw.in/high-court/kerala-high-court/kerala-high-court-urgent-waste-clearance-at-nilakkal-and-sannidhanam-sabarimala-563840",
+              "source": "LiveLaw",
+              "feedImage": "https://www.livelaw.in/h-upload/2024/02/27/524799-750x450523895-750x450386119-sabarimala-kerala-high-court.webp"
+            },
+            {
+              "link": "https://www.barandbench.com/news/sabarimala-overcrowding-kerala-high-court-orders-action-on-fake-passes-waste-accumulation",
+              "source": "Bar and Bench",
+              "feedImage": "https://cf-images.assettype.com/barandbench/2021-07/4e13c0b5-2482-4fa1-bf2f-c0ff4d149271/sabarimala_temple__1_.jpg"
+            }
+          ],
+          "published": "2026-12-23T11:25:01.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 10.6,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/kerala/kerala-hc-flags-overcrowding-waste-accumulation-and-fake-passes-at-sabarimala/article71848488.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/news/national/kerala/38mems/article71848541.ece/alternates/LANDSCAPE_1200/Kerala%20HC%20%20%20-%20R%20K%20Nithin.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sabarimala: Kerala High Court Flags Waste Pile-Up, Water Shortage & Fake Darshan Passes Amid Heavy Pilgrim Influx”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Udhayanidhi Stalin expresses regret over double-entendre remark against CM Vijay, MLA Tharahai Cuthbert",
+          "display": "Udhayanidhi Stalin expresses regret over double-entendre remark against CM Vijay, MLA Tharahai Cuthbert",
+          "original": "Udhayanidhi Stalin expresses regret over double-entendre remark against CM Vijay, MLA Tharahai Cuthbert",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Udhayanidhi Stalin expresses regret over double-entendre remark against CM Vijay, MLA Tharahai Cuthbert",
+                "link": "https://www.thehindu.com/news/national/tamil-nadu/udhayanidhi-stalin-expresses-regret-over-double-entendre-remark-against-cm-vijay-mla-tharahai-cuthbert/article71848235.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "News18",
+                "title": "Udhayanidhi Stalin Expresses Regret Over 'Test-Drive' Remark Against CM Vijay, TVK Hits Back: 'Porn Minister'",
+                "link": "https://www.news18.com/india/udhayanidhi-stalin-expresses-regret-over-test-drive-remark-against-cm-vijay-tvk-hits-back-porn-minister-ws-lrt-10480038.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "hits back"
+                ],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; News18 reports it as somebody’s claim: “Udhayanidhi Stalin Expresses Regret Over 'Test-Drive' Remark Against CM Vijay, TVK Hits Back: 'Porn Minister'”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · News18",
+          "sourceNames": [
+            "The Hindu",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "AadhavArjuna",
+              "url": "https://x.com/AadhavArjuna/status/2135442677156204819",
+              "page": "News18",
+              "whose": "other"
+            }
+          ],
+          "link": "https://www.thehindu.com/news/national/tamil-nadu/udhayanidhi-stalin-expresses-regret-over-double-entendre-remark-against-cm-vijay-mla-tharahai-cuthbert/article71848235.ece",
+          "summary": "Leader of the Opposition in the Tamil Nadu assembly, Udhayanidhi Stalin, expressed regret over his \"test-drive\" remark targeting CM Vijay and Congress MLA Tharahai Cuthbert",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Leader of the Opposition in the Tamil Nadu assembly, Udhayanidhi Stalin, expressed regret over his \"test-drive\" remark targeting CM Vijay and Congress MLA Tharahai Cuthbert",
+            "He clarified that he had no intention of insulting anyone or making inappropriate remarks.",
+            "His comments came after an accident involving an SUV allotted to Cuthbert by the state government near Ulundurpet."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "The vehicle allotted to Cuthbert met with an accident on Friday, December 18, near the Kedilam flyover, close to Ulundurpet in Kallakurichi district, Tamil Nadu.",
+              "The Congress MLA and her driver escaped unhurt.",
+              "Cuthbert, who represents the Colachel Assembly constituency, was travelling from Chennai towards Kanniyakumari in a newly allotted official Mahindra Scorpio SUV."
+            ],
+            [
+              "State Sports Minister Aadhav Arjuna, also a close aide of CM Vijay, came down heavily upon Udhayanidhi and accused him of making sexually suggestive comments about the Congress legislator and the Chief Minister.",
+              "In a post on X, Arjuna described him as a “porn minister who spews a torrent of filth\".",
+              "The minister pointed out that she belonged to the fishing community and had entered public life through education, hard work and public service."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/4cvs06/article71848254.ece/alternates/LANDSCAPE_1200/Udhayanidhi%20Stalin%205.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/tamil-nadu/udhayanidhi-stalin-expresses-regret-over-double-entendre-remark-against-cm-vijay-mla-tharahai-cuthbert/article71848235.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/4cvs06/article71848254.ece/alternates/LANDSCAPE_1200/Udhayanidhi%20Stalin%205.jpg"
+            },
+            {
+              "link": "https://www.news18.com/india/udhayanidhi-stalin-expresses-regret-over-test-drive-remark-against-cm-vijay-tvk-hits-back-porn-minister-ws-lrt-10480038.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/08/udhayanidhi-stalin-dmk-2026-08-e25da117fc05eb203ee279fa54816d81-1200x800.png"
+            }
+          ],
+          "published": "2026-12-23T08:51:05.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/tamil-nadu/udhayanidhi-stalin-expresses-regret-over-double-entendre-remark-against-cm-vijay-mla-tharahai-cuthbert/article71848235.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/4cvs06/article71848254.ece/alternates/LANDSCAPE_1200/Udhayanidhi%20Stalin%205.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Udhayanidhi Stalin expresses regret over double-entendre remark against CM Vijay, MLA Tharahai Cuthbert”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "How can bar licenses be denied to 5-star hotels, asks Kerala CM Satheesan",
+          "display": "How can bar licenses be denied to 5-star hotels, asks Kerala CM Satheesan",
+          "original": "How can bar licenses be denied to 5-star hotels, asks Kerala CM Satheesan",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "How can bar licenses be denied to 5-star hotels, asks Kerala CM Satheesan",
+                "link": "https://www.hindustantimes.com/india-news/how-can-bar-licenses-be-denied-to-5-star-hotels-asks-kerala-cm-satheesan-101798018397633.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "How can bar licenses be denied to 5-star hotels, asks Keralam CM",
+                "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPQ25GdlhNUW02NERwSG9GdEh0SFVOOXpvSGpQOHY3RG9nOURhRmU3eDZGUm9ybGstWmVKZnNPb0R5NlQtV0V6MHZ4WGo3aVBZOGRzcU5QWkd5TWJwYlZMVVVXVVd2Ylk1aVhnT1hYLUlQQ3g4SVU4cElPR25sUGVMeS1aVE1mcWZ4NDlHSkp1V2ZfWWhoYjA0VWxZVDZLbTIxV0FfWnBxUF9DYW5f?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The second card says “huge” — a verdict on the event. It is the outlet’s word."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · Press Trust of India",
+          "sourceNames": [
+            "Hindustan Times",
+            "Press Trust of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.hindustantimes.com/india-news/how-can-bar-licenses-be-denied-to-5-star-hotels-asks-kerala-cm-satheesan-101798018397633.html",
+          "summary": "Keralam CM V D Satheesan asked how five-star hotels could be denied bar licences in a state with huge tourism potential, after Wednesday's cabinet meeting.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Keralam CM V D Satheesan asked how five-star hotels could be denied bar licences in a state with huge tourism potential, after Wednesday's cabinet meeting.",
+            "Satheesan, speaking to reporters after the weekly cabinet meeting chaired by him, said that the grant of liquor licences to four-star hotels will be re-examined following the new liquor policy, but not in the case of five-star hotels."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "The CM also took a dig at the CPI(M) opposition, saying \"those who increased the number of bars from 25 to 900 in the state should not criticise us.\"",
+              "Satheesan said that everything was being done as per the UDF manifesto.",
+              "He said that 'Operation Toofan', the anti-narcotics drive, was started as part of the manifesto and in order to curb liquor usage, new applications for licences will not be accepted from three-star hotels."
+            ],
+            [
+              "Satheesan said having too many bars is not good, as many of them will not be able to pay the license fees.",
+              "The UDF government's cabinet on Tuesday approved the new liquor policy, which aims to reduce liquor availability and will not withdraw dry day on the first of every month."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/23/1600x900/logo/ANI-20260520268-0_1779359486263_1798018716204_svyh_e2d372db-7837-4a6c-bb08-71ee790bebe1_27DV.jpg",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/how-can-bar-licenses-be-denied-to-5-star-hotels-asks-kerala-cm-satheesan-101798018397633.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/23/1600x900/logo/ANI-20260520268-0_1779359486263_1798018716204_svyh_e2d372db-7837-4a6c-bb08-71ee790bebe1_27DV.jpg"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/how-can-bar-licenses-be-denied-to-5-star-hotels-asks-keralam-cm-101798016190007.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/17/1600x900/logo/India_News_Parliament_Generic_1797498126882_LUQI_1797498168542_j981_31e3255f-73dd-41f6-9e64-cf6fb349f09d_RlXQ.png"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPQ25GdlhNUW02NERwSG9GdEh0SFVOOXpvSGpQOHY3RG9nOURhRmU3eDZGUm9ybGstWmVKZnNPb0R5NlQtV0V6MHZ4WGo3aVBZOGRzcU5QWkd5TWJwYlZMVVVXVVd2Ylk1aVhnT1hYLUlQQ3g4SVU4cElPR25sUGVMeS1aVE1mcWZ4NDlHSkp1V2ZfWWhoYjA0VWxZVDZLbTIxV0FfWnBxUF9DYW5f?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-23T09:57:12.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.5,
+          "articlePhotoError": "Hindustan Times: the article declares no picture; Hindustan Times: the article declares no picture; Press Trust of India: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “How can bar licenses be denied to 5-star hotels, asks Kerala CM Satheesan”."
+        },
+        {
+          "headline": "Sonia Gandhi case: What Indian law says about citizenship, electoral roll eligibility",
+          "display": "Sonia Gandhi case: What Indian law says about citizenship, electoral roll eligibility",
+          "original": "Sonia Gandhi case: What Indian law says about citizenship, electoral roll eligibility",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Indian Express",
+                "title": "Sonia Gandhi case: What Indian law says about citizenship, electoral roll eligibility",
+                "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOb2JiZDVHNkVuOEZ3RXhwTlBaWFEwc3NSQ3BGdEhnaVVHSHlrM2tRdHg0ZXR4VG5mUGhmQ01FVWhqQWNNdFplakdmUzJocEVYLVRWOEcwRm5CU3JZYWVZTFFzWWktVkphUkFQbVRpUk45Z3lYbzhwMVhMd29ZS3Z0SkRuNl80QjRDUmpzb0o2dFZELWU2Y2lhOUVYVFhVWXBqZC1SNURURFBWT1V6dmx5NEFBY0lGRGUy0gG_AUFVX3lxTFA5TDNYTFJVMUR1SWRLSF93Yk5WdEwzajVIRHZZVWpCNHZNQUtwOHZpZ2xSUm5RM00tX25QSnZUUUJCWE1KblFwR0hndzNsdTQ0emd3NFBSZnYzSEdkZlRzZHg0UU9oZUhoSGNQamIxNUp5WXBJSzktcVVjMzA1bng0aklucmZ1LTBycDhHek56R3VrSk5TQUhtNWVQZnVnNkpBaENuV2x4NDd2MlVxal83c3BFcWQtNE9WMnk3aDlj?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "TheWire.in",
+                "title": "Go Ahead, Arrest Sonia Gandhi",
+                "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE44RTBsU0g3eTdtQUtIRy1VeEszUmpUZG91OXEzNU5pQjQzVTNHTk96SDNVem02NmVxeUMxZ2RpVl83czVsWGZGODVuV2JkVUxXaENLX0s4ODRMOGoxXzZBMDZRLUE3RzUyQ0R3OWp1TdIBekFVX3lxTE0tS3UtRWtyMXFUUDd5MXQ1aDNXcWpib2I4ZE0xNG5MRVF5SVFTX1JjdUdTU0hfb1gycTM0UFZlNm9ZNmI5d3VsQ1JsQ2JyR2FLd3hJdmVkWkNmcWVnc1VhQkJ4Skx0cFp3Nng0UC10eW9fay16M0huRFln?oc=5",
+                "owner": "Foundation for Independent Journalism",
+                "funding": "reader",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; TheWire.in states it as fact: “Go Ahead, Arrest Sonia Gandhi”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Indian Express · TheWire.in",
+          "sourceNames": [
+            "The Indian Express",
+            "TheWire.in"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Indian Express Group",
+            "Foundation for Independent Journalism"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "reader"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "beat": [
+            "the vote"
+          ],
+          "beatPick": true,
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOb2JiZDVHNkVuOEZ3RXhwTlBaWFEwc3NSQ3BGdEhnaVVHSHlrM2tRdHg0ZXR4VG5mUGhmQ01FVWhqQWNNdFplakdmUzJocEVYLVRWOEcwRm5CU3JZYWVZTFFzWWktVkphUkFQbVRpUk45Z3lYbzhwMVhMd29ZS3Z0SkRuNl80QjRDUmpzb0o2dFZELWU2Y2lhOUVYVFhVWXBqZC1SNURURFBWT1V6dmx5NEFBY0lGRGUy0gG_AUFVX3lxTFA5TDNYTFJVMUR1SWRLSF93Yk5WdEwzajVIRHZZVWpCNHZNQUtwOHZpZ2xSUm5RM00tX25QSnZUUUJCWE1KblFwR0hndzNsdTQ0emd3NFBSZnYzSEdkZlRzZHg0UU9oZUhoSGNQamIxNUp5WXBJSzktcVVjMzA1bng0aklucmZ1LTBycDhHek56R3VrSk5TQUhtNWVQZnVnNkpBaENuV2x4NDd2MlVxal83c3BFcWQtNE9WMnk3aDlj?oc=5",
+          "summary": "No one can be sure how the no-nonsense sheriffs who pride themselves on their uncompromising insistence on the rule of law will wriggle out of the Sonia FIR imbroglio.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "No one can be sure how the no-nonsense sheriffs who pride themselves on their uncompromising insistence on the rule of law will wriggle out of the Sonia FIR imbroglio."
+          ],
+          "readFrom": "TheWire.in",
+          "more": [
+            [
+              "Be that it may, the Nagpur-inspired crowd could not get Sonia Gandhi out of its conspiratorial mind.",
+              "Neither do long memories fade nor are long knives sheathed.",
+              "The very idea that the presiding ‘rajmata’ of the Congress could be punished with a jail term, however short lived, is vastly satisfying to the old, constipated men in the ruling cabal."
+            ],
+            [
+              "The ghost of the old vindictive Charan Singh is hovering around the newly constructed barracks of the new rulers.",
+              "The Delhi Police has not made a move yet, even after three days of registering an FIR against Sonia Gandhi over the alleged appearance of her name in the voters’ list in 1980 when she was still an Italian citizen.",
+              "If in 2003 the Vajpayee regime was circumspect and discreetly let the matter drop, the present ruling coterie prides itself on its gung-ho style."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOb2JiZDVHNkVuOEZ3RXhwTlBaWFEwc3NSQ3BGdEhnaVVHSHlrM2tRdHg0ZXR4VG5mUGhmQ01FVWhqQWNNdFplakdmUzJocEVYLVRWOEcwRm5CU3JZYWVZTFFzWWktVkphUkFQbVRpUk45Z3lYbzhwMVhMd29ZS3Z0SkRuNl80QjRDUmpzb0o2dFZELWU2Y2lhOUVYVFhVWXBqZC1SNURURFBWT1V6dmx5NEFBY0lGRGUy0gG_AUFVX3lxTFA5TDNYTFJVMUR1SWRLSF93Yk5WdEwzajVIRHZZVWpCNHZNQUtwOHZpZ2xSUm5RM00tX25QSnZUUUJCWE1KblFwR0hndzNsdTQ0emd3NFBSZnYzSEdkZlRzZHg0UU9oZUhoSGNQamIxNUp5WXBJSzktcVVjMzA1bng0aklucmZ1LTBycDhHek56R3VrSk5TQUhtNWVQZnVnNkpBaENuV2x4NDd2MlVxal83c3BFcWQtNE9WMnk3aDlj?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null,
+              "article": "https://indianexpress.com/article/legal-news/sonia-gandhi-indian-law-citizenship-electoral-roll-eligibility-11016605/"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE44RTBsU0g3eTdtQUtIRy1VeEszUmpUZG91OXEzNU5pQjQzVTNHTk96SDNVem02NmVxeUMxZ2RpVl83czVsWGZGODVuV2JkVUxXaENLX0s4ODRMOGoxXzZBMDZRLUE3RzUyQ0R3OWp1TdIBekFVX3lxTE0tS3UtRWtyMXFUUDd5MXQ1aDNXcWpib2I4ZE0xNG5MRVF5SVFTX1JjdUdTU0hfb1gycTM0UFZlNm9ZNmI5d3VsQ1JsQ2JyR2FLd3hJdmVkWkNmcWVnc1VhQkJ4Skx0cFp3Nng0UC10eW9fay16M0huRFln?oc=5",
+              "source": "TheWire.in",
+              "feedImage": null,
+              "article": "https://m.thewire.in/tag/politics/go-ahead-arrest-sonia-gandhi"
+            }
+          ],
+          "published": "2026-12-23T09:25:06.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.1,
+          "articlePhotoError": "The Indian Express: HTTP 403",
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: TheWire.in",
+            "license": "publisher",
+            "pageUrl": "https://m.thewire.in/tag/politics/go-ahead-arrest-sonia-gandhi",
+            "query": "(the article)",
+            "url": "https://m.thewire.in/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhld2lyZS1pbi1wcm9kLXNvcnRkL21lZGlhMTRlMDRhNzAtZmVjMi0xMWYxLTkyMTAtZDk0MjlkZTgxZGY2LmpwZw==",
+            "size": "800×578",
+            "edge": 800,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sonia Gandhi case: What Indian law says about citizenship, electoral roll eligibility”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "PM Modi Woos UP Farmers With FTA Benefits, Says 'Kisano Ki Chandi Hi Chandi'",
+          "display": "PM Modi Woos UP Farmers With FTA Benefits, Says 'Kisano Ki Chandi Hi Chandi'",
+          "original": "PM Modi Woos UP Farmers With FTA Benefits, Says 'Kisano Ki Chandi Hi Chandi'",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "PM Modi Woos UP Farmers With FTA Benefits, Says 'Kisano Ki Chandi Hi Chandi'",
+                "link": "https://www.news18.com/india/pm-modi-woos-up-farmers-with-fta-benefits-says-kisano-ki-chandi-hi-chandi-up-assembly-polls-2027-ws-l-10480384.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "'Kisano ki chandi': PM Modi says trade deals open Rs 100 lakh crore market to farmers",
+                "link": "https://timesofindia.indiatimes.com/india/kisano-ki-chandi-pm-modi-says-trade-deals-open-rs-100-lakh-crore-market-to-farmers/articleshow/136979158.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · News18",
+          "sourceNames": [
+            "Times of India",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "beat": [
+            "protest"
+          ],
+          "beatPick": true,
+          "link": "https://www.news18.com/india/pm-modi-woos-up-farmers-with-fta-benefits-says-kisano-ki-chandi-hi-chandi-up-assembly-polls-2027-ws-l-10480384.html",
+          "summary": "PM Modi visited Hapur in Uttar Pradesh on National Farmers Day, highlighting the PM-KISAN scheme and trade agreements worth Rs 100 lakh crore to strengthen ties with farmers.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "PM Modi visited Hapur in Uttar Pradesh on National Farmers Day, highlighting the PM-KISAN scheme and trade agreements worth Rs 100 lakh crore to strengthen ties with farmers.",
+            "Addressing an NDA rally marking the 125th birth anniversary of former Prime Minister and Bharat Ratna awardee Chaudhary Charan Singh, PM Modi also spoke about the opportunities created by India’s trade agreements for the agricultural sector."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "The rally comes ahead of the 2027 Uttar Pradesh Assembly elections and highlights the BJP’s renewed focus on farmers, the Jat community and its alliance with the Rashtriya Lok Dal (RLD).",
+              "Addressing the gathering, PM Modi said India’s trade agreements had opened up an agricultural market worth Rs 100 lakh crore, creating opportunities for farmers beyond the domestic market.",
+              "Using a Hindi phrase to emphasise the scale of the opportunity, he said, “Kisano ki chandi hi chandi hai, 100 lakh crore ki Mandi khul gai hai.\""
+            ],
+            [
+              "The Prime Minister highlighted the potential benefits of these agreements for the country’s farming community, saying they had opened up a large market for agricultural opportunities.",
+              "PM Modi also highlighted the government’s direct financial assistance to farmers through the Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) scheme.",
+              "He said more than Rs 4.66 lakh crore had been deposited directly into farmers’ accounts across the country since the scheme was launched around six to seven years ago."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/PMMODIbjp2-2026-12-094577ebbcf9df66ccfc246b0e652792-1200x800.jpg",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/india/kisano-ki-chandi-pm-modi-says-trade-deals-open-rs-100-lakh-crore-market-to-farmers/articleshow/136979158.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136979472,imgsize-40726.cms"
+            },
+            {
+              "link": "https://www.news18.com/india/pm-modi-woos-up-farmers-with-fta-benefits-says-kisano-ki-chandi-hi-chandi-up-assembly-polls-2027-ws-l-10480384.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/PMMODIbjp2-2026-12-094577ebbcf9df66ccfc246b0e652792-1200x800.jpg"
+            }
+          ],
+          "published": "2026-12-23T11:08:44.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 7.95,
+          "photo": {
+            "path": "work/photos/india/photo-india-7.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/india/kisano-ki-chandi-pm-modi-says-trade-deals-open-rs-100-lakh-crore-market-to-farmers/articleshow/136979158.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136979472,imgsize-40726.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “PM Modi Woos UP Farmers With FTA Benefits, Says 'Kisano Ki Chandi Hi Chandi'”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "'Take Action, Or We'll Request Tukaram Mundhe's Deputation': Bombay HC Warns BMC Over Civic Apathy",
+          "display": "'Take Action, Or We'll Request Tukaram Mundhe's Deputation': Bombay HC Warns BMC Over Civic Apathy",
+          "original": "'Take Action, Or We'll Request Tukaram Mundhe's Deputation': Bombay HC Warns BMC Over Civic Apathy",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "'Take Action, Or We'll Request Tukaram Mundhe's Deputation': Bombay HC Warns BMC Over Civic Apathy",
+                "link": "https://www.news18.com/india/bombay-high-court-pulls-up-bmc-over-civic-issues-and-hygiene-tukaram-mundhe-reference-ws-l-10480136.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "India Today",
+                "title": "Take action, else we'll have to request Mundhe: HC pulls up BMC over garbage crisis",
+                "link": "https://www.indiatoday.in/india/law-news/story/bombay-high-court-warns-bmc-mumbai-sanitation-mundhe-like-officer-3067453-2026-12-23?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; India Today states it as fact: “Take action, else we'll have to request Mundhe: HC pulls up BMC over garbage crisis”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "India Today · News18",
+          "sourceNames": [
+            "India Today",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Living Media",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.news18.com/india/bombay-high-court-pulls-up-bmc-over-civic-issues-and-hygiene-tukaram-mundhe-reference-ws-l-10480136.html",
+          "summary": "Bombay High Court pulls up BMC over open drains, waste dumping and civic apathy, warning that it may seek an officer like IAS officer Tukaram Munde on deputation.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Bombay High Court pulls up BMC over open drains, waste dumping and civic apathy, warning that it may seek an officer like IAS officer Tukaram Munde on deputation.",
+            "The Bombay High Court has pulled up the Brihanmumbai Municipal Corporation (BMC) over its alleged lack of action on issues concerning public health and hygiene, including open drains and rampant dumping of waste in public places."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "Expressing displeasure over the civic body’s functioning, the court asked the present BMC Commissioner to sensitise ward officers and ensure that complaints relating to civic infrastructure and sanitation are addressed.",
+              "The court also warned that if the civic administration failed to take corrective measures, it would request the Maharashtra government to bring in an officer like IAS officer Tukaram Mundhe on deputation to the BMC."
+            ],
+            [
+              "The High Court made the observations while hearing matters concerning Mumbai’s drainage infrastructure, public health and civic hygiene.",
+              "During the hearing, the court expressed concern over the repeated complaints against ward officers and questioned why the civic administration was not taking adequate action despite the issues being brought to its notice.",
+              "Mundhe is currently serving as the Commissioner of the Maharashtra government’s Food and Drugs Administration."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/MixCollage-23-Dec-2026-02-53-PM-7170-2026-12-ca26986e27cff2b6109e389ec42f814b-1200x800.jpg",
+          "sources": [
+            {
+              "link": "https://www.indiatoday.in/india/law-news/story/bombay-high-court-warns-bmc-mumbai-sanitation-mundhe-like-officer-3067453-2026-12-23?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/ias-officer-tukaram-mundhe-092757352-16x9_1.jpg?VersionId=3M7qmEyARIqTzfEEzLmJaMTBNcporUF3"
+            },
+            {
+              "link": "https://www.news18.com/india/bombay-high-court-pulls-up-bmc-over-civic-issues-and-hygiene-tukaram-mundhe-reference-ws-l-10480136.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/MixCollage-23-Dec-2026-02-53-PM-7170-2026-12-ca26986e27cff2b6109e389ec42f814b-1200x800.jpg"
+            }
+          ],
+          "published": "2026-12-23T10:42:14.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.5,
+          "photo": {
+            "path": "work/photos/india/photo-india-8.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/india/law-news/story/bombay-high-court-warns-bmc-mumbai-sanitation-mundhe-like-officer-3067453-2026-12-23?utm_source=rss",
+            "query": "(the feed)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/ias-officer-tukaram-mundhe-092757352-16x9_1.jpg?VersionId=3M7qmEyARIqTzfEEzLmJaMTBNcporUF3",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Take Action, Or We'll Request Tukaram Mundhe's Deputation': Bombay HC Warns BMC Over Civic Apathy”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "NIA raids 8 locations in Punjab, Delhi over Sangrur BJP office attack",
+          "display": "NIA raids 8 locations in Punjab, Delhi over Sangrur BJP office attack",
+          "original": "NIA raids 8 locations in Punjab, Delhi over Sangrur BJP office attack",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Tribune",
+                "title": "NIA raids 8 locations in Punjab, Delhi over Sangrur BJP office attack",
+                "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQVzdSVVFwZHZEMm9TM3VaOEpDdnl5YjVUTVlkaU1PcG01bW9uRU1Xai1OWlJSTS1zTFpZWWMzYTNjMWNwQjJnWjN6YUUtMHlVX0NWRUtNYjRSU2lITVR6NVdwT0Nwemx4ejZSeDRCUnp1ZmZ2MXBwOUlSS0pQN3pCZWpJdWM2c2lQdHNMMkZNMTJza3lObTkyTlAwWEVxTzBoTmtVaklqcUFIMmRmejZv0gGzAUFVX3lxTFBIY0ZUU0tWRGQxcXpCY1BBeVBpX2xmbHBJZW1Bc191UFZFWHdwVFpEMXNjcUQtRHpIXzkyeVlYUFduMFJHcmV3NlVWT3BTZXdGS0ZoaWgzemJVN1Fmd2plaUQ4Y1I2cDE0dFJnUjZkdjNkVkRaV0MxRmd5WHhKRmphaWlMaUZYeEtGUUd5MklkT0ZfTEtjR01UX1AwTm5RWmNSd3hXRzNKTDFpTkxkekcxU2Fn?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "NIA raids 8 locations in Punjab, Delhi in connection with petrol bomb attack at BJP office",
+                "link": "https://www.deccanherald.com/india/nia-raids-8-locations-in-punjab-delhi-in-connection-with-petrol-bomb-attack-at-bjp-office-4264801",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Tribune · Deccan Herald",
+          "sourceNames": [
+            "The Tribune",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Tribune Trust",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQVzdSVVFwZHZEMm9TM3VaOEpDdnl5YjVUTVlkaU1PcG01bW9uRU1Xai1OWlJSTS1zTFpZWWMzYTNjMWNwQjJnWjN6YUUtMHlVX0NWRUtNYjRSU2lITVR6NVdwT0Nwemx4ejZSeDRCUnp1ZmZ2MXBwOUlSS0pQN3pCZWpJdWM2c2lQdHNMMkZNMTJza3lObTkyTlAwWEVxTzBoTmtVaklqcUFIMmRmejZv0gGzAUFVX3lxTFBIY0ZUU0tWRGQxcXpCY1BBeVBpX2xmbHBJZW1Bc191UFZFWHdwVFpEMXNjcUQtRHpIXzkyeVlYUFduMFJHcmV3NlVWT3BTZXdGS0ZoaWgzemJVN1Fmd2plaUQ4Y1I2cDE0dFJnUjZkdjNkVkRaV0MxRmd5WHhKRmphaWlMaUZYeEtGUUd5MklkT0ZfTEtjR01UX1AwTm5RWmNSd3hXRzNKTDFpTkxkekcxU2Fn?oc=5",
+          "summary": "The searches were conducted by eight NIA teams, with the assistance of local police, to collect evidence relating to the conspiracy, the operational network and the links between foreign-based handlers and their India-based operatives.",
+          "summaryFrom": "article",
+          "details": [
+            "The searches were conducted by eight NIA teams, with the assistance of local police, to collect evidence relating to the conspiracy, the operational network and the links between foreign-based handlers and their India-based operatives.",
+            "Electronic devices and incriminating documents were seized during the searches.",
+            "The seized material has a significant bearing on the investigation, particularly on the communication and operational links between the handlers and the operatives."
+          ],
+          "readFrom": "The Tribune",
+          "more": [
+            [
+              "As the investigation is in progress, details of the seized material are not being disclosed at this stage.",
+              "The case relates to the throwing of petrol bombs at the BJP office in Sangrur with the intent to cause maximum damage to the building through fire.",
+              "The case was initially registered by the Punjab Police on July 26."
+            ],
+            [
+              "The NIA re-registered it on October 19 under Section 326(g) of the BNS, 2023, Section 3 of the Explosive Substances Act, 1908, and Sections 15, 16, 17 and 18 of the UA(P) Act, 1967.",
+              "Four accused have been arrested in the case so far."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQVzdSVVFwZHZEMm9TM3VaOEpDdnl5YjVUTVlkaU1PcG01bW9uRU1Xai1OWlJSTS1zTFpZWWMzYTNjMWNwQjJnWjN6YUUtMHlVX0NWRUtNYjRSU2lITVR6NVdwT0Nwemx4ejZSeDRCUnp1ZmZ2MXBwOUlSS0pQN3pCZWpJdWM2c2lQdHNMMkZNMTJza3lObTkyTlAwWEVxTzBoTmtVaklqcUFIMmRmejZv0gGzAUFVX3lxTFBIY0ZUU0tWRGQxcXpCY1BBeVBpX2xmbHBJZW1Bc191UFZFWHdwVFpEMXNjcUQtRHpIXzkyeVlYUFduMFJHcmV3NlVWT3BTZXdGS0ZoaWgzemJVN1Fmd2plaUQ4Y1I2cDE0dFJnUjZkdjNkVkRaV0MxRmd5WHhKRmphaWlMaUZYeEtGUUd5MklkT0ZfTEtjR01UX1AwTm5RWmNSd3hXRzNKTDFpTkxkekcxU2Fn?oc=5",
+              "source": "The Tribune",
+              "feedImage": null,
+              "article": "https://www.tribuneindia.com/news/punjab/nia-raids-8-locations-in-punjab-delhi-over-sangrur-bjp-office-attack/"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/nia-raids-8-locations-in-punjab-delhi-in-connection-with-petrol-bomb-attack-at-bjp-office-4264801",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-07-14/ea9xjyp3/nia"
+            }
+          ],
+          "published": "2026-12-23T11:11:16.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.5,
+          "articlePhotoError": "Deccan Herald: HTTP 403",
+          "photo": {
+            "path": "work/photos/india/photo-india-9.jpg",
+            "credit": "Photo: The Tribune",
+            "license": "publisher",
+            "pageUrl": "https://www.tribuneindia.com/news/punjab/nia-raids-8-locations-in-punjab-delhi-over-sangrur-bjp-office-attack/",
+            "query": "(the article)",
+            "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTk2MzE2OWMwLWZlYzEtMTFmMS05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
+            "size": "800×473",
+            "edge": 800,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “NIA raids 8 locations in Punjab, Delhi over Sangrur BJP office attack”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "High Court dismisses plea against demolition of Dawood's former residence in Mumbai",
+          "display": "Court lets Mumbai pull down the building Dawood’s family once lived in",
+          "original": "High Court dismisses plea against demolition of Dawood's former residence in Mumbai",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "High Court dismisses plea against demolition of Dawood's former residence in Mumbai",
+                "link": "https://www.thehindu.com/news/national/maharashtra/high-court-dismisses-plea-against-demolition-of-dawoods-former-residence-in-mumbai/article71848458.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "Bombay High Court dismisses plea against demolition of Dawood's former residence in Mumbai",
+                "link": "https://www.deccanherald.com/india/maharashtra/bombay-high-court-dismisses-plea-against-demolition-of-dawoods-former-residence-in-mumbai-4265012",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "LiveLaw",
+                "title": "Bombay High Court Allows Demolition Of 87-Year-Old Mumbai Building Once Home To Dawood Ibrahim, But Stays Order For 3 Weeks",
+                "link": "https://www.livelaw.in/high-court/bombay-high-court/bombay-high-court-allows-demolition-of-87-year-old-mumbai-building-once-home-to-dawood-ibrahim-but-stays-order-for-3-weeks-563818",
+                "owner": "LiveLaw Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": "High Court says an Assam tribunal made up evidence against a woman",
+          "source": "The Hindu · Deccan Herald · LiveLaw",
+          "sourceNames": [
+            "The Hindu",
+            "Deccan Herald",
+            "LiveLaw"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Printers (Mysore)",
+            "LiveLaw Media"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "rights"
+          ],
+          "beatPick": true,
+          "link": "https://www.thehindu.com/news/national/maharashtra/high-court-dismisses-plea-against-demolition-of-dawoods-former-residence-in-mumbai/article71848458.ece",
+          "summary": "The bench directed that its earlier order prohibiting any person from entering the building continue until the appeal period.",
+          "summaryFrom": "article",
+          "details": [
+            "The bench directed that its earlier order prohibiting any person from entering the building continue until the appeal period."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The Brihanmumbai Municipal Corporation (BMC) had begun razing the building on Pakmodia Street in the Bhendi Bazaar area on November 19 after classifying it under the C-1 category, which denotes \"dangerous and dilapidated\" structures requiring demolition.",
+              "However, Shaikh Abdul Razak and Amirali Vazirali Panjwani, who claimed to be interested parties and beneficiaries of the Waqf institution Haji Ismail Haji Habib Musafirkhana Trust, moved the HC against the demolition notice the same day."
+            ],
+            [
+              "A bench of Chief Justice Mahesh Chandra Tripathi and Justice Advait Sethna dismissed the petition.",
+              "The reasoned order was not available yet.",
+              "According to the plea, a 148.79-square-metre ground-floor mosque belonging to the Sunni Hanafi sect was inside the building."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/a0g2aa/article71848517.ece/alternates/LANDSCAPE_1200/11908_19_11_2026_18_54_11_1_DSC_4086.JPEG",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/maharashtra/high-court-dismisses-plea-against-demolition-of-dawoods-former-residence-in-mumbai/article71848458.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/a0g2aa/article71848517.ece/alternates/LANDSCAPE_1200/11908_19_11_2026_18_54_11_1_DSC_4086.JPEG"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/maharashtra/bombay-high-court-dismisses-plea-against-demolition-of-dawoods-former-residence-in-mumbai-4265012",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-11-19/x89hqg0k/bombay-high-court.jpg"
+            },
+            {
+              "link": "https://www.livelaw.in/high-court/bombay-high-court/bombay-high-court-allows-demolition-of-87-year-old-mumbai-building-once-home-to-dawood-ibrahim-but-stays-order-for-3-weeks-563818",
+              "source": "LiveLaw",
+              "feedImage": "https://www.livelaw.in/h-upload/2021/03/03/390023-bombay-high-court-04.jpg"
+            }
+          ],
+          "published": "2026-12-23T10:44:31.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 10.6,
+          "addedAt": "2026-12-23T12:04:32.854Z",
+          "photo": {
+            "path": "work/photos/india/carried-2026-12-23-midday-india-13.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/maharashtra/high-court-dismisses-plea-against-demolition-of-dawoods-former-residence-in-mumbai/article71848458.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/a0g2aa/article71848517.ece/alternates/LANDSCAPE_1200/11908_19_11_2026_18_54_11_1_DSC_4086.JPEG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Court lets Mumbai pull down the building Dawood’s family once lived in”. The card carries the photograph published with the report.",
+          "theirHeadline": "High Court dismisses plea against demolition of Dawood's former residence in Mumbai",
+          "ownHeadline": true,
+          "revised": 10,
+          "ours": "The Bombay High Court has turned down a plea to stop Mumbai's city corporation demolishing the Musafirkhana, once home to Dawood Ibrahim's family.",
+          "looked": [
+            {
+              "say": "The petitioners have three weeks to go to the Supreme Court.",
+              "from": [
+                "https://www.newsdrum.in/national/dawood-ibrahim-musafirkhana-demolition-bombay-high-court-supreme-court-12939988",
+                "https://www.indiatvnews.com/maharashtra/bombay-high-court-dismisses-plea-challenging-demolition-of-musafirkhana-building-in-mumbai-bhendi-bazaar-2026-12-23-1062641"
+              ]
+            },
+            {
+              "say": "Dawood lived there with his family in the 1970s and fled India in 1986.",
+              "from": [
+                "https://www.thehindu.com/news/national/maharashtra/high-court-dismisses-plea-against-demolition-of-dawoods-former-residence-in-mumbai/article71848458.ece",
+                "https://www.deccanherald.com/india/maharashtra/bombay-high-court-dismisses-plea-against-demolition-of-dawoods-former-residence-in-mumbai-4265012"
+              ]
+            },
+            {
+              "say": "Dawood is wanted for the 1993 Mumbai serial blasts.",
+              "from": [
+                "https://www.thehindu.com/news/national/maharashtra/high-court-dismisses-plea-against-demolition-of-dawoods-former-residence-in-mumbai/article71848458.ece",
+                "https://www.deccanherald.com/india/maharashtra/bombay-high-court-dismisses-plea-against-demolition-of-dawoods-former-residence-in-mumbai-4265012"
+              ]
+            }
+          ],
+          "coverLine": "The building Dawood's family lived in",
+          "hook": "Why is Mumbai pulling down the building Dawood's family lived in?",
+          "ask": "Would you keep it or pull it down?",
+          "told": [
+            "Because the city says the Musafirkhana, an old building in Bhendi Bazaar, is dangerous and dilapidated, and not because of who once lived there.",
+            "Dawood Ibrahim, who is wanted for the 1993 Mumbai blasts, lived there with his family in the 1970s, before he fled India in 1986.",
+            "The city began to tear it down in November, but two people who say they benefit from its trust went to court, and said there is a mosque on the ground floor.",
+            "On Wednesday the Bombay High Court turned them down, and they now have three weeks to go to the Supreme Court.",
+            "Until then nobody is allowed inside."
+          ],
+          "whole": {
+            "news": "On Wednesday the Bombay High Court turned them down, and they now have three weeks to go to the Supreme Court.",
+            "matters": "Because the city says the Musafirkhana, an old building in Bhendi Bazaar, is dangerous and dilapidated, and not because of who once lived there."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "1970s",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "1970s",
+                  "t": "The family lives here"
+                },
+                {
+                  "y": "1986",
+                  "t": "Dawood flees India"
+                },
+                {
+                  "y": "1993",
+                  "t": "The Mumbai blasts"
+                },
+                {
+                  "y": "2026",
+                  "t": "The court's decision"
+                }
+              ]
+            }
+          ],
+          "carriedFrom": "2026-12-23-midday india-13"
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Delhi HC grants custody parole to Kuldeep Sengar for medical check-up",
+          "files": [
+            "data/editions/2026-12-23-evening/india/1/slide-1.jpg",
+            "data/editions/2026-12-23-evening/india/1/slide-2.jpg",
+            "data/editions/2026-12-23-evening/india/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-evening/india/1/slide-1.jpg",
+          "small": "data/editions/2026-12-23-evening/india/1/small.jpg",
+          "drawn": "2026-12-23T12:03:12.437Z",
+          "alts": "data/editions/2026-12-23-evening/india/1/alt.json",
+          "caption": "data/editions/2026-12-23-evening/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Sabarimala: Kerala High Court Flags Waste Pile-Up, Water Shortage & Fake Darshan Passes Amid Heavy Pilgrim Influx",
+          "files": [
+            "data/editions/2026-12-23-evening/india/2/slide-1.jpg",
+            "data/editions/2026-12-23-evening/india/2/slide-2.jpg",
+            "data/editions/2026-12-23-evening/india/2/slide-3.jpg",
+            "data/editions/2026-12-23-evening/india/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-evening/india/2/slide-1.jpg",
+          "small": "data/editions/2026-12-23-evening/india/2/small.jpg",
+          "drawn": "2026-12-23T12:03:17.632Z",
+          "alts": "data/editions/2026-12-23-evening/india/2/alt.json",
+          "caption": "data/editions/2026-12-23-evening/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Udhayanidhi Stalin expresses regret over double-entendre remark against CM Vijay, MLA Tharahai Cuthbert",
+          "files": [
+            "data/editions/2026-12-23-evening/india/3/slide-1.jpg",
+            "data/editions/2026-12-23-evening/india/3/slide-2.jpg",
+            "data/editions/2026-12-23-evening/india/3/slide-3.jpg",
+            "data/editions/2026-12-23-evening/india/3/slide-4.jpg",
+            "data/editions/2026-12-23-evening/india/3/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-evening/india/3/slide-1.jpg",
+          "small": "data/editions/2026-12-23-evening/india/3/small.jpg",
+          "drawn": "2026-12-23T12:03:23.433Z",
+          "alts": "data/editions/2026-12-23-evening/india/3/alt.json",
+          "caption": "data/editions/2026-12-23-evening/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "How can bar licenses be denied to 5-star hotels, asks Kerala CM Satheesan",
+          "files": [
+            "data/editions/2026-12-23-evening/india/4/slide-1.jpg",
+            "data/editions/2026-12-23-evening/india/4/slide-2.jpg",
+            "data/editions/2026-12-23-evening/india/4/slide-3.jpg",
+            "data/editions/2026-12-23-evening/india/4/slide-4.jpg",
+            "data/editions/2026-12-23-evening/india/4/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-evening/india/4/slide-1.jpg",
+          "small": "data/editions/2026-12-23-evening/india/4/small.jpg",
+          "drawn": "2026-12-23T12:03:28.619Z",
+          "alts": "data/editions/2026-12-23-evening/india/4/alt.json",
+          "caption": "data/editions/2026-12-23-evening/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "Sonia Gandhi case: What Indian law says about citizenship, electoral roll eligibility",
+          "files": [
+            "data/editions/2026-12-23-evening/india/5/slide-1.jpg",
+            "data/editions/2026-12-23-evening/india/5/slide-2.jpg",
+            "data/editions/2026-12-23-evening/india/5/slide-3.jpg",
+            "data/editions/2026-12-23-evening/india/5/slide-4.jpg",
+            "data/editions/2026-12-23-evening/india/5/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-evening/india/5/slide-1.jpg",
+          "small": "data/editions/2026-12-23-evening/india/5/small.jpg",
+          "drawn": "2026-12-23T12:03:34.937Z",
+          "alts": "data/editions/2026-12-23-evening/india/5/alt.json",
+          "caption": "data/editions/2026-12-23-evening/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-6",
+          "story": "PM Modi Woos UP Farmers With FTA Benefits, Says 'Kisano Ki Chandi Hi Chandi'",
+          "files": [
+            "data/editions/2026-12-23-evening/india/6/slide-1.jpg",
+            "data/editions/2026-12-23-evening/india/6/slide-2.jpg",
+            "data/editions/2026-12-23-evening/india/6/slide-3.jpg",
+            "data/editions/2026-12-23-evening/india/6/slide-4.jpg",
+            "data/editions/2026-12-23-evening/india/6/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-evening/india/6/slide-1.jpg",
+          "small": "data/editions/2026-12-23-evening/india/6/small.jpg",
+          "drawn": "2026-12-23T12:03:41.909Z",
+          "alts": "data/editions/2026-12-23-evening/india/6/alt.json",
+          "caption": "data/editions/2026-12-23-evening/caption-india-6.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-7",
+          "story": "'Take Action, Or We'll Request Tukaram Mundhe's Deputation': Bombay HC Warns BMC Over Civic Apathy",
+          "files": [
+            "data/editions/2026-12-23-evening/india/7/slide-1.jpg",
+            "data/editions/2026-12-23-evening/india/7/slide-2.jpg",
+            "data/editions/2026-12-23-evening/india/7/slide-3.jpg",
+            "data/editions/2026-12-23-evening/india/7/slide-4.jpg",
+            "data/editions/2026-12-23-evening/india/7/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-evening/india/7/slide-1.jpg",
+          "small": "data/editions/2026-12-23-evening/india/7/small.jpg",
+          "drawn": "2026-12-23T12:03:47.405Z",
+          "alts": "data/editions/2026-12-23-evening/india/7/alt.json",
+          "caption": "data/editions/2026-12-23-evening/caption-india-7.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-8",
+          "story": "NIA raids 8 locations in Punjab, Delhi over Sangrur BJP office attack",
+          "files": [
+            "data/editions/2026-12-23-evening/india/8/slide-1.jpg",
+            "data/editions/2026-12-23-evening/india/8/slide-2.jpg",
+            "data/editions/2026-12-23-evening/india/8/slide-3.jpg",
+            "data/editions/2026-12-23-evening/india/8/slide-4.jpg",
+            "data/editions/2026-12-23-evening/india/8/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-evening/india/8/slide-1.jpg",
+          "small": "data/editions/2026-12-23-evening/india/8/small.jpg",
+          "drawn": "2026-12-23T12:03:53.492Z",
+          "alts": "data/editions/2026-12-23-evening/india/8/alt.json",
+          "caption": "data/editions/2026-12-23-evening/caption-india-8.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-9",
+          "story": "Court lets Mumbai pull down the building Dawood’s family once lived in",
+          "files": [
+            "data/editions/2026-12-23-evening/india/9/slide-1.jpg",
+            "data/editions/2026-12-23-evening/india/9/slide-2.jpg",
+            "data/editions/2026-12-23-evening/india/9/slide-3.jpg",
+            "data/editions/2026-12-23-evening/india/9/slide-4.jpg",
+            "data/editions/2026-12-23-evening/india/9/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-evening/india/9/slide-1.jpg",
+          "small": "data/editions/2026-12-23-evening/india/9/small.jpg",
+          "drawn": "2026-12-23T12:04:38.147Z",
+          "alts": "data/editions/2026-12-23-evening/india/9/alt.json",
+          "caption": "data/editions/2026-12-23-evening/caption-india-9.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "Bodies of 4 Nepalese UN peacekeepers killed by Israeli artillery arrive in Nepal",
+          "display": "Bodies of 4 Nepalese UN peacekeepers killed by Israeli artillery arrive in Nepal",
+          "original": "Bodies of 4 Nepalese UN peacekeepers killed by Israeli artillery arrive in Nepal",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "AP News",
+                "title": "Bodies of 4 Nepalese UN peacekeepers killed by Israeli artillery arrive in Nepal",
+                "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOalBEaW15NnZhMUdzTWZQOWtnQlNoaHBrU1NrcERKLWpfeHh0QWNLYWktcC1sY2hFQmJRYWFnZWRFVkRadm1IZ1habFRSckM2OXNvRGstb2lRWHFTVGpEc0lrOFcyN2JXQmRWZExObVprOTJhTjEwcFVqckZxa2FWT0E4aUVQMUE2Z3dIemttcndEenV3dkR5b3FpTkhoMWRsdGc?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Nepal receives bodies of slain peacekeepers in Syria strikes",
+                "link": "https://timesofindia.indiatimes.com/world/south-asia/nepal-receives-bodies-of-peacekeepers-killed-in-syria-strikes-says-israel-vows-to-revise-rules-of-engagement/articleshow/136974824.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Nepal receives bodies of four peacekeepers killed in Israeli strike",
+                "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxONlJTeHpldjVTcWh4SVlzS00xT3NzZTB5SjkyQzYyTndiRjdVaFFEY2s1RTdfQXhTZkhQeERXRW1ZUmZMcDBiRzVYRUs5RlVzS0FfSktxaEc5NGpjOVpMdF90d3N2RXN2eVEyb1ZTeGk1SkhRTm1obVcwbDJuTE83UTN2WWlfMHBZcThrUjU5eW5jQnAzc1BZR2ZGOHRVcjc1aEZWaHQtQThjNXBUYlVFX0JuQTZXcUk?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · AP News · Times of India",
+          "sourceNames": [
+            "Reuters",
+            "AP News",
+            "Times of India"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "AP (member cooperative)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "US",
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "cooperative",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOalBEaW15NnZhMUdzTWZQOWtnQlNoaHBrU1NrcERKLWpfeHh0QWNLYWktcC1sY2hFQmJRYWFnZWRFVkRadm1IZ1habFRSckM2OXNvRGstb2lRWHFTVGpEc0lrOFcyN2JXQmRWZExObVprOTJhTjEwcFVqckZxa2FWT0E4aUVQMUE2Z3dIemttcndEenV3dkR5b3FpTkhoMWRsdGc?oc=5",
+          "summary": "Nepal received four peacekeepers killed in an Israeli strike on a United Nations position in Syria.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Nepal received four peacekeepers killed in an Israeli strike on a United Nations position in Syria."
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxONlJTeHpldjVTcWh4SVlzS00xT3NzZTB5SjkyQzYyTndiRjdVaFFEY2s1RTdfQXhTZkhQeERXRW1ZUmZMcDBiRzVYRUs5RlVzS0FfSktxaEc5NGpjOVpMdF90d3N2RXN2eVEyb1ZTeGk1SkhRTm1obVcwbDJuTE83UTN2WWlfMHBZcThrUjU5eW5jQnAzc1BZR2ZGOHRVcjc1aEZWaHQtQThjNXBUYlVFX0JuQTZXcUk?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOalBEaW15NnZhMUdzTWZQOWtnQlNoaHBrU1NrcERKLWpfeHh0QWNLYWktcC1sY2hFQmJRYWFnZWRFVkRadm1IZ1habFRSckM2OXNvRGstb2lRWHFTVGpEc0lrOFcyN2JXQmRWZExObVprOTJhTjEwcFVqckZxa2FWT0E4aUVQMUE2Z3dIemttcndEenV3dkR5b3FpTkhoMWRsdGc?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/world/south-asia/nepal-receives-bodies-of-peacekeepers-killed-in-syria-strikes-says-israel-vows-to-revise-rules-of-engagement/articleshow/136974824.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136974932,imgsize-71782.cms"
+            }
+          ],
+          "published": "2026-12-23T08:11:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 16.75,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/world/south-asia/nepal-receives-bodies-of-peacekeepers-killed-in-syria-strikes-says-israel-vows-to-revise-rules-of-engagement/articleshow/136974824.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136974932,imgsize-71782.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Bodies of 4 Nepalese UN peacekeepers killed by Israeli artillery arrive in Nepal”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Kenya declares end of Ebola outbreak after 42-day countdown",
+          "display": "Kenya declares its Ebola outbreak over after 42 days without a case",
+          "original": "Kenya declares end of Ebola outbreak after 42-day countdown",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Kenya declares end of Ebola outbreak after 42-day countdown",
+                "link": "https://www.straitstimes.com/world/kenya-declares-end-of-ebola-outbreak-after-42-day-countdown",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Kenya declares end of Ebola outbreak after 42 days without new cases, 2 deaths recorded",
+                "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPVG4tWmxmbzhmc1BBU0xKdTRjR2ltaEo1VmJ6dVlPdzFaVjNYNVktVjgxb0VBUGdaRDVaOUJlQnZxalY4anlXYmtrbDRoRm5DYk9WN2NYTnkzaEIxQ3lTODFpT0NPVXhYVURoMjYyVVRRYjJLNWtRdDBaLUtyRVZ4RjYxaHUyS1h5T203MmpvM2tIZWE2dlo1NFlhREtVTE5qbXhJSlZ4SVd0eTVTcHAyWmhjSkNpQ1M2a0JrTWF0c2hnbXNsQWduUWY4a0ZZOE5NTUZDYUg3UHhHYjlXbTBhMzhRWdIB6AFBVV95cUxQdE9BV0dsQXp4U3BFam5QRVE2Mnk4XzJSRUM3UTUwNFRkUENsMnVZMU9DVHNZM1hFS0dGNUx4OG0zOXQtS0VTbEdLaERTMjNfLWlrbjRrNXhlQzhEUktLbGZSZUlXcXpaeWlmWldYVThMZEwzOEpOeHV1bkZRZU9CTmxMOWQ5QzB4cGtCc3c3MU45NHpCUWR2dTFDczRJQnhEUGRkcXVtcWQ0RHBvc0o1T0dlNDlzOENvczU0cmw3aDlEMGx3SDJwc1hKVjVjSWdyMkd6YzFDTi01M29HYjFnYl9oejhTZmxs?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · The Straits Times",
+          "sourceNames": [
+            "Hindustan Times",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN",
+            "SG"
+          ],
+          "fundings": [
+            "conglomerate",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/kenya-declares-end-of-ebola-outbreak-after-42-day-countdown",
+          "summary": "The country recorded nine confirmed cases and two deaths, as the authorities managed to contain infections to a single cluster.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The country recorded nine confirmed cases and two deaths, as the authorities managed to contain infections to a single cluster.",
+            "Kenya’s outbreak was part of a continuing epidemic centred on Congo that is the second-largest on record globally."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "The World Health Organization (WHO) said in December that transmission in Congo was still high and sustained.",
+              "Uganda and Nigeria are the two other African countries to have reported cases of Bundibugyo Ebola in 2026.",
+              "The WHO declared Uganda’s outbreak over in August, and Nigeria was declared free of the virus in December."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPVG4tWmxmbzhmc1BBU0xKdTRjR2ltaEo1VmJ6dVlPdzFaVjNYNVktVjgxb0VBUGdaRDVaOUJlQnZxalY4anlXYmtrbDRoRm5DYk9WN2NYTnkzaEIxQ3lTODFpT0NPVXhYVURoMjYyVVRRYjJLNWtRdDBaLUtyRVZ4RjYxaHUyS1h5T203MmpvM2tIZWE2dlo1NFlhREtVTE5qbXhJSlZ4SVd0eTVTcHAyWmhjSkNpQ1M2a0JrTWF0c2hnbXNsQWduUWY4a0ZZOE5NTUZDYUg3UHhHYjlXbTBhMzhRWdIB6AFBVV95cUxQdE9BV0dsQXp4U3BFam5QRVE2Mnk4XzJSRUM3UTUwNFRkUENsMnVZMU9DVHNZM1hFS0dGNUx4OG0zOXQtS0VTbEdLaERTMjNfLWlrbjRrNXhlQzhEUktLbGZSZUlXcXpaeWlmWldYVThMZEwzOEpOeHV1bkZRZU9CTmxMOWQ5QzB4cGtCc3c3MU45NHpCUWR2dTFDczRJQnhEUGRkcXVtcWQ0RHBvc0o1T0dlNDlzOENvczU0cmw3aDlEMGx3SDJwc1hKVjVjSWdyMkd6YzFDTi01M29HYjFnYl9oejhTZmxs?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/kenya-declares-end-of-ebola-outbreak-after-42-day-countdown",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-23T06:41:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.8,
+          "articlePhotoError": "Hindustan Times: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/carried-2026-12-23-midday-world-2.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/kenya-declares-end-of-ebola-outbreak-after-42-day-countdown",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/fdd423af3e1d8ba40e6e122ad0ca16fa672f580c4658879454c0479517c2b423?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Kenya declares its Ebola outbreak over after 42 days without a case”. The card carries the photograph published with the report.",
+          "theirHeadline": "Kenya declares end of Ebola outbreak after 42-day countdown",
+          "ownHeadline": true,
+          "revised": 7,
+          "ours": "Kenya has declared its Ebola outbreak over after 42 days without a new case, with nine people infected and two dead.",
+          "looked": [
+            {
+              "say": "An Ebola outbreak is declared over after 42 days, twice the longest time, 21 days, that the virus takes to make a person ill.",
+              "from": [
+                "https://www.who.int/news-room/fact-sheets/detail/ebola-virus-disease",
+                "https://www.cbc.ca/news/health/kenya-ebola-outbreak-over-9.7472785"
+              ]
+            },
+            {
+              "say": "The outbreak began in October when an infected traveller came to Kenya from Congo through Uganda.",
+              "from": [
+                "https://www.yahoo.com/news/world/articles/kenya-declares-end-ebola-outbreak-055733686.html",
+                "https://www.trtworld.com/article/c380cf5aed03"
+              ]
+            },
+            {
+              "say": "The last patient in Kenya left hospital on November 11, and no new infection was found after October 19.",
+              "from": [
+                "https://www.kenyans.co.ke/news/130492-kenya-announces-end-ebola-outbreak-after-42-days-without-new-cases",
+                "https://www.cbc.ca/news/health/kenya-ebola-outbreak-over-9.7472785"
+              ]
+            }
+          ],
+          "coverLine": "42 days without a single case",
+          "hook": "Why did Kenya wait 42 days to say Ebola was over?",
+          "told": [
+            "Because that is twice the longest time the virus can hide in somebody before they fall ill, and in all of it nobody new did.",
+            "It began in October, when a traveller who had caught it came in from Congo through Uganda, and nine people were infected and two of them died.",
+            "But every case was traced to that one group, the last patient left hospital on November 11, and on Wednesday the outbreak was declared over.",
+            "The danger is not gone, because Kenya's was one branch of an epidemic centred on Congo, the second largest on record, and there it is still spreading."
+          ],
+          "whole": {
+            "news": "But every case was traced to that one group, the last patient left hospital on November 11, and on Wednesday the outbreak was declared over.",
+            "matters": "The danger is not gone, because Kenya's was one branch of an epidemic centred on Congo, the second largest on record, and there it is still spreading."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "twice",
+              "kind": "number",
+              "big": "42 days",
+              "small": "twice the longest wait: 21 days",
+              "icon": "calendar"
+            },
+            {
+              "say": 2,
+              "word": "traveller",
+              "kind": "map",
+              "map": "world",
+              "journey": true,
+              "marks": [
+                {
+                  "id": "cd",
+                  "label": "Congo"
+                },
+                {
+                  "id": "ug",
+                  "label": "Uganda"
+                },
+                {
+                  "id": "ke",
+                  "label": "Kenya"
+                }
+              ]
+            }
+          ],
+          "picturePages": [
+            "now:https://www.cbc.ca/news/health/kenya-ebola-outbreak-over-9.7472785",
+            "now:https://www.trtworld.com/article/c380cf5aed03",
+            "now:https://www.kenyans.co.ke/news/130492-kenya-announces-end-ebola-outbreak-after-42-days-without-new-cases",
+            "now:https://nairobinews.co.ke/kenya-declared-ebola-free",
+            "now:https://www.yahoo.com/news/world/articles/kenya-declares-end-ebola-outbreak-055733686.html"
+          ],
+          "moving": {
+            "at": "2026-12-23T11:40:47.422Z",
+            "made": "world-2-moving"
+          },
+          "photoPassed": [
+            "https://www.kenyans.co.ke/files/styles/article_style/public/images/media/aden-duale-ebola-virus.jpg.webp?itok=0ojPUx92",
+            "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-10/261018-ebola-kenya-congo-ww-1608-1aabff.jpg",
+            "https://www.arabtimesonline.com/arabtimes/uploads/images/2026/12/23/155025.webp",
+            "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/23/thumbs_b_c_921af448ecb5a2a9044cb845576e1e1b.jpg"
+          ],
+          "photoPassedLooks": [
+            "4f66e4b4e4e0e9c4",
+            "8d8163d39b894c47",
+            "bc744c4f6b5397b2",
+            "d9eb9f9d8c20b171",
+            "09d9521b07030b09",
+            "083a909905194c0c",
+            "20024a51351d0d2c",
+            "c09998b6763c0e4e"
+          ],
+          "carriedFrom": "2026-12-23-midday world-2",
+          "addedAt": "2026-12-23T12:04:38.158Z"
+        },
+        {
+          "headline": "Mistletoe claims world record for its super-sized genome",
+          "display": "Mistletoe has more DNA than anything else ever fully read",
+          "original": "Mistletoe claims world record for its super-sized genome",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "BBC",
+                "title": "Mistletoe claims world record for its super-sized genome",
+                "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5Qc3l6amVYRTdoOHp6Z2M0UzR2b2swWlJWM2RpWlFJRGJEcWpGQjNGTnRGdVBaWkZ3dnZKcTU0dDVmN3RRcVF0cmo3VUhoeXBlRzdJaXYyRDlGTnc?oc=5",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "University of Exeter News",
+                "title": "Mistletoe genome claims Guinness World Records title",
+                "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOWU5FMWJ1S1dKSHdxblVnelNoTUUxQW5LejdkaWc5bTJ2MUlmaTF0ZmRzNGlRaEJlc0wyelZVRUpiX054VFByZVVobGFpSXNsT0Y3YXRDeW5jOERRLWRHVDhaalRTV1dKRXVPN2VnNDlDMC1XLUlGNWphbUwzNFZRWGF6U2d5cWRkZ05NMTdZcVR4c1JZS25WWA?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "University of Exeter News · BBC",
+          "sourceNames": [
+            "University of Exeter News",
+            "BBC"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5Qc3l6amVYRTdoOHp6Z2M0UzR2b2swWlJWM2RpWlFJRGJEcWpGQjNGTnRGdVBaWkZ3dnZKcTU0dDVmN3RRcVF0cmo3VUhoeXBlRzdJaXYyRDlGTnc?oc=5",
+          "summary": "European mistletoe has the largest genome of any organism to be sequenced and assembled into order.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "European mistletoe has the largest genome of any organism to be sequenced and assembled into order.",
+            "With 94 billion \"letters\" of DNA, European mistletoe has pipped the previous record holder - the South American lungfish with its mere 91 billion DNA letters - to the top spot.",
+            "Scientists hope that sequencing mistletoe will help them to learn more about how the plant functions."
+          ],
+          "readFrom": "BBC News",
+          "more": [
+            [
+              "The plant has 30 times more genetic material than the human genome, and if the DNA in a single cell was unravelled, it would stretch for more than 60m (200ft).",
+              "A genome is a set of genetic instructions that an organism needs to develop, grow and function.",
+              "But size is not everything: a bigger genome does not mean more complexity."
+            ],
+            [
+              "Much of mistletoe's genome consists of so-called \"junk DNA\", which has no known function.",
+              "Having this DNA read out will help to reveal how mistletoe functions - scientists also want to see whether it could have any beneficial uses in materials or medicines."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOWU5FMWJ1S1dKSHdxblVnelNoTUUxQW5LejdkaWc5bTJ2MUlmaTF0ZmRzNGlRaEJlc0wyelZVRUpiX054VFByZVVobGFpSXNsT0Y3YXRDeW5jOERRLWRHVDhaalRTV1dKRXVPN2VnNDlDMC1XLUlGNWphbUwzNFZRWGF6U2d5cWRkZ05NMTdZcVR4c1JZS25WWA?oc=5",
+              "source": "University of Exeter News",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5Qc3l6amVYRTdoOHp6Z2M0UzR2b2swWlJWM2RpWlFJRGJEcWpGQjNGTnRGdVBaWkZ3dnZKcTU0dDVmN3RRcVF0cmo3VUhoeXBlRzdJaXYyRDlGTnc?oc=5",
+              "source": "BBC",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.bbc.co.uk/news/articles/c8r4gyq79eygo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7131/live/021d8bf0-f940-11f1-8195-9b194497d3ab.jpg"
+            }
+          ],
+          "published": "2026-12-23T08:02:55.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.95,
+          "addedAt": "2026-12-23T12:04:42.322Z",
+          "photo": {
+            "path": "work/photos/world/carried-2026-12-23-midday-world-4.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/c8r4gyq79eygo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/7131/live/021d8bf0-f940-11f1-8195-9b194497d3ab.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Mistletoe has more DNA than anything else ever fully read”. The card carries the photograph published with the report.",
+          "theirHeadline": "Mistletoe claims world record for its super-sized genome",
+          "ownHeadline": true,
+          "revised": 9,
+          "ours": "European mistletoe has the largest genome ever read and put in order, with 94 billion letters of DNA, taking the record from the South American lungfish.",
+          "looked": [
+            {
+              "say": "Only about 0.05 per cent of mistletoe's DNA is what the plant uses to live.",
+              "from": [
+                "https://www.rte.ie/news/newslens/2026/1223/1603879-mistletoe-guinness-records/",
+                "https://www.miragenews.com/mistletoe-genome-sets-guinness-world-record-1799589/"
+              ]
+            },
+            {
+              "say": "A fern may have even more DNA than mistletoe, but its genome has not been fully put in order.",
+              "from": [
+                "https://news.exeter.ac.uk/uncategorized/mistletoe-genome-claims-guinness-world-records-title/",
+                "https://bytewire.news/european-mistletoe-breaks-genome-record-94-billion-dna-letters/"
+              ]
+            },
+            {
+              "say": "The human genome has about 3 billion letters.",
+              "from": [
+                "https://www.genome.gov/about-genomics/fact-sheets/Human-Genome-Project",
+                "https://www.rte.ie/news/newslens/2026/1223/1603879-mistletoe-guinness-records/"
+              ]
+            }
+          ],
+          "picturePages": [
+            "now:https://news.exeter.ac.uk/uncategorized/mistletoe-genome-claims-guinness-world-records-title/",
+            "now:https://www.rte.ie/news/newslens/2026/1223/1603879-mistletoe-guinness-records/",
+            "now:https://www.miragenews.com/mistletoe-genome-sets-guinness-world-record-1799589/",
+            "now:https://bytewire.news/european-mistletoe-breaks-genome-record-94-billion-dna-letters/",
+            "now:https://newslantern.com/news/29500/2026-12-23/mistletoe-sets-world-record-for-largest-fully-sequenced-genome"
+          ],
+          "coverLine": "This plant just broke a world record",
+          "hook": "The plant people kiss under has broken a world record.",
+          "ask": "Would you have guessed mistletoe?",
+          "told": [
+            "Mistletoe has the longest DNA of any living thing ever fully read, a chain of 94 billion letters.",
+            "That is more than 30 times yours, and the DNA from a single cell, pulled straight, would stretch for 60 metres.",
+            "But most of it has no use that anybody knows of, and the plant lives on about 0.05 per cent.",
+            "It took the title from a fish, the South American lungfish, and scientists hope that reading it will show how mistletoe works, and whether it could be of use in medicine.",
+            "A fern may have even more, but nobody has yet put its DNA in order."
+          ],
+          "whole": {
+            "news": "Mistletoe has the longest DNA of any living thing ever fully read, a chain of 94 billion letters.",
+            "matters": "It took the title from a fish, the South American lungfish, and scientists hope that reading it will show how mistletoe works, and whether it could be of use in medicine."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "30",
+              "kind": "bars",
+              "title": "Letters of DNA, in billions",
+              "items": [
+                {
+                  "n": 94,
+                  "label": "Mistletoe"
+                },
+                {
+                  "n": 91,
+                  "label": "Lungfish"
+                },
+                {
+                  "n": 3,
+                  "label": "You"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "0.05",
+              "kind": "number",
+              "big": "0.05%",
+              "small": "is what it lives on",
+              "icon": "tree-pine"
+            }
+          ],
+          "moving": {
+            "at": "2026-12-23T11:50:44.062Z",
+            "made": "world-3-moving"
+          },
+          "photoPassed": [
+            "https://www.rte.ie/images/00259046-1600.jpg"
+          ],
+          "photoPassedLooks": [
+            "979fc3839fdf0f0f",
+            "75250111352d4f85"
+          ],
+          "carriedFrom": "2026-12-23-midday world-4"
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Bodies of 4 Nepalese UN peacekeepers killed by Israeli artillery arrive in Nepal",
+          "files": [
+            "data/editions/2026-12-23-evening/world/1/slide-1.jpg",
+            "data/editions/2026-12-23-evening/world/1/slide-2.jpg",
+            "data/editions/2026-12-23-evening/world/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-evening/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-23-evening/world/1/small.jpg",
+          "drawn": "2026-12-23T12:03:57.368Z",
+          "alts": "data/editions/2026-12-23-evening/world/1/alt.json",
+          "caption": "data/editions/2026-12-23-evening/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Kenya declares its Ebola outbreak over after 42 days without a case",
+          "files": [
+            "data/editions/2026-12-23-evening/world/2/slide-1.jpg",
+            "data/editions/2026-12-23-evening/world/2/slide-2.jpg",
+            "data/editions/2026-12-23-evening/world/2/slide-3.jpg",
+            "data/editions/2026-12-23-evening/world/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-evening/world/2/slide-1.jpg",
+          "small": "data/editions/2026-12-23-evening/world/2/small.jpg",
+          "drawn": "2026-12-23T12:04:42.259Z",
+          "alts": "data/editions/2026-12-23-evening/world/2/alt.json",
+          "caption": "data/editions/2026-12-23-evening/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-2-moving",
+          "of": "world-2",
+          "story": "Kenya declares its Ebola outbreak over after 42 days without a case",
+          "files": [
+            "data/editions/2026-12-23-evening/world/2/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-23-evening/world/2/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23-evening/world/2/moving-cover.jpg",
+          "small": "data/editions/2026-12-23-evening/world/2/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23-evening/caption-world-2-moving.txt",
+          "alts": "",
+          "coverKey": "1|42 days without a single case",
+          "drawn": "2026-12-23T11:40:47.422Z",
+          "seconds": 41,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-23T11:40:47.422Z",
+            "script": "Kenya has declared its Ebola outbreak over after 42 days without a new case, with nine people infected and two dead.",
+            "headline": "Kenya declares its Ebola outbreak over after 42 days without a case",
+            "figures": [
+              "42"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 13,
+            "better": [
+              "The opening picture fills the whole screen, where the foot of it was black",
+              "No empty moment: the opening line stays until the next words come",
+              "Numbers stand out: half as big again as the words round them, as they are said",
+              "A picture that comes back is a new, nearer shot, not the same one again",
+              "The person in a picture stays in it while the shot moves"
+            ],
+            "measured": {
+              "shot": 3.53,
+              "wpm": 185,
+              "sharp": 864,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "Why did Kenya wait 42 days to say Ebola was over?",
+            "heard": 0.9617777777777778,
+            "look": "frame",
+            "mood": "grief",
+            "music": "news bed, sombre",
+            "narration": "Why did Kenya wait 42 days to say Ebola was over? Because that is twice the longest time the virus can hide in somebody before they fall ill, and in all of it nobody new did. It began in October, when a traveller who had caught it came in from Congo through Uganda, and nine people were infected and two of them died. But every case was traced to that one group, the last patient left hospital on November 11, and on Wednesday the outbreak was declared over. The danger is not gone, because Kenya's was one branch of an epidemic centred on Congo, the second largest on record, and there it is still spreading.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "twice",
+                "kind": "number",
+                "big": "42 days",
+                "small": "twice the longest wait: 21 days",
+                "icon": "calendar"
+              },
+              {
+                "say": 2,
+                "word": "traveller",
+                "kind": "map",
+                "map": "world",
+                "journey": true,
+                "marks": [
+                  {
+                    "id": "cd",
+                    "label": "Congo"
+                  },
+                  {
+                    "id": "ug",
+                    "label": "Uganda"
+                  },
+                  {
+                    "id": "ke",
+                    "label": "Kenya"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/fdd423af3e1d8ba40e6e122ad0ca16fa672f580c4658879454c0479517c2b423?t=og",
+                "pageUrl": "https://www.straitstimes.com/world/kenya-declares-end-of-ebola-outbreak-after-42-day-countdown",
+                "look": "1d3d2d6d65253331",
+                "middle": "6feece86e7c1e0e0"
+              },
+              {
+                "url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/23/thumbs_b_c_921af448ecb5a2a9044cb845576e1e1b.jpg",
+                "pageUrl": "https://aa.com.tr/en/africa/kenya-declares-end-to-ebola-outbreak-after-42-days/4168243",
+                "look": "20024a51351d0d2c",
+                "middle": "c09998b6763c0e4e"
+              },
+              {
+                "url": "https://i.cbc.ca/ais/cd072648-4c37-454b-8c84-98202a9edfb3,1798006209377/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C557%2C6000%2C3375%29%3B",
+                "pageUrl": "https://www.cbc.ca/news/health/kenya-ebola-outbreak-over-9.7472785",
+                "look": "11a9e98d85850587",
+                "middle": "246c8c0a0a4e4743"
+              },
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/bf02ba2ab055d3bc8ed731fc0107ff2b9dc7aca8e9b7b266cc43a52fec285f31/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Freuters.com%2F4eaefb7081479d87b7bf90313a6d3132.jpg_up.jpg",
+                "pageUrl": "https://www.yahoo.com/news/world/articles/kenya-declares-end-ebola-outbreak-055733686.html",
+                "look": "8d746eaaa7262a56",
+                "middle": "4ab2ce4dd76fedb3"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 2
+          }
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "Mistletoe has more DNA than anything else ever fully read",
+          "files": [
+            "data/editions/2026-12-23-evening/world/3/slide-1.jpg",
+            "data/editions/2026-12-23-evening/world/3/slide-2.jpg",
+            "data/editions/2026-12-23-evening/world/3/slide-3.jpg",
+            "data/editions/2026-12-23-evening/world/3/slide-4.jpg",
+            "data/editions/2026-12-23-evening/world/3/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-evening/world/3/slide-1.jpg",
+          "small": "data/editions/2026-12-23-evening/world/3/small.jpg",
+          "drawn": "2026-12-23T12:04:47.911Z",
+          "alts": "data/editions/2026-12-23-evening/world/3/alt.json",
+          "caption": "data/editions/2026-12-23-evening/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-3-moving",
+          "of": "world-3",
+          "story": "Mistletoe has more DNA than anything else ever fully read",
+          "files": [
+            "data/editions/2026-12-23-evening/world/3/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-23-evening/world/3/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23-evening/world/3/moving-cover.jpg",
+          "small": "data/editions/2026-12-23-evening/world/3/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23-evening/caption-world-3-moving.txt",
+          "alts": "",
+          "coverKey": "1|This plant just broke a world record",
+          "drawn": "2026-12-23T11:50:44.062Z",
+          "seconds": 41,
+          "checked": "2026-12-23T11:56:28.536Z",
+          "motion": {
+            "made": "2026-12-23T11:50:44.062Z",
+            "script": "European mistletoe has the largest genome ever read and put in order, with 94 billion letters of DNA, taking the record from the South American lungfish.",
+            "headline": "Mistletoe has more DNA than anything else ever fully read",
+            "figures": [
+              "94"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 13,
+            "better": [
+              "The opening picture fills the whole screen, where the foot of it was black",
+              "No empty moment: the opening line stays until the next words come",
+              "Numbers stand out: half as big again as the words round them, as they are said",
+              "A picture that comes back is a new, nearer shot, not the same one again",
+              "The person in a picture stays in it while the shot moves"
+            ],
+            "measured": {
+              "shot": 4.55,
+              "wpm": 184,
+              "sharp": 930,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "The plant people kiss under has broken a world record.",
+            "heard": 0.9563108038914491,
+            "look": "paper",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "narration": "The plant people kiss under has broken a world record. Mistletoe has the longest DNA of any living thing ever fully read, a chain of 94 billion letters. That is more than 30 times yours, and the DNA from a single cell, pulled straight, would stretch for 60 metres. But most of it has no use that anybody knows of, and the plant lives on about 0.05 per cent. It took the title from a fish, the South American lungfish, and scientists hope that reading it will show how mistletoe works, and whether it could be of use in medicine. A fern may have even more, but nobody has yet put its DNA in order.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "30",
+                "kind": "bars",
+                "title": "Letters of DNA, in billions",
+                "items": [
+                  {
+                    "n": 94,
+                    "label": "Mistletoe"
+                  },
+                  {
+                    "n": 91,
+                    "label": "Lungfish"
+                  },
+                  {
+                    "n": 3,
+                    "label": "You"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "0.05",
+                "kind": "number",
+                "big": "0.05%",
+                "small": "is what it lives on",
+                "icon": "tree-pine"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/7131/live/021d8bf0-f940-11f1-8195-9b194497d3ab.jpg",
+                "pageUrl": "https://www.bbc.co.uk/news/articles/c8r4gyq79eygo?at_medium=RSS&at_campaign=rss",
+                "look": "4b1a535949113a2a",
+                "middle": "8c9099ba2a747ccc"
+              },
+              {
+                "url": "https://news.exeter.ac.uk/wp-content/uploads/2026/12/Mistletoe-resized.jpg",
+                "pageUrl": "https://news.exeter.ac.uk/uncategorized/mistletoe-genome-claims-guinness-world-records-title/",
+                "look": "92dedc5cc1d99203",
+                "middle": "393c3f2e84386848"
+              },
+              {
+                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/2035/live/7be05a80-f940-11f1-a11e-7d1d67700488.jpg",
+                "pageUrl": "https://www.bbc.co.uk/news/articles/c8r4gyq79eygo?at_medium=RSS&at_campaign=rss",
+                "look": "3e2d4b1e1e4d8f12",
+                "middle": "eb4e0c263e2686b2"
+              },
+              {
+                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/39db/live/6ef8ac50-f940-11f1-a177-cdd300155b36.jpg",
+                "pageUrl": "https://www.bbc.co.uk/news/articles/c8r4gyq79eygo?at_medium=RSS&at_campaign=rss",
+                "look": "353d6e2634808381",
+                "middle": "7376cdc361208080"
+              },
+              {
+                "url": "https://cdn.britannica.com/01/180901-050-347556BE/European-mistletoe-apple-tree.jpg",
+                "pageUrl": "https://bytewire.news/european-mistletoe-breaks-genome-record-94-billion-dna-letters/",
+                "look": "914ad6ad11896b1b",
+                "middle": "3ac9b3a43448dd1d"
+              }
+            ],
+            "ear": {
+              "heard": 0.982,
+              "bad": []
+            },
+            "tries": 2,
+            "whole": true
+          },
+          "against": {
+            "better": [
+              "More pictures",
+              "Told as a story, one thing running into the next",
+              "An opening line that is not the headline again",
+              "An opening that fills the screen",
+              "No empty moment after the opening line",
+              "Numbers that stand out",
+              "The person stays in the picture",
+              "A whole story: what is new, and why it matters"
+            ],
+            "best": [
+              "Shorter",
+              "A quicker opening line",
+              "Bigger pictures",
+              "Bigger words",
+              "A clearer voice",
+              "A steadier speaking pace",
+              "Fewer words on the cover",
+              "A better ending",
+              "Nothing too long for one breath",
+              "Plainer words",
+              "Nothing said twice",
+              "No shot seen twice"
+            ],
+            "behind": [
+              "Sharper pictures",
+              "Quicker cuts"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "entertainment",
+      "label": "ENTERTAINMENT",
+      "stories": [
+        {
+          "headline": "Anupamaa is back with another Gen Z-coded monologue about ‘zero aura, zero rizz’; internet calls it another banger",
+          "display": "Anupamaa is back with another Gen Z-coded monologue about ‘zero aura, zero rizz’; internet calls it another banger",
+          "original": "Anupamaa is back with another Gen Z-coded monologue about ‘zero aura, zero rizz’; internet calls it another banger",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "ENTERTAINMENT",
+          "desk": "entertainment",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Anupamaa is back with another Gen Z-coded monologue about ‘zero aura, zero rizz’; internet calls it another banger",
+                "link": "https://www.hindustantimes.com/entertainment/tv/anupamaa-rupali-ganguly-back-with-another-gen-z-coded-monologue-zero-aura-zero-rizz-internet-reacts-101798013047766.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "News18",
+                "title": "'Zero Aura, Zero Rizz': Anupamaa’s Latest Gen Z Monologue Goes Viral, Netizens Call It 'Another Banger’",
+                "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPSDQ5dFVNZ3ZLanVTVDlLQS1fem1mR0NUUV9lSzVnc2hXVTlqSEhlYzN5ZVlEbm5RN1hLWXRUYUFIS3JHeG9nQnVQMUVOTUVQNjF4UUgwaFpLVng4TUxyTXc1MnBXSGRiR0NMSUtzaFF6SW8yaDl3LWQ3TE9tVTIwRzV5NjFCMVlqcEZ3RlhpaUYxTW8wTzZlSzZBY2QxenhaOEZwcFJxMVZBQUpqcUF0Y0E3bGROWC1adGRFVVl2ZUxJQnFrb2U1QzlhYnVUNnN0RTJScUQtdk95OXfSAeABQVVfeXFMUFoybkM3MGpUekNpQVItdmEwNVZmZGdlZUF1dDh4U2ZwZGlhYXl2Y2ZwcWxCdnJKajktV2NNeURKRmJjRGtWT2F3ZnlraXpPUTRyV3RUd0hnYmg0bkM5dlU2NEFibkUtdG5qcXBaeTR4MDgzTjhPbVBFVzRSLXExZlhUcmdCY1FvSW5zdXZ3R3VtVTZ0Q01ibDhpOExYVG9aOG5Gd1pEdzNNa1lJd25uSXlxVldIbmdnUFZlV3JvajdJVUs1ZllvbnppTFZHMGt4R0pIWE5mNzZoaEVIU3plbFI?oc=5",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "goes viral",
+                  "netizens"
+                ],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "News18 · Hindustan Times",
+          "sourceNames": [
+            "News18",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Reliance Industries",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "x",
+              "by": "wahihuyaar",
+              "url": "https://x.com/wahihuyaar/status/2135600176287113696",
+              "page": "Hindustan Times",
+              "whose": "other"
+            }
+          ],
+          "link": "https://www.hindustantimes.com/entertainment/tv/anupamaa-rupali-ganguly-back-with-another-gen-z-coded-monologue-zero-aura-zero-rizz-internet-reacts-101798013047766.html",
+          "summary": "Rupali Ganguly's TV character, Anupamaa, has lately been using Gen Z lingo as she takes on a new teaching job.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Rupali Ganguly's TV character, Anupamaa, has lately been using Gen Z lingo as she takes on a new teaching job.",
+            "Clips from the StarPlus TV show Anupamaa, starring Rupali Ganguly in the lead role, recently went viral online.",
+            "The titular character, who has taken on a new job as a teacher, went on a rant while talking to a student."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "A recent episode shows Anupamaa sparring with an entitled student again, this time delivering a monologue on ‘zero aura’ instead.",
+              "A clip from the TV show that is now circulating online shows some students complaining to Anupamaa about an entitled student who mocks them for being poor and constantly humiliates them on campus.",
+              "As she looks appropriately horrified at the names he’s supposedly calling them, the student hits back about their ‘zero bank balance’."
+            ],
+            [
+              "After she lists out all the ‘zeroes’ in him, she insists on calling him ‘a big zero’ till he breaks.",
+              "As soon as the clip of Anupamaa’s monologue began circulating, the internet had hilarious reactions.",
+              "“Fifty shades of zero,” joked one YouTube user, reacting to the clip."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/23/1600x900/logo/Anupamaa_zero_monologue_1798013352852_26if_1798013363311_0zjm_cd9cf2d3-471b-4ec9-a20b-5f1e33c80f00_WSxl.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPSDQ5dFVNZ3ZLanVTVDlLQS1fem1mR0NUUV9lSzVnc2hXVTlqSEhlYzN5ZVlEbm5RN1hLWXRUYUFIS3JHeG9nQnVQMUVOTUVQNjF4UUgwaFpLVng4TUxyTXc1MnBXSGRiR0NMSUtzaFF6SW8yaDl3LWQ3TE9tVTIwRzV5NjFCMVlqcEZ3RlhpaUYxTW8wTzZlSzZBY2QxenhaOEZwcFJxMVZBQUpqcUF0Y0E3bGROWC1adGRFVVl2ZUxJQnFrb2U1QzlhYnVUNnN0RTJScUQtdk95OXfSAeABQVVfeXFMUFoybkM3MGpUekNpQVItdmEwNVZmZGdlZUF1dDh4U2ZwZGlhYXl2Y2ZwcWxCdnJKajktV2NNeURKRmJjRGtWT2F3ZnlraXpPUTRyV3RUd0hnYmg0bkM5dlU2NEFibkUtdG5qcXBaeTR4MDgzTjhPbVBFVzRSLXExZlhUcmdCY1FvSW5zdXZ3R3VtVTZ0Q01ibDhpOExYVG9aOG5Gd1pEdzNNa1lJd25uSXlxVldIbmdnUFZlV3JvajdJVUs1ZllvbnppTFZHMGt4R0pIWE5mNzZoaEVIU3plbFI?oc=5",
+              "source": "News18",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/entertainment/tv/anupamaa-rupali-ganguly-back-with-another-gen-z-coded-monologue-zero-aura-zero-rizz-internet-reacts-101798013047766.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/23/1600x900/logo/Anupamaa_zero_monologue_1798013352852_26if_1798013363311_0zjm_cd9cf2d3-471b-4ec9-a20b-5f1e33c80f00_WSxl.jpg"
+            }
+          ],
+          "published": "2026-12-23T09:29:46.000Z",
+          "topic": "entertainment",
+          "section": "entertainment",
+          "tier": "notable",
+          "score": 7.35,
+          "articlePhotoError": "News18: the article declares no picture; Hindustan Times: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Anupamaa is back with another Gen Z-coded monologue about ‘zero aura, zero rizz’; internet calls it another banger”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "entertainment-1",
+          "story": "Anupamaa is back with another Gen Z-coded monologue about ‘zero aura, zero rizz’; internet calls it another banger",
+          "files": [
+            "data/editions/2026-12-23-evening/entertainment/1/slide-1.jpg",
+            "data/editions/2026-12-23-evening/entertainment/1/slide-2.jpg",
+            "data/editions/2026-12-23-evening/entertainment/1/slide-3.jpg",
+            "data/editions/2026-12-23-evening/entertainment/1/slide-4.jpg",
+            "data/editions/2026-12-23-evening/entertainment/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-evening/entertainment/1/slide-1.jpg",
+          "small": "data/editions/2026-12-23-evening/entertainment/1/small.jpg",
+          "drawn": "2026-12-23T12:04:03.040Z",
+          "alts": "data/editions/2026-12-23-evening/entertainment/1/alt.json",
+          "caption": "data/editions/2026-12-23-evening/caption-entertainment-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "label": "SCIENCE & HEALTH",
+      "stories": [
+        {
+          "headline": "ZSI scientists discover new species of Indo-Burmese pangolin",
+          "display": "ZSI scientists discover new species of Indo-Burmese pangolin",
+          "original": "ZSI scientists discover new species of Indo-Burmese pangolin",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SCIENCE",
+          "desk": "science",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "ZSI scientists discover new species of Indo-Burmese pangolin",
+                "link": "https://www.thehindu.com/sci-tech/science/zsi-scientists-discover-new-species-of-indo-burmese-pangolin/article69085347.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu",
+          "sourceNames": [
+            "The Hindu"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.thehindu.com/sci-tech/science/zsi-scientists-discover-new-species-of-indo-burmese-pangolin/article69085347.ece",
+          "summary": "The study was based on genetic analyses of specimens that confirmed that the Indo-Burmese pangolin diverged from the Chinese pangolin around 3.4 million years ago",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The study was based on genetic analyses of specimens that confirmed that the Indo-Burmese pangolin diverged from the Chinese pangolin around 3.4 million years ago",
+            "The development of the species was likely influenced by dramatic geoclimatic changes in the Indo-Burma region, which is recognised as one of the world’s biodiversity hotspots.",
+            "The discovery was led by a team of scientists led by Mukesh Thakur of the ZSI who used cutting-edge genomic tools to analyse mitochondrial genomes."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Lenrik Konchok Wangmo, a PhD scholar at the University of Calcutta and a key contributor to the discovery, played a vital role in identifying the holotype and paratype specimens from Arunachal Pradesh.",
+              "“This species adds a new dimension to pangolin conservation, highlighting the importance of protecting their habitats from threats like poaching and habitat degradation,” Mr. Wangmo said.",
+              "Pangolins are among the most trafficked wild mammals globally."
+            ],
+            [
+              "Lauding the team of scientists for the discovery, ZSI Director Dhriti Banerjee said this remarkable finding demonstrates the critical role of scientific research in uncovering biodiversity and informing conservation action.",
+              "“Protecting the Indo-Burmese pangolin is essential to safeguarding the ecological integrity of the Indo-Burma region,” Dr. Banerjee said.",
+              "India is home to two species — the Indian Pangolin, found across the subcontinent; and the Chinese Pangolin, found across a larger area in south Asia."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/news/6dyxr0/article69085948.ece/alternates/LANDSCAPE_1200/IMG-20250109-WA0004%201.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/sci-tech/science/zsi-scientists-discover-new-species-of-indo-burmese-pangolin/article69085347.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/news/6dyxr0/article69085948.ece/alternates/LANDSCAPE_1200/IMG-20250109-WA0004%201.jpg"
+            }
+          ],
+          "published": "2026-12-23T11:43:52.000Z",
+          "topic": "science",
+          "section": "science",
+          "tier": "notable",
+          "score": 6.45,
+          "photo": {
+            "path": "work/photos/science/photo-science-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/sci-tech/science/zsi-scientists-discover-new-species-of-indo-burmese-pangolin/article69085347.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/news/6dyxr0/article69085948.ece/alternates/LANDSCAPE_1200/IMG-20250109-WA0004%201.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “ZSI scientists discover new species of Indo-Burmese pangolin”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "science-1",
+          "story": "ZSI scientists discover new species of Indo-Burmese pangolin",
+          "files": [
+            "data/editions/2026-12-23-evening/science/1/slide-1.jpg",
+            "data/editions/2026-12-23-evening/science/1/slide-2.jpg",
+            "data/editions/2026-12-23-evening/science/1/slide-3.jpg",
+            "data/editions/2026-12-23-evening/science/1/slide-4.jpg",
+            "data/editions/2026-12-23-evening/science/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-evening/science/1/slide-1.jpg",
+          "small": "data/editions/2026-12-23-evening/science/1/small.jpg",
+          "drawn": "2026-12-23T12:04:08.673Z",
+          "alts": "data/editions/2026-12-23-evening/science/1/alt.json",
+          "caption": "data/editions/2026-12-23-evening/caption-science-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "label": "BUSINESS",
+      "stories": [
+        {
+          "headline": "China imposes hefty fines on Japanese firms for illegal critical mineral exports",
+          "display": "China fines two Japanese firms over gallium, a metal used in phone chips",
+          "original": "China imposes hefty fines on Japanese firms for illegal critical mineral exports",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "desk": "business",
+          "framing": {
+            "versions": [
+              {
+                "source": "South China Morning Post",
+                "title": "China imposes hefty fines on Japanese firms for illegal critical mineral exports",
+                "link": "https://www.scmp.com/economy/global-economy/article/3379150/china-imposes-hefty-fines-japanese-firms-illegal-critical-mineral-exports",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "CNA",
+                "title": "China fines Japanese companies over exports of critical mineral for military technology",
+                "link": "https://www.channelnewsasia.com/east-asia/china-fines-japan-companies-gallium-exports-6733886",
+                "owner": "Mediacorp (Temasek, Singapore state investor)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "China fines Japanese companies over exports of critical mineral for military technology",
+                "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQMTQ4bDNVRFBZcG5YZ1RJZGU5N0NBbEdBUWU3N1JNRGkxTWJPNERNdTNhRjdiOWZlRHlPejVrQXhBRzlqVE9VSUoyZlBXTkxucTVRVVNrU0lKSDFMTXJybk5SZVU0d3BGRU16MGlrdHg1TUtkYlpLdndCdjlWYXpCc3o3a0p0MlhudkFjX2tOY2dtbXBZT3lwblF2QnI3S2NwSFJXSk5tak52S3cwYmlr?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · South China Morning Post",
+          "sourceNames": [
+            "AP News",
+            "South China Morning Post"
+          ],
+          "corroboration": 2,
+          "republishers": [
+            "CNA"
+          ],
+          "owners": [
+            "AP (member cooperative)",
+            "Alibaba Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "HK"
+          ],
+          "fundings": [
+            "cooperative",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.scmp.com/economy/global-economy/article/3379150/china-imposes-hefty-fines-japanese-firms-illegal-critical-mineral-exports",
+          "summary": "The two companies evaded China's export controls and shipped large quantities of gallium overseas without obtaining the required permits, said China's Ministry of Commerce.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The two companies evaded China's export controls and shipped large quantities of gallium overseas without obtaining the required permits, said China's Ministry of Commerce.",
+            "China imposed multimillion-dollar fines on two Japanese companies on the grounds of illegally exporting large quantities of gallium, a critical mineral used in semiconductor manufacturing and military technology."
+          ],
+          "readFrom": "CNA",
+          "more": [
+            [
+              "Tensions between the two nations have escalated for more than a year over a comment by Japan’s Prime Minister Sanae Takaichi suggesting Chinese military action toward Taiwan could justify Japanese military involvement.",
+              "The Commerce Ministry said it fined Shin-Etsu Technology about 445 million yuan (more than US$66 million) and Ganzhou Santoku Rare Earth Industries about 73.6 million yuan (more than US$11 million) and ordered both companies to halt the violations and surrender the proceeds."
+            ],
+            [
+              "Gallium is used in chips for smartphones and automobiles, solar panels and military equipment.",
+              "In January, China banned exports of goods with civilian and military applications that could be used to strengthen Japan’s military capabilities.",
+              "Weeks later, Beijing imposed export restrictions on 40 Japanese entities accused of contributing to what China characterized as Japan’s remilitarisation."
+            ]
+          ],
+          "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/23/0249fe4d-9fd4-4e2f-82aa-b34972b46e26_91a6d76e.jpg?itok=ZftmB0O1&v=1798024097",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQMTQ4bDNVRFBZcG5YZ1RJZGU5N0NBbEdBUWU3N1JNRGkxTWJPNERNdTNhRjdiOWZlRHlPejVrQXhBRzlqVE9VSUoyZlBXTkxucTVRVVNrU0lKSDFMTXJybk5SZVU0d3BGRU16MGlrdHg1TUtkYlpLdndCdjlWYXpCc3o3a0p0MlhudkFjX2tOY2dtbXBZT3lwblF2QnI3S2NwSFJXSk5tak52S3cwYmlr?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.channelnewsasia.com/east-asia/china-fines-japan-companies-gallium-exports-6733886",
+              "source": "CNA",
+              "feedImage": "https://dam.mediacorp.sg/image/upload/s--s3uLwvr0--/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/23/2026-12-23t065422z_1531347809_rc2gx1a8x8rr_rtrmadp_3_china-japan-gallium.JPG?itok=NhPSNtxC"
+            },
+            {
+              "link": "https://www.scmp.com/economy/global-economy/article/3379150/china-imposes-hefty-fines-japanese-firms-illegal-critical-mineral-exports",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/23/0249fe4d-9fd4-4e2f-82aa-b34972b46e26_91a6d76e.jpg?itok=ZftmB0O1&v=1798024097"
+            }
+          ],
+          "published": "2026-12-23T11:30:04.000Z",
+          "topic": "business",
+          "section": "business",
+          "tier": "notable",
+          "score": 8.55,
+          "addedAt": "2026-12-23T12:04:47.973Z",
+          "photo": {
+            "path": "work/photos/business/carried-2026-12-23-midday-business-3.jpg",
+            "credit": "Photo: CNA",
+            "license": "publisher",
+            "pageUrl": "https://www.channelnewsasia.com/east-asia/china-fines-japan-companies-gallium-exports-6733886",
+            "query": "(the feed)",
+            "url": "https://dam.mediacorp.sg/image/upload/s--s3uLwvr0--/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/23/2026-12-23t065422z_1531347809_rc2gx1a8x8rr_rtrmadp_3_china-japan-gallium.JPG?itok=NhPSNtxC",
+            "size": "830×468",
+            "edge": 830,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “China fines two Japanese firms over gallium, a metal used in phone chips”. The card carries the photograph published with the report.",
+          "theirHeadline": "China imposes hefty fines on Japanese firms for illegal critical mineral exports",
+          "ownHeadline": true,
+          "revised": 8,
+          "ours": "China has fined two Japanese companies for sending large quantities of gallium, a metal used in chips, out of the country without permits.",
+          "coverLine": "The metal China will not let go",
+          "hook": "There is a metal in your phone that China guards.",
+          "ask": "Did you know it was in your phone?",
+          "told": [
+            "It is called gallium, it goes into the chips in smartphones and cars, and nobody may send it out of China without a permit.",
+            "China says two Japanese companies did, in large quantities, and has now fined one more than 66 million dollars and the other more than 11 million.",
+            "The first is a unit of Shin-Etsu, which has said only that it is studying the decision.",
+            "Japan and China have been falling out for more than a year, since Japan's prime minister said Chinese military action against Taiwan could bring Japan's own forces in.",
+            "And since January China has sent Japan nothing that could make its army stronger."
+          ],
+          "whole": {
+            "news": "China says two Japanese companies did, in large quantities, and has now fined one more than 66 million dollars and the other more than 11 million.",
+            "matters": "Japan and China have been falling out for more than a year, since Japan's prime minister said Chinese military action against Taiwan could bring Japan's own forces in."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "66",
+              "kind": "bars",
+              "title": "The fines, in millions of dollars",
+              "items": [
+                {
+                  "n": 66,
+                  "label": "Shin-Etsu's unit"
+                },
+                {
+                  "n": 11,
+                  "label": "Ganzhou Santoku"
+                }
+              ]
+            }
+          ],
+          "carriedFrom": "2026-12-23-midday business-3"
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "business-1",
+          "story": "China fines two Japanese firms over gallium, a metal used in phone chips",
+          "files": [
+            "data/editions/2026-12-23-evening/business/1/slide-1.jpg",
+            "data/editions/2026-12-23-evening/business/1/slide-2.jpg",
+            "data/editions/2026-12-23-evening/business/1/slide-3.jpg",
+            "data/editions/2026-12-23-evening/business/1/slide-4.jpg",
+            "data/editions/2026-12-23-evening/business/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-evening/business/1/slide-1.jpg",
+          "small": "data/editions/2026-12-23-evening/business/1/small.jpg",
+          "drawn": "2026-12-23T12:04:53.521Z",
+          "alts": "data/editions/2026-12-23-evening/business/1/alt.json",
+          "caption": "data/editions/2026-12-23-evening/caption-business-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "India wins 3-match ODI series against South Africa 3-0",
+          "display": "Mandhana equals the world record, Shafali hits her first, India win 3-0",
+          "original": "India wins 3-match ODI series against South Africa 3-0",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "News On AIR",
+                "title": "India wins 3-match ODI series against South Africa 3-0",
+                "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNWGw2NWlteFQ3UXdjaDlCV01PWEUxVHVHbE02LTBBTHNxcHVQdV85aVdzSFZfdGNEbm42eWZnRnFkd3Y0cUpCYjc3bVNlS1VYS1lkcXgxYVdHY1VjaU5GYWpDZmliSkV3ZlkzU1QxNEwwMmUxTEZZWVJwWGw0LThEV3VveDdjcTA?oc=5",
+                "owner": "Government of India",
+                "funding": "state",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "Mandhana, Shafali's hit centuries as India complete 3-0 clean sweep of South Africa",
+                "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNd2tCRGlmYXpsaXNLSFdjbFBhRUpCRnNXR3Q4eGFYdTdXVU9CMW1nZnRpTEMycS11RDRrUGJEeTZzal9Wa3JrT2JuVUxraDZvOC1ZRzN1S3hCLXJSM2Qydl9yT1d5bGdBWTZTb1pvblFTbzNnOExaRWdPREY3ekVHOFp5TEZZZTIweGsyS2F1MWFVNGpzZFBRT0pUbW9ZOWFaaXZzS3pyWnU0b3dZUWZGanliWmxsU0JFaEJ3VXc4dEJJTEpia1VBS0w2WGtmNGI3RTRTVC14QdIB3gFBVV95cUxOb196dVpOOGVOUnltQlNUX2UwenRtaXotbGt0NFdPVWZKeTRkRkZJTkU0QlExSWxZY3A2M19Dd2lZLW9LUC0tSDBJMjZwN21YaXhMTGpZdU81N0RvNGE2RG9TZmFza2ZQNEhxd2Q4TV9kREpEUEhvWGxVbGd6VmJpX24zNHZja1JkbzRwQkxMdVVoZ0RlS1dfWTdkN0ZLQ0VsemxlSDlmMHNkQl9MNUNWR0phbVhnejZMR1pKRW5SMW9wRXdJOVBuaXlCbGhva0RScmFjMVFHMWdLZkRCLXc?oc=5",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "Mandhana, Shafali's hit centuries as India complete 3-0 clean sweep of South Africa",
+                "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQMnpUOHdRZFUzN2Q0ZGZ0VGVuNVBOWG9zR29JNHl3cVlYTlhhUlpXM3djandac1E4MkRMSF9PSGQyd3JEc0p4eXpvMXJvSUVHZVRhMlE0TVlRZ2F2Vktqa085ZW5VQlVscDR0Y0p6WlY1MU9xVnYxNEF3LXZYNUpjeEo0cFhmN3oxdFZvQ08zUGZySFlDdHFabU9NdHBjNnh5ZVpxTl9qM01TOTNMTVlMdm1Wdm04NjhLWDZ6VzI1aXllU0RBR3c?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Tribune",
+                "title": "India women sweep South Africa 3–0 with commanding 154-run victory in Bloemfontein",
+                "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQRmY1djkxajFMamFqbi1rUmFyMU1DNm8yODR5ZEVMaG8xRWRpM0tBdHd5SGRmbTBoVjN5M2dpQ25iYmJLeG1YaDFUTVNNWmY1NmxhZHpkdG00c0pVQUVkdEl3eXMtN1J5S0lCcWMxNFZJNHVfNHV6U0tmVWhJQktoaHJSdHVDelRKOVhhX1RWSlZMYkp2YS1TS0tBQkU3NkxkMEY3aC1qdmlaMUdaVnlQZXMxYUNiV0FmUlJQZy14Q2x2UdIBxgFBVV95cUxQQkk4d05BTXdsa25waXF6LW1qQTJnSnozNDFENXRTcVRIanYtRW51d1dVWWhnTExKcm1XNFVRbkVFRFhwX0NrbW1EcjhRZUhJZF9CMDVtSmdkOWQxclFrSnpJazlCZnpTMGlUREVOSUo2RElLMXJlWklyYlhmUzRaVUJ5dFR5Y0owbmZkeU1uM2dVZ1NUMGxwS19IZFFmNW15Q05XMWltU1hLYVBxeklaMENWSm9LMTZXM3VFdlA3TDM5ajBqcEE?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "ANI News",
+                "title": "India women sweep South Africa 3–0 with commanding 154-run victory in Bloemfontein",
+                "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNZjBxQ2lLdER4YzZoblZIeG9pTFJrd3IwaTJOUk1FUGFiMW9jcnJMWE9Lb1NZWGtUamJYMURmdE1CbHJOTVhyZWQ1TEJ5Y3VJR2R1ZHhJQTB5TUJ3dVZDSTloRWotMXV6aGlITTF3LWRSQW15V2NwQnNsSTFSVUhST0dOcHlLN2toTklKT0lSVHZpSEE4ZkUxTmVGOU1TWlk1UnF2SWw5VzByT0JoZU1fYmRLaHZmaEY0YWJRYXlLQ21BMTRoSGZRSXJ5X0JzMU9RTjd3MUJxd2hGTDg?oc=5",
+                "owner": "ANI Media Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Cricket World",
+                "title": "Mandhana and Verma centuries power India to 154-run win over South Africa in 3rd ODI",
+                "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOTy1kd3JaYVFmMzB3cDZFOHFEMFhmVm0wd3A5S3pjM3JtYURlZ3ZwYjlJNDAxOFViYktHMDVFWGh0cHVlUHhsMDB5S2ZEdWU4YTRScWdLbDRVM0RTOTNIZFplTldNN21jeTN3c2FKakZqZTBaUWZDeXF5T0x6NkZJNnFPVFZoOURqVGUxdTlHQU1VTFN3c0FLWGhYdzcwbk92R01nWlJWeVQtRC0wUXRaTWg1WGI5YThZcXpNeEJVcmxTZw?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "ESPNcricinfo",
+                "title": "Kishan in line to lead India in ODI series against Zimbabwe",
+                "link": "https://www.cricinfo.com/ci/content/story/1567978.html?ex_cid=OTC-RSS",
+                "owner": "The Walt Disney Company (ESPN)",
+                "funding": "conglomerate",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "News On AIR · Press Trust of India · ANI News",
+          "sourceNames": [
+            "News On AIR",
+            "Press Trust of India",
+            "ANI News",
+            "Cricinfo",
+            "Cricket World"
+          ],
+          "corroboration": 5,
+          "republishers": [
+            "The Hindu",
+            "The Tribune"
+          ],
+          "owners": [
+            "Government of India",
+            "PTI (newspaper cooperative)",
+            "ANI Media Pvt Ltd",
+            "The Walt Disney Company (ESPN)"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "IN",
+            "US"
+          ],
+          "fundings": [
+            "state",
+            "cooperative",
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "a win people are glad of",
+            "it happened where the readers are"
+          ],
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNWGw2NWlteFQ3UXdjaDlCV01PWEUxVHVHbE02LTBBTHNxcHVQdV85aVdzSFZfdGNEbm42eWZnRnFkd3Y0cUpCYjc3bVNlS1VYS1lkcXgxYVdHY1VjaU5GYWpDZmliSkV3ZlkzU1QxNEwwMmUxTEZZWVJwWGw0LThEV3VveDdjcTA?oc=5",
+          "summary": "Many regular players are set to attend a BCCI camp in Bengaluru, which will take place at the same time as the ODI series, ahead of the Border-Gavaskar Trophy series",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Many regular players are set to attend a BCCI camp in Bengaluru, which will take place at the same time as the ODI series, ahead of the Border-Gavaskar Trophy series",
+            "Earlier, India have set a target of 379 runs for the hosts, South Africa, which they failed to chase, losing all wickets at just 224 runs in 38.3 overs, leading the Indian team to win the match by 154 runs.",
+            "India captain Smriti Mandhana scored an impressive 137 off 117 balls, while Shafali Verma made 131 off 119 balls."
+          ],
+          "readFrom": "News On AIR",
+          "more": [
+            [
+              "Shafali Verma was declared Player of the Match and Player of the Series.",
+              "Smriti Mandhana equalled former Australia skipper Meg Lanning’s record for the most centuries in women’s One-Day Internationals, bringing up her 15th hundred today.",
+              "Early, India won the toss and opted to bat."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNWGw2NWlteFQ3UXdjaDlCV01PWEUxVHVHbE02LTBBTHNxcHVQdV85aVdzSFZfdGNEbm42eWZnRnFkd3Y0cUpCYjc3bVNlS1VYS1lkcXgxYVdHY1VjaU5GYWpDZmliSkV3ZlkzU1QxNEwwMmUxTEZZWVJwWGw0LThEV3VveDdjcTA?oc=5",
+              "source": "News On AIR",
+              "feedImage": null,
+              "article": "https://newsonair.gov.in/india-wins-3-match-odi-series-against-south-africa-3-0/"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNd2tCRGlmYXpsaXNLSFdjbFBhRUpCRnNXR3Q4eGFYdTdXVU9CMW1nZnRpTEMycS11RDRrUGJEeTZzal9Wa3JrT2JuVUxraDZvOC1ZRzN1S3hCLXJSM2Qydl9yT1d5bGdBWTZTb1pvblFTbzNnOExaRWdPREY3ekVHOFp5TEZZZTIweGsyS2F1MWFVNGpzZFBRT0pUbW9ZOWFaaXZzS3pyWnU0b3dZUWZGanliWmxsU0JFaEJ3VXc4dEJJTEpia1VBS0w2WGtmNGI3RTRTVC14QdIB3gFBVV95cUxOb196dVpOOGVOUnltQlNUX2UwenRtaXotbGt0NFdPVWZKeTRkRkZJTkU0QlExSWxZY3A2M19Dd2lZLW9LUC0tSDBJMjZwN21YaXhMTGpZdU81N0RvNGE2RG9TZmFza2ZQNEhxd2Q4TV9kREpEUEhvWGxVbGd6VmJpX24zNHZja1JkbzRwQkxMdVVoZ0RlS1dfWTdkN0ZLQ0VsemxlSDlmMHNkQl9MNUNWR0phbVhnejZMR1pKRW5SMW9wRXdJOVBuaXlCbGhva0RScmFjMVFHMWdLZkRCLXc?oc=5",
+              "source": "The Hindu",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQMnpUOHdRZFUzN2Q0ZGZ0VGVuNVBOWG9zR29JNHl3cVlYTlhhUlpXM3djandac1E4MkRMSF9PSGQyd3JEc0p4eXpvMXJvSUVHZVRhMlE0TVlRZ2F2Vktqa085ZW5VQlVscDR0Y0p6WlY1MU9xVnYxNEF3LXZYNUpjeEo0cFhmN3oxdFZvQ08zUGZySFlDdHFabU9NdHBjNnh5ZVpxTl9qM01TOTNMTVlMdm1Wdm04NjhLWDZ6VzI1aXllU0RBR3c?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQRmY1djkxajFMamFqbi1rUmFyMU1DNm8yODR5ZEVMaG8xRWRpM0tBdHd5SGRmbTBoVjN5M2dpQ25iYmJLeG1YaDFUTVNNWmY1NmxhZHpkdG00c0pVQUVkdEl3eXMtN1J5S0lCcWMxNFZJNHVfNHV6U0tmVWhJQktoaHJSdHVDelRKOVhhX1RWSlZMYkp2YS1TS0tBQkU3NkxkMEY3aC1qdmlaMUdaVnlQZXMxYUNiV0FmUlJQZy14Q2x2UdIBxgFBVV95cUxQQkk4d05BTXdsa25waXF6LW1qQTJnSnozNDFENXRTcVRIanYtRW51d1dVWWhnTExKcm1XNFVRbkVFRFhwX0NrbW1EcjhRZUhJZF9CMDVtSmdkOWQxclFrSnpJazlCZnpTMGlUREVOSUo2RElLMXJlWklyYlhmUzRaVUJ5dFR5Y0owbmZkeU1uM2dVZ1NUMGxwS19IZFFmNW15Q05XMWltU1hLYVBxeklaMENWSm9LMTZXM3VFdlA3TDM5ajBqcEE?oc=5",
+              "source": "The Tribune",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-23T00:57:22.000Z",
+          "topic": "india",
+          "section": "sports",
+          "tier": "notable",
+          "score": 13.8,
+          "articlePhotoError": "News On AIR: the article declares no picture; The Hindu: the article declares no picture; Press Trust of India: the article declares no picture; The Tribune: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Mandhana equals the world record, Shafali hits her first, India win 3-0”.",
+          "carriedFrom": "2026-12-23-midday sports-3",
+          "addedAt": "2026-12-23T12:04:53.533Z",
+          "revised": 8,
+          "theirHeadline": "India wins 3-match ODI series against South Africa 3-0",
+          "ownHeadline": true,
+          "ours": "India's women have beaten South Africa by 154 runs to win the one-day series 3-0, with 137 from Smriti Mandhana and 131 from Shafali Verma.",
+          "looked": [
+            {
+              "say": "Shafali Verma's 131 was her first century in one-day internationals.",
+              "from": [
+                "https://www.outlookindia.com/sports/cricket/india-vs-south-africa-womens-3rd-odi-2026-match-report",
+                "https://womencricket.com/2026/12/23/sa-w-vs-ind-w-shafali-vermas-record-breaking-performance-help-india-clean-sweep-south-africa-in-the-odi-series/"
+              ]
+            },
+            {
+              "say": "Shafali Verma also took four wickets for 31 runs in Bloemfontein.",
+              "from": [
+                "https://www.outlookindia.com/sports/cricket/india-vs-south-africa-womens-3rd-odi-2026-match-report",
+                "https://www.cricinfo.com/series/india-women-in-south-africa-2026-27-1543874/south-africa-women-vs-india-women-3rd-odi-1543895/ball-by-ball-commentary"
+              ]
+            },
+            {
+              "say": "India made 378 for 5 in 50 overs in Bloemfontein.",
+              "from": [
+                "https://www.india.com/sports/cricket/india-vs-south-africa-3rd-womens-odi-smriti-mandhana-shafali-verma-smash-centuries-as-india-post-378-5-8555872/",
+                "https://www.cricketworld.com/mandhana-and-verma-centuries-power-india-to-154-run-win-over-south-africa-in-3rd-odi/114937.htm"
+              ]
+            }
+          ],
+          "coverLine": "One more, and the record is hers",
+          "hook": "One equalled a world record, the other made her first hundred.",
+          "ask": "Who was better, Mandhana or Shafali?",
+          "told": [
+            "Smriti Mandhana's 137 was her 15th century in one-day cricket, and no woman has made more, though Meg Lanning of Australia made just as many.",
+            "At the other end Shafali Verma had never made one at all, until she hit 131 in the same innings and took India to 378 in Bloemfontein on Tuesday.",
+            "Then she took the ball as well, with four wickets for 31 runs, and South Africa were all out for 224.",
+            "So India won by 154 runs and took the series three-nil, away from home.",
+            "One more hundred, and the record is Mandhana's alone."
+          ],
+          "whole": {
+            "news": "So India won by 154 runs and took the series three-nil, away from home.",
+            "matters": "One more hundred, and the record is Mandhana's alone."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "15th",
+              "kind": "bars",
+              "title": "Women's one-day hundreds",
+              "items": [
+                {
+                  "n": 15,
+                  "label": "Smriti Mandhana"
+                },
+                {
+                  "n": 15,
+                  "label": "Meg Lanning"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "four",
+              "kind": "number",
+              "big": "4 for 31",
+              "small": "Shafali, after her 131",
+              "icon": "trophy"
+            }
+          ],
+          "picturePages": [
+            "now:https://www.outlookindia.com/sports/cricket/india-vs-south-africa-womens-3rd-odi-2026-match-report",
+            "now:https://sports.yahoo.com/general/articles/smriti-mandhana-shafali-verma-shine-065400479.html",
+            "now:https://www.aninews.in/news/sports/cricket/3rd-odi-mandhana-shafali-slam-tons-as-india-register-highest-ever-odi-total-against-south-africa20261222211847/",
+            "now:https://womencricket.com/2026/12/23/sa-w-vs-ind-w-shafali-vermas-record-breaking-performance-help-india-clean-sweep-south-africa-in-the-odi-series/",
+            "now:https://www.cricketworld.com/mandhana-and-verma-centuries-power-india-to-154-run-win-over-south-africa-in-3rd-odi/114937.htm",
+            "now:https://www.india.com/sports/cricket/india-vs-south-africa-3rd-womens-odi-smriti-mandhana-shafali-verma-smash-centuries-as-india-post-378-5-8555872/"
+          ],
+          "photoPassed": [
+            "https://womencricket.com/wp-content/uploads/2026/12/India-Women-clean-sweep-South-Africa-Women-in-three-match-ODI-series.webp",
+            "https://th-i.thgim.com/public/incoming/68p8z8/article71846839.ece/alternates/LANDSCAPE_1200/IMG_TH11SMRITI_2_1_I9GTQL08.jpg",
+            "https://theopenpress.in/assets/uploads/up_b7614cff4c5b5d50.jpg"
+          ],
+          "photoPassedLooks": [
+            "010101c0838e8c8f",
+            "000001b5aa4b0d96",
+            "b93b71650d5d353b",
+            "6ced91644e9ae6a4",
+            "e9d9511850717157",
+            "8c98b839b1a8aab2"
+          ],
+          "openWith": "india-break-350-run-barrier",
+          "moving": {
+            "at": "2026-12-23T11:40:47.422Z",
+            "made": "sports-1-moving"
+          }
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Mandhana equals the world record, Shafali hits her first, India win 3-0",
+          "files": [
+            "data/editions/2026-12-23-evening/sports/1/slide-1.jpg",
+            "data/editions/2026-12-23-evening/sports/1/slide-2.jpg",
+            "data/editions/2026-12-23-evening/sports/1/slide-3.jpg",
+            "data/editions/2026-12-23-evening/sports/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-evening/sports/1/slide-1.jpg",
+          "small": "data/editions/2026-12-23-evening/sports/1/small.jpg",
+          "drawn": "2026-12-23T12:04:57.623Z",
+          "alts": "data/editions/2026-12-23-evening/sports/1/alt.json",
+          "caption": "data/editions/2026-12-23-evening/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "sports-1-moving",
+          "of": "sports-1",
+          "story": "Mandhana equals the world record, Shafali hits her first, India win 3-0",
+          "files": [
+            "data/editions/2026-12-23-evening/sports/1/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-23-evening/sports/1/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23-evening/sports/1/moving-cover.jpg",
+          "small": "data/editions/2026-12-23-evening/sports/1/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23-evening/caption-sports-1-moving.txt",
+          "alts": "",
+          "coverKey": "1|One more, and the record is hers",
+          "drawn": "2026-12-23T11:40:47.422Z",
+          "seconds": 43,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-23T11:40:47.422Z",
+            "script": "India's women have beaten South Africa by 154 runs to win the one-day series 3-0, with 137 from Smriti Mandhana and 131 from Shafali Verma.",
+            "headline": "Mandhana equals the world record, Shafali hits her first, India win 3-0",
+            "figures": [
+              "154",
+              "137"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 13,
+            "better": [
+              "The opening picture fills the whole screen, where the foot of it was black",
+              "No empty moment: the opening line stays until the next words come",
+              "Numbers stand out: half as big again as the words round them, as they are said",
+              "A picture that comes back is a new, nearer shot, not the same one again",
+              "The person in a picture stays in it while the shot moves"
+            ],
+            "measured": {
+              "shot": 6.62,
+              "wpm": 164,
+              "sharp": 800,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "One equalled a world record, the other made her first hundred.",
+            "heard": 0.8998429284636181,
+            "look": "top",
+            "mood": "sport",
+            "music": "news bed, light",
+            "narration": "One equalled a world record, the other made her first hundred. Smriti Mandhana's 137 was her 15th century in one-day cricket, and no woman has made more, though Meg Lanning of Australia made just as many. At the other end Shafali Verma had never made one at all, until she hit 131 in the same innings and took India to 378 in Bloemfontein on Tuesday. Then she took the ball as well, with four wickets for 31 runs, and South Africa were all out for 224. So India won by 154 runs and took the series three-nil, away from home. One more hundred, and the record is Mandhana's alone.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "15th",
+                "kind": "bars",
+                "title": "Women's one-day hundreds",
+                "items": [
+                  {
+                    "n": 15,
+                    "label": "Smriti Mandhana"
+                  },
+                  {
+                    "n": 15,
+                    "label": "Meg Lanning"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "four",
+                "kind": "number",
+                "big": "4 for 31",
+                "small": "Shafali, after her 131",
+                "icon": "trophy"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTIxNWJkZmUwLWZlM2YtMTFmMS1iN2EyLTFkODBiNWVkMDQxMy5qcGc=",
+                "pageUrl": "https://www.tribuneindia.com/news/sports/india-women-sweep-south-africa-3-0-with-commanding-154-run-victory-in-bloemfontein/",
+                "look": "87d11251d1929484",
+                "middle": "05b131b4b81a9682"
+              },
+              {
+                "url": "https://theopenpress.in/assets/uploads/up_b7614cff4c5b5d50.jpg",
+                "pageUrl": "https://theopenpress.in/article/smriti-mandhana-century-india-captain-equals-meg-lanning-womens-odi-record",
+                "look": "e9d9511850717157",
+                "middle": "8c98b839b1a8aab2"
+              },
+              {
+                "url": "https://static.india.com/wp-content/uploads/2026/12/Mandhana-Shafali-centuries-power-India-to-378_5.jpg",
+                "pageUrl": "https://www.india.com/sports/cricket/india-vs-south-africa-3rd-womens-odi-smriti-mandhana-shafali-verma-smash-centuries-as-india-post-378-5-8555872/",
+                "look": "2acaaa2246466569",
+                "middle": "ec0dcce1a565d689"
+              },
+              {
+                "url": "https://s3.india.com/wp-content/uploads/2026/12/Smriti-Mandhana-claims-top-spot-in-ICC-ODI-Rankings.jpg?impolicy=Medium_Widthonly&w=1200&h=134",
+                "pageUrl": "https://www.india.com/sports/cricket/india-vs-south-africa-3rd-womens-odi-smriti-mandhana-shafali-verma-smash-centuries-as-india-post-378-5-8555872/",
+                "look": "95c3d5e2621c905b",
+                "middle": "b71a22e1d9bab293"
+              },
+              {
+                "url": "https://d199tu0k5bsq7o.cloudfront.net/website-cms/427125-1798007221153-large.webp",
+                "pageUrl": "https://www.indiasportshub.com/articles/smriti-mandhana-and-shafali-verma-script-historic-double-century-show-as-india-sweep-south-africa-3-0",
+                "look": "1d9955351393d391",
+                "middle": "5e18da3a31393b2a"
+              },
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/1a2d62aceea0f88147610b0abbbaa1512c8d1d27a89d2fc4d0682cbf13e95aa0/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fwillow_sports_articles_673%2F54eb241f38f727c5ec5e9b3ab71558a4.jpg",
+                "pageUrl": "https://sports.yahoo.com/general/articles/smriti-mandhana-shafali-verma-shine-065400479.html",
+                "look": "234d4d4c4aca4a6c",
+                "middle": "4886068e89899a86"
+              },
+              {
+                "url": "https://s3.india.com/wp-content/uploads/2026/12/Shafali-Varma-explains-Indias-three-spinner-strategy.jpg?impolicy=Medium_Widthonly&w=1200&h=134",
+                "pageUrl": "https://www.india.com/sports/cricket/india-vs-south-africa-3rd-womens-odi-smriti-mandhana-shafali-verma-smash-centuries-as-india-post-378-5-8555872/",
+                "look": "4d7726e496273111",
+                "middle": "17f7d3ca0bcb301b"
+              },
+              {
+                "url": "https://s3.india.com/wp-content/uploads/2026/12/Harmanpreet-Kaurs-98-powers-India-to-366_5.jpg?impolicy=Medium_Widthonly&w=1200&h=134",
+                "pageUrl": "https://www.india.com/sports/cricket/india-vs-south-africa-3rd-womens-odi-smriti-mandhana-shafali-verma-smash-centuries-as-india-post-378-5-8555872/",
+                "look": "8c9a1a3333316b4a",
+                "middle": "aeb9b9343030c898"
+              }
+            ],
+            "ear": {
+              "heard": 0.99,
+              "bad": []
+            },
+            "tries": 1
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"Delhi HC grants custody parole to Kuldeep Se…\" — The headline states this as fact; LiveLaw reports it as somebody’s claim: “Unnao Rape Case: Delhi High Court Grants 7-Days Custody Parole To Kuldeep Singh Sengar On Medical Grounds”.",
+    "INDIA: \"Sabarimala: Kerala High Court Flags Waste Pi…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Kerala HC flags overcrowding, waste accumulation and fake passes at Sabarimala”.",
+    "INDIA: \"Udhayanidhi Stalin expresses regret over dou…\" — The headline states this as fact; News18 reports it as somebody’s claim: “Udhayanidhi Stalin Expresses Regret Over 'Test-Drive' Remark Against CM Vijay, TVK Hits Back: 'Porn Minister'”.",
+    "INDIA: \"How can bar licenses be denied to 5-star hot…\" — The second card says “huge” — a verdict on the event. It is the outlet’s word.",
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: \"Sonia Gandhi case: What Indian law says abou…\" — The headline keeps this as somebody’s account; TheWire.in states it as fact: “Go Ahead, Arrest Sonia Gandhi”.",
+    "INDIA: \"'Take Action, Or We'll Request Tukaram Mundh…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Take action, else we'll have to request Mundhe: HC pulls up BMC over garbage crisis”.",
+    "INDIA: \"Court lets Mumbai pull down the building Daw…\" looks like a story you already posted today (“High Court says an Assam tribunal made up evidence against a woman”). Posting it would be a second post about the same thing.",
+    "ENTERTAINMENT: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "SCIENCE & HEALTH: \"ZSI scientists discover new species of Indo-…\" has only ONE newsroom behind it.",
+    "BUSINESS: also carried by CNA — not counted as corroboration.",
+    "SPORTS: also carried by The Hindu, The Tribune — not counted as corroboration.",
+    "SPORTS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "13 of 16 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ],
+  "toppedAt": "2026-12-23T12:04:53.533Z",
+  "revisedAt": "2026-12-23T12:04:53.535Z"
+}
