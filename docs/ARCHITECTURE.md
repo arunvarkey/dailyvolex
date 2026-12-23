@@ -3482,6 +3482,32 @@ is built, tested when it is, and written up here when it lands.
     up the time its run next looks, never a later one (`bringForward`). It
     changes when, never what: the approval is still the owner's.
 
+115. **Post now, Schedule, Delete, and why (2026-12-23).** The owner: "i want the
+    app to have options of post now, post at a scheduled time or delete post,
+    and then you can ask for reason and then you can improve and everytime you
+    will improve". The same three on every post, wherever it is shown
+    (`dvActs`, index.html). *Schedule* writes the time into the approval,
+    `/approve india-2 at:2026-12-23T14:30Z` (lib/plan.mjs; a week at most), and
+    the newer approval of a post takes it from the older (`movedOn`,
+    lib/held.mjs): one put back from seven to nine had gone out at seven.
+    *Delete* asks why before it can be pressed. It takes the post off the list,
+    out of the line if it was waiting (`dv.mjs unline`, before the list is
+    changed), and the reason goes to `data/feedback.json`. A post that is out is
+    deleted on Instagram itself: the app sends the reason and opens the three
+    places. *Learning from it* is work, not a setting: `feedback.mjs --waiting`
+    prints each reason until it is answered with what was changed at the source,
+    and counts them over two weeks, so the commonest is put right first; the
+    app shows the last five under "What you said, and what changed".
+
+116. **Five things better (form 14, 2026-12-23).** A figure is true from the
+    moment it shows: it counted up, and on the way 42 days was "1 days" and
+    4 for 31 was "2 for 31", on the screen, for anyone who paused there. What is
+    drawn comes in as it is said (`sceneBeats`, lib/scenes.mjs): "2004" stood
+    there while the voice was in 1992. The line by the picture fills as the
+    story is told. A drawing moves closer while it is read. The last page has a
+    bigger picture with the question, or what happened, under it. A Reel looked
+    at and passed is not made again for a new form alone.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

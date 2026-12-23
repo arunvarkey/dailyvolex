@@ -10675,7 +10675,7 @@ ok('and the word above the headline follows the desk',
     })());
     /* And then: "every reel should be better than the old reel in 5 points until you run out of points". */
     ok('a Reel is offered only if it is better than the last one posted in five points, or has none left to better', (() => {
-      const reel = (o, m) => ({ seconds: 29, coverKey: '1|Six words on the cover here', ...o, motion: { form: 13, whole: true, hook: 'He needed only 32 balls.', heard: 0.96, pictures: [{}, {}, {}, {}],
+      const reel = (o, m) => ({ seconds: 29, coverKey: '1|Six words on the cover here', ...o, motion: { form: 14, whole: true, hook: 'He needed only 32 balls.', heard: 0.96, pictures: [{}, {}, {}, {}],
         measured: { shot: 2.9, wpm: 165, sharp: 1200, asks: 2 }, ...m } });
       const old = { seconds: 40, coverKey: '1|A cover of nine words is more than wanted', motion: { form: 11, heard: 0.9, pictures: [{}] } };
       const first = BET.against(reel(), old), top = BET.against(reel(), reel()), poor = BET.against(reel({}, { pictures: [{}], measured: { shot: 6, wpm: 165, sharp: 500, asks: 2 } }), reel());
@@ -10815,12 +10815,30 @@ ok('and the word above the headline follows the desk',
       JSON.stringify([BET.whyNotBetter('news', MO.FORM), BET.whyNotBetter('five', FIVE_FORM_NOW)]));
   }
   /* 2026-12-22, the Tenkasi skeletons: "Malayadipatti-Karivalamvandanallur" ran off both sides, and "1 skeletons found" stood for a second. */
-  ok('a word wider than the page is drawn smaller, whole, in both kinds of Reel; ten or fewer is not counted up to', (() => {
-    const [m, e] = ['motion', 'explain'].map(f => readFileSync(join(TEST_ROOT, `automation/${f}-frame.html`), 'utf8'));
-    const src = /function fmt\(target, p\) \{[\s\S]*?\n\}/.exec(m)[0];
-    const fmt = new Function(`${src}; return fmt;`)();
+  const SC14 = await import('./lib/scenes.mjs');
+  ok('a word wider than the page is drawn smaller, whole, in both kinds of Reel; and a figure is never counted up to: on the way it was a wrong one', (() => {
+    const [m, e] = ['motion', 'explain'].map(f => readFileSync(join(TEST_ROOT, `automation/${f}-frame.html`), 'utf8')), d = readFileSync(join(TEST_ROOT, 'automation/scene-draw.js'), 'utf8');
     return [m, e].every(x => /\.\.\.c\.words\.map\(w => ctx\.measureText\(w\)\.width\)/.test(x))
-      && fmt('2', 0.3) === '2' && fmt('10–12', 0.5) === '10–6' && fmt('40', 0.5) === '20' && fmt('1,456', 1) === '1,456';
+      && !/function fmt\(|counting\(/.test(m + d) && !/Math\.round\(it\.n \* k\)/.test(d) && /big\(String\(n\.n\)/.test(m);
+  })());
+  /* 2026-12-23, form 14: "2004" stood on the screen while the voice was in 1992, and the last page was mostly empty. */
+  ok('each thing in a drawing comes in as the voice says it; one not said comes in its turn, the first at once, and the last with time to read it', (() => {
+    const cap = (at, ...words) => ({ at, words, step: 0.3 });
+    const tl = { endAt: 20, captions: [cap(1, 'He', 'was', 'born'), cap(2, 'in', '1930,'), cap(4, 'became', 'mayor', 'in'), cap(5, '1986'), cap(8, 'and', 'won', 'again')] };
+    const years = { kind: 'years', items: [{ y: '1930', t: 'Born' }, { y: '1986', t: 'Mayor' }, { y: '1999', t: 'Silence' }] };
+    const b = SC14.sceneBeats(tl, years, 1, 10), short = SC14.sceneBeats(tl, years, 1, 4), map = SC14.sceneBeats({ endAt: 9, captions: [cap(0, 'from', 'Congo', 'through'), cap(2, 'Uganda', 'to'), cap(4, 'Kenya.')] }, { kind: 'map', marks: [{ label: 'Congo' }, { label: 'Uganda' }, { label: 'Kenya' }] }, 0, 6);
+    return b[0] <= SC14.FIRST_IN && Math.abs(b[1] - 3.9) < 0.31 && b[2] >= b[1] + 0.3 && b[2] < 9 - 1 && short.every((x, i) => x <= 3 - 1 && (!i || x > short[i - 1]))
+      && map[0] <= 0.5 && Math.abs(map[1] - 1.9) < 0.05 && Math.abs(map[2] - 3.9) < 0.05 && SC14.sceneBeats(tl, { kind: 'number', big: '4', small: 'x' }, 1, 5) === null;
+  })(), JSON.stringify(SC14.sceneBeats({ endAt: 9, captions: [{ at: 0, words: ['from', 'Congo'], step: 0.3 }] }, { kind: 'map', marks: [{ label: 'Congo' }, { label: 'Kenya' }] }, 0, 6)));
+  ok('the line by the picture fills as the story is told, a drawing moves, and the last page says what happened where nothing may be asked', (() => {
+    const m = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), d = readFileSync(join(TEST_ROOT, 'automation/scene-draw.js'), 'utf8');
+    return /W \* told\(t\)/.test(m) && /CLOSER \* clamp\(t \/ 5\)/.test(d) && /LAST = fit\(S\.ask \|\| S\.headline/.test(m) && /drawLast\(e, out\)/.test(m) && !/ASKED/.test(m);
+  })());
+  ok('a Reel looked at and passed is not made again for a new form alone', (() => {
+    const st = { headline: 'A', display: 'A', ours: 'L.', hook: 'H?', told: ['One.', 'Two.'], photo: { url: 'u' } }, p = { id: 'india-1-moving', of: 'india-1', kind: 'video', story: 'A' };
+    const motion = { script: MO.scriptOf(st), headline: 'A', pictures: [], voice: 'v', music: 'news bed, x', form: MO.FORM - 1, narration: MO.narrationOf(st).join(' '), hook: 'H?', heard: 0.99 };
+    const e = c => ({ id: 'E', sections: [{ id: 'india', stories: [st], posts: [{ id: 'india-1', kind: 'carousel', story: 'A' }, { ...p, motion, checked: c }] }] });
+    return MO.stale(e(null), { form: MO.FORM }).length === 1 && MO.stale(e('2026-12-23T11:00:00Z'), { form: MO.FORM }).length === 0;
   })());
   ok('a Reel never takes its picture from the build\'s working copy by name — that name is the same in every build',
     !/story\.photo\??\.path/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));

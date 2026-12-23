@@ -16,7 +16,7 @@
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const out = x => 1 - Math.pow(1 - clamp(x), 3);
   const pop = x => { x = clamp(x); const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
-  const SERIF = "'Newsreader'", SANS = "'Inter'";
+  const SERIF = "'Newsreader'", SANS = "'Inter'", CLOSER = 0.045;
   function text(g, s, x, y, { size, weight = 800, family = SANS, colour = INK, align = 'left', most = 0 }) {
     g.fillStyle = colour; g.textAlign = align; g.textBaseline = 'alphabetic';
     let k = size; g.font = `${weight} ${k}px ${family}`;
@@ -24,13 +24,10 @@
     g.fillText(s, x, y); g.textAlign = 'left';
     return k;
   }
-  // Figures count up to what they are; the words round them stay.
-  function counting(s, k) {
-    const m = String(s).match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/);
-    if (!m || k >= 1 || /^(?:1[89]|20)\d\d$/.test(m[2])) return String(s);
-    const n = Number(m[2].replace(/,/g, '')) * k;
-    return m[1] + (m[2].includes(',') ? Math.round(n).toLocaleString('en-US') : /\./.test(m[2]) ? n.toFixed(1) : String(Math.round(n))) + m[3];
-  }
+  /* A figure is what it is from the moment it shows. It counted up to it until 2026-12-23, and on the way "42 days" was
+     "1 days" and "4 for 31" was "2 for 31": a wrong number, on the screen, for anyone who looked then. */
+  /* When each thing in a drawing comes in: as the voice says it (lib/scenes.mjs, sceneBeats), or one after another. */
+  const beat = (s, i, usual) => s.beats?.[i] ?? usual;
   function icon(g, d, x, y, size, colour, wide = 2) {
     if (!d) return;
     g.save(); g.translate(x, y); g.scale(size / 24, size / 24); g.strokeStyle = colour; g.lineWidth = wide; g.lineCap = g.lineJoin = 'round';
@@ -46,11 +43,14 @@
     /* The years of it: { items: [{ y: '1963', t: 'Arrested' }, …] } */
     years(g, w, h, s, t) {
       const n = s.items.length, top = h * 0.16, step = n > 1 ? (h * 0.68) / (n - 1) : 0, x = w * 0.16, gap = Math.min(0.7, 2.2 / n);
-      const run = out((t - 0.1) / (gap * n)), end = top + step * (n - 1);
+      const on = i => beat(s, i, 0.1 + i * gap), end = top + step * (n - 1);
+      // The line reaches a year as the year is said.
+      let run = 0; for (let i = 1; i < n; i++) run += clamp((t - on(i - 1)) / Math.max(0.2, on(i) - on(i - 1)));
+      run /= Math.max(1, n - 1);
       g.strokeStyle = DEEP; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, top); g.lineTo(x, end); g.stroke();
       g.strokeStyle = RUST; g.beginPath(); g.moveTo(x, top); g.lineTo(x, top + (end - top) * run); g.stroke();
       s.items.forEach((it, i) => {
-        const k = pop((t - 0.1 - i * gap) / 0.35), y = top + step * i; if (k <= 0) return;
+        const k = pop((t - on(i)) / 0.35), y = top + step * i; if (k <= 0) return;
         g.fillStyle = i === n - 1 ? RUST : INK; g.beginPath(); g.arc(x, y, 22 * k, 0, 7); g.fill();
         g.globalAlpha = clamp(k); const dx = (1 - clamp(k)) * 40;
         const size = n > 4 ? 70 : 84;
@@ -61,10 +61,10 @@
     },
     /* One figure, as large as it will go: { big: '6 years', small: 'in prison', icon: 'landmark' } */
     number(g, w, h, s, t, kit) {
-      const k = pop(t / 0.4), up = out((t - 0.05) / 0.9);
+      const k = pop(t / 0.4);
       if (s.icon) { g.globalAlpha = clamp(k); icon(g, kit.icons?.[s.icon], w / 2 - 75, h * 0.13 + (1 - clamp(k)) * 30, 150, RUST, 1.7); g.globalAlpha = 1; }
       g.save(); g.translate(w / 2, h * (s.icon ? 0.6 : 0.52)); g.scale(0.7 + 0.3 * k, 0.7 + 0.3 * k);
-      text(g, counting(s.big, up), 0, 0, { size: 260, family: SERIF, weight: 700, colour: INK, align: 'center', most: w - 120 }); g.restore();
+      text(g, String(s.big), 0, 0, { size: 260, family: SERIF, weight: 700, colour: INK, align: 'center', most: w - 120 }); g.restore();
       const k2 = out((t - 0.35) / 0.4);
       g.globalAlpha = k2; text(g, s.small, w / 2, h * (s.icon ? 0.6 : 0.52) + (/[gjpqy,]/.test(s.big) ? 124 : 100) + (1 - k2) * 24, { size: 54, weight: 700, colour: SOFT, align: 'center', most: w - 120 }); g.globalAlpha = 1;
       g.fillStyle = RUST; const bw = (w - 260) * out((t - 0.2) / 0.7); g.fillRect((w - bw) / 2, h * 0.86, bw, 10);
@@ -75,11 +75,11 @@
       const areaW = w - 120, areaH = h * (few ? 0.42 : 0.6);
       let cols = 1; for (let c = 1; c <= total; c++) { const u = areaW / c; if (Math.ceil(total / c) * u * 1.55 <= areaH) { cols = c; break; } }
       const u = Math.min(areaW / cols, 190), rows = Math.ceil(total / cols), x0 = (w - cols * u) / 2, y0 = (few ? h * 0.2 : 54);
-      const each = 0.75, shown = out(t / 0.6) * total, of = i => { let a = 0; for (const [j, p] of s.parts.entries()) { if (i < a + p.n) return j; a += p.n; } return -1; };
+      const each = 0.75, on = j => beat(s, j, 0.6 + j * each), shown = out(t / 0.6) * total, of = i => { let a = 0; for (const [j, p] of s.parts.entries()) { if (i < a + p.n) return j; a += p.n; } return -1; };
       for (let i = 0; i < total; i++) {
         if (i > shown) break;
         const j = of(i), first = s.parts.slice(0, Math.max(0, j)).reduce((a, p) => a + p.n, 0);
-        const lit = j >= 0 && t > 0.6 + j * each + ((i - first) / s.parts[j].n) * each * 0.7;
+        const lit = j >= 0 && t > on(j) + ((i - first) / s.parts[j].n) * each * 0.7;
         const cx = x0 + (i % cols + 0.5) * u, cy = y0 + Math.floor(i / cols) * u * 1.55, r = u * 0.2;
         g.fillStyle = lit ? TONE[s.parts[j].tone] || INK : '#C9BDA4';
         g.beginPath(); g.arc(cx, cy + r, r, 0, 7); g.fill();
@@ -87,9 +87,9 @@
       }
       const cell = (w - 80) / s.parts.length, y = y0 + rows * u * 1.55 + (few ? 120 : 92);
       s.parts.forEach((p, j) => {
-        const k = out((t - 0.6 - j * each) / 0.35); if (k <= 0) return;
+        const k = out((t - on(j)) / 0.35); if (k <= 0) return;
         g.globalAlpha = k; const cx = 40 + cell * (j + 0.5);
-        text(g, counting(String(p.n), out((t - 0.6 - j * each) / 0.6)), cx, y + (1 - k) * 20, { size: 110, family: SERIF, weight: 700, colour: TONE[p.tone] || INK, align: 'center' });
+        text(g, String(p.n), cx, y + (1 - k) * 20, { size: 110, family: SERIF, weight: 700, colour: TONE[p.tone] || INK, align: 'center' });
         text(g, p.label, cx, y + 52 + (1 - k) * 20, { size: 38, weight: 700, colour: INK, align: 'center', most: cell - 24 }); g.globalAlpha = 1;
       });
     },
@@ -97,11 +97,11 @@
     bars(g, w, h, s, t) {
       const most = Math.max(...s.items.map(i => i.n)), n = s.items.length, step = (h * 0.78) / n, room = w - 160;
       s.items.forEach((it, i) => {
-        const y = h * 0.12 + step * i, k = out((t - 0.1 - i * 0.55) / 0.7), last = i === n - 1; if (k <= 0) return;
+        const y = h * 0.12 + step * i, k = out((t - beat(s, i, 0.1 + i * 0.55)) / 0.7), last = i === n - 1; if (k <= 0) return;
         text(g, it.label, 80, y + 44, { size: 48, weight: 800, colour: INK, most: room });
         const bh = Math.min(150, step - 110); g.fillStyle = DEEP; g.beginPath(); g.roundRect(80, y + 70, room, bh, 14); g.fill();
         const bw = Math.max(40, room * (it.n / most) * k); g.fillStyle = last ? RUST : INK; g.beginPath(); g.roundRect(80, y + 70, bw, bh, 14); g.fill();
-        const v = `${Math.round(it.n * k)}${s.unit ? ' ' + s.unit : ''}`;
+        const v = `${it.n}${s.unit ? ' ' + s.unit : ''}`;
         g.font = `800 ${Math.round(bh * 0.5)}px ${SANS}`; // A short bar has no room for its figure: beside it, not cut off by it (mistletoe's "3", 2026-12-23).
         const fits = bw > g.measureText(v).width + 56; g.fillStyle = fits ? SAND : INK; g.textAlign = fits ? 'right' : 'left'; g.fillText(v, 80 + bw + (fits ? -28 : 22), y + 70 + bh * 0.68); g.textAlign = 'left';
       });
@@ -110,7 +110,7 @@
     list(g, w, h, s, t, kit) {
       const n = s.items.length, step = Math.min(230, (h * 0.86) / n), top = (h - step * n) / 2;
       s.items.forEach((it, i) => {
-        const k = pop((t - 0.2 - i * 0.6) / 0.35), y = top + step * i; if (k <= 0) return;
+        const k = pop((t - beat(s, i, 0.2 + i * 0.6)) / 0.35), y = top + step * i; if (k <= 0) return;
         g.globalAlpha = clamp(k); const dx = (1 - clamp(k)) * 60;
         g.fillStyle = '#F4F1EA'; g.beginPath(); g.roundRect(70 + dx, y + 14, w - 140, step - 28, 18); g.fill();
         g.fillStyle = RUST; g.beginPath(); g.roundRect(70 + dx, y + 14, 14, step - 28, 7); g.fill();
@@ -127,16 +127,16 @@
       g.translate(w / 2, h / 2); g.scale(z, z); g.translate(-(x1 + x2) / 2, -(y1 + y2) / 2);
       g.lineWidth = 1.6 / z; g.strokeStyle = '#B7AA8E'; g.fillStyle = SAND;
       for (const r of Object.values(m.regions)) { const p = r.path || (r.path = new Path2D(r.d)); g.fill(p); g.stroke(p); }
-      s.marks.forEach((k, i) => { const a = out((t - 0.25 - i * 1) / 0.5); if (a > 0) { g.globalAlpha = a; g.fillStyle = i === s.marks.length - 1 ? RUST : INK; g.fill(m.regions[k.id].path); g.globalAlpha = 1; } });
+      s.marks.forEach((k, i) => { const a = out((t - beat(s, i, 0.4 + i) + 0.15) / 0.5); if (a > 0) { g.globalAlpha = a; g.fillStyle = i === s.marks.length - 1 ? RUST : INK; g.fill(m.regions[k.id].path); g.globalAlpha = 1; } });
       g.restore();
       const at = b => [w / 2 + (b.x + b.width / 2 - (x1 + x2) / 2) * z, h / 2 + (b.y + b.height / 2 - (y1 + y2) / 2) * z], pts = boxes.map(at);
       if (s.journey && pts.length > 1) {
-        const k = out((t - 0.7) / 1), [a, b] = [pts[0], pts[1]], c = [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 130];
+        const k = out((t - Math.max(0.5, beat(s, 1, 1.4) - 0.7)) / 1), [a, b] = [pts[0], pts[1]], c = [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 130];
         g.strokeStyle = RUST; g.lineWidth = 9; g.lineCap = 'round'; g.setLineDash([4, 22]); g.beginPath(); g.moveTo(...a);
         for (let q = 0; q <= k; q += 0.02) g.lineTo((1 - q) ** 2 * a[0] + 2 * (1 - q) * q * c[0] + q * q * b[0], (1 - q) ** 2 * a[1] + 2 * (1 - q) * q * c[1] + q * q * b[1]); g.stroke(); g.setLineDash([]);
       }
       s.marks.forEach((k, i) => {
-        const a = pop((t - 0.4 - i * 1) / 0.35); if (a <= 0) return;
+        const a = pop((t - beat(s, i, 0.4 + i)) / 0.35); if (a <= 0) return;
         let size = 42; g.font = `800 ${size}px ${SANS}`; const tw = Math.min(g.measureText(k.label).width, w - 120), bw = tw + 48, [px, py] = pts[i];
         const bx = clamp(px - bw / 2, 24, w - bw - 24), by = clamp(py + (i % 2 ? 46 : -128), 24, h - 110);
         g.fillStyle = 'rgba(22,19,15,0.92)'; g.globalAlpha = clamp(a); g.beginPath(); g.roundRect(bx, by, bw, 78, 12); g.fill();
@@ -145,6 +145,9 @@
       });
     },
   };
-  window.drawScene = (g, w, h, s, t, kit = {}) => { g.save(); ground(g, w, h, t); if (s.title) { text(g, s.title, w / 2, 76, { size: 46, weight: 800, align: 'center', most: w - 100 }); g.translate(0, 90); h -= 90; } DRAW[s.kind]?.(g, w, h, s, t, kit); g.restore(); };
+  window.drawScene = (g, w, h, s, t, kit = {}) => { g.save(); ground(g, w, h, t);
+    // It moves closer while it is read, as a photograph does: a drawing stood still.
+    const z = 1 + CLOSER * clamp(t / 5); g.translate(w / 2, h / 2); g.scale(z, z); g.translate(-w / 2, -h / 2);
+    if (s.title) { text(g, s.title, w / 2, 76, { size: 46, weight: 800, align: 'center', most: w - 100 }); g.translate(0, 90); h -= 90; } DRAW[s.kind]?.(g, w, h, s, t, kit); g.restore(); };
   window.SCENE_KINDS = Object.keys(DRAW);
 })();

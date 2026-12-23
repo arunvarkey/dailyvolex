@@ -171,6 +171,7 @@ function shots(t) {
   return layers;
 }
 
+const told = t => clamp(t / Math.max(0.1, TL.endAt));   // how much of the story has been told, 0 to 1
 function drawPhoto(t) {
   const layers = TL.cuts ? shots(t) : [{ ...shot3(t), a: 1 }];
   let base = layers[layers.length - 1].a >= 1 ? layers[layers.length - 1] : layers[0];
@@ -240,9 +241,16 @@ function drawPhoto(t) {
     }
   }
   ctx.restore();
-  ctx.fillStyle = RUST;
-  if (L.rule === 'above') ctx.fillRect(0, PHOTO_Y - 8, W, 8);
-  else if (L.rule === 'below') ctx.fillRect(0, PHOTO_Y + PHOTO_H, W, 8);
+  /* The line by the picture fills as the story is told, so how little is left can be seen: somebody half way through
+     something short stays for the end of it. It was a line that did nothing until 2026-12-23. */
+  const ly = L.rule === 'above' ? PHOTO_Y - 8 : L.rule === 'below' ? PHOTO_Y + PHOTO_H : null;
+  if (ly != null) {
+    ctx.fillStyle = 'rgba(185,77,41,0.22)'; ctx.fillRect(0, ly, W, 8);
+    ctx.fillStyle = RUST; ctx.fillRect(0, ly, W * told(t), 8);
+  } else if (card) {
+    ctx.fillStyle = 'rgba(255,255,255,0.22)'; round(x0 + 10, PHOTO_Y + PHOTO_H + 12, w0 - 20, 6, 3); ctx.fill();
+    const on = (w0 - 20) * told(t); if (on > 6) { ctx.fillStyle = '#F2B49B'; round(x0 + 10, PHOTO_Y + PHOTO_H + 12, on, 6, 3); ctx.fill(); }
+  }
 }
 
 /* The headline, held at the top all the way through — whoever joins the loop
@@ -282,24 +290,14 @@ function drawHead(t) {
   ctx.restore();
 }
 
-// Each number counts up by itself: "10–12" is two (lib/motion.mjs, figures).
-function fmt(target, p) {
-  return String(target).replace(/\d[\d,]*(?:\.\d+)?/g, m => {
-    // Ten or fewer is not counted up to: "1 skeletons found" stood for a second (2026-12-22).
-    if (/^\d+$/.test(m) && +m <= 10) return m;
-    const digits = m.replace(/,/g, ''), dec = (digits.split('.')[1] || '').length;
-    const v = (parseFloat(digits) * p).toFixed(dec);
-    return /,/.test(m) ? Number(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : v;
-  });
-}
-
 /* The figure, in the first second, on a card over the picture: the words
-   before it if they say how much, the figure counting up, what it counts. */
+   before it if they say how much, the figure, what it counts. It is the true
+   figure from the moment it shows: it counted up to it until 2026-12-23, and
+   on the way it was a wrong one (automation/scene-draw.js). */
 function drawNumber(t) {
   const nums = S.numbers || [];
   if (!nums.length || TL.numberAt == null || t < TL.numberAt || t > TL.hookEnd) return;
   const inP = back((t - TL.numberAt) / 0.35), outP = easeOut((TL.hookEnd - t) / 0.2);
-  const count = easeOut((t - TL.numberAt) / (TL.countEnd - TL.numberAt));
   ctx.save();
   ctx.globalAlpha = clamp(outP);
   const cx = W / 2, cy = PHOTO_Y + PHOTO_H / 2;
@@ -325,21 +323,21 @@ function drawNumber(t) {
     nums.forEach((n, i) => {
       const x = bx + bw * (i ? 0.73 : 0.27), colW = bw / 2 - 40;
       small(n.pre, x, by + 92, 40, SOFT, colW);
-      big(fmt(n.n, count), x, by + 290, 220, i ? RUST : INK, colW);
+      big(String(n.n), x, by + 290, 220, i ? RUST : INK, colW);
       small(n.label, x, by + 365, 50, SOFT, colW);
     });
     ctx.fillStyle = 'rgba(22,19,15,0.15)'; ctx.fillRect(cx - 2, by + 70, 4, bh - 140);
   } else if (two) {
     nums.forEach((n, i) => {
       const y = by + 165 + i * 220;
-      big(fmt(n.n, count), cx, y, 150, i ? RUST : INK, bw - 80);
+      big(String(n.n), cx, y, 150, i ? RUST : INK, bw - 80);
       small([n.pre, n.label].filter(Boolean).join(' '), cx, y + 66, 40, SOFT, bw - 80);
     });
   } else {
     const n = nums[0];
     small(n.pre, cx, by + 86, 46, SOFT, bw - 80);
     // Room under the figure for its comma, which stood in the words (2026-12-22, "13,000").
-    big(fmt(n.n, count), cx, by + 284, 250, INK, bw - 80);
+    big(String(n.n), cx, by + 284, 250, INK, bw - 80);
     small(n.label, cx, by + 386, 56, RUST, bw - 80);
   }
   ctx.restore();
@@ -429,9 +427,8 @@ function drawCaption(t) {
 
 /* The end: our own slate, the whole screen (the owner, 2026-12-20: the
    ending did not look professional — a box over the same photograph). The
-   paper rises over the story, the story's picture settles into a card at the
-   top of it, the name writes itself in, a rule draws under it, then the
-   follow. The last moments let go into the loop. */
+   paper rises over the story, and the last page is on it (drawLast). The last
+   moments let go into the loop. */
 function drawEnd(t) {
   if (t < TL.endAt) return;
   const e = t - TL.endAt, out = clamp((TL.total - 0.35 - t) / 0.3);
@@ -442,72 +439,39 @@ function drawEnd(t) {
   const top = H * (1 - rise);
   ctx.fillStyle = PAPER; ctx.fillRect(0, top, W, H - top);
   ctx.fillStyle = RUST; ctx.fillRect(0, top - 10, W, 10);
-  if (ASKED) { drawAsk(e, out); ctx.restore(); return; }
-  // The story's own picture, small, as the last of it.
-  const k = easeOut((e - 0.25) / 0.45);
-  if (k > 0 && IMGS[OPEN]) {
-    const cw = 720, ch = 405, cx = (W - cw) / 2, cy = 430 + (1 - k) * 60;
-    ctx.save(); ctx.globalAlpha = out * k;
-    ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 14;
-    ctx.fillStyle = '#000'; round(cx, cy, cw, ch, 22); ctx.fill(); ctx.shadowColor = 'transparent';
-    ctx.beginPath(); round(cx, cy, cw, ch, 22); ctx.clip();
-    cover(IMGS[OPEN], cx, cy, cw, ch, 1.05, 0.5, S.focusY ?? 0.42);
-    ctx.restore();
-  }
-  ctx.textAlign = 'center';
-  // The name, a letter at a time.
-  const name = 'DailyVolex';
-  ctx.font = `700 150px ${SERIF}`;
-  const nw = ctx.measureText(name).width;
-  let x = W / 2 - nw / 2;
-  ctx.textAlign = 'left';
-  [...name].forEach((ch, i) => {
-    const q = easeOut((e - 0.55 - i * 0.035) / 0.3);
-    if (q <= 0) { x += ctx.measureText(ch).width; return; }
-    ctx.globalAlpha = out * q;
-    ctx.fillStyle = i < 5 ? INK : RUST;
-    ctx.fillText(ch, x, 1060 + (1 - q) * 40);
-    x += ctx.measureText(ch).width;
-  });
-  // The rule, drawn from the middle out.
-  const r = easeIO((e - 0.95) / 0.4);
-  if (r > 0) { ctx.globalAlpha = out; ctx.fillStyle = RUST; ctx.fillRect(W / 2 - 300 * r, 1112, 600 * r, 6); }
-  ctx.textAlign = 'center';
-  const f = easeOut((e - 1.2) / 0.35);
-  if (f > 0) {
-    ctx.globalAlpha = out * f;
-    ctx.fillStyle = INK; ctx.font = `700 54px ${SANS}`; ctx.fillText('Follow @dailyvolex', W / 2, 1210 + (1 - f) * 20);
-    ctx.fillStyle = SOFT; ctx.font = `600 38px ${SANS}`; ctx.fillText('Send this to someone who should see it', W / 2, 1282 + (1 - f) * 20);
-  }
+  drawLast(e, out);
   ctx.restore();
 }
 
-/* The end of a story one may ask about (caption.mjs, questionFor): the
-   question, about this story, as big as the paper holds — what people answer
-   is what they stop for — then the name and the follow under it. */
-function drawAsk(e, out) {
-  const k = easeOut((e - 0.2) / 0.4), cw = W - 2 * PAD, ch = 500, cy = 250;
+/* The last page. A story one may ask about (caption.mjs, questionFor) ends on
+   the question, about this story, as big as the paper holds — what people
+   answer is what they stop for. One that may not, because people were hurt,
+   ends on what happened, for whoever came in half way: until 2026-12-23 it was
+   a small picture and our name, and most of the page was empty. Then the name
+   and the follow under it. */
+function drawLast(e, out) {
+  const k = easeOut((e - 0.2) / 0.4), cw = W - 2 * PAD, ch = 580, cy = 210;
   if (k > 0 && IMGS[OPEN]) {
     ctx.save(); ctx.globalAlpha = out * k; ctx.translate(0, (1 - k) * 60);
     ctx.beginPath(); round(PAD, cy, cw, ch, 24); ctx.clip();
     cover(IMGS[OPEN], PAD, cy, cw, ch, 1.04 + 0.03 * clamp(e / 3), 0.5, S.focusY ?? 0.42);
     ctx.restore();
   }
-  const { font, size, lines, lh } = ASKED;
+  const { font, size, lines, lh } = LAST;
   ctx.textAlign = 'left'; ctx.font = font;
   let i = 0;
   lines.forEach((ws, li) => {
     let x = PAD;
     ws.forEach(w => {
-      const q = easeOut((e - 0.35 - i * 0.05) / 0.25);
-      ctx.globalAlpha = out * q; ctx.fillStyle = INK;
-      ctx.fillText(w, x, 860 + li * size * lh + (1 - q) * 24);
+      const q = easeOut((e - 0.25 - i * 0.035) / 0.22);
+      ctx.globalAlpha = out * q; ctx.fillStyle = !S.ask && FIGS.has(bareWord(w)) ? RUST : INK;
+      ctx.fillText(w, x, 895 + li * size * lh + (1 - q) * 24);
       x += ctx.measureText(w + ' ').width; i++;
     });
   });
-  const y = 860 + (lines.length - 1) * size * lh, a = easeOut((e - 0.8) / 0.35);
+  const y = 895 + (lines.length - 1) * size * lh, a = easeOut((e - 0.8) / 0.35);
   ctx.globalAlpha = out * a;
-  ctx.font = `700 44px ${SANS}`; ctx.fillStyle = RUST; ctx.fillText('Tell us in the comments', PAD, y + 84);
+  ctx.font = `700 44px ${SANS}`; ctx.fillStyle = RUST; ctx.fillText(S.ask ? 'Tell us in the comments' : 'Send this to someone who should see it', PAD, y + 84);
   const n = easeOut((e - 1.1) / 0.35), by = Math.max(1330, y + 200);
   ctx.globalAlpha = out * n;
   ctx.fillStyle = 'rgba(22,19,15,0.15)'; ctx.fillRect(PAD, by - 96, cw * n, 3);
@@ -598,7 +562,7 @@ function drawHook(t) {
   });
   ctx.restore();
 }
-let HOOKED = null, ASKED = null, OPEN = 0, SOFT_EDGE = null;
+let HOOKED = null, LAST = null, OPEN = 0, SOFT_EDGE = null;
 const LIFT = 0.35;                      // the hook lifting away: lib/motion.mjs, HOOK_LIFT
 /* The picture the Reel opens on: the first that is light enough to see behind
    the words — the mine families' opened on a crowd at night, nearly black, with
@@ -647,7 +611,7 @@ window.dvLoad = async (spec) => {
   OPEN = openingPicture();
   PERSON = IMGS.map((img, i) => ((S.files || [])[i] || CLIPS[i] || (S.scenes || [])[i] ? null : personAt(img)));
   HEAD = fit(S.headline, 700, SERIF, [66, 62, 58, 54, 50, 46, 42], W - 2 * PAD, 146, 1.06);
-  ASKED = S.ask ? fit(S.ask, 700, SERIF, [96, 90, 84, 78, 72, 66], W - 2 * PAD, 330, 1.08) : null;
+  LAST = fit(S.ask || S.headline, 700, SERIF, [96, 90, 84, 78, 72, 66], W - 2 * PAD, 330, 1.08);
   HOOKED = TL.hook ? fit(TL.hook.words.map(x => x.w).join(' '), 700, SERIF, [150, 140, 130, 120, 110, 100, 92, 84], W - 2 * PAD, 620, 1.04) : null;
   window.dvFontsOk = faces.every(f => document.fonts.check(f));
   window.dvReady = true;

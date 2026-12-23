@@ -64,3 +64,34 @@ export function sceneAt(tl, s) {
   const on = s.word ? mine.find(c => c.words.some(w => clean(w).startsWith(clean(s.word)))) : null;
   return (on || mine[0])?.at ?? null;
 }
+
+/* When each thing in a scene comes in, in seconds from its cut: as the voice says it. A life's years came up one after
+   another at the drawing's own speed, so "2004" stood there while the voice was in 1992 (Clint Eastwood, 2026-12-23).
+   A thing the voice does not name comes in its turn; the first is there at once, never an empty page; and the last is
+   there long enough to be read. `at` is the scene's cut and `until` the next one. null for a kind with only one thing
+   in it. Pure. */
+export const FIRST_IN = 0.15, READ_LAST = 1.1, BETWEEN = 0.35;
+const USUAL = { years: (i, n) => 0.1 + i * Math.min(0.7, 2.2 / n), list: i => 0.2 + i * 0.6, bars: i => 0.1 + i * 0.55, people: i => 0.6 + i * 0.75, map: i => 0.4 + i };
+export function sceneBeats(tl, s, at, until) {
+  const things = s.kind === 'people' ? s.parts : s.kind === 'map' ? s.marks : s.items, usual = USUAL[s.kind];
+  if (!things?.length || !usual || at == null) return null;
+  const clean = w => String(w).toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''), end = until ?? tl?.endAt ?? at + 4;
+  const said = (tl?.captions || []).flatMap(c => c.words.map((w, i) => ({ w: clean(w), at: c.at + i * c.step }))).filter(x => x.at >= at - 0.05 && x.at < end);
+  let from = 0;
+  const heard = things.map(x => {
+    const figures = [x.y, x.n].filter(v => v != null).map(clean), words = String([x.t, x.label].filter(Boolean).join(' ')).split(/\s+/).map(clean).filter(w => w.length > 3);
+    const find = ok => { const i = said.findIndex((q, k) => k >= from && ok(q.w)); return i < 0 ? null : i; };
+    const i = find(w => figures.includes(w)) ?? find(w => words.some(v => w.length > 3 && (w.startsWith(v.slice(0, 6)) || v.startsWith(w.slice(0, 6)))));
+    if (i == null) return null;
+    from = i + 1; return said[i].at - at - 0.1;
+  });
+  const n = things.length, last = Math.max(FIRST_IN, end - at - READ_LAST), out = [];
+  things.forEach((_, i) => {
+    let b = heard[i] ?? usual(i, n);
+    if (!i) b = Math.min(b, FIRST_IN);
+    else b = Math.max(b, out[i - 1] + BETWEEN);
+    // Room for those still to come.
+    out.push(+Math.max(0, i ? Math.max(Math.min(b, last - (n - 1 - i) * BETWEEN), out[i - 1] + 0.15) : b).toFixed(2));
+  });
+  return out;
+}

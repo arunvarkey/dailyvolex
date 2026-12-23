@@ -66,6 +66,7 @@ import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiv
 import { groupOf } from './lib/timing.mjs';
 import { endingOf } from './caption.mjs';
 import { betterOf, measure, against, lastOut, reelOut } from './lib/better.mjs';
+import { sceneBeats } from './lib/scenes.mjs';
 import { toldAlready } from './lib/select.mjs';
 import { wholeOf, whyChoppy } from './lib/ours.mjs';
 import { reportFor } from './reports.mjs';
@@ -753,6 +754,12 @@ async function coverFor(chrome, port, { story, five = false, desk, pics }) {
    picture is on. On 2026-12-22 seven Reels were made again for one picture
    each, and twenty minutes of each was the voice saying the same words.
    null when there is none, or its words or its voice are not these. */
+/* A drawing with the time each thing in it comes in, as it is said (lib/scenes.mjs, sceneBeats). */
+const beating = (tl, scene, pic) => {
+  const k = (tl.cuts || []).findIndex(c => c.pic === pic); if (k < 0) return scene;
+  const beats = sceneBeats(tl, scene, tl.cuts[k].at, tl.cuts[k + 1]?.at ?? tl.endAt);
+  return beats ? { ...scene, beats } : scene;
+};
 export const VOICE_FILE = 'moving-voice.json';
 export function sameVoice(kept, { told, voice, variant = null }) {
   return !!kept && kept.voice === voice && kept.pace === PACE && kept.cut === CUT && JSON.stringify(kept.told) === JSON.stringify(told) && (!variant || kept.variant === variant)
@@ -832,7 +839,7 @@ async function makeAll(jobs, outDir) {
         const desk = r.edition.kind === 'breaking' ? 'BREAKING NEWS' : r.story.category || r.section.label;
         look = nextLook(look);
         const ours = r.story.scenes || [];
-        const s = specOf(r.view, { desk, open: r.story.openWith ? r.pics.findIndex(p => String(p.url || '').includes(r.story.openWith)) : null, photo: web[0], photos: [...web, ...ours.map(() => null)], scenes: [...web.map(() => null), ...ours], files: r.pics.map(p => !!p.file),
+        const s = specOf(r.view, { desk, open: r.story.openWith ? r.pics.findIndex(p => String(p.url || '').includes(r.story.openWith)) : null, photo: web[0], photos: [...web, ...ours.map(() => null)], scenes: [...web.map(() => null), ...ours.map((sc, i) => beating(tl, sc, r.pics.length + i))], files: r.pics.map(p => !!p.file),
           straps: r.pics.map(p => p.who || (p.file && p.role ? { name: p.name, role: p.role } : null)), timeline: tl, look,
           clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by, fps: p.fps || 30, own: !!p.own } : null)),
           where: r.pics.find(p => p.place)?.name || r.pics.where || null, ask: endingOf(r.story) });

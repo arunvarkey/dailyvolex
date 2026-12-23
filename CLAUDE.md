@@ -139,6 +139,10 @@ The rules below win over them, and nothing is ever made up.
   day. (Six a day at India's hours lasted a day and a half: it put Tuesday's news
   in Friday's.) So the reading comes first and fast: a story read and passed the
   hour it breaks is worth more than one made perfect by the evening.
+- **Post now, Schedule, Delete** on every post in the app (the same day). A delete
+  carries its reason: `feedback.mjs --waiting` prints it. Answer each one with what
+  was changed so it does not happen again — a rule and a test, not only that post —
+  and look at the count: the commonest reason is the next thing to put right.
 - **Two or three Reels at 7 pm India every day** (1:30 pm UK; the same day): passed
   and sent to the owner by 5 pm India, so there is time to tap **Post at 7 pm India**.
 - Two newsrooms at least. Everything is read before the owner is offered it.

@@ -292,7 +292,7 @@ export const LEAD = 0.25, GAP = 0.35, TAIL = 0.6, END_SECONDS = 2.4, VOICE_AT = 
 export const OPENER = 'Breaking news.';
 export const SIGN_OFF = 'Follow us for more.';   // shorter since 2026-12-22: three seconds of goodbye is three seconds people leave in; and with no name in it a model says oddly — the name is on the screen
 export const HOOK_AT = 0.35, HOOK_REST = 0.2, HOOK_PAUSE = 0.55, HOOK_LIFT = 0.35;             // a Reel with a hook speaks at once — after the opening hit, not under it
-export const FORM = 13;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. Another form is made again
+export const FORM = 14;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. 14: figures true from the first, drawings on the words, the line that fills, a last page that says what happened. Another form is made again
 /* No line in a rush: a voice left to itself said one line of a Reel at 150 words a minute and the next at 210, and
    the last, where the story lands, at 200. How much a line is slowed, 1 for as it is. Counted as it is said:
    "1963" is two words. Pure. */
@@ -686,7 +686,8 @@ export function stale(edition, { held = [], posted = [], voice = null, sound = n
         || (cut && p.motion.voice === voice && (p.motion.cut || 1) < cut)
         || (sound && p.motion.voice && !String(p.motion.music || '').startsWith(sound))
         // (One made before hooks, whose story has none written, stands as it is.)
-        || (form && p.motion.voice && (p.motion.form || 1) !== form && !(p.motion.form === 9 && !story.hook))
+        // One looked at and passed is not made again for a new form alone: it is ready, and its news is getting older (2026-12-23).
+        || (form && !p.checked && p.motion.voice && (p.motion.form || 1) !== form && !(p.motion.form === 9 && !story.hook))
         || (badlySaid(p.motion) && (p.motion.tries || 1) < HEARD_TRIES)
         || (p.motion.narration != null && JSON.stringify(p.motion.scenes || []) !== JSON.stringify(story.scenes || []))
         // Somebody in a picture named since: shown only as they are spoken of.
