@@ -5171,10 +5171,14 @@
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “El Nino will be at its strongest in January, says the UN’s weather agency”. The card carries the photograph published with the report.",
           "theirHeadline": "UN says ‘exceptional’ El Nino will peak in January, then remain strong",
           "ownHeadline": true,
-          "revised": 14,
+          "revised": 17,
           "picturePages": [
             "now:https://www.downtoearth.org.in/climate-change/exceptional-el-ni%C3%B1o-to-peak-in-january-impacts-to-persist-well-into-2027-wmo",
-            "now:https://www.aljazeera.com/news/2026/12/23/un-says-exceptional-el-nino-will-peak-in-january-then-remain-strong"
+            "now:https://www.aljazeera.com/news/2026/12/23/un-says-exceptional-el-nino-will-peak-in-january-then-remain-strong",
+            "now:https://www.yahoo.com/news/weather-news/articles/record-el-nino-unleashes-deadly-213201421.html",
+            "now:https://gulfnews.com/world/americas/el-nino-floods-submerge-paraguay-village-displace-thousands-1.500788900",
+            "now:https://www.clickondetroit.com/news/2026/12/19/ecuador-searches-for-the-missing-after-heavy-rains-turbocharged-by-el-nino-unleash-deadly-flooding/",
+            "now:https://euronews.com/2026/12/22/residents-of-ecuador-town-buried-by-mudslide-after-el-nino-rains-say-aid-is-insufficient"
           ],
           "looked": [
             {
@@ -5197,6 +5201,20 @@
                 "https://upstox.com/news/business-news/economy/2027-weather-pivot-el-nino-to-peak-in-january-2027-potential-la-nina-raises-hopes-for-stronger-monsoon/article-205536/",
                 "https://www.downtoearth.org.in/climate-change/exceptional-el-ni%C3%B1o-to-peak-in-january-impacts-to-persist-well-into-2027-wmo"
               ]
+            },
+            {
+              "say": "It is the strongest El Nino since records began in 1950.",
+              "from": [
+                "https://wmo.int/media/press-release/record-breaking-el-nino-set-continue-until-least-march-2027",
+                "https://abc7news.com/story/el-nino-reaches-record-strength-will-continue-bring-impacts-2027-report/20114334/"
+              ]
+            },
+            {
+              "say": "In Paraguay its floods have driven more than 32,000 families from their homes, officials say.",
+              "from": [
+                "https://www.yahoo.com/news/weather-news/articles/record-el-nino-unleashes-deadly-213201421.html",
+                "https://gulfnews.com/world/americas/el-nino-floods-submerge-paraguay-village-displace-thousands-1.500788900"
+              ]
             }
           ],
           "ours": "El Nino, the warming of the Pacific that upsets weather around the world, will be at its strongest in January, the UN's weather agency says.",
@@ -5204,9 +5222,9 @@
           "hook": "Why could 2027 be even hotter than this year?",
           "told": [
             "Because El Nino, a warming of the Pacific Ocean that upsets weather across the world, will be at its strongest in January, the UN's weather agency says.",
-            "It calls this one exceptional, and warns that the storms and floods it brings will go on after that, with 2026 already among the hottest years on record.",
+            "This one is already the strongest since records began in 1950, and in Paraguay its floods have driven more than 32,000 families from their homes, officials say.",
             "In India, much of the country is forecast to be warmer than normal in the coming months, with an early summer.",
-            "But it is also expected to fade by the middle of 2027, and that could help the monsoon that farmers depend on."
+            "But it is expected to fade by the middle of 2027, and that could help the monsoon that farmers depend on."
           ],
           "whole": {
             "news": "Because El Nino, a warming of the Pacific Ocean that upsets weather across the world, will be at its strongest in January, the UN's weather agency says.",
@@ -5215,16 +5233,16 @@
           "scenes": [
             {
               "say": 2,
-              "word": "2026",
+              "word": "1950",
               "kind": "years",
               "items": [
                 {
-                  "y": "2026",
-                  "t": "Among the hottest years"
+                  "y": "1950",
+                  "t": "Records begin"
                 },
                 {
-                  "y": "2027",
-                  "t": "Could be hotter still"
+                  "y": "2026",
+                  "t": "The strongest El Nino since"
                 }
               ]
             },
@@ -5243,9 +5261,17 @@
                   "icon": "sun"
                 }
               ]
+            },
+            {
+              "say": 4,
+              "word": "2027",
+              "kind": "number",
+              "big": "Mid-2027",
+              "small": "when it is expected to fade",
+              "icon": "calendar"
             }
           ],
-          "toldAt": "2026-12-23T22:24:31.874Z",
+          "toldAt": "2026-12-23T22:49:54.847Z",
           "moving": {
             "at": "2026-12-23T22:48:05.510Z",
             "made": "world-11-moving"
@@ -8718,5 +8744,5 @@
     "41 of 52 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T06:33:29.557Z",
-  "revisedAt": "2026-12-23T22:48:05.510Z"
+  "revisedAt": "2026-12-23T22:49:54.847Z"
 }
