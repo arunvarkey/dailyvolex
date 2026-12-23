@@ -6190,7 +6190,9 @@
             "https://khaama.com/us-confirms-death-of-former-afghanistan-aviation-chief-mahmood-shah-habibi",
             "https://www.fbi.gov/wanted/kidnap/mahmood-shah-habibi",
             "https://www.thestar.com.my/news/world/2025/08/10/how-a-cia-hit-on-al-qaeda-ensnared-a-us-citizen-in-afghanistan",
-            "https://inquisitr.com/mahmood-habibi-death-confirmed-taliban"
+            "https://inquisitr.com/mahmood-habibi-death-confirmed-taliban",
+            "https://aol.com/fears-us-citizen-held-taliban-130649776.html",
+            "https://www.yahoo.com/news/articles/opinion-cia-must-pull-weight-130000132.html"
           ],
           "looked": [
             {
@@ -6233,6 +6235,22 @@
                   "label": "Afghanistan"
                 }
               ]
+            },
+            {
+              "say": 3,
+              "word": "denied",
+              "kind": "list",
+              "title": "Who held him? Two answers",
+              "items": [
+                {
+                  "label": "Taliban say: it was not us",
+                  "icon": "ban"
+                },
+                {
+                  "label": "US says: it was the Taliban",
+                  "icon": "flag"
+                }
+              ]
             }
           ],
           "photoPassed": [
@@ -6240,7 +6258,8 @@
             "https://i.abcnewsfe.com/a/d14c5e02-0c3d-4a79-bc7f-b4fefc222a23/wirestory_2200dab0cfb082321edf04b3e4c893b6_16x9.jpg?w=1200",
             "https://static.internazionale.it/assets/img/home-summary-img-substitute.png",
             "https://cdn.sanity.io/images/83r2m4ky/production/5c378361c83a1f89b7f1eacf1aaf864e21829e14-1800x1200.jpg?w=1200&fit=max&fm=jpg&q=65",
-            "https://www.sowetan.co.za/resizer/v2/JBPVDVUZ35HVTJNXQKK2LHHEBI.JPG?smart=true&auth=892c5f964dccca2833215f8f0f6be72453ca85710584647698a044deaadc612e&width=1200&height=630"
+            "https://www.sowetan.co.za/resizer/v2/JBPVDVUZ35HVTJNXQKK2LHHEBI.JPG?smart=true&auth=892c5f964dccca2833215f8f0f6be72453ca85710584647698a044deaadc612e&width=1200&height=630",
+            "https://media.cnn.com/api/v1/images/stellar/prod/2026-12-23t154408z-1267377800-rc2kdpakyxak-rtrmadp-3-usa-afghanistan-habibi.JPG?c=16x9&q=w_800,c_fill"
           ],
           "photoPassedLooks": [
             "6060646464506430",
@@ -6252,12 +6271,40 @@
             "c078789332517858",
             "92fc3cb130b0f9b8",
             "91911938f9b89731",
-            "30347a6454dd73b2"
+            "30347a6454dd73b2",
+            "9d8d8fcedf1e9e0f",
+            "1e0e6f07191d1d0f"
           ],
           "moving": {
             "at": "2026-12-23T17:57:38.274Z",
             "made": "world-8-moving"
-          }
+          },
+          "openWith": "2024/09/Habibi.jpg",
+          "pictureWho": [
+            {
+              "match": "2025/08/10/3459795",
+              "name": "Ahmad and Mahmood Habibi",
+              "role": "brothers, in Canada in 2014",
+              "at": 0.5
+            }
+          ],
+          "pictureAt": [
+            {
+              "match": "2025/08/10/3459795",
+              "say": 4,
+              "word": "family"
+            }
+          ],
+          "pictureHold": [
+            {
+              "match": "2024/09/Habibi.jpg",
+              "at": 0.6
+            },
+            {
+              "match": "0cc33570-97e4-4694",
+              "at": 0.62
+            }
+          ]
         },
         {
           "headline": "Trump to sign first farm bill since 2018 at Mar-a-Lago",
