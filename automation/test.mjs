@@ -11035,6 +11035,10 @@ ok('and the word above the headline follows the desk',
     ok('a date written as one word in an address is read: a missile of April is not December\'s news', await (async () => {
       const { fileByAddress } = await import('./lib/newspics.mjs'), on = '2026-12-23T12:00:00Z';
       return fileByAddress('https://cdn3.wionews.com/prod/wion/images/2026/20260409/image-1775727531651.jpg', on) && !fileByAddress('https://cdn3.wionews.com/prod/wion/images/2026/20261223/image-1.jpg', on); })());
+    ok('a Reel that has gone out is not counted as ready to post, and nothing more is owed on it', await (async () => {
+      const { owed } = await import('./lib/feedback.mjs'), v = id => ({ id, kind: 'video', checked: true, motion: {} });
+      const e = { id: 'E', kind: 'daily', sections: [{ id: 'india', stories: [], posts: [v('india-1-moving'), v('india-2-moving')] }] };
+      return /India 2,/.test(owed([e]).join()) && /India 1,/.test(owed([e], { posted: [{ edition: 'E', post: 'india-1-moving' }] }).join()); })());
     ok('a website\'s own mark on a plain ground is no picture, by how flat it is and by its address; a pale sky with a jet in it is', await (async () => {
       const AI = await import('./lib/articleimage.mjs'), n = 160 * 120, mark = new Uint8Array(n).fill(40), sky = new Uint8Array(n);
       for (let i = 0; i < n; i++) { if (i % 160 > 70 && i % 160 < 84 && i > 7000 && i < 12000) mark[i] = 255; sky[i] = i % 160 > 40 && i % 160 < 90 && i > 6000 && i < 11000 ? 90 : 205 + Math.round(i / n * 24); }

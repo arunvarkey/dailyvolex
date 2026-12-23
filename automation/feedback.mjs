@@ -41,7 +41,7 @@ async function main() {
     const shown = [today?.regular, ...(today?.breaking || [])].filter(b => b?.dir && (b === today.regular || Date.now() - Date.parse(b.builtAt) < 6 * 3600000));
     const five = owedBetter();
     if (five) console.log(`owed — ${five}`);
-    for (const l of owed(await Promise.all(shown.map(b => read(`${b.dir}/edition.json`))))) console.log(`owed — ${l}`);
+    for (const l of owed(await Promise.all(shown.map(b => read(`${b.dir}/edition.json`))), { posted: (await read('data/ledger.json'))?.posted || [] })) console.log(`owed — ${l}`);
     // Two or three Reels at seven in India, every day.
     const eds = (await Promise.all([today?.regular, ...(today?.earlier || []).slice(0, 2), ...(today?.breaking || [])].filter(b => b?.dir).map(b => read(`${b.dir}/edition.json`)))).filter(Boolean);
     const ledger = (await read('data/ledger.json'))?.posted || [], line = lineUp({ held: (await read('data/held.json'))?.held || [], ledger, editions: eds });
