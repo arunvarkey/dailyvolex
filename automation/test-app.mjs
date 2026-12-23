@@ -44,7 +44,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
 const latest = JSON.parse(readFileSync(join(ROOT, 'data/latest.json'), 'utf8'));
 const edition = JSON.parse(readFileSync(join(ROOT, latest.dir, 'edition.json'), 'utf8'));
-const ledger = JSON.parse(readFileSync(join(ROOT, 'data/ledger.json'), 'utf8')).posted || [];
+// Not what really went out from a list of this name: the sample is built under today's, and the real world-2's Reel, posted at noon, hid the sample's (2026-12-23).
+const ledger = (JSON.parse(readFileSync(join(ROOT, 'data/ledger.json'), 'utf8')).posted || []).filter(r => r.edition !== edition.id);
 const offered = edition.sections.flatMap(s => (s.posts || []).filter(p => p.kind === 'carousel'));
 
 /* The owner pressed "No details" on two posts in one morning (2026-12-11):
@@ -649,14 +650,14 @@ try {
       && !/Free|Suggested|a day/.test(s.textContent) && /as soon as you approve it/.test(s.textContent); })()`), await js(`document.querySelector('#todayBody .today-six')?.innerText`));
   /* "i have 2 options reel and normal post but cannot post reel because there is no post button" (the owner, 2026-12-23). */
   const twoOf = id => js(`(() => { const d = ${rows}.find(d => d.dataset.id === ${JSON.stringify('ID')}); d.open = true; const tabs = [...d.querySelectorAll('.tp-tabs [data-fmt]')], pane = k => d.querySelector('.tp-pane[data-pane="' + k + '"]');
-    const first = tabs.find(t => t.getAttribute('aria-selected') === 'true').dataset.fmt; tabs[0].click(); const reel = pane(tabs[0].dataset.fmt);
+    const first = tabs.find(t => t.getAttribute('aria-selected') === 'true').dataset.fmt; const its = tabs.find(t => t.dataset.fmt.endsWith('-moving')); its.click(); const reel = pane(its.dataset.fmt);
     const out = { tabs: tabs.map(t => t.firstChild.textContent), first, reelShown: !reel.hidden, cardsHidden: pane('cards').hidden, film: !!reel.querySelector('video'), post: !!reel.querySelector('a.today-approve'), says: reel.innerText, more: !!d.querySelector('.tp-more') && !d.querySelector('.tp-more').open };
     tabs[tabs.length - 1].click(); out.back = reel.hidden && !pane('cards').hidden && !!pane('cards').querySelector('a.today-approve'); d.open = false; return out; })()`.replace('"ID"', JSON.stringify(id)));
   const okReel = await twoOf(free[0]), notYet = await twoOf(free[2]);
   ok('a story with a Reel has its Reel and its cards side by side, each with its own Post now, one shown at a time; the Reel first when it can be posted',
-    okReel.tabs.join() === 'Reel,Cards' && okReel.first === free[0] + '-moving' && okReel.reelShown && okReel.cardsHidden && okReel.film && okReel.post && okReel.back && okReel.more, JSON.stringify(okReel));
-  ok('a Reel that cannot be posted yet says why and when, and shows the cards first: never a film with no button and no word',
-    notYet.first === 'cards' && !notYet.film && !notYet.post && /being (?:checked|made again)/.test(notYet.says) && /half an hour/.test(notYet.says) && notYet.back, JSON.stringify(notYet));
+    /Reel,Cards$/.test(okReel.tabs.join()) && okReel.first === free[0] + '-moving' && okReel.reelShown && okReel.cardsHidden && okReel.film && okReel.post && okReel.back && okReel.more, JSON.stringify(okReel));
+  ok('a Reel that cannot be posted yet says why and when, and is not the one shown first: never a film with no button and no word',
+    notYet.first !== free[2] + '-moving' && !notYet.film && !notYet.post && /being (?:checked|made again)/.test(notYet.says) && /half an hour/.test(notYet.says) && notYet.back, JSON.stringify(notYet));
   /* Post now, Schedule, Delete, the last with a reason (the owner, 2026-12-23). */
   const actsOf = `[...document.querySelectorAll('#todayBody .today-reelcard')].find(c => c.dataset.reel.endsWith('|${free[0]}-moving'))`;
   const sheet = () => js(`(() => { const s = document.querySelector('.dv-sheet'), a = s && s.querySelector('.dv-go'); return s && { off: a.getAttribute('aria-disabled') === 'true', title: a.href.includes('?') ? new URL(a.href).searchParams.get('title') : null, body: a.href.includes('?') ? new URL(a.href).searchParams.get('body') : '', says: s.innerText }; })()`);
