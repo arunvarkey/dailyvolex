@@ -3230,7 +3230,7 @@
         },
         {
           "headline": "Parliament passes Bill to extend protection to unauthorised colonies in Delhi",
-          "display": "Parliament passes Bill to extend protection to unauthorised colonies in Delhi",
+          "display": "Delhi’s slums and unauthorised colonies get protection until 2030",
           "original": "Parliament passes Bill to extend protection to unauthorised colonies in Delhi",
           "truncated": false,
           "lostAttribution": false,
@@ -3331,21 +3331,30 @@
           "tier": "significant",
           "score": 12.1,
           "addedAt": "2026-12-23T16:05:25.636Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-21.jpg",
-            "credit": "Photo: The Hindu",
-            "license": "publisher",
-            "pageUrl": "https://www.thehindu.com/news/cities/Delhi/parliament-passes-bill-to-extend-protection-to-unauthorised-colonies-in-delhi/article71849281.ece",
-            "query": "(the feed)",
-            "url": "https://th-i.thgim.com/public/incoming/r4qfcx/article71849881.ece/alternates/LANDSCAPE_1200/20261223352L.jpg",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Parliament passes Bill to extend protection to unauthorised colonies in Delhi”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Delhi’s slums and unauthorised colonies get protection until 2030”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.thehindu.com/news/cities/Delhi/parliament-passes-bill-to-extend-protection-to-unauthorised-colonies-in-delhi/article71849281.ece",
+            "https://th-i.thgim.com/public/incoming/r4qfcx/article71849881.ece/alternates/LANDSCAPE_1200/20261223352L.jpg"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 6,
+          "looked": [
+            {
+              "say": "The Bill protects Delhi's slums and unauthorised colonies from demolition until 31 December 2030.",
+              "from": [
+                "https://www.aninews.in/news/national/politics/parliament-passes-bill-extending-protection-from-punitive-action-for-delhi-slums-unauthorised-structures-till-203020261223183235/",
+                "https://www.thehawk.in/news/india/parliament-clears-bill-extending-protection-for-specified-unauthorised-developments-in-delhi-until-2030"
+              ]
+            }
+          ],
+          "ours": "Parliament has passed a Bill that protects Delhi's slums, hawkers and unauthorised colonies from demolition for four more years, to the end of 2030.",
+          "theirHeadline": "Parliament passes Bill to extend protection to unauthorised colonies in Delhi",
+          "ownHeadline": true
         },
         {
           "headline": "Assam CM Sarma attributes rising kidney ailments to ‘fertilizer jihad’",
@@ -3478,11 +3487,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Assam CM Sarma attributes rising kidney ailments to ‘fertilizer jihad’”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Assam CM Sarma attributes rising kidney ailments to ‘fertilizer jihad’”. The card carries the photograph published with the report.",
+          "withdrawn": "a politician's unproved accusation against a community"
         },
         {
           "headline": "2028 The Target Now For India's First Manned Spaceflight Aboard Gaganyaan",
-          "display": "2028 The Target Now For India's First Manned Spaceflight Aboard Gaganyaan",
+          "display": "India’s first astronaut flight, Gaganyaan, is now planned for 2028",
           "original": "2028 The Target Now For India's First Manned Spaceflight Aboard Gaganyaan",
           "truncated": false,
           "lostAttribution": false,
@@ -3573,21 +3583,101 @@
           "tier": "notable",
           "score": 8.8,
           "addedAt": "2026-12-23T16:05:25.636Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-23.jpg",
-            "credit": "Photo: NDTV",
-            "license": "publisher",
-            "pageUrl": "https://www.ndtv.com/india-news/isro-aims-to-launch-indian-astronaut-from-sriharikota-by-2028-gaganyan-12504836#publisher=newsstand",
-            "query": "(the feed)",
-            "url": "https://c.ndtvimg.com/2025-10/7v3n68vc_gaganyaan_625x300_23_October_25.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “2028 The Target Now For India's First Manned Spaceflight Aboard Gaganyaan”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India’s first astronaut flight, Gaganyaan, is now planned for 2028”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.ndtv.com/india-news/isro-aims-to-launch-indian-astronaut-from-sriharikota-by-2028-gaganyan-12504836#publisher=newsstand",
+            "https://c.ndtvimg.com/2025-10/7v3n68vc_gaganyaan_625x300_23_October_25.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 11,
+          "ours": "India now plans to send its first astronauts up on its own spacecraft, Gaganyaan, in 2028, after a test flight with a robot early in 2027.",
+          "looked": [
+            {
+              "say": "The flight was announced in 2018 and first planned for 2022.",
+              "from": [
+                "https://www.space.com/space-exploration/human-spaceflight/india-delays-1st-gaganyaan-astronaut-launch-to-2027",
+                "https://www.theregister.com/2024/08/23/india_space_timeline/"
+              ]
+            },
+            {
+              "say": "The first flight, without a crew, is planned for the first quarter of 2027, and two more flights without a crew will follow it before astronauts go.",
+              "from": [
+                "https://indiantelevision.com/satellites/india-targets-2028-for-gaganyaan-as-first-uncrewed-flight-nears/",
+                "https://www.nationpress.com/business/gaganyaan-crewed-flight-set-for-2028"
+              ]
+            },
+            {
+              "say": "The astronauts have finished two of the three terms of their training in India.",
+              "from": [
+                "https://www.thehansindia.com/business/indias-1st-human-space-mission-gaganyaan-scheduled-for-2028-dr-jitendra-singh-1154891",
+                "https://www.nationpress.com/business/gaganyaan-crewed-flight-set-for-2028"
+              ]
+            },
+            {
+              "say": "Tests have dropped the crew module from the air to see that its parachutes open.",
+              "from": [
+                "https://indiantelevision.com/satellites/india-targets-2028-for-gaganyaan-as-first-uncrewed-flight-nears/",
+                "https://www.nationpress.com/business/gaganyaan-crewed-flight-set-for-2028"
+              ]
+            }
+          ],
+          "theirHeadline": "2028 The Target Now For India's First Manned Spaceflight Aboard Gaganyaan",
+          "ownHeadline": true,
+          "picturePages": [
+            "now:https://www.ndtv.com/india-news/isro-aims-to-launch-indian-astronaut-from-sriharikota-by-2028-gaganyan-12504836",
+            "https://indiantelevision.com/satellites/india-targets-2028-for-gaganyaan-as-first-uncrewed-flight-nears/",
+            "https://www.thehansindia.com/business/indias-1st-human-space-mission-gaganyaan-scheduled-for-2028-dr-jitendra-singh-1154891",
+            "https://www.space.com/space-exploration/human-spaceflight/india-delays-1st-gaganyaan-astronaut-launch-to-2027",
+            "https://telanganatoday.com/gaganyaan-mission-pushed-to-first-quarter-of-2027",
+            "https://www.businesstoday.in/science/story/when-will-indians-fly-to-space-isros-gaganyaan-mission-may-face-another-launch-delay-568958-2026-11-23"
+          ],
+          "coverLine": "India's own astronaut flight: 2028",
+          "hook": "When will India send its own astronauts into space?",
+          "ask": "Would you go if they asked you?",
+          "told": [
+            "In 2028, the Lok Sabha has now been told, which is six years later than the date first planned when the flight, Gaganyaan, was announced in 2018.",
+            "Before that, early in 2027, it will fly with no people at all, only a robot called Vyommitra, and two more flights without a crew will follow.",
+            "All this takes time because lives depend on it, so there have been more than 8,000 tests, and the crew's capsule has been dropped from the air to test its parachutes.",
+            "But the astronauts themselves are getting close, with two of their three terms of training in India finished."
+          ],
+          "whole": {
+            "news": "In 2028, the Lok Sabha has now been told, which is six years later than the date first planned when the flight, Gaganyaan, was announced in 2018.",
+            "matters": "All this takes time because lives depend on it, so there have been more than 8,000 tests, and the crew's capsule has been dropped from the air to test its parachutes."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "six",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "2018",
+                  "t": "Gaganyaan is announced"
+                },
+                {
+                  "y": "2022",
+                  "t": "The first date planned"
+                },
+                {
+                  "y": "2028",
+                  "t": "The date now"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "8,000",
+              "kind": "number",
+              "big": "8,000+",
+              "small": "tests so far",
+              "icon": "rocket"
+            }
+          ]
         }
       ],
       "posts": [
@@ -4128,7 +4218,7 @@
         {
           "kind": "carousel",
           "id": "india-20",
-          "story": "Parliament passes Bill to extend protection to unauthorised colonies in Delhi",
+          "story": "Delhi’s slums and unauthorised colonies get protection until 2030",
           "files": [
             "data/editions/2026-12-23-evening/india/20/slide-1.jpg",
             "data/editions/2026-12-23-evening/india/20/slide-2.jpg",
@@ -4138,7 +4228,7 @@
           ],
           "cover": "data/editions/2026-12-23-evening/india/20/slide-1.jpg",
           "small": "data/editions/2026-12-23-evening/india/20/small.jpg",
-          "drawn": "2026-12-23T16:05:44.483Z",
+          "drawn": "2026-12-23T16:12:23.866Z",
           "alts": "data/editions/2026-12-23-evening/india/20/alt.json",
           "caption": "data/editions/2026-12-23-evening/caption-india-20.txt",
           "commentOn": "",
@@ -4147,28 +4237,8 @@
         },
         {
           "kind": "carousel",
-          "id": "india-21",
-          "story": "Assam CM Sarma attributes rising kidney ailments to ‘fertilizer jihad’",
-          "files": [
-            "data/editions/2026-12-23-evening/india/21/slide-1.jpg",
-            "data/editions/2026-12-23-evening/india/21/slide-2.jpg",
-            "data/editions/2026-12-23-evening/india/21/slide-3.jpg",
-            "data/editions/2026-12-23-evening/india/21/slide-4.jpg",
-            "data/editions/2026-12-23-evening/india/21/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-23-evening/india/21/slide-1.jpg",
-          "small": "data/editions/2026-12-23-evening/india/21/small.jpg",
-          "drawn": "2026-12-23T16:05:50.140Z",
-          "alts": "data/editions/2026-12-23-evening/india/21/alt.json",
-          "caption": "data/editions/2026-12-23-evening/caption-india-21.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-22",
-          "story": "2028 The Target Now For India's First Manned Spaceflight Aboard Gaganyaan",
+          "story": "India’s first astronaut flight, Gaganyaan, is now planned for 2028",
           "files": [
             "data/editions/2026-12-23-evening/india/22/slide-1.jpg",
             "data/editions/2026-12-23-evening/india/22/slide-2.jpg",
@@ -4176,7 +4246,7 @@
           ],
           "cover": "data/editions/2026-12-23-evening/india/22/slide-1.jpg",
           "small": "data/editions/2026-12-23-evening/india/22/small.jpg",
-          "drawn": "2026-12-23T16:05:53.376Z",
+          "drawn": "2026-12-23T16:11:39.093Z",
           "alts": "data/editions/2026-12-23-evening/india/22/alt.json",
           "caption": "data/editions/2026-12-23-evening/caption-india-22.txt",
           "commentOn": "",
@@ -5699,7 +5769,7 @@
         },
         {
           "headline": "US confirms death of missing Afghan-born American by DNA testing, family says",
-          "display": "US confirms death of missing Afghan-born American by DNA testing, family says",
+          "display": "Mahmood Habibi, the American missing in Kabul since 2022, is confirmed dead",
           "original": "US confirms death of missing Afghan-born American by DNA testing, family says",
           "truncated": false,
           "lostAttribution": false,
@@ -5781,7 +5851,9 @@
           "summary": "The Taliban government denied detaining Habibi or knowing his whereabouts.",
           "summaryFrom": "article",
           "details": [
-            "The Taliban government denied detaining Habibi or knowing his whereabouts."
+            "The Taliban government denied detaining Habibi or knowing his whereabouts.",
+            "He once ran civil aviation in Afghanistan, and was working for a telecoms company when he was taken from his car near his home in Kabul in 2022.",
+            "The US says it was the Taliban who detained him."
           ],
           "readFrom": "The Straits Times",
           "more": [
@@ -5824,7 +5896,60 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US confirms death of missing Afghan-born American by DNA testing, family says”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Mahmood Habibi, the American missing in Kabul since 2022, is confirmed dead”.",
+          "theirHeadline": "US confirms death of missing Afghan-born American by DNA testing, family says",
+          "ownHeadline": true,
+          "revised": 8,
+          "picturePages": [
+            "now:https://www.wsls.com/news/politics/2026/12/23/us-confirms-the-death-of-a-missing-afghan-american-businessman-after-taliban-provides-dna-samples/",
+            "now:https://www.yahoo.com/news/us/articles/us-confirms-death-missing-afghan-151748824.html",
+            "now:https://khaama.com/us-confirms-death-of-former-afghanistan-aviation-chief-mahmood-shah-habibi",
+            "now:https://www.yahoo.com/news/us/articles/us-confirms-death-missing-afghan-110246302.html",
+            "now:https://wsau.com/2026/12/23/us-confirms-death-of-missing-afghan-born-american-by-dna-testing-family-says/"
+          ],
+          "looked": [
+            {
+              "say": "He once ran civil aviation in Afghanistan, and was working for a telecoms company when he was taken from his car near his home in Kabul in 2022.",
+              "from": [
+                "https://www.yahoo.com/news/us/articles/us-confirms-death-missing-afghan-110246302.html",
+                "https://khaama.com/us-confirms-death-of-former-afghanistan-aviation-chief-mahmood-shah-habibi"
+              ]
+            },
+            {
+              "say": "The US says it was the Taliban who detained him.",
+              "from": [
+                "https://www.wsls.com/news/politics/2026/12/23/us-confirms-the-death-of-a-missing-afghan-american-businessman-after-taliban-provides-dna-samples/",
+                "https://www.yahoo.com/news/us/articles/us-confirms-death-missing-afghan-110246302.html"
+              ]
+            }
+          ],
+          "ours": "Mahmood Habibi, an American born in Afghanistan who disappeared in Kabul in 2022, is dead, the US says after DNA tests.",
+          "coverLine": "Missing in Kabul for four years",
+          "hook": "For four years, nobody would say where he was.",
+          "told": [
+            "Now the US has confirmed that Mahmood Habibi, an American born in Afghanistan, is dead, from DNA samples that the Taliban handed over.",
+            "He had once run civil aviation in Afghanistan, and he was working for a telecoms company when he was taken from his car near his home in Kabul in 2022.",
+            "But the Taliban always denied holding him or knowing where he was, while the US says it was the Taliban who detained him.",
+            "How he died has not been said, and his family will not rest until his remains are handed over for an Islamic burial."
+          ],
+          "whole": {
+            "news": "Now the US has confirmed that Mahmood Habibi, an American born in Afghanistan, is dead, from DNA samples that the Taliban handed over.",
+            "matters": "But the Taliban always denied holding him or knowing where he was, while the US says it was the Taliban who detained him."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "Kabul",
+              "kind": "map",
+              "map": "world",
+              "marks": [
+                {
+                  "id": "af",
+                  "label": "Afghanistan"
+                }
+              ]
+            }
+          ]
         },
         {
           "headline": "Trump to sign first farm bill since 2018 at Mar-a-Lago",
@@ -5922,7 +6047,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump to sign first farm bill since 2018 at Mar-a-Lago”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump to sign first farm bill since 2018 at Mar-a-Lago”.",
+          "withdrawn": "the headline and the lines are of two different stories, and it is a preview"
         }
       ],
       "posts": [
@@ -7076,7 +7202,7 @@
         {
           "kind": "carousel",
           "id": "world-8",
-          "story": "US confirms death of missing Afghan-born American by DNA testing, family says",
+          "story": "Mahmood Habibi, the American missing in Kabul since 2022, is confirmed dead",
           "files": [
             "data/editions/2026-12-23-evening/world/8/slide-1.jpg",
             "data/editions/2026-12-23-evening/world/8/slide-2.jpg",
@@ -7086,27 +7212,9 @@
           ],
           "cover": "data/editions/2026-12-23-evening/world/8/slide-1.jpg",
           "small": "data/editions/2026-12-23-evening/world/8/small.jpg",
-          "drawn": "2026-12-23T16:06:00.119Z",
+          "drawn": "2026-12-23T16:12:53.746Z",
           "alts": "data/editions/2026-12-23-evening/world/8/alt.json",
           "caption": "data/editions/2026-12-23-evening/caption-world-8.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-9",
-          "story": "Trump to sign first farm bill since 2018 at Mar-a-Lago",
-          "files": [
-            "data/editions/2026-12-23-evening/world/9/slide-1.jpg",
-            "data/editions/2026-12-23-evening/world/9/slide-2.jpg",
-            "data/editions/2026-12-23-evening/world/9/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-23-evening/world/9/slide-1.jpg",
-          "small": "data/editions/2026-12-23-evening/world/9/small.jpg",
-          "drawn": "2026-12-23T16:06:03.198Z",
-          "alts": "data/editions/2026-12-23-evening/world/9/alt.json",
-          "caption": "data/editions/2026-12-23-evening/caption-world-9.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -9047,7 +9155,7 @@
         },
         {
           "headline": "Ollie Pope gets surprise England recall as team makes late change to Test squad",
-          "display": "Ollie Pope gets surprise England recall as team makes late change to Test squad",
+          "display": "England call up Ollie Pope again for the rest of the South Africa tour",
           "original": "Ollie Pope gets surprise England recall as team makes late change to Test squad",
           "truncated": false,
           "lostAttribution": false,
@@ -9125,7 +9233,6 @@
           "summaryFrom": "standfirst",
           "details": [
             "The former England vice-captain was due to fly home with the Lions before the management decided to keep him around",
-            "Ollie Pope has been added to England's Test squad for the remainder of the South Africa tour.",
             "The 28-year-old will be kept on as batting and wicketkeeping cover after a chaotic build-up to the series opener left the tourists stretched."
           ],
           "readFrom": "Cricbuzz",
@@ -9167,7 +9274,7 @@
           "score": 9.3,
           "addedAt": "2026-12-23T16:05:25.636Z",
           "photo": {
-            "path": "work/photos/sports/photo-sports-6.jpg",
+            "path": "work/photos/sports/own-2026-12-23-evening-sports-5.jpg",
             "credit": "Photo: ESPNcricinfo",
             "license": "publisher",
             "pageUrl": "https://www.cricinfo.com/ci/content/story/1568119.html?ex_cid=OTC-RSS",
@@ -9180,7 +9287,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Ollie Pope gets surprise England recall as team makes late change to Test squad”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “England call up Ollie Pope again for the rest of the South Africa tour”. The card carries the photograph published with the report.",
+          "ours": "Ollie Pope has been added to England's Test squad in South Africa as cover for the batters and the wicketkeeper, after illness and injury before the first Test.",
+          "revised": 4,
+          "theirHeadline": "Ollie Pope gets surprise England recall as team makes late change to Test squad",
+          "ownHeadline": true
         }
       ],
       "posts": [
@@ -9872,7 +9983,7 @@
         {
           "kind": "carousel",
           "id": "sports-5",
-          "story": "Ollie Pope gets surprise England recall as team makes late change to Test squad",
+          "story": "England call up Ollie Pope again for the rest of the South Africa tour",
           "files": [
             "data/editions/2026-12-23-evening/sports/5/slide-1.jpg",
             "data/editions/2026-12-23-evening/sports/5/slide-2.jpg",
@@ -9882,7 +9993,7 @@
           ],
           "cover": "data/editions/2026-12-23-evening/sports/5/slide-1.jpg",
           "small": "data/editions/2026-12-23-evening/sports/5/small.jpg",
-          "drawn": "2026-12-23T16:06:08.957Z",
+          "drawn": "2026-12-23T16:13:05.936Z",
           "alts": "data/editions/2026-12-23-evening/sports/5/alt.json",
           "caption": "data/editions/2026-12-23-evening/caption-sports-5.txt",
           "commentOn": "",
@@ -9897,27 +10008,27 @@
     "INDIA: \"Court orders Sabarimala cleaned up: waste, t…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Kerala HC flags overcrowding, waste accumulation and fake passes at Sabarimala”.",
     "INDIA: \"Bombay High Court warns Mumbai’s city corpor…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Take action, else we'll have to request Mundhe: HC pulls up BMC over garbage crisis”.",
     "INDIA: no photo — every candidate failed to download (not an image (binary/octet-stream))",
-    "INDIA: \"Assam CM Sarma attributes rising kidney ailm…\" — The headline says “fertilizer jihad” — a label, not a description. Every outlet carrying it uses wording like this.",
-    "INDIA: \"2028 The Target Now For India's First Manned…\" — The headline states this as fact; DD News reports it as somebody’s claim: “India’s First Human Space Mission Gaganyaan Scheduled for 2028: Jitendra Singh”.",
+    "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: \"India’s first astronaut flight, Gaganyaan, i…\" — The headline states this as fact; DD News reports it as somebody’s claim: “India’s First Human Space Mission Gaganyaan Scheduled for 2028: Jitendra Singh”.",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
     "INTERNATIONAL: no photo — every candidate failed to download (only 3 KB — furniture, not a photograph; HTTP 401)",
     "INTERNATIONAL: no photo — every candidate failed to download (only 5 KB — furniture, not a photograph; HTTP 401)",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
     "INTERNATIONAL: \"Finland shoots down a suspected drone that f…\" — The headline keeps this as somebody’s account; The Straits Times states it as fact: “Finland fighter jet shoots down drone in latest security scare”.",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
-    "INTERNATIONAL: \"US confirms death of missing Afghan-born Ame…\" — The headline keeps this as somebody’s account; AP News states it as fact: “US confirms the death of a missing Afghan American businessman after Taliban provides DNA samples”.",
-    "INTERNATIONAL: \"US confirms death of missing Afghan-born Ame…\" — Reuters and The Straits Times carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
+    "INTERNATIONAL: \"Mahmood Habibi, the American missing in Kabu…\" — The headline keeps this as somebody’s account; AP News states it as fact: “US confirms the death of a missing Afghan American businessman after Taliban provides DNA samples”.",
+    "INTERNATIONAL: \"Mahmood Habibi, the American missing in Kabu…\" — Reuters and The Straits Times carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
     "INTERNATIONAL: no photo — every candidate failed to download (only 10 KB — furniture, not a photograph)",
-    "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "BUSINESS: also carried by CNA — not counted as corroboration.",
     "SPORTS: also carried by The Hindu, The Tribune — not counted as corroboration.",
     "SPORTS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "SPORTS: no photo — no picture — the owner’s choice",
     "SPORTS: \"Minu Chithambaram is the first woman CEO of …\" — The headline keeps this as somebody’s account; Madhyamam states it as fact: “Kerala Cricket Association appoints Minu Chithambaram as first woman CEO”.",
     "SPORTS: the only picture any outlet offered is 494×296 — smaller than the card, so it will look soft.",
-    "16 of 23 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "13 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T16:05:25.636Z",
-  "revisedAt": "2026-12-23T16:03:46.694Z",
-  "checkedAt": "2026-12-23T15:03:25.057Z"
+  "revisedAt": "2026-12-23T16:12:59.237Z",
+  "checkedAt": "2026-12-23T16:05:25.636Z"
 }
