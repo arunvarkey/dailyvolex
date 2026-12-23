@@ -460,7 +460,7 @@
       "stories": [
         {
           "headline": "Delhi HC grants custody parole to Kuldeep Sengar for medical check-up",
-          "display": "Delhi HC grants custody parole to Kuldeep Sengar for medical check-up",
+          "display": "Kuldeep Sengar allowed out under police guard for tests at AIIMS",
           "original": "Unnao rape case | Delhi HC grants custody parole to Kuldeep Sengar for medical check-up",
           "truncated": false,
           "lostAttribution": false,
@@ -589,7 +589,7 @@
           "tier": "notable",
           "score": 11.8,
           "photo": {
-            "path": "work/photos/india/photo-india-2.jpg",
+            "path": "work/photos/india/own-2026-12-23-evening-india-1.jpg",
             "credit": "Photo: Deccan Herald",
             "license": "publisher",
             "pageUrl": "https://www.deccanherald.com/india/unnao-rape-case-delhi-hc-grants-custody-parole-to-kuldeep-sengar-for-medical-check-up-4265090",
@@ -602,11 +602,15 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Delhi HC grants custody parole to Kuldeep Sengar for medical check-up”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Kuldeep Sengar allowed out under police guard for tests at AIIMS”. The card carries the photograph published with the report.",
+          "theirHeadline": "Delhi HC grants custody parole to Kuldeep Sengar for medical check-up",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "The Delhi High Court has given Kuldeep Sengar, the convict in the Unnao rape case, custody parole so that doctors at AIIMS can examine him."
         },
         {
           "headline": "Sabarimala: Kerala High Court Flags Waste Pile-Up, Water Shortage & Fake Darshan Passes Amid Heavy Pilgrim Influx",
-          "display": "Sabarimala: Kerala High Court Flags Waste Pile-Up, Water Shortage & Fake Darshan Passes Amid Heavy Pilgrim Influx",
+          "display": "Court orders Sabarimala cleaned up: waste, too little water and fake passes",
           "original": "Sabarimala: Kerala High Court Flags Waste Pile-Up, Water Shortage & Fake Darshan Passes Amid Heavy Pilgrim Influx",
           "truncated": false,
           "lostAttribution": false,
@@ -723,7 +727,7 @@
           "tier": "notable",
           "score": 10.6,
           "photo": {
-            "path": "work/photos/india/photo-india-3.jpg",
+            "path": "work/photos/india/own-2026-12-23-evening-india-2.jpg",
             "credit": "Photo: The Hindu",
             "license": "publisher",
             "pageUrl": "https://www.thehindu.com/news/national/kerala/kerala-hc-flags-overcrowding-waste-accumulation-and-fake-passes-at-sabarimala/article71848488.ece",
@@ -736,7 +740,68 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sabarimala: Kerala High Court Flags Waste Pile-Up, Water Shortage & Fake Darshan Passes Amid Heavy Pilgrim Influx”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Court orders Sabarimala cleaned up: waste, too little water and fake passes”. The card carries the photograph published with the report.",
+          "ours": "The Kerala High Court has ordered urgent action at Sabarimala over piles of waste, a shortage of water and fake passes sold to pilgrims.",
+          "revised": 7,
+          "looked": [
+            {
+              "say": "The incinerators at Nilakkal and Sannidhanam had not worked for eight days, the court was told.",
+              "from": [
+                "https://www.barandbench.com/news/sabarimala-overcrowding-kerala-high-court-orders-action-on-fake-passes-waste-accumulation",
+                "https://www.livelaw.in/high-court/kerala-high-court/kerala-high-court-urgent-waste-clearance-at-nilakkal-and-sannidhanam-sabarimala-563840"
+              ]
+            },
+            {
+              "say": "Spot booking for Sabarimala stops from December 25.",
+              "from": [
+                "https://www.barandbench.com/news/sabarimala-overcrowding-kerala-high-court-orders-action-on-fake-passes-waste-accumulation",
+                "https://www.livelaw.in/high-court/kerala-high-court/kerala-high-court-urgent-waste-clearance-at-nilakkal-and-sannidhanam-sabarimala-563840"
+              ]
+            }
+          ],
+          "coverLine": "Waste, no water and fake passes at Sabarimala",
+          "hook": "Why are wild animals coming out among Sabarimala's pilgrims?",
+          "ask": "Have you been to Sabarimala this year?",
+          "told": [
+            "Because of the waste, which has piled up since the incinerators stopped about eight days ago, the Kerala High Court was told.",
+            "There is not enough water to run them, and far more pilgrims are coming than the place was built for.",
+            "Some of them have even been sold passes that turned out to be fake.",
+            "On Wednesday the judges ordered officials to clear the waste at once, and to find more water for the temple.",
+            "So before you set out, book online and check your pass, because spot booking stops on December 25."
+          ],
+          "whole": {
+            "news": "On Wednesday the judges ordered officials to clear the waste at once, and to find more water for the temple.",
+            "matters": "So before you set out, book online and check your pass, because spot booking stops on December 25."
+          },
+          "theirHeadline": "Sabarimala: Kerala High Court Flags Waste Pile-Up, Water Shortage & Fake Darshan Passes Amid Heavy Pilgrim Influx",
+          "ownHeadline": true,
+          "scenes": [
+            {
+              "say": 3,
+              "word": "passes",
+              "kind": "list",
+              "title": "What the court was told",
+              "items": [
+                {
+                  "icon": "flame",
+                  "label": "Incinerators stopped"
+                },
+                {
+                  "icon": "droplets",
+                  "label": "Too little water"
+                },
+                {
+                  "icon": "tickets",
+                  "label": "Fake passes sold"
+                }
+              ]
+            }
+          ],
+          "picturePages": [
+            "now:https://www.barandbench.com/news/sabarimala-overcrowding-kerala-high-court-orders-action-on-fake-passes-waste-accumulation",
+            "now:https://www.livelaw.in/high-court/kerala-high-court/kerala-high-court-urgent-waste-clearance-at-nilakkal-and-sannidhanam-sabarimala-563840",
+            "now:https://hindutone.com/news/sabarimala-high-court-fake-virtual-queue-passes-water-waste-december-23-2026/"
+          ]
         },
         {
           "headline": "Udhayanidhi Stalin expresses regret over double-entendre remark against CM Vijay, MLA Tharahai Cuthbert",
@@ -868,7 +933,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Udhayanidhi Stalin expresses regret over double-entendre remark against CM Vijay, MLA Tharahai Cuthbert”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Udhayanidhi Stalin expresses regret over double-entendre remark against CM Vijay, MLA Tharahai Cuthbert”. The card carries the photograph published with the report.",
+          "withdrawn": "a politician's remark and regret over it: party talk"
         },
         {
           "headline": "How can bar licenses be denied to 5-star hotels, asks Kerala CM Satheesan",
@@ -984,7 +1050,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “How can bar licenses be denied to 5-star hotels, asks Kerala CM Satheesan”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “How can bar licenses be denied to 5-star hotels, asks Kerala CM Satheesan”.",
+          "withdrawn": "a chief minister answering his critics: party talk"
         },
         {
           "headline": "Sonia Gandhi case: What Indian law says about citizenship, electoral roll eligibility",
@@ -1108,7 +1175,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sonia Gandhi case: What Indian law says about citizenship, electoral roll eligibility”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sonia Gandhi case: What Indian law says about citizenship, electoral roll eligibility”. The card carries the photograph published with the report.",
+          "withdrawn": "an opinion piece against one party, on a case against another"
         },
         {
           "headline": "PM Modi Woos UP Farmers With FTA Benefits, Says 'Kisano Ki Chandi Hi Chandi'",
@@ -1227,11 +1295,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “PM Modi Woos UP Farmers With FTA Benefits, Says 'Kisano Ki Chandi Hi Chandi'”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “PM Modi Woos UP Farmers With FTA Benefits, Says 'Kisano Ki Chandi Hi Chandi'”. The card carries the photograph published with the report.",
+          "withdrawn": "a party rally before an election, and a government praising its own schemes"
         },
         {
           "headline": "'Take Action, Or We'll Request Tukaram Mundhe's Deputation': Bombay HC Warns BMC Over Civic Apathy",
-          "display": "'Take Action, Or We'll Request Tukaram Mundhe's Deputation': Bombay HC Warns BMC Over Civic Apathy",
+          "display": "Bombay High Court warns Mumbai’s city corporation over open drains and waste",
           "original": "'Take Action, Or We'll Request Tukaram Mundhe's Deputation': Bombay HC Warns BMC Over Civic Apathy",
           "truncated": false,
           "lostAttribution": false,
@@ -1299,8 +1368,7 @@
           "summary": "Bombay High Court pulls up BMC over open drains, waste dumping and civic apathy, warning that it may seek an officer like IAS officer Tukaram Munde on deputation.",
           "summaryFrom": "standfirst",
           "details": [
-            "Bombay High Court pulls up BMC over open drains, waste dumping and civic apathy, warning that it may seek an officer like IAS officer Tukaram Munde on deputation.",
-            "The Bombay High Court has pulled up the Brihanmumbai Municipal Corporation (BMC) over its alleged lack of action on issues concerning public health and hygiene, including open drains and rampant dumping of waste in public places."
+            "Bombay High Court pulls up BMC over open drains, waste dumping and civic apathy, warning that it may seek an officer like IAS officer Tukaram Munde on deputation."
           ],
           "readFrom": "News18",
           "more": [
@@ -1333,7 +1401,7 @@
           "tier": "notable",
           "score": 8.5,
           "photo": {
-            "path": "work/photos/india/photo-india-8.jpg",
+            "path": "work/photos/india/own-2026-12-23-evening-india-7.jpg",
             "credit": "Photo: India Today",
             "license": "publisher",
             "pageUrl": "https://www.indiatoday.in/india/law-news/story/bombay-high-court-warns-bmc-mumbai-sanitation-mundhe-like-officer-3067453-2026-12-23?utm_source=rss",
@@ -1346,7 +1414,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Take Action, Or We'll Request Tukaram Mundhe's Deputation': Bombay HC Warns BMC Over Civic Apathy”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bombay High Court warns Mumbai’s city corporation over open drains and waste”. The card carries the photograph published with the report.",
+          "ours": "The Bombay High Court has told Mumbai's city corporation to act on open drains and dumped waste, or it will ask the state to send in another officer.",
+          "revised": 4,
+          "theirHeadline": "'Take Action, Or We'll Request Tukaram Mundhe's Deputation': Bombay HC Warns BMC Over Civic Apathy",
+          "ownHeadline": true
         },
         {
           "headline": "NIA raids 8 locations in Punjab, Delhi over Sangrur BJP office attack",
@@ -1466,7 +1538,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “NIA raids 8 locations in Punjab, Delhi over Sangrur BJP office attack”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “NIA raids 8 locations in Punjab, Delhi over Sangrur BJP office attack”. The card carries the photograph published with the report.",
+          "withdrawn": "an agency's account of its own raids, about a party's office; no other side"
         },
         {
           "headline": "High Court dismisses plea against demolition of Dawood's former residence in Mumbai",
@@ -1679,7 +1752,7 @@
         {
           "kind": "carousel",
           "id": "india-1",
-          "story": "Delhi HC grants custody parole to Kuldeep Sengar for medical check-up",
+          "story": "Kuldeep Sengar allowed out under police guard for tests at AIIMS",
           "files": [
             "data/editions/2026-12-23-evening/india/1/slide-1.jpg",
             "data/editions/2026-12-23-evening/india/1/slide-2.jpg",
@@ -1687,7 +1760,7 @@
           ],
           "cover": "data/editions/2026-12-23-evening/india/1/slide-1.jpg",
           "small": "data/editions/2026-12-23-evening/india/1/small.jpg",
-          "drawn": "2026-12-23T12:03:12.437Z",
+          "drawn": "2026-12-23T12:07:05.708Z",
           "alts": "data/editions/2026-12-23-evening/india/1/alt.json",
           "caption": "data/editions/2026-12-23-evening/caption-india-1.txt",
           "commentOn": "",
@@ -1697,7 +1770,7 @@
         {
           "kind": "carousel",
           "id": "india-2",
-          "story": "Sabarimala: Kerala High Court Flags Waste Pile-Up, Water Shortage & Fake Darshan Passes Amid Heavy Pilgrim Influx",
+          "story": "Court orders Sabarimala cleaned up: waste, too little water and fake passes",
           "files": [
             "data/editions/2026-12-23-evening/india/2/slide-1.jpg",
             "data/editions/2026-12-23-evening/india/2/slide-2.jpg",
@@ -1706,7 +1779,7 @@
           ],
           "cover": "data/editions/2026-12-23-evening/india/2/slide-1.jpg",
           "small": "data/editions/2026-12-23-evening/india/2/small.jpg",
-          "drawn": "2026-12-23T12:03:17.632Z",
+          "drawn": "2026-12-23T12:08:00.102Z",
           "alts": "data/editions/2026-12-23-evening/india/2/alt.json",
           "caption": "data/editions/2026-12-23-evening/caption-india-2.txt",
           "commentOn": "",
@@ -1715,88 +1788,8 @@
         },
         {
           "kind": "carousel",
-          "id": "india-3",
-          "story": "Udhayanidhi Stalin expresses regret over double-entendre remark against CM Vijay, MLA Tharahai Cuthbert",
-          "files": [
-            "data/editions/2026-12-23-evening/india/3/slide-1.jpg",
-            "data/editions/2026-12-23-evening/india/3/slide-2.jpg",
-            "data/editions/2026-12-23-evening/india/3/slide-3.jpg",
-            "data/editions/2026-12-23-evening/india/3/slide-4.jpg",
-            "data/editions/2026-12-23-evening/india/3/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-23-evening/india/3/slide-1.jpg",
-          "small": "data/editions/2026-12-23-evening/india/3/small.jpg",
-          "drawn": "2026-12-23T12:03:23.433Z",
-          "alts": "data/editions/2026-12-23-evening/india/3/alt.json",
-          "caption": "data/editions/2026-12-23-evening/caption-india-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-4",
-          "story": "How can bar licenses be denied to 5-star hotels, asks Kerala CM Satheesan",
-          "files": [
-            "data/editions/2026-12-23-evening/india/4/slide-1.jpg",
-            "data/editions/2026-12-23-evening/india/4/slide-2.jpg",
-            "data/editions/2026-12-23-evening/india/4/slide-3.jpg",
-            "data/editions/2026-12-23-evening/india/4/slide-4.jpg",
-            "data/editions/2026-12-23-evening/india/4/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-23-evening/india/4/slide-1.jpg",
-          "small": "data/editions/2026-12-23-evening/india/4/small.jpg",
-          "drawn": "2026-12-23T12:03:28.619Z",
-          "alts": "data/editions/2026-12-23-evening/india/4/alt.json",
-          "caption": "data/editions/2026-12-23-evening/caption-india-4.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-5",
-          "story": "Sonia Gandhi case: What Indian law says about citizenship, electoral roll eligibility",
-          "files": [
-            "data/editions/2026-12-23-evening/india/5/slide-1.jpg",
-            "data/editions/2026-12-23-evening/india/5/slide-2.jpg",
-            "data/editions/2026-12-23-evening/india/5/slide-3.jpg",
-            "data/editions/2026-12-23-evening/india/5/slide-4.jpg",
-            "data/editions/2026-12-23-evening/india/5/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-23-evening/india/5/slide-1.jpg",
-          "small": "data/editions/2026-12-23-evening/india/5/small.jpg",
-          "drawn": "2026-12-23T12:03:34.937Z",
-          "alts": "data/editions/2026-12-23-evening/india/5/alt.json",
-          "caption": "data/editions/2026-12-23-evening/caption-india-5.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-6",
-          "story": "PM Modi Woos UP Farmers With FTA Benefits, Says 'Kisano Ki Chandi Hi Chandi'",
-          "files": [
-            "data/editions/2026-12-23-evening/india/6/slide-1.jpg",
-            "data/editions/2026-12-23-evening/india/6/slide-2.jpg",
-            "data/editions/2026-12-23-evening/india/6/slide-3.jpg",
-            "data/editions/2026-12-23-evening/india/6/slide-4.jpg",
-            "data/editions/2026-12-23-evening/india/6/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-23-evening/india/6/slide-1.jpg",
-          "small": "data/editions/2026-12-23-evening/india/6/small.jpg",
-          "drawn": "2026-12-23T12:03:41.909Z",
-          "alts": "data/editions/2026-12-23-evening/india/6/alt.json",
-          "caption": "data/editions/2026-12-23-evening/caption-india-6.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-7",
-          "story": "'Take Action, Or We'll Request Tukaram Mundhe's Deputation': Bombay HC Warns BMC Over Civic Apathy",
+          "story": "Bombay High Court warns Mumbai’s city corporation over open drains and waste",
           "files": [
             "data/editions/2026-12-23-evening/india/7/slide-1.jpg",
             "data/editions/2026-12-23-evening/india/7/slide-2.jpg",
@@ -1806,29 +1799,9 @@
           ],
           "cover": "data/editions/2026-12-23-evening/india/7/slide-1.jpg",
           "small": "data/editions/2026-12-23-evening/india/7/small.jpg",
-          "drawn": "2026-12-23T12:03:47.405Z",
+          "drawn": "2026-12-23T12:08:53.616Z",
           "alts": "data/editions/2026-12-23-evening/india/7/alt.json",
           "caption": "data/editions/2026-12-23-evening/caption-india-7.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-8",
-          "story": "NIA raids 8 locations in Punjab, Delhi over Sangrur BJP office attack",
-          "files": [
-            "data/editions/2026-12-23-evening/india/8/slide-1.jpg",
-            "data/editions/2026-12-23-evening/india/8/slide-2.jpg",
-            "data/editions/2026-12-23-evening/india/8/slide-3.jpg",
-            "data/editions/2026-12-23-evening/india/8/slide-4.jpg",
-            "data/editions/2026-12-23-evening/india/8/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-23-evening/india/8/slide-1.jpg",
-          "small": "data/editions/2026-12-23-evening/india/8/small.jpg",
-          "drawn": "2026-12-23T12:03:53.492Z",
-          "alts": "data/editions/2026-12-23-evening/india/8/alt.json",
-          "caption": "data/editions/2026-12-23-evening/caption-india-8.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -1861,7 +1834,7 @@
       "stories": [
         {
           "headline": "Bodies of 4 Nepalese UN peacekeepers killed by Israeli artillery arrive in Nepal",
-          "display": "Bodies of 4 Nepalese UN peacekeepers killed by Israeli artillery arrive in Nepal",
+          "display": "Nepal brings home four UN peacekeepers killed by an Israeli shell in Syria",
           "original": "Bodies of 4 Nepalese UN peacekeepers killed by Israeli artillery arrive in Nepal",
           "truncated": false,
           "lostAttribution": false,
@@ -1968,7 +1941,7 @@
           "tier": "lead",
           "score": 16.75,
           "photo": {
-            "path": "work/photos/world/photo-world-2.jpg",
+            "path": "work/photos/world/own-2026-12-23-evening-world-1.jpg",
             "credit": "Photo: Times of India",
             "license": "publisher",
             "pageUrl": "https://timesofindia.indiatimes.com/world/south-asia/nepal-receives-bodies-of-peacekeepers-killed-in-syria-strikes-says-israel-vows-to-revise-rules-of-engagement/articleshow/136974824.cms",
@@ -1981,7 +1954,72 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Bodies of 4 Nepalese UN peacekeepers killed by Israeli artillery arrive in Nepal”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Nepal brings home four UN peacekeepers killed by an Israeli shell in Syria”. The card carries the photograph published with the report.",
+          "theirHeadline": "Bodies of 4 Nepalese UN peacekeepers killed by Israeli artillery arrive in Nepal",
+          "ownHeadline": true,
+          "revised": 9,
+          "picturePages": [
+            "now:https://www.deccanherald.com/world/asia/nepal-peacekeepers-israel-4264933",
+            "now:https://www.tribuneindia.com/news/world/nepal-pm-balen-shah-pays-tribute-to-four-nepali-peacekeepers-killed-in-southern-syria",
+            "now:https://www.tovima.com/world/nepal-receives-bodies-of-four-soldiers-killed-in-israeli-strike"
+          ],
+          "ours": "The bodies of four Nepalese UN peacekeepers, killed when Israeli artillery hit their post in Syria, have been flown home to Nepal.",
+          "looked": [
+            {
+              "say": "The shell hit their post on December 16 and killed or wounded 14 Nepalese peacekeepers, ten of them wounded, the UN says.",
+              "from": [
+                "https://www.deccanherald.com/world/asia/nepal-peacekeepers-israel-4264933",
+                "https://www.tovima.com/world/nepal-receives-bodies-of-four-soldiers-killed-in-israeli-strike"
+              ]
+            },
+            {
+              "say": "Israel calls it an unintended strike and a serious error, and has promised to investigate.",
+              "from": [
+                "https://www.tovima.com/world/nepal-receives-bodies-of-four-soldiers-killed-in-israeli-strike",
+                "https://www.tribuneindia.com/news/world/nepal-pm-balen-shah-pays-tribute-to-four-nepali-peacekeepers-killed-in-southern-syria"
+              ]
+            },
+            {
+              "say": "Families mourned beside the coffins at the airport in Kathmandu, and Prime Minister Balendra Shah paid respects.",
+              "from": [
+                "https://www.deccanherald.com/world/asia/nepal-peacekeepers-israel-4264933",
+                "https://www.tribuneindia.com/news/world/nepal-pm-balen-shah-pays-tribute-to-four-nepali-peacekeepers-killed-in-southern-syria"
+              ]
+            }
+          ],
+          "coverLine": "Four peacekeepers come home to Nepal",
+          "hook": "Four UN peacekeepers have come home to Nepal in coffins.",
+          "told": [
+            "They were serving in Syria, in the buffer zone along the border with Israel, when an Israeli shell hit their post on December 16.",
+            "Ten more soldiers from Nepal were wounded, the UN says.",
+            "Israel calls it a serious error, says it never meant to hit them, and has promised to investigate.",
+            "On Wednesday their families wept beside the coffins at Kathmandu airport, and the prime minister came to pay respects.",
+            "Nepal wants whoever is responsible held to account, and says Israel has agreed to change its rules so that this does not happen again."
+          ],
+          "whole": {
+            "news": "On Wednesday their families wept beside the coffins at Kathmandu airport, and the prime minister came to pay respects.",
+            "matters": "Nepal wants whoever is responsible held to account, and says Israel has agreed to change its rules so that this does not happen again."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "ten",
+              "kind": "people",
+              "total": 14,
+              "parts": [
+                {
+                  "n": 4,
+                  "label": "killed",
+                  "tone": "rust"
+                },
+                {
+                  "n": 10,
+                  "label": "wounded",
+                  "tone": "ink"
+                }
+              ]
+            }
+          ]
         },
         {
           "headline": "Kenya declares end of Ebola outbreak after 42-day countdown",
@@ -2410,7 +2448,7 @@
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "Bodies of 4 Nepalese UN peacekeepers killed by Israeli artillery arrive in Nepal",
+          "story": "Nepal brings home four UN peacekeepers killed by an Israeli shell in Syria",
           "files": [
             "data/editions/2026-12-23-evening/world/1/slide-1.jpg",
             "data/editions/2026-12-23-evening/world/1/slide-2.jpg",
@@ -2418,7 +2456,7 @@
           ],
           "cover": "data/editions/2026-12-23-evening/world/1/slide-1.jpg",
           "small": "data/editions/2026-12-23-evening/world/1/small.jpg",
-          "drawn": "2026-12-23T12:03:57.368Z",
+          "drawn": "2026-12-23T12:08:32.764Z",
           "alts": "data/editions/2026-12-23-evening/world/1/alt.json",
           "caption": "data/editions/2026-12-23-evening/caption-world-1.txt",
           "commentOn": "",
@@ -2850,31 +2888,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Anupamaa is back with another Gen Z-coded monologue about ‘zero aura, zero rizz’; internet calls it another banger”."
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Anupamaa is back with another Gen Z-coded monologue about ‘zero aura, zero rizz’; internet calls it another banger”.",
+          "withdrawn": "publicity for a television show"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "entertainment-1",
-          "story": "Anupamaa is back with another Gen Z-coded monologue about ‘zero aura, zero rizz’; internet calls it another banger",
-          "files": [
-            "data/editions/2026-12-23-evening/entertainment/1/slide-1.jpg",
-            "data/editions/2026-12-23-evening/entertainment/1/slide-2.jpg",
-            "data/editions/2026-12-23-evening/entertainment/1/slide-3.jpg",
-            "data/editions/2026-12-23-evening/entertainment/1/slide-4.jpg",
-            "data/editions/2026-12-23-evening/entertainment/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-23-evening/entertainment/1/slide-1.jpg",
-          "small": "data/editions/2026-12-23-evening/entertainment/1/small.jpg",
-          "drawn": "2026-12-23T12:04:03.040Z",
-          "alts": "data/editions/2026-12-23-evening/entertainment/1/alt.json",
-          "caption": "data/editions/2026-12-23-evening/caption-entertainment-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     },
     {
       "id": "science",
@@ -2975,31 +2993,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “ZSI scientists discover new species of Indo-Burmese pangolin”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “ZSI scientists discover new species of Indo-Burmese pangolin”. The card carries the photograph published with the report.",
+          "withdrawn": "from January 2025, and one newsroom"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "science-1",
-          "story": "ZSI scientists discover new species of Indo-Burmese pangolin",
-          "files": [
-            "data/editions/2026-12-23-evening/science/1/slide-1.jpg",
-            "data/editions/2026-12-23-evening/science/1/slide-2.jpg",
-            "data/editions/2026-12-23-evening/science/1/slide-3.jpg",
-            "data/editions/2026-12-23-evening/science/1/slide-4.jpg",
-            "data/editions/2026-12-23-evening/science/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-23-evening/science/1/slide-1.jpg",
-          "small": "data/editions/2026-12-23-evening/science/1/small.jpg",
-          "drawn": "2026-12-23T12:04:08.673Z",
-          "alts": "data/editions/2026-12-23-evening/science/1/alt.json",
-          "caption": "data/editions/2026-12-23-evening/caption-science-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     },
     {
       "id": "business",
@@ -3648,21 +3646,16 @@
     }
   ],
   "warnings": [
-    "INDIA: \"Delhi HC grants custody parole to Kuldeep Se…\" — The headline states this as fact; LiveLaw reports it as somebody’s claim: “Unnao Rape Case: Delhi High Court Grants 7-Days Custody Parole To Kuldeep Singh Sengar On Medical Grounds”.",
-    "INDIA: \"Sabarimala: Kerala High Court Flags Waste Pi…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Kerala HC flags overcrowding, waste accumulation and fake passes at Sabarimala”.",
-    "INDIA: \"Udhayanidhi Stalin expresses regret over dou…\" — The headline states this as fact; News18 reports it as somebody’s claim: “Udhayanidhi Stalin Expresses Regret Over 'Test-Drive' Remark Against CM Vijay, TVK Hits Back: 'Porn Minister'”.",
-    "INDIA: \"How can bar licenses be denied to 5-star hot…\" — The second card says “huge” — a verdict on the event. It is the outlet’s word.",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: \"Sonia Gandhi case: What Indian law says abou…\" — The headline keeps this as somebody’s account; TheWire.in states it as fact: “Go Ahead, Arrest Sonia Gandhi”.",
-    "INDIA: \"'Take Action, Or We'll Request Tukaram Mundh…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Take action, else we'll have to request Mundhe: HC pulls up BMC over garbage crisis”.",
+    "INDIA: \"Kuldeep Sengar allowed out under police guar…\" — The headline states this as fact; LiveLaw reports it as somebody’s claim: “Unnao Rape Case: Delhi High Court Grants 7-Days Custody Parole To Kuldeep Singh Sengar On Medical Grounds”.",
+    "INDIA: \"Court orders Sabarimala cleaned up: waste, t…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Kerala HC flags overcrowding, waste accumulation and fake passes at Sabarimala”.",
+    "INDIA: \"Bombay High Court warns Mumbai’s city corpor…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Take action, else we'll have to request Mundhe: HC pulls up BMC over garbage crisis”.",
     "INDIA: \"Court lets Mumbai pull down the building Daw…\" looks like a story you already posted today (“High Court says an Assam tribunal made up evidence against a woman”). Posting it would be a second post about the same thing.",
-    "ENTERTAINMENT: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "SCIENCE & HEALTH: \"ZSI scientists discover new species of Indo-…\" has only ONE newsroom behind it.",
     "BUSINESS: also carried by CNA — not counted as corroboration.",
     "SPORTS: also carried by The Hindu, The Tribune — not counted as corroboration.",
     "SPORTS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "13 of 16 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "8 of 9 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T12:04:53.533Z",
-  "revisedAt": "2026-12-23T12:04:53.535Z"
+  "revisedAt": "2026-12-23T12:08:48.927Z",
+  "checkedAt": "2026-12-23T12:04:53.533Z"
 }
