@@ -643,7 +643,7 @@ async function listenTo(films) {
   const cmd = earCommand();
   if (!cmd || !films.length) return null;
   await mkdir(WORK, { recursive: true });
-  const file = join(WORK, 'films.json'), [exe, ...rest] = cmd.split(/\s+/);
+  const file = join(WORK, `films-${process.pid}.json`), [exe, ...rest] = cmd.split(/\s+/);
   await writeFile(file, JSON.stringify(films));
   const r = spawnSync(exe, [...rest, file], { encoding: 'utf8', maxBuffer: 1 << 24, cwd: ROOT });
   if (r.status !== 0) { say(`  the last listener could not be had: ${String(r.stderr || r.error?.message).slice(-300)}`); return null; }
