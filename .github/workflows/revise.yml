@@ -97,6 +97,8 @@ jobs:
           # offer is rewritten at the commit that last changed each edition.
           ref: main
           fetch-depth: 0
+          # Without the films in it: five gigabytes to fetch before a button in the app did anything.
+          filter: blob:none
 
       - uses: actions/setup-node@v4
         with:
