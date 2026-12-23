@@ -134,6 +134,12 @@ export function isGenericName(url) {
   const plain = stem.toLowerCase().replace(/[._\s]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').replace(/(?:-\d+)+$/, '');
   return INSTITUTION_NAME.test(plain);
 }
+/* A PNG is what a page saves a drawing as. Of the 24 found for Reels to 23 December, 19 were taken off by hand: a thermometer with
+   green words on it, a judge's hammer from a box about another story, an envelope, a studio's name. A photograph now and then is
+   one, so they are opened last, and only while there are too few of the others. */
+export const PNG_WHILE = 5;
+export const isPng = u => /\.png(?:$|[?&#])/i.test(String(u || ''));
+export const pngsLast = groups => [...groups.filter(g => !isPng(g.tries?.at(-1))), ...groups.filter(g => isPng(g.tries?.at(-1)))];
 // Several pictures made into one is no photograph of anything: "…/MixCollage-21-Dec-2026-…" in the Gurugram fire's Reel.
 const MADE_UP = /collage|montage|composite|mosaic|split-?screen|side-?by-?side/i;
 export const isStockish = url => STOCKISH.test(String(url || '')) || isGenericName(url) || MADE_UP.test(String(url || '').split('?')[0].split('/').pop() || '');

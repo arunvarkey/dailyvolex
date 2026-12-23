@@ -610,7 +610,7 @@ export const isStack = s => !!s && s.score >= 4 && s.strong >= 0.86;
 /* A picture with nothing to see in it: a night sky and the back of a lorry stood for three seconds of Iran's Reel
    (2026-12-22), a strip 315 high cut from a wide one. Under one part in fifty of it lighter than 110, and dark all
    over; of 34 covers used the darkest, a real one, had three. Or a strip, blown up to three times its height. Pure. */
-export function nothingToSee(gray, { width = 0, height = 0 } = {}) {
+export function nothingToSee(gray, { width = 0, height = 0, across = 0 } = {}) {
   if (width && height && height < 420 && width / height > 2.6) return 'a strip cut from a wide picture';
   const n = gray?.length || 0;
   if (!n) return null;
@@ -620,6 +620,12 @@ export function nothingToSee(gray, { width = 0, height = 0 } = {}) {
   /* A website's own mark on a plain ground: "In", white on navy, stood for seven seconds of Mahmood Habibi's Reel
      (2026-12-23). More than 86 parts in a hundred of it one grey; of 242 covers and text cards the flattest had 82. */
   const h = new Array(258).fill(0); for (const x of gray) h[x + 1]++;
+  /* A telephone's upright film set in a wide frame: black beside it. A house torn open in San Vicente filled two thirds of the
+     El Nino Reel's window and black the rest (2026-12-23). An eighth of the width, black from top to bottom, on either side. */
+  if (across > 8 && n % across === 0) {
+    const black = c => { for (let i = c; i < n; i += across) if (gray[i] > 18) return false; return true; }, side = Math.ceil(across / 8);
+    if ([0, across - side].some(from => Array.from({ length: side }, (_, k) => from + k).every(black))) return 'black beside it: an upright film in a wide frame';
+  }
   let flat = 0; for (let i = 1; i < 257; i++) flat = Math.max(flat, h[i - 1] + h[i] + h[i + 1]);
   return flat / n > 0.86 ? 'a mark on a plain ground, or nothing at all' : null;
 }

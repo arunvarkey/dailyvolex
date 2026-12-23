@@ -11845,5 +11845,15 @@ ok('and the word above the headline follows the desk',
   })());
 }
 
+/* The El Nino Reel, 2026-12-23: a drawing with green words on it, a judge's hammer, and a picture with black beside it. */
+{
+  const NP = await import('./lib/newspics.mjs'), MO = await import('./lib/motion.mjs'), g = u => ({ tries: [u] });
+  ok('a PNG is opened after the photographs, and only while they are few', NP.pngsLast([g('https://a.com/El-nino.png'), g('https://a.com/b.jpg'), g('https://a.com/c.png?x=1'), g('https://a.com/png/d.webp')]).map(x => x.tries[0].slice(14)).join() === 'b.jpg,png/d.webp,El-nino.png,c.png?x=1'
+    && /isPng\(g\.tries\.at\(-1\)\) && got >= PNG_WHILE/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
+  const W = 160, H = 120, pic = black => Uint8Array.from({ length: W * H }, (_, i) => (black(i % W, Math.floor(i / W)) ? 4 : 60 + ((i * 37) % 150)));
+  ok('a picture with black beside it is passed over, and one that is only dark in places is not', /black beside it/.test(MO.nothingToSee(pic(x => x < 40), { width: 1200, height: 675, across: W }) || '') && /black beside it/.test(MO.nothingToSee(pic(x => x > 130), { width: 1200, height: 675, across: W }) || '')
+    && MO.nothingToSee(pic(x => x < 10), { width: 1200, height: 675, across: W }) === null && MO.nothingToSee(pic((x, y) => x < 40 && y < 90), { width: 1200, height: 675, across: W }) === null);
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

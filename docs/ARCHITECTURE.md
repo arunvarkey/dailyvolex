@@ -3581,6 +3581,11 @@ is built, tested when it is, and written up here when it lands.
 135. **A country's name is the tag, not its people's** (2026-12-23). Finland's drone went on offer with #Finnish, which nobody
      searches. `COUNTRY_OF` and `countryIn` (`lib/tags.mjs`): a world story carries the country it is in, once. Not America's
      ("South American", "an American born in Afghanistan"), nor India's, which every post would carry.
+136. **Drawings and upright films in wide frames** (2026-12-23). El Nino's Reel had a thermometer with green words on it, a judge's
+     hammer from a box about another story, and a picture a third black. Of 24 PNGs found so far, 19 had been taken off by hand:
+     they are opened last now, and only while there are fewer than five photographs (`pngsLast`, `lib/newspics.mjs`); and a
+     picture black from top to bottom down an eighth of one side is passed over (`nothingToSee`). The moment of a crash, though
+     the people in it are blurred, is taken off by whoever looks: no rule can see it.
 
 ## What still grows
 

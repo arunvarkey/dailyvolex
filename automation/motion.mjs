@@ -57,7 +57,7 @@ import { imagesFromArticle, isFurniture, biggerVariants } from './lib/articleima
 import { waitsFor, toMind } from './lib/auto.mjs';
 import { finder, nameIn, willNotBeRead } from './lib/roundabout.mjs';
 import { fetchFeed } from './lib/rss.mjs';
-import { coverageFeeds, otherReports, isStockish, fileWanted, fileByAddress } from './lib/newspics.mjs';
+import { isPng, pngsLast, PNG_WHILE, coverageFeeds, otherReports, isStockish, fileWanted, fileByAddress } from './lib/newspics.mjs';
 import { downloadImage } from './lib/imagery.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
@@ -307,7 +307,7 @@ function seamOf(file) {
   if (r.status !== 0) return null;
   const side = splitOf(r.stdout, SEAM_W, SEAM_H), over = stackOf(r.stdout, SEAM_W, SEAM_H);
   const box = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', file], { encoding: 'utf8' }).stdout?.trim().split(',').map(Number) || [];
-  const bare = nothingToSee(r.stdout, { width: box[0], height: box[1] });
+  const bare = nothingToSee(r.stdout, { width: box[0], height: box[1], across: SEAM_W });
   return { ...(isStack(over) && !isSplit(side) ? { ...over, joined: true } : { ...side, joined: isSplit(side) }), ...(bare ? { bare } : {}) };
 }
 
@@ -434,8 +434,10 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   }
   const seen = new Set([story.photo?.url].filter(Boolean));
   let n = 0;
-  for (const g of groups) {
-    if (distinctPictures(found).length >= MOST_PICTURES || n >= 48) break;
+  for (const g of pngsLast(groups)) {
+    const got = distinctPictures(found).length;
+    if (got >= MOST_PICTURES || n >= 48) break;
+    if (isPng(g.tries.at(-1)) && got >= PNG_WHILE && !(story.onlyPictures || []).some(x => g.tries.at(-1).includes(x))) { say(`  pictures: ${g.who || 'a newsroom'} — a PNG, most likely a drawing, and there are ${got} photographs: passed over`); continue; }
     const tries = g.tries.filter(u => !seen.has(u) && !passedOver(story, u, g.pageUrl) && !others.has(u) && !MARKED.test(u) && !madeUp(u));
     if (!tries.length) continue;
     tries.forEach(u => seen.add(u));
