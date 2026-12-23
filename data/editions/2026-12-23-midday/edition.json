@@ -1357,10 +1357,91 @@
             "https://c.ndtvimg.com/2026-12/w523shjnc_sangam-vihar-dtc-bus-accident-driver_625x300_22_December_26.jpg"
           ],
           "photoError": "no picture — the owner’s choice",
-          "revised": 3,
+          "revised": 10,
           "theirHeadline": "\"Driver's Negligence\": Delhi Transport Minister Rules Out Brake Failure in DTC Bus Crash",
           "ownHeadline": true,
-          "ours": "The brakes of the DTC bus that killed eight people in Delhi's Sangam Vihar were working, a first inspection has found, though the driver says they failed."
+          "ours": "The brakes of the DTC bus that killed eight people in Delhi's Sangam Vihar were working, a first inspection has found, though the driver says they failed.",
+          "looked": [
+            {
+              "say": "The driver told the police that the brakes had failed, but the first check found them working.",
+              "from": [
+                "https://www.deccanherald.com/india/delhi/delhi-bus-accident-dtc-probe-says-driver-responsible-brakes-were-working-4264855",
+                "https://www.thestatesman.com/cities/delhi/brake-failure-ruled-out-in-sangam-vihar-bus-crash-probe-focus-on-drivers-previous-rash-driving-case-1503677446.html"
+              ]
+            },
+            {
+              "say": "The report says the driver seems responsible, but also that nothing is certain yet and the whole bus must be examined.",
+              "from": [
+                "https://www.etvbharat.com/en/bharat/delhi-sangam-vihar-accident-dtc-probe-points-to-driver-fault-bus-clocked-39-dot-7-kmph-brakes-found-functioning-properly-enn26122303054",
+                "https://www.deccanherald.com/india/delhi/delhi-bus-accident-dtc-probe-says-driver-responsible-brakes-were-working-4264855"
+              ]
+            },
+            {
+              "say": "The bus company has proposed an inquiry by a magistrate.",
+              "from": [
+                "https://www.aninews.in/news/national/general-news/sangam-vihar-bus-crash-dtc-initiates-process-to-terminate-driver8217s-services-proposes-magisterial-inquiry20261223145038/",
+                "https://www.etvbharat.com/en/bharat/delhi-sangam-vihar-accident-dtc-probe-points-to-driver-fault-bus-clocked-39-dot-7-kmph-brakes-found-functioning-properly-enn26122303054"
+              ]
+            }
+          ],
+          "picturePages": [
+            "now:https://www.deccanherald.com/india/delhi/delhi-bus-accident-dtc-probe-says-driver-responsible-brakes-were-working-4264855",
+            "now:https://www.etvbharat.com/en/bharat/delhi-sangam-vihar-accident-dtc-probe-points-to-driver-fault-bus-clocked-39-dot-7-kmph-brakes-found-functioning-properly-enn26122303054",
+            "now:https://www.millenniumpost.in/big-stories/preliminary-report-rules-out-brake-failure-in-delhi-dtc-bus-crash-that-killed-eight-688034",
+            "now:https://www.thestatesman.com/cities/delhi/brake-failure-ruled-out-in-sangam-vihar-bus-crash-probe-focus-on-drivers-previous-rash-driving-case-1503677446.html",
+            "now:https://www.aninews.in/news/national/general-news/sangam-vihar-bus-crash-dtc-initiates-process-to-terminate-driver8217s-services-proposes-magisterial-inquiry20261223145038/"
+          ],
+          "coverLine": "The brakes worked, says the first check",
+          "hook": "The brakes worked, so why didn't the bus stop?",
+          "told": [
+            "That is what Delhi is asking after an electric bus ran into traffic waiting at a red light in Sangam Vihar on Monday, killing eight people and hurting at least 30.",
+            "The driver told the police the brakes had failed, but a first check by the bus company has found that they were working.",
+            "Its report says the bus was doing 39.7 kilometres an hour, and that the driver seems responsible, though it also says nothing is certain yet.",
+            "Now experts have to examine the whole bus, because until they do, eight families will not know why it happened."
+          ],
+          "whole": {
+            "news": "The driver told the police the brakes had failed, but a first check by the bus company has found that they were working.",
+            "matters": "Now experts have to examine the whole bus, because until they do, eight families will not know why it happened."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "Sangam",
+              "kind": "map",
+              "map": "india",
+              "marks": [
+                {
+                  "id": "dl",
+                  "label": "Sangam Vihar, Delhi"
+                }
+              ]
+            },
+            {
+              "say": 2,
+              "word": "brakes",
+              "kind": "list",
+              "title": "Did the brakes fail?",
+              "items": [
+                {
+                  "label": "The driver: yes",
+                  "icon": "user"
+                },
+                {
+                  "label": "The first check: no",
+                  "icon": "search"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "39.7",
+              "kind": "number",
+              "big": "39.7 km/h",
+              "small": "when it hit, says the report",
+              "icon": "bus"
+            }
+          ],
+          "toldAt": "2026-12-23T22:24:31.935Z"
         },
         {
           "headline": "Plea in Supreme Court seeks probe into Chinakuri mine explosion",
@@ -5403,6 +5484,6 @@
     "2 of 9 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T11:35:05.210Z",
-  "revisedAt": "2026-12-23T11:54:47.331Z",
+  "revisedAt": "2026-12-23T22:22:32.628Z",
   "checkedAt": "2026-12-23T11:35:05.210Z"
 }

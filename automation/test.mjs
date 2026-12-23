@@ -10311,9 +10311,9 @@ ok('and the word above the headline follows the desk',
     (() => { const l = [...'abcdefg'].map(x => ({ section: 'india', id: x })).concat([...'wxyz'].map(x => ({ section: 'world', id: x })), { section: 'sports', id: 's' }, { section: 'tech', id: 't' });
       return MO.inTurn(l).slice(0, 6).map(x => x.id).join('') === 'awsbxc' && MO.inTurn(l, { india: 6 }).slice(0, 4).map(x => x.id).join('') === 'wsxy' + '' && MO.inTurn(l).length === l.length
         && MO.inTurn(l.filter(x => x.section === 'india')).length === 7; })(), MO.inTurn([...'abcdefg'].map(x => ({ section: 'india', id: x })).concat([...'wxyz'].map(x => ({ section: 'world', id: x })), { section: 'sports', id: 's' }, { section: 'tech', id: 't' })).map(x => x.id).join(''));
-  ok('the stories with a picture of their own get one, best first, twelve a run at most, none past the day\'s twenty-four; with `others`, one whose picture was taken off after them',
+  ok('the stories with a picture of their own get one, best first, twelve a run at most, none past the day\'s thirty; with `others`, one whose picture was taken off after them',
     JSON.stringify(MO.candidates(ed).map(c => c.post)) === '["india-3","india-2","india-1"]'
-    && MO.MOST_PER_RUN === 12 && MO.MOST_PER_DAY === 24
+    && MO.MOST_PER_RUN === 12 && MO.MOST_PER_DAY === 30
     && JSON.stringify(MO.candidates(ed, { others: true }).map(c => c.post)) === '["india-3","india-2","india-1","india-5"]'
     && MO.candidates({ ...ed, sections: [sec([{ ...story, display: 'E', tier: 'lead', photo: null, noPhoto: true, movingTried: new Date().toISOString() }])] }, { others: true }).length === 0
     && MO.candidates(ed, { room: 1 }).length === 1 && MO.candidates(ed, { room: 0 }).length === 0
@@ -10743,7 +10743,7 @@ ok('and the word above the headline follows the desk',
     ok('a Reel of a story with no picture of its own, taken off for one bad one, is made again in the same run', (() => {
       const st = { headline: 'Spain stays out', ours: 'x', hook: 'h', noPhoto: true, photoPassed: ['https://a.com/one-bad-logo.jpg'] };
       const e = { id: 'e', sections: [{ id: 'world', stories: [st], posts: [{ kind: 'carousel', id: 'world-4', story: 'Spain stays out' }, { kind: 'video', id: 'world-4-moving', of: 'world-4', motion: { hook: 'h', pictures: [{ url: 'https://a.com/one-bad-logo.jpg' }] } }] }] };
-      const [s] = MO.stale(e); return s?.off && s.again && /if \(\(!s\.off \|\| s\.again\) && !isOut\(s\) && remakeWanted/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')); })());
+      const [s] = MO.stale(e); return s?.off && s.again && /if \(\(!s\.off \|\| s\.again\) && !isOut\(s\) && \(remakeWanted/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')); })());
     ok('a drawing may come in on a figure with a comma in it, or a word with a dot', await (async () => {
       const { whyNotScenes } = await import('./lib/scenes.mjs'), st = { headline: 'x', hook: 'h', told: ['They made Rs 13,000 a month, Mr. Rao said.', 'y'] };
       const on = word => whyNotScenes([{ say: 1, word, kind: 'number', big: 'Rs 13,000', small: 'a month' }], st).join(' ');
@@ -11040,6 +11040,10 @@ ok('and the word above the headline follows the desk',
       const { owed } = await import('./lib/feedback.mjs'), v = id => ({ id, kind: 'video', checked: true, motion: {} });
       const e = { id: 'E', kind: 'daily', sections: [{ id: 'india', stories: [], posts: [v('india-1-moving'), v('india-2-moving')] }] };
       return /India 2,/.test(owed([e]).join()) && /India 1,/.test(owed([e], { posted: [{ edition: 'E', post: 'india-1-moving' }] }).join()); })());
+    ok('a story told now from an earlier list the app still shows gets its Reel, one told yesterday does not', await (async () => {
+      const MM = await import('./motion.mjs'), at = Date.parse('2026-12-23T22:30:00Z'), src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8');
+      return MM.toldLately({ toldAt: '2026-12-23T22:20:00Z' }, at) && !MM.toldLately({ toldAt: '2026-12-23T12:20:00Z' }, at) && !MM.toldLately({}, at)
+        && /all \|\| late\(id, c\.story\)/.test(src) && /story\.toldAt = new Date/.test(readFileSync(join(TEST_ROOT, 'automation/told.mjs'), 'utf8')); })());
     ok('a website\'s own mark on a plain ground is no picture, by how flat it is and by its address; a pale sky with a jet in it is', await (async () => {
       const AI = await import('./lib/articleimage.mjs'), n = 160 * 120, mark = new Uint8Array(n).fill(40), sky = new Uint8Array(n);
       for (let i = 0; i < n; i++) { if (i % 160 > 70 && i % 160 < 84 && i > 7000 && i < 12000) mark[i] = 255; sky[i] = i % 160 > 40 && i % 160 < 90 && i > 6000 && i < 11000 ? 90 : 205 + Math.round(i / n * 24); }

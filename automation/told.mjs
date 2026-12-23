@@ -86,7 +86,7 @@ async function main() {
     const told = sentencesOf(say);
     const why = [...whyNotTold(told, known), ...whyNotWhole(news, matters, told)];
     if (why.length) throw new Error(`not set on ${postId}: ${why.join('; ')}`);
-    story.told = told;
+    story.told = told; story.toldAt = new Date().toISOString();
   } else if (news != null || matters != null) {
     const why = whyNotWhole(news, matters, story.told || []);
     if (why.length) throw new Error(`not set on ${postId}: ${why.join('; ')}`);

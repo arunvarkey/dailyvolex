@@ -190,11 +190,18 @@ export const remakeWanted = (edition, now, shown = new Set()) => shown.has(editi
 export const newWanted = (edition, now, regular = null) =>
   freshEnough(edition, now) && !(edition?.kind === 'daily' && regular && regular !== edition.id);
 
+/* How long after it was told a story of an earlier list is still a new one. */
+export const TOLD_HOURS = 6;
+export const toldLately = (story, now = Date.now()) => now - Date.parse(story?.toldAt || 0) < TOLD_HOURS * 3600000;
 export async function plan(now = Date.now()) {
   const { held, posted } = await records();
   const off = [], again = [], make = [];
   const today = await readJson(join(ROOT, 'data/today.json'), {});
   const shown = new Set([today?.regular?.id, ...(today?.breaking || []).map(b => b?.id)].filter(Boolean));
+  /* A story told now from an earlier list the app still shows is new: its Reel is ready there beside the others. Four told
+     at four in the morning for seven o'clock had nobody coming for them, the evening list having come after theirs. */
+  const still = new Set([...(today?.earlier || []), ...(today?.breaking || [])].map(b => b?.id || String(b?.dir || '').split('/').pop()).filter(Boolean));
+  const late = (id, story) => still.has(id) && toldLately(story, now);
   for (const id of await lists(now)) {
     const edition = await load(ROOT, id).catch(() => null);
     if (!edition || edition.kind === 'roundup' || edition.kind === 'correction') continue;
@@ -206,7 +213,7 @@ export async function plan(now = Date.now()) {
       if (s.off || isOut(s)) off.push({ edition: id, id: s.id });
       /* One taken off for a picture is made again in the same run. It was only taken off, and waited for whatever was
          pushed next: Spain's and Chennai's, 2026-12-23, had nobody coming for them. */
-      if ((!s.off || s.again) && !isOut(s) && remakeWanted(edition, now, shown)) again.push({ edition: id, post: s.of, again: true, shown: shown.has(id) });
+      if ((!s.off || s.again) && !isOut(s) && (remakeWanted(edition, now, shown) || late(id, s.story || find(edition, s.of)?.story))) again.push({ edition: id, post: s.of, again: true, shown: shown.has(id) });
     }
   }
   // The list the app shows first.
@@ -218,9 +225,10 @@ export async function plan(now = Date.now()) {
     const edition = await load(ROOT, id).catch(() => null);
     if (!edition || edition.kind === 'roundup' || edition.kind === 'correction') continue;
     // New Reels for new lists: yesterday's are looked at to be put right, not to be added to.
-    if (!newWanted(edition, now, today?.regular?.id)) continue;
+    // …but for a story of an earlier one told now (late, above).
+    const all = newWanted(edition, now, today?.regular?.id);
     (wanted[id.slice(0, 10)] ??= []).push(...candidates(edition, { voice: VOICE, told: true, others: true, now, most: Infinity, room: Infinity })
-      .filter(c => !reelOut(c.story, posted, toldAlready)).map(c => ({ ...c, edition: id })));
+      .filter(c => (all || late(id, c.story)) && !reelOut(c.story, posted, toldAlready)).map(c => ({ ...c, edition: id })));
   }
   for (const [day, list] of Object.entries(wanted)) {
     const made = await madeOn(day), room = MOST_PER_DAY - sum(made);
