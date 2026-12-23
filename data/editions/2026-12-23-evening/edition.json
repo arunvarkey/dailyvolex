@@ -4402,15 +4402,15 @@
               "say": 4,
               "word": "fraud",
               "kind": "list",
-              "title": "The body that protects savings",
+              "title": "What the savings body covers",
               "items": [
-                {
-                  "label": "Covers a bank failing",
-                  "icon": "landmark"
-                },
                 {
                   "label": "Not fraud or theft",
                   "icon": "ban"
+                },
+                {
+                  "label": "A whole bank failing",
+                  "icon": "landmark"
                 }
               ]
             }
@@ -5207,7 +5207,7 @@
           "coverKey": "1|Spain is out of Eurovision again",
           "drawn": "2026-12-23T14:57:13.708Z",
           "seconds": 44,
-          "checked": null,
+          "checked": "2026-12-23T14:58:00.910Z",
           "motion": {
             "made": "2026-12-23T14:57:13.708Z",
             "script": "Spain's public broadcaster RTVE says the country will not take part in Eurovision 2027, in protest at Israel's place in the contest.",
@@ -5315,7 +5315,43 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 1,
+            "whole": true
+          },
+          "against": {
+            "better": [
+              "Sharper pictures",
+              "A clearer voice",
+              "Fewer words on the cover",
+              "Told as a story, one thing running into the next",
+              "Nothing too long for one breath",
+              "Numbers right from the moment they show",
+              "Drawings that come in as they are said",
+              "A line that shows how little is left",
+              "Drawings that move",
+              "A last page that says what happened"
+            ],
+            "best": [
+              "Shorter",
+              "A quicker opening line",
+              "More pictures",
+              "Bigger pictures",
+              "Bigger words",
+              "A steadier speaking pace",
+              "A better ending",
+              "An opening line that is not the headline again",
+              "Nothing said twice",
+              "An opening that fills the screen",
+              "No empty moment after the opening line",
+              "Numbers that stand out",
+              "No shot seen twice",
+              "The person stays in the picture",
+              "A whole story: what is new, and why it matters"
+            ],
+            "behind": [
+              "Quicker cuts",
+              "Plainer words"
+            ]
           }
         }
       ]
