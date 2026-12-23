@@ -37,7 +37,7 @@ const ok = (name, cond, detail = '') => {
 const load = f => yaml.load(fs.readFileSync(join(ROOT, '.github/workflows', f), 'utf8'));
 const docs = {};
 for (const f of ['daily.yml', 'approve.yml', 'token-check.yml', 'watch.yml',
-                 'correct.yml', 'insights.yml', 'roundup.yml', 'motion.yml', 'probe-voice.yml', 'comments.yml']) {
+                 'correct.yml', 'insights.yml', 'roundup.yml', 'motion.yml', 'probe-voice.yml', 'comments.yml', 'auto.yml']) {
   try { docs[f] = load(f); ok(`${f} parses`, true); }
   catch (e) { ok(`${f} parses`, false, e.message); }
 }
@@ -97,7 +97,7 @@ const measuringOnly = key => {
 ok('the morning\'s measuring is given the Facebook and Threads keys in its one asking step, which never posts',
   measuringOnly('FB_ACCESS_TOKEN') && measuringOnly('THREADS_ACCESS_TOKEN'));
 ok('no other workflow is given the Facebook key, and its check reads it and nothing more', fs.readdirSync(join(ROOT, '.github/workflows'))
-  .filter(f => !['approve.yml', 'facebook-check.yml', 'token-check.yml', 'insights.yml', 'comments.yml', 'still-up.yml'].includes(f))
+  .filter(f => !['approve.yml', 'auto.yml', 'facebook-check.yml', 'token-check.yml', 'insights.yml', 'comments.yml', 'still-up.yml'].includes(f))
   .every(f => !/FB_ACCESS_TOKEN/.test(fs.readFileSync(join(ROOT, '.github/workflows', f), 'utf8')))
   && (fs.readFileSync(join(ROOT, '.github/workflows/facebook-check.yml'), 'utf8').match(/secrets\.FB_ACCESS_TOKEN/g) || []).length === 1);
 /* Threads is another service with a key of its own (lib/threads.mjs), so it
@@ -119,7 +119,7 @@ ok('the Threads check reads and cannot post', (() => {
     && !/method:\s*'POST'|postToThreads|\bpost\(|threads_publish\b|\/threads['`]/.test(script);
 })());
 ok('no other workflow is given the Threads key', fs.readdirSync(join(ROOT, '.github/workflows'))
-  .filter(f => !['approve.yml', 'threads-check.yml', 'token-check.yml', 'insights.yml', 'comments.yml', 'still-up.yml'].includes(f))
+  .filter(f => !['approve.yml', 'auto.yml', 'threads-check.yml', 'token-check.yml', 'insights.yml', 'comments.yml', 'still-up.yml'].includes(f))
   .every(f => !/THREADS_/.test(fs.readFileSync(join(ROOT, '.github/workflows', f), 'utf8'))));
 /* The weekly check watches the Page's key as it watches Instagram's: it asks
    how long the key lasts and opens a reminder, and it can write to issues
@@ -589,7 +589,7 @@ ok('nothing starts any workflow but the builders, the watch and the clock — an
   const cm = docs['comments.yml']?.jobs || {};
   const readsOnly = /workflow_dispatch/.test(cm.read?.if || '')
     && ['send', 'drop'].every(j => /github\.event_name == 'issues'/.test(cm[j]?.if || '') && !/workflow_dispatch/.test(cm[j]?.if || ''));
-  return filesOk && may.replace(/\s/g, '') === "'watch.yml','clock.yml','comments.yml'" && readsOnly
+  return filesOk && may.replace(/\s/g, '') === "'watch.yml','clock.yml','comments.yml','auto.yml'" && readsOnly
     && /if \(!MAY_START\.has\(workflow\)\) throw/.test(clock)
     && named.join() === 'clock.yml' && /start\('watch\.yml'\)/.test(clock) && /start\('comments\.yml'\)/.test(clock);
 })());
@@ -998,7 +998,7 @@ ok('measuring what was posted cannot post', (() => {
     && /insights\.mjs/.test(bodies)
     && !/publish\.mjs/.test(bodies)
     && !/IG_USER_ID/.test(JSON.stringify(docs['insights.yml']));
-})(), 'the loop reads; only approve.yml writes to the account');
+})(), 'the loop reads; only approve.yml and auto.yml write to the account');
 
 ok('what the numbers mean is decided by a module, not the workflow', (() => {
   const steps = docs['insights.yml']?.jobs?.measure?.steps || [];
@@ -1471,7 +1471,7 @@ ok('reaching the library reports the articles as read', (() => {
       && fn.indexOf('readFeed(after.posted)') > fn.indexOf('writeFile(path, JSON.stringify(after');
   })(), 'nothing is on the page that is not in the record');
   ok('and it travels with the record when the record is pushed',
-    /SHARED=\(data\/ledger\.json [^)]*data\/read\.json\)/.test(shared));
+    /SHARED=\(data\/ledger\.json [^)]*data\/read\.json[^)]*\)/.test(shared));
   ok('the watch makes the feed again from the record, so the page cannot drift from it', (() => {
     const steps = docs['watch.yml']?.jobs?.watch?.steps || [];
     const st = steps.find(x => /dv\.mjs readfeed/.test(x.run || ''));
@@ -1771,6 +1771,55 @@ ok('nothing that runs on the builder crops with ImageMagick\'s convert, which th
     /contents: read/.test(text) && !/contents: write|issues: write|actions: write/.test(text)
     && !/push-shared|git push|publish\.mjs/.test(text)
     && !/method:\s*['"](POST|DELETE)|['"]POST['"]|['"]DELETE['"]|writeFile|publish/.test(script));
+}
+
+/* ── Auto-post ──────────────────────────────────────────────────
+ * The owner, 2026-12-23: "can you start posting by yourself", "Build auto-post switch". The second and last path to the
+ * account. What the owner was told it would be is held here, line by line. */
+{
+  const au = docs['auto.yml'], J = au?.jobs || {}, text = fs.readFileSync(join(ROOT, '.github/workflows/auto.yml'), 'utf8');
+  const steps = J.publish?.steps || [], i = re => steps.findIndex(st => re.test(`${st.run || ''}${st.with?.script || ''}`));
+  const say = st => `${st?.run || ''}${st?.with?.script || ''}`;
+  ok('two workflows can post and no third: the owner\'s approval, and the switch the owner turned on', (() => {
+    const can = fs.readdirSync(join(ROOT, '.github/workflows')).filter(f => /node automation\/publish\.mjs/.test(fs.readFileSync(join(ROOT, '.github/workflows', f), 'utf8')));
+    return can.sort().join() === 'approve.yml,auto.yml';
+  })());
+  ok('only an issue the owner opens can turn auto-post on or off', /github\.event\.issue\.user\.login == github\.repository_owner/.test(J.switch?.if || '')
+    && /startsWith\(github\.event\.issue\.title, '\/auto'\)/.test(J.switch?.if || '') && Object.keys(on(au)).sort().join() === 'issues,workflow_dispatch'
+    && !/auto\.mjs switch/.test(JSON.stringify([J.choose, J.publish, J.tidy])));
+  ok('nothing in the repository turns it on by itself: no script opens an "/auto" issue', (() => {
+    const files = [...fs.readdirSync(join(ROOT, 'automation')).filter(f => /\.(mjs|sh)$/.test(f) && !/^test/.test(f)).map(f => 'automation/' + f), ...fs.readdirSync(join(ROOT, '.github/workflows')).map(f => '.github/workflows/' + f)];
+    return files.every(f => !/title:\s*[`'"]\/auto/i.test(fs.readFileSync(join(ROOT, f), 'utf8')));
+  })());
+  ok('the hour is taken up, and the owner told of each Reel, before the job that can post begins', (() => {
+    const c = (J.choose?.steps || []).map(say), take = c.findIndex(x => /auto\.mjs take/.test(x)), tell = c.findIndex(x => /issues\.create\(/.test(x));
+    return take >= 0 && /^automation\/push-shared\.sh/.test(c[take].trim()) && tell > take && /assignees: \[context\.repo\.owner\]/.test(c[tell]) && J.publish?.needs === 'choose'
+      && /needs\.choose\.result == 'success'/.test(J.publish?.if || '') && !JSON.stringify(J.choose).includes('secrets.');
+  })());
+  ok('after the wait, and before the keys are read, the switch, the message and the story are looked at again', (() => {
+    const wait = i(/dv\.mjs until/), read = i(/listForRepo/), still = i(/auto\.mjs still/), claim = i(/dv\.mjs claim/), post = i(/publish\.mjs --plan/);
+    const r = say(steps[read]);
+    return wait >= 0 && wait < read && read < still && still < claim && claim < post && /creator: context\.repo\.owner/.test(r) && /origin\/main:\$\{p\}/.test(r)
+      && /steps\.still\.outputs\.go == 'yes'/.test(steps[claim].if) && /steps\.still\.outputs\.go == 'yes'/.test(steps[post].if) && /steps\.claim\.outputs\.go == 'yes'/.test(steps[post].if);
+  })());
+  ok('the keys are given to its posting step alone, the same ones as an approval\'s', (() => {
+    const keyed = Object.values(J).flatMap(j => j.steps || []).filter(st => /secrets\./.test(JSON.stringify(st)));
+    return keyed.length === 1 && JSON.stringify(keyed[0].env) === JSON.stringify(secretSteps[0].env) && keyed[0].run === secretSteps[0].run && !/secrets\./.test(JSON.stringify({ ...J.publish, steps: [] }));
+  })());
+  ok('one that does not go out stops the rest, and turns auto-post off', J.publish?.strategy?.['fail-fast'] === true && J.publish?.strategy?.['max-parallel'] === 1 && (() => {
+    const stop = steps.find(st => /auto\.mjs stop/.test(st.run || ''));
+    return /failure\(\)/.test(stop?.if || '') && /settle\.outputs\.failed != ''/.test(stop?.if || '') && /auto\.mjs tidy/.test(JSON.stringify(J.tidy)) && /always\(\)/.test(J.tidy?.if || '');
+  })());
+  ok('it posts by the steps an approval posts by, in the same order', (() => {
+    const order = list => list.map(st => (/(?:dv\.mjs (?:plan|due|until|claim|settle)|publish\.mjs)/.exec(st.run || '') || [])[0]).filter(Boolean).join();
+    return order(steps) === order(docs['approve.yml'].jobs.publish.steps);
+  })());
+  ok('no words anybody wrote are pasted into its scripts', !/\$\{\{[^}]*(?:issue\.(?:title|body)|comment\.body|label|posted|failed|outputs\.said|outputs\.why)[^}]*\}\}/.test(
+    Object.values(J).flatMap(j => j.steps || []).map(say).join('\n')));
+  ok('the watch starts it when an hour of it is near, and it can hold nothing up', (() => {
+    const w = docs['watch.yml'].jobs.watch.steps, near = w.findIndex(st => /auto\.mjs near/.test(st.run || '')), start = w.findIndex(st => /--start auto\.yml/.test(st.run || ''));
+    return near >= 0 && start === near + 1 && w[near]['continue-on-error'] === true && w[start]['continue-on-error'] === true && /near == 'yes'/.test(w[start].if) && near < w.findIndex(st => /shortlist\.mjs/.test(st.run || ''));
+  })());
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

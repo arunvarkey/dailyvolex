@@ -49,6 +49,20 @@ jobs:
         with:
           node-version: '22'
 
+      # The one thing here that has to be on time. When the owner's auto-post
+      # is on and an hour of it is near, it is started: auto.yml then reads the
+      # owner's switch for itself, and does nothing without it.
+      - name: Is an hour of auto-post near?
+        id: auto
+        continue-on-error: true
+        run: node automation/auto.mjs near
+      - name: Start auto-post
+        if: steps.auto.outputs.near == 'yes'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node automation/clock.mjs --start auto.yml
+
       # Stop before doing anything expensive if the owner has not dealt with
       # the last BREAKING story. A queue of unanswered alerts is not a feed,
       # and opening more of them does not make the news more likely to be

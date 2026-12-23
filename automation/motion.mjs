@@ -54,6 +54,7 @@ import { MOST_FILE, titlesFor, wikiQuery, filePictures, galleryQuery, galleryPic
 import { BOT_AGENT } from './lib/agent.mjs';
 import { score, wav } from './lib/score.mjs';
 import { imagesFromArticle, isFurniture, biggerVariants } from './lib/articleimage.mjs';
+import { waitsFor, toMind } from './lib/auto.mjs';
 import { finder, nameIn, willNotBeRead } from './lib/roundabout.mjs';
 import { fetchFeed } from './lib/rss.mjs';
 import { coverageFeeds, otherReports, isStockish, fileWanted, fileByAddress } from './lib/newspics.mjs';
@@ -1214,7 +1215,8 @@ async function attachCovers(now) {
    at, with a newsroom's headline card in it). Until it is, the app shows it
    as being checked and offers no button to post it. A Reel made again is
    looked at again: attach() clears the mark.
-     node automation/motion.mjs --checked --edition <id> --reels india-3-moving,india-9-5w */
+     node automation/motion.mjs --checked --edition <id> --reels india-3-moving,india-9-5w
+   and with --alone, it may go out by itself when the owner has auto-post on (aloneOrNot) */
 const ENOUGH_NEWS = 3;
 const asksOf = story => (!endingOf(story) || story.ask ? 2 : 1);
 /* Beside the last Reel of its kind that went out (lib/better.mjs, against):
@@ -1295,6 +1297,27 @@ async function review() {
   }
   say(`\n${posts.length} Reel(s) looked at, ${wrong} with something in the way. Look at every frame sheet and every picture's page, then --checked.`);
 }
+/* May it go out by itself, when the owner has auto-post on (lib/auto.mjs)? Never where its words are of a death, a crime,
+   an arrest, politics or somebody accused; and where they are not, only on the word of whoever looked at it. */
+function aloneOrNot(edition, p, yes, now) {
+  const story = find(edition, p.of)?.story, why = p.motion ? waitsFor(story, p) : [{ what: 'a 5 Ws Reel', word: '' }], mind = toMind(story, p);
+  delete p.alone;
+  if (why.length) { say(`${p.id}: waits for the owner's tap — ${why.map(w => `${w.what}${w.word ? ` (“${w.word}”)` : ''}`).join(', ')}`); return false; }
+  if (yes) p.alone = now;
+  say(`${p.id}: ${yes ? 'may go out by itself, at an hour of auto-post' : 'waits for the owner\'s tap. If nobody in it dies, is hurt, accused or charged and it is not politics: --alone'}${mind.length ? ` — mind: ${mind.join(', ')}` : ''}`);
+  return yes;
+}
+/* The mark by itself, on one passed already, and taken back: --alone, --tap --edition <id> --reels world-11-moving */
+async function markAlone(yes) {
+  const edition = await load(ROOT, arg('edition')), ids = String(arg('reels') || '').split(',').map(x => x.trim()).filter(Boolean);
+  if (!ids.length) throw new Error('which Reels? --reels world-11-moving,sports-2-moving');
+  for (const id of ids) {
+    const p = edition.sections.flatMap(s => s.posts || []).find(x => x.id === id && x.kind === 'video' && x.checked);
+    if (!p) throw new Error(`there is no Reel ${id} in ${edition.id} that was looked at`);
+    if (yes) aloneOrNot(edition, p, true, new Date().toISOString()); else { delete p.alone; say(`${id}: waits for the owner's tap`); }
+  }
+  await saveInPlace(ROOT, edition);
+}
 async function checkedReels() {
   const edition = await load(ROOT, arg('edition'));
   const ids = String(arg('reels') || '').split(',').map(x => x.trim()).filter(Boolean);
@@ -1325,6 +1348,7 @@ async function checkedReels() {
     p.against = { better: side.better, best: side.best, behind: side.behind };
     say(`${id}: better than the last one posted in ${side.better.length} — ${side.better.join(', ')}${side.best.length ? `; at its best in ${side.best.join(', ')}` : ''}${side.behind.length ? `; still to better: ${side.behind.join(', ')}` : ''}`);
     p.checked = now;
+    aloneOrNot(edition, p, flag('alone'), now);
   }
   await saveInPlace(ROOT, edition);
   say(`${ids.length} Reel(s) marked as looked at in ${edition.id}: ${ids.join(', ')}`);
@@ -1363,6 +1387,7 @@ export async function main() {
   if (flag('attach-covers')) { await attachCovers(now); return; }
   if (flag('drop')) { await drop(); return; }
   if (flag('checked')) { await checkedReels(); return; }
+  if (flag('alone') || flag('tap')) { await markAlone(flag('alone')); return; }
   if (flag('review')) { await review(); return; }
   if (flag('quicken')) { await quicken(); return; }
   if (arg('trial')) {

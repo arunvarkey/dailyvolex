@@ -120,8 +120,16 @@ The rules below win over them, and nothing is ever made up.
 
 ## 3. Never
 
-- Never post, approve, or start a publish run. Only the owner's own `/approve`
-  posts. Never open a `/comment` or `/nocomment` issue.
+- Never post, approve, or start a publish run. What posts is the owner's own `/approve`,
+  or **auto-post while the owner has it on** ("can you start posting by yourself", "Build
+  auto-post switch", 2026-12-23; `automation/lib/auto.mjs`, `auto.yml`). **Only the owner
+  turns it on, off, or changes its hours: never open an `/auto` issue**, nor write
+  `data/auto.json` by hand. Never open a `/comment` or `/nocomment` issue.
+- What auto-post was promised to be stays so unless the owner says otherwise: only Reels
+  looked at and marked free to go (`--alone`); deaths, crimes, arrests, politics and anyone
+  accused wait for their tap; a message before each one, which stops it when closed; one
+  that fails turns it all off. The words that make a story wait are never loosened to let
+  one through.
 - Never ask for a key or token, and never put one in code, a commit or a log.
 - Nothing that costs money.
 - No newsroom's name on anything published, and nothing about how the channel

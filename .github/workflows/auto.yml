@@ -1,0 +1,331 @@
+name: Auto-post
+
+# Reels that go out by themselves, at the hours the owner chose.
+#
+# The owner, 2026-12-23: "can you start posting by yourself" — and, told what
+# it would be, "Build auto-post switch". What they were told is what it is
+# (automation/lib/auto.mjs, CLAUDE.md §3):
+#
+#   · Only the owner turns it on or off: an issue THEY open, "/auto on" with
+#     the hours under it, or "/auto off" — which is what the switch in the app
+#     opens, as the Approve button does. Authorship is the gate.
+#   · By itself goes only a Reel that was looked at and marked as free to go
+#     alone. Deaths, crimes, arrests, politics and anything that accuses
+#     someone wait for the owner's tap in approve.yml, always.
+#   · They have a message before each one, and closing it stops that one.
+#   · One that does not go out turns all of it off.
+#
+# This is the second and last path to the account, beside approve.yml. The
+# posting itself is approve.yml's, step for step: the same plan, the same
+# taking of the post so that it cannot go out twice, the same publisher, the
+# same record. What is different is whose word it goes on: not one approval,
+# but a switch — so the switch, the message and the story are all looked at
+# again in the minute before anything is sent.
+#
+#   switch    the owner turned it on or off
+#   choose    started by the watch when an hour is near: what goes at it, and
+#             the message to the owner before each
+#   publish   one turn for each Reel, one after another
+#   tidy      whatever was lined up and not sent is let go
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+# No lock, for approve.yml's reason. An hour is taken up once: that is
+# written to data/auto.json by push-shared.sh, which starts again from main
+# when main has moved, before anything else is done.
+
+jobs:
+  switch:
+    if: >
+      github.event_name == 'issues' &&
+      (startsWith(github.event.issue.title, '/auto') ||
+       startsWith(github.event.issue.title, '/Auto')) &&
+      github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # Never through a shell: a person wrote these words.
+      - name: Read what was asked
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            fs.mkdirSync('work', { recursive: true });
+            fs.writeFileSync('work/title.txt', context.payload.issue.title || '', 'utf8');
+            fs.writeFileSync('work/body.txt', context.payload.issue.body || '', 'utf8');
+      - name: Set the switch
+        id: set
+        run: |
+          automation/push-shared.sh "Auto-post switched" -- \
+            node automation/auto.mjs switch --title-file work/title.txt --body-file work/body.txt \
+              --issue "${{ github.event.issue.number }}"
+      - name: Say so, and close it
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          SAID: ${{ steps.set.outputs.said }}
+        with:
+          retries: 3
+          script: |
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const ok = '${{ job.status }}' === 'success' && process.env.SAID;
+            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number,
+              body: ok ? process.env.SAID : `🔴 The switch could not be set — see [the run](${run}). Nothing goes out by itself on the strength of this.` });
+            if (ok) await github.rest.issues.update({ ...context.repo, issue_number: context.issue.number, state: 'closed' });
+
+  choose:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      any:   ${{ steps.take.outputs.any }}
+      turns: ${{ steps.tell.outputs.turns }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # The switch as the owner left it: their own issues, newest first, and
+      # the one the file names, however long ago it was.
+      - name: Read the owner's switch
+        uses: actions/github-script@v7
+        with:
+          retries: 3
+          script: |
+            const fs = require('fs');
+            let named = null;
+            try { named = JSON.parse(fs.readFileSync('data/auto.json', 'utf8')).issue; } catch (e) {}
+            const { data } = await github.rest.issues.listForRepo({ ...context.repo, creator: context.repo.owner,
+              state: 'all', sort: 'created', direction: 'desc', per_page: 100 });
+            const all = [...data];
+            if (named && !all.some(i => i.number === named))
+              all.push((await github.rest.issues.get({ ...context.repo, issue_number: named })).data);
+            fs.mkdirSync('work', { recursive: true });
+            fs.writeFileSync('work/issues.json', JSON.stringify(all.map(i => ({
+              number: i.number, title: i.title, body: i.body || '', user: i.user.login, at: i.created_at }))), 'utf8');
+      - name: See what goes at this hour, and take the hour up
+        id: take
+        run: |
+          automation/push-shared.sh "Auto-post chose" -- \
+            node automation/auto.mjs take --issues work/issues.json \
+              --owner "${{ github.repository_owner }}" --out work/turns.json
+      # The message before each one. Headlines come from the file, never
+      # pasted into this script. What the next job is handed has names and
+      # times in it and nothing anybody wrote.
+      - name: Tell the owner before each one
+        id: tell
+        if: steps.take.outputs.any == 'yes'
+        uses: actions/github-script@v7
+        with:
+          retries: 3
+          script: |
+            const fs = require('fs');
+            const turns = JSON.parse(fs.readFileSync('work/turns.json', 'utf8'));
+            for (const t of turns) {
+              const { data } = await github.rest.issues.create({ ...context.repo, title: t.notice.title, body: t.notice.body,
+                labels: ['auto-post'], assignees: [context.repo.owner] });
+              t.notice = data.number;
+            }
+            fs.writeFileSync('work/lines.txt', turns.map(t => `${t.n} ${t.edition} ${t.post} ${t.at} ${t.notice}`).join('\n') + '\n', 'utf8');
+            core.setOutput('turns', JSON.stringify(turns));
+      # Lined up as an approval is, so that the app shows it, the next
+      # approval keeps clear of it, and the turn that sends it can take it.
+      - name: Line them up
+        if: steps.take.outputs.any == 'yes'
+        run: |
+          set -e
+          while read -r n edition post at notice; do
+            [ -n "$n" ] || continue
+            sha=$(git log -1 --format=%H -- "data/editions/$edition")
+            printf '/approve %s at:%s' "$post" "$at" > work/comment.txt
+            node automation/dv.mjs plan --comment-file work/comment.txt --edition "$edition" --sha "$sha" \
+              --from command --current "data/editions/$edition/edition.json" --out work/plan.json
+            automation/push-shared.sh "Lined up to post" -- \
+              node automation/dv.mjs hold --plan work/plan.json --edition "$edition" --sha "$sha" --from command \
+                --issue "$notice" --run "${{ github.run_id }}-$n" \
+                --run-url "${{ github.server_url }}/${{ github.repository }}/issues/$notice" --out work/when.json
+          done < work/lines.txt
+
+  publish:
+    needs: choose
+    if: >
+      github.event_name == 'workflow_dispatch' &&
+      needs.choose.result == 'success' && needs.choose.outputs.any == 'yes'
+    strategy:
+      # One after another, and the first that fails stops the rest.
+      max-parallel: 1
+      fail-fast: true
+      matrix:
+        turn: ${{ fromJSON(needs.choose.outputs.turns || '[]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      EDITION: ${{ matrix.turn.edition }}
+      POST:    ${{ matrix.turn.post }}
+      AT:      ${{ matrix.turn.at }}
+      NOTICE:  ${{ matrix.turn.notice }}
+      HELD:    ${{ github.run_id }}-${{ matrix.turn.n }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # From here to the record: approve.yml's steps, in its order.
+      - name: Check out exactly what goes out
+        id: at
+        run: |
+          set -e
+          SHA=$(git log -1 --format=%H -- "data/editions/$EDITION")
+          [ -n "$SHA" ] || { echo "no commit has ever carried edition $EDITION"; exit 1; }
+          mkdir -p work
+          git show "origin/main:data/editions/$EDITION/edition.json" > work/edition-now.json
+          git checkout "$SHA" -- data/ || { sleep 5; git checkout "$SHA" -- data/; }
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+      - name: Work out what is posted
+        run: |
+          printf '/approve %s at:%s' "$POST" "$AT" > work/comment.txt
+          node automation/dv.mjs plan --comment-file work/comment.txt --edition "$EDITION" \
+            --sha "${{ steps.at.outputs.sha }}" --from command --current work/edition-now.json --out work/plan.json
+      - name: See when it goes out
+        id: due
+        run: |
+          git fetch -q origin main
+          git show "origin/main:data/held/$HELD.json" > work/held-now.json 2>/dev/null || rm -f work/held-now.json
+          git show origin/main:data/ledger.json > work/ledger-now.json 2>/dev/null || rm -f work/ledger-now.json
+          node automation/dv.mjs due --plan work/plan.json --edition "$EDITION" --run "$HELD" \
+            --held-file work/held-now.json --ledger work/ledger-now.json --out work/schedule.json
+      - name: Wait for its time
+        if: steps.due.outputs.go == 'yes'
+        run: node automation/dv.mjs until --schedule work/schedule.json
+
+      # The minute before it is sent: the owner's switch, their message, and
+      # the story, all as they stand now (lib/auto.mjs, stillGoes).
+      - name: Read the switch and the message again
+        if: steps.due.outputs.go == 'yes'
+        uses: actions/github-script@v7
+        with:
+          retries: 3
+          script: |
+            const fs = require('fs');
+            const { execFileSync } = require('child_process');
+            execFileSync('git', ['fetch', '-q', 'origin', 'main']);
+            const main = p => { try { return execFileSync('git', ['show', `origin/main:${p}`], { encoding: 'utf8', maxBuffer: 1 << 28 }); } catch (e) { return ''; } };
+            const state = main('data/auto.json');
+            fs.writeFileSync('work/auto-now.json', state || '{}', 'utf8');
+            fs.writeFileSync('work/edition-last.json', main(`data/editions/${process.env.EDITION}/edition.json`) || '{}', 'utf8');
+            let named = null;
+            try { named = JSON.parse(state).issue; } catch (e) {}
+            const { data } = await github.rest.issues.listForRepo({ ...context.repo, creator: context.repo.owner,
+              state: 'all', sort: 'created', direction: 'desc', per_page: 100 });
+            const all = [...data];
+            if (named && !all.some(i => i.number === named))
+              all.push((await github.rest.issues.get({ ...context.repo, issue_number: named })).data);
+            fs.writeFileSync('work/issues.json', JSON.stringify(all.map(i => ({
+              number: i.number, title: i.title, body: i.body || '', user: i.user.login, at: i.created_at }))), 'utf8');
+            const issue_number = Number(process.env.NOTICE);
+            const { data: notice } = await github.rest.issues.get({ ...context.repo, issue_number });
+            const { data: comments } = await github.rest.issues.listComments({ ...context.repo, issue_number, per_page: 100 });
+            fs.writeFileSync('work/notice.json', JSON.stringify({ state: notice.state,
+              comments: comments.map(c => ({ user: c.user.login, body: c.body || '' })) }), 'utf8');
+      - name: Does it still go?
+        id: still
+        if: steps.due.outputs.go == 'yes'
+        run: |
+          node automation/auto.mjs still --issues work/issues.json --notice work/notice.json --state work/auto-now.json \
+            --edition-file work/edition-last.json --owner "${{ github.repository_owner }}" --post "$POST"
+      - name: Take the post, so it can never go out twice
+        id: claim
+        if: steps.due.outputs.go == 'yes' && steps.still.outputs.go == 'yes'
+        run: |
+          automation/push-shared.sh "Going out" -- \
+            node automation/dv.mjs claim --run "$HELD" --post "$POST" --by "${{ github.run_attempt }}.${{ matrix.turn.n }}"
+
+      - name: Post to Instagram
+        if: steps.due.outputs.go == 'yes' && steps.still.outputs.go == 'yes' && steps.claim.outputs.go == 'yes'
+        env:
+          IG_USER_ID:      ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
+          THREADS_USER_ID:      ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: node automation/publish.mjs --plan work/plan.json --schedule work/schedule.json
+
+      - name: Remember what was posted, so it never comes round again
+        id: settle
+        if: always() && steps.claim.outcome == 'success' && steps.claim.outputs.go == 'yes'
+        run: |
+          automation/push-shared.sh "Posted $(date -u +%Y-%m-%d)" -- \
+            node automation/dv.mjs settle --issue "$NOTICE" --edition "$EDITION" --run "$HELD" --post "$POST"
+
+      # One that did not go out, whatever the reason: nothing more goes by
+      # itself until the owner turns it on again.
+      - name: Turn auto-post off, because one did not go out
+        id: stop
+        if: failure() || (always() && steps.settle.outputs.failed != '')
+        run: |
+          automation/push-shared.sh "Auto-post stopped itself" -- \
+            node automation/auto.mjs stop --why "$POST of $EDITION did not go out"
+
+      # Headlines are somebody else's words: through the environment.
+      - name: Say so on the message
+        if: always() && !cancelled()
+        uses: actions/github-script@v7
+        env:
+          POSTED: ${{ steps.settle.outputs.posted }}
+          FAILED: ${{ steps.settle.outputs.failed }}
+          WHY:    ${{ steps.still.outputs.why || steps.due.outputs.reason || steps.claim.outputs.why }}
+        with:
+          retries: 3
+          script: |
+            const issue_number = Number(process.env.NOTICE);
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const bad = '${{ job.status }}' !== 'success' || process.env.FAILED;
+            await github.rest.issues.createComment({ ...context.repo, issue_number,
+              body: bad ? `🔴 This did not go out — see [the run](${run}). Look on Instagram first: it has published one and answered with an error.`
+                  + '\n\n🔴 Auto-post has turned itself off. Nothing more goes out by itself until you turn it on again in the app.'
+                : process.env.POSTED ? `✅ Posted: **${process.env.POSTED}**.` : `Not sent: ${process.env.WHY || 'there was nothing left to send'}.` });
+            if (!bad) await github.rest.issues.update({ ...context.repo, issue_number, state: 'closed' });
+
+  tidy:
+    needs: [choose, publish]
+    if: always() && github.event_name == 'workflow_dispatch' && needs.choose.outputs.any == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Let go of what was not sent
+        run: |
+          automation/push-shared.sh "Auto-post put away" -- \
+            bash -c 'node automation/auto.mjs tidy --run "${{ github.run_id }}" && node automation/dv.mjs held-index'
+      - name: Nothing goes by itself after a run that broke
+        if: needs.choose.result == 'failure' || needs.publish.result == 'failure'
+        run: |
+          automation/push-shared.sh "Auto-post stopped itself" -- \
+            node automation/auto.mjs stop --why "a run of it broke"

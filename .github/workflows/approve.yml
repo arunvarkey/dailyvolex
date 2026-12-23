@@ -1,7 +1,8 @@
 name: Publish on approval
 
-# The ONLY path that posts to Instagram. It runs when the repository OWNER
-# approves — never on a schedule, and never from anyone else.
+# The path that posts what the repository OWNER approves — never on a
+# schedule, and never from anyone else. (There is one other, auto.yml: Reels
+# that go out by themselves while the owner has that switched on.)
 #
 # Two ways to approve, both the owner's:
 #   · comment  /approve india-2  on the approval issue

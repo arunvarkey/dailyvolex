@@ -11785,5 +11785,59 @@ ok('and the word above the headline follows the desk',
   ok('a short bar\'s figure stands beside it, whole', /const fits = bw > g\.measureText\(v\)\.width/.test(read('automation/scene-draw.js')));
 }
 
+/* Auto-post (the owner, 2026-12-23: "can you start posting by yourself", "Build auto-post switch"). */
+{
+  const A = await import('./lib/auto.mjs'), src = readFileSync(join(TEST_ROOT, 'automation/lib/auto.mjs'), 'utf8');
+  const day = '2026-12-24T', asked = A.parseAsk('/auto on', 'hours: 07:00, 19:00\neach: 2\n\nTurned on from the app.');
+  ok('the owner\'s words set the switch: the hours, and how many', asked.on === true && asked.hours.join() === '07:00,19:00' && asked.each === 2 && A.parseAsk('/Auto off').on === false
+    && A.parseAsk('/auto on', 'hours: 19:00').each === 1);
+  ok('and words that cannot be read change nothing', ['hours: 7pm', 'hours: 19:15', '', 'hours: 07:00\neach: 9', 'hours: 01:00, 02:00, 03:00, 04:00, 05:00, 06:00, 07:00'].every(b => A.parseAsk('/auto on', b).error)
+    && A.parseAsk('/auto').error && A.parseAsk('/approve top').error);
+  const issue = (number, title, user, at, body = 'hours: 07:00') => ({ number, title, user, at, body });
+  ok('only the owner\'s own issue counts, and the newest of them', A.standing([issue(1, '/auto on', 'them', 1)], 'owner').on === false
+    && A.standing([issue(1, '/auto on', 'owner', 1), issue(2, '/auto off', 'owner', 2)], 'owner').on === false
+    && A.standing([issue(2, '/auto off', 'owner', 2), issue(3, '/auto on', 'owner', 3), issue(4, '/auto off', 'them', 4)], 'owner').issue === 3
+    && A.standing([issue(1, '/auto on', undefined, 1)], undefined).on === false && A.standing([], 'owner').on === false);
+  const on = A.setTo(null, asked, { issue: 9, now: day + '00:00:00Z' });
+  ok('an hour is taken up from half an hour before it, at the tick before', A.hourDue(on, day + '01:00:20Z') === day + '01:30:00.000Z' && A.hourDue(on, day + '00:30:00Z') === null
+    && A.hourDue(on, day + '01:58:00Z') === day + '01:30:00.000Z' && A.hourDue(on, day + '02:30:00Z') === null && A.hourDue(on, day + '13:01:00Z') === day + '13:30:00.000Z'
+    && A.hourDue(A.setTo(on, { on: false }), day + '01:00:20Z') === null && A.nextHour(on, day + '02:00:00Z') === Date.parse(day + '13:30:00Z'));
+  const reel = (id, section, o = {}) => ({ id, section, edition: '2026-12-24', kind: 'reel', alone: 'x', made: day + '00:00:00Z', head: id, ...o });
+  const go = (ready, o = {}) => A.choose({ ready, at: day + '01:30:00Z', each: 2, ...o }).map(r => r.id).join();
+  ok('by itself goes only a Reel marked free to go, that is today\'s, and not one kept for a tap', go([reel('a', 'india'), reel('b', 'world', { alone: '' }), reel('c', 'world', { waits: true }), reel('d', 'world', { again: true }),
+    reel('e', 'world', { old: true }), reel('f', 'world', { kind: 'clip' }), reel('g', 'world', { made: '2026-12-22T20:00:00Z' })]) === 'a');
+  ok('two at an hour come from two desks where there are two', go([reel('a', 'india'), reel('b', 'india'), reel('c', 'world')]) === 'a,c' && go([reel('a', 'india'), reel('b', 'india')]) === 'a,b');
+  ok('what the owner lined up for the hour themselves counts', go([reel('a', 'india'), reel('b', 'world')], { lined: [day + '01:30:00Z'] }) === 'a' && go([reel('a', 'india')], { lined: [day + '01:30:00Z', day + '01:35:00Z'] }) === ''
+    && go([reel('a', 'india')], { lined: [day + '13:30:00Z', day + '14:00:00Z'] }) === 'a');
+  ok('one picked before is never picked again: it was stopped, or may be on Instagram all the same', go([reel('a', 'india'), reel('b', 'world')], { state: { slots: [{ at: 1, picks: [{ edition: '2026-12-24', post: 'a' }] }] } }) === 'b');
+  const t = A.takeUp(on, { hour: day + '01:30:00Z', picks: [reel('a', 'india'), reel('c', 'world')], now: day + '01:00:20Z' });
+  ok('the hour is written down as taken, and is not taken again', t.turns.map(x => x.at).join() === `${day}01:30:00.000Z,${day}01:35:00.000Z` && A.hourDue(t.state, day + '01:02:00Z') === null && A.hourDue(t.state, day + '01:31:00Z') === null);
+  ok('the owner always has twenty minutes to stop it, however late the hour was taken up', Date.parse(A.takeUp(on, { hour: day + '01:30:00Z', picks: [reel('a', 'india')], now: day + '01:31:10Z' }).turns[0].at) - Date.parse(day + '01:31:10Z') >= 20 * 60000);
+  const say = (head, told = []) => ({ display: head, told });
+  ok('deaths, crimes, arrests, politics, war and anyone accused wait for the owner\'s tap', ['Eight people killed as a bus crashes', 'Clint Eastwood dies at 96', 'Two arrested over the loan', 'The minister opens a bridge', 'She is accused of hiding it',
+    'Police find the car', 'The party wins the vote', 'A court orders a clean-up', 'Farmers protest at the gate', 'Missiles fall on Kyiv', 'Three hurt in a fall', 'He was charged with theft', 'CBI looks into it', 'Banned for doping', 'A baby is found', 'The temple reopens']
+    .every(x => A.waitsFor(say(x)).length) && A.waitsFor(say('A quiet headline', ['Then the police came.'])).length && A.waitsFor({}).length);
+  ok('and a story of none of those does not', ['Mistletoe has more DNA than anything else ever fully read', 'Fraser-McGurk hits the fastest century, off 32 balls', 'Wales has a rainforest, and £13m has just been raised to save it',
+    'India’s first astronaut flight is now planned for 2028', 'The first woman CEO of a state cricket body', 'El Nino will be at its strongest in January'].every(x => !A.waitsFor(say(x)).length)
+    && A.toMind(say('It was told to the Lok Sabha')).join() === 'lok sabha');
+  const film = { checked: 'x', alone: 'x', motion: { narration: 'It rained. It will rain again.' } }, tale = { display: 'Rain', told: ['It rained.'] };
+  const still = o => A.stillGoes({ state: on, said: asked, notice: { state: 'open', comments: [] }, owner: 'owner', story: tale, post: film, ...o });
+  ok('in the minute before it is sent it goes only if everything still stands', still({}).go === true && !still({ said: { on: false } }).go && !still({ state: A.stopFor(on, 'x') }).go && !still({ state: { ...on, on: false } }).go
+    && !still({ notice: { state: 'closed' } }).go && !still({ notice: null }).go && !still({ notice: { state: 'open', comments: [{ user: 'owner', body: 'Stop' }] } }).go && still({ notice: { state: 'open', comments: [{ user: 'them', body: 'stop' }] } }).go
+    && !still({ story: { ...tale, withdrawn: true } }).go && !still({ post: { ...film, alone: '' } }).go && !still({ post: { ...film, checked: null } }).go && !still({ story: { ...tale, told: ['It snowed.'] } }).go
+    && !still({ story: { ...tale, display: 'Two killed in the rain' } }).go && !still({ post: null }).go);
+  const off = A.stopFor(on, 'world-1 did not go out', day + '02:00:00Z');
+  ok('one that failed turns it off until the owner turns it on again', off.on === false && /world-1/.test(off.stopped.why) && A.stopFor(off, 'another').stopped.why === off.stopped.why && A.hourDue(off, day + '13:00:00Z') === null
+    && A.setTo(off, asked, { issue: 10 }).stopped === null);
+  const n = A.noticeOf({ at: day + '01:30:00.000Z', head: 'A `head` @someone <b>' }, { repo: 'a/b', file: 'x.mp4' });
+  ok('the message says when, in India first, and how to stop it', /^Going out at 7:00 am India: A head someone b$/.test(n.title) && /7:00 am India \(1:30 am UK\)/.test(n.body) && /close this message/.test(n.body) && /raw\.githubusercontent\.com\/a\/b\/main\/x\.mp4/.test(n.body)
+    && A.sayHours(['07:00', '13:30', '19:00']) === '7 am, 1:30 pm and 7 pm');
+  ok('its rule is pure, so the app and the job that posts read the same one', !/from 'node:|require\(|process\./.test(src) && !/^import/m.test(src));
+  ok('a Reel is marked free to go alone only when it is looked at, and never one that waits for a tap', (() => {
+    const m = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'), f = m.slice(m.indexOf('function aloneOrNot'), m.indexOf('async function markAlone'));
+    return f.indexOf('delete p.alone') < f.indexOf('if (why.length)') && f.indexOf('if (why.length)') < f.indexOf('p.alone = now') && (m.match(/p\.alone = /g) || []).length === 1 && /x\.kind === 'video' && x\.checked\)/.test(m);
+  })());
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

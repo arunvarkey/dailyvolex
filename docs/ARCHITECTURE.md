@@ -3567,6 +3567,17 @@ is built, tested when it is, and written up here when it lands.
      seconds, twice. The hand's word comes first; only a narrow one, shown whole, needs none.
 133. **The watch for breaking news does not sleep** (2026-12-23). It stopped from 23:00 to 06:30 in India, because "nobody
      reads till seven". The owner is in Britain and posts then. `AWAKE` (`lib/clock.mjs`) is the whole day.
+134. **Reels that go out by themselves** (2026-12-23: "can you start posting by yourself", "Build auto-post switch"). A second
+     path to the account, `auto.yml`, whose posting steps are `approve.yml`'s in the same order (a test compares them). The
+     switch is an issue the owner opens (`/auto on` with `hours:` and `each:`, or `/auto off`); `data/auto.json` is what it was
+     set to, for the app, and posts nothing by itself: the job reads the owner's own newest `/auto` issue again. The watch
+     starts it when an hour is near (`auto.mjs near`); it writes the hour down as taken (`push-shared.sh`), opens a message
+     to the owner for each Reel, lines them up in `data/held/` as an approval does, waits, and in the last minute asks
+     `stillGoes` of main: the switch, the message still open, the story not taken back, told again or about something
+     that waits for a tap. Then claim, publish, settle. One that fails stops the rest (`fail-fast`) and turns it off.
+     Three things decide what may go: the words (`waitsFor`, wide on purpose, no override), the mark of whoever looked
+     (`p.alone`, gone when the film is made again), and never one picked before, stopped or failed: it may be on Instagram.
+     Tests that said "only approve.yml posts" now say those two and no third.
 
 ## What still grows
 

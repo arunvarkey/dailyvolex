@@ -20,7 +20,9 @@ const sleep = msec => new Promise(r => setTimeout(r, msec));
 // The only workflows this may start: the watch, its own successor, and the
 // reading of comments — which, started this way, only reads: it sends a
 // comment only on an issue the owner opened (comments.yml, lib/comments.mjs).
-const MAY_START = new Set(['watch.yml', 'clock.yml', 'comments.yml']);
+// And auto-post, started by the watch when an hour of it is near: it does
+// nothing unless the owner's own "/auto on" stands (auto.yml, lib/auto.mjs).
+const MAY_START = new Set(['watch.yml', 'clock.yml', 'comments.yml', 'auto.yml']);
 
 async function start(workflow) {
   if (!MAY_START.has(workflow)) throw new Error(`the clock does not start ${workflow}`);

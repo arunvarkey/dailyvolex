@@ -152,6 +152,8 @@ this know what happened, who they are, why now, and why it matters?**
 
 All green: `node automation/motion.mjs --checked --edition E --reels a,b`,
 commit, push, and send it to the owner with one line on what is better in it.
+Add `--alone` when nobody in it dies, is hurt, accused, arrested or charged and it is not
+politics, war or faith: it may then go out by itself at an hour of the owner's auto-post.
 
 ## 7. What the owner has said, and what now stops it
 

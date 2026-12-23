@@ -699,6 +699,14 @@ body.in-editor #installHint{display:none!important}
 .dv-acts.is-row{flex:0 0 auto;gap:0}
 .dv-acts.is-row>*{min-height:40px;padding:0 .1rem;border:0;background:transparent;color:var(--tp);font:inherit;font-size:.82rem;font-weight:700;text-align:right;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:flex-end}
 .dv-asked{margin:0}
+.dv-auto{padding:.85rem .9rem .9rem;border:1px solid var(--ui-border2);border-radius:14px;background:var(--ui-card)}
+.dv-auto p{margin:0 0 .6rem;font-size:.95rem;line-height:1.45}
+.dv-auto ul{margin:-.2rem 0 .7rem;padding-left:1.1rem;font-size:.95rem;line-height:1.45;color:var(--ui-strong)}
+.dv-auto .today-btn{margin:0;width:100%}
+.dv-auto .dv-asked{margin:0}
+.dv-auto h3 .is-on{color:#2E6B4F;font-weight:700}
+.dv-auto .dv-stopped{color:#A3341A}
+.rs-tap{margin:0;font-size:.8rem;color:var(--ui-muted)}
 .dv-asked button{border:0;background:transparent;color:var(--tp);font:inherit;font-weight:700;padding:.3rem 0;cursor:pointer;text-decoration:underline}
 .dv-sheet{position:fixed;inset:0;z-index:400;background:rgba(22,19,15,.5);display:flex;align-items:flex-end;justify-content:center}
 .dv-sheet-in{width:100%;max-width:520px;max-height:88vh;overflow:auto;box-sizing:border-box;background:var(--ui-card);color:var(--ui-text);border-radius:20px 20px 0 0;padding:1.2rem 1.1rem calc(1.2rem + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:.8rem}
@@ -1859,7 +1867,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-23-n'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-23-p'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6317,6 +6325,70 @@ function dvSheet(kind, { edition, id, head, links = null }) {
   document.body.append(el);
   el.querySelector('button')?.focus({ preventScroll: true });
 }
+/* ══ Auto-post ═════════════════════════════════════════════════════
+ * The owner, 2026-12-23: "can you start posting by yourself" … "Build auto-post switch". The switch is an issue they open,
+ * as an approval is: "/auto on" with the hours under it, or "/auto off" (automation/lib/auto.mjs, .github/workflows/auto.yml). */
+const DV_AUTO = 'auto|switch';
+const dvAutoOff = () => dvIssue('/auto off', 'Turned off from the DailyVolex app.');
+function dvAutoCard({ A, state, shelf }) {
+  if (!A) return '';
+  const was = dvAskedAll()[DV_AUTO], on = !!state?.on && !state.stopped, abroad = dvClock(Date.now()) !== dvClock(Date.now(), 'Asia/Kolkata');
+  const hourSay = t => `${dvDay(t, 'Asia/Kolkata')} at ${dvClock(t, 'Asia/Kolkata')} India${abroad ? ` (${dvClock(t)} ${dvZone})` : ''}`;
+  let says = '<p>Reels go out by themselves at the hours you pick. Deaths, crimes, arrests, politics and anyone accused still wait for your tap.</p>';
+  if (on) {
+    const h = A.nextHour(state), slot = (state.slots || []).find(x => Date.parse(x.at) === h), keys = (slot?.picks || []).map(k => k.edition + '|' + k.post),
+      next = !h ? [] : slot ? shelf.waiting.filter(w => keys.includes(w.key)) : A.choose({ ready: shelf.ready, at: h, each: state.each, lined: shelf.waiting.filter(w => !w.late).map(w => w.due), state });
+    says = `<p><b>${state.each} Reel${state.each > 1 ? 's' : ''} at ${dvEsc(A.sayHours(state.hours))}</b>, India time. You get a message before each one; close it to stop that one.</p>${
+      h ? `<p>Next: ${dvEsc(hourSay(h))}.${next.length || slot ? '' : ' Nothing is ready to go by itself yet.'}</p>${next.length ? `<ul>${next.map(r => `<li>${dvEsc(r.head)}</li>`).join('')}</ul>` : ''}` : ''}`;
+  }
+  const acts = was ? `<p class="today-sent dv-asked"><b>One more tap.</b> Press the green <b>Create</b> on GitHub.
+      <a target="_blank" rel="noopener" href="${dvEsc(was.href)}">Open it again</a> · <button type="button" data-auto="undo">I did not press it</button></p>`
+    : on ? `<div class="dv-small"><button type="button" data-auto="set">Change the hours</button><a data-auto="off" target="_blank" rel="noopener" href="${dvEsc(dvAutoOff())}">Turn it off</a></div>`
+    : '<button type="button" class="today-btn" data-auto="set">Turn it on</button>';
+  return `<section class="rs-part dv-auto" id="rsAuto"><h3 class="today-part">Auto-post<span class="${on ? 'is-on' : ''}">${on ? 'On' : 'Off'}</span></h3>
+    ${state?.stopped ? `<p class="dv-stopped"><b>It stopped itself ${dvEsc(hourSay(state.stopped.at))}.</b> A Reel did not go out. Look on Instagram first: it can post one and still answer with an error.</p>` : ''}${says}${acts}</section>`;
+}
+function dvAutoSheet(A, state) {
+  document.querySelector('.dv-sheet')?.remove();
+  const el = document.createElement('div'); el.className = 'dv-sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Auto-post');
+  const hours = new Set(state?.hours?.length ? state.hours : ['07:00', '19:00']); let each = state?.hours?.length ? state.each || 1 : 1;
+  const all = [...new Set([...A.OFFERED, ...hours])].sort();
+  el.innerHTML = `<div class="dv-sheet-in"><h3>When should they go out?</h3><p class="dv-sheet-head">India time. Pick as many as you like.</p>
+    <div class="dv-chips">${all.map(h => `<button type="button" data-h="${dvEsc(h)}">${dvEsc(A.sayHours([h]))}</button>`).join('')}</div>
+    <p class="dv-sheet-head">How many each time?</p>
+    <div class="dv-chips">${[1, 2, 3].map(n => `<button type="button" data-n="${n}">${n}</button>`).join('')}</div>
+    <p class="dv-sheet-say" aria-live="polite"></p>
+    <a class="today-btn today-approve dv-go" target="_blank" rel="noopener" href="#">Turn it on</a>
+    <button type="button" class="today-btn ghost" data-close>Cancel</button></div>`;
+  const close = () => { el.remove(); document.removeEventListener('keydown', onKey); }, onKey = e => { if (e.key === 'Escape') close(); };
+  const draw = () => {
+    el.querySelectorAll('[data-h]').forEach(b => b.setAttribute('aria-pressed', String(hours.has(b.dataset.h))));
+    el.querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === each)));
+    const list = [...hours].sort(), body = `hours: ${list.join(', ')}\neach: ${each}\n\nTurned on from the DailyVolex app.`, bad = A.parseAsk('/auto on', body).error, a = el.querySelector('.dv-go');
+    el.querySelector('.dv-sheet-say').innerHTML = !list.length ? 'Pick an hour above.' : bad ? dvEsc(bad[0].toUpperCase() + bad.slice(1)) + '.'
+      : `<b>${each} Reel${each > 1 ? 's' : ''} at ${dvEsc(A.sayHours(list))} India</b>, ${list.length * each} a day, when that many are ready. Then press the green <b>Create</b> on GitHub.`;
+    a.href = bad ? '#' : dvIssue('/auto on', body); a.setAttribute('aria-disabled', String(!!bad));
+  };
+  el.addEventListener('click', e => {
+    if (e.target === el || e.target.closest('[data-close]')) return close();
+    const h = e.target.closest('[data-h]'), n = e.target.closest('[data-n]'), a = e.target.closest('.dv-go');
+    if (h) { hours.has(h.dataset.h) ? hours.delete(h.dataset.h) : hours.add(h.dataset.h); draw(); }
+    if (n) { each = +n.dataset.n; draw(); }
+    if (!a) return;
+    if (a.getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
+    dvAskedSet(DV_AUTO, { what: 'auto', href: a.href });
+    setTimeout(() => { close(); loadReels(); }, 400);
+  });
+  document.addEventListener('keydown', onKey);
+  document.body.append(el); draw();
+  el.querySelector('button')?.focus({ preventScroll: true });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-auto]'); if (!b) return;
+  if (b.dataset.auto === 'set') { const x = window.__dvAuto; if (x?.A) dvAutoSheet(x.A, x.state); return; }
+  dvAskedSet(DV_AUTO, b.dataset.auto === 'off' ? { what: 'auto', href: b.href } : null);
+  setTimeout(() => loadReels(), 600);
+});
 document.addEventListener('click', e => {
   // The Reel or the cards of a story: what is chosen stays chosen when the list is drawn again.
   const f = e.target.closest?.('[data-fmt]'), row = f && f.closest('details.today-post');
@@ -6339,7 +6411,7 @@ document.addEventListener('click', e => {
 });
 
 const dvAhead = new Map();           // asked for while the saved list is being drawn
-const TODAY_FILES = ['today', 'trends', 'feedback', 'comments', 'ledger', 'held'].map(k => `data/${k}.json`);
+const TODAY_FILES = ['today', 'trends', 'feedback', 'comments', 'ledger', 'held', 'auto'].map(k => `data/${k}.json`);
 let todayTurn = 0, todayDrawn = null;
 const todayState = () => {
   let sent = ''; try { sent = (localStorage.getItem('dv-sent') || '') + (localStorage.getItem('dv-asked') || ''); } catch (e) {}
@@ -6745,6 +6817,8 @@ async function loadToday({ quiet = false, saved = false } = {}) {
   const heldElse = new Map();         // edition|post -> the same, any edition's
   const spokenFor = [];               // every time already given out, any edition
   const notOut = [];                  // approved, and did not go out: said in red, first
+  let autoNow = null;                 // the auto-post switch: said here only when it has stopped itself
+  try { const r = await get('data/auto.json'); autoNow = r.ok ? await r.json() : null; } catch (e) { /* off is where it starts */ }
   const B = await dvModule('automation/lib/board.mjs', saved);
   let heldTotal = 0;                  // how many posts are written down as held, to see when that changes
   let waitingAll = [];                // everything approved and still to go out, any edition (lib/board.mjs)
@@ -7243,6 +7317,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
   /* What failed, first and in red (the owner, 2026-12-22: "if something failed
      thats more important for me make it in red lines everytime"). */
   const failed = [
+    ...(autoNow?.stopped ? ['<b>Auto-post stopped itself:</b> a Reel did not go out. Look on Instagram first, then turn it on again on the Reels page.'] : []),
     ...notOut.map(p => `<b>Did not go out:</b> ${esc(p.label || p.id)}${p.runUrl ? ` <a target="_blank" rel="noopener" href="${esc(p.runUrl)}">See what happened</a>` : ''}`),
     ...[...outToday].filter(r => r.kind && Date.now() - Date.parse(r.posted) > 15 * 60000).flatMap(r => [['fbId', 'Facebook'], ['threadsId', 'Threads']]
       .filter(([k]) => !r[k]).map(([, where]) => `<b>Not on ${where}:</b> ${esc(r.title || r.post)}. It is on Instagram.`)),
@@ -7917,6 +7992,8 @@ async function loadReels() {
   // What is on offer, in the editions the Today page shows, and the Reels made.
   const today = await getJson('data/today.json');
   const metas = today ? [today.regular, ...(today.breaking || [])].filter(Boolean) : [];
+  const [A, auto] = await Promise.all([dvModule('automation/lib/auto.mjs'), getJson('data/auto.json')]);
+  window.__dvAuto = { A, state: auto };
   const [B, T, heldNow, posts0] = await Promise.all([dvModule('automation/lib/board.mjs'), window.__dvTiming || dvModule('automation/lib/timing.mjs'),
     getJson('data/held.json').then(h => h?.held || []), getJson('data/ledger.json').then(l => l?.posted || [])]);
   if (T) window.__dvTiming = T;
@@ -8030,7 +8107,7 @@ async function loadReels() {
       return `<article class="rs-card" data-key="${esc(x.key)}">
         <video controls preload="none" poster="${esc(x.cover)}${v}" src="${esc(x.file)}${v}"></video>
         <div class="rs-side"><p class="rs-kick">${x.breaking ? '<b class="is-breaking">Breaking</b> · ' : ''}${esc(KIND[x.kind] || 'Reel')}${x.seconds ? ` · ${esc(String(Math.round(x.seconds)))}s` : ''}</p>
-          <h4>${esc(x.head)}</h4>
+          <h4>${esc(x.head)}</h4>${auto?.on && !x.alone ? '<p class="rs-tap">Waits for your tap</p>' : ''}
           ${dvActs({ edition: x.edition, id: x.id, head: x.head, seven: !!T && !!T.beforeSeven && T.beforeSeven() && x.kind !== 'clip' })}
         </div></article>`; };
     const line = (x, meta, acts) => `<li><img src="${esc(x.cover || B.coverOf(x.edition || '', x.id || ''))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
@@ -8064,6 +8141,7 @@ async function loadReels() {
     body.innerHTML = `
       <div class="today-head"><h2>Reels</h2>
         <button type="button" class="today-refresh" id="rlRefresh">Refresh</button></div>
+      ${dvAutoCard({ A, state: auto, shelf })}
       ${shelfHtml()}
 
       <details class="rl-maker" id="rlMaker"${makerOpen || draft.link || waiting.length ? ' open' : ''}><summary>Make a Reel from a video on X</summary>

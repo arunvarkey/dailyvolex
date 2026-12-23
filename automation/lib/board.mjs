@@ -85,7 +85,7 @@ export function reelsOf({ editions = [], ledger = [], waiting = [], now = Date.n
     const st = (s.stories || []).find(x => (x.display || x.headline) === p.story) || null, key = e.id + '|' + p.id;
     const item = { key, edition: e.id, id: p.id, of: p.of || '', group: e.kind === 'breaking' ? 'breaking' : s.id, section: s.id, breaking: e.kind === 'breaking', own: !!e.own,
       kind: p.explain ? 'five' : p.clip ? 'clip' : 'reel', head: (p.explain ? st?.fivew?.hook : st?.coverLine) || p.story || '', story: p.story || '',
-      kicker: st?.category || s.label || '', file: p.files[0], cover: p.small || p.cover || '', v: p.drawn || e.revisedAt || e.builtAt || '', seconds: p.seconds || null,
+      kicker: st?.category || s.label || '', file: p.files[0], cover: p.small || p.cover || '', v: p.drawn || e.revisedAt || e.builtAt || '', seconds: p.seconds || null, alone: p.alone || '',
       // A picture in it was passed over since: it is on its way to being made again.
       again: ((p.motion || p.explain || {}).pictures || []).some(x => (st?.photoPassed || []).some(u => u && (u === x.url || u === x.pageUrl))),
       made: p.motion?.made || p.explain?.made || p.clip?.made || p.drawn || e.builtAt || '' };

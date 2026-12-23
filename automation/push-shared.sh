@@ -29,8 +29,9 @@ shift
 # data/read.json is the public page's feed. It is made from the record by
 # the command that writes the record, so it travels with it. data/comments.json
 # is the comments: read every hour and sent on the owner's word, by
-# comments.yml, while approvals are posting (lib/comments.mjs).
-SHARED=(data/ledger.json data/weights.json data/held.json data/held data/comments.json data/read.json)
+# comments.yml, while approvals are posting (lib/comments.mjs). data/auto.json
+# is the auto-post switch and what went at each of its hours (lib/auto.mjs).
+SHARED=(data/ledger.json data/weights.json data/held.json data/held data/comments.json data/read.json data/auto.json)
 
 git config user.name  "dailyvolex-bot"
 git config user.email "noreply@github.com"
