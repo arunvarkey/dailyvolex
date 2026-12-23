@@ -316,6 +316,25 @@ const MARKED = /watermark|l_text:|overlay-|\/og-cache\/|\/\/(?:[^/]*\.)?(?:image
    same list, nothing with a mark asked for in its address, nothing small, and
    the same photograph only once however many newsrooms used it (lib/motion.mjs,
    distinctPictures). */
+/* The owner's own film (automation/from-video.mjs; the owner, 2026-12-23, with 71 seconds of a night in Lucknow: "Make a
+   reel with this news"): its moments, cut before, each into frames — fifteen a second, as a phone's film in the dark has
+   no more in it — and each shown once. */
+const OWN_FPS = 15;
+async function ownClips(story, key, dir) {
+  const out = [];
+  for (const [i, c] of (story.ownClips || []).entries()) {
+    const frames = join(dir, `${key}-own${i}`), src = join(ROOT, c.file);
+    if (!existsSync(src)) { say(`  film: ${c.file} is not here`); continue; }
+    await rm(frames, { recursive: true, force: true }); await mkdir(frames, { recursive: true });
+    const r = ff(['-i', src, '-an', '-vf', `fps=${OWN_FPS},scale=1080:-2`, '-q:v', '4', join(frames, '%03d.jpg')]);
+    const paths = r.status === 0 ? (await readdir(frames)).filter(f => f.endsWith('.jpg')).sort().map(f => join(frames, f)) : [];
+    if (paths.length < OWN_FPS) { say(`  film: ${c.file} could not be cut`); continue; }
+    const still = paths[Math.floor(paths.length / 2)];
+    out.push({ path: still, url: c.file, pageUrl: null, ...sizeOf(still), hash: hashOf(still), middle: hashOf(still, true), clip: true, own: true, fps: OWN_FPS, frames: paths, by: '' });
+  }
+  if (out.length) say(`  film: ${out.length} moments of the owner's own`);
+  return out;
+}
 async function picturesFor(edition, story, post, key, { told = [], desk = '' } = {}) {
   const dir = join(WORK, 'pics');
   await mkdir(dir, { recursive: true });
@@ -325,9 +344,11 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     found.push({ path, url: url || path, pageUrl: pageUrl || null, width, height, hash: hashOf(path), middle: hashOf(path, true) });
   };
 
-  // The story's own.
+  // The story's own. (A story told over the owner's own film: the film is it, below; its card is a frame of it.)
+  const film = await ownClips(story, key, dir);
   let own = null;
-  if (NET && story.photo?.url) {
+  if (film.length) own = film[0].path;
+  else if (NET && story.photo?.url) {
     const raw = join(dir, `${key}-own.raw`), out = join(dir, `${key}-0.jpg`);
     try {
       const { bytes } = await downloadImage(story.photo.url, raw, { publisher: true, referer: story.photo.pageUrl || null });
@@ -338,8 +359,9 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   const bare = bareOf(story);
   own = own || (bare ? null : pictureFor(story, post, join(dir, `${key}-0.jpg`)));
   if (!own && !(bare && NET)) return [];
-  if (own) take(own, story.photo?.url || null, story.photo?.pageUrl || null);
-  if (!NET) return distinctPictures(found);
+  if (film.length) found.length = 0;
+  else if (own) take(own, story.photo?.url || null, story.photo?.pageUrl || null);
+  if (!NET) return film.length ? film : distinctPictures(found);
 
   // The other newsrooms'.
   const passed = new Set((story.photoPassed || []).filter(Boolean));
@@ -416,6 +438,12 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   }
   const kept = distinctPictures(found);
   say(`  pictures: ${kept.length} of the news's own`);
+  // The owner's film first, then a photograph, then the film again: each a new moment of it, none twice.
+  if (film.length) {
+    const out = [film.shift()];
+    while (film.length || kept.length) { if (kept.length) out.push(kept.shift()); if (film.length) out.push(film.shift()); }
+    return out;
+  }
   // With none of its own, two of the other newsrooms' at least, or no Reel: one picture nobody has checked is not enough.
   if (!own && kept.length < 2) { say('  pictures: its own was taken off and fewer than two others were found — no Reel'); return []; }
 
@@ -706,7 +734,7 @@ export async function draw(chrome, port, s, outFile, coverFile, { audio = null, 
 /* The cover of a Reel being made, from a picture already fetched for it; null
    (a frame of the film stands for it, as before) where it cannot be drawn. */
 async function coverFor(chrome, port, { story, five = false, desk, pics }) {
-  const title = coverTitle(story, five), pic = pics.find(p => !p.file && !p.clip);
+  const title = coverTitle(story, five), pic = pics.find(p => p.own) || pics.find(p => !p.file && !p.clip);
   try {
     const bytes = await drawCover(chrome, port, coverOf({ five, title, desk, photo: pic ? `/${pic.path.slice(ROOT.length + 1)}` : null }));
     return { bytes, key: coverKey(title) };
@@ -791,7 +819,7 @@ async function makeAll(jobs, outDir) {
             ...(heard?.[r.parts[i]] ? { times: alignWords(pieces(text).flat(), heard[r.parts[i]], secs[r.parts[i]]).times } : {}) })) };
         const tl = voicedTimeline(r.view, { open: said.open, close: said.close,
           ...(TOLD ? { rests: arcOf(r.told).map(a => a.rest) } : {}),
-          pictures: [...r.pics.map(p => ({ name: p.who?.name || (p.file ? p.name : null), once: !!p.who })), ...(r.story.scenes || []).map(scene => ({ scene }))],
+          pictures: [...r.pics.map(p => ({ name: p.who?.name || (p.file ? p.name : null), once: !!(p.who || p.own) })), ...(r.story.scenes || []).map(scene => ({ scene }))],
           parts: r.told.map((text, i) => ({ text, ...said.parts[i] })) });
         const mood = moodOf(r.story, r.section.id);
         const variant = variantFor(mood, { breaking: r.edition.kind === 'breaking' });
@@ -803,7 +831,7 @@ async function makeAll(jobs, outDir) {
         const ours = r.story.scenes || [];
         const s = specOf(r.view, { desk, photo: web[0], photos: [...web, ...ours.map(() => null)], scenes: [...web.map(() => null), ...ours], files: r.pics.map(p => !!p.file),
           straps: r.pics.map(p => p.who || (p.file && p.role ? { name: p.name, role: p.role } : null)), timeline: tl, look,
-          clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by } : null)),
+          clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by, fps: p.fps || 30, own: !!p.own } : null)),
           where: r.pics.find(p => p.place)?.name || r.pics.where || null, ask: endingOf(r.story) });
         const dir = outDir(r);
         await mkdir(dir.root, { recursive: true });

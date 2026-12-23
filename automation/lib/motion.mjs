@@ -441,6 +441,7 @@ export function shotPlan(tl, pictures = 1) {
     const seen = [...shown].filter(i => !list[i]?.scene && !list[i]?.once).sort((x, y) => x - y), k = seen.indexOf(now);
     // After one of ours, the photograph longest unseen.
     const lastAt = i => cuts.reduce((a, c) => (c.pic === i ? c.at : a), -1);
+    if (!seen.length) return [...shown].filter(i => !list[i]?.scene).sort((x, y) => lastAt(x) - lastAt(y))[0] ?? now;
     return k < 0 ? [...seen].sort((x, y) => lastAt(x) - lastAt(y))[0] : seen.length > 1 ? seen[(k + 1) % seen.length] : now;
   };
   const cuts = [{ at: 0, pic: 0, move: 'in' }];
