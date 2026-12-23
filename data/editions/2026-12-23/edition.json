@@ -4676,7 +4676,11 @@
               ]
             }
           ],
-          "toldAt": "2026-12-23T22:24:31.841Z"
+          "toldAt": "2026-12-23T22:24:31.841Z",
+          "moving": {
+            "at": "2026-12-23T22:40:43.099Z",
+            "made": "world-7-moving"
+          }
         },
         {
           "headline": "EU, Netherlands push back on new US chip curbs in latest trade dispute",
@@ -6291,6 +6295,207 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-7-moving",
+          "of": "world-7",
+          "story": "Russia and Ukraine begin a 48-hour ceasefire for Christmas",
+          "files": [
+            "data/editions/2026-12-23/world/7/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-23/world/7/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23/world/7/moving-cover.jpg",
+          "small": "data/editions/2026-12-23/world/7/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23/caption-world-7-moving.txt",
+          "alts": "",
+          "coverKey": "1|Two days without war, for Christmas",
+          "drawn": "2026-12-23T22:40:43.099Z",
+          "seconds": 37,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-23T22:40:43.099Z",
+            "script": "Russia and Ukraine have begun a 48-hour ceasefire for Christmas, and both say they will answer if the other side breaks it.",
+            "headline": "Russia and Ukraine begin a 48-hour ceasefire for Christmas",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 14,
+            "asked": "[null,null,null]",
+            "better": [
+              "A number is right from the moment it shows, where it counted up through wrong ones",
+              "What is drawn comes in as the voice says it: a year, a name, a place",
+              "A line by the picture fills as the story is told, so you see how little is left",
+              "A drawing moves closer while you read it, where it stood still",
+              "The last page has a bigger picture, and what happened or a question under it"
+            ],
+            "measured": {
+              "shot": 4.66,
+              "wpm": 193,
+              "sharp": 767,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "Can a war stop for 48 hours for Christmas?",
+            "heard": 0.9768518518518519,
+            "look": "paper",
+            "mood": "conflict",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.1,
+                1
+              ],
+              [
+                6,
+                10
+              ],
+              [
+                9.6,
+                2
+              ],
+              [
+                13.7,
+                11
+              ],
+              [
+                17.4,
+                3
+              ],
+              [
+                20.2,
+                4
+              ],
+              [
+                23,
+                12
+              ],
+              [
+                27.6,
+                5
+              ],
+              [
+                30.8,
+                6
+              ]
+            ],
+            "narration": "Can a war stop for 48 hours for Christmas? Russia and Ukraine have said theirs will, from the start of 24 December, in the first Christmas ceasefire of a war that has lasted nearly five years. It was agreed with help from the US, and two more pauses are planned, over New Year and over the Orthodox Christmas in January. But only on Tuesday, a Russian air attack on the city of Zaporizhzhia killed six people, two of them after a supermarket was hit. So both sides say they will answer if the other breaks it, and people there have two days to find out if the sky stays quiet.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "24",
+                "kind": "number",
+                "big": "48 hours",
+                "small": "without fighting, both sides say",
+                "icon": "clock"
+              },
+              {
+                "say": 2,
+                "word": "two",
+                "kind": "list",
+                "title": "Three pauses are planned",
+                "items": [
+                  {
+                    "label": "Christmas, from 24 December",
+                    "icon": "calendar"
+                  },
+                  {
+                    "label": "New Year",
+                    "icon": "calendar"
+                  },
+                  {
+                    "label": "Orthodox Christmas, in January",
+                    "icon": "calendar"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "Zaporizhzhia",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "ua",
+                    "label": "Ukraine"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/ced0/live/b602eb20-fe1c-11f1-857b-116d6e26972c.jpg",
+                "pageUrl": "https://www.bbc.co.uk/news/articles/cre33wvjq8qno?at_medium=RSS&at_campaign=rss",
+                "look": "131333139138199b",
+                "middle": "13385a599168d898"
+              },
+              {
+                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/addd/live/296f2e00-fe10-11f1-946f-6352b676968a.jpg",
+                "pageUrl": "https://www.bbc.co.uk/news/articles/cre33wvjq8qno?at_medium=RSS&at_campaign=rss",
+                "look": "e468d8d8ac6c6e0e",
+                "middle": "eadc9436cec78707"
+              },
+              {
+                "url": "https://static.dw.com/image/75225060_6.jpg",
+                "pageUrl": "https://www.dw.com/en/could-russia-ukraine-christmas-truce-lead-to-a-longer-ceasefire/a-80281193?maca=en-rss-en-world-4025-rdf",
+                "look": "b7b6b6b62e0e3915",
+                "middle": "7172b37165ddb992"
+              },
+              {
+                "url": "https://static.dw.com/image/75225060_804.jpg",
+                "pageUrl": "https://www.dw.com/en/could-russia-ukraine-christmas-truce-lead-to-a-longer-ceasefire/a-80281193?maca=en-rss-en-world-4025-rdf",
+                "look": "b6333a193527595a",
+                "middle": "b6333a193527595a"
+              },
+              {
+                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/0cfd/live/29ff7320-feec-11f1-83aa-1be806eb3ef7.jpg",
+                "pageUrl": "https://www.bbc.com/news/articles/cqgkk722013zo",
+                "look": "1e4e262626266646",
+                "middle": "35ad6566676befa1"
+              },
+              {
+                "url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/24/thumbs_b_c_fa223addabbc7ae7c895a0b196c667d3.jpg",
+                "pageUrl": "https://aa.com.tr/en/russia-ukraine-war/christmas-ceasefire-between-russia-ukraine-goes-into-effect/4169217",
+                "look": "978f2f371399150a",
+                "middle": "33076f6b3138b404"
+              },
+              {
+                "url": "https://assets.kyivindependent.com/content/images/2026/12/AP26357324536687_20261223-130540_20261223-170315-16x9.jpg",
+                "pageUrl": "https://kyivindependent.com/christmas-ceasefire-to-begin-at-11-01-p-m-kyiv-time-as-russias-mass-attack-continues/",
+                "look": "96d6d652a625f96b",
+                "middle": "3b9bb1b1e3e6bccc"
+              },
+              {
+                "url": "https://assets.kyivindependent.com/content/images/2026/12/AP26357324536687_20261223-130540_20261223-170315-4x3.jpg",
+                "pageUrl": "https://kyivindependent.com/christmas-ceasefire-to-begin-at-11-01-p-m-kyiv-time-as-russias-mass-attack-continues/",
+                "look": "8e3696a6a66df1eb",
+                "middle": "2f77b62223cdf9cb"
+              },
+              {
+                "url": "https://images.globalplayer.com/images/864533?crop=16_9&width=1200&signature=sv83kMJjcIt_nHGG6gT_HmU22O0=",
+                "pageUrl": "https://www.lbc.co.uk/article/russia-ukraine-christmas-ceasefire-5HjdprP_2/",
+                "look": "5a4e2e1a1b59c971",
+                "middle": "9b9b9e9c9ebe06e0"
+              },
+              {
+                "url": "https://www.rte.ie/images/00258422-1600.jpg",
+                "pageUrl": "https://www.rte.ie/news/world/2026/1214/1602912-ukraine-russia-ceasefire/",
+                "look": "06636411121647c5",
+                "middle": "928da591b1339151"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -8335,5 +8540,5 @@
     "41 of 52 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T06:33:29.557Z",
-  "revisedAt": "2026-12-23T22:23:42.803Z"
+  "revisedAt": "2026-12-23T22:40:43.099Z"
 }
