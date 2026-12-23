@@ -11074,6 +11074,7 @@ ok('and the word above the headline follows the desk',
     <script type="application/ld+json">{"@type":"NewsArticle","image":[{"url":"https://n.com/d.jpg"},"https://n.com/a.jpg"],"publisher":{"logo":{"url":"https://n.com/brand.png"}}}</script>
     <figure><img src="https://n.com/e-320.jpg" srcset="https://n.com/e-480.jpg 480w, https://n.com/e-1200.jpg 1200w"><figcaption>Rescuers at work</figcaption></figure>
     <figure><img src="https://n.com/related.jpg"></figure>
+    <figure><img src="https://n.com/Harmanpreets-98.jpg?w=1200&amp;h=134"><figcaption>The match before</figcaption></figure>
     <figure><img data-src="https://n.com/f.jpg" src="data:image/gif;base64,R0"><figcaption>f</figcaption></figure>
     <script type="application/ld+json">{"@type":"VideoObject","thumbnailUrl":"https://n.com/newscast-frame.jpg","image":"https://n.com/newscast-2.jpg"}</script>
     <figure class="player"><iframe src="https://n.com/embed/1"></iframe><img src="https://n.com/tv-poster.jpg"><figcaption>Watch</figcaption></figure>

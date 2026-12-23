@@ -254,6 +254,9 @@ function photosFromLd(html) {
   }
   return out;
 }
+/* Asked for at the size of a stamp: a link to another story, captioned with its headline. Three of seven pictures in
+   the Mandhana Reel (2026-12-23) were such, one of them of the match before. */
+const STRIP = /[?&](?:h|height|w|width)=(?:[1-9]?\d|1\d\d|2[0-3]\d)(?!\d)/i;
 const TELEVISION = /\/videos?\/|video[-_]?thumb|\/thumbnails?\/|ytimg\.com|\/vi\/[A-Za-z0-9_-]{11}\//i;
 export function imagesFrom(html, pageUrl, { most = 12 } = {}) {
   const text = String(html || '');
@@ -276,7 +279,8 @@ export function imagesFrom(html, pageUrl, { most = 12 } = {}) {
     const img = fig.match(/<img\b[^>]*>/i)?.[0] || fig.match(/<source\b[^>]*>/i)?.[0];
     if (!img) continue;
     const attr = name => img.match(new RegExp(`\\s${name}=["']([^"']+)["']`, 'i'))?.[1];
-    add(widest(attr('srcset') || attr('data-srcset')) || attr('data-src') || attr('data-lazy-src') || attr('src'));
+    const at = widest(attr('srcset') || attr('data-srcset')) || attr('data-src') || attr('data-lazy-src') || attr('src');
+    if (!STRIP.test(String(at || '').replace(/&amp;/g, '&'))) add(at);
   }
   return out;
 }
