@@ -3534,6 +3534,24 @@ is built, tested when it is, and written up here when it lands.
      `dvGot` in index.html puts it into its pictures' and films' versions (`~<commit>`), and those come from there too.
      No answer: the site's copy, as before. The app's own code still comes from the site, so do not push again within
      three minutes of a change to index.html or sw.js. Tried in a browser by `work/audit/sw.cjs` (not kept).
+122. **A photograph is set on the words it belongs to** (2026-12-23). `scenes.mjs --at "part|sentence|word|again;;…"`
+     (`pictureAt`): a crowd was on the screen as the voice said who had stirred it up. `--open` names the one a Reel
+     opens on, `--file "Name"` asks for a portrait too, and a photograph taken for one of two people named is shown only
+     as that one is named (`faceIn`). `askedOf` keeps what was asked with the Reel: a change to it has the Reel made
+     again.
+123. **A shot stays on what its picture is of** (2026-12-23). `subjectAt` (motion-frame.html) finds the narrowest band
+     with most of a picture's detail. Where the guess is wrong — an alarm clock beside a wall of bright bricks, a police
+     van at the edge of a wood — say where it stands: `scenes.mjs --hold "part|0.25;;…"` (`pictureHold`, 0 to 1 across).
+     Look for this in every frame sheet: a second with the subject out of the frame is a second people leave.
+124. **A Reel with a picture taken off is made again in the same run** (2026-12-23), where its story is bare without it.
+125. **The round-up is of what has been read** (2026-12-23): only stories with our headline and our line, told as ours.
+126. **An error from Instagram at the last step is a question, not an answer** (2026-12-23). It said 500 and put the
+     Reel up all the same; the owner was told that nothing was posted and to approve it again, which would have put it up
+     twice, and Facebook and Threads were never tried. `publishContainer` (`publish.mjs`) asks what became of the post:
+     up, it is found on the account and the rest goes on; ready and not up, it is sent once more, three times at most; a
+     refusal is a refusal. `still-up.mjs` lists what is on the account and not in our record: touch `.github/still-up-now`.
+127. **No agency's name on a microphone** (2026-12-23). A news agency's logo on the microphone in a photograph is its
+     name on our Reel: `--drop` that picture. No check sees it, so the one looking at the frames must.
 
 ## What still grows
 

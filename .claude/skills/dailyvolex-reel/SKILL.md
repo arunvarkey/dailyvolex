@@ -109,6 +109,9 @@ sentence that begins with a word the last one ended on.
 - Bad: `motion.mjs --drop --edition E --post P --picture N`, highest first.
 - The opening one is looked at as the cover is: who is in it, under those words. Choose it with
   `scenes.mjs --open "part of its address"`; `--only "part,part"` uses those looked at and no others.
+  `--at "part|sentence|word"` sets a photograph on the words it belongs to. `--hold "part|0.25"` says how far
+  across it the subject stands, when a shot drifts off it: no second with the subject out of the frame. A
+  newsroom's name on a microphone or a wall is `motion.mjs --drop`.
   For a death: that person, alone, looking as people knew them; no former partner, no party's stage.
 
 **The owner sends a video of a news event.** Find out what it shows (place, day,
