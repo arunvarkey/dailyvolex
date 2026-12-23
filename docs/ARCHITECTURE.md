@@ -3435,6 +3435,9 @@ is built, tested when it is, and written up here when it lands.
     they went through first and what they ask for last — and what they say
     happened is still said as theirs, with the other side's answer, or that
     none has been reported.
+    Its first build showed a corner of a newsroom's logo and two photographs
+    stuck together: ETV Bharat's "thumbnail" pictures always carry the logo,
+    and one saved as "untitled-design" was put together by hand. Both MARKED.
 
 ## What still grows
 

@@ -10747,7 +10747,7 @@ ok('and the word above the headline follows the desk',
     })());
     ok('a share card with its headline drawn on it, and a site whose pictures a machine draws, are not a Reel\'s', (() => {
       const re = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8').match(/const MARKED = \/(.+)\/i;/)?.[1], marked = u => new RegExp(re, 'i').test(u);
-      return marked('https://cdcgaming.com/wp-content/uploads/og-cache/163419.jpg') && marked('https://imagecodex.com/v1/media/1/w=1600') && marked('https://startupfortune.com/wp-content/uploads/a.jpg') && !marked('https://i.cbc.ca/ais/e8a5/full/max/0/default.jpg');
+      return marked('https://cdcgaming.com/wp-content/uploads/og-cache/163419.jpg') && marked('https://imagecodex.com/v1/media/1/w=1600') && marked('https://startupfortune.com/wp-content/uploads/a.jpg') && marked('https://imgs.etvbharat.com/etvbharat/prod-images/22-12-2026/1200-675-28413639-thumbnail-16x9-lko-protest2-aspera.jpg') && marked('https://www.newsx.com/wp-content/uploads/2026/12/untitled-design-9_5.png') && !marked('https://www.newsx.com/wp-content/uploads/2026/12/lucknow_2.png') && !marked('https://i.cbc.ca/ais/e8a5/full/max/0/default.jpg');
     })());
     ok('a picture from a page passed over is not taken again: its Reel was made three times and turned away at the door', /passedOver\(story, u, g\.pageUrl\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
     ok('somebody named in a picture is shown as their name is said, and at no other words', (() => {

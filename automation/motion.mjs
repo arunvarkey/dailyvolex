@@ -307,7 +307,7 @@ function normalise(from, to) {
 let FINDER = null;
 const findArticle = () => (FINDER ||= finder({ most: 60 }));
 // A newsroom's or a photographer's mark asked for in the address; a share card drawn with its headline on it; sites whose pictures are drawn by a machine (the betting ban, 2026-12-22).
-const MARKED = /watermark|l_text:|overlay-|\/og-cache\/|\/\/(?:[^/]*\.)?(?:imagecodex|startupfortune)\.com\//i;
+const MARKED = /watermark|l_text:|overlay-|\/og-cache\/|etvbharat\/prod-images\/[^?]*thumbnail|untitled[-_]design|\/\/(?:[^/]*\.)?(?:imagecodex|startupfortune)\.com\//i;
 
 /* Up to four different photographs of the story: its own first, then each
    newsroom's — the picture its feed named, and every one its article
