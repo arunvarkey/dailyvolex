@@ -3507,7 +3507,11 @@
                 }
               ]
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-23T13:56:32.068Z",
+            "made": "world-4-moving"
+          }
         }
       ],
       "posts": [
@@ -4029,6 +4033,157 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-4-moving",
+          "of": "world-4",
+          "story": "Spain stays out of Eurovision for a second year over Israel",
+          "files": [
+            "data/editions/2026-12-23-evening/world/4/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-23-evening/world/4/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23-evening/world/4/moving-cover.jpg",
+          "small": "data/editions/2026-12-23-evening/world/4/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23-evening/caption-world-4-moving.txt",
+          "alts": "",
+          "coverKey": "1|Spain is out of Eurovision again",
+          "drawn": "2026-12-23T13:56:32.068Z",
+          "seconds": 44,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-23T13:56:32.068Z",
+            "script": "Spain's public broadcaster RTVE says the country will not take part in Eurovision 2027, in protest at Israel's place in the contest.",
+            "headline": "Spain stays out of Eurovision for a second year over Israel",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 14,
+            "better": [
+              "A number is right from the moment it shows, where it counted up through wrong ones",
+              "What is drawn comes in as the voice says it: a year, a name, a place",
+              "A line by the picture fills as the story is told, so you see how little is left",
+              "A drawing moves closer while you read it, where it stood still",
+              "The last page has a bigger picture, and what happened or a question under it"
+            ],
+            "measured": {
+              "shot": 4.24,
+              "wpm": 166,
+              "sharp": 864,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "For 65 contests in a row, Spain never missed Eurovision.",
+            "heard": 0.9794307391758666,
+            "look": "frame",
+            "mood": "alarm",
+            "music": "news bed, urgent",
+            "narration": "For 65 contests in a row, Spain never missed Eurovision. Now it is staying away for a second year, because Israel is still in the contest, its public broadcaster said on Wednesday. Its head has said that is painful to see, after attempts to reform the rules came to nothing, and Spain's government has harshly criticised Israel's military action in Gaza. But the organisers let Israel take part in 2026, and Israel's president said it has a place on every stage in the world. So the 2027 show in Burgas, Bulgaria, goes ahead without Spain, and without the Netherlands and Ireland, which are staying away too. Slovenia and Iceland have yet to say.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "second",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "1961",
+                    "t": "Spain's first Eurovision"
+                  },
+                  {
+                    "y": "2026",
+                    "t": "Spain stays out"
+                  },
+                  {
+                    "y": "2027",
+                    "t": "Out for a second year"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "Spain",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "es",
+                    "label": "Spain"
+                  },
+                  {
+                    "id": "nl",
+                    "label": "Netherlands"
+                  },
+                  {
+                    "id": "ie",
+                    "label": "Ireland"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/cd5a7ed5e55b1e977a2690c24a2ec1e1674ed9469b05479a4ab6444a5ffeb162?t=og",
+                "pageUrl": "https://www.straitstimes.com/world/europe/spain-boycotts-2027-eurovision-contest-over-israels-presence",
+                "look": "212303070383a343",
+                "middle": "466821154c484256"
+              },
+              {
+                "url": "https://en.dailyinqilab.com/wp-content/uploads/2026/12/Eurovision-2027.jpeg",
+                "pageUrl": "https://en.dailyinqilab.com/spain-boycotts-eurovision-2027-in-protest-against-israels-participation/",
+                "look": "161103073e290f04",
+                "middle": "336968552bcc0f33"
+              },
+              {
+                "url": "https://pix.eurovisionworld.com/pix/spain-rtve.jpg",
+                "pageUrl": "https://eurovisionworld.com/esc/spain-will-not-take-part-in-eurovision-2027",
+                "look": "93d6571e8f473398",
+                "middle": "b02335b6aaa3714e"
+              },
+              {
+                "url": "https://karlobag.eu/images/upload/gl1bl.jpg",
+                "pageUrl": "https://karlobag.eu/en/music/spain-to-boycott-eurovision-2027-over-israel-as-rtve-rejects-return-despite-cont-pcytz/",
+                "look": "151497d317370f0f",
+                "middle": "2a1353a423a18f17"
+              },
+              {
+                "url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/23/thumbs_b_c_a7f3d22430b6c6098ecc12cf6160e411.jpg",
+                "pageUrl": "https://www.aa.com.tr/en/culture/spain-withdraws-from-2027-eurovision-song-contest-over-israels-participation/4168533",
+                "look": "1613191b0f07160a",
+                "middle": "3b393c341a831b2e"
+              },
+              {
+                "url": "https://idsb.tmgrup.com.tr/ly/uploads/images/2026/12/23/thumbs/1200x675/476287.jpg",
+                "pageUrl": "https://www.dailysabah.com/arts/music/spain-to-boycott-2027-eurovision-contest-over-israels-participation",
+                "look": "3eed0c077fcf3b17",
+                "middle": "77cf8b9b9b8e2d2b"
+              },
+              {
+                "url": "https://img.haarets.co.il/bs/000001a2-a29e-db90-adfb-a6df22580000/c4/90/930597ef4d749176d420e5269372/941465.jpg?precrop=2200,1280,x0,y140&width=1200&height=630&cmsprod",
+                "pageUrl": "https://www.haaretz.com/israel-news/culture/2026-12-23/ty-article/spain-says-it-will-not-participate-in-2027-eurovision-continues-israel-boycott/000001a2-a29e-db90-adfb-a6df22580000",
+                "look": "dccdf1d9a9c9f3c3",
+                "middle": "9b93b298ce24cc91"
+              },
+              {
+                "url": "https://images.euronews.com/articles/stories/10/04/61/51/1920x1279_cmsv2_1f272980-95d1-543b-8b5e-8b0d9b226688-10046151.jpg",
+                "pageUrl": "https://www.euronews.com/2026/12/23/spain-confirms-eurovision-2027-boycott-over-israels-participation",
+                "look": "1e2eadcb696a6b37",
+                "middle": "2d6746d9d9c95553"
+              },
+              {
+                "url": "https://cyprus-mail.com/wp-content/uploads/2026/12/2026-12-23T114654Z_1168331322_RC2PALA0EONX_RTRMADP_3_MUSIC-EUROVISION-ISRAEL-SPAIN.jpg",
+                "pageUrl": "https://cyprus-mail.com/2026/12/23/spain-boycotts-2027-eurovision-contest-over-israels-presence",
+                "look": "4f4e064e4e5d1f2e",
+                "middle": "8797478796963f67"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -5264,7 +5419,11 @@
                 }
               ]
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-23T13:56:32.068Z",
+            "made": "sports-2-moving"
+          }
         }
       ],
       "posts": [
@@ -5451,6 +5610,144 @@
               "Nothing said twice"
             ]
           }
+        },
+        {
+          "kind": "video",
+          "id": "sports-2-moving",
+          "of": "sports-2",
+          "story": "Chennai will host the first round of chess’s new world tour",
+          "files": [
+            "data/editions/2026-12-23-evening/sports/2/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-23-evening/sports/2/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23-evening/sports/2/moving-cover.jpg",
+          "small": "data/editions/2026-12-23-evening/sports/2/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23-evening/caption-sports-2-moving.txt",
+          "alts": "",
+          "coverKey": "1|Chess's new world title starts in Chennai",
+          "drawn": "2026-12-23T13:56:32.068Z",
+          "seconds": 38,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-23T13:56:32.068Z",
+            "script": "Chennai will hold the first round of the Total Chess World Championship Tour next year, a title decided across three speeds of chess.",
+            "headline": "Chennai will host the first round of chess’s new world tour",
+            "figures": [
+              "3"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 14,
+            "better": [
+              "A number is right from the moment it shows, where it counted up through wrong ones",
+              "What is drawn comes in as the voice says it: a year, a name, a place",
+              "A line by the picture fills as the story is told, so you see how little is left",
+              "A drawing moves closer while you read it, where it stood still",
+              "The last page has a bigger picture, and what happened or a question under it"
+            ],
+            "measured": {
+              "shot": 5.26,
+              "wpm": 198,
+              "sharp": 1200,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "Chess has a new world title, and Chennai goes first.",
+            "heard": 0.9816239316239317,
+            "look": "paper",
+            "mood": "sport",
+            "music": "news bed, light",
+            "narration": "Chess has a new world title, and Chennai goes first. The Total Chess World Championship Tour opens there in March, and it is not one long match but three kinds of chess in one contest. Its champion is decided across fast classic, rapid and blitz, so being good at only one of them is not enough. Chennai knows the game well, because it is home to Viswanathan Anand, five times world champion, and to D Gukesh, who in 2024 became the youngest there has ever been. It is also where Magnus Carlsen won his first world title, in 2013. And this is not for one year only, since Tamil Nadu has signed a deal for three.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "there",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "tn",
+                    "label": "Chennai"
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "classic",
+                "kind": "list",
+                "title": "One title, three speeds",
+                "items": [
+                  {
+                    "label": "Fast classic"
+                  },
+                  {
+                    "label": "Rapid"
+                  },
+                  {
+                    "label": "Blitz"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "2013",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "2013",
+                    "t": "Carlsen's first title, in Chennai"
+                  },
+                  {
+                    "y": "2024",
+                    "t": "Gukesh is the youngest champion"
+                  },
+                  {
+                    "y": "2027",
+                    "t": "The new tour begins"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://ss-i.thgim.com/public/incoming/a1dda3/article71848055.ece/alternates/LANDSCAPE_1200/WhatsApp%20Image%202026-12-23%20at%2012.23.23%20PM.jpeg",
+                "pageUrl": "https://sportstar.thehindu.com/chess/chennai-to-host-total-chess-world-championship-tour-first-four-stops-rounds-schedule-news/article71848056.ece",
+                "look": "efaf9dd9d8d6a584",
+                "middle": "c7af4a523aaa8a8a"
+              },
+              {
+                "url": "https://images.timesnownews.com/thumb/msid-156716868,thumbsize-88304,width-1280,height-720,resizemode-75/156716868.jpg",
+                "pageUrl": "https://www.timesnownews.com/sports/chess/chennai-to-host-total-chess-world-championship-tour-opener-in-march-2027-signs-three-year-deal-article-156716852",
+                "look": "eeeeacacd8dc5ae2",
+                "middle": "8686aeed595b99a5"
+              },
+              {
+                "url": "https://cbin.b-cdn.net/img/VI/viswanathan-anand-vijay--01mahamb_01MAHAMBTG2ESSPETN75NQTGBB_1200x800.jpeg",
+                "pageUrl": "https://chessbase.in/news-bites/total-chess-comes-to-chennai-in-march-2027",
+                "look": "eceed9d8dcb829e9",
+                "middle": "4e4d9cba3a686ccc"
+              },
+              {
+                "url": "https://im.rediff.com/1200-630/sports/2024/nov/14carlsen.gif",
+                "pageUrl": "https://www.rediff.com/sports/report/chennai-to-host-inaugural-total-chess-world-championship-tour/20261223.htm",
+                "look": "327273d9c9dbd191",
+                "middle": "7251683d169a3830"
+              },
+              {
+                "url": "https://media.inshorts.com/inshorts/images/v1/variants/jpg/l/2026/12_dec/23_wed/img_1798021857660_779.jpg",
+                "pageUrl": "https://inshorts.com/en/news/chennai-to-host-total-chess-world-championship-tour-round-1-1798021858018",
+                "look": "a3a36b6aebeaabab",
+                "middle": "656549c9e94d4969"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     }
@@ -5468,6 +5765,6 @@
     "8 of 11 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T13:03:17.455Z",
-  "revisedAt": "2026-12-23T13:30:40.114Z",
+  "revisedAt": "2026-12-23T13:56:32.068Z",
   "checkedAt": "2026-12-23T13:03:17.455Z"
 }
