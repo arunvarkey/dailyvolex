@@ -1745,7 +1745,11 @@
               ]
             }
           ],
-          "carriedFrom": "2026-12-23-midday india-13"
+          "carriedFrom": "2026-12-23-midday india-13",
+          "moving": {
+            "at": "2026-12-23T12:17:35.098Z",
+            "made": "india-9-moving"
+          }
         }
       ],
       "posts": [
@@ -1825,6 +1829,105 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-9-moving",
+          "of": "india-9",
+          "story": "Court lets Mumbai pull down the building Dawood’s family once lived in",
+          "files": [
+            "data/editions/2026-12-23-evening/india/9/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-23-evening/india/9/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23-evening/india/9/moving-cover.jpg",
+          "small": "data/editions/2026-12-23-evening/india/9/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23-evening/caption-india-9-moving.txt",
+          "alts": "",
+          "coverKey": "1|The building Dawood's family lived in",
+          "drawn": "2026-12-23T12:17:35.098Z",
+          "seconds": 45,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-23T12:17:35.098Z",
+            "script": "The Bombay High Court has turned down a plea to stop Mumbai's city corporation demolishing the Musafirkhana, once home to Dawood Ibrahim's family.",
+            "headline": "Court lets Mumbai pull down the building Dawood’s family once lived in",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 14,
+            "better": [
+              "A number is right from the moment it shows, where it counted up through wrong ones",
+              "What is drawn comes in as the voice says it: a year, a name, a place",
+              "A line by the picture fills as the story is told, so you see how little is left",
+              "A drawing moves closer while you read it, where it stood still",
+              "The last page has a bigger picture, and what happened or a question under it"
+            ],
+            "measured": {
+              "shot": 5.42,
+              "wpm": 169,
+              "sharp": 1200,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "Why is Mumbai pulling down the building Dawood's family lived in?",
+            "heard": 0.9640151515151515,
+            "look": "top",
+            "mood": "justice",
+            "music": "news bed, standard",
+            "narration": "Why is Mumbai pulling down the building Dawood's family lived in? Because the city says the Musafirkhana, an old building in Bhendi Bazaar, is dangerous and dilapidated, and not because of who once lived there. Dawood Ibrahim, who is wanted for the 1993 Mumbai blasts, lived there with his family in the 1970s, before he fled India in 1986. The city began to tear it down in November, but two people who say they benefit from its trust went to court, and said there is a mosque on the ground floor. On Wednesday the Bombay High Court turned them down, and they now have three weeks to go to the Supreme Court. Until then nobody is allowed inside.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "1970s",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "1970s",
+                    "t": "The family lives here"
+                  },
+                  {
+                    "y": "1986",
+                    "t": "Dawood flees India"
+                  },
+                  {
+                    "y": "1993",
+                    "t": "The Mumbai blasts"
+                  },
+                  {
+                    "y": "2026",
+                    "t": "The court's decision"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://th-i.thgim.com/public/incoming/a0g2aa/article71848517.ece/alternates/LANDSCAPE_1200/11908_19_11_2026_18_54_11_1_DSC_4086.JPEG",
+                "pageUrl": "https://www.thehindu.com/news/national/maharashtra/high-court-dismisses-plea-against-demolition-of-dawoods-former-residence-in-mumbai/article71848458.ece",
+                "look": "537372628b070303",
+                "middle": "287971c54d269696"
+              },
+              {
+                "url": "https://im.rediff.com/1200-630/news/2026/sep/court-justice-02.png",
+                "pageUrl": "https://www.rediff.com/news/report/bombay-high-court-dismisses-plea-against-dawood-ibrahim-home-demolition/20261223.htm",
+                "look": "b1b5b5b9b99ca5a1",
+                "middle": "6666666e491d4762"
+              },
+              {
+                "url": "https://images.thedailyjagran.com/images/2026/12/23/template/image/Dawood-Ibrahim-1798022506495.webp",
+                "pageUrl": "https://www.thedailyjagran.com/india/news/bombay-hc-rejects-plea-against-demolition-of-dawood-ibrahims-former-residence-haji-ismail-haji-habib-musafirkhana-10341036",
+                "look": "1e3d2537f37369ad",
+                "middle": "1b5a66656474e466"
+              }
+            ],
+            "ear": {
+              "heard": 0.991,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -2211,7 +2314,7 @@
             "now:https://www.yahoo.com/news/world/articles/kenya-declares-end-ebola-outbreak-055733686.html"
           ],
           "moving": {
-            "at": "2026-12-23T11:40:47.422Z",
+            "at": "2026-12-23T12:17:35.098Z",
             "made": "world-2-moving"
           },
           "photoPassed": [
@@ -2496,11 +2599,11 @@
           "caption": "data/editions/2026-12-23-evening/caption-world-2-moving.txt",
           "alts": "",
           "coverKey": "1|42 days without a single case",
-          "drawn": "2026-12-23T11:40:47.422Z",
+          "drawn": "2026-12-23T12:17:35.098Z",
           "seconds": 41,
           "checked": null,
           "motion": {
-            "made": "2026-12-23T11:40:47.422Z",
+            "made": "2026-12-23T12:17:35.098Z",
             "script": "Kenya has declared its Ebola outbreak over after 42 days without a new case, with nine people infected and two dead.",
             "headline": "Kenya declares its Ebola outbreak over after 42 days without a case",
             "figures": [
@@ -2509,18 +2612,18 @@
             "voice": "presenter-whole-feel",
             "pace": 1,
             "cut": 3,
-            "form": 13,
+            "form": 14,
             "better": [
-              "The opening picture fills the whole screen, where the foot of it was black",
-              "No empty moment: the opening line stays until the next words come",
-              "Numbers stand out: half as big again as the words round them, as they are said",
-              "A picture that comes back is a new, nearer shot, not the same one again",
-              "The person in a picture stays in it while the shot moves"
+              "A number is right from the moment it shows, where it counted up through wrong ones",
+              "What is drawn comes in as the voice says it: a year, a name, a place",
+              "A line by the picture fills as the story is told, so you see how little is left",
+              "A drawing moves closer while you read it, where it stood still",
+              "The last page has a bigger picture, and what happened or a question under it"
             ],
             "measured": {
               "shot": 3.53,
               "wpm": 185,
-              "sharp": 864,
+              "sharp": 1200,
               "asks": 2,
               "again": 0,
               "blank": 0
@@ -2570,12 +2673,6 @@
                 "middle": "6feece86e7c1e0e0"
               },
               {
-                "url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/23/thumbs_b_c_921af448ecb5a2a9044cb845576e1e1b.jpg",
-                "pageUrl": "https://aa.com.tr/en/africa/kenya-declares-end-to-ebola-outbreak-after-42-days/4168243",
-                "look": "20024a51351d0d2c",
-                "middle": "c09998b6763c0e4e"
-              },
-              {
                 "url": "https://i.cbc.ca/ais/cd072648-4c37-454b-8c84-98202a9edfb3,1798006209377/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C557%2C6000%2C3375%29%3B",
                 "pageUrl": "https://www.cbc.ca/news/health/kenya-ebola-outbreak-over-9.7472785",
                 "look": "11a9e98d85850587",
@@ -2592,7 +2689,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 2
+            "tries": 3
           }
         },
         {
@@ -3519,6 +3616,6 @@
     "8 of 9 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T12:04:53.533Z",
-  "revisedAt": "2026-12-23T12:14:22.220Z",
+  "revisedAt": "2026-12-23T12:17:35.098Z",
   "checkedAt": "2026-12-23T12:04:53.533Z"
 }
