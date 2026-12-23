@@ -212,7 +212,11 @@
             "from": "film"
           },
           "stat": null,
-          "backdrop": null
+          "backdrop": null,
+          "moving": {
+            "at": "2026-12-23T00:31:56.814Z",
+            "made": "india-1-moving"
+          }
         }
       ],
       "posts": [
@@ -234,10 +238,181 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-1-moving",
+          "of": "india-1",
+          "story": "Lights off, toilets locked, say jobless teachers, but they will not go home",
+          "files": [
+            "data/editions/2026-12-23-breaking-0016/india/1/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-23-breaking-0016/india/1/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23-breaking-0016/india/1/moving-cover.jpg",
+          "small": "data/editions/2026-12-23-breaking-0016/india/1/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23-breaking-0016/caption-india-1-moving.txt",
+          "alts": "",
+          "coverKey": "1|No job, no lights, no giving up",
+          "drawn": "2026-12-23T00:31:56.814Z",
+          "seconds": 40,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-23T00:31:56.814Z",
+            "script": "Trained teachers without a job stayed on through a cold night in Lucknow, and say the lights were switched off and the toilets locked to move them.",
+            "headline": "Lights off, toilets locked, say jobless teachers, but they will not go home",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 13,
+            "better": [
+              "The opening picture fills the whole screen, where the foot of it was black",
+              "No empty moment: the opening line stays until the next words come",
+              "Numbers stand out: half as big again as the words round them, as they are said",
+              "A picture that comes back is a new, nearer shot, not the same one again",
+              "The person in a picture stays in it while the shot moves"
+            ],
+            "measured": {
+              "shot": 4.67,
+              "wpm": 191,
+              "sharp": 1080,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "Why is this crowd in Lucknow lit only by phones?",
+            "heard": 0.9854111405835544,
+            "look": "paper",
+            "mood": "serious",
+            "music": "news bed, urgent",
+            "narration": "Why is this crowd in Lucknow lit only by phones? They trained as teachers but have no job, and they say the lights were switched off and the toilets locked to make them leave, so they used their phones. What they want is for Uttar Pradesh to advertise nearly 61,000 empty posts in its government primary schools, after more than eight years, they say, without a new recruitment. On Tuesday they marched towards the state assembly, but police stopped them, and some fell at the officers' feet before buses took them back. No police answer has been reported yet, and though the education department has promised quick action, they say they will stay until the posts are advertised.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "61",
+                "kind": "number",
+                "big": "61,000",
+                "small": "empty teaching posts, they say",
+                "icon": "school"
+              },
+              {
+                "say": 3,
+                "word": "assembly",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "up",
+                    "label": "Lucknow, Uttar Pradesh"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "data/editions/2026-12-23-breaking-0016/india/film/1.mp4",
+                "pageUrl": null,
+                "look": "4b4f672363457575",
+                "middle": "4c8fd341d99bd2f3",
+                "clip": true,
+                "by": ""
+              },
+              {
+                "url": "https://imgs.etvbharat.com/etvbharat/prod-images/22-12-2026/1200-675-28413639-thumbnail-16x9-lko-protest2-aspera.jpg",
+                "pageUrl": "https://www.etvbharat.com/hi/state/protest-in-lucknow-over-recruitment-for-60000-teacher-posts-ups26122208431",
+                "look": "ee1b1b4d07176505",
+                "middle": "cf2d382f0b23828b"
+              },
+              {
+                "url": "data/editions/2026-12-23-breaking-0016/india/film/2.mp4",
+                "pageUrl": null,
+                "look": "4b4f4f5363176d6d",
+                "middle": "4d0d1391d193caef",
+                "clip": true,
+                "by": ""
+              },
+              {
+                "url": "https://www.newsx.com/wp-content/uploads/2026/12/lucknow_2.png",
+                "pageUrl": "https://www.newsx.com/regionals/freezing-cold-police-barricades-and-no-place-to-go-hundreds-of-teacher-aspirants-raise-phone-torches-in-lucknow-refuse-to-leave-until-their-demand-for-60000-jobs-is-heard-300726/",
+                "look": "4f4f6b6ba3ab4b3e",
+                "middle": "ab8dcbc929495b6d"
+              },
+              {
+                "url": "data/editions/2026-12-23-breaking-0016/india/film/3.mp4",
+                "pageUrl": null,
+                "look": "4b13353333139b29",
+                "middle": "2a24b3716919394c",
+                "clip": true,
+                "by": ""
+              },
+              {
+                "url": "https://staticimg.amarujala.com/assets/images/2026/12/22/naii-shakashhaka-bharata-ka-le-saugdhaka-para-utara-yava_6342af22824fa1fe7af4af7ba0a89c30.jpeg?w=1200&dpr=1.0",
+                "pageUrl": "https://www.amarujala.com/lucknow/up-youth-took-to-the-streets-for-new-teacher-recruitment-raised-slogans-of-release-recruitment-advertisemen-2026-12-22",
+                "look": "1f2e680a4a6aa2e2",
+                "middle": "3fefaa898cc9d4c4"
+              },
+              {
+                "url": "data/editions/2026-12-23-breaking-0016/india/film/4.mp4",
+                "pageUrl": null,
+                "look": "df5b5bdbb31b5333",
+                "middle": "571d9a98d8989939",
+                "clip": true,
+                "by": ""
+              },
+              {
+                "url": "https://static.newstrack.com/h-upload/2026/12/22/2075454-up-primary-teacher-recruitment-60000-vacancies-lucknow-protest.jpg",
+                "pageUrl": "https://newstrack.com/uttar-pradesh/lucknow/up-primary-teacher-recruitment-60000-vacancies-lucknow-protest-656962",
+                "look": "0f0d4c67d1e4adac",
+                "middle": "070f97471296cf65"
+              },
+              {
+                "url": "data/editions/2026-12-23-breaking-0016/india/film/5.mp4",
+                "pageUrl": null,
+                "look": "ff5b6bf3b3537c7e",
+                "middle": "5794d868dab9bbfe",
+                "clip": true,
+                "by": ""
+              },
+              {
+                "url": "https://www.newsx.com/wp-content/uploads/2026/12/untitled-design-9_5.png",
+                "pageUrl": "https://www.newsx.com/regionals/watch-video-on-their-knees-before-police-candidates-stage-emotional-protest-in-lucknow-over-delayed-teacher-recruitment-what-are-they-demanding-300676/",
+                "look": "5a2f31e1482c2c64",
+                "middle": "dd2525c0d86c6c64"
+              },
+              {
+                "url": "data/editions/2026-12-23-breaking-0016/india/film/6.mp4",
+                "pageUrl": null,
+                "look": "0901190b4ec625c0",
+                "middle": "08102d2c06368569",
+                "clip": true,
+                "by": ""
+              },
+              {
+                "url": "https://media.statemirror.com/h-upload/2026/12/22/205024-lucknow-teacher-protest.jpg",
+                "pageUrl": "https://www.statemirror.com/state/uttar-pradesh/lucknow-up-teacher-vacancy-protest-videos-btc-deled-tet-candidates-179839",
+                "look": "a47b514969336b2b",
+                "middle": "c6fc541c8c55dbd9"
+              },
+              {
+                "url": "data/editions/2026-12-23-breaking-0016/india/film/7.mp4",
+                "pageUrl": null,
+                "look": "3e3e1f4faf0f0f0f",
+                "middle": "efef3f9f6e1e9f4f",
+                "clip": true,
+                "by": ""
+              }
+            ],
+            "ear": {
+              "heard": 0.992,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     }
   ],
   "checkedAt": "2026-12-23T00:16:31.802Z",
-  "warnings": []
+  "warnings": [],
+  "revisedAt": "2026-12-23T00:31:56.814Z"
 }
