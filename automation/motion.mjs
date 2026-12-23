@@ -309,6 +309,15 @@ function normalise(from, to) {
 let FINDER = null;
 const findArticle = () => (FINDER ||= finder({ most: 60 }));
 // A newsroom's or a photographer's mark asked for in the address; a share card drawn with its headline on it; sites whose pictures are drawn by a machine (the betting ban, 2026-12-22).
+/* A picture a computer made, known by its address: some say so in it, and some hide the address that says so inside
+   another, in base64. On 2026-12-23 two of eight in the gallium Reel were such, one of them from ".../ai_generated/…"
+   wrapped that way, and only the eye that looked at the frames caught them. */
+const MADE_UP = /ai[-_ ]?generat|generated[-_ ](?:by[-_ ])?ai|gemini[-_ ]generated|chatgpt[-_ ]image|dall[-_·]?e[-_ \d]|midjourney|\baigc\b|firefly[-_ ]|\/\/(?:[^/]*\.)?ua\.news\//i;
+export const madeUp = url => {
+  const inside = (String(url).match(/[A-Za-z0-9_-]{24,}={0,2}/g) || []).map(x => { try { return Buffer.from(x, 'base64url').toString('latin1'); } catch { return ''; } }).filter(x => /^https?:|\/[\w-]+\//.test(x));
+  let plain = String(url); try { plain = decodeURIComponent(plain); } catch {}
+  return [url, plain, ...inside].some(x => MADE_UP.test(x));
+};
 const MARKED = /watermark|l_text:|overlay-|\/og-cache\/|etvbharat\/prod-images\/[^?]*thumbnail|untitled[-_]design|\/\/(?:[^/]*\.)?(?:imagecodex|startupfortune)\.com\//i;
 
 /* Up to four different photographs of the story: its own first, then each
@@ -416,7 +425,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   let n = 0;
   for (const g of groups) {
     if (distinctPictures(found).length >= MOST_PICTURES || n >= 48) break;
-    const tries = g.tries.filter(u => !seen.has(u) && !passedOver(story, u, g.pageUrl) && !others.has(u) && !MARKED.test(u));
+    const tries = g.tries.filter(u => !seen.has(u) && !passedOver(story, u, g.pageUrl) && !others.has(u) && !MARKED.test(u) && !madeUp(u));
     if (!tries.length) continue;
     tries.forEach(u => seen.add(u));
     if (tries.some(isStockish)) { say(`  pictures: ${g.who || 'a newsroom'} — a stock or library picture, passed over`); continue; }
