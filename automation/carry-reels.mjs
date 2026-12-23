@@ -11,6 +11,8 @@
  *
  *   node automation/carry-reels.mjs            into data/latest.json's list
  *   node automation/carry-reels.mjs --to <id>
+ *   node automation/carry-reels.mjs --from <id> --post <id>   one story, by hand, with or without a Reel: a good one of the
+ *                                                              morning's not read until the next list was up (2026-12-23)
  *
  * Never fails a build: a Reel that cannot be carried is said and left.
  */
@@ -103,6 +105,15 @@ async function main() {
       return JSON.parse(execFileSync('git', ['show', `origin/main:${file}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] }));
     } catch { return readJson(join(ROOT, file), empty); }
   };
+  if (arg('from') && arg('post')) {
+    const { server, port } = await serve(ROOT);
+    let put; try { put = await carry(arg('from'), arg('post'), toId, port); } finally { server.close(); }
+    for (const e of [toId, arg('from')]) execFileSync(process.execPath, [join(ROOT, 'automation/caption.mjs'), '--all', '--edition', e, '--in-place'], { stdio: 'ignore', cwd: ROOT });
+    const wrong = [...validate(await load(ROOT, toId)), ...validate(await load(ROOT, arg('from')))];
+    if (wrong.length) throw new Error(`not fit to offer after the carry: ${wrong.join('; ')}`);
+    console.log(`${arg('from')} ${arg('post')} is ${toId} ${put} now`);
+    return;
+  }
   const held = (await now('data/held.json', { held: [] }))?.held || [];
   const posted = (await now('data/ledger.json', { posted: [] }))?.posted || [];
   // Today's earlier lists of the day, oldest first.
