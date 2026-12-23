@@ -6319,15 +6319,15 @@
               "at": 0.8
             }
           ],
-          "moving": {
-            "at": "2026-12-23T18:24:04.720Z",
-            "made": "world-8-moving"
-          },
           "onlyPictures": [
             "0cc33570-97e4-4694",
             "2024/09/Habibi.jpg",
             "2025/08/10/3459795"
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-23T18:44:58.314Z",
+            "made": "world-8-moving"
+          }
         },
         {
           "headline": "Trump to sign first farm bill since 2018 at Mar-a-Lago",
@@ -7719,11 +7719,11 @@
           "caption": "data/editions/2026-12-23-evening/caption-world-8-moving.txt",
           "alts": "",
           "coverKey": "1|Missing in Kabul for four years",
-          "drawn": "2026-12-23T18:24:04.720Z",
+          "drawn": "2026-12-23T18:44:58.314Z",
           "seconds": 40,
           "checked": null,
           "motion": {
-            "made": "2026-12-23T18:24:04.720Z",
+            "made": "2026-12-23T18:44:58.314Z",
             "script": "Mahmood Habibi, an American born in Afghanistan who disappeared in Kabul in 2022, is dead, the US says after DNA tests.",
             "headline": "Mahmood Habibi, the American missing in Kabul since 2022, is confirmed dead",
             "figures": [],
@@ -7731,7 +7731,7 @@
             "pace": 1,
             "cut": 3,
             "form": 14,
-            "asked": "[\"2024/09/Habibi.jpg\",[{\"match\":\"2025/08/10/3459795\",\"say\":4,\"word\":\"family\"}],null,[{\"match\":\"2024/09/Habibi.jpg\",\"at\":0.6},{\"match\":\"0cc33570-97e4-4694\",\"at\":0.62}]]",
+            "asked": "[\"2024/09/Habibi.jpg\",[{\"match\":\"2025/08/10/3459795\",\"say\":4,\"word\":\"family\"}],null,[{\"match\":\"2024/09/Habibi.jpg\",\"at\":0.6},{\"match\":\"0cc33570-97e4-4694\",\"at\":0.8}]]",
             "better": [
               "A number is right from the moment it shows, where it counted up through wrong ones",
               "What is drawn comes in as the voice says it: a year, a name, a place",
@@ -7749,7 +7749,7 @@
             },
             "hook": "For four years, nobody would say where he was.",
             "heard": 0.9739130434782609,
-            "look": "paper",
+            "look": "top",
             "mood": "grief",
             "music": "news bed, sombre",
             "shown": [
@@ -7763,19 +7763,19 @@
               ],
               [
                 6.5,
-                3
-              ],
-              [
-                9.3,
-                0
-              ],
-              [
-                12.9,
                 1
               ],
               [
-                16.1,
+                9.3,
                 3
+              ],
+              [
+                12.9,
+                0
+              ],
+              [
+                16.1,
+                1
               ],
               [
                 20.5,
@@ -7799,11 +7799,26 @@
               ],
               [
                 35.8,
-                3
+                0
               ]
             ],
             "narration": "For four years, nobody would say where he was. Now the US has confirmed that Mahmood Habibi, an American born in Afghanistan, is dead, from DNA samples that the Taliban handed over. He had once run civil aviation in Afghanistan, and he was working for a telecoms company when he was taken from his car near his home in Kabul in 2022. But the Taliban always denied holding him or knowing where he was, while the US says it was the Taliban who detained him. How he died has not been said, and his family will not rest until his remains are handed over for an Islamic burial.",
             "scenes": [
+              {
+                "say": 1,
+                "word": "DNA",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "2022",
+                    "t": "Taken in Kabul"
+                  },
+                  {
+                    "y": "2026",
+                    "t": "Confirmed dead"
+                  }
+                ]
+              },
               {
                 "say": 2,
                 "word": "Kabul",
@@ -7856,13 +7871,6 @@
                 "file": true,
                 "who": "Ahmad and Mahmood Habibi",
                 "whoAt": 0.5
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/dcaf8f7f632a5369a64ba9a1758417129ad87c59f9b1d77a810654b5f936846a/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_hill_articles_341%2Fea322002865133828a6bae11f4e7f7b0",
-                "pageUrl": "https://www.yahoo.com/news/articles/opinion-cia-must-pull-weight-130000132.html",
-                "look": "93b1e9296b3bad65",
-                "middle": "3b30e86c6d2564d2",
-                "file": true
               }
             ],
             "ear": {
@@ -10732,6 +10740,6 @@
     "13 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T16:05:25.636Z",
-  "revisedAt": "2026-12-23T18:24:04.720Z",
+  "revisedAt": "2026-12-23T18:44:58.314Z",
   "checkedAt": "2026-12-23T16:05:25.636Z"
 }
