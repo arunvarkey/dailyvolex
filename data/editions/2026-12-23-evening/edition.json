@@ -4197,6 +4197,26 @@
               "big": "150 euros",
               "small": "for a loud alarm clock",
               "icon": "clock"
+            },
+            {
+              "say": 3,
+              "word": "same",
+              "kind": "list",
+              "title": "What the neighbours said",
+              "items": [
+                {
+                  "label": "On several different days",
+                  "icon": "calendar"
+                },
+                {
+                  "label": "Heard in their flats",
+                  "icon": "building-2"
+                },
+                {
+                  "label": "Heard on the stairs",
+                  "icon": "door-open"
+                }
+              ]
             }
           ],
           "moving": {
@@ -6628,7 +6648,7 @@
           "backdrop": null,
           "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Tennis player Akira Santillan is banned for seven years over doping”. The card carries the photograph published with the report.",
           "ours": "Akira Santillan, a tennis player from Japan, has been banned for seven years after admitting doping and tampering offences.",
-          "revised": 10,
+          "revised": 14,
           "looked": [
             {
               "say": "Investigators found it from phones and other digital records.",
@@ -6643,14 +6663,14 @@
           "ask": "Is seven years too long, or fair?",
           "told": [
             "Akira Santillan, a tennis player from Japan, has admitted using clenbuterol, which is banned, and having infusions into his veins that the rules do not allow, back in 2019.",
-            "Nobody knew for years, until investigators went through phones and other digital records.",
-            "But what made it so much worse is that he had also given them false medical evidence, and that is an offence of its own.",
+            "It only came out years later, when investigators went through phones and other digital records.",
+            "But what made it worse is that he had also given false medical evidence, and that is an offence of its own.",
             "So he has been banned for seven years, the longest that the body which polices doping in tennis has ever given.",
             "He is 29, and he cannot play again until December 2033."
           ],
           "whole": {
             "news": "So he has been banned for seven years, the longest that the body which polices doping in tennis has ever given.",
-            "matters": "But what made it so much worse is that he had also given them false medical evidence, and that is an offence of its own."
+            "matters": "But what made it worse is that he had also given false medical evidence, and that is an offence of its own."
           },
           "picturePages": [
             "now:https://www.japantimes.co.jp/sports/2026/12/23/tennis/akira-santillan-ban-itia/",
@@ -6691,7 +6711,20 @@
           "moving": {
             "at": "2026-12-23T14:42:04.942Z",
             "made": "sports-3-moving"
-          }
+          },
+          "photoPassed": [
+            "https://r.testifier.nl/Acbs8526SDKI/resizing_type:fill/width:1200/height:900/plain/https://s3-newsifier.ams3.digitaloceanspaces.com/tennisuptodate.com/images/2026-11/generaltennisballs2-6af724d665bfa.jpg@webp",
+            "https://r.testifier.nl/Acbs8526SDKI/resizing_type:fit/width:1200/height:630/plain/https://s3-newsifier.ams3.digitaloceanspaces.com/tennisuptodate.com/images/2023-07/citi-open-stadium-64a7df8840862.jpg@webp",
+            "https://r.testifier.nl/Acbs8526SDKI/resizing_type:fill/width:1200/height:630/plain/https%3A%2F%2Fs3-newsifier.ams3.digitaloceanspaces.com%2Ftennisuptodate.com%2Fimages%2F2026-11%2Fgeneraltennisballs2-6af724d665bfa.jpg"
+          ],
+          "photoPassedLooks": [
+            "31198b0b0b42606c",
+            "3418190999c9c8cc",
+            "67478d49870b9545",
+            "82870f4d13152696",
+            "999b8b8b8b8aa0a8",
+            "180819091c84808c"
+          ]
         }
       ],
       "posts": [
@@ -6890,7 +6923,7 @@
           ],
           "cover": "data/editions/2026-12-23-evening/sports/3/slide-1.jpg",
           "small": "data/editions/2026-12-23-evening/sports/3/small.jpg",
-          "drawn": "2026-12-23T14:09:55.819Z",
+          "drawn": "2026-12-23T14:43:59.187Z",
           "alts": "data/editions/2026-12-23-evening/sports/3/alt.json",
           "caption": "data/editions/2026-12-23-evening/caption-sports-3.txt",
           "commentOn": "",
@@ -7062,6 +7095,6 @@
     "10 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T14:03:06.811Z",
-  "revisedAt": "2026-12-23T14:42:04.942Z",
+  "revisedAt": "2026-12-23T14:44:04.352Z",
   "checkedAt": "2026-12-23T14:03:06.811Z"
 }

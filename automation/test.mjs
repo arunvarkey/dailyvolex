@@ -10747,6 +10747,13 @@ ok('and the word above the headline follows the desk',
       const { whyNotScenes } = await import('./lib/scenes.mjs'), st = { headline: 'x', hook: 'h', told: ['They made Rs 13,000 a month, Mr. Rao said.', 'y'] };
       const on = word => whyNotScenes([{ say: 1, word, kind: 'number', big: 'Rs 13,000', small: 'a month' }], st).join(' ');
       return !/not said/.test(on('13,000')) && !/not said/.test(on('Mr.')) && /not said/.test(on('14,000')); })());
+    ok('a shot of a picture with nobody in it stays with what it is of, and travels freely where there is no one thing', (() => {
+      const src = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), code = src.slice(src.indexOf('const SUBJECT_SHARE'), src.indexOf('const KIT = {}'));
+      // A picture stood in for by what is at each place in it: a bright thing with detail, or plain.
+      const at = busy => new Function('document', code + ';return subjectAt({ width: 960, height: 640 })')({ createElement: () => ({ getContext: () => ({ drawImage() {}, getImageData: (x0, y0, w, h) => {
+        const data = new Uint8ClampedArray(w * h * 4); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = busy(x / w) ? ((x + y) % 2 ? 230 : 20) : 90; data.set([v, v, v, 255], (y * w + x) * 4); } return { data }; } }) }) });
+      const clock = at(x => x < 0.35), crowd = at(() => true);
+      return clock > 0.1 && clock < 0.25 && crowd === null && at(() => false) === null && /personAt\(img\) \?\? subjectAt\(img\)/.test(src); })());
     ok('one photograph chosen by hand is enough for a Reel, and pictures put right by hand are tried again at once',
       /kept\.length < \(only\.length \? 1 : 2\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')) && /delete story\.movingTried;/.test(readFileSync(join(TEST_ROOT, 'automation/scenes.mjs'), 'utf8')));
     ok('a photograph named for one of the people in a story is shown as that name is said, never under another\'s', (() => {

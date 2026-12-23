@@ -89,6 +89,20 @@ function personAt(img) {
   const share = n / (w * h * 0.8); if (share < PERSON_LEAST || share > PERSON_MOST) return null;
   const m = sx / n; return Math.sqrt(Math.max(0, sxx / n - m * m)) <= PERSON_SPREAD ? m : null;
 }
+/* What a picture with nobody in it is of: where its detail is. An alarm clock on the left of a blurred room was panned
+   off, to four seconds of blank wall (Austria, 2026-12-23). The narrowest upright band that holds most of the picture's
+   edges; none, when they are spread over it — a crowd, a street, a skyline — and the shot is free to travel. */
+const SUBJECT_SHARE = 0.62, SUBJECT_MOST = 0.46;
+function subjectAt(img) {
+  const w = 96, h = Math.max(16, Math.round(96 * img.height / img.width)), c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, w, h);
+  const d = g.getImageData(0, 0, w, h).data, l = (x, y) => { const i = (y * w + x) * 4; return 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]; }, col = new Array(w).fill(0);
+  for (let y = 0; y < h - 1; y++) for (let x = 0; x < w - 1; x++) { const e = Math.abs(l(x + 1, y) - l(x, y)) + Math.abs(l(x, y + 1) - l(x, y)); if (e > 14) col[x] += e; }
+  const all = col.reduce((a, b) => a + b, 0); if (!all) return null;
+  let best = null;
+  for (let a = 0, b = 0, sum = 0; a < w; sum -= col[a++]) { while (b < w && sum < SUBJECT_SHARE * all) sum += col[b++]; if (sum < SUBJECT_SHARE * all) break; if (!best || b - a < best[1] - best[0]) best = [a, b]; }
+  return best && best[1] - best[0] <= SUBJECT_MOST * w ? (best[0] + best[1]) / 2 / w : null;
+}
 const KIT = {};
 let PERSON = [];
 // A shot's place across the picture, kept to where the person stays between the edges.
@@ -612,7 +626,7 @@ window.dvLoad = async (spec) => {
   const faces = ['700 40px Newsreader', '500 40px Newsreader', '700 40px Inter', '800 40px Inter', '600 40px "JetBrains Mono"'];
   await Promise.all(faces.map(f => document.fonts.load(f))); await document.fonts.ready;
   OPEN = openingPicture();
-  PERSON = IMGS.map((img, i) => ((S.files || [])[i] || CLIPS[i] || (S.scenes || [])[i] ? null : personAt(img)));
+  PERSON = IMGS.map((img, i) => ((S.files || [])[i] || CLIPS[i] || (S.scenes || [])[i] ? null : personAt(img) ?? subjectAt(img)));
   HEAD = fit(S.headline, 700, SERIF, [66, 62, 58, 54, 50, 46, 42], W - 2 * PAD, 146, 1.06);
   LAST = fit(S.ask || S.headline, 700, SERIF, [96, 90, 84, 78, 72, 66], W - 2 * PAD, 330, 1.08);
   HOOKED = TL.hook ? fit(TL.hook.words.map(x => x.w).join(' '), 700, SERIF, [150, 140, 130, 120, 110, 100, 92, 84], W - 2 * PAD, 620, 1.04) : null;
