@@ -2268,18 +2268,23 @@
               "word": "twice",
               "kind": "number",
               "big": "42 days",
-              "small": "twice the virus's longest wait",
+              "small": "twice the longest wait: 21 days",
               "icon": "calendar"
             },
             {
-              "say": 4,
-              "word": "Congo",
+              "say": 2,
+              "word": "traveller",
               "kind": "map",
               "map": "world",
+              "journey": true,
               "marks": [
                 {
                   "id": "cd",
                   "label": "Congo"
+                },
+                {
+                  "id": "ug",
+                  "label": "Uganda"
                 },
                 {
                   "id": "ke",
@@ -2298,7 +2303,20 @@
           "moving": {
             "at": "2026-12-23T10:55:54.402Z",
             "made": "world-2-moving"
-          }
+          },
+          "photoPassed": [
+            "https://www.kenyans.co.ke/files/styles/article_style/public/images/media/aden-duale-ebola-virus.jpg.webp?itok=0ojPUx92",
+            "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-10/261018-ebola-kenya-congo-ww-1608-1aabff.jpg",
+            "https://www.arabtimesonline.com/arabtimes/uploads/images/2026/12/23/155025.webp"
+          ],
+          "photoPassedLooks": [
+            "4f66e4b4e4e0e9c4",
+            "8d8163d39b894c47",
+            "bc744c4f6b5397b2",
+            "d9eb9f9d8c20b171",
+            "09d9521b07030b09",
+            "083a909905194c0c"
+          ]
         },
         {
           "headline": "Hezbollah supporters block routes in Beirut, steps up anti-government protests in Lebanon",
@@ -4077,7 +4095,18 @@
           "moving": {
             "at": "2026-12-23T10:55:54.402Z",
             "made": "sports-3-moving"
-          }
+          },
+          "photoPassed": [
+            "https://womencricket.com/wp-content/uploads/2026/12/India-Women-clean-sweep-South-Africa-Women-in-three-match-ODI-series.webp",
+            "https://th-i.thgim.com/public/incoming/68p8z8/article71846839.ece/alternates/LANDSCAPE_1200/IMG_TH11SMRITI_2_1_I9GTQL08.jpg"
+          ],
+          "photoPassedLooks": [
+            "010101c0838e8c8f",
+            "000001b5aa4b0d96",
+            "b93b71650d5d353b",
+            "6ced91644e9ae6a4"
+          ],
+          "openWith": "india-break-350-run-barrier"
         }
       ],
       "posts": [
