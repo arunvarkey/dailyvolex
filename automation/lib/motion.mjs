@@ -681,8 +681,8 @@ export function candidates(edition, { room = MOST_PER_DAY, voice = null, told = 
    been passed over, or it was made without the voice the Reels now have,
    or under music that is not the channel's sound, or in an older form of
    the open and close (made again). Held and posted ones are left as they are. Pure. */
-/* What was asked by hand of a Reel's pictures: the one it opens on, the words one belongs to, whose portrait is wanted too. */
-export const askedOf = story => JSON.stringify([story?.openWith || null, story?.pictureAt?.length ? story.pictureAt : null, story?.filesAlso?.length ? story.filesAlso : null]);
+/* What was asked by hand of a Reel's pictures: the one it opens on, the words one belongs to, whose portrait is wanted too, where its subject stands. */
+export const askedOf = story => JSON.stringify([story?.openWith || null, story?.pictureAt?.length ? story.pictureAt : null, story?.filesAlso?.length ? story.filesAlso : null, ...(story?.pictureHold?.length ? [story.pictureHold] : [])]);
 export function stale(edition, { held = [], posted = [], voice = null, sound = null, form = null, cut = null } = {}) {
   const out = [];
   const gone = id => (posted || []).some(r => r.edition === edition.id && r.post === id)
@@ -938,7 +938,7 @@ export function nextLook(last) {
 }
 
 /* What the page is told to draw. */
-export function spec(story, { scenes = null, desk, photo, photos = null, files = null, straps = null, timeline: tl = null, look = 'paper', clips = null, where = null, ask = null, open = null }) {
+export function spec(story, { scenes = null, desk, photo, photos = null, files = null, straps = null, holds = null, timeline: tl = null, look = 'paper', clips = null, where = null, ask = null, open = null }) {
   const nums = hookOf(story);
   return {
     // Where it happened, as television puts it on the first shot (motion-frame.html, drawWhere).
@@ -948,7 +948,7 @@ export function spec(story, { scenes = null, desk, photo, photos = null, files =
     clips: clips || [], scenes: scenes || [],
     desk: String(desk || '').toUpperCase(),
     headline: story.display || story.headline,
-    numbers: nums, stack: stacked(nums), photo, photos: photos || [photo], files: files || [], straps: straps || [], focusY: 0.42,
+    numbers: nums, stack: stacked(nums), photo, photos: photos || [photo], files: files || [], straps: straps || [], holds: holds || [], focusY: 0.42,
     timeline: tl || timeline(story),
   };
 }

@@ -858,6 +858,7 @@ async function makeAll(jobs, outDir) {
         const ours = r.story.scenes || [];
         const s = specOf(r.view, { desk, open: r.story.openWith ? r.pics.findIndex(p => String(p.url || '').includes(r.story.openWith)) : null, photo: web[0], photos: [...web, ...ours.map(() => null)], scenes: [...web.map(() => null), ...ours.map((sc, i) => beating(tl, sc, r.pics.length + i))], files: r.pics.map(p => !!p.file),
           straps: r.pics.map(p => p.who || (p.file && (p.role || p.person) ? { name: p.name, role: p.role || '' } : null)), timeline: tl, look,
+          holds: r.pics.map(p => (r.story.pictureHold || []).find(x => String(p.url || '').includes(x.match))?.at ?? null),
           clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by, fps: p.fps || 30, own: !!p.own } : null)),
           where: r.pics.find(p => p.place)?.name || r.pics.where || null, ask: endingOf(r.story) });
         const dir = outDir(r);

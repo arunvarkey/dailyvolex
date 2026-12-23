@@ -8,6 +8,7 @@
  *   node automation/scenes.mjs --edition <id> --post india-3 --who "part of the picture's address|Leopoldo Luque|Maradona's doctor|0.5"   shown only as the name is said, held on them (0.5: how far across the picture they stand), the name under it
  *   node automation/scenes.mjs --edition <id> --post india-3 --open "part of the picture's address"   the one it opens on, the hook over it
  *   node automation/scenes.mjs --edition <id> --post india-3 --only "part,part,…"   these and no others: each has been looked at
+ *   node automation/scenes.mjs --edition <id> --post india-3 --hold "part of the picture's address|0.25;;…"   where across it (0 to 1) what it is of stands, when the page's own guess lets the shot drift off it
  *   node automation/scenes.mjs --edition <id> --post india-3 --clear
  *   node automation/scenes.mjs --edition <id> --post india-3 --look work/scene   draws each, to be looked at first
  *
@@ -43,8 +44,8 @@ async function look(scenes, into, size = [1080, 860]) {
 }
 
 export async function main() {
-  const id = arg('edition'), post = arg('post'), set = arg('set'), pages = arg('pages'), into = arg('look'), who = arg('who'), open = arg('open'), only = arg('only'), cues = arg('at'), files = arg('file'), clear = process.argv.includes('--clear');
-  if (!id || !post || (!set && !pages && !who && !open && !only && cues == null && files == null && !clear && into == null)) throw new Error('usage: scenes.mjs --edition <id> --post <id> (--set \'[…]\' | --pages "url,url" | --at "part|sentence|word;;…" | --open part | --file "Name" | --look <folder> | --clear)');
+  const id = arg('edition'), post = arg('post'), set = arg('set'), pages = arg('pages'), into = arg('look'), who = arg('who'), open = arg('open'), only = arg('only'), cues = arg('at'), files = arg('file'), holds = arg('hold'), clear = process.argv.includes('--clear');
+  if (!id || !post || (!set && !pages && !who && !open && !only && cues == null && files == null && holds == null && !clear && into == null)) throw new Error('usage: scenes.mjs --edition <id> --post <id> (--set \'[…]\' | --pages "url,url" | --at "part|sentence|word;;…" | --open part | --file "Name" | --look <folder> | --clear)');
   const edition = await load(ROOT, id), at = find(edition, post), story = at?.story;
   if (!story) throw new Error(`there is no ${post} in ${id}`);
   if (set) {
@@ -77,11 +78,19 @@ export async function main() {
     });
     if (!story.pictureAt.length) delete story.pictureAt;
   }
+  if (holds != null) {
+    story.pictureHold = holds.split(';;').map(x => x.trim()).filter(Boolean).map(x => {
+      const [match, across] = x.split('|').map(y => y.trim()), at = Number(across);
+      if (!match || match.length < 6 || across === '' || across == null || !(at >= 0 && at <= 1)) throw new Error(`--hold "part of its address|0 to 1": ${x}`);
+      return { match, at };
+    });
+    if (!story.pictureHold.length) delete story.pictureHold;
+  }
   if (files != null) { story.filesAlso = files.split(',').map(x => x.trim()).filter(Boolean); if (story.filesAlso.some(n => ![story.hook, ...(story.told || [])].join(' ').includes(n))) throw new Error('--file: a name the telling says'); if (!story.filesAlso.length) delete story.filesAlso; }
   if (open) { if (open.length < 6) throw new Error('--open: more of its address than that'); story.openWith = open; }
   if (only) { const parts = only.split(',').map(x => x.trim()).filter(Boolean); if (parts.some(x => x.length < 6)) throw new Error('--only: more of each address than that'); story.onlyPictures = parts; }
-  if (clear) { delete story.scenes; delete story.picturePages; delete story.pictureWho; delete story.openWith; delete story.onlyPictures; delete story.pictureAt; delete story.filesAlso; }
-  if (set || pages != null || who || open || only || cues != null || files != null || clear) {
+  if (clear) { delete story.scenes; delete story.picturePages; delete story.pictureWho; delete story.openWith; delete story.onlyPictures; delete story.pictureAt; delete story.filesAlso; delete story.pictureHold; }
+  if (set || pages != null || who || open || only || cues != null || files != null || holds != null || clear) {
     delete story.movingTried;   // looked for once in twelve hours — but not when what it is made of has just been put right
     await saveInPlace(ROOT, edition);
     const wrong = validate(await load(ROOT, id));
