@@ -5660,6 +5660,7 @@
           "revised": 18,
           "ours": "A Finnish fighter jet has shot down a suspected drone that the air force says flew in from Russia, but who sent it is not known.",
           "picturePages": [
+            "now:https://timesofmalta.com/article/finland-air-force-shoots-unmanned-object-crossed-russia.1139008",
             "now:https://www.lbc.co.uk/article/nato-fighter-jet-shoots-down-drone-finland-5Hjdpqd_2/",
             "now:https://www.trtworld.com/article/44fff12ff8b4",
             "now:https://www.turkiyetoday.com/region/finland-shoots-down-suspected-drone-deep-inside-its-airspace-3235123",
@@ -5732,7 +5733,11 @@
             },
             {
               "match": "images/864481",
-              "at": 0.6
+              "at": 0.5
+            },
+            {
+              "match": "aebcf973530290e5e0252ab8",
+              "at": 0.5
             }
           ],
           "looked": [
@@ -5765,7 +5770,14 @@
               ]
             }
           ],
-          "openWith": "images/864481"
+          "openWith": "aebcf973530290e5e0252ab8",
+          "photoPassed": [
+            "https://d.ibtimes.com/en/full/4560587/drone.jpg"
+          ],
+          "photoPassedLooks": [
+            "fefcc96070a087c6",
+            "fdacc8e8f16123cb"
+          ]
         },
         {
           "headline": "US confirms death of missing Afghan-born American by DNA testing, family says",
@@ -9182,6 +9194,12 @@
               "match": "Sanju_Samson",
               "say": 4,
               "word": "Samson"
+            }
+          ],
+          "pictureHold": [
+            {
+              "match": "2026/12/Minu.jpg",
+              "at": 0.62
             }
           ]
         },

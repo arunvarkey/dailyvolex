@@ -3552,6 +3552,12 @@ is built, tested when it is, and written up here when it lands.
      refusal is a refusal. `still-up.mjs` lists what is on the account and not in our record: touch `.github/still-up-now`.
 127. **No agency's name on a microphone** (2026-12-23). A news agency's logo on the microphone in a photograph is its
      name on our Reel: `--drop` that picture. No check sees it, so the one looking at the frames must.
+128. **A wrong line can be left off a card, and a fact looked up put on it** (2026-12-23). `headline.mjs --leave "words of
+     the line"` and `--with "the fact" --from "url,url"`. "At least 19 people" were killed in Pakistan's strikes, said
+     the card; 19 was Pakistan's own count of militants, the UN had eight civilians and the Taliban twelve people. Where
+     the sides count the dead differently, each count is given with who says it.
+129. **A story is looked up again before its Reel is passed** (2026-12-23). Finland's said nobody knew where the drone came
+     from; an hour later its air force said Russia. A picture new in the review is the sign that the story has moved.
 
 ## What still grows
 
