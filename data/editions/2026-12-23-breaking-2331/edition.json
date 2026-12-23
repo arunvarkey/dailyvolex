@@ -1,0 +1,387 @@
+{
+  "id": "2026-12-23-breaking-2331",
+  "kind": "breaking",
+  "builtAt": "2026-12-23T23:31:42.589Z",
+  "pool": 1984,
+  "feedErrors": [
+    "barandbench: answered, with no stories in it",
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1984,
+    "published": 1,
+    "refused": 1891,
+    "consideredNotChosen": 92,
+    "byRule": {
+      "older than the window": {
+        "count": 1865,
+        "samples": [
+          {
+            "title": "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches",
+            "source": "BBC News"
+          },
+          {
+            "title": "Hollywood remembers 'extraordinary' Clint Eastwood after death aged 96",
+            "source": "BBC News"
+          },
+          {
+            "title": "Hezbollah supporters disrupt Beirut airport access as protests intensify",
+            "source": "BBC News"
+          },
+          {
+            "title": "Anthropic's internal AI agents could cheat safety controls, report says",
+            "source": "BBC News"
+          },
+          {
+            "title": "Serbia's student movement finally agrees choice for PM two months after ousting Vučić",
+            "source": "BBC News"
+          },
+          {
+            "title": "Finland says unmanned object shot down after crossing eastern border with Russia",
+            "source": "BBC News"
+          },
+          {
+            "title": "No immediate plan for further military action in Iran, says Trump after Eisenkot meeting",
+            "source": "BBC News"
+          },
+          {
+            "title": "Kenya declares itself free of Ebola after 42 days with no new cases",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 16,
+        "samples": [
+          {
+            "title": "Fried chicken, strawberry cake and a date: Christmas, Japanese style",
+            "source": "BBC News"
+          },
+          {
+            "title": "Baby Jesus painted in a keffiyeh on Bethlehem separation wall",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Beirut port blast: Are victims’ families closer to justice?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Man throws twin babies from third-floor apartment window in Paris suburb",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Psychology: Why some parents struggle to accept their children's interests",
+            "source": "Times of India"
+          },
+          {
+            "title": "Chinakuri blast puts spotlight on safety gaps in coal mines",
+            "source": "Times of India"
+          },
+          {
+            "title": "Sapling at Dusk · India · 23 Dec 2026",
+            "source": "Buttondown"
+          },
+          {
+            "title": "Bihar's Bathua Mango, Malbhog Rice get GI tags, CM Samrat thanks PM Modi",
+            "source": "India Today"
+          }
+        ]
+      },
+      "not news": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "US stocks rise in their last full day of trading for the week",
+            "source": "AP News"
+          },
+          {
+            "title": "Is Trump planning to invade Cuba? What we know",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "INDWU19 vs ENGWU19, 2nd unofficial T20I, England Women U19 tour of India 2026 - Commentary",
+            "source": "Cricbuzz"
+          },
+          {
+            "title": "Cricket match squads | PAKU19 vs INDU19, Final, ACC Men's U19 Asia Cup 2026",
+            "source": "Cricbuzz"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "Recent News",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "Tennis: Vaidehee, Sahaja advance",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "How Far Can Lam Research Stock Crash In The Next 12 Months?",
+            "source": "Trefis"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Year in Review 2026: A year of achievement for Vanderbilt Health",
+            "source": "Vanderbilt Health News"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Ohio governor urges reforms after review finds there were 13 reports alleging abuse of 16 siblings",
+            "source": "AP News"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 28,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 1,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 0,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 36,
+    "gnews-newsminute": 8,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 38,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 22,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 22,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "US, China extend trade truce by six months as Trump seeks to avoid fresh tariff war",
+          "display": "US, China extend trade truce by six months as Trump seeks to avoid fresh tariff war",
+          "original": "US, China extend trade truce by six months as Trump seeks to avoid fresh tariff war",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "US, China extend trade truce by six months as Trump seeks to avoid fresh tariff war",
+                "link": "https://timesofindia.indiatimes.com/world/us/us-china-extend-trade-truce-by-six-months-as-trump-seeks-to-avoid-fresh-tariff-war/articleshow/136998672.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NDTV",
+                "title": "US, China Agree To Extend Their Trade Truce For 6 Months",
+                "link": "https://www.ndtv.com/world-news/trump-administration-says-the-us-and-china-have-agreed-to-extend-their-trade-truce-for-6-months-12506334#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "Trump administration says the US and China have agreed to extend their trade truce for 6 months",
+                "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPbW11dGdaMVZWZWx5bmdBUHFwZnFuMTE0MEpvd3B2OVVPNVh4TTdYdGdaSnpKVlNTSVQzMzhpUzYzZGtYVEo3dmxjUUhaVTZQcDNxb1JKcldJeGk3TFBObkFzUVptdjQ5Qk8zZ0JlZTJWdzZsR3BPdGt4MHRiUHFGTzNDR1ZrTS1hdmJiaTBraw?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; AP News reports it as somebody’s claim: “Trump administration says the US and China have agreed to extend their trade truce for 6 months”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · NDTV · Times of India",
+          "sourceNames": [
+            "AP News",
+            "NDTV",
+            "Times of India"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "Adani Group",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "US",
+            "IN"
+          ],
+          "fundings": [
+            "cooperative",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://timesofindia.indiatimes.com/world/us/us-china-extend-trade-truce-by-six-months-as-trump-seeks-to-avoid-fresh-tariff-war/articleshow/136998672.cms",
+          "summary": "The truce came after Trump waged a tariff war in early 2025 with China, pushing up the tariff on Chinese imports to as high as 145%.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The truce came after Trump waged a tariff war in early 2025 with China, pushing up the tariff on Chinese imports to as high as 145%."
+          ],
+          "feedImage": "https://static.toiimg.com/photo/msid-136998679,imgsize-63794.cms",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPbW11dGdaMVZWZWx5bmdBUHFwZnFuMTE0MEpvd3B2OVVPNVh4TTdYdGdaSnpKVlNTSVQzMzhpUzYzZGtYVEo3dmxjUUhaVTZQcDNxb1JKcldJeGk3TFBObkFzUVptdjQ5Qk8zZ0JlZTJWdzZsR3BPdGt4MHRiUHFGTzNDR1ZrTS1hdmJiaTBraw?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOMklSVThMbmp0TzRRbnpsME9sdnBxbDl2bjZUQ1pjaDNKdWJjOG1vWEFYWHd6aENrM3N0a3VzYm9WdGdyQ05qOW9ERHZUeTdxWmVVOGI5akNxT3VabGVmc1FKSDBVaUE1ZGR6c2VoR2kzNmg4dlhCalAtZmJ5OTVndHhDNDBfOFhVZjFxTXpsblllU2w4ZXJOMU9hRjVuV0xqWlJBZXlmTGZOR0tMbmEwTk9HWlNVMVpGeWpTdWhCMXhwUDNLcDBuclBNdzBkeVFTSmfSAdoBQVVfeXFMUHN3TDN0VHphNTVMQ3U4d0t1bEJYclpHaGotSkREcy03alNFaVVReVlSWVY2WlExLWVVRnZwWFctQkpvNUFDLWlqSF9vWG81NkduUTNkNW9lUzZZM3RUYXRLVTVwQ1UxV0w4QnFsUGN2Ty1VSG1SYm9weW5ZR0lvclhvWVF0OGJPZGZrcUV2bmx3UlptZG85M3AzcVExN0NOekxZZjZYdDFFRTRxX3JlSG1HWUJZaFFfTC03LUt5ek9DT0tHN2RjOE94WjVucURJYVI4VUhEWU8yT3c?oc=5",
+              "source": "NDTV",
+              "feedImage": null,
+              "article": "https://www.ndtv.com/world-news/trump-administration-says-the-us-and-china-have-agreed-to-extend-their-trade-truce-for-6-months-12506334"
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/trump-administration-says-the-us-and-china-have-agreed-to-extend-their-trade-truce-for-6-months-12506334#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-09/p0t3fj1_scott-bessent_625x300_23_September_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/world/us/us-china-extend-trade-truce-by-six-months-as-trump-seeks-to-avoid-fresh-tariff-war/articleshow/136998672.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136998679,imgsize-63794.cms"
+            }
+          ],
+          "published": "2026-12-23T22:58:10.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "significant",
+          "score": 13.05,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/world-news/trump-administration-says-the-us-and-china-have-agreed-to-extend-their-trade-truce-for-6-months-12506334#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-09/p0t3fj1_scott-bessent_625x300_23_September_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US, China extend trade truce by six months as Trump seeks to avoid fresh tariff war”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "US, China extend trade truce by six months as Trump seeks to avoid fresh tariff war",
+          "files": [
+            "data/editions/2026-12-23-breaking-2331/world/1/slide-1.jpg",
+            "data/editions/2026-12-23-breaking-2331/world/1/slide-2.jpg",
+            "data/editions/2026-12-23-breaking-2331/world/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-breaking-2331/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-23-breaking-2331/world/1/small.jpg",
+          "drawn": "2026-12-23T23:31:49.550Z",
+          "alts": "data/editions/2026-12-23-breaking-2331/world/1/alt.json",
+          "caption": "data/editions/2026-12-23-breaking-2331/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"US, China extend trade truce by six months a…\" — The headline states this as fact; AP News reports it as somebody’s claim: “Trump administration says the US and China have agreed to extend their trade truce for 6 months”.",
+    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
