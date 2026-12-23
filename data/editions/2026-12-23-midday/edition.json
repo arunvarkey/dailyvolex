@@ -1,0 +1,1878 @@
+{
+  "id": "2026-12-23-midday",
+  "kind": "daily",
+  "slot": "midday",
+  "builtAt": "2026-12-23T07:03:08.003Z",
+  "pool": 2025,
+  "feedErrors": [],
+  "refusals": {
+    "read": 2025,
+    "published": 10,
+    "refused": 1228,
+    "consideredNotChosen": 787,
+    "byRule": {
+      "older than the window": {
+        "count": 939,
+        "samples": [
+          {
+            "title": "SpaceX makes historic double catch of Starship rocket",
+            "source": "BBC News"
+          },
+          {
+            "title": "Serbia blast death toll rises to 20 as Russia continues to deny involvement",
+            "source": "BBC News"
+          },
+          {
+            "title": "Spain's Supreme Court upholds Luis Rubiales conviction over World Cup kiss",
+            "source": "BBC News"
+          },
+          {
+            "title": "What we know about Ukraine's new ballistic missile",
+            "source": "BBC News"
+          },
+          {
+            "title": "Houthis and Yemen government trade blame after strike kills 17",
+            "source": "BBC News"
+          },
+          {
+            "title": "Iran blames US for deadly drone strike in Iraq",
+            "source": "BBC News"
+          },
+          {
+            "title": "India bans foreigners from joining anti-government protests",
+            "source": "BBC News"
+          },
+          {
+            "title": "Johannesburg mayor cuts services to Nigerian diplomatic mission over unpaid bill",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 170,
+        "samples": [
+          {
+            "title": "Gold muted as markets await US inflation data",
+            "source": "Reuters"
+          },
+          {
+            "title": "S&P downgrades Nvidia by one notch amid governance concerns, export scrutiny",
+            "source": "Reuters"
+          },
+          {
+            "title": "NCAA College Basketball Rankings: AP Top 25 Basketball Poll",
+            "source": "AP News"
+          },
+          {
+            "title": "How major US stock indexes fared Tuesday 12/22/2026",
+            "source": "AP News"
+          },
+          {
+            "title": "Arnold Schwarzenegger, Viola Davis and others pay tribute to Clint Eastwood after his death at 96",
+            "source": "AP News"
+          },
+          {
+            "title": "Why ancient Greece and Rome still matter to the European far right",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Eisenkot thanks ‘best friend of Israel’ Trump",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Russia pounds Ukraine’s Kyiv, Zaporizhzhia ahead of Christmas ceasefire",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "not news": {
+        "count": 48,
+        "samples": [
+          {
+            "title": "What to know about the toxic spills in Chile’s Mapocho River",
+            "source": "AP News"
+          },
+          {
+            "title": "Iran war live: Trump says US has ‘no immediate plan’ on Iran",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "US approves $12bn ballistic warning system for Saudi Arabia: What we know",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "News in Pics | December 23, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Video. Latest news bulletin",
+            "source": "Euronews.com"
+          },
+          {
+            "title": "Live: Russian ballistic missiles strike Kyiv and Zaporizhzhia ahead of holiday ceasefires",
+            "source": "France 24"
+          },
+          {
+            "title": "IN PHOTOS | Aglow with Christmas markets, trees and lights",
+            "source": "CBC"
+          },
+          {
+            "title": "Parliament Winter Session Day 3 LIVE updates: Lok Sabha witnesses first disruption-free Question Hour of this session",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 29,
+        "samples": [
+          {
+            "title": "Bitcoin rises 6% to $47,580",
+            "source": "Reuters"
+          },
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "Kentucky Wildcats men's basketball",
+            "source": "AP News"
+          },
+          {
+            "title": "Clint Eastwood dead at 96",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "World Markets",
+            "source": "MarketWatch"
+          },
+          {
+            "title": "A year not to remember",
+            "source": "Dawn"
+          },
+          {
+            "title": "Failures all around",
+            "source": "Dawn"
+          },
+          {
+            "title": "Smog’s imprint",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "An uncontacted tribe has emerged from the Amazon in Brazil. What should happen now?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Xiang Biao on why China needs a rethink to give young people purpose",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "What Shreyas Iyer’s appointment as captain means for India’s ODI team",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Why we must prepare for a back-to-back bad monsoon",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "What Shreyas Iyer’s appointment as captain means for India’s ODI team",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Empowering Governance through Digital Infrastructure",
+            "source": "Press Information Bureau"
+          },
+          {
+            "title": "Backstory: Lessons from a day I failed to spot a leopard",
+            "source": "Scroll"
+          },
+          {
+            "title": "When business growth outpaces leadership capabilities, what should CEOs do differently?",
+            "source": "The Economic Times"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "From The Past Pages Of Dawn: 1951: Seventy-five years ago: London blaze",
+            "source": "Dawn"
+          },
+          {
+            "title": "From The Past Pages Of Dawn: 1976: Fifty Years Ago: Land of health",
+            "source": "Dawn"
+          },
+          {
+            "title": "Bid to defame ‘demolished’: Congress shares 1982 The Hindu news report on Sonia Gandhi’s name deletion from voter roll",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Bid to defame ‘demolished’: Congress shares 1982 The Hindu news report on Sonia Gandhi’s name deletion from voter roll",
+            "source": "The Hindu"
+          },
+          {
+            "title": "The Most-Read Vogue Business Stories of 2026",
+            "source": "Vogue"
+          },
+          {
+            "title": "The Winter 2026 issue of Technology Record is out now!",
+            "source": "Technology Record"
+          },
+          {
+            "title": "India's Biggest Health Concerns: 10 Takeaways From The NDTV Lifeline Summit 2026",
+            "source": "NDTV"
+          },
+          {
+            "title": "England cricket tour of South Africa: Venues, dates and squads with three Test matches and three one-day internationals live on Sky Sports",
+            "source": "Sky Sports"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "Uttarakhand: Four dead, 14 injured after pick-up vehicle falls into gorge in Bageshwar",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Karnataka to host first global women’s midlife health conference: Minister Khader",
+            "source": "The New Indian Express"
+          },
+          {
+            "title": "‘Attempt to defame Sonia Gandhi demolished’: Congress cites 1982 report to counter voter roll FIR",
+            "source": "Scroll"
+          },
+          {
+            "title": "Aadhav Arjuna seeks privilege motion against Udhayanidhi over derogatory remarks about Tharagai Kathbert",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Westview Sports completes acquisition of Rajasthan Royals ahead of IPL 2027",
+            "source": "ANI News"
+          },
+          {
+            "title": "FSSAI grants licences to 7,324 manufacturers of health supplements, nutraceuticals",
+            "source": "ET Retail"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Stock market recommendations: Top stock to buy - check list",
+            "source": "Times of India"
+          },
+          {
+            "title": "AI is upending India’s legal sector and could reshape the profession’s future",
+            "source": "Scroll"
+          },
+          {
+            "title": "Despite NTCAs Objections, Wildlife Panel Recommends Proposals to Install Mobile Towers in Core Areas of Tiger Reserves",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "Multibagger stocks: Sensex, Nifty down 3% but these 10 stocks rallied up to 430% in 2026. Do you own any?",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Negative Breakout: These 7 stocks closed below their 200-DMAs",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Delhi: Transport Minister’s claim on driver’s record contradicts police version",
+            "source": "The Tribune"
+          },
+          {
+            "title": "PM Modi to unveil former PM Chaudhary Charan Singh's statue at his ancestral village in UP's Hapur",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Government Rolls Out ₹2,000 Crore Through TDB, Makes ₹1,000 Crore Available Through BIRAC, as a part of ₹1 Lakh Crore RDI Fund to Boost Industry Participation in Research and Innovation: Dr. Jitendra Singh",
+            "source": "Press Information Bureau"
+          },
+          {
+            "title": "Government Rolls Out ₹2,000 Crore Through TDB, Makes ₹1,000 Crore Available Through BIRAC, as a part of ₹1 Lakh Crore RDI Fund to Boost Industry Participation in Research and Innovation: Dr. Jitendra Singh",
+            "source": "Press Information Bureau"
+          },
+          {
+            "title": "Technology, governance reforms transforming India: Jitendra Singh",
+            "source": "Magzter"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Shreyas Iyer to lead India against Zimbabwe; Ishan Kishan named vice-captain, no Vaibhav Sooryavanshi in",
+            "source": "The Times of India"
+          },
+          {
+            "title": "AI investment needs more than technology: McKinsey says companies must spend $3 on change management for",
+            "source": "The Times of India"
+          },
+          {
+            "title": "No godfather, no Grandmaster title: How an Andhra father went from chess novice to coaching some of India",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Delhi fog: Air India, IndiGo issue advisories as over 150 flights face delays at IGI Airport",
+            "source": "Mint"
+          },
+          {
+            "title": "Delhi weather today: IMD forecasts moderate fog, temperatures to reach 23°C; AQI remains very poor",
+            "source": "Mint"
+          },
+          {
+            "title": "Nvidia to overhaul compliance, says CEO Jensen Huang",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "ADDRESS BY THE HON’BLE PRESIDENT OF INDIA SMT DROUPADI MURMU ON THE OCCASION OF CALL ON BY THE OFFICER TRAINEES OF THE INDIAN REVENUE SERVICE (CUSTOMS & INDIRECT TAXES) AND THE INDIAN NAVAL ARMAMENT",
+            "source": "presidentofindia.nic.in"
+          },
+          {
+            "title": "Gauhati High Court orders Mizoram to compensate woman for mob attack triggered by police press release",
+            "source": "Bar and Bench"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 35,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 10,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 15,
+    "newslaundry": 2,
+    "altnews": 10,
+    "gnews-wire": 20,
+    "gnews-newsminute": 10,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 38,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 24,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 20,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Over 150 Flights Delayed, 20 Cancelled As Dense Fog Hits Ops At Delhi Airport; Airlines Issue Advisories",
+          "display": "Over 150 Flights Delayed, 20 Cancelled As Dense Fog Hits Ops At Delhi Airport; Airlines Issue Advisories",
+          "original": "Over 150 Flights Delayed, 20 Cancelled As Dense Fog Hits Ops At Delhi Airport; Airlines Issue Advisories",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "Over 150 Flights Delayed, 20 Cancelled As Dense Fog Hits Ops At Delhi Airport; Airlines Issue Advisories",
+                "link": "https://www.news18.com/india/delhi-airport-flight-operations-hit-due-to-dense-fog-delhi-airport-flights-advisories-ws-l-10479474.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "Over 100 flights face delays as dense fog impacts operations at Delhi airport",
+                "link": "https://www.thehindu.com/news/cities/Delhi/over-100-flights-face-delays-as-dense-fog-impacts-operations-at-delhi-airport/article71847740.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Delhi airport operations hit as dense fog engulfs Capital, 12 IndiGo flights cancelled",
+                "link": "https://www.hindustantimes.com/india-news/delhi-airport-operations-hit-as-dense-fog-engulfs-capital-airlines-issue-advisory-air-india-indigo-igi-airport-101797997721743.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Hindustan Times · News18",
+          "sourceNames": [
+            "The Hindu",
+            "Hindustan Times",
+            "News18"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "HT Media / KK Birla family",
+            "Reliance Industries"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "ANI",
+              "url": "https://x.com/ANI/status/2135570309520728409",
+              "page": "News18",
+              "whose": "agency"
+            },
+            {
+              "on": "x",
+              "by": "DelhiAirport",
+              "url": "https://x.com/DelhiAirport/status/2135572102657007970",
+              "page": "Hindustan Times",
+              "whose": "other"
+            },
+            {
+              "on": "x",
+              "by": "airindia",
+              "url": "https://x.com/airindia/status/2135576600301425043",
+              "page": "Hindustan Times",
+              "whose": "other"
+            },
+            {
+              "on": "x",
+              "by": "IndiGo6E",
+              "url": "https://x.com/IndiGo6E/status/2135572152342708644",
+              "page": "Hindustan Times",
+              "whose": "other"
+            }
+          ],
+          "link": "https://www.news18.com/india/delhi-airport-flight-operations-hit-due-to-dense-fog-delhi-airport-flights-advisories-ws-l-10479474.html",
+          "summary": "A large number of passengers faced hardships, and many of them were inside the aircraft that were waiting in queue for take-offs due to poor visibility conditions",
+          "summaryFrom": "standfirst",
+          "details": [
+            "A large number of passengers faced hardships, and many of them were inside the aircraft that were waiting in queue for take-offs due to poor visibility conditions",
+            "Over 100 flights were delayed at the Delhi airport on Wednesday (December 23, 2026) morning as poor visibility conditions due to dense fog impacted operations.",
+            "Air India and IndiGo issued advisories saying flight operations have been impacted at the airport."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "A passenger on an Air India flight from the national capital to Mumbai said he has been sitting inside the aircraft for more than two hours.",
+              "The pilot has announced that the plane was in the queue but did not have a definite update on the take-off time, the passenger said.",
+              "The flight was scheduled to take off at 7.30 a.m."
+            ],
+            [
+              "\"Like us, there are quite a few aircraft waiting in sequence... this is completely out of our control, and we are waiting in sequence and waiting for our turn,\" according to an in-flight announcement by the flgiht's pilot referring to the poor visibility conditions.",
+              "IndiGo, in a post on X, said low visibility over Delhi has impacted flight schedules and that it was closely monitoring the weather.",
+              "Delhi airport operator DIAL, in a post on X, said that due to dense fog, flight operations may experience disruptions."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/MixCollage-23-Dec-2026-09-22-AM-2256-2026-12-9006ee21d8f98d166c174d8d1292ec76-1200x800.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/cities/Delhi/over-100-flights-face-delays-as-dense-fog-impacts-operations-at-delhi-airport/article71847740.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/jat4il/article71847744.ece/alternates/LANDSCAPE_1200/2026-12-20T103558Z_1782896958_RC22UOAK20G3_RTRMADP_3_AIRINDIA-THEFT.JPG"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/delhi-airport-operations-hit-as-dense-fog-engulfs-capital-airlines-issue-advisory-air-india-indigo-igi-airport-101797997721743.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/23/1600x900/INDIA-AVIATION--1_1798007661907_LaVw_1798007672419_CMBQ_b0c91f85-2ca9-4f33-ba74-37c1334d3fa0_9LqO.JPG"
+            },
+            {
+              "link": "https://www.news18.com/india/delhi-airport-flight-operations-hit-due-to-dense-fog-delhi-airport-flights-advisories-ws-l-10479474.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/MixCollage-23-Dec-2026-09-22-AM-2256-2026-12-9006ee21d8f98d166c174d8d1292ec76-1200x800.jpg"
+            }
+          ],
+          "published": "2026-12-23T04:53:23.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 10.3,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/cities/Delhi/over-100-flights-face-delays-as-dense-fog-impacts-operations-at-delhi-airport/article71847740.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/jat4il/article71847744.ece/alternates/LANDSCAPE_1200/2026-12-20T103558Z_1782896958_RC22UOAK20G3_RTRMADP_3_AIRINDIA-THEFT.JPG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Over 150 Flights Delayed, 20 Cancelled As Dense Fog Hits Ops At Delhi Airport; Airlines Issue Advisories”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Kerala High Court Grants Bail To Rape Accused After DNA Test Comes Negative",
+          "display": "Kerala High Court Grants Bail To Rape Accused After DNA Test Comes Negative",
+          "original": "Kerala High Court Grants Bail To Rape Accused After DNA Test Comes Negative",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "Kerala High Court Grants Bail To Rape Accused After DNA Test Comes Negative",
+                "link": "https://www.ndtv.com/kerala-news/kerala-high-court-grants-bail-to-rape-accused-after-dna-test-comes-negative-12502013#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "DNA test reveals rape accused not father of victim's foetus: Kerala High Court grants him bail",
+                "link": "https://www.deccanherald.com/india/keralam/dna-test-reveals-rape-accused-not-father-of-victims-foetus-kerala-high-court-grants-him-bail-4264615",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "DNA test reveals rape accused not father of victim's foetus: Kerala HC grants him bail",
+                "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQVnV2eEVmdmtzUTltdF84MmRvMU9JUmEwbnVVMC1hQWRYVVZDTGlDSzZDeE13eDVQUjRpWHgtOGl5T29SbkFOdzFkOUNtbV9BRWVZdHRSMU50RG9IeW5ISkRqdlRPYXRPeWh4WU9fVFliUWtJVW1BZjg5UHVDZUlyOVhjcWlXR3VBQndwRzNFV3pPVkxHV1JLUlpkNmtpUXRoa0VhUzJpZGlFRzZyeXJRSUdJUEJyZHhUOGc5YnJleW5hcHYxVGdmWEZMUW4?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · Press Trust of India · Deccan Herald",
+          "sourceNames": [
+            "NDTV",
+            "Press Trust of India",
+            "Deccan Herald"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "PTI (newspaper cooperative)",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "cooperative",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.ndtv.com/kerala-news/kerala-high-court-grants-bail-to-rape-accused-after-dna-test-comes-negative-12502013#publisher=newsstand",
+          "summary": "According to the prosecution, the accused enticed the victim, who belongs to a Scheduled Caste, and criminally trespassed into her home on a day in July 2025 and had sexual intercourse with her.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "According to the prosecution, the accused enticed the victim, who belongs to a Scheduled Caste, and criminally trespassed into her home on a day in July 2025 and had sexual intercourse with her."
+          ],
+          "feedImage": "https://c.ndtvimg.com/2026-11/q2kh0kpo_kerala-high-court_625x300_18_November_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/kerala-news/kerala-high-court-grants-bail-to-rape-accused-after-dna-test-comes-negative-12502013#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-11/q2kh0kpo_kerala-high-court_625x300_18_November_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQVnV2eEVmdmtzUTltdF84MmRvMU9JUmEwbnVVMC1hQWRYVVZDTGlDSzZDeE13eDVQUjRpWHgtOGl5T29SbkFOdzFkOUNtbV9BRWVZdHRSMU50RG9IeW5ISkRqdlRPYXRPeWh4WU9fVFliUWtJVW1BZjg5UHVDZUlyOVhjcWlXR3VBQndwRzNFV3pPVkxHV1JLUlpkNmtpUXRoa0VhUzJpZGlFRzZyeXJRSUdJUEJyZHhUOGc5YnJleW5hcHYxVGdmWEZMUW4?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null,
+              "article": "https://www.ptinews.com/story/business/dna-test-reveals-rape-accused-not-father-of-victim-s-foetus-kerala-hc-grants-him-bail/4385370"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/keralam/dna-test-reveals-rape-accused-not-father-of-victims-foetus-kerala-high-court-grants-him-bail-4264615",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2025-08-28/qtu4ivem/crime_scene_istock_2_1090795_1647118549_1095083_1648366479_1095956_1648598488_1099025_1649456103_109.jpg"
+            }
+          ],
+          "published": "2026-12-23T04:50:40.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 10,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/kerala-news/kerala-high-court-grants-bail-to-rape-accused-after-dna-test-comes-negative-12502013#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-11/q2kh0kpo_kerala-high-court_625x300_18_November_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Kerala High Court Grants Bail To Rape Accused After DNA Test Comes Negative”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Lanjhi IED Blast Case: NIA Recovers Explosives In Jharkhand Forest, A Day After Seizing 611 Bullets",
+          "display": "Lanjhi IED Blast Case: NIA Recovers Explosives In Jharkhand Forest, A Day After Seizing 611 Bullets",
+          "original": "Lanjhi IED Blast Case: NIA Recovers Explosives In Jharkhand Forest, A Day After Seizing 611 Bullets",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "Lanjhi IED Blast Case: NIA Recovers Explosives In Jharkhand Forest, A Day After Seizing 611 Bullets",
+                "link": "https://www.news18.com/cities/ranchi/lanjhi-ied-blast-case-nia-recovers-explosives-in-jharkhand-forest-a-day-after-seizing-611-bullets-ws-l-10479488.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "NIA recovers large cache of explosive materials in Jharkhand",
+                "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNT3hIV195NWx0R3FwMnNfWWc2elV2anJReDBPbzRTa2ltcnZZX05XZ04wX2YtZS1YdmZyNXl5YTVhb1hZVFl6bmFwRkY3RUZZTmdmNVZ1SkNINjVwTk9KQXZBaXJQVm5adTVxTzhtMGp2RE5kQmZlaU82d2IwMzRvdzJnWDBObHUydW1wWVZwWmtVVGE3Rmt2a2RTYVRhQVhOdk9jSW8zNWpHbFpMbzB3c1ZR?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "NIA recovers large cache of explosive materials linked to 2021 Lanjhi IED blast case in Jharkhand",
+                "link": "https://www.hindustantimes.com/india-news/nia-recovers-large-cache-of-explosive-materials-linked-to-2021-lanjhi-ied-blast-case-in-jharkhand-101797990557075.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Press Trust of India states it as fact: “NIA recovers large cache of explosive materials in Jharkhand”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · News18 · Press Trust of India",
+          "sourceNames": [
+            "Hindustan Times",
+            "News18",
+            "Press Trust of India"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Reliance Industries",
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.news18.com/cities/ranchi/lanjhi-ied-blast-case-nia-recovers-explosives-in-jharkhand-forest-a-day-after-seizing-611-bullets-ws-l-10479488.html",
+          "summary": "NIA recovered explosives in Jharkhand's West Singhbhum, a day after seizing 611 rounds of ammunition in the 2021 Lanjhi IED blast case that killed three personnel",
+          "summaryFrom": "standfirst",
+          "details": [
+            "NIA recovered explosives in Jharkhand's West Singhbhum, a day after seizing 611 rounds of ammunition in the 2021 Lanjhi IED blast case that killed three personnel",
+            "The recovery was made on December 22 during a joint operation involving the NIA, the Central Reserve Police Force (CRPF) and Jharkhand Police.",
+            "The operation was launched on the basis of disclosures made by accused Ravi Singh Sardar during his NIA custody remand, the agency said on Wednesday."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "The recovered materials include 150 electric shock tubes measuring 14 metres, one electric detonator and large quantities of wire packed in six bags.",
+              "The latest seizure comes a day after another joint operation, also based on Sardar’s disclosures, led to the recovery of 611 rounds of live ammunition from the Trijunction area of Chaibasa in West Singhbhum on December 21.",
+              "The ammunition comprised 609 rounds of AK-47 rifle ammunition and two rounds of 9mm pistol ammunition."
+            ],
+            [
+              "The consecutive recoveries are part of the NIA’s continuing investigation into the Maoist-linked attack in the Lanjhi forest area in March 2021.",
+              "The case relates to an IED explosion on March 4, 2021, in the Lanjhi Forest Hill area under Toklo Police Station in the Chakradharpur area of West Singhbhum district.",
+              "The operation was launched from the Darkada (Jharjhara) base camp by personnel of the Jharkhand Jaguar’s Assault Group-II, along with the CRPF’s 197th Battalion."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/nia-blast-case-2026-12-a2998f0f0437ab6c0bc87e3cc9540884-1200x800.png",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/nia-recovers-large-cache-of-explosive-materials-linked-to-2021-lanjhi-ied-blast-case-in-jharkhand-101797990557075.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/23/1600x900/logo/The-National-Investigation-Agency--NIA--has-charge_1797990728598_cKv0_1797990728742_Jav7_55e8a638-54fa-4733-a40a-6b755895f9bc_0Qju.jpg"
+            },
+            {
+              "link": "https://www.news18.com/cities/ranchi/lanjhi-ied-blast-case-nia-recovers-explosives-in-jharkhand-forest-a-day-after-seizing-611-bullets-ws-l-10479488.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/nia-blast-case-2026-12-a2998f0f0437ab6c0bc87e3cc9540884-1200x800.png"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNT3hIV195NWx0R3FwMnNfWWc2elV2anJReDBPbzRTa2ltcnZZX05XZ04wX2YtZS1YdmZyNXl5YTVhb1hZVFl6bmFwRkY3RUZZTmdmNVZ1SkNINjVwTk9KQXZBaXJQVm5adTVxTzhtMGp2RE5kQmZlaU82d2IwMzRvdzJnWDBObHUydW1wWVZwWmtVVGE3Rmt2a2RTYVRhQVhOdk9jSW8zNWpHbFpMbzB3c1ZR?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-23T05:30:54.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.9,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: News18",
+            "license": "publisher",
+            "pageUrl": "https://www.news18.com/cities/ranchi/lanjhi-ied-blast-case-nia-recovers-explosives-in-jharkhand-forest-a-day-after-seizing-611-bullets-ws-l-10479488.html",
+            "query": "(the feed)",
+            "url": "https://images.news18.com/ibnlive/uploads/2026/12/nia-blast-case-2026-12-a2998f0f0437ab6c0bc87e3cc9540884-1200x800.png",
+            "size": "1200×800",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Lanjhi IED Blast Case: NIA Recovers Explosives In Jharkhand Forest, A Day After Seizing 611 Bullets”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "'Zomato, Swiggy Looting Customers': Raghav Chadha Flags Hidden Fee Trend By Food Delivery Apps, Demands Transparency",
+          "display": "'Zomato, Swiggy Looting Customers': Raghav Chadha Flags Hidden Fee Trend By Food Delivery Apps, Demands Transparency",
+          "original": "'Zomato, Swiggy Looting Customers': Raghav Chadha Flags Hidden Fee Trend By Food Delivery Apps, Demands Transparency",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "'Zomato, Swiggy Looting Customers': Raghav Chadha Flags Hidden Fee Trend By Food Delivery Apps, Demands Transparency",
+                "link": "https://www.news18.com/india/raghav-chadha-zomato-swiggy-hidden-charges-restaurant-commissions-ws-l-10479733.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "NDTV",
+                "title": "Rs 1 To Rs 15: Raghav Chadha Flags 'Hidden Fees' By Food Delivery Apps",
+                "link": "https://www.ndtv.com/india-news/rs-1-to-rs-15-raghav-chadha-flags-hidden-fees-by-food-delivery-apps-12499850#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; NDTV states it as fact: “Rs 1 To Rs 15: Raghav Chadha Flags 'Hidden Fees' By Food Delivery Apps”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · News18",
+          "sourceNames": [
+            "NDTV",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "raghav_chadha",
+              "url": "https://x.com/raghav_chadha/status/2135601129178501575",
+              "page": "News18",
+              "whose": "other"
+            }
+          ],
+          "link": "https://www.news18.com/india/raghav-chadha-zomato-swiggy-hidden-charges-restaurant-commissions-ws-l-10479733.html",
+          "summary": "Raghav Chadha has accused Zomato and Swiggy of burdening customers with hidden fees and restaurants with high commissions, demanding transparency in pricing and algorithms.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Raghav Chadha has accused Zomato and Swiggy of burdening customers with hidden fees and restaurants with high commissions, demanding transparency in pricing and algorithms.",
+            "In a post on X, Chadha highlighted how customers end up paying more when placing orders on food delivery applications, while restaurants receive reduced payouts after several deductions."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "Chadha also said he had raised the issue of dark patterns on food delivery applications in Parliament and demanded greater transparency in pricing, commissions and algorithms to safeguard customers and small businesses.",
+              "Elaborating on the concerns during the ‘special mentions’ in the Rajya Sabha, Chadha pointed out that food delivery platforms initially charged customers a platform fee of just Rs 1 or Rs 2 per order.",
+              "However, the amount has now increased to Rs 15 per order, he said."
+            ],
+            [
+              "Chadha also flagged the additional charges customers have to bear while placing orders, including delivery charges, surcharges and rain charges.",
+              "He argued that the cumulative impact of these fees makes food orders more expensive for consumers.",
+              "The MP said the issue was particularly concerning because several people across the country have invested in opening cafes and small restaurants and depend on platforms such as Swiggy and Zomato to increase their sales."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/MixCollage-23-Dec-2026-11-12-AM-6548-2026-12-edd5e87dae63356835b3c6c7996a3336-1200x800.jpg",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/india-news/rs-1-to-rs-15-raghav-chadha-flags-hidden-fees-by-food-delivery-apps-12499850#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/85uubzcdw_raghav-chadha-ians_625x300_23_December_26.jpeg"
+            },
+            {
+              "link": "https://www.news18.com/india/raghav-chadha-zomato-swiggy-hidden-charges-restaurant-commissions-ws-l-10479733.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/MixCollage-23-Dec-2026-11-12-AM-6548-2026-12-edd5e87dae63356835b3c6c7996a3336-1200x800.jpg"
+            }
+          ],
+          "published": "2026-12-23T05:55:10.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/india-news/rs-1-to-rs-15-raghav-chadha-flags-hidden-fees-by-food-delivery-apps-12499850#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-12/85uubzcdw_raghav-chadha-ians_625x300_23_December_26.jpeg",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Zomato, Swiggy Looting Customers': Raghav Chadha Flags Hidden Fee Trend By Food Delivery Apps, Demands Transparency”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "‘Am talking about car’: Udhayanidhi's ‘double-meaning’ jibe at CM Vijay triggers backlash",
+          "display": "‘Am talking about car’: Udhayanidhi's ‘double-meaning’ jibe at CM Vijay triggers backlash",
+          "original": "‘Am talking about car’: Udhayanidhi's ‘double-meaning’ jibe at CM Vijay triggers backlash",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "‘Am talking about car’: Udhayanidhi's ‘double-meaning’ jibe at CM Vijay triggers backlash",
+                "link": "https://timesofindia.indiatimes.com/india/i-am-talking-about-the-car-udhayanidhi-stalins-double-meaning-jibe-at-cm-vijay-over-mlas-suv-triggers-backlash/articleshow/136971448.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "India Today",
+                "title": "Udhayanidhi's double-meaning jibe at Vijay, Congress MLA sparks political row",
+                "link": "https://www.indiatoday.in/india/tamil-nadu/story/udhayanidhi-stalin-remarks-tharahai-cuthbert-cm-vijay-suv-accident-tamil-nadu-vijay-3067260-2026-12-23?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The second card says “slammed” — a disagreement told as a fight. It is the outlet’s word.",
+              "The headline keeps this as somebody’s account; India Today states it as fact: “Udhayanidhi's double-meaning jibe at Vijay, Congress MLA sparks political row”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · India Today",
+          "sourceNames": [
+            "Times of India",
+            "India Today"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "Living Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "AadhavArjuna",
+              "url": "https://x.com/AadhavArjuna/status/2135442677156204819",
+              "page": "India Today",
+              "whose": "other"
+            }
+          ],
+          "link": "https://timesofindia.indiatimes.com/india/i-am-talking-about-the-car-udhayanidhi-stalins-double-meaning-jibe-at-cm-vijay-over-mlas-suv-triggers-backlash/articleshow/136971448.cms",
+          "summary": "Ruling TVK slammed the remarks and called for a privilege motion against him.",
+          "summaryFrom": "article",
+          "details": [
+            "Ruling TVK slammed the remarks and called for a privilege motion against him.",
+            "Speaking at a public event in Chennai, the DMK leader criticised the Chief Minister for providing cars to MLAs using public funds.",
+            "Referring to Cuthbert, for whom he said he had campaigned during the elections, the DMK leader made suggestive remarks about Vijay driving her newly allotted vehicle."
+          ],
+          "readFrom": "India Today",
+          "more": [
+            [
+              "Tamil Nadu Leader of Opposition Udhayanidhi Stalin has drawn sharp criticism over his double-meaning remarks targeting Chief Minister C Joseph Vijay and Congress MLA Tharahai Cuthbert, in connection with the distribution of free cars to MLAs.",
+              "The Congress MLA's brand-new Mahindra Scorpio met with an accident near a flyover in Kallakurichi last week while she was travelling from Chennai to her hometown.",
+              "The vehicle sustained damage to its front and rear sections."
+            ],
+            [
+              "Reacting strongly to Udhayanidhi's comments, TVK leader Aadhav Arjuna accused the DMK leader of making sexually suggestive and deliberate remarks about Cuthbert and Chief Minister Vijay.",
+              "In a strongly worded statement, Arjuna said the comments were particularly inappropriate as they were made at a Christmas celebration intended to convey the message of love, compassion and equality.",
+              "\"I strongly condemn remarks by Udhayanidhi, who spews a torrent of filth,\" the minister said in a post on X."
+            ]
+          ],
+          "feedImage": "https://static.toiimg.com/photo/msid-136971680,imgsize-96060.cms",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/india/i-am-talking-about-the-car-udhayanidhi-stalins-double-meaning-jibe-at-cm-vijay-over-mlas-suv-triggers-backlash/articleshow/136971448.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136971680,imgsize-96060.cms"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/tamil-nadu/story/udhayanidhi-stalin-remarks-tharahai-cuthbert-cm-vijay-suv-accident-tamil-nadu-vijay-3067260-2026-12-23?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/udhayanidhi-stalin-made-suggestive-remarks-about-vijay-and-a-congress-mla-photo-screengrabindia-235027550-16x9_0.png?VersionId=wnbbSvPv84dCLsViQEwOMd8HZf5Wa0lD"
+            }
+          ],
+          "published": "2026-12-23T06:49:20.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.5,
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/india/i-am-talking-about-the-car-udhayanidhi-stalins-double-meaning-jibe-at-cm-vijay-over-mlas-suv-triggers-backlash/articleshow/136971448.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136971680,imgsize-96060.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘Am talking about car’: Udhayanidhi's ‘double-meaning’ jibe at CM Vijay triggers backlash”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "ED raids premises of Punjab CM Bhagwant Mann's in-laws in Mohali, claims AAP",
+          "display": "ED raids premises of Punjab CM Bhagwant Mann's in-laws in Mohali, claims AAP",
+          "original": "ED raids premises of Punjab CM Bhagwant Mann's in-laws in Mohali, claims AAP",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "ED raids premises of Punjab CM Bhagwant Mann's in-laws in Mohali, claims AAP",
+                "link": "https://timesofindia.indiatimes.com/india/ed-raids-premises-of-punjab-cm-bhagwant-manns-in-laws-in-mohali-claims-aap/articleshow/136972837.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Tribune",
+                "title": "Breaking: ED conducts searches at premises linked to Punjab CM Bhagwant Manns in-laws",
+                "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOak4xRjdJaHRSbm0zYzNYTUo4VWFnWk1Pc1FGdEIwOVNqVmxKY1U2LWIyUHQ4UF80VW9RUUg1S3ZxdzcxYVBaa1dSbVdCYzZEM3ZiendfTTRNc3Z1b1VTWTZvVm1WdllsdTliS3dfWEo2SldpQ1I0cG1McVlOSUtCN3ZJR0N1Y09xbFNLaGE3VzRZcDFtT2lEdTFrdXlDV0NNV09LT093bTRVSVBtYmF0M1RJZVk4OVNXd0VwdU9OV0RiSHp50gHIAUFVX3lxTE1YMlV6NEd0NVpzV1RnTnVmVVc1M3laVEM0djYtVC00cTI5T1RWbW13X2JzU1RHQUpaSjloYl9HX01RTTU2UVpaYW5FcUhmRXBhVnVMWUNnSXFZbVJZdmM2SWh5dUJONko0bFRETXFWT3ZraUwtLUMxYlFnSWY3Q0Nja0poNTNNRlFjbnUteXVjTUczSGZBdHBXY2dhOVE1Y0NhZF9ubVl1RDBENWNuaWVqemdpQU1hMEZ0X3BXVFdXcVZlajJkMzBO?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · The Tribune",
+          "sourceNames": [
+            "Times of India",
+            "The Tribune"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "The Tribune Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://timesofindia.indiatimes.com/india/ed-raids-premises-of-punjab-cm-bhagwant-manns-in-laws-in-mohali-claims-aap/articleshow/136972837.cms",
+          "summary": "The latest searches come a day after the ED carried out operations at the premises of Gulzar Inder Singh Chahal, realtor and vice-chairman of the Punjab Economic Policy and Planning Board, and Raman Jain.",
+          "summaryFrom": "article",
+          "details": [
+            "The latest searches come a day after the ED carried out operations at the premises of Gulzar Inder Singh Chahal, realtor and vice-chairman of the Punjab Economic Policy and Planning Board, and Raman Jain."
+          ],
+          "readFrom": "The Tribune",
+          "more": [
+            [
+              "The Enforcement Directorate (ED) on Wednesday extended its search operations in Punjab to the family of Chief Minister Bhagwant Singh Mann, with teams reaching the residence of his father-in-law, Inderjit Singh Natt, and a cousin of his wife, Dr Gurpreet Kaur Mann, in Mohali.",
+              "The agency also searched the residence of Punjabi actor Gippy Grewal in Mohali, adding a new dimension to the ongoing searches involving individuals linked, directly or indirectly, to the Chief Minister and his close associates."
+            ],
+            [
+              "While Chahal’s premises were searched at multiple locations, Jain’s residence in Rajpura was also covered.",
+              "ED sources have referred to suspected hawala transactions and alleged kickbacks reaching top government functionaries while explaining the line of investigation following earlier searches on Deepak Bali and Bunty Bains."
+            ]
+          ],
+          "feedImage": "https://static.toiimg.com/photo/msid-136972871,imgsize-114202.cms",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/india/ed-raids-premises-of-punjab-cm-bhagwant-manns-in-laws-in-mohali-claims-aap/articleshow/136972837.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136972871,imgsize-114202.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOak4xRjdJaHRSbm0zYzNYTUo4VWFnWk1Pc1FGdEIwOVNqVmxKY1U2LWIyUHQ4UF80VW9RUUg1S3ZxdzcxYVBaa1dSbVdCYzZEM3ZiendfTTRNc3Z1b1VTWTZvVm1WdllsdTliS3dfWEo2SldpQ1I0cG1McVlOSUtCN3ZJR0N1Y09xbFNLaGE3VzRZcDFtT2lEdTFrdXlDV0NNV09LT093bTRVSVBtYmF0M1RJZVk4OVNXd0VwdU9OV0RiSHp50gHIAUFVX3lxTE1YMlV6NEd0NVpzV1RnTnVmVVc1M3laVEM0djYtVC00cTI5T1RWbW13X2JzU1RHQUpaSjloYl9HX01RTTU2UVpaYW5FcUhmRXBhVnVMWUNnSXFZbVJZdmM2SWh5dUJONko0bFRETXFWT3ZraUwtLUMxYlFnSWY3Q0Nja0poNTNNRlFjbnUteXVjTUczSGZBdHBXY2dhOVE1Y0NhZF9ubVl1RDBENWNuaWVqemdpQU1hMEZ0X3BXVFdXcVZlajJkMzBO?oc=5",
+              "source": "The Tribune",
+              "feedImage": null,
+              "article": "https://www.tribuneindia.com/news/punjab/breaking-ed-conducts-searches-at-premises-linked-to-punjab-cm-bhagwant-manns-in-laws/"
+            }
+          ],
+          "published": "2026-12-23T06:49:48.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-7.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/india/ed-raids-premises-of-punjab-cm-bhagwant-manns-in-laws-in-mohali-claims-aap/articleshow/136972837.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136972871,imgsize-114202.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “ED raids premises of Punjab CM Bhagwant Mann's in-laws in Mohali, claims AAP”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Over 150 Flights Delayed, 20 Cancelled As Dense Fog Hits Ops At Delhi Airport; Airlines Issue Advisories",
+          "files": [
+            "data/editions/2026-12-23-midday/india/1/slide-1.jpg",
+            "data/editions/2026-12-23-midday/india/1/slide-2.jpg",
+            "data/editions/2026-12-23-midday/india/1/slide-3.jpg",
+            "data/editions/2026-12-23-midday/india/1/slide-4.jpg",
+            "data/editions/2026-12-23-midday/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-midday/india/1/slide-1.jpg",
+          "small": "data/editions/2026-12-23-midday/india/1/small.jpg",
+          "drawn": "2026-12-23T07:03:29.646Z",
+          "alts": "data/editions/2026-12-23-midday/india/1/alt.json",
+          "caption": "data/editions/2026-12-23-midday/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Kerala High Court Grants Bail To Rape Accused After DNA Test Comes Negative",
+          "files": [
+            "data/editions/2026-12-23-midday/india/2/slide-1.jpg",
+            "data/editions/2026-12-23-midday/india/2/slide-2.jpg",
+            "data/editions/2026-12-23-midday/india/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-midday/india/2/slide-1.jpg",
+          "small": "data/editions/2026-12-23-midday/india/2/small.jpg",
+          "drawn": "2026-12-23T07:03:32.111Z",
+          "alts": "data/editions/2026-12-23-midday/india/2/alt.json",
+          "caption": "data/editions/2026-12-23-midday/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Lanjhi IED Blast Case: NIA Recovers Explosives In Jharkhand Forest, A Day After Seizing 611 Bullets",
+          "files": [
+            "data/editions/2026-12-23-midday/india/3/slide-1.jpg",
+            "data/editions/2026-12-23-midday/india/3/slide-2.jpg",
+            "data/editions/2026-12-23-midday/india/3/slide-3.jpg",
+            "data/editions/2026-12-23-midday/india/3/slide-4.jpg",
+            "data/editions/2026-12-23-midday/india/3/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-midday/india/3/slide-1.jpg",
+          "small": "data/editions/2026-12-23-midday/india/3/small.jpg",
+          "drawn": "2026-12-23T07:03:36.902Z",
+          "alts": "data/editions/2026-12-23-midday/india/3/alt.json",
+          "caption": "data/editions/2026-12-23-midday/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "'Zomato, Swiggy Looting Customers': Raghav Chadha Flags Hidden Fee Trend By Food Delivery Apps, Demands Transparency",
+          "files": [
+            "data/editions/2026-12-23-midday/india/4/slide-1.jpg",
+            "data/editions/2026-12-23-midday/india/4/slide-2.jpg",
+            "data/editions/2026-12-23-midday/india/4/slide-3.jpg",
+            "data/editions/2026-12-23-midday/india/4/slide-4.jpg",
+            "data/editions/2026-12-23-midday/india/4/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-midday/india/4/slide-1.jpg",
+          "small": "data/editions/2026-12-23-midday/india/4/small.jpg",
+          "drawn": "2026-12-23T07:03:41.387Z",
+          "alts": "data/editions/2026-12-23-midday/india/4/alt.json",
+          "caption": "data/editions/2026-12-23-midday/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "‘Am talking about car’: Udhayanidhi's ‘double-meaning’ jibe at CM Vijay triggers backlash",
+          "files": [
+            "data/editions/2026-12-23-midday/india/5/slide-1.jpg",
+            "data/editions/2026-12-23-midday/india/5/slide-2.jpg",
+            "data/editions/2026-12-23-midday/india/5/slide-3.jpg",
+            "data/editions/2026-12-23-midday/india/5/slide-4.jpg",
+            "data/editions/2026-12-23-midday/india/5/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-midday/india/5/slide-1.jpg",
+          "small": "data/editions/2026-12-23-midday/india/5/small.jpg",
+          "drawn": "2026-12-23T07:03:46.714Z",
+          "alts": "data/editions/2026-12-23-midday/india/5/alt.json",
+          "caption": "data/editions/2026-12-23-midday/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-6",
+          "story": "ED raids premises of Punjab CM Bhagwant Mann's in-laws in Mohali, claims AAP",
+          "files": [
+            "data/editions/2026-12-23-midday/india/6/slide-1.jpg",
+            "data/editions/2026-12-23-midday/india/6/slide-2.jpg",
+            "data/editions/2026-12-23-midday/india/6/slide-3.jpg",
+            "data/editions/2026-12-23-midday/india/6/slide-4.jpg",
+            "data/editions/2026-12-23-midday/india/6/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-midday/india/6/slide-1.jpg",
+          "small": "data/editions/2026-12-23-midday/india/6/small.jpg",
+          "drawn": "2026-12-23T07:03:51.174Z",
+          "alts": "data/editions/2026-12-23-midday/india/6/alt.json",
+          "caption": "data/editions/2026-12-23-midday/caption-india-6.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "US military kills two people in strike on alleged drug boat in Caribbean",
+          "display": "US military kills two people in strike on alleged drug boat in Caribbean",
+          "original": "US military kills two people in strike on alleged drug boat in Caribbean",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Al Jazeera",
+                "title": "US military kills two people in strike on alleged drug boat in Caribbean",
+                "link": "https://www.aljazeera.com/news/2026/12/23/us-military-kills-two-people-in-strike-on-alleged-drug-boat-in-caribbean?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "AP News",
+                "title": "US military kills 2 in strike on alleged drug boat in Caribbean",
+                "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOV3hzc3RTZjhicFpfMFF1cUtoWmV5bGhWQ1VWRXVBYzgwa3hYY004aDNkQ1FqOGktZEZkeFcwdGFCNjRhXy1QTmZ4R3hLTW51VEY2TlE5NURIS181bXVtTFZ0cVFWRUtSa1hGLUtoY3JPbjFsYnNxX1c4U011a2Q5amhBbjRBeE5pd0ZodEd6SV9ocGptR3d6aHhXQ0kxZw?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · Al Jazeera",
+          "sourceNames": [
+            "AP News",
+            "Al Jazeera"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "Government of Qatar"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "QA"
+          ],
+          "fundings": [
+            "cooperative",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/news/2026/12/23/us-military-kills-two-people-in-strike-on-alleged-drug-boat-in-caribbean?traffic_source=rss",
+          "summary": "Rights groups say US's continued campaign of striking alleged drug trafficking boats amounts to extrajudicial killing.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Rights groups say US's continued campaign of striking alleged drug trafficking boats amounts to extrajudicial killing.",
+            "US Southern Command (SOUTHCOM) said on X on Tuesday that the high-speed boat was on a route used by traffickers and that intelligence had tied it to the drug trade."
+          ],
+          "readFrom": "Al Jazeera",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOV3hzc3RTZjhicFpfMFF1cUtoWmV5bGhWQ1VWRXVBYzgwa3hYY004aDNkQ1FqOGktZEZkeFcwdGFCNjRhXy1QTmZ4R3hLTW51VEY2TlE5NURIS181bXVtTFZ0cVFWRUtSa1hGLUtoY3JPbjFsYnNxX1c4U011a2Q5amhBbjRBeE5pd0ZodEd6SV9ocGptR3d6aHhXQ0kxZw?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/23/us-military-kills-two-people-in-strike-on-alleged-drug-boat-in-caribbean?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-23T06:49:52.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 15.55,
+          "articlePhotoError": "AP News: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/news/2026/12/23/us-military-kills-two-people-in-strike-on-alleged-drug-boat-in-caribbean?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/screengrab-1798005352.png?resize=1920%2C1440",
+            "size": "1920×1440",
+            "edge": 1920,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US military kills two people in strike on alleged drug boat in Caribbean”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Kenya declares end of Ebola outbreak after 42-day countdown",
+          "display": "Kenya declares end of Ebola outbreak after 42-day countdown",
+          "original": "Kenya declares end of Ebola outbreak after 42-day countdown",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Kenya declares end of Ebola outbreak after 42-day countdown",
+                "link": "https://www.straitstimes.com/world/kenya-declares-end-of-ebola-outbreak-after-42-day-countdown",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Kenya declares end of Ebola outbreak after 42 days without new cases, 2 deaths recorded",
+                "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPVG4tWmxmbzhmc1BBU0xKdTRjR2ltaEo1VmJ6dVlPdzFaVjNYNVktVjgxb0VBUGdaRDVaOUJlQnZxalY4anlXYmtrbDRoRm5DYk9WN2NYTnkzaEIxQ3lTODFpT0NPVXhYVURoMjYyVVRRYjJLNWtRdDBaLUtyRVZ4RjYxaHUyS1h5T203MmpvM2tIZWE2dlo1NFlhREtVTE5qbXhJSlZ4SVd0eTVTcHAyWmhjSkNpQ1M2a0JrTWF0c2hnbXNsQWduUWY4a0ZZOE5NTUZDYUg3UHhHYjlXbTBhMzhRWdIB6AFBVV95cUxQdE9BV0dsQXp4U3BFam5QRVE2Mnk4XzJSRUM3UTUwNFRkUENsMnVZMU9DVHNZM1hFS0dGNUx4OG0zOXQtS0VTbEdLaERTMjNfLWlrbjRrNXhlQzhEUktLbGZSZUlXcXpaeWlmWldYVThMZEwzOEpOeHV1bkZRZU9CTmxMOWQ5QzB4cGtCc3c3MU45NHpCUWR2dTFDczRJQnhEUGRkcXVtcWQ0RHBvc0o1T0dlNDlzOENvczU0cmw3aDlEMGx3SDJwc1hKVjVjSWdyMkd6YzFDTi01M29HYjFnYl9oejhTZmxs?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · The Straits Times",
+          "sourceNames": [
+            "Hindustan Times",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN",
+            "SG"
+          ],
+          "fundings": [
+            "conglomerate",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/kenya-declares-end-of-ebola-outbreak-after-42-day-countdown",
+          "summary": "The country recorded nine confirmed cases and two deaths, as the authorities managed to contain infections to a single cluster.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The country recorded nine confirmed cases and two deaths, as the authorities managed to contain infections to a single cluster.",
+            "Kenya’s outbreak was part of a continuing epidemic centred on Congo that is the second-largest on record globally."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "The World Health Organization (WHO) said in December that transmission in Congo was still high and sustained.",
+              "Uganda and Nigeria are the two other African countries to have reported cases of Bundibugyo Ebola in 2026.",
+              "The WHO declared Uganda’s outbreak over in August, and Nigeria was declared free of the virus in December."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPVG4tWmxmbzhmc1BBU0xKdTRjR2ltaEo1VmJ6dVlPdzFaVjNYNVktVjgxb0VBUGdaRDVaOUJlQnZxalY4anlXYmtrbDRoRm5DYk9WN2NYTnkzaEIxQ3lTODFpT0NPVXhYVURoMjYyVVRRYjJLNWtRdDBaLUtyRVZ4RjYxaHUyS1h5T203MmpvM2tIZWE2dlo1NFlhREtVTE5qbXhJSlZ4SVd0eTVTcHAyWmhjSkNpQ1M2a0JrTWF0c2hnbXNsQWduUWY4a0ZZOE5NTUZDYUg3UHhHYjlXbTBhMzhRWdIB6AFBVV95cUxQdE9BV0dsQXp4U3BFam5QRVE2Mnk4XzJSRUM3UTUwNFRkUENsMnVZMU9DVHNZM1hFS0dGNUx4OG0zOXQtS0VTbEdLaERTMjNfLWlrbjRrNXhlQzhEUktLbGZSZUlXcXpaeWlmWldYVThMZEwzOEpOeHV1bkZRZU9CTmxMOWQ5QzB4cGtCc3c3MU45NHpCUWR2dTFDczRJQnhEUGRkcXVtcWQ0RHBvc0o1T0dlNDlzOENvczU0cmw3aDlEMGx3SDJwc1hKVjVjSWdyMkd6YzFDTi01M29HYjFnYl9oejhTZmxs?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/kenya-declares-end-of-ebola-outbreak-after-42-day-countdown",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-23T06:41:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.8,
+          "articlePhotoError": "Hindustan Times: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/kenya-declares-end-of-ebola-outbreak-after-42-day-countdown",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/fdd423af3e1d8ba40e6e122ad0ca16fa672f580c4658879454c0479517c2b423?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Kenya declares end of Ebola outbreak after 42-day countdown”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "US military kills two people in strike on alleged drug boat in Caribbean",
+          "files": [
+            "data/editions/2026-12-23-midday/world/1/slide-1.jpg",
+            "data/editions/2026-12-23-midday/world/1/slide-2.jpg",
+            "data/editions/2026-12-23-midday/world/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-midday/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-23-midday/world/1/small.jpg",
+          "drawn": "2026-12-23T07:03:54.091Z",
+          "alts": "data/editions/2026-12-23-midday/world/1/alt.json",
+          "caption": "data/editions/2026-12-23-midday/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Kenya declares end of Ebola outbreak after 42-day countdown",
+          "files": [
+            "data/editions/2026-12-23-midday/world/2/slide-1.jpg",
+            "data/editions/2026-12-23-midday/world/2/slide-2.jpg",
+            "data/editions/2026-12-23-midday/world/2/slide-3.jpg",
+            "data/editions/2026-12-23-midday/world/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-midday/world/2/slide-1.jpg",
+          "small": "data/editions/2026-12-23-midday/world/2/small.jpg",
+          "drawn": "2026-12-23T07:03:57.485Z",
+          "alts": "data/editions/2026-12-23-midday/world/2/alt.json",
+          "caption": "data/editions/2026-12-23-midday/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "label": "BUSINESS",
+      "stories": [
+        {
+          "headline": "Dollar holds just shy of 21-month high as traders eye inflation",
+          "display": "Dollar holds just shy of 21-month high as traders eye inflation",
+          "original": "Dollar holds just shy of 21-month high as traders eye inflation",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "desk": "business",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "Dollar holds just shy of 21-month high as traders eye inflation",
+                "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWlZzZGxpOENaekJiaExsSTJXMDJHclFyYy10UHR5WDRpMTgtb2pobGcwTmFRSGU0aThZOV9EVlJlS3FNa0ZXd1prSnlRZDk2VzY4SWlXRVlydXI5Yi01WTNGN0JZS2ZLYjBzcEpkT3RLeGZrY291eEdObXVOT3llVllqZlpMeHc3WU5QZkhVQW1VdTFlOGg0d2xJVWtKbVQ1YzVQXzJsZjdUZkE?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Economic Times",
+                "title": "Dollar steadies near 21-month high as US inflation test looms",
+                "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/dollar-steadies-near-21-month-high-as-us-inflation-test-looms/articleshow/136967023.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Economic Times",
+          "sourceNames": [
+            "Reuters",
+            "Economic Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWlZzZGxpOENaekJiaExsSTJXMDJHclFyYy10UHR5WDRpMTgtb2pobGcwTmFRSGU0aThZOV9EVlJlS3FNa0ZXd1prSnlRZDk2VzY4SWlXRVlydXI5Yi01WTNGN0JZS2ZLYjBzcEpkT3RLeGZrY291eEdObXVOT3llVllqZlpMeHc3WU5QZkhVQW1VdTFlOGg0d2xJVWtKbVQ1YzVQXzJsZjdUZkE?oc=5",
+          "summary": "The dollar held near a 21-month peak as markets looked ahead to US inflation figures and clues from the Federal Reserve.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The dollar held near a 21-month peak as markets looked ahead to US inflation figures and clues from the Federal Reserve.",
+            "November headline inflation was expected to reach 3.7% year over year, with core inflation at 3.4%.",
+            "Treasury yields edged higher, while the yen strengthened and Asian currencies maintained gains."
+          ],
+          "readFrom": "Economic Times",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPWlZzZGxpOENaekJiaExsSTJXMDJHclFyYy10UHR5WDRpMTgtb2pobGcwTmFRSGU0aThZOV9EVlJlS3FNa0ZXd1prSnlRZDk2VzY4SWlXRVlydXI5Yi01WTNGN0JZS2ZLYjBzcEpkT3RLeGZrY291eEdObXVOT3llVllqZlpMeHc3WU5QZkhVQW1VdTFlOGg0d2xJVWtKbVQ1YzVQXzJsZjdUZkE?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://economictimes.indiatimes.com/markets/forex/forex-news/dollar-steadies-near-21-month-high-as-us-inflation-test-looms/articleshow/136967023.cms",
+              "source": "Economic Times",
+              "feedImage": "https://img.etimg.com/photo/msid-136967023,imgsize-129504.cms"
+            }
+          ],
+          "published": "2026-12-23T05:24:34.000Z",
+          "topic": "world",
+          "section": "business",
+          "tier": "notable",
+          "score": 8.55,
+          "photo": {
+            "path": "work/photos/business/photo-business-2.jpg",
+            "credit": "Photo: Economic Times",
+            "license": "publisher",
+            "pageUrl": "https://economictimes.indiatimes.com/markets/forex/forex-news/dollar-steadies-near-21-month-high-as-us-inflation-test-looms/articleshow/136967023.cms",
+            "query": "(the feed)",
+            "url": "https://img.etimg.com/photo/msid-136967023,imgsize-129504.cms",
+            "size": "1200×900",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Dollar holds just shy of 21-month high as traders eye inflation”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "business-1",
+          "story": "Dollar holds just shy of 21-month high as traders eye inflation",
+          "files": [
+            "data/editions/2026-12-23-midday/business/1/slide-1.jpg",
+            "data/editions/2026-12-23-midday/business/1/slide-2.jpg",
+            "data/editions/2026-12-23-midday/business/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-midday/business/1/slide-1.jpg",
+          "small": "data/editions/2026-12-23-midday/business/1/small.jpg",
+          "drawn": "2026-12-23T07:04:00.127Z",
+          "alts": "data/editions/2026-12-23-midday/business/1/alt.json",
+          "caption": "data/editions/2026-12-23-midday/caption-business-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "Intel Eyes $22 Billion Deal As Nvidia Faces Major China Setback",
+          "display": "Intel Eyes $22 Billion Deal As Nvidia Faces Major China Setback",
+          "original": "Intel Eyes $22 Billion Deal As Nvidia Faces Major China Setback",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "desk": "tech",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "Intel Eyes $22 Billion Deal As Nvidia Faces Major China Setback",
+                "link": "https://www.ndtv.com/business-news/intel-eyes-22-billion-deal-as-nvidia-faces-major-china-setback-12502477#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV",
+          "sourceNames": [
+            "NDTV"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Adani Group"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat"
+          ],
+          "passOn": true,
+          "link": "https://www.ndtv.com/business-news/intel-eyes-22-billion-deal-as-nvidia-faces-major-china-setback-12502477#publisher=newsstand",
+          "summary": "For Intel, the opportunity comes at a time when Nvidia is struggling to supply AI chips to China due to tightening US export controls.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "For Intel, the opportunity comes at a time when Nvidia is struggling to supply AI chips to China due to tightening US export controls."
+          ],
+          "feedImage": "https://c.ndtvimg.com/2026-12/vfkgfggc1_intel-chip_625x300_23_December_26.png?im=FaceCrop,algorithm=dnn,width=1280,height=720",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/business-news/intel-eyes-22-billion-deal-as-nvidia-faces-major-china-setback-12502477#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/vfkgfggc1_intel-chip_625x300_23_December_26.png?im=FaceCrop,algorithm=dnn,width=1280,height=720"
+            }
+          ],
+          "published": "2026-12-23T05:37:34.000Z",
+          "topic": "india",
+          "section": "tech",
+          "tier": "notable",
+          "score": 7.7,
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/business-news/intel-eyes-22-billion-deal-as-nvidia-faces-major-china-setback-12502477#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-12/vfkgfggc1_intel-chip_625x300_23_December_26.png?im=FaceCrop,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Intel Eyes $22 Billion Deal As Nvidia Faces Major China Setback”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "Intel Eyes $22 Billion Deal As Nvidia Faces Major China Setback",
+          "files": [
+            "data/editions/2026-12-23-midday/tech/1/slide-1.jpg",
+            "data/editions/2026-12-23-midday/tech/1/slide-2.jpg",
+            "data/editions/2026-12-23-midday/tech/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-midday/tech/1/slide-1.jpg",
+          "small": "data/editions/2026-12-23-midday/tech/1/small.jpg",
+          "drawn": "2026-12-23T07:04:04.319Z",
+          "alts": "data/editions/2026-12-23-midday/tech/1/alt.json",
+          "caption": "data/editions/2026-12-23-midday/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"Lanjhi IED Blast Case: NIA Recovers Explosiv…\" — The headline keeps this as somebody’s account; Press Trust of India states it as fact: “NIA recovers large cache of explosive materials in Jharkhand”.",
+    "INDIA: \"'Zomato, Swiggy Looting Customers': Raghav C…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “Rs 1 To Rs 15: Raghav Chadha Flags 'Hidden Fees' By Food Delivery Apps”.",
+    "INDIA: \"‘Am talking about car’: Udhayanidhi's ‘doubl…\" — The second card says “slammed” — a disagreement told as a fight. It is the outlet’s word.",
+    "INDIA: \"‘Am talking about car’: Udhayanidhi's ‘doubl…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Udhayanidhi's double-meaning jibe at Vijay, Congress MLA sparks political row”.",
+    "TECHNOLOGY: \"Intel Eyes $22 Billion Deal As Nvidia Faces …\" has only ONE newsroom behind it.",
+    "10 of 10 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
