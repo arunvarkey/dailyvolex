@@ -3345,7 +3345,11 @@
               ]
             }
           ],
-          "carriedFrom": "2026-12-23-midday business-3"
+          "carriedFrom": "2026-12-23-midday business-3",
+          "moving": {
+            "at": "2026-12-23T12:32:50.834Z",
+            "made": "business-1-moving"
+          }
         }
       ],
       "posts": [
@@ -3368,6 +3372,130 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "business-1-moving",
+          "of": "business-1",
+          "story": "China fines two Japanese firms over gallium, a metal used in phone chips",
+          "files": [
+            "data/editions/2026-12-23-evening/business/1/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-23-evening/business/1/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23-evening/business/1/moving-cover.jpg",
+          "small": "data/editions/2026-12-23-evening/business/1/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23-evening/caption-business-1-moving.txt",
+          "alts": "",
+          "coverKey": "1|The metal China will not let go",
+          "drawn": "2026-12-23T12:32:50.834Z",
+          "seconds": 43,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-23T12:32:50.834Z",
+            "script": "China has fined two Japanese companies for sending large quantities of gallium, a metal used in chips, out of the country without permits.",
+            "headline": "China fines two Japanese firms over gallium, a metal used in phone chips",
+            "figures": [
+              "2"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 14,
+            "better": [
+              "A number is right from the moment it shows, where it counted up through wrong ones",
+              "What is drawn comes in as the voice says it: a year, a name, a place",
+              "A line by the picture fills as the story is told, so you see how little is left",
+              "A drawing moves closer while you read it, where it stood still",
+              "The last page has a bigger picture, and what happened or a question under it"
+            ],
+            "measured": {
+              "shot": 4.62,
+              "wpm": 182,
+              "sharp": 830,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "There is a metal in your phone that China guards.",
+            "heard": 0.9601747109100051,
+            "look": "frame",
+            "mood": "economy",
+            "music": "news bed, standard",
+            "narration": "There is a metal in your phone that China guards. It is called gallium, it goes into the chips in smartphones and cars, and nobody may send it out of China without a permit. China says two Japanese companies did, in large quantities, and has now fined one more than 66 million dollars and the other more than 11 million. The first is a unit of Shin-Etsu, which has said only that it is studying the decision. Japan and China have been falling out for more than a year, since Japan's prime minister said Chinese military action against Taiwan could bring Japan's own forces in. And since January China has sent Japan nothing that could make its army stronger.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "66",
+                "kind": "bars",
+                "title": "The fines, in millions of dollars",
+                "items": [
+                  {
+                    "n": 66,
+                    "label": "Shin-Etsu's unit"
+                  },
+                  {
+                    "n": 11,
+                    "label": "Ganzhou Santoku"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://dam.mediacorp.sg/image/upload/s--s3uLwvr0--/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/23/2026-12-23t065422z_1531347809_rc2gx1a8x8rr_rtrmadp_3_china-japan-gallium.JPG?itok=NhPSNtxC",
+                "pageUrl": "https://www.channelnewsasia.com/east-asia/china-fines-japan-companies-gallium-exports-6733886",
+                "look": "2288934445604294",
+                "middle": "ca0c129385c113b3"
+              },
+              {
+                "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/23/0249fe4d-9fd4-4e2f-82aa-b34972b46e26_91a6d76e.jpg?itok=ZftmB0O1&v=1798024097",
+                "pageUrl": "https://www.scmp.com/economy/global-economy/article/3379150/china-imposes-hefty-fines-japanese-firms-illegal-critical-mineral-exports",
+                "look": "3705a775246f5363",
+                "middle": "d36a5b91e7aeb9c0"
+              },
+              {
+                "url": "https://img.biggo.com/6-C_Wm0A0fhJ-Tp96nlapce91OullHQDGSSX1o6Ewsc/fit/1200/0/sm/0/aHR0cHM6Ly9pbWcuYmdvLm9uZS9uZXdzLWltYWdlL2FpX2dlbmVyYXRlZC8yMDI2LTEyLzdlNDRjYWY5LTI4OTktNDdjNS04MmFjLWYyMTJkMTExN2Q2ZF8xNzk4MDExOTQwX2RlZmF1bHQuanBn.jpg",
+                "pageUrl": "https://finance.biggo.com/news/7e44caf9-2899-47c5-82ac-f212d1117d6d",
+                "look": "10c3c747470f0307",
+                "middle": "740106838a0e5607"
+              },
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/zaobao/83845eabd918e0e3072ff7769f1782ab781f8e20d328bd83257d26fe3642fcba",
+                "pageUrl": "https://www.zaobao.com.sg/en/news/china/china-fines-two-japanese-firms-over-500-million-rmb-illegal-gallium-exports",
+                "look": "0811317069200a00",
+                "middle": "081270b2d4641a00"
+              },
+              {
+                "url": "https://cdn-cabinet.ua.news/uploads/images/china_fines_japanese_controlled_firms_ga_1798014382206.webp",
+                "pageUrl": "https://ua.news/en/dovkolo-svitu/kitai-oshtrafuvav-dvi-kompaniyi-pid-iaponskim-kontrolem-za-eksport-galiiu-the-japan-times",
+                "look": "453a386951d74369",
+                "middle": "19d9ec9c3431415c"
+              },
+              {
+                "url": "https://img.digitimes.com/newsshow/20261223vl215_files/1_2b.jpg",
+                "pageUrl": "https://www.digitimes.com/news/a20261223VL215/rare-earth-exports-gallium-beijing-2026.html",
+                "look": "84a05a18fb10d0f2",
+                "middle": "4661999cfa22b821"
+              },
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/0040744754e179c653722de607bd0cfd2c543a85f04c6e9bc69143ea40a0f78d?t=og",
+                "pageUrl": "https://www.straitstimes.com/asia/east-asia/china-fines-2-japanese-owned-firms-over-unlicensed-gallium-exports",
+                "look": "8893c4446062d654",
+                "middle": "46121185cd8113b9"
+              },
+              {
+                "url": "https://english-kyodo.ismcdn.jp/mwimgs/6/c/1200x/img_6c4d07154a27be599825fed0dc843c461297137.jpg",
+                "pageUrl": "https://english.kyodonews.net/articles/-/95417",
+                "look": "2034205862636361",
+                "middle": "6072609cd3e5c1c0"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -3653,7 +3781,11 @@
             "e9d9511850717157",
             "8c98b839b1a8aab2"
           ],
-          "openWith": "india-break-350-run-barrier"
+          "openWith": "india-break-350-run-barrier",
+          "moving": {
+            "at": "2026-12-23T12:32:50.834Z",
+            "made": "sports-1-moving"
+          }
         }
       ],
       "posts": [
@@ -3675,6 +3807,139 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "sports-1-moving",
+          "of": "sports-1",
+          "story": "Mandhana equals the world record, Shafali hits her first, India win 3-0",
+          "files": [
+            "data/editions/2026-12-23-evening/sports/1/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-23-evening/sports/1/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23-evening/sports/1/moving-cover.jpg",
+          "small": "data/editions/2026-12-23-evening/sports/1/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23-evening/caption-sports-1-moving.txt",
+          "alts": "",
+          "coverKey": "1|One more, and the record is hers",
+          "drawn": "2026-12-23T12:32:50.834Z",
+          "seconds": 43,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-23T12:32:50.834Z",
+            "script": "India's women have beaten South Africa by 154 runs to win the one-day series 3-0, with 137 from Smriti Mandhana and 131 from Shafali Verma.",
+            "headline": "Mandhana equals the world record, Shafali hits her first, India win 3-0",
+            "figures": [
+              "154",
+              "137"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 14,
+            "better": [
+              "A number is right from the moment it shows, where it counted up through wrong ones",
+              "What is drawn comes in as the voice says it: a year, a name, a place",
+              "A line by the picture fills as the story is told, so you see how little is left",
+              "A drawing moves closer while you read it, where it stood still",
+              "The last page has a bigger picture, and what happened or a question under it"
+            ],
+            "measured": {
+              "shot": 6.62,
+              "wpm": 164,
+              "sharp": 800,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "One equalled a world record, the other made her first hundred.",
+            "heard": 0.8998429284636181,
+            "look": "paper",
+            "mood": "sport",
+            "music": "news bed, light",
+            "narration": "One equalled a world record, the other made her first hundred. Smriti Mandhana's 137 was her 15th century in one-day cricket, and no woman has made more, though Meg Lanning of Australia made just as many. At the other end Shafali Verma had never made one at all, until she hit 131 in the same innings and took India to 378 in Bloemfontein on Tuesday. Then she took the ball as well, with four wickets for 31 runs, and South Africa were all out for 224. So India won by 154 runs and took the series three-nil, away from home. One more hundred, and the record is Mandhana's alone.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "15th",
+                "kind": "bars",
+                "title": "Women's one-day hundreds",
+                "items": [
+                  {
+                    "n": 15,
+                    "label": "Smriti Mandhana"
+                  },
+                  {
+                    "n": 15,
+                    "label": "Meg Lanning"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "four",
+                "kind": "number",
+                "big": "4 for 31",
+                "small": "Shafali, after her 131",
+                "icon": "trophy"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTIxNWJkZmUwLWZlM2YtMTFmMS1iN2EyLTFkODBiNWVkMDQxMy5qcGc=",
+                "pageUrl": "https://www.tribuneindia.com/news/sports/india-women-sweep-south-africa-3-0-with-commanding-154-run-victory-in-bloemfontein/",
+                "look": "87d11251d1929484",
+                "middle": "05b131b4b81a9682"
+              },
+              {
+                "url": "https://www.theunionstar.com/wp-content/uploads/2026/12/cricket.webp",
+                "pageUrl": "https://www.theunionstar.com/india-vs-south-africa-women-mandhana-137-and-shafali-131-power-record-378-5-as-proteas-chase-379-in-bloemfontein-odi/",
+                "look": "164a474773131b53",
+                "middle": "36049393647a1911"
+              },
+              {
+                "url": "https://static.india.com/wp-content/uploads/2026/12/Mandhana-Shafali-centuries-power-India-to-378_5.jpg",
+                "pageUrl": "https://www.india.com/sports/cricket/india-vs-south-africa-3rd-womens-odi-smriti-mandhana-shafali-verma-smash-centuries-as-india-post-378-5-8555872/",
+                "look": "2acaaa2246466569",
+                "middle": "ec0dcce1a565d689"
+              },
+              {
+                "url": "https://s3.india.com/wp-content/uploads/2026/12/Smriti-Mandhana-claims-top-spot-in-ICC-ODI-Rankings.jpg?impolicy=Medium_Widthonly&w=1200&h=134",
+                "pageUrl": "https://www.india.com/sports/cricket/india-vs-south-africa-3rd-womens-odi-smriti-mandhana-shafali-verma-smash-centuries-as-india-post-378-5-8555872/",
+                "look": "95c5d5e3621c905b",
+                "middle": "b71a22e1d9aab293"
+              },
+              {
+                "url": "https://d199tu0k5bsq7o.cloudfront.net/website-cms/427125-1798007221153-large.webp",
+                "pageUrl": "https://www.indiasportshub.com/articles/smriti-mandhana-and-shafali-verma-script-historic-double-century-show-as-india-sweep-south-africa-3-0",
+                "look": "1d9955351393d391",
+                "middle": "5e18da3a31393b2a"
+              },
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/1a2d62aceea0f88147610b0abbbaa1512c8d1d27a89d2fc4d0682cbf13e95aa0/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fwillow_sports_articles_673%2F54eb241f38f727c5ec5e9b3ab71558a4.jpg",
+                "pageUrl": "https://sports.yahoo.com/general/articles/smriti-mandhana-shafali-verma-shine-065400479.html",
+                "look": "234d4d4c4aca4a6c",
+                "middle": "4886068e89899a86"
+              },
+              {
+                "url": "https://s3.india.com/wp-content/uploads/2026/12/Shafali-Varma-explains-Indias-three-spinner-strategy.jpg?impolicy=Medium_Widthonly&w=1200&h=134",
+                "pageUrl": "https://www.india.com/sports/cricket/india-vs-south-africa-3rd-womens-odi-smriti-mandhana-shafali-verma-smash-centuries-as-india-post-378-5-8555872/",
+                "look": "4d7726e496273111",
+                "middle": "17f7d3ca0bcb301b"
+              },
+              {
+                "url": "https://s3.india.com/wp-content/uploads/2026/12/Harmanpreet-Kaurs-98-powers-India-to-366_5.jpg?impolicy=Medium_Widthonly&w=1200&h=134",
+                "pageUrl": "https://www.india.com/sports/cricket/india-vs-south-africa-3rd-womens-odi-smriti-mandhana-shafali-verma-smash-centuries-as-india-post-378-5-8555872/",
+                "look": "8c9a1a3333316b4a",
+                "middle": "aeb9b9343030c898"
+              }
+            ],
+            "ear": {
+              "heard": 0.99,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     }
@@ -3690,6 +3955,6 @@
     "8 of 9 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T12:04:53.533Z",
-  "revisedAt": "2026-12-23T12:17:35.098Z",
+  "revisedAt": "2026-12-23T12:32:50.834Z",
   "checkedAt": "2026-12-23T12:04:53.533Z"
 }
