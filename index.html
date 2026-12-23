@@ -1858,7 +1858,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-23-l'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-23-m'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6196,13 +6196,19 @@ async function loadPosted() {
  * phone is still the one and is answered in a few bytes when it is; the last
  * list seen is drawn at once from the phone while that goes on; and a list
  * that has not changed is not drawn again. */
-const dvGot = (ok, status, text) => ({ ok, status, text, json: () => JSON.parse(text) });
-const dvFresh = path => fetch(path, { cache: 'no-cache' }).then(async r => dvGot(r.ok, r.status, r.ok ? await r.text() : ''));
+/* `at`: the commit a list was read at when the site has not caught up with it (sw.js, x-dv-at). Put into the version
+   of its pictures and films, so those come from there too and not the site's older ones. */
+const dvGot = (ok, status, text, at = null) => ({ ok, status, text, json: () => {
+  const j = JSON.parse(text);
+  if (/^[0-9a-f]{40}$/.test(at || '')) for (const s of j.sections || []) for (const p of s.posts || []) p.drawn = (p.drawn || (p.motion || p.explain || {}).made || j.revisedAt || j.builtAt || '') + '~' + at;
+  return j;
+} });
+const dvFresh = path => fetch(path, { cache: 'no-cache' }).then(async r => dvGot(r.ok, r.status, r.ok ? await r.text() : '', r.headers.get('x-dv-at')));
 // sw.js keeps one copy of each file under its plain address.
 const dvSaved = async path => {
   const r = 'caches' in window ? await caches.match(new URL(path, location.href).href) : null;
   if (!r) throw new Error('not on the phone');
-  return dvGot(true, 200, await r.text());
+  return dvGot(true, 200, await r.text(), r.headers.get('x-dv-at'));
 };
 /* A module of the publisher's own, fetched as text and imported from memory: a browser will only import
    what the server labels as JavaScript, and not every server labels a .mjs file that way. */

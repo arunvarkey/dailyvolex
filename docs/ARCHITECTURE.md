@@ -3526,6 +3526,14 @@ is built, tested when it is, and written up here when it lands.
 118. **A town is pinned where it is** (2026-12-23). A map's dot went to the middle of its state: "Bhendi Bazaar, Mumbai" was shown two hundred miles inland. `lib/scenes.mjs` has the towns (`TOWNS`) and where a latitude and longitude fall on the map (`onIndia`); any other place in a state is given `ll: [latitude, longitude]`, or is refused.
 119. **A face from the files is shown once** (2026-12-23), as its name is said. Dawood Ibrahim's came back under "two people … said there is a mosque", and its strap read "Indian criminal and terrorist", the encyclopaedia's words. A strap never accuses (`ACCUSES`, `lib/filepics.mjs`): the name stands alone, and the picture is not blown up past one and a half times.
 120. **Posting starts sooner** (2026-12-23). Both halves of `approve.yml` fetched five gigabytes of old films, about two minutes each, before anything could post. They take the history without the films now (`filter: blob:none`), and what an approved commit holds is fetched when it is checked out, tried twice.
+121. **The app no longer waits for the site to be built** (2026-12-23). GitHub builds the whole site again after every
+     push, 830 MB in three minutes, and a push meanwhile starts it over: thirty in a row were cut off that evening, and
+     what was made, passed and posted was missing from the app for up to twenty minutes. `sw.js` asks which commit is
+     the newest (every 75 seconds; an address may ask 60 times an hour) and reads lists, the ledger and what is lined
+     up at that commit from raw.githubusercontent.com. A list the site is behind on carries the commit (`x-dv-at`);
+     `dvGot` in index.html puts it into its pictures' and films' versions (`~<commit>`), and those come from there too.
+     No answer: the site's copy, as before. The app's own code still comes from the site, so do not push again within
+     three minutes of a change to index.html or sw.js. Tried in a browser by `work/audit/sw.cjs` (not kept).
 
 ## What still grows
 

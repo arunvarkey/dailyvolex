@@ -11557,6 +11557,30 @@ ok('and the word above the headline follows the desk',
   w.net.up = false; const offline = await w.get('data/ledger.json?t=99');
   ok('lists older than two days leave the phone, today\'s stay, and with no signal the last copy is shown',
     !w.kept().some(k => k.includes('2026-01-05')) && w.kept().some(k => k.includes(today)) && offline.endsWith('ledger.json?t=19'), JSON.stringify([w.kept(), offline]));
+  /* 2026-12-23: thirty builds of the site in a row were cut off by the next push, and Reels made and passed were not in the app for twenty minutes. */
+  {
+    const vm2 = await import('node:vm'), SHA = 'b'.repeat(40), handlers = {}, asked = [], store = new Map(), k = r => (typeof r === 'string' ? r : r.url);
+    const net = { api: true, site: { 'edition.json': '{"old":1}' }, repo: { 'edition.json': '{"new":1}', 'moving.mp4': '0123456789', 'small.jpg': 'new picture', 'held.json': 'held now' } };
+    const cache = { match: async r => store.get(k(r))?.clone(), put: async (r, x) => { store.set(k(r), x); }, delete: async r => store.delete(k(r)), keys: async () => [...store.keys()].map(url => ({ url })) };
+    vm2.runInNewContext(readFileSync(join(TEST_ROOT, 'sw.js'), 'utf8'), { URL, Headers, Response, Date, Promise, String, Number,
+      caches: { open: async () => cache, keys: async () => [], match: async () => undefined },
+      fetch: async r => { const u = String(k(r)), f = u.split('?')[0].split('/').pop(); asked.push(u);
+        if (u.includes('api.github.com')) return new Response(net.api ? SHA : 'slow down', { status: net.api ? 200 : 403 });
+        const from = u.includes('raw.githubusercontent.com') ? net.repo : net.site; return f in from ? new Response(from[f], { status: 200 }) : new Response('', { status: 404 }); },
+      self: { addEventListener: (n, f) => { handlers[n] = f; }, location: new URL('https://some-one.github.io/dv/sw.js'), skipWaiting() {}, clients: { claim() {} } } });
+    const get = async (path, { method = 'GET', range = null } = {}) => { let answer = null; const waits = [];
+      handlers.fetch({ request: { method, url: 'https://some-one.github.io/dv/' + path, headers: new Headers(range ? { range } : {}) }, respondWith: p => { answer = p; }, waitUntil: p => waits.push(p) });
+      const r = await answer; await Promise.all(waits); return r; };
+    const D = 'data/editions/2026-12-23-evening/', list = await get(D + 'edition.json'), v = '?v=' + encodeURIComponent('2026-12-23T13:00:00Z~' + SHA);
+    const text = await list.text(), at = list.headers.get('x-dv-at'), one = (await get(D + 'edition.json', { method: 'HEAD' })).headers.get('etag');
+    const start = await get(D + 'india/2/moving.mp4' + v, { range: 'bytes=0-1' }), rest = await get(D + 'india/2/moving.mp4' + v, { range: 'bytes=4-' });
+    ok('what is new is read from the repository while the site is still being built: the list, what is lined up, a new picture, and a film handed over a piece at a time',
+      text === '{"new":1}' && at === SHA && !!one && await (await get('data/held.json?t=1')).text() === 'held now' && await (await get(D + 'india/2/small.jpg' + v)).text() === 'new picture'
+        && start.status === 206 && start.headers.get('content-range') === 'bytes 0-1/10' && await rest.text() === '456789' && start.headers.get('content-type') === 'video/mp4'
+        && asked.filter(u => u.includes('api.github.com')).length === 1 && asked.filter(u => /raw.*moving\.mp4/.test(u)).length === 1, JSON.stringify([text, at, one, start.status, asked.length]));
+    net.site['edition.json'] = '{"new":1}'; const level = await get(D + 'edition.json');
+    ok('a list the site has caught up with is not marked, and a film of it is left to the browser', level.headers.get('x-dv-at') === null && await get(D + 'india/2/moving.mp4?v=2026') == null);
+  }
   const page = readFileSync(join(TEST_ROOT, 'index.html'), 'utf8');
   ok('no video is fetched before it is played, and a post\'s pictures are asked for by when they were drawn',
     !/<video[^>]*preload="(?:metadata|auto)"/.test(page) && /drawn: new Date\(\)\.toISOString\(\)/.test(readFileSync(join(TEST_ROOT, 'automation/render.mjs'), 'utf8'))
