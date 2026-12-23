@@ -10759,7 +10759,7 @@ ok('and the word above the headline follows the desk',
       // Maharashtra's outline runs from 93 to 266 across and 364 to 507 down: Mumbai is on its western edge.
       return x > 93 && x < 101 && y > 425 && y < 440 && !xy(at('mh', 'Maharashtra')) && xy(at('mh', 'Shirur, Maharashtra', { ll: [18.83, 74.38] }))[0] > x + 25
         && /state's middle/.test(why(at('mh', 'Shirur, Maharashtra'))) && !/middle/.test(why(at('mh', 'Bhendi Bazaar, Mumbai'))) && /latitude/.test(why(at('mh', 'Shirur, Maharashtra', { ll: [74.38, 18.83] })))
-        && /xy/.test(readFileSync(join(TEST_ROOT, 'automation/scene-draw.js'), 'utf8')) && /pinned\(drawn\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'));
+        && /landMiddle\(g, \{ path/.test(readFileSync(join(TEST_ROOT, 'automation/scene-draw.js'), 'utf8')) && /marks\[i\]\.xy/.test(readFileSync(join(TEST_ROOT, 'automation/scene-draw.js'), 'utf8')) && /pinned\(drawn\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'));
     })());
     ok('told a storyteller\'s way it starts slow and quiet with longer rests, and builds; the opening line stays loud, and the timeline takes the rests', (() => {
       const t = ['In 1963, India arrested a Chinese soldier as a spy.', 'His name was Wang Qi.', 'Remember that name.', 'After prison, he stayed, and he married a local woman.', 'That should be the end of the story.', 'It is not.', 'His grandchildren asked for one piece of paper.', 'It opens college places, and government jobs.'];

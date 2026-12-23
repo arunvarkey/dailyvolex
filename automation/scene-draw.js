@@ -17,6 +17,15 @@
   const out = x => 1 - Math.pow(1 - clamp(x), 3);
   const pop = x => { x = clamp(x); const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
   const SERIF = "'Newsreader'", SANS = "'Inter'", CLOSER = 0.045;
+  /* The middle of a country's land: of its box, Spain's was in the Atlantic, half way to the Canaries (2026-12-23).
+     The middle of the points that are on land, and then the point on land nearest to it. */
+  function landMiddle(g, r) {
+    const on = [], n = 28, b = r.box; g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = b.x + (i + 0.5) * b.width / n, y = b.y + (j + 0.5) * b.height / n; if (g.isPointInPath(r.path, x, y)) on.push([x, y]); }
+    g.restore(); if (!on.length) return [b.x + b.width / 2, b.y + b.height / 2];
+    const mx = on.reduce((a, p) => a + p[0], 0) / on.length, my = on.reduce((a, p) => a + p[1], 0) / on.length;
+    return on.reduce((a, p) => ((p[0] - mx) ** 2 + (p[1] - my) ** 2 < (a[0] - mx) ** 2 + (a[1] - my) ** 2 ? p : a));
+  }
   function text(g, s, x, y, { size, weight = 800, family = SANS, colour = INK, align = 'left', most = 0 }) {
     g.fillStyle = colour; g.textAlign = align; g.textBaseline = 'alphabetic';
     let k = size; g.font = `${weight} ${k}px ${family}`;
@@ -129,7 +138,7 @@
       for (const r of Object.values(m.regions)) { const p = r.path || (r.path = new Path2D(r.d)); g.fill(p); g.stroke(p); }
       s.marks.forEach((k, i) => { const a = out((t - beat(s, i, 0.4 + i) + 0.15) / 0.5); if (a > 0) { g.globalAlpha = a; g.fillStyle = i === s.marks.length - 1 ? RUST : INK; g.fill(m.regions[k.id].path); g.globalAlpha = 1; } });
       g.restore();
-      const at = b => [w / 2 + (b.x + b.width / 2 - (x1 + x2) / 2) * z, h / 2 + (b.y + b.height / 2 - (y1 + y2) / 2) * z], pts = boxes.map((b, i) => at(s.marks[i].xy ? { x: s.marks[i].xy[0], y: s.marks[i].xy[1], width: 0, height: 0 } : b));   // xy: a town, where it is (lib/scenes.mjs, pinned)
+      const at = b => [w / 2 + (b.x + b.width / 2 - (x1 + x2) / 2) * z, h / 2 + (b.y + b.height / 2 - (y1 + y2) / 2) * z], pts = boxes.map((b, i) => { const p = s.marks[i].xy || (r => (r.mid ||= landMiddle(g, { path: r.path, box: b })))(m.regions[s.marks[i].id]); return at({ x: p[0], y: p[1], width: 0, height: 0 }); });   // xy: a town, where it is (lib/scenes.mjs, pinned)
       if (s.journey && pts.length > 1) {
         const k = out((t - Math.max(0.5, beat(s, 1, 1.4) - 0.7)) / 1), [a, b] = [pts[0], pts[1]], c = [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 130];
         g.strokeStyle = RUST; g.lineWidth = 9; g.lineCap = 'round'; g.setLineDash([4, 22]); g.beginPath(); g.moveTo(...a);
