@@ -81,8 +81,16 @@ let todayBefore = null;
 try { todayBefore = readFileSync(TODAY_FILE, 'utf8'); } catch { /* none yet */ }
 const ptr = { id: edition.id, dir: latest.dir, kind: edition.kind, builtAt: edition.builtAt,
   ...(edition.slot ? { slot: edition.slot } : {}) };
+/* …and one of eight hours ago with a Reel that has been looked at: its cards are too old to offer, its Reel is not. */
+const BR_ID = '2026-01-01-breaking-test', BR_DIR = `data/editions/${BR_ID}`;
+mkdirSync(join(ROOT, BR_DIR), { recursive: true });
+writeFileSync(join(ROOT, BR_DIR, 'edition.json'), JSON.stringify({ id: BR_ID, kind: 'breaking', builtAt: new Date(Date.now() - 8 * 3600000).toISOString(),
+  sections: [{ id: 'india', label: 'INDIA', stories: [{ headline: 'A breaking test', display: 'A breaking test', link: 'https://example.org/breaking-test', coverLine: 'Its few words' }],
+    posts: [{ kind: 'carousel', id: 'india-1', story: 'A breaking test', files: [offered[0].files[0]] },
+      { kind: 'video', id: 'india-1-moving', of: 'india-1', story: 'A breaking test', files: [`${BR_DIR}/none.mp4`], cover: offered[0].files[0], seconds: 40, motion: {}, checked: new Date().toISOString() }] }] }) + '\n');
 writeFileSync(TODAY_FILE, JSON.stringify({ regular: ptr,
-  breaking: [{ ...ptr, kind: 'breaking', builtAt: new Date(Date.now() - 5 * 60000).toISOString() }] }, null, 2) + '\n');
+  breaking: [{ ...ptr, kind: 'breaking', builtAt: new Date(Date.now() - 5 * 60000).toISOString() },
+    { id: BR_ID, dir: BR_DIR, kind: 'breaking', builtAt: new Date(Date.now() - 8 * 3600000).toISOString() }] }, null, 2) + '\n');
 
 /* Tonight's round-up, for the Specials page: an edition of its own, made
    here out of this edition's first stories and its own cards standing in
@@ -314,6 +322,11 @@ try {
         && !b.querySelector('.tp-pick')
         && decodeURIComponent(b.querySelector('a.today-approve').href).includes('edition: ${edition.id}'); })()`),
     'the first breaking story the watch found took the place of the day’s eight');
+  ok('a breaking story\'s Reel is at the top of the page, over the day\'s plan, with its own button, though its cards are too old to offer',
+    await js(`(() => { const r = document.querySelectorAll('#todayBody .today-breakreel'); if (r.length !== 1) return 'found ' + r.length;
+      const a = r[0].querySelector('a.today-approve'), six = document.querySelector('#todayBody .today-six'), h = a ? decodeURIComponent(a.href) : '';
+      return r[0].querySelector('video') && h.includes('title=/approve india-1-moving now') && h.includes('edition: ${BR_ID}') && /Its few words/.test(r[0].textContent)
+        && (!six || (r[0].compareDocumentPosition(six) & 4)) && !document.querySelector('#todayBody details[data-id="${BR_ID}"]') ? 'yes' : 'no ' + h; })()`) === 'yes');
   ok('every post offered is a row',
     await js(`${rows}.length`) === offered.length, `${await js(`${rows}.length`)} of ${offered.length}`);
   ok('a row shows the card, what it is about, and its headline — without being opened',
@@ -327,7 +340,7 @@ try {
   ok('a headline has the width of the row, not a column beside a label',
     await js(`${rows}.every(d => d.querySelector('.tp-head').getBoundingClientRect().width > 200)`));
   ok('the rows are grouped under India and International',
-    await js(`[...document.querySelectorAll('#todayBody .today-desk')].filter(h => !h.closest('.today-six')).map(h => h.firstChild.textContent.trim()).join()`)
+    await js(`[...document.querySelectorAll('#todayBody .today-desk')].filter(h => !h.closest('.today-six') && !h.closest('.today-breakreel')).map(h => h.firstChild.textContent.trim()).join()`)
       === ['Breaking', ...edition.sections.map(s => s.label[0] + s.label.slice(1).toLowerCase())].join());
 
   /* The channel's beat (lib/beat.mjs): a story on it says so to the owner,
@@ -910,6 +923,7 @@ try {
   if (specialsBefore != null) writeFileSync(SPECIALS_FILE, specialsBefore);
   else rmSync(SPECIALS_FILE, { force: true });
   if (!ruDirExisted) rmSync(join(ROOT, RU_DIR), { recursive: true, force: true });
+  rmSync(join(ROOT, BR_DIR), { recursive: true, force: true });
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

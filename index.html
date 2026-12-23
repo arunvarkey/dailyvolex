@@ -6181,9 +6181,9 @@ async function loadToday({ quiet = false, saved = false } = {}) {
       if (t.ok) {
         const today = await t.json();
         latest = today.regular || null;
-        // The owner's own video stays two days; a breaking story six hours.
+        // The owner's own video stays two days; a breaking story six hours, and its Reel, made after it, a day.
         breakingNow = (today.breaking || []).filter(b => b && b.dir
-          && Date.now() - Date.parse(b.builtAt) < (b.own ? 48 : 6) * 3600000);
+          && Date.now() - Date.parse(b.builtAt) < (b.own ? 48 : 24) * 3600000);
         for (const b of breakingNow) get(b.dir + '/edition.json');
       }
     } catch (e) { /* the old pointer, then */ }
@@ -6451,6 +6451,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
   /* Breaking stories, beside the day's edition and never instead of it. Each
      is an edition of one story with its own approval; it is shown until it
      has gone out or is six hours old. */
+  const breakingReels = [];
   const breakingHtml = (await Promise.all(breakingNow.map(async b => {
     try {
       const r = await get(b.dir + '/edition.json');
@@ -6487,6 +6488,11 @@ async function loadToday({ quiet = false, saved = false } = {}) {
       }
       const post = (sec.posts || []).find(p => p.kind === 'carousel');
       const st = (sec.stories || [])[0] || {};
+      /* Its Reel, once looked at: at the top, whether its cards have gone out or not. It was
+         nowhere in the app — "I cant find the reel in dv" (2026-12-23) — and the cards were approved for it. */
+      const film = st.withdrawn ? null : (sec.posts || []).find(p => p.kind === 'video' && (p.motion || p.explain) && p.checked && (p.files || []).length);
+      if (film && !postedAs.has(ed.id + '|' + film.id)) breakingReels.push({ ed, film, st });
+      if (Date.now() - Date.parse(b.builtAt) > 6 * 3600000) return '';
       if (!post || !(post.files || []).length) return '';
       if (posted.get(st.link) || posted.get(st.original)) return '';
       const bv = '?v=' + encodeURIComponent(ed.builtAt || ed.id);
@@ -6538,6 +6544,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
     try { T = window.__dvTiming = await import(url); } finally { URL.revokeObjectURL(url); }
   } catch (e) { /* no preview, then */ }
   const heldPosts = new Map();        // post id -> { due, runUrl, failed }, this edition's
+  const heldElse = new Map();         // edition|post -> the same, any edition's
   const spokenFor = [];               // every time already given out, any edition
   const linedUp = [];                 // the times still to come, any edition
   const heldGroups = [];              // the desks of what is lined up for today
@@ -6552,6 +6559,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
       spokenFor.push(p.due);
       if (!p.failed && Date.parse(p.due) > Date.now()) { linedUp.push(p.due); heldGroups.push({ due: p.due, desk: String(p.id).split('-')[0], label: p.label || p.id, run: e.runUrl || '' }); }
       if (p.failed || Date.now() - Date.parse(p.due) > 20 * 60000) notOut.push({ ...p, runUrl: e.runUrl || '' });
+      heldElse.set(e.edition + '|' + p.id, { due: p.due, runUrl: e.runUrl || '' });
       if (e.edition === data.id) heldPosts.set(p.id, { due: p.due, runUrl: e.runUrl || '', failed: !!p.failed });
     }
   } catch (e) { /* nothing held is where this starts */ }
@@ -6997,6 +7005,19 @@ async function loadToday({ quiet = false, saved = false } = {}) {
           <a class="today-btn ghost" data-approve="${esc(r.c.id)}" target="_blank" rel="noopener"
              href="${approveUrl(r.c.id + ' now')}">Post it now</a>
         </div>`;
+  const breakingReelHtml = breakingReels.map(({ ed, film, st }) => {
+    const v = '?v=' + encodeURIComponent(film.drawn || ed.builtAt || ed.id), h = heldElse.get(ed.id + '|' + film.id);
+    const ask = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent('/approve ' + film.id + ' now')}`
+      + `&body=${encodeURIComponent(`edition: ${ed.id}\n\nApproved from the DailyVolex app.`)}`;
+    return `<section class="today-reels today-breakreel" data-id="${esc(ed.id)}" aria-label="Breaking Reel ready to post">
+      <h3 class="today-desk">Breaking Reel<span>ready to post</span></h3>
+      <div class="today-reelrow"><div class="today-reelcard">
+        <video src="${esc(film.files[0])}${v}" controls playsinline preload="none" poster="${esc(film.small || film.cover || '')}${v}"></video>
+        <p>${esc(st.coverLine || film.story || '')}${film.seconds ? ` · ${esc(String(film.seconds))}s` : ''}</p>
+        ${h ? `<p class="today-whennote">Approved: goes out at ${esc(here(h.due))}.${h.runUrl ? ` <a target="_blank" rel="noopener" href="${esc(h.runUrl)}">See it going out</a>` : ''}</p>`
+          : `<a class="today-btn today-approve" target="_blank" rel="noopener" href="${ask}">Post this Reel now</a>`}
+      </div></div></section>`;
+  }).join('');
   const reelsReadyHtml = readyReels.length ? `<section class="today-reels" aria-label="Reels ready to post">
       <h3 class="today-desk">Reels ready<span>${readyReels.length} to choose from</span></h3>
       ${GROUPS.map(([g, name]) => {
@@ -7242,6 +7263,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
     <p class="today-key" aria-label="What the colours mean"><span><i></i>Not posted</span><span><i
       class="k-lined"></i>Approved, waiting its turn</span><span><i class="k-posted"></i>Posted</span></p>
     ${failHtml}
+    ${breakingReelHtml}
     ${sixHtml}
     ${reelsReadyHtml}
     ${commentsHtml}
