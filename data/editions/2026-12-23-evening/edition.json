@@ -4767,7 +4767,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-23T14:42:04.942Z",
+            "at": "2026-12-23T15:25:10.068Z",
             "made": "world-5-moving"
           }
         },
@@ -5169,7 +5169,11 @@
               "small": "Finland's border with Russia",
               "icon": "shield"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-23T15:25:10.068Z",
+            "made": "world-7-moving"
+          }
         }
       ],
       "posts": [
@@ -5893,11 +5897,11 @@
           "caption": "data/editions/2026-12-23-evening/caption-world-5-moving.txt",
           "alts": "",
           "coverKey": "1|Fined for a loud alarm clock",
-          "drawn": "2026-12-23T14:42:04.942Z",
+          "drawn": "2026-12-23T15:25:10.068Z",
           "seconds": 39,
           "checked": null,
           "motion": {
-            "made": "2026-12-23T14:42:04.942Z",
+            "made": "2026-12-23T15:25:10.068Z",
             "script": "A lorry driver in Austria has been fined €150 after a neighbour complained that his alarm clock was too loud.",
             "headline": "Austrian lorry driver fined €150 because his alarm clock was too loud",
             "figures": [
@@ -5915,7 +5919,7 @@
               "The last page has a bigger picture, and what happened or a question under it"
             ],
             "measured": {
-              "shot": 4.11,
+              "shot": 4.18,
               "wpm": 197,
               "sharp": 1200,
               "asks": 2,
@@ -5948,6 +5952,26 @@
                 "big": "150 euros",
                 "small": "for a loud alarm clock",
                 "icon": "clock"
+              },
+              {
+                "say": 3,
+                "word": "same",
+                "kind": "list",
+                "title": "What the neighbours said",
+                "items": [
+                  {
+                    "label": "On several different days",
+                    "icon": "calendar"
+                  },
+                  {
+                    "label": "Heard in their flats",
+                    "icon": "building-2"
+                  },
+                  {
+                    "label": "Heard on the stairs",
+                    "icon": "door-open"
+                  }
+                ]
               }
             ],
             "pictures": [
@@ -5968,7 +5992,7 @@
               "heard": 0.992,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         },
         {
@@ -6153,6 +6177,114 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-7-moving",
+          "of": "world-7",
+          "story": "Finland’s fighter jets shoot down a suspected drone deep inside the country",
+          "files": [
+            "data/editions/2026-12-23-evening/world/7/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-23-evening/world/7/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23-evening/world/7/moving-cover.jpg",
+          "small": "data/editions/2026-12-23-evening/world/7/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23-evening/caption-world-7-moving.txt",
+          "alts": "",
+          "coverKey": "1|Finland shoots down a suspected drone",
+          "drawn": "2026-12-23T15:25:10.068Z",
+          "seconds": 42,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-23T15:25:10.068Z",
+            "script": "A Finnish fighter jet has shot down a suspected drone over central Finland, and nobody has said yet where it came from.",
+            "headline": "Finland’s fighter jets shoot down a suspected drone deep inside the country",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 14,
+            "better": [
+              "A number is right from the moment it shows, where it counted up through wrong ones",
+              "What is drawn comes in as the voice says it: a year, a name, a place",
+              "A line by the picture fills as the story is told, so you see how little is left",
+              "A drawing moves closer while you read it, where it stood still",
+              "The last page has a bigger picture, and what happened or a question under it"
+            ],
+            "measured": {
+              "shot": 4.97,
+              "wpm": 184,
+              "sharp": 800,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "Whose drone did Finland just shoot out of its sky?",
+            "heard": 0.9722222222222223,
+            "look": "paper",
+            "mood": "conflict",
+            "music": "news bed, urgent",
+            "narration": "Whose drone did Finland just shoot out of its sky? It was a suspected drone, the air force says, and its jets had followed it for a long time before one opened fire on Wednesday, just before noon. They waited until it was over a part of central Finland where few people live, so that nobody below would be hurt. But where it came from has not been said, and the border guard is looking into it and is in touch with Russia's side. That border is 1,340 kilometres long, and Finland joined Nato in 2023, after Russia invaded Ukraine. Drones have strayed in several times this year, and Nato jets have shot some down over Latvia and Lithuania too.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "central",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "fi",
+                    "label": "Finland"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "1,340",
+                "kind": "number",
+                "big": "1,340 km",
+                "small": "Finland's border with Russia",
+                "icon": "shield"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/23/768bc671-b777-4733-98d8-1f115a9f2ed3_74ae3836.jpg?itok=K_by4g7j&v=1798037243",
+                "pageUrl": "https://www.scmp.com/news/world/europe/article/3379170/finlands-air-force-shoots-down-suspected-drone-latest-security-incident",
+                "look": "1b4f633119191f1f",
+                "middle": "799fc9783c342b1d"
+              },
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/ce2eed3cfe98bafd4313ad9062b65dc711671b2413b25736d010f4f60c3e9b57?t=og",
+                "pageUrl": "https://www.straitstimes.com/world/europe/finland-fighter-jet-shoots-down-drone-in-latest-security-scare",
+                "look": "a686c3713c0d2307",
+                "middle": "510521b2338f4383"
+              },
+              {
+                "url": "https://images.globalplayer.com/images/864406?crop=16_9&width=1200&signature=w2QNJXqzxZKiaxgCanv_p_jMmuQ=",
+                "pageUrl": "https://www.lbc.co.uk/article/nato-fighter-jet-shoots-down-drone-finland-5Hjdpqd_2/",
+                "look": "070799c1e3626a0f",
+                "middle": "07097c20c9c4a407"
+              },
+              {
+                "url": "https://img.turkiyetoday.com/images/2026/12/23/finland-shoots-down-likely-drone-deep-inside-its-airspace-3235123_20261223155217.jpg",
+                "pageUrl": "https://www.turkiyetoday.com/region/finland-shoots-down-suspected-drone-deep-inside-its-airspace-3235123",
+                "look": "0317c171181c0702",
+                "middle": "01259af8380a0709"
+              },
+              {
+                "url": "https://www.examiner.com.au/images/transform/v1/crop/frm/silverstone-feed-data/e5a7752e-0140-457a-bb99-405b88b3f7e2.jpg/r0_90_800_510_w1200_h630_fmax.jpg",
+                "pageUrl": "https://www.examiner.com.au/story/9413791/finland-fighter-jet-shoots-down-unmanned-aircraft/",
+                "look": "b1a26a54b3333b71",
+                "middle": "e4c0ac27f274f4f2"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -8578,6 +8710,6 @@
     "12 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T15:03:25.057Z",
-  "revisedAt": "2026-12-23T15:19:38.808Z",
+  "revisedAt": "2026-12-23T15:25:10.068Z",
   "checkedAt": "2026-12-23T15:03:25.057Z"
 }
