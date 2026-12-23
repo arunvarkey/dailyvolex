@@ -93,7 +93,9 @@ export function asked(words) {
      (lib/feedback.mjs writes the same words down to be learned from). */
   if (what === 'remove') {
     const rest = String(words).slice(m[0].length).toLowerCase();
-    return { what, post, why: /\b(?:repeat|old|already)\b/.test(rest) ? 'old or a repeat' : /\bnot\s+news\b/.test(rest) ? 'not news' : '' };
+    // Why, in the owner's own words where they are not one of the two the list has always known.
+    const own = String(words).slice(m[0].length).replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160);
+    return { what, post, why: /^(?:a\s+)?(?:repeat|old|already)\b/.test(rest.trim()) && rest.trim().length < 24 ? 'old or a repeat' : /^not\s+news$/.test(rest.trim()) ? 'not news' : own };
   }
   return { what, post };
 }
@@ -133,7 +135,7 @@ export function whyNot(edition, postId, { held = [], posted = [] } = {}) {
     || (story.link && r.link === story.link) || (r.title && r.title === (story.original || story.headline)));
   if (out) return `${postId} has already gone out — what was posted is not changed`;
   const lined = (held || []).some(e => e?.edition === edition.id && (e.posts || []).some(p => p.id === postId));
-  if (lined) return `${postId} is approved and lined up to go out as it is — stop it first, then ask again`;
+  if (lined) return `${postId} is approved and lined up to go out as it is — delete it, or stop it first, then ask again`;
   return null;
 }
 

@@ -16,9 +16,10 @@
  * six a day at six hours of India's (2026-12-22), under which the seventh
  * approved was the next day's and the fourteenth the day after that's.
  *
- * One thing waits, because the owner asked for it the same day: "try to post
- * at least 2 or 3 reels everyday at 7 pm". `evening` in an approval is seven in
- * India's evening, and the app offers it for a Reel until then.
+ * Two things wait, because the owner asked for them the same day. "Try to post
+ * at least 2 or 3 reels everyday at 7 pm": `evening` in an approval is seven in
+ * India's evening, and the app offers it for a Reel until then. And "post at a
+ * scheduled time": the time the owner picks (`set`), kept to the minute.
  *
  * Pure, and with nothing in it that is not also in a browser: the app loads
  * this same file to say when a post goes out before the button is pressed,
@@ -208,14 +209,17 @@ export function nextEvening(at) {
  *   kind      the edition's kind — a breaking story and a correction go now
  *   rightNow  the owner said `now`
  *   evening   the owner said `evening`: from the next evening in India
+ *   set       the time the owner picked, when they picked one
  *
  * Returns each post with the time it was given. A carousel and the reel made
  * from it are one story and go out together, so the caller passes one id per
  * story and gives the reel its carousel's time.
  */
-export function decide(posts, { now = Date.now(), kind = 'daily', rightNow = false, evening = false,
+export function decide(posts, { now = Date.now(), kind = 'daily', rightNow = false, evening = false, set = null,
                                taken = [], gapMinutes = GAP_MINUTES } = {}) {
   const at = ms(now);
+  // A time the owner picked is kept to the minute; several at one time go out one after another. One already past is now.
+  if (set && !rightNow) return posts.map((id, i) => { const t = Math.max(at, ms(set)) + i * GAP_MINUTES * MIN; return { id, due: new Date(t).toISOString(), held: t - at > MIN }; });
   // `evening`: from the next evening in India, whatever the edition — and `now` still wins.
   if (evening && !rightNow) {
     const times = slots(posts.length, { now: nextEvening(at).getTime(), taken, gapMinutes });

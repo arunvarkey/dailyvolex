@@ -17,7 +17,7 @@ import { dirname, join, basename } from 'node:path';
 import { owedBetter } from './lib/better.mjs';
 import { lineUp, reelsOf, seven, owedForSeven } from './lib/board.mjs';
 import { AT_SEVEN } from './lib/timing.mjs';
-import { record, waiting, answer, receipt, labelOf, said, owed } from './lib/feedback.mjs';
+import { record, waiting, answer, receipt, labelOf, said, owed, whyDeleted } from './lib/feedback.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -47,6 +47,8 @@ async function main() {
     const ledger = (await read('data/ledger.json'))?.posted || [], line = lineUp({ held: (await read('data/held.json'))?.held || [], ledger, editions: eds });
     const forSeven = owedForSeven(seven({ waiting: line, ledger, ready: reelsOf({ editions: eds, ledger, waiting: line }).ready }), { least: AT_SEVEN.least });
     if (forSeven) console.log(`owed — ${forSeven}`);
+    const off = whyDeleted(feedback);
+    if (off.length) console.log(`the owner deleted ${off.reduce((n, x) => n + x.n, 0)} in the last 14 days: ${off.map(x => `${x.label} ${x.n}`).join(', ')}`);
     if (!list.length) { console.log('nothing is waiting for an answer'); return; }
     for (const e of list) {
       console.log(`\n${e.id}  ${e.at.slice(0, 16)}Z  ${e.edition} ${e.post || '(the edition)'}  — ${labelOf(e.kind)}`);

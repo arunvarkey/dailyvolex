@@ -40,6 +40,9 @@ export const KINDS = [
   { id: 'headline',      say: 'headline',      label: 'Headline unclear' },
   { id: 'not-news',      say: 'not news',      label: 'Not news' },
   { id: 'repeat',        say: 'repeat',        label: 'Old or a repeat' },
+  { id: 'late',          say: 'too late',      label: 'Too late now' },
+  { id: 'voice',         say: 'voice',         label: 'Voice or sound bad' },
+  { id: 'boring',        say: 'boring',        label: 'Boring' },
   { id: 'good',          say: 'good',          label: 'Good — more like this' },
 ];
 export const OTHER = { id: 'other', say: '', label: 'Something else' };
@@ -54,15 +57,22 @@ const clean = s => String(s || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u0
    the same words are written down here, so that what kept being asked for
    is known — and is fixed where it starts, not one post at a time. */
 const CHANGES = { more: 'no-details', picture: 'picture', nopicture: 'picture', remove: 'not-news' };
+// The longest phrase first: "wrong details" before "details".
+const kindOf = text => { const lower = String(text || '').toLowerCase();
+  return [...KINDS].sort((a, b) => b.say.length - a.say.length).find(k => lower === k.say || new RegExp(`^${k.say}[ :,.—–]`).test(lower)) || null; };
 function saidByAsking(words) {
   const m = /^\s*\/(more|picture|no[-\s]?picture|remove)\b[ \t]*([A-Za-z]+-\d+(?:-(?:clip(?:-\d+)?|moving|5w))?)(?![\w-])[ \t]*([\s\S]*)$/i.exec(String(words || ''));
   if (!m) return null;
   const asked = m[1].toLowerCase().replace(/[-\s]/g, '');
   const rest = clean(m[3]).replace(/\s+/g, ' ');
-  // One Reel of a story taken off says nothing of the story: it is noted, as itself.
-  if (/-(?:clip(?:-\d+)?|moving|5w)$/i.test(m[2])) return { post: m[2].toLowerCase(), kind: OTHER.id, note: 'Reel taken off the list', asked };
-  const kind = asked === 'remove' && /\b(?:repeat|old|already)\b/i.test(rest) ? 'repeat' : CHANGES[asked];
-  const note = asked === 'nopicture' ? 'asked for no picture' : asked === 'remove' ? 'taken off the list' : '';
+  /* Why the owner deleted it (2026-12-23: "delete post and then you can ask for reason and then you can improve and
+     everytime you will improve"): the reason tapped, and what they added to it. */
+  const why = asked === 'remove' ? kindOf(rest) : null, reel = /-(?:clip(?:-\d+)?|moving|5w)$/i.test(m[2]);
+  const more = why ? rest.slice(why.say.length).replace(/^[\s:,.—–-]+/, '') : asked === 'remove' ? rest : '', add = more ? ': ' + more.slice(0, MOST_WORDS) : '';
+  // One Reel of a story taken off says nothing of the story, unless the owner says what: it is noted, as itself.
+  if (reel) return { post: m[2].toLowerCase(), kind: why ? why.id : OTHER.id, note: 'Reel taken off the list' + add, asked };
+  const kind = why ? why.id : asked === 'remove' && /\b(?:repeat|old|already)\b/i.test(rest) ? 'repeat' : asked === 'remove' && rest ? OTHER.id : CHANGES[asked];
+  const note = asked === 'nopicture' ? 'asked for no picture' : asked === 'remove' ? 'taken off the list' + add : '';
   return { post: m[2].toLowerCase(), kind, note, asked };
 }
 
@@ -76,11 +86,7 @@ export function said(words) {
   const m = /^\s*\/feedback\b[ \t]*([A-Za-z]+-\d+(?:-(?:clip(?:-\d+)?|moving|5w))?|roundup-[a-z]+)?[ \t]*([\s\S]*)$/i.exec(String(words || ''));
   if (!m) return null;
   const rest = clean(m[2]).replace(/\s+/g, ' ');
-  const lower = rest.toLowerCase();
-  // The longest phrase first: "wrong details" before "details".
-  const kind = [...KINDS].sort((a, b) => b.say.length - a.say.length)
-    .find(k => lower === k.say || lower.startsWith(k.say + ' ') || lower.startsWith(k.say + ':')
-      || lower.startsWith(k.say + ',') || lower.startsWith(k.say + '.') || lower.startsWith(k.say + ' —'));
+  const kind = kindOf(rest);
   const note = kind ? rest.slice(kind.say.length).replace(/^[\s:,.—–-]+/, '') : rest;
   return { post: (m[1] || '').toLowerCase(), kind: kind ? kind.id : OTHER.id, note: note.slice(0, MOST_WORDS) };
 }
@@ -163,6 +169,13 @@ export function answer(feedback, id, { say = '', now = Date.now() } = {}) {
   if (!text) throw new Error('an answer says what was done');
   if (!list.some(e => e && e.id === id)) throw new Error(`no remark is called ${id}`);
   return { said: list.map(e => (e && e.id === id ? { ...e, answered: { at: new Date(now).toISOString(), say: text.slice(0, MOST_WORDS) } } : e)) };
+}
+
+/* Why posts were deleted lately, the commonest first: what to put right at the source, not one post at a time. */
+export function whyDeleted(feedback, { days = 14, now = Date.now() } = {}) {
+  const n = new Map();
+  for (const e of feedback?.said || []) if (e?.asked === 'remove' && now - Date.parse(e.at) < days * 86400000) n.set(e.kind, (n.get(e.kind) || 0) + 1);
+  return [...n].sort((a, b) => b[1] - a[1]).map(([k, c]) => ({ kind: k, label: labelOf(k), n: c }));
 }
 
 export const labelOf = kindId => (KINDS.find(k => k.id === kindId) || OTHER).label;

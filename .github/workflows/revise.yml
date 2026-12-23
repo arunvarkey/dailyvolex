@@ -153,6 +153,19 @@ jobs:
             ffmpeg -version | head -1
           fi
 
+      # Deleted while it waits for its time: it is taken out of the line first,
+      # by the helper that starts again from main, so that its run passes it
+      # over. Then the tree is main's as it is now, and the list is changed.
+      - name: Take a deleted post out of the line
+        env:
+          EDITION: ${{ steps.ask.outputs.edition }}
+        run: |
+          if grep -qiE '^\s*/remove\b' work/words.txt; then
+            automation/push-shared.sh "Taken out of the line at the owner's word" -- \
+              node automation/dv.mjs unline --edition "$EDITION" --words-file work/words.txt
+            git checkout -q -- .
+          fi
+
       - name: Change the post
         env:
           EDITION: ${{ steps.ask.outputs.edition }}

@@ -16,6 +16,8 @@
  *   /approve india reel       those posts AND the reel that goes with them
  *   /approve india-2 now      that story, this minute rather than at the next
  *                             good time for the people reading
+ *   /approve india-2 at:2026-12-23T14:30Z
+ *                             that story, at the time the owner picked
  *   /approve india-2-clip     the Reel made from a clip of that story
  *                             (lib/clip.mjs) — by its own name, and only so
  *
@@ -36,6 +38,8 @@
 import { posts as allPosts } from './edition.mjs';
 import { dayOfRoundup, indiaDay, dateWords } from './roundup.mjs';
 
+/* A post may be scheduled this far ahead, and no further. */
+export const MOST_AHEAD_DAYS = 7;
 const WORDS = { ALL: 'all', REEL: 'reel', NOW: 'now', EVENING: 'evening' };
 
 /* A story that left a list by being carried into the next one (lib/edition.mjs, carryInto). */
@@ -82,7 +86,17 @@ export function plan(edition, comment, {
   /* `evening` — wait for the evening in India (lib/timing.mjs, EVENING). It
      too says when, not what. */
   const wantsEvening = asked.includes(WORDS.EVENING);
-  const named     = asked.filter(a => a !== WORDS.REEL && a !== WORDS.ALL && a !== WORDS.NOW && a !== WORDS.EVENING);
+  /* `at:…` — the time the owner picked in the app ("post at a scheduled time", 2026-12-23), in UTC to the minute.
+     A time that cannot be read, or one too far off, is refused: nothing goes out at a time nobody chose. */
+  const atWord = asked.find(a => a.startsWith('at:'));
+  let at = null;
+  if (atWord) {
+    const t = /^at:(\d{4}-\d{2}-\d{2}t\d{2}:\d{2})(?::00)?z$/.exec(atWord), ms = t ? Date.parse(t[1].toUpperCase() + ':00Z') : NaN;
+    if (!Number.isFinite(ms)) return { error: `“${atWord}” is not a time that can be read — pick the time again in the app` };
+    if (ms - now > MOST_AHEAD_DAYS * 86400000) return { error: `${t[1].replace('t', ' ')} is more than ${MOST_AHEAD_DAYS} days off — news is not kept that long` };
+    at = new Date(ms).toISOString();
+  }
+  const named     = asked.filter(a => a !== WORDS.REEL && a !== WORDS.ALL && a !== WORDS.NOW && a !== WORDS.EVENING && a !== atWord);
 
   /* A word is either a section — which approves every post in it — or a
      single post id like "top-2". A section is now several posts, one per
@@ -253,7 +267,7 @@ export function plan(edition, comment, {
   const left = carousels.filter(p => !taken.has(p.id));
 
   return {
-    posts: out, asked, now: wantsNow, evening: wantsEvening && !wantsNow, labels: out.map(p => p.label).join(', '),
+    posts: out, asked, now: wantsNow, evening: wantsEvening && !wantsNow && !at, at: wantsNow ? null : at, labels: out.map(p => p.label).join(', '),
     remaining: left.map(p => ({ id: p.id, label: p.story || p.sectionLabel })),
     /* Written here rather than in the workflow, because what `/approve`
        means is decided in this file and nowhere else. */

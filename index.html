@@ -551,8 +551,6 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 /* What the owner says about one post (automation/lib/feedback.mjs): a row
    of things to say with one tap, and under it what has been said and what
    was done about it. */
-.tp-removes{margin-top:.4rem}
-.tp-removes a.today-btn.ghost{color:var(--lead)}
 .tp-chips{display:flex;flex-wrap:wrap;gap:.35rem}
 .tp-chip{font-size:.66rem;font-weight:600;padding:.34rem .62rem;border-radius:999px;text-decoration:none;
   border:1px solid var(--ui-border2);color:var(--ui-text);background:var(--ui-card)}
@@ -690,6 +688,36 @@ body.in-editor #installHint{display:none!important}
 .rs-acts a{min-height:40px;display:flex;align-items:center;justify-content:flex-end;color:var(--tp);font-size:.82rem;font-weight:700;text-decoration:none}
 .rl-maker{margin-top:.6rem;border-top:1px solid var(--ui-border2);padding-top:.4rem}
 .rl-maker>summary{cursor:pointer;padding:.8rem 0;font-weight:700;font-size:1rem;color:var(--ui-strong)}
+/* Post now, Schedule, Delete: the same three on every post, wherever it is shown, and the sheet two of them open. */
+.dv-acts{display:flex;flex-direction:column;gap:.5rem}
+.dv-acts .today-btn{margin:0}
+.dv-small{display:flex;gap:.45rem}
+.dv-small>*{flex:1;min-width:0;min-height:44px;padding:.5rem .3rem;border-radius:10px;border:1px solid var(--ui-border2);background:transparent;color:var(--ui-text);
+  font:inherit;font-size:.84rem;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dv-small [data-act="delete"],.dv-acts.is-row [data-act="delete"]{color:#A3341A}
+.dv-acts.is-row{flex:0 0 auto;gap:0}
+.dv-acts.is-row>*{min-height:40px;padding:0 .1rem;border:0;background:transparent;color:var(--tp);font:inherit;font-size:.82rem;font-weight:700;text-align:right;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:flex-end}
+.dv-asked{margin:0}
+.dv-asked button{border:0;background:transparent;color:var(--tp);font:inherit;font-weight:700;padding:.3rem 0;cursor:pointer;text-decoration:underline}
+.dv-sheet{position:fixed;inset:0;z-index:400;background:rgba(22,19,15,.5);display:flex;align-items:flex-end;justify-content:center}
+.dv-sheet-in{width:100%;max-width:520px;max-height:88vh;overflow:auto;box-sizing:border-box;background:var(--ui-card);color:var(--ui-text);border-radius:20px 20px 0 0;padding:1.2rem 1.1rem calc(1.2rem + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:.8rem}
+.dv-sheet h3{margin:0;font-size:1.25rem;color:var(--ui-strong)}
+.dv-sheet-head{margin:0;font-size:.95rem;line-height:1.35;color:var(--ui-muted)}
+.dv-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.dv-chips button{min-height:44px;padding:.5rem .9rem;border-radius:999px;border:1px solid var(--ui-border2);background:transparent;color:var(--ui-text);font:inherit;font-size:.92rem;font-weight:600;cursor:pointer}
+.dv-chips button[aria-pressed="true"]{background:var(--tp);border-color:var(--tp);color:#fff}
+.dv-sheet label{display:flex;flex-direction:column;gap:.35rem;font-size:.9rem;font-weight:600}
+.dv-sheet input{min-height:46px;box-sizing:border-box;width:100%;padding:.5rem .7rem;border-radius:10px;border:1px solid var(--ui-border2);background:var(--ui-bg);color:var(--ui-text);font:inherit;font-size:1rem}
+.dv-sheet-say{margin:0;font-size:.95rem;line-height:1.45;min-height:1.4em}
+.dv-sheet .today-btn{margin:0}
+.dv-sheet .today-btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.dv-learned{margin:1.4rem 0 .6rem}
+.dv-learned ul{list-style:none;margin:0;padding:0}
+.dv-learned li{padding:.6rem 0;border-top:1px solid var(--ui-border);font-size:.9rem;line-height:1.45}
+.dv-learned li b{display:block;color:var(--ui-strong)}
+.posted-one{display:flex;align-items:stretch;gap:.3rem}
+.posted-one .posted-row{flex:1;min-width:0}
+.posted-del{flex:0 0 auto;min-width:3.6rem;border:0;background:transparent;color:var(--ui-muted);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
 /* What is approved and about to go out, and what has gone out today. */
 .today-six{margin:.4rem 0 1.2rem;padding:.8rem;border:1px solid var(--ui-border2);border-radius:14px;background:var(--ui-card)}
 .today-six h3{margin:0 0 .5rem}
@@ -1813,7 +1841,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-23-h'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-23-j'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6050,17 +6078,11 @@ async function loadPosted() {
   }
   rows.sort((a, b) => Date.parse(b.posted || 0) - Date.parse(a.posted || 0));
 
-  const dayKey = d => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-  const today = new Date(), yesterday = new Date(Date.now() - 86400000);
-  const dayName = iso => {
-    const d = new Date(iso);
-    if (isNaN(d)) return 'Earlier';
-    if (dayKey(d) === dayKey(today)) return 'Today';
-    if (dayKey(d) === dayKey(yesterday)) return 'Yesterday';
-    return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-  };
-  const time = iso => { const d = new Date(iso); return isNaN(d) ? '' :
-    d.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }); };
+  // By India's day, as everywhere here: what went out at 1 am there is that day's, whatever this phone says.
+  const dayName = iso => { if (isNaN(new Date(iso))) return 'Earlier'; const zone = 'Asia/Kolkata', d = x => new Date(x).toLocaleDateString('en-CA', { timeZone: zone });
+    return d(iso) === d(Date.now()) ? 'Today' : d(iso) === d(Date.now() - 86400000) ? 'Yesterday' : new Date(iso).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: zone }); };
+  // India's clock first, and this phone's beside it where it is another.
+  const time = iso => isNaN(new Date(iso)) ? '' : `${dvClock(iso, 'Asia/Kolkata')} India${dvClock(iso) !== dvClock(iso, 'Asia/Kolkata') ? ` (${dvClock(iso)} ${dvZone})` : ''}`;
   const LABEL = { india: 'INDIA', world: 'INTERNATIONAL', top: 'TOP STORIES', business: 'BUSINESS',
     tech: 'TECHNOLOGY', science: 'SCIENCE', health: 'HEALTH' };
   const num = n => Number(n).toLocaleString('en-IN');
@@ -6108,7 +6130,12 @@ async function loadPosted() {
           ${numbers ? `<span class="tp-meta">${esc(numbers)}</span>` : ''}
         </span>
         ${link ? '<span class="posted-go" aria-hidden="true">↗</span>' : ''}`;
-    return head + (link
+    // Deleted from here for a week: the reason is sent, and the three places it is on are opened.
+    const links = [['Instagram', x.permalink], ['Facebook', x.fbPermalink], ['Threads', x.threadsPermalink]].filter(([, u]) => u);
+    const del = !story && x.edition && x.post && links.length && Date.now() - Date.parse(x.posted || 0) < 7 * 86400000
+      ? `<button type="button" class="posted-del" data-act="delete" aria-label="Delete this post">Delete</button>` : '';
+    const wrap = row => (del ? `<div class="posted-one" data-edition="${esc(x.edition)}" data-id="${esc(x.post)}" data-head="${esc(x.head || x.title)}" data-links="${esc(JSON.stringify(links))}">${row}${del}</div>` : row);
+    return head + wrap(link
       ? `<a class="today-post posted-row" target="_blank" rel="noopener" href="${esc(link)}">${inner}</a>`
       : `<div class="today-post posted-row">${inner}</div>`);
   }).join('');
@@ -6173,11 +6200,115 @@ async function dvModule(path, saved = false) {
     try { const m = await import(url); dvModules.set(path, m); return m; } finally { URL.revokeObjectURL(url); }
   } catch (e) { return null; }
 }
+/* ══ Post now · Schedule · Delete ═════════════════════════════════
+ *
+ * The owner, 2026-12-23: "i want the app to have options of post now, post at a scheduled time or delete post, and
+ * then you can ask for reason and then you can improve and everytime you will improve". The same three on every post,
+ * wherever it is shown. Each opens GitHub with the words filled in, as every button here does: a static page holds no
+ * credential. The time is `at:` in the approval (automation/lib/plan.mjs); a delete is "/remove", with the reason
+ * after it, which takes the post off the list, out of the line if it was waiting (automation/dv.mjs unline), and
+ * writes the reason down to be learned from (automation/lib/feedback.mjs). */
+const DV_REPO = 'arunvarkey/dailyvolex';
+const dvEsc = v => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const dvIssue = (title, body) => `https://github.com/${DV_REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+const dvApprove = (edition, words) => dvIssue('/approve ' + words, `edition: ${edition}\n\nApproved from the DailyVolex app.`);
+// Tapped and on its way: said for four minutes, by when the list says it itself.
+const dvAskedAll = () => { try { const now = Date.now(); return Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem('dv-asked') || '{}')).filter(([, x]) => x && now - x.t < 4 * 60000)); } catch (e) { return {}; } };
+const dvAskedSet = (key, x) => { try { const m = dvAskedAll(); if (x) m[key] = { ...x, t: Date.now() }; else delete m[key]; localStorage.setItem('dv-asked', JSON.stringify(m)); } catch (e) { /* private browsing: it is not remembered */ } };
+const DV_DOING = { delete: 'Deleting it.', schedule: 'Scheduling it.', now: 'Posting it.' };
+/* `now` is what the red button approves; null for no such button. `seven`: also offered at 7 pm India. `row`: in a list. */
+function dvActs({ edition, id, head = '', now = id + ' now', say = 'Post now', mark = '', seven = false, row = false, schedule = true }) {
+  const key = edition + '|' + id, was = dvAskedAll()[key], data = `data-key="${dvEsc(key)}" data-edition="${dvEsc(edition)}" data-id="${dvEsc(id)}" data-head="${dvEsc(head)}"`;
+  if (was) return `<div class="dv-acts" ${data}><p class="today-sent dv-asked"><b>${DV_DOING[was.what] || 'Sent.'}</b> Press the green <b>Create</b> on GitHub.
+      <a target="_blank" rel="noopener" href="${dvEsc(was.href)}">Open it again</a> · <button type="button" data-act="undo">I did not press it</button></p></div>`;
+  const post = now ? `<a class="${row ? '' : 'today-btn today-approve'}" data-act="now"${mark ? ` data-approve="${dvEsc(mark)}"` : ''} target="_blank" rel="noopener" href="${dvApprove(edition, now)}">${dvEsc(say)}</a>` : '';
+  const small = `${seven && !row ? `<a data-act="now"${mark ? ` data-approve="${dvEsc(mark)}"` : ''} target="_blank" rel="noopener" href="${dvApprove(edition, id + ' evening')}">7 pm India</a>` : ''}${
+    schedule ? '<button type="button" data-act="schedule">Schedule</button>' : ''}<button type="button" data-act="delete">Delete</button>`;
+  return `<div class="dv-acts${row ? ' is-row' : ''}" ${data}>${post}${row ? small : `<div class="dv-small">${small}</div>`}</div>`;
+}
+const DV_WHY = [['not news', 'Not news'], ['repeat', 'Old or a repeat'], ['too late', 'Too late now'], ['wrong details', 'Details wrong'], ['picture', 'Picture wrong'],
+  ['voice', 'Voice or sound bad'], ['headline', 'Headline unclear'], ['boring', 'Boring'], ['', 'Something else']];
+const dvClock = (t, zone) => dvPlain(new Date(t).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true, ...(zone ? { timeZone: zone } : {}) }).toLowerCase().replace(/\s+/g, ' ').replace(/^0:/, '12:'));
+const dvDay = (t, zone) => { const d = x => new Date(x).toLocaleDateString('en-CA', zone ? { timeZone: zone } : {}), k = Math.round((Date.parse(d(t)) - Date.parse(d(Date.now()))) / 86400000);
+  return k === 0 ? 'today' : k === 1 ? 'tomorrow' : new Date(t).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', ...(zone ? { timeZone: zone } : {}) }); };
+/* The next time it is this hour in India. */
+const dvIndiaAt = (h, m = 0) => { const DAY = 86400000, IST = 330 * 60000, now = Date.now(), midnight = Math.floor((now + IST) / DAY) * DAY - IST, t = midnight + (h * 60 + m) * 60000; return t > now + 2 * 60000 ? t : t + DAY; };
+function dvSheet(kind, { edition, id, head, links = null }) {
+  document.querySelector('.dv-sheet')?.remove();
+  const el = document.createElement('div'); el.className = 'dv-sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', kind === 'schedule' ? 'Schedule this post' : 'Delete this post');
+  const IN = 'Asia/Kolkata', local = t => { const d = new Date(t - new Date(t).getTimezoneOffset() * 60000); return d.toISOString().slice(0, 16); };
+  const abroad = dvClock(Date.now()) !== dvClock(Date.now(), IN);
+  const close = () => { el.remove(); document.removeEventListener('keydown', onKey); }, onKey = e => { if (e.key === 'Escape') close(); };
+  const go = (href, what) => { const a = el.querySelector('.dv-go'); a.href = href || '#'; a.setAttribute('aria-disabled', href ? 'false' : 'true'); a.dataset.what = what; };
+  const redraw = () => { if (typeof loadToday === 'function') loadToday({ quiet: true }); if (document.getElementById('reelsPanel')?.classList.contains('mob-active') && typeof loadReels === 'function') loadReels(); };
+  if (kind === 'schedule') {
+    const times = [[Date.now() + 3600000, 'In 1 hour'], [dvIndiaAt(19), null], [dvIndiaAt(21), null], [dvIndiaAt(8), null]]
+      .map(([t, say]) => [Math.round(t / 60000) * 60000, say || `${dvClock(t, IN)} India${dvDay(t, IN) === 'today' ? '' : ' ' + dvDay(t, IN)}`]);
+    el.innerHTML = `<div class="dv-sheet-in"><h3>When should it go out?</h3><p class="dv-sheet-head">${dvEsc(head)}</p>
+      <div class="dv-chips">${times.map(([t, say]) => `<button type="button" data-t="${t}" aria-pressed="false">${dvEsc(say)}</button>`).join('')}</div>
+      <label>Or pick a time${abroad ? ' (your time)' : ''}<input type="datetime-local" min="${local(Date.now())}" max="${local(Date.now() + 6 * 86400000)}"></label>
+      <p class="dv-sheet-say" aria-live="polite">Pick a time above.</p>
+      <a class="today-btn today-approve dv-go" target="_blank" rel="noopener" href="#" aria-disabled="true">Schedule it</a>
+      <button type="button" class="today-btn ghost" data-close>Cancel</button></div>`;
+    const input = el.querySelector('input'), say = el.querySelector('.dv-sheet-say');
+    const pick = t => {
+      el.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.t === t ? 'true' : 'false'));
+      if (!Number.isFinite(t) || t < Date.now() - 60000) { say.textContent = 'That time has passed. Pick a later one.'; return go('', 'schedule'); }
+      input.value = local(t);
+      const far = t - Date.now() > 20 * 3600000 ? ' News is worth most the day it breaks.' : '';
+      say.innerHTML = `It goes out <b>${dvEsc(dvDay(t, IN))} at ${dvEsc(dvClock(t, IN))} India</b>${abroad ? `, ${dvEsc(dvClock(t))} ${dvZone}` : ''}.${far} Then press the green <b>Create</b> on GitHub.`;
+      go(dvApprove(edition, `${id} at:${new Date(t).toISOString().slice(0, 16)}Z`), 'schedule');
+    };
+    el.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => pick(+b.dataset.t)));
+    input.addEventListener('input', () => pick(new Date(input.value).getTime()));
+  } else {
+    const out = !!links;
+    el.innerHTML = `<div class="dv-sheet-in"><h3>${out ? 'Delete a post that is out' : 'Delete this post?'}</h3><p class="dv-sheet-head">${dvEsc(head)}</p>
+      <p class="dv-sheet-say">${out ? '<b>1.</b> ' : ''}Tell me why, so the next ones are better.</p>
+      <div class="dv-chips">${DV_WHY.map(([w, l]) => `<button type="button" data-why="${dvEsc(w || 'other')}" aria-pressed="false">${dvEsc(l)}</button>`).join('')}</div>
+      <label>Say more, if you like<input type="text" maxlength="140" autocomplete="off" placeholder="What was wrong with it?"></label>
+      <a class="today-btn today-approve dv-go" target="_blank" rel="noopener" href="#" aria-disabled="true">${out ? 'Send the reason' : 'Delete it'}</a>
+      ${out ? `<p class="dv-sheet-say"><b>2.</b> The app cannot take a post off Instagram by itself. Open it, tap <b>⋯</b>, then <b>Delete</b>:</p>
+      <div class="dv-small">${links.map(([n, u]) => `<a target="_blank" rel="noopener" href="${dvEsc(u)}">${dvEsc(n)}</a>`).join('')}</div>`
+        : '<p class="dv-sheet-say">Then press the green <b>Create</b> on GitHub. It is off the list in about two minutes, and will not go out.</p>'}
+      <button type="button" class="today-btn ghost" data-close>${out ? 'Close' : 'Keep it'}</button></div>`;
+    const input = el.querySelector('input'); let why = null;
+    const set = () => { const more = input.value.replace(/\s+/g, ' ').trim(), w = why === 'other' ? '' : why;
+      if (why == null || (why === 'other' && !more)) return go('', 'delete');
+      const words = [w, more].filter(Boolean).join(w && more ? ' — ' : '');
+      go(out ? dvIssue(`/feedback ${id} ${words}`, `edition: ${edition}\n\nSaid from the DailyVolex app. Nothing is posted or changed by this.`)
+        : dvIssue(`/remove ${id} ${words}`, `edition: ${edition}\n\nAsked from the DailyVolex app. Nothing is posted by this.`), 'delete'); };
+    el.querySelectorAll('[data-why]').forEach(b => b.addEventListener('click', () => { why = b.dataset.why;
+      el.querySelectorAll('[data-why]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); if (why === 'other') input.focus(); set(); }));
+    input.addEventListener('input', set);
+  }
+  el.addEventListener('click', e => {
+    if (e.target === el || e.target.closest('[data-close]')) return close();
+    const a = e.target.closest('.dv-go'); if (!a) return;
+    if (a.getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
+    if (!links) dvAskedSet(edition + '|' + id, { what: a.dataset.what, href: a.href });
+    setTimeout(() => { close(); redraw(); }, 400);
+  });
+  document.addEventListener('keydown', onKey);
+  document.body.append(el);
+  el.querySelector('button')?.focus({ preventScroll: true });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-act]'); if (!b) return;
+  const box = b.closest('[data-id][data-edition]'), act = b.dataset.act; if (!box) return;
+  const { edition, id, head } = box.dataset;
+  if (act === 'schedule' || act === 'delete') { e.preventDefault(); e.stopPropagation(); return dvSheet(act, { edition, id, head, links: box.dataset.links ? JSON.parse(box.dataset.links) : null }); }
+  if (act === 'undo') dvAskedSet(edition + '|' + id, null);
+  else if (act === 'now' && !b.dataset.approve) dvAskedSet(edition + '|' + id, { what: 'now', href: b.href });
+  else return;
+  setTimeout(() => { loadToday({ quiet: true }); if (document.getElementById('reelsPanel')?.classList.contains('mob-active')) loadReels(); }, 600);
+});
+
 const dvAhead = new Map();           // asked for while the saved list is being drawn
 const TODAY_FILES = ['today', 'trends', 'feedback', 'comments', 'ledger', 'held'].map(k => `data/${k}.json`);
 let todayTurn = 0, todayDrawn = null;
 const todayState = () => {
-  let sent = ''; try { sent = localStorage.getItem('dv-sent') || ''; } catch (e) {}
+  let sent = ''; try { sent = (localStorage.getItem('dv-sent') || '') + (localStorage.getItem('dv-asked') || ''); } catch (e) {}
   // Ten minutes at a time: "20 minutes ago" and the times still open are read by the clock.
   return [sent, Math.floor(Date.now() / 600000)].join('|');
 };
@@ -6394,21 +6525,22 @@ async function loadToday({ quiet = false, saved = false } = {}) {
      and room under the edition's name for the owner's own. The workflow
      that answers writes it down and can neither post nor change a post. */
   const FEEDBACK = [['no details', 'No details'], ['wrong details', 'Details wrong'], ['picture', 'Picture wrong'],
-    ['headline', 'Headline unclear'], ['not news', 'Not news'], ['repeat', 'Old or a repeat'],
-    ['good', 'Good — more like this'], ['', 'Something else']];
+    ['headline', 'Headline unclear'], ['not news', 'Not news'], ['repeat', 'Old or a repeat'], ['too late', 'Too late now'],
+    ['voice', 'Voice or sound bad'], ['boring', 'Boring'], ['good', 'Good — more like this'], ['', 'Something else']];
   const FEEDBACK_NAMES = { 'no-details': 'No details', 'wrong-details': 'Details wrong', picture: 'Picture wrong',
-    headline: 'Headline unclear', 'not-news': 'Not news', repeat: 'Old or a repeat', good: 'Good — more like this', other: 'Something else' };
+    headline: 'Headline unclear', 'not-news': 'Not news', repeat: 'Old or a repeat', late: 'Too late now', voice: 'Voice or sound bad', boring: 'Boring', good: 'Good — more like this', other: 'Something else' };
   // What a post still to decide is only told, because the rest it can be
   // asked to do there and then: more details, another picture, off the list.
-  const TOLD_ONLY = ['wrong details', 'headline', 'good', ''];
+  const TOLD_ONLY = ['wrong details', 'headline', 'boring', 'good', ''];
   const ASKED_NAMES = { more: 'More details', picture: 'Better picture', nopicture: 'No picture', remove: 'Remove' };
   const feedbackUrl = (id, say) =>
     `https://github.com/${REPO}/issues/new`
     + `?title=${encodeURIComponent('/feedback ' + id + (say ? ' ' + say : ''))}`
     + `&body=${encodeURIComponent(`edition: ${data.id}\n\nSaid from the DailyVolex app. Nothing is posted or changed by this.\nWrite anything more below (optional):\n\n`)}`;
-  const saidHere = new Map();
+  const saidHere = new Map(), learned = [];
   try {
     const r = await get('data/feedback.json');
+    if (r.ok) for (const e of ((await r.json()).said || []).slice().reverse()) if (e && e.answered && e.answered.say) learned.push(e);
     if (r.ok) for (const e of ((await r.json()).said || []).slice().reverse())
       if (e && e.edition === data.id && e.post) saidHere.set(e.post, [...(saidHere.get(e.post) || []), e]);
   } catch (e) { /* nothing said yet is where this starts */ }
@@ -6509,9 +6641,6 @@ async function loadToday({ quiet = false, saved = false } = {}) {
       if (ed.own) {
         const vid = (sec.posts || []).find(p => p.kind === 'video');
         if (!vid || !(vid.files || []).length || postedAs.has(ed.id + '|' + vid.id)) return '';
-        const ask = words => `https://github.com/${REPO}/issues/new`
-          + `?title=${encodeURIComponent('/approve ' + vid.id + ' ' + words)}`
-          + `&body=${encodeURIComponent(`edition: ${ed.id}\n\nApproved from the DailyVolex app.`)}`;
         const ov = '?v=' + encodeURIComponent(ed.builtAt || ed.id);
         return `<details class="today-post today-breaking today-own" data-id="${esc(ed.id)}" open>
           <summary>
@@ -6524,7 +6653,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
           </summary>
           <div class="tp-body">
             <div class="today-reel"><video src="${esc(vid.files[0])}${ov}" controls playsinline preload="none" poster="${esc(vid.small || vid.cover || '')}${ov}"></video></div>
-            <a class="today-btn today-approve" target="_blank" rel="noopener" href="${ask('now')}">Post it now</a>
+            ${dvActs({ edition: ed.id, id: vid.id, head: vid.story || '' })}
           </div>
         </details>`;
       }
@@ -6534,9 +6663,6 @@ async function loadToday({ quiet = false, saved = false } = {}) {
       if (!post || !(post.files || []).length) return '';
       if (posted.get(st.link) || posted.get(st.original)) return '';
       const bv = '?v=' + encodeURIComponent(ed.builtAt || ed.id);
-      const url = `https://github.com/${REPO}/issues/new`
-        + `?title=${encodeURIComponent('/approve ' + post.id)}`
-        + `&body=${encodeURIComponent(`edition: ${ed.id}\n\nApproved from the DailyVolex app.`)}`;
       const k = st.corroboration || 1;
       return `<details class="today-post today-breaking" data-id="${esc(ed.id)}">
         <summary>
@@ -6553,8 +6679,8 @@ async function loadToday({ quiet = false, saved = false } = {}) {
         <div class="tp-body">
           <div class="today-slides">${post.files.map((f, i) =>
             `<img src="${esc(f)}${bv}" alt="Breaking slide ${i + 1}" loading="lazy">`).join('')}</div>
-          <a class="today-btn today-approve" target="_blank" rel="noopener" href="${url}">Approve &amp; post now</a>
-          <p class="today-whennote">A breaking story does not wait for its hour. Once it is out it moves to Posted.</p>
+          ${dvActs({ edition: ed.id, id: post.id, head: post.story || '', now: post.id })}
+          <p class="today-whennote">Once it is out it moves to Posted.</p>
         </div>
       </details>`;
     } catch (e) { return ''; }
@@ -6702,8 +6828,11 @@ async function loadToday({ quiet = false, saved = false } = {}) {
   const storyIndex = new Map();
   posts.forEach(p => (p.stories || []).forEach(st => storyIndex.set(st, storyIndex.size)));
 
+  const headOf = post => (post.stories || [])[0]?.display || (post.stories || [])[0]?.headline || post.head || post.id;
   const actionHtml = (post, done, sent) => {
     if (!post.images.length) return '';
+    // Just asked for, on this phone: a time picked, or a delete.
+    if (!done && dvAskedAll()[data.id + '|' + post.id]) return dvActs({ edition: data.id, id: post.id });
     if (done) return `<div class="today-done">✓ Posted${done.posted
         ? ' ' + new Date(done.posted).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : ''}${
         done.permalink ? ` <a target="_blank" rel="noopener" href="${esc(done.permalink)}">see it on Instagram</a>` : ''}</div>`;
@@ -6721,7 +6850,8 @@ async function loadToday({ quiet = false, saved = false } = {}) {
         T ? ', ' + esc(T.fromNow(held.due)) : ''}. Approved; nothing more to do.
         ${held.runUrl ? `<a target="_blank" rel="noopener" href="${esc(held.runUrl)}">Stop it</a>` : ''}</div>
       <a class="today-btn ghost today-now" data-approve="${esc(post.id)}" target="_blank" rel="noopener"
-         href="${approveUrl(what + ' now')}">Post this one now</a>`;
+         href="${approveUrl(what + ' now')}">Post this one now</a>
+      ${dvActs({ edition: data.id, id: post.id, head: headOf(post), now: null })}`;
     /* Tapping Post opens GitHub with the approval written out; it is sent
        only when the green button THERE is pressed. This screen cannot see
        that second tap — it can only see whether the approval has arrived.
@@ -6741,13 +6871,15 @@ async function loadToday({ quiet = false, saved = false } = {}) {
        (2026-12-16). Its one button says so, and approves it with `now`. */
     if (post.isClip && !post.timed) return `<a class="today-btn today-approve" data-approve="${esc(post.id)}" target="_blank" rel="noopener"
        href="${approveUrl(what + ' now')}">Post the Reel now</a>
-      <p class="today-whennote">Goes out the minute you press Create on GitHub — no waiting for the morning.</p>`;
+      ${dvActs({ edition: data.id, id: post.id, head: headOf(post), now: null })}
+      <p class="today-whennote">Goes out the minute you press Create on GitHub.</p>`;
     const go = wouldGo([post.id]);
     const when = !go ? ''
       : go.held ? `Goes out <b>${esc(T.fromNow(go.first.due))}</b>, just after the one before it.`
       : 'Goes out straight away.';
     return `<a class="today-btn today-approve" data-approve="${esc(post.id)}" target="_blank" rel="noopener"
-       href="${approveUrl(what)}">Approve &amp; post${post.reel ? ' (with the reel)' : post.isClip ? ' the Reel' : ''}</a>
+       href="${approveUrl(what)}">Post now${post.reel ? ' (with the reel)' : post.isClip ? ' the Reel' : ''}</a>
+      ${dvActs({ edition: data.id, id: post.id, head: headOf(post), now: null, seven: !!post.isClip && !!T && !!T.beforeSeven && T.beforeSeven(), mark: post.id })}
       ${when ? `<p class="today-whennote">${when}${go.held ? ` ${nowLink('Post it this minute instead')}` : ''}</p>` : ''}`;
   };
 
@@ -6769,10 +6901,8 @@ async function loadToday({ quiet = false, saved = false } = {}) {
       ? `<details class="today-better"><summary>${five.length} things better in this video</summary><ul>${li(five)}</ul></details>` : '';
   };
   const clipHtml = post => (post.clips || []).filter(c => (c.files || []).length).map(c => {
-    const mine = { id: c.id, images: [c.cover || c.files[0]], reel: null, isClip: true, timed: !!(c.motion || c.explain) };
+    const mine = { id: c.id, images: [c.cover || c.files[0]], reel: null, isClip: true, head: c.story || '', timed: !!(c.motion || c.explain) };
     const doneC = postedHere.get(c.id) || null;
-    // Taken off by itself — the cards stay — while it can still be.
-    const canOff = !(doneC || sentAt(mine) || heldAt(mine));
     return `<div class="today-reel today-clip" data-clip="${esc(c.id)}">
         <p class="tp-changehead">${c.explain ? 'The 5 Ws — the story in five questions, on paper, AI voice' : c.motion ? (c.motion.voice ? 'Moving Reel — AI voice, music and captions' : 'Moving Reel — music and captions') : 'Reel from the clip going round'}</p>
         <video src="${esc(c.files[0])}${vOf(c)}" controls playsinline preload="none"
@@ -6786,10 +6916,8 @@ async function loadToday({ quiet = false, saved = false } = {}) {
           It is a post of its own: approving the cards does not post it.</p>
         ${betterHtml((c.motion || c.explain || {}).better, c.against)}
         ${(c.motion || c.explain) && !c.checked && !doneC && !sentAt(mine) && !heldAt(mine)
-          ? '<p class="today-whennote">Being checked frame by frame — it can be posted once that is done.</p>'
+          ? '<p class="today-whennote">Being checked frame by frame — it can be posted once that is done.</p>' + dvActs({ edition: data.id, id: c.id, head: c.story || '', now: null, schedule: false })
           : actionHtml(mine, doneC, doneC ? 0 : sentAt(mine))}
-        ${canOff ? `<a class="today-btn ghost today-clipoff" data-change="remove" target="_blank" rel="noopener"
-             href="${changeUrl('remove', c.id)}">Take this Reel off</a>` : ''}
       </div>`;
   }).join('');
   // Which clip a Reel was made from: a post on X by its number.
@@ -6974,12 +7102,6 @@ async function loadToday({ quiet = false, saved = false } = {}) {
             <a class="today-btn ghost" data-change="nopicture" target="_blank" rel="noopener"
                href="${changeUrl('nopicture', post.id)}">No picture</a>` : ''}
           </div>
-          <div class="tp-row tp-removes">
-            <a class="today-btn ghost" data-change="remove" data-why="not news" target="_blank" rel="noopener"
-               href="${changeUrl('remove', post.id + ' not news')}">Remove — not news</a>
-            <a class="today-btn ghost" data-change="remove" data-why="repeat" target="_blank" rel="noopener"
-               href="${changeUrl('remove', post.id + ' repeat')}">Remove — old or a repeat</a>
-          </div>
           <p class="today-whennote">Each opens GitHub with the request filled in — press the green <b>Create</b>
             button there. It is done by itself in about two minutes and nothing is posted; come back and refresh
             to see it. It is also noted, so the next news needs it less.</p>
@@ -6989,7 +7111,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
           <div class="tp-chips">${FEEDBACK.filter(([say]) => !canChange || TOLD_ONLY.includes(say)).map(([say, label]) => `<a class="tp-chip" data-feedback="${esc(say || 'other')}"
             target="_blank" rel="noopener" href="${feedbackUrl(post.id, say)}">${esc(label)}</a>`).join('')}</div>
           ${saidOf.length ? `<ul class="tp-said">${saidOf.map(e => `<li><b>${e.asked ? 'You asked:' : 'You said:'}</b> ${
-            esc(e.asked ? (ASKED_NAMES[e.asked] || 'A change') + (e.asked === 'remove' && e.kind === 'repeat' ? ' — old or a repeat' : e.asked === 'remove' ? ' — not news' : '')
+            esc(e.asked ? (ASKED_NAMES[e.asked] || 'A change') + (e.asked === 'remove' ? ' — ' + String((FEEDBACK_NAMES[e.kind] || '') + (/: /.test(e.note || '') ? ': ' + e.note.split(': ').slice(1).join(': ') : '')).toLowerCase() : '')
                         : (FEEDBACK_NAMES[e.kind] || 'Something else') + (e.note ? ' — ' + e.note : ''))}<i>${esc(here(e.at))}</i>${e.answered && e.answered.say
               ? `<span class="tp-answer">✓ ${esc(e.answered.say)}</span>`
               : `<span class="tp-answer wait">${e.asked ? 'Done at the time. Why it was needed is looked at before the next news is made.'
@@ -7034,12 +7156,11 @@ async function loadToday({ quiet = false, saved = false } = {}) {
         href="${askFor(data.id, forSeven.map(x => x.id).join(' ') + ' evening')}">Post these ${forSeven.length} at 7 pm India</a>` : ''}
       <p class="today-whennote">For 7 pm India tonight${abroad ? ` (${esc(dvPlain(here(sevenNow.at)))} ${dvZone})` : ''}: <b>${sevenNow.set || 'none'}</b> set. Two or three every day.</p>`;
   const reelCard = x => {
-    const v = '?v=' + encodeURIComponent(x.v), mark = x.edition === data.id ? ` data-approve="${esc(x.id)}"` : '';
+    const v = '?v=' + encodeURIComponent(x.v), mark = x.edition === data.id ? x.id : '';
     return `<div class="today-reelcard" data-reel="${esc(x.key)}">
           <video src="${esc(x.file)}${v}" controls playsinline preload="none" poster="${esc(x.cover)}${v}"></video>
           <p>${x.breaking ? '<b class="is-breaking">Breaking</b> · ' : x.kind === 'five' ? '<b>The 5 Ws</b> · ' : ''}${esc(String(x.head).slice(0, 90))}${x.seconds ? ` · ${esc(String(x.seconds))}s` : ''}</p>
-          <a class="today-btn today-approve"${mark} target="_blank" rel="noopener" href="${askFor(x.edition, x.id + ' now')}">Post it now</a>
-          ${sevenToCome ? `<a class="today-btn ghost"${mark} target="_blank" rel="noopener" href="${askFor(x.edition, x.id + ' evening')}">Post at 7 pm India</a>` : ''}
+          ${dvActs({ edition: x.edition, id: x.id, head: x.head, mark, seven: sevenToCome && x.kind !== 'clip' })}
         </div>`;
   };
   document.querySelector('.mob-tab[data-panel="reels"]')?.classList.toggle('has-new', readyReels.length > 0);
@@ -7047,7 +7168,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
       <h3 class="today-part">Reels ready to post<span>${readyReels.length || 'none'}</span></h3>
       ${readyReels.length ? `<div class="today-reelrow">${readyReels.map(reelCard).join('')}</div>
       ${sevenHtml()}
-      <p class="today-whennote">Tap play and listen, then tap <b>Post it now</b> and the green <b>Create</b> on the next page.</p>`
+      <p class="today-whennote">Tap play and listen, then tap <b>Post now</b> and the green <b>Create</b> on the next page.</p>`
         : `<p class="today-whennote">${shelf.waiting.length ? `You have approved them all: ${shelf.waiting.length} about to go out, below.` : 'New ones are being made.'}</p>`}
     </section>`;
 
@@ -7063,13 +7184,13 @@ async function loadToday({ quiet = false, saved = false } = {}) {
     const clock = iso => `<b class="six-when">${B.dayWords(iso) === 'Today' ? '' : `<i>${esc(B.dayWords(iso))}</i>`}${esc(inIndia(iso))}${abroad ? `<i>${esc(dvPlain(here(iso)))} ${dvZone}</i>` : ''}</b>`;
     const pic = src => `<img src="${esc(src)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
     const row = r => `<li data-out="${esc(r.key)}">${clock(r.at)}${pic(small(r))}<div><span class="six-head">${esc(r.label)}</span><span class="six-what">${form(r)} · approved</span></div>
-          <span class="rs-acts">${Date.parse(r.at) - Date.now() > 10 * 60000 ? `<a target="_blank" rel="noopener" href="${askFor(r.edition, r.id + ' now')}">Post now</a>` : ''}${r.runUrl ? `<a target="_blank" rel="noopener" href="${esc(r.runUrl)}">Stop</a>` : ''}</span></li>`;
+          ${dvActs({ edition: r.edition, id: r.id, head: r.label, row: true })}</li>`;
     const outHtml = out.length ? `<details class="six-out"><summary>${out.length} already out today</summary><ul>${out.map(r =>
         `<li>${clock(r.at)}<div><span class="six-head">${esc(r.label)}</span></div>${r.link ? `<a class="six-other" target="_blank" rel="noopener" href="${esc(r.link)}">See it</a>` : ''}</li>`).join('')}</ul></details>` : '';
     return `<section class="today-six" aria-label="What is going out">
       <h3 class="today-part">Going out<span>${coming.length ? `${coming.length} approved` : 'nothing waiting'}</span></h3>
       ${coming.length ? `<ol>${coming.map(row).join('')}</ol>` : ''}${outHtml}
-      <p class="today-whennote">A post goes out as soon as you approve it: tap the button, then the green <b>Create</b> on GitHub. Several approved together go out ${T.GAP_MINUTES} minutes apart.${coming.length ? ' To stop one, tap <b>Stop</b>, then <b>Cancel workflow</b>; what you approved in the same tap stops with it.' : ''}</p>
+      <p class="today-whennote">A post goes out as soon as you approve it: tap the button, then the green <b>Create</b> on GitHub. Several approved together go out ${T.GAP_MINUTES} minutes apart.</p>
     </section>`;
   })();
 
@@ -7220,6 +7341,8 @@ async function loadToday({ quiet = false, saved = false } = {}) {
       The next one is made ${esc(nextMade)}.</div>`}
     ${blocks}
     ${commentsHtml}
+    ${learned.length ? `<section class="dv-learned"><h3 class="today-part">What you said, and what changed</h3><ul>${learned.slice(0, 5).map(e =>
+      `<li><b>${esc(FEEDBACK_NAMES[e.kind] || 'You said')}${e.story && e.story.headline ? ' · ' + esc(String(e.story.headline).slice(0, 70)) : ''}</b>${esc(e.answered.say)}</li>`).join('')}</ul></section>` : ''}
     ${warnHtml}
     ${trendsHtml(trends)}
     ${reelBoxHtml()}
@@ -7855,18 +7978,14 @@ async function loadReels() {
      eight approved: it knew only of Reels made from a link ("I cant find the reel in dv", 2026-12-23). */
   const abroad = !!T && here(Date.now()) !== T.indiaClock(Date.now());
   const whenSay = iso => !T || !B ? here(iso) : `${B.dayWords(iso)}, ${dvPlain(T.indiaClock(iso))} India${abroad ? ` (${dvPlain(here(iso))} ${dvZone})` : ''}`;
-  const RKEY = 'dv-reel-sent', sentOf = () => { const m = get(RKEY, {}), now = Date.now(); return Object.fromEntries(Object.entries(m).filter(([, t]) => now - t < 10 * 60000)); };
   const KIND = { five: 'The 5 Ws', clip: 'Reel from X', reel: 'Reel' };
   const shelfHtml = () => {
-    const sent = sentOf();
     const readyCard = x => { const v = '?v=' + encodeURIComponent(x.v);
       return `<article class="rs-card" data-key="${esc(x.key)}">
         <video controls preload="none" poster="${esc(x.cover)}${v}" src="${esc(x.file)}${v}"></video>
         <div class="rs-side"><p class="rs-kick">${x.breaking ? '<b class="is-breaking">Breaking</b> · ' : ''}${esc(KIND[x.kind] || 'Reel')}${x.seconds ? ` · ${esc(String(Math.round(x.seconds)))}s` : ''}</p>
           <h4>${esc(x.head)}</h4>
-          ${sent[x.key] ? `<p class="today-sent">Opened on GitHub. Press the green <b>Create</b> there. <a target="_blank" rel="noopener" href="${approveUrl(x.edition, x.id + ' now')}">Open it again</a></p>`
-            : `<a class="today-btn today-approve" data-sends="${esc(x.key)}" target="_blank" rel="noopener" href="${approveUrl(x.edition, x.id + ' now')}">Post it now</a>
-          ${T && T.beforeSeven && T.beforeSeven() && x.kind !== 'clip' ? `<a class="today-btn ghost" data-sends="${esc(x.key)}" target="_blank" rel="noopener" href="${approveUrl(x.edition, x.id + ' evening')}">Post at 7 pm India</a>` : ''}`}
+          ${dvActs({ edition: x.edition, id: x.id, head: x.head, seven: !!T && !!T.beforeSeven && T.beforeSeven() && x.kind !== 'clip' })}
         </div></article>`; };
     const line = (x, meta, acts) => `<li><img src="${esc(x.cover || B.coverOf(x.edition || '', x.id || ''))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
         <div><span class="six-head">${esc(x.head)}</span><span class="six-what">${meta}</span></div>${acts}</li>`;
@@ -7877,7 +7996,7 @@ async function loadReels() {
         ${shelf.checking.length ? `<p class="today-whennote">${shelf.checking.length} more ${shelf.checking.length === 1 ? 'is' : 'are'} made and being checked before you see ${shelf.checking.length === 1 ? 'it' : 'them'}.</p>` : ''}</section>
       <section class="rs-part" id="rsWaiting"><h3 class="today-part">Approved, about to go out<span>${shelf.waiting.length || 'none'}</span></h3>
         ${shelf.waiting.length ? `<ul class="rs-list">${shelf.waiting.map(x => line(x, x.late ? '<b class="is-late">Did not go out</b>' : `Goes out <b>${esc(whenSay(x.due))}</b>`,
-          `<span class="rs-acts"><a target="_blank" rel="noopener" data-sends="${esc(x.key)}" href="${approveUrl(x.edition, x.id + ' now')}">Post now</a>${x.runUrl ? `<a target="_blank" rel="noopener" href="${esc(x.runUrl)}">Stop</a>` : ''}</span>`)).join('')}</ul>` : ''}</section>
+          dvActs({ edition: x.edition, id: x.id, head: x.head, row: true }))).join('')}</ul>` : ''}</section>
       <section class="rs-part" id="rsPosted"><h3 class="today-part">Posted this week<span>${list.length || 'none'}</span></h3>
         ${list.length ? `<ul class="rs-list">${list.map(x => line(x, `${esc(whenSay(x.at))}${x.views ? ` · ${Number(x.views).toLocaleString('en-IN')} views` : ''}`,
           x.link ? `<span class="rs-acts"><a target="_blank" rel="noopener" href="${esc(x.link)}">See it</a></span>` : '')).join('')}</ul>` : ''}</section>`;
@@ -7965,7 +8084,6 @@ async function loadReels() {
 
     const maker = document.getElementById('rlMaker');
     maker.addEventListener('toggle', () => { makerOpen = maker.open; });
-    body.querySelectorAll('[data-sends]').forEach(a => a.addEventListener('click', () => { put(RKEY, { ...sentOf(), [a.dataset.sends]: Date.now() }); setTimeout(loadReels, 1500); }));
     const form = document.getElementById('rlForm');
     const save = () => { put(DKEY, draft); };
     // While typing or pasting, the button follows the link; the rest is

@@ -39,7 +39,7 @@ import { plan } from './lib/plan.mjs';
 import { whatToAskAgain } from './lib/askagain.mjs';
 import { record } from './lib/ledger.mjs';
 import { decide, sayWhen, indiaClock, indiaMidnight, GAP_MINUTES } from './lib/timing.mjs';
-import { entryFor, takeBack, bringForward, takenTimes, indexOf, isStale, next, claim, settled, turnsFor, TURN_MS } from './lib/held.mjs';
+import { entryFor, takeBack, movedOn, bringForward, takenTimes, indexOf, isStale, next, claim, settled, turnsFor, TURN_MS } from './lib/held.mjs';
 import { sleepUntil } from './lib/wait.mjs';
 import { roundupCatchUp } from './lib/roundup.mjs';
 import { readFeed, fillIn, FEED } from './lib/readmore.mjs';
@@ -279,6 +279,7 @@ async function cmdPrune() {
  *   settle  afterwards: record what went out, and how the turn went
  *   release the run was cancelled: stop holding what is left
  *   sooner  bring what is lined up forward, to when its run next looks
+ *   unline  the owner deleted one that was waiting: it is passed over
  *
  * The times are kept in data/held/. The posts are not: they are worked out
  * again from the owner's words by the job that publishes.
@@ -325,7 +326,7 @@ async function cmdHold() {
   const taken = takenTimes(await heldEntries(), ledger.posted || [],
     { now, gapMinutes: GAP_MINUTES, except: run, since: indiaMidnight(now) });
   const times = decide(stories.map(p => p.id),
-    { now, kind: edition.kind, rightNow: !!decided.now, evening: !!decided.evening, taken });
+    { now, kind: edition.kind, rightNow: !!decided.now, evening: !!decided.evening, set: decided.at || null, taken });
   const dueOf = new Map(times.map(t => [t.id, t.due]));
 
   let last = new Date(now).toISOString();
@@ -348,6 +349,9 @@ async function cmdHold() {
     edition: edition.id, sha: arg('sha', null), words: decided.asked?.join(' ') || '',
     now, posts: posts.filter(p => stories.some(st => st.id === p.id)),
   }), null, 2) + '\n', 'utf8');
+  // Approved before, and waiting: this approval has it now (lib/held.mjs, movedOn).
+  for (const e of movedOn(await heldEntries(), edition.id, stories.map(p => p.id), run, now))
+    await writeFile(join(ROOT, HELD_DIR, `${e.run}.json`), JSON.stringify(e, null, 2) + '\n', 'utf8');
   await writeHeldIndex(now);
 
   // How long the waiting jobs sleep. The last stretch — under a minute and a
@@ -438,6 +442,18 @@ async function cmdRelease() {
   await rm(join(ROOT, HELD_DIR, `${run}.json`), { force: true });
   await writeHeldIndex();
   console.log(`no longer holding anything for run ${run}`);
+}
+
+/* The owner deletes a post that is approved and waiting: it is passed over when its time comes. The words are the
+   owner's request ("/remove india-3 boring"), from a file; anything else asked for changes nothing here. */
+async function cmdUnline() {
+  const { asked } = await import('./lib/revise.mjs');
+  const ask = asked(await readFile(join(ROOT, arg('words-file', 'work/words.txt')), 'utf8')), id = arg('edition');
+  if (ask.what !== 'remove' || !ask.post || !/^[A-Za-z0-9_.-]+$/.test(String(id || ''))) { console.log('nothing to take out of the line'); return; }
+  const changed = takeBack(await heldEntries(), id, ask.post);
+  for (const e of changed) await writeFile(join(ROOT, HELD_DIR, `${e.run}.json`), JSON.stringify(e, null, 2) + '\n', 'utf8');
+  if (changed.length) await writeHeldIndex();
+  console.log(changed.length ? `${ask.post} is out of the line` : `${ask.post} was not lined up`);
 }
 
 /* Bring what is approved and lined up forward. A run asleep cannot be woken:
@@ -612,7 +628,7 @@ async function cmdHeldIndex() {
 const COMMANDS = { offer: cmdOffer, reoffer: cmdReoffer, supersede: cmdSupersede, plan: cmdPlan, withdraw: cmdWithdraw, 'held-index': cmdHeldIndex,
                    record: cmdRecord, prune: cmdPrune, day: cmdDay, stamp: cmdStamp,
                    hold: cmdHold, due: cmdDue, until: cmdUntil, settle: cmdSettle,
-                   release: cmdRelease, sooner: cmdSooner, catchup: cmdCatchup, claim: cmdClaim,
+                   release: cmdRelease, sooner: cmdSooner, unline: cmdUnline, catchup: cmdCatchup, claim: cmdClaim,
                    breaking: cmdBreaking, roundupdue: cmdRoundupDue, readfeed: cmdReadFeed, askagain: cmdAskAgain };
 
 async function main() {

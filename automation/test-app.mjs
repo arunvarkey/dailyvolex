@@ -400,8 +400,8 @@ try {
         return ${from} >= 0 && !!mine && /Make that Reel again/.test(mine.textContent)
           && asks.filter(a => a !== mine).every(a => /Make another Reel/.test(a.textContent)); })()`), `made from clip ${from + 1}`);
     ok('each Reel can be taken off by itself, by its own name',
-      await js(`(() => { const a = ${row}.querySelector('.today-clip[data-clip="${clipPost.id}"] a.today-clipoff');
-        return !!a && new URL(a.href).searchParams.get('title') === '/remove ${clipPost.id}' && /Take this Reel off/.test(a.textContent); })()`));
+      await js(`(() => { const d = ${row}.querySelector('.today-clip[data-clip="${clipPost.id}"] .dv-acts');
+        return !!d && d.dataset.id === '${clipPost.id}' && !!d.querySelector('[data-act="delete"]'); })()`));
   }
   ok('the times the channel posts at are the publisher’s own: six a day',
     await js(`!!window.__dvTiming && window.__dvTiming.GAP_MINUTES === 5 && !window.__dvTiming.SIX`));
@@ -528,10 +528,10 @@ try {
     await js(`!!document.getElementById('todayPull') && document.getElementById('todayPanel').contains(document.getElementById('todayPull'))`));
   /* One post an hour. The first thing the screen answers is how far ahead
      the channel is covered — every edition's posts, not only this one's. */
-  ok('the screen shows what goes out day by day: the post lined up, its picture, its time in India and a way to stop it; and no button that posts them all',
-    await js(`(() => { const s = document.querySelector('#todayBody .today-six'), li = s && [...s.querySelectorAll('.six-day li')].find(x => x.textContent.includes(${JSON.stringify(heldPost.story.slice(0, 30))}));
-      return !!li && /[0-9]{1,2}(:[0-9]{2})? ?(am|pm)/.test(li.querySelector('.six-when').textContent) && !!li.querySelector('img') && li.querySelector('a').href === ${JSON.stringify(RUN_URL)}
-        && /Cards · approved/.test(li.textContent) && /^Today/.test(s.querySelector('.six-day h4').textContent) && !/Post all/.test(document.getElementById('todayBody').textContent); })()`),
+  ok('the screen shows what is going out: the post lined up, its picture, its time in India, and Post now, Schedule and Delete beside it',
+    await js(`(() => { const s = document.querySelector('#todayBody .today-six'), li = s && [...s.querySelectorAll('ol li')].find(x => x.textContent.includes(${JSON.stringify(heldPost.story.slice(0, 30))}));
+      return !!li && /[0-9]{1,2}(:[0-9]{2})? ?(am|pm)/.test(li.querySelector('.six-when').textContent) && !!li.querySelector('img')
+        && [...li.querySelectorAll('.dv-acts > *')].map(x => x.textContent.trim()).join() === 'Post now,Schedule,Delete' && /Cards · approved/.test(li.textContent) && !/Post all/.test(document.getElementById('todayBody').textContent); })()`),
     await js(`document.querySelector('#todayBody .today-six')?.innerText`));
   ok('the Reels page has every Reel by its state: ready, with a button to post it; approved, with its day and time; posted',
     await (async () => { await js(`window.dvShowPanel('reels'); 0`); await until(`!!document.querySelector('#rsReady .rs-card')`);
@@ -653,9 +653,23 @@ try {
   const ready = await js(`[...document.querySelectorAll('#todayBody .today-reelcard')].map(c => ({ key: c.dataset.reel, links: [...c.querySelectorAll('a')].map(a => new URL(a.href).searchParams.get('title')) }))`);
   ok('every Reel looked at is ready at the top, to post at once or at seven in India; one not looked at is not there',
     free.slice(0, 2).every(id => ready.some(r => r.key.endsWith('|' + id + '-moving') && r.links[0] === '/approve ' + id + '-moving now' && r.links.slice(1).every(l => l === '/approve ' + id + '-moving evening'))) && !ready.some(r => r.key.endsWith(free[2] + '-moving')), JSON.stringify(ready));
-  ok('what is approved is listed with its time and a way to stop it, and no day is planned and no place kept',
-    await js(`(() => { const s = document.querySelector('#todayBody .today-six'); return !!s && s.querySelectorAll('ol li').length > 0 && [...s.querySelectorAll('ol li')].every(l => [...l.querySelectorAll('a')].some(a => /^Stop$/.test(a.textContent)))
+  ok('what is approved is listed with its time and a way to delete it, and no day is planned and no place kept',
+    await js(`(() => { const s = document.querySelector('#todayBody .today-six'); return !!s && s.querySelectorAll('ol li').length > 0 && [...s.querySelectorAll('ol li')].every(l => !!l.querySelector('[data-act="delete"]'))
       && !/Free|Suggested|a day/.test(s.textContent) && /as soon as you approve it/.test(s.textContent); })()`), await js(`document.querySelector('#todayBody .today-six')?.innerText`));
+  /* Post now, Schedule, Delete, the last with a reason (the owner, 2026-12-23). */
+  const actsOf = `[...document.querySelectorAll('#todayBody .today-reelcard')].find(c => c.dataset.reel.endsWith('|${free[0]}-moving'))`;
+  const sheet = () => js(`(() => { const s = document.querySelector('.dv-sheet'), a = s && s.querySelector('.dv-go'); return s && { off: a.getAttribute('aria-disabled') === 'true', title: a.href.includes('?') ? new URL(a.href).searchParams.get('title') : null, body: a.href.includes('?') ? new URL(a.href).searchParams.get('body') : '', says: s.innerText }; })()`);
+  await js(`${actsOf}.querySelector('[data-act="schedule"]').click()`);
+  const s0 = await sheet(); await js(`document.querySelector('.dv-chips button').click()`); const s1 = await sheet();
+  ok('Schedule asks when, sends nothing until a time is picked, and says the time in India',
+    !!s0 && s0.off && !s1.off && new RegExp(`^/approve ${free[0]}-moving at:\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}Z$`).test(s1.title) && /^edition: /.test(s1.body) && /India/.test(s1.says), JSON.stringify([s0, s1]));
+  await js(`document.querySelector('.dv-sheet [data-close]').click(); ${actsOf}.querySelector('[data-act="delete"]').click()`);
+  const d0 = await sheet(); await js(`document.querySelector('.dv-sheet [data-why="voice"]').click(); (i => { i.value = 'too robotic'; i.dispatchEvent(new Event('input', { bubbles: true })); })(document.querySelector('.dv-sheet input'))`); const d1 = await sheet();
+  ok('Delete asks why, sends nothing without a reason, and the reason goes with it',
+    !!d0 && d0.off && !d1.off && d1.title === `/remove ${free[0]}-moving voice — too robotic` && /^edition: /.test(d1.body), JSON.stringify([d0, d1]));
+  await js(`(a => { a.addEventListener('click', e => e.preventDefault()); a.click(); })(document.querySelector('.dv-sheet .dv-go'))`); await wait(1400);
+  ok('and the post says so until it is gone, with a way back', await js(`(() => { const t = ${actsOf}?.innerText || ''; return !document.querySelector('.dv-sheet') && /Deleting it/.test(t) && /I did not press it/.test(t) && !/Post now/.test(t); })()`));
+  await js(`localStorage.removeItem('dv-asked')`);
   writeFileSync(EDITION_FILE, JSON.stringify(later, null, 2) + '\n');
   await js(`loadToday()`, true);
   await wait(300);

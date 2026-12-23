@@ -27,6 +27,8 @@
  *   failed    it was started, and no receipt came back
  *   withdrawn its story was taken back before its time: passed over, and its
  *             place is free again
+ *   moved     the owner gave it another time, or sent it now: the newer
+ *             approval has it
  *
  * Pure. Entries in, entries out.
  */
@@ -85,7 +87,7 @@ export function takenTimes(entries = [], ledgerRows = [], { now = Date.now(), ga
      next was put off to the 25th and the 26th. (One that went out is counted once, by the record.) */
   const held = entries
     .filter(e => e && String(e.run) !== String(except) && inTheLine(e))
-    .flatMap(e => (e.posts || []).filter(p => p.state !== 'withdrawn' && !alreadyPosted(p, e.edition, ledgerRows)).map(p => ms(p.due)));
+    .flatMap(e => (e.posts || []).filter(p => p.state !== 'withdrawn' && p.state !== 'moved' && !alreadyPosted(p, e.edition, ledgerRows)).map(p => ms(p.due)));
   const posted = (ledgerRows || []).filter(r => r && r.as !== 'story').map(r => ms(r.posted));
   return [...held, ...posted].filter(t => Number.isFinite(t) && t >= from)
     .map(t => new Date(t).toISOString());
@@ -121,7 +123,7 @@ export function alreadyPosted(post, edition, ledgerRows = []) {
 
 /* Nothing more will come of it: out, by this approval or another, or taken back. */
 export const finished = (p, edition, ledgerRows = []) =>
-  p.state === 'posted' || p.state === 'withdrawn' || alreadyPosted(p, edition, ledgerRows);
+  p.state === 'posted' || p.state === 'withdrawn' || p.state === 'moved' || alreadyPosted(p, edition, ledgerRows);
 
 /* The story of a post was withdrawn: it, and anything made from it, is passed
    over wherever it is lined up. The entries that change, changed. */
@@ -147,6 +149,15 @@ export function bringForward(entries, at, ledgerRows = [], { gapMinutes = 5 } = 
   for (const p of open) { const t = Math.max(p.from, last + gapMinutes * MIN); last = t; if (t < p.was) due.set(p.run + '|' + p.id, new Date(t).toISOString()); }
   return (entries || []).filter(e => e && (e.posts || []).some(p => due.has(e.run + '|' + p.id)))
     .map(e => ({ ...e, posts: e.posts.map(p => due.has(e.run + '|' + p.id) ? { ...p, due: due.get(e.run + '|' + p.id) } : p) }));
+}
+
+/* A post approved again — another time picked, or "post now" on one that was waiting — belongs to the newer approval,
+   and the older one passes it over: without this, one put back from seven to nine went out at seven. One already being
+   sent is left alone. The entries that change, changed. */
+export function movedOn(entries, edition, ids, run, now = Date.now()) {
+  const its = p => !p.state && ids.includes(p.id);
+  return (entries || []).filter(e => e && String(e.run) !== String(run) && e.edition === edition && (e.posts || []).some(its))
+    .map(e => ({ ...e, posts: e.posts.map(p => (its(p) ? { ...p, state: 'moved', by: String(run), at: new Date(now).toISOString() } : p)) }));
 }
 
 /* ── One post a turn ──────────────────────────────────────────── */

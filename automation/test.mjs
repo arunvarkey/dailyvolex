@@ -4990,8 +4990,8 @@ await (async () => {
       smallName('a/b/moving-cover.jpg') === 'a/b/moving-cover-small.jpg' && smallCanvas().includes(`c.width = ${CARD_SMALL}`)
       && smallCover('/nowhere', 'none.jpg') === '' && smallCover('/nowhere', '') === '');
     const page = readFileSync(join(TEST_ROOT, 'index.html'), 'utf8');
-    ok('what is going out is shown, and what is out today; the app plans no day, keeps no place, and the one later time it offers is seven in India, for a Reel',
-      page.includes('B.dayPlan(') && page.includes('six-out') && !/T\.propose|T\.places/.test(page) && (page.match(/' evening'/g) || []).length === 3);
+    ok('what is going out is shown, and what is out today; the app plans no day, and keeps no place',
+      page.includes('B.dayPlan(') && page.includes('six-out') && !/T\.propose|T\.places/.test(page) && !/a day at|six a day/i.test(page.slice(page.indexOf('const sixHtml'), page.indexOf('const sixHtml') + 4000)));
     ok('the list draws the small copy where a post has one, and the card itself where it has not',
       page.includes('esc(post.small || slides[0])') && /cover: p\.small \|\| p\.cover \|\| ''/.test(readFileSync(join(TEST_ROOT, 'automation/lib/board.mjs'), 'utf8')) && page.includes("esc(c.small || c.cover || '')"));
     const from = page.slice(page.indexOf('async function loadToday('), page.indexOf("document.getElementById('refreshTop');"));
@@ -11589,6 +11589,27 @@ ok('and the word above the headline follows the desk',
     s7.set === 2 && s7.at === '2026-12-23T13:30:00.000Z' && !B.owedForSeven(s7, { now: noon }) && /1 set and 0 ready/.test(B.owedForSeven({ ...s7, set: 1 }, { now: noon }) || '')
       && !B.owedForSeven({ ...s7, set: 1, ready: 1 }, { now: noon }) && !B.owedForSeven({ ...s7, set: 0 }, { now: Date.parse('2026-12-23T14:00:00Z') })
       && T.beforeSeven(noon) && !T.beforeSeven(Date.parse('2026-12-23T13:31:00Z')) && T.AT_SEVEN.least === 2);
+  /* "options of post now, post at a scheduled time or delete post, and then you can ask for reason" (the owner, 2026-12-23). */
+  const P2 = await import('./lib/plan.mjs'), F2 = await import('./lib/feedback.mjs'), R2 = await import('./lib/revise.mjs');
+  const ed2 = { id: 'x', kind: 'daily', sections: [{ id: 'india', posts: [{ id: 'india-1', kind: 'carousel', files: ['a.jpg'] }, { id: 'india-1-moving', of: 'india-1', kind: 'video', files: ['v.mp4'] }] }] };
+  const timed = P2.plan(ed2, '/approve india-1-moving at:2026-12-23T14:30Z', { now });
+  ok('a post is scheduled for the time the owner picked; one that cannot be read, or over a week off, is refused; and `now` wins',
+    !timed.error && timed.at === '2026-12-23T14:30:00.000Z' && timed.posts.map(p => p.id).join() === 'india-1-moving' && timed.now === false
+      && /cannot be read|can be read/.test(P2.plan(ed2, '/approve india-1 at:7pm', { now }).error) && /more than 7 days/.test(P2.plan(ed2, '/approve india-1 at:2027-01-23T14:30Z', { now }).error)
+      && P2.plan(ed2, '/approve india-1 now at:2026-12-23T14:30Z', { now }).at === null && P2.plan(ed2, '/approve india-1', { now }).at === null);
+  ok('it goes out then, to the minute, whatever else is lined up; two at one time go one after the other; and one already past goes now',
+    (() => { const d = (ids, set, x = {}) => T.decide(ids, { now, set, taken: ['2026-12-23T14:29:00Z'], ...x }); const two = d(['a', 'b'], '2026-12-23T14:30:00Z');
+      return two[0].due === '2026-12-23T14:30:00.000Z' && two[0].held && two[1].due === '2026-12-23T14:35:00.000Z' && !d(['a'], '2026-12-22T14:30:00Z')[0].held && !d(['a'], '2026-12-23T14:30:00Z', { rightNow: true })[0].held; })());
+  const again = H.movedOn(line, ED, ['b'], '9', now);
+  ok('a post given another time, or sent now, leaves its first approval, so it goes out once and at the new time; one being sent is left alone',
+    again.length === 1 && again[0].posts.find(p => p.id === 'b').state === 'moved' && !again[0].posts.find(p => p.id === 'a').state
+      && H.next({ plan: { posts: [{ id: 'a', kind: 'carousel' }, { id: 'b', kind: 'carousel' }] }, entry: { ...again[0], posts: again[0].posts.filter(p => p.id === 'b') }, edition: ED }).reason === 'nothing left'
+      && H.takenTimes(again, [], { now }).length === 1 && !H.movedOn([{ run: '1', edition: ED, posts: [{ id: 'b', state: 'started' }] }], ED, ['b'], '9').length);
+  ok('a delete carries its reason: kept as the kind tapped with what was added, on a Reel as on cards, and the commonest are counted',
+    (() => { const s = w => F2.said(w), a = s('/remove india-3 boring — too much text'), b = s('/remove india-3-moving voice — too robotic'), c = s('/remove india-3 repeat'), o = s('/remove india-3 the family asked us not to'), plain = s('/remove india-3');
+      const fb = { said: ['voice', 'voice', 'repeat'].map(kind => ({ kind, asked: 'remove', at: new Date(now - 86400000).toISOString() })).concat({ kind: 'voice', asked: 'remove', at: '2026-01-01T00:00:00Z' }, { kind: 'good', at: new Date(now).toISOString() }) };
+      return a.kind === 'boring' && a.note === 'taken off the list: too much text' && b.kind === 'voice' && b.post === 'india-3-moving' && b.note === 'Reel taken off the list: too robotic' && c.kind === 'repeat' && o.kind === 'other' && /family asked/.test(o.note) && plain.kind === 'not-news'
+        && F2.whyDeleted(fb, { now }).map(x => x.label + x.n).join() === 'Voice or sound bad2,Old or a repeat1' && R2.asked('/remove india-3 boring — too much text').why === 'boring — too much text' && R2.asked('/remove india-3 repeat').why === 'old or a repeat'; })());
   const back = H.takeBack(held, ED, 'world-2', now);
   ok('a story withdrawn takes its Reel out of the line with it, wherever it is lined up, and no other story\'s',
     back.length === 1 && back[0].posts[0].state === 'withdrawn' && !back[0].posts[1].state && H.takeBack(held, 'another', 'world-2').length === 0
