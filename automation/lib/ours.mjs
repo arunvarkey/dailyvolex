@@ -32,7 +32,7 @@ export const PLAIN = new Set(['A', 'An', 'The', 'In', 'On', 'At', 'Of', 'For', '
   // Words a sentence starts with that are nobody's name.
   'They', 'Their', 'Them', 'He', 'His', 'Him', 'She', 'Her', 'There', 'Here', 'When', 'While', 'But', 'And', 'Also', 'So', 'Yet',
   'Some', 'Many', 'More', 'Most', 'All', 'Both', 'Each', 'Every', 'No', 'Not', 'Now', 'Still', 'Later', 'Earlier', 'Since', 'Until',
-  'If', 'Who', 'What', 'Where', 'Why', 'How', 'Which', 'Officials', 'Authorities', 'Rescuers', 'Residents', 'People']);
+  'If', 'Who', 'What', 'Where', 'Why', 'How', 'Which', 'Whose', 'Could', 'Would', 'Workers', 'Drivers', 'Officials', 'Authorities', 'Rescuers', 'Residents', 'People']);
 
 const MONTHS = new Set(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']);
 
