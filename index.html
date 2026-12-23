@@ -711,6 +711,8 @@ body.in-editor #installHint{display:none!important}
 .dv-sheet-say{margin:0;font-size:.95rem;line-height:1.45;min-height:1.4em}
 .dv-sheet .today-btn{margin:0}
 .dv-sheet .today-btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.today-reels .today-whennote+.today-whennote{margin-top:.55rem}
+.rs-part .rs-list+.today-whennote{margin-top:.6rem}
 .dv-learned{margin:1.4rem 0 .6rem}
 .dv-learned ul{list-style:none;margin:0;padding:0}
 .dv-learned li{padding:.6rem 0;border-top:1px solid var(--ui-border);font-size:.9rem;line-height:1.45}
@@ -718,6 +720,21 @@ body.in-editor #installHint{display:none!important}
 .posted-one{display:flex;align-items:stretch;gap:.3rem}
 .posted-one .posted-row{flex:1;min-width:0}
 .posted-del{flex:0 0 auto;min-width:3.6rem;border:0;background:transparent;color:var(--ui-muted);font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+/* A story's formats, one shown at a time: the Reel, the cards. */
+.tp-tabs{display:flex;gap:.35rem;padding:.25rem;border-radius:12px;background:var(--ui-bg);border:1px solid var(--ui-border)}
+.tp-tabs button{flex:1;min-height:46px;padding:.3rem .4rem;border:0;border-radius:9px;background:transparent;color:var(--ui-muted);font:inherit;font-size:.95rem;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tp-tabs button small{font-size:.72rem;font-weight:500}
+.tp-tabs button[aria-selected="true"]{background:var(--ui-card);color:var(--ui-strong);box-shadow:0 1px 4px rgba(22,19,15,.18)}
+.tp-pane{display:flex;flex-direction:column;gap:.75rem}
+.tp-pane[hidden]{display:none}
+.tp-pane .today-clip{margin:0;padding:0;border:0}
+.today-making{margin:0 0 .7rem;padding:.8rem .9rem;border-radius:12px;background:var(--warn-bg);font-size:.95rem;line-height:1.45}
+.tp-more{border-top:1px solid var(--ui-border);padding-top:.2rem}
+.tp-more>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:.88rem;font-weight:700;color:var(--ui-muted);list-style:none}
+.tp-more>summary::-webkit-details-marker{display:none}
+.tp-more>summary::before{content:'▸';margin-right:.45rem}
+.tp-more[open]>summary::before{content:'▾'}
+.tp-morein{display:flex;flex-direction:column;gap:.75rem}
 /* What is approved and about to go out, and what has gone out today. */
 .today-six{margin:.4rem 0 1.2rem;padding:.8rem;border:1px solid var(--ui-border2);border-radius:14px;background:var(--ui-card)}
 .today-six h3{margin:0 0 .5rem}
@@ -1841,7 +1858,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-23-j'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-23-l'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6294,6 +6311,16 @@ function dvSheet(kind, { edition, id, head, links = null }) {
   el.querySelector('button')?.focus({ preventScroll: true });
 }
 document.addEventListener('click', e => {
+  // The Reel or the cards of a story: what is chosen stays chosen when the list is drawn again.
+  const f = e.target.closest?.('[data-fmt]'), row = f && f.closest('details.today-post');
+  if (row) {
+    (window.__dvFmt = window.__dvFmt || {})[(window.__todayEdition || '') + '|' + row.dataset.id] = f.dataset.fmt;
+    row.querySelectorAll('[data-fmt]').forEach(x => x.setAttribute('aria-selected', String(x === f)));
+    row.querySelectorAll('.tp-pane').forEach(x => { x.hidden = x.dataset.pane !== f.dataset.fmt; if (x.hidden) x.querySelectorAll('video').forEach(v => v.pause()); });
+    return;
+  }
+  const m = e.target.closest?.('.tp-more>summary');
+  if (m) { const at = m.closest('details.today-post'); if (at) (window.__dvMore = window.__dvMore || {})[(window.__todayEdition || '') + '|' + at.dataset.id] = !m.parentElement.open; return; }
   const b = e.target.closest?.('[data-act]'); if (!b) return;
   const box = b.closest('[data-id][data-edition]'), act = b.dataset.act; if (!box) return;
   const { edition, id, head } = box.dataset;
@@ -6820,7 +6847,8 @@ async function loadToday({ quiet = false, saved = false } = {}) {
   const notesOf = st => [
     ...(st.concentration || []),
     ...(st.followsUp ? [`You already posted this story today: “${st.followsUp}”. This would be a second post about it.`] : []),
-    ...((st.framing && Array.isArray(st.framing.notes)) ? st.framing.notes : []),
+    // About a newsroom's headline: once ours is on the card they are about words nobody will see.
+    ...((!st.ownHeadline && st.framing && Array.isArray(st.framing.notes)) ? st.framing.notes : []),
   ];
 
   // "Edit this card" addresses a story by its place in __todayStories, which
@@ -6873,14 +6901,10 @@ async function loadToday({ quiet = false, saved = false } = {}) {
        href="${approveUrl(what + ' now')}">Post the Reel now</a>
       ${dvActs({ edition: data.id, id: post.id, head: headOf(post), now: null })}
       <p class="today-whennote">Goes out the minute you press Create on GitHub.</p>`;
-    const go = wouldGo([post.id]);
-    const when = !go ? ''
-      : go.held ? `Goes out <b>${esc(T.fromNow(go.first.due))}</b>, just after the one before it.`
-      : 'Goes out straight away.';
     return `<a class="today-btn today-approve" data-approve="${esc(post.id)}" target="_blank" rel="noopener"
-       href="${approveUrl(what)}">Post now${post.reel ? ' (with the reel)' : post.isClip ? ' the Reel' : ''}</a>
+       href="${approveUrl(what + ' now')}">Post now${post.reel ? ' (with the reel)' : post.isClip ? ' the Reel' : ''}</a>
       ${dvActs({ edition: data.id, id: post.id, head: headOf(post), now: null, seven: !!post.isClip && !!T && !!T.beforeSeven && T.beforeSeven(), mark: post.id })}
-      ${when ? `<p class="today-whennote">${when}${go.held ? ` ${nowLink('Post it this minute instead')}` : ''}</p>` : ''}`;
+      <p class="today-whennote">Then press the green <b>Create</b> on GitHub. It is out in about five minutes.</p>`;
   };
 
   /* A clip the owner can ask to have made into a Reel: on X, a video as far
@@ -6900,26 +6924,27 @@ async function loadToday({ quiet = false, saved = false } = {}) {
     return Array.isArray(five) && five.length
       ? `<details class="today-better"><summary>${five.length} things better in this video</summary><ul>${li(five)}</ul></details>` : '';
   };
-  const clipHtml = post => (post.clips || []).filter(c => (c.files || []).length).map(c => {
-    const mine = { id: c.id, images: [c.cover || c.files[0]], reel: null, isClip: true, head: c.story || '', timed: !!(c.motion || c.explain) };
-    const doneC = postedHere.get(c.id) || null;
+  /* One Reel of a story, by itself. One not passed yet says what is being done about it and when it can be posted:
+     it was shown with its film and no Post button, and the owner looked for the button (2026-12-23, the Dawood building). */
+  const reelName = c => (c.explain ? '5 Ws' : c.clip ? 'Video from X' : 'Reel');
+  const wrongIn = (c, st) => { const off = new Set((st && st.photoPassed) || []); return ((c.motion || c.explain || {}).pictures || []).some(x => off.has(x.url) || off.has(x.pageUrl)); };
+  const notReady = (c, st) => wrongIn(c, st)
+    ? '<b>This Reel is being made again.</b> A picture in it was wrong. The new one will be here with its Post button, usually within half an hour.'
+    : '<b>This Reel is being checked.</b> Every picture and every word is looked at first. Its Post button comes when it passes, usually within half an hour.';
+  const clipOne = (post, c) => {
+    const mine = { id: c.id, images: [c.cover || c.files[0]], reel: null, isClip: true, head: c.story || '', timed: !!(c.motion || c.explain) }, st = (post.stories || [])[0];
+    const doneC = postedHere.get(c.id) || null, waits = (c.motion || c.explain) && !c.checked && !doneC && !sentAt(mine) && !heldAt(mine);
+    const m = c.motion || c.explain, n = m ? (m.pictures || []).length : 0;
     return `<div class="today-reel today-clip" data-clip="${esc(c.id)}">
-        <p class="tp-changehead">${c.explain ? 'The 5 Ws — the story in five questions, on paper, AI voice' : c.motion ? (c.motion.voice ? 'Moving Reel — AI voice, music and captions' : 'Moving Reel — music and captions') : 'Reel from the clip going round'}</p>
-        <video src="${esc(c.files[0])}${vOf(c)}" controls playsinline preload="none"
+        ${waits ? `<p class="today-making">${notReady(c, st)}</p>${dvActs({ edition: data.id, id: c.id, head: c.story || '', now: null, schedule: false })}`
+          : `<video src="${esc(c.files[0])}${vOf(c)}" controls playsinline preload="none"
                poster="${esc(c.small || c.cover || '')}${vOf(c)}"></video>
-        <p class="today-reelnote">${c.seconds ? esc(String(c.seconds)) + 's' : 'A Reel'}${
-          c.clip && c.clip.by ? ` · video by @${esc(c.clip.by)}` : ''}${
-          c.explain ? ` · WHO, WHAT, WHEN &amp; WHERE, WHY and NOW, read by an AI voice (Instagram shows its AI label) · ${(c.explain.pictures || []).length ? `${c.explain.pictures.length} picture${c.explain.pictures.length > 1 ? 's' : ''} of the story` : 'drawn on paper'} · our news sound under the voice`
-          : c.motion ? (c.motion.voice
-            ? ` · read by an AI voice (Instagram shows its AI label) · ${(c.motion.pictures || []).length || 1} picture${(c.motion.pictures || []).length > 1 ? 's' : ''} of the story · our news sound under the voice`
-            : ' · the story’s own picture, its figure, its line as captions, our music') : ''}. Watch it with the sound on before you approve.
-          It is a post of its own: approving the cards does not post it.</p>
-        ${betterHtml((c.motion || c.explain || {}).better, c.against)}
-        ${(c.motion || c.explain) && !c.checked && !doneC && !sentAt(mine) && !heldAt(mine)
-          ? '<p class="today-whennote">Being checked frame by frame — it can be posted once that is done.</p>' + dvActs({ edition: data.id, id: c.id, head: c.story || '', now: null, schedule: false })
-          : actionHtml(mine, doneC, doneC ? 0 : sentAt(mine))}
+        <p class="today-reelnote">${reelName(c)}${c.seconds ? ` · ${esc(String(c.seconds))}s` : ''}${c.clip && c.clip.by ? ` · video by @${esc(c.clip.by)}` : ''}${
+          n ? ` · ${n} picture${n > 1 ? 's' : ''}` : ''}${m && m.voice ? ' · AI voice, and Instagram says so' : ''}. Listen to it with the sound on.</p>
+        ${actionHtml(mine, doneC, doneC ? 0 : sentAt(mine))}
+        ${betterHtml((m || {}).better, c.against)}`}
       </div>`;
-  }).join('');
+  };
   // Which clip a Reel was made from: a post on X by its number.
   const clipNumber = u => (/\/status(?:es)?\/(\d{6,25})/.exec(String(u || '')) || [])[1] || String(u || '');
   const MOST_REELS = 2;
@@ -7044,7 +7069,15 @@ async function loadToday({ quiet = false, saved = false } = {}) {
     const reelState = (post.clips || []).filter(c => (c.files || []).length).map(c => {
       const h = heldAt({ id: c.id }), what = c.explain ? '5 Ws' : 'Reel';
       return postedHere.get(c.id) ? `<i class="tp-state ok">${what} posted</i>` : h ? `<i class="tp-state wait">${what} ${lapsed(h) ? 'did not go out' : esc(whenShort(h.due))}</i>`
-        : c.checked || c.clip ? `<i class="tp-state new">${what} ready</i>` : ''; }).join('');
+        : c.checked || c.clip ? `<i class="tp-state new">${what} ready</i>` : `<i class="tp-state">${what} being ${wrongIn(c, st0) ? 'made again' : 'checked'}</i>`; }).join('');
+    /* What this story can go out as: each with its own page and its own three buttons, one shown at a time. */
+    const films = (post.clips || []).filter(c => (c.files || []).length), usable = c => c.checked || c.clip || heldAt({ id: c.id }) || postedHere.get(c.id);
+    const coming = !films.length && (st0.told || []).length && !done && Date.now() - Date.parse(data.toppedAt || data.builtAt || 0) < 4 * 3600000;
+    const formats = [...films.map(c => ({ id: c.id, say: reelName(c), note: usable(c) ? (c.seconds ? `${c.seconds}s` : '') : 'not ready yet', html: () => clipOne(post, c) })),
+      ...(coming ? [{ id: post.id + '-soon', say: 'Reel', note: 'being made', html: () => '<p class="today-making"><b>Its Reel is being made.</b> It will be here with its Post button, usually within an hour.</p>' }] : []),
+      { id: 'cards', say: 'Cards', note: String(slides.length), html: null }];
+    const chosen = (window.__dvFmt || {})[data.id + '|' + post.id], best = films.find(c => usable(c) && !postedHere.get(c.id));
+    const shown = formats.some(f => f.id === chosen) ? chosen : best ? best.id : 'cards';
     const edit = stories.length ? `<button type="button" class="today-btn ghost today-use"
         data-story="${storyIndex.get(stories[0])}">Edit this card</button>` : '';
 
@@ -7068,6 +7101,13 @@ async function loadToday({ quiet = false, saved = false } = {}) {
           aria-pressed="${picked.has(post.id) ? 'true' : 'false'}" aria-label="Select this post"></button>`}
       </summary>
       <div class="tp-body">
+        ${unread ? `<div class="today-warn today-unread"><b>Not read yet.</b> This story came in${
+          st0.addedAt ? ' at ' + esc(here(st0.addedAt)) : ''} and has not been checked for mistakes. Better to wait
+          before approving it — the mark goes once it has been read.</div>` : ''}
+        ${formats.length > 1 ? `<div class="tp-tabs" role="tablist" aria-label="Post it as">${formats.map(f => `<button type="button" role="tab" data-fmt="${esc(f.id)}"
+            aria-selected="${f.id === shown}">${esc(f.say)}${f.note ? `<small>${esc(f.note)}</small>` : ''}</button>`).join('')}</div>
+        ${formats.filter(f => f.html).map(f => `<div class="tp-pane" data-pane="${esc(f.id)}"${f.id === shown ? '' : ' hidden'}>${f.html()}</div>`).join('')}` : ''}
+        <div class="tp-pane" data-pane="cards"${shown === 'cards' ? '' : ' hidden'}>
         ${slides.length ? `<div class="today-slides">${slides.map((p,i)=>
           `<img src="${esc(p)}${vOf(post)}" alt="${esc(label)} slide ${i+1}" loading="lazy">`).join('')}</div>` : ''}
         ${post.reel ? `<div class="today-reel">
@@ -7077,12 +7117,10 @@ async function loadToday({ quiet = false, saved = false } = {}) {
             Watch it before you approve — it is the only thing here you cannot
             check by looking at a still.</p>
         </div>` : ''}
-        ${unread ? `<div class="today-warn today-unread"><b>Not read yet.</b> This story came in${
-          st0.addedAt ? ' at ' + esc(here(st0.addedAt)) : ''} and has not been checked for mistakes. Better to wait
-          before approving it — the mark goes once it has been read.</div>` : ''}
         ${done || held ? '' : notes.map(w => `<div class="today-warn">${esc(w)}</div>`).join('')}
         ${actionHtml(post, done, sent)}
-        ${clipHtml(post)}
+        </div>
+        <details class="tp-more"${(window.__dvMore || {})[data.id + '|' + post.id] ? ' open' : ''}><summary>More: change it, save it, where it came from</summary><div class="tp-morein">
         ${storyHtml}
         ${cap ? `<details class="tp-cap"><summary>Caption</summary>
           <div class="today-cap" data-cap="${pi}"></div></details>` : ''}
@@ -7120,6 +7158,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
             press the green <b>Create</b> button there. It is read before the next news is made, and what was done
             about it shows here. Nothing is posted or changed by it.</p>
         </div>`}
+        </div></details>
       </div>
     </details>`;
   };
@@ -7332,7 +7371,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
     ${reelsReadyHtml}
     ${sixHtml}
     ${breakingHtml ? `<h3 class="today-desk">Breaking<span>its cards</span></h3>${breakingHtml}` : ''}
-    <h3 class="today-part">Every story, as cards</h3>
+    <h3 class="today-part">Every story</h3>
     <p class="today-sub">${esc(counts)}${waiting.length > 1
       ? '. Tap the circle to pick several, or open one to look first.' : ''}</p>
     <p class="today-key" aria-label="What the colours mean"><span><i></i>Not posted</span><span><i
@@ -7993,7 +8032,10 @@ async function loadReels() {
     return `
       <section class="rs-part" id="rsReady"><h3 class="today-part">Ready to post<span>${shelf.ready.filter(x => x.kind !== 'clip').length || 'none'}</span></h3>
         ${shelf.ready.filter(x => x.kind !== 'clip').map(readyCard).join('') || `<p class="today-whennote">${shelf.waiting.length ? 'You have approved every one that is made. More are on the way.' : 'New ones are being made.'}</p>`}
-        ${shelf.checking.length ? `<p class="today-whennote">${shelf.checking.length} more ${shelf.checking.length === 1 ? 'is' : 'are'} made and being checked before you see ${shelf.checking.length === 1 ? 'it' : 'them'}.</p>` : ''}</section>
+</section>
+      ${shelf.checking.length ? `<section class="rs-part" id="rsChecking"><h3 class="today-part">Not ready yet<span>${shelf.checking.length}</span></h3>
+        <ul class="rs-list">${shelf.checking.map(x => line(x, x.again ? 'Being made again: a picture in it was wrong' : 'Being checked, picture by picture', '')).join('')}</ul>
+        <p class="today-whennote">Each comes up under Ready to post when it passes, usually within half an hour.</p></section>` : ''}
       <section class="rs-part" id="rsWaiting"><h3 class="today-part">Approved, about to go out<span>${shelf.waiting.length || 'none'}</span></h3>
         ${shelf.waiting.length ? `<ul class="rs-list">${shelf.waiting.map(x => line(x, x.late ? '<b class="is-late">Did not go out</b>' : `Goes out <b>${esc(whenSay(x.due))}</b>`,
           dvActs({ edition: x.edition, id: x.id, head: x.head, row: true }))).join('')}</ul>` : ''}</section>

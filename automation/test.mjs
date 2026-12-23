@@ -11644,6 +11644,17 @@ ok('and the word above the headline follows the desk',
   ok('and a Reel carried takes its voice with it, so that a new picture is five minutes and not twenty', /moving-voice\.json/.test(readFileSync(join(TEST_ROOT, 'automation/carry-reels.mjs'), 'utf8')));
 }
 
+/* "You already posted this story today", said of a Mumbai court and an Assam tribunal: thirteen of twenty were wrong (2026-12-23). */
+{
+  const { sameWarned } = await import('./lib/select.mjs');
+  ok('the owner is told a story was posted already only when it was',
+    sameWarned(['India bars foreigners, OCI cardholders from protesting against government'], 'Foreigners and OCI holders can no longer join protests against the state')
+    && sameWarned(["Driver's Negligence: Delhi Transport Minister Rules Out Brake Failure in DTC Bus Crash"], '‘The bus just wouldn’t stop’: Eyewitnesses recount horror as DTC bus ploughs into vehicles, pedestrians in Delhi')
+    && !sameWarned(["High Court dismisses plea against demolition of Dawood's former residence in Mumbai"], 'High Court says an Assam tribunal made up evidence against a woman')
+    && !sameWarned(['LPG tanker with 5 Indian seafarers hit by projectile in Strait of Hormuz'], 'Several Indians among 12 killed, 31 injured in Sharjah road accident')
+    && !sameWarned(['Rs 76 Lakh, 3 Kg Gold: Death Of Elderly UP Woman Leads Cops To Secret Treasure'], 'More than 30 gold miners killed by collapse in eastern Sudan'));
+}
+
 /* Two of eight pictures in the gallium Reel had been made by a computer, one saying so inside its own address (2026-12-23). */
 {
   const { madeUp } = await import('./motion.mjs');

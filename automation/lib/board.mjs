@@ -86,12 +86,15 @@ export function reelsOf({ editions = [], ledger = [], waiting = [], now = Date.n
     const item = { key, edition: e.id, id: p.id, of: p.of || '', group: e.kind === 'breaking' ? 'breaking' : s.id, section: s.id, breaking: e.kind === 'breaking', own: !!e.own,
       kind: p.explain ? 'five' : p.clip ? 'clip' : 'reel', head: (p.explain ? st?.fivew?.hook : st?.coverLine) || p.story || '', story: p.story || '',
       kicker: st?.category || s.label || '', file: p.files[0], cover: p.small || p.cover || '', v: p.drawn || e.revisedAt || e.builtAt || '', seconds: p.seconds || null,
+      // A picture in it was passed over since: it is on its way to being made again.
+      again: ((p.motion || p.explain || {}).pictures || []).some(x => (st?.photoPassed || []).some(u => u && (u === x.url || u === x.pageUrl))),
       made: p.motion?.made || p.explain?.made || p.clip?.made || p.drawn || e.builtAt || '' };
     known.set(key, item);
     if (out.has(key) || due.has(key) || !st && !e.own || st?.withdrawn) continue;
     if (ms(now) - ms(e.builtAt || 0) > READY_HOURS * 3600000) continue;
     if (p.motion && [st?.link, st?.original, st?.display, st?.headline].some(x => x && told.has(/^http/.test(x) ? x : clean(x).toLowerCase()))) continue;
-    (p.checked || e.own || p.clip ? ready : checking).push(item);
+    // One of yesterday's never passed is not "being checked": nobody will.
+    if (p.checked || e.own || p.clip) ready.push(item); else if (ms(now) - ms(e.toppedAt || e.builtAt || 0) < 14 * 3600000) checking.push(item);
   }
   const rank = x => (x.breaking ? 0 : 1);
   ready.sort((a, b) => rank(a) - rank(b) || ms(b.made || 0) - ms(a.made || 0));

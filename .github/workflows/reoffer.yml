@@ -41,6 +41,8 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+          # The history without the films in it: five gigabytes, two minutes, for a list of commits.
+          filter: blob:none
 
       - uses: actions/setup-node@v4
         with:

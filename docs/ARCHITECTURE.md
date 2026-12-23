@@ -3508,6 +3508,22 @@ is built, tested when it is, and written up here when it lands.
     bigger picture with the question, or what happened, under it. A Reel looked
     at and passed is not made again for a new form alone.
 
+117. **One story, one card, its Reel and its cards side by side (2026-12-23).**
+    The owner: "the dawood family i have 2 options reel and normal post but
+    cannot post reel because there is no post button we need to make the whole
+    app better". The Reel was there, with its film, and under it one grey line
+    saying it was being checked: its courtroom had been made by a computer. A
+    story's card now has a tab for each thing it can go out as, one shown at a
+    time, each with its own Post now, Schedule and Delete; a Reel that cannot
+    be posted yet shows no film, says why (being checked, or being made again
+    because a picture was wrong) and when, and the cards are shown first. All
+    else about a story is folded under one line, "More". The Reels page lists
+    what is not ready by name. *Post now* is `now`: with five minutes between
+    posts it had come to mean a quarter of an hour. Two warnings went that were
+    not true: "You already posted this story today", wrong thirteen times in
+    the last twenty (`sameWarned`), and what other newsrooms' headlines claim,
+    once ours is the one on the card.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

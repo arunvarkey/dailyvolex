@@ -1346,6 +1346,11 @@ export function toldAlready(title, history) {
   });
 }
 
+/* Enough alike for the app to tell the owner "You already posted this story": two of the story's own words, not
+   places and bodies every other headline has. Pure. */
+const EVERYWHERE = /^(?:india|indian|indians|delhi|bengal|mumbai|court|high|supreme|parliament|minister|government|govt|police|killed|dead|death|people|family|families|jobs|bill|case|china|chinese|pakistan|russia|russian|america|american|israel|israeli|iran|iranian|gaza|centre|state|assembly|protest|fire|gold|first|says|after|over|year|years|report)s?$/i;
+export const sameWarned = (titles, posted) => (titles || []).some(t => sharedWords(t, posted).filter(w => !EVERYWHERE.test(w)).length >= 2);
+
 /* Crypto, India markets and world markets are three topics but one beat: to
    anyone scrolling, a post made of all three is a finance post. Capping by
    topic alone let that happen — INDIA MARKETS, INDIA MARKETS, CRYPTO NEWS —

@@ -376,10 +376,10 @@ try {
   if (!clipPost) console.log('SKIP  no Reel in the sample edition — automation/test-clip.mjs makes one');
   else {
     const row = `document.querySelector('#todayBody details.today-post[data-id="${footagePost.id}"]')`;
-    ok('the Reel is shown under the cards it was made from, to be watched',
+    ok('the Reel is shown with the cards it was made from, to be watched',
       await js(`(() => { const c = ${row}.querySelector('.today-clip[data-clip="${clipPost.id}"]'); const vid = c && c.querySelector('video');
         return !!vid && vid.getAttribute('src').startsWith('${clipPost.files[0]}') && vid.controls && !vid.autoplay
-          && /Reel from the clip going round/.test(c.textContent) && /video by @${clipPost.clip.by}/.test(c.textContent); })()`));
+          && /Video from X/.test(c.textContent) && /video by @${clipPost.clip.by}/.test(c.textContent); })()`));
     ok('it is approved by its own name, and the cards by theirs',
       await js(`(() => { const row = ${row};
         const reel = row.querySelector('.today-clip a.today-approve');
@@ -387,7 +387,7 @@ try {
         // A Reel goes out the minute it is approved (2026-12-16): its button says so.
         return !!reel && !!cards && /Post the Reel now/.test(reel.textContent)
           && new URL(reel.href).searchParams.get('title') === '/approve ${clipPost.id} now'
-          && new URL(cards.href).searchParams.get('title') === '/approve ${footagePost.id}'
+          && new URL(cards.href).searchParams.get('title') === '/approve ${footagePost.id} now'
           && reel.dataset.approve === '${clipPost.id}'; })()`));
     /* 2026-12-15: two clips of one story can be two Reels. The clip a Reel
        was made from offers to make that one again; another clip, a second. */
@@ -431,7 +431,7 @@ try {
       return has ? (!!pic && !!none && new URL(none.href).searchParams.get('title') === '/nopicture ' + row.dataset.id)
                  : (!pic && !none); })`));
   ok('the approve button comes straight after the cards and what to check',
-    await js(`(() => { const b = ${rows}[0].querySelector('.tp-body');
+    await js(`(() => { const b = ${rows}[0].querySelector('.tp-pane[data-pane="cards"]');
       const kids = [...b.children].map(c => c.className);
       const at = kids.findIndex(c => /today-approve/.test(c));
       return at > 0 && kids.slice(0, at).every(c => /today-slides|today-warn|today-reel/.test(c)); })()`));
@@ -511,10 +511,9 @@ try {
         && !d.querySelector('a.today-btn.today-approve'); })()`),
     'a lined-up story had no button to send it — only three words at the end of a line');
   await js(`${heldRow}.open = false; 0`);
-  ok('the button says when the post would go out, before it is pressed',
-    await js(`(() => { const d = ${rows}[0]; const n = d.querySelector('.today-whennote');
-      return !!n && (/Goes out (Today|Tomorrow|[A-Z])/.test(n.textContent) || /straight away/.test(n.textContent)); })()`),
-    'the timing rules are the same file the publisher uses, loaded by the page');
+  ok('Post now is now, whatever else is lined up, and it says what to press next and how long it takes',
+    await js(`(() => { const d = ${rows}[0], a = d.querySelector('.tp-pane[data-pane="cards"] a.today-approve'), n = d.querySelector('.tp-pane[data-pane="cards"] .today-whennote');
+      return !!a && a.textContent.trim().startsWith('Post now') && / now$/.test(new URL(a.href).searchParams.get('title')) && !!n && /Create/.test(n.textContent) && /about five minutes/.test(n.textContent); })()`));
   /* "My screen has not refreshed and I cannot refresh." The way to refresh
      was a button under the last story. It is at the top now, with when this
      edition was made and when the next one is. */
@@ -538,13 +537,6 @@ try {
         return !!c && !!c.querySelector('video') && decodeURIComponent(a.href).includes('/approve india-1-moving now') && decodeURIComponent(a.href).includes('edition: ${BR_ID}')
           && !!document.getElementById('rsWaiting') && !!document.getElementById('rsPosted') && !/none yet/.test(document.getElementById('reelsBody').textContent); })()`);
       await js(`window.dvShowPanel('today'); 0`); return r; })());
-  ok('where it would wait, there is a way to post it this minute',
-    await js(`(() => { const n = ${rows}[0].querySelector('.today-whennote');
-      if (!n) return false;
-      if (/straight away/.test(n.textContent)) return true;       // a good time in India right now
-      const a = n.querySelector('a[data-approve]');
-      return !!a && decodeURIComponent(a.href).includes('title=/approve ${offered[0].id} now'); })()`));
-
   /* ── Posting several with one trip to GitHub ─────────────────── */
   ok('nothing is offered for posting until something is ticked',
     await js(`document.getElementById('pickBar').hidden === true`));
@@ -655,6 +647,16 @@ try {
   ok('what is approved is listed with its time and a way to delete it, and no day is planned and no place kept',
     await js(`(() => { const s = document.querySelector('#todayBody .today-six'); return !!s && s.querySelectorAll('ol li').length > 0 && [...s.querySelectorAll('ol li')].every(l => !!l.querySelector('[data-act="delete"]'))
       && !/Free|Suggested|a day/.test(s.textContent) && /as soon as you approve it/.test(s.textContent); })()`), await js(`document.querySelector('#todayBody .today-six')?.innerText`));
+  /* "i have 2 options reel and normal post but cannot post reel because there is no post button" (the owner, 2026-12-23). */
+  const twoOf = id => js(`(() => { const d = ${rows}.find(d => d.dataset.id === ${JSON.stringify('ID')}); d.open = true; const tabs = [...d.querySelectorAll('.tp-tabs [data-fmt]')], pane = k => d.querySelector('.tp-pane[data-pane="' + k + '"]');
+    const first = tabs.find(t => t.getAttribute('aria-selected') === 'true').dataset.fmt; tabs[0].click(); const reel = pane(tabs[0].dataset.fmt);
+    const out = { tabs: tabs.map(t => t.firstChild.textContent), first, reelShown: !reel.hidden, cardsHidden: pane('cards').hidden, film: !!reel.querySelector('video'), post: !!reel.querySelector('a.today-approve'), says: reel.innerText, more: !!d.querySelector('.tp-more') && !d.querySelector('.tp-more').open };
+    tabs[tabs.length - 1].click(); out.back = reel.hidden && !pane('cards').hidden && !!pane('cards').querySelector('a.today-approve'); d.open = false; return out; })()`.replace('"ID"', JSON.stringify(id)));
+  const okReel = await twoOf(free[0]), notYet = await twoOf(free[2]);
+  ok('a story with a Reel has its Reel and its cards side by side, each with its own Post now, one shown at a time; the Reel first when it can be posted',
+    okReel.tabs.join() === 'Reel,Cards' && okReel.first === free[0] + '-moving' && okReel.reelShown && okReel.cardsHidden && okReel.film && okReel.post && okReel.back && okReel.more, JSON.stringify(okReel));
+  ok('a Reel that cannot be posted yet says why and when, and shows the cards first: never a film with no button and no word',
+    notYet.first === 'cards' && !notYet.film && !notYet.post && /being (?:checked|made again)/.test(notYet.says) && /half an hour/.test(notYet.says) && notYet.back, JSON.stringify(notYet));
   /* Post now, Schedule, Delete, the last with a reason (the owner, 2026-12-23). */
   const actsOf = `[...document.querySelectorAll('#todayBody .today-reelcard')].find(c => c.dataset.reel.endsWith('|${free[0]}-moving'))`;
   const sheet = () => js(`(() => { const s = document.querySelector('.dv-sheet'), a = s && s.querySelector('.dv-go'); return s && { off: a.getAttribute('aria-disabled') === 'true', title: a.href.includes('?') ? new URL(a.href).searchParams.get('title') : null, body: a.href.includes('?') ? new URL(a.href).searchParams.get('body') : '', says: s.innerText }; })()`);

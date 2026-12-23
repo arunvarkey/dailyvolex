@@ -36,7 +36,7 @@ import { makeHeadline, categoryFor, sourceLine } from './lib/headline.mjs';
 import { readJson, writeJson, loadHistory, recordPosted } from './lib/store.mjs';
 import { create, save, load, idFor, dirFor, slotFor, regularId, due, idsIn, topUp, SLOT_NAMES } from './lib/edition.mjs';
 import { passedOn } from './lib/share.mjs';
-import { documentFrequency, sharesSubject, oneStoryToldTwice, isRepeat, keyWords, promisesAnAnswer, aboutWhatMayHappen } from './lib/select.mjs';
+import { documentFrequency, sharesSubject, oneStoryToldTwice, isRepeat, keyWords, promisesAnAnswer, aboutWhatMayHappen, sameWarned } from './lib/select.mjs';
 import { whoToRead, secondCardFor, nothingUnder } from './lib/secondcard.mjs';
 import { readStories, readingReport, pagesFromFixtures, clipsOfTheOthers } from './lib/reading.mjs';
 import { finder } from './lib/roundabout.mjs';
@@ -561,9 +561,12 @@ async function main() {
      on record…: UK Met Office" — shares the story. */
   const followsUp = (title, titles = []) => {
     const all = [...new Set([title, ...titles].filter(Boolean))];
+    /* …and at least two of the story's own words in common with one of them, whichever test it passes. The app said
+       "You already posted this story today" of a Mumbai court and an Assam tribunal, a tanker and a road accident:
+       thirteen of the last twenty such warnings were of two different stories (2026-12-23). */
     const hit = postedToday.find(r =>
-      isRepeat(title, [r], 0.45) || sharesSubject(title, r.title, dfToday)
-      || oneStoryToldTwice(all, [r.title], dfToday));
+      (isRepeat(title, [r], 0.45) || sharesSubject(title, r.title, dfToday)
+      || oneStoryToldTwice(all, [r.title], dfToday)) && sameWarned(all, r.title));
     return hit ? hit.title : null;
   };
 
