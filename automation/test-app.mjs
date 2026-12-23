@@ -472,6 +472,26 @@ try {
         && ${rows}.filter(d => d.querySelector('.tp-said')).length === 1; })()`),
     await js(`${saidRow}.querySelector('.tp-feedback')?.textContent.replace(/\\s+/g, ' ').slice(0, 300)`));
 
+  /* Every button that asks GitHub for something, on both pages, put through the code that reads it. On 2026-12-23
+     ("make sure every function is working properly") three of 247 would have been refused: "Make a Reel of it" on
+     posts approved already. */
+  {
+    const { plan } = await import('./lib/plan.mjs'), { asked, whyNot } = await import('./lib/revise.mjs'), { said } = await import('./lib/feedback.mjs');
+    await js(`loadReels()`, true); await js(`loadToday()`, true); await wait(300);
+    const links = JSON.parse(await js(`JSON.stringify([...new Set([...document.querySelectorAll('#todayBody a[href*="/issues/new"], #reelsBody a[href*="/issues/new"]')].map(a => a.href))])`));
+    const eds = {}, held = JSON.parse(readFileSync(HELD_FILE, 'utf8')).held, posted = JSON.parse(readFileSync(LEDGER_FILE, 'utf8')).posted, bad = [];
+    for (const href of links) {
+      const q = new URL(href).searchParams, t = q.get('title'), id = (/edition: (\S+)/.exec(q.get('body') || '') || [])[1];
+      if (/^\/(no)?comment /.test(t)) continue;
+      const e = eds[id] ||= JSON.parse(readFileSync(join(ROOT, 'data/editions', id, 'edition.json'), 'utf8'));
+      if (t.startsWith('/approve')) { const p = plan(e, t, { fromOffer: false, current: e }), want = t.replace(/^\/approve /, '').replace(/ (now|evening)$/, '');
+        if (p.error || p.posts.filter(x => x.kind !== 'reel').map(x => x.id).join(' ') !== want.replace(/ reel$/, '')) bad.push(t + ': ' + (p.error || 'another post')); }
+      else if (t.startsWith('/feedback')) { if (!said(t).post) bad.push(t); }
+      else if (!t.startsWith('/reel')) { const a = asked(t), no = a.error || (/-(moving|5w|clip.*)$/.test(a.post) ? '' : whyNot(e, a.post, { held, posted })); if (no) bad.push(t + ': ' + no); }
+    }
+    ok('every button that asks for something asks for what the machine understands, about a post it would not refuse', links.length > 20 && !bad.length, `${links.length} asked, refused: ${bad.join(' | ')}`);
+  }
+
   /* ── When it goes out ───────────────────────────────────────── */
   const heldRow = `${rows}.find(d => d.dataset.id === ${JSON.stringify(heldPost.id)})`;
   ok('the page has loaded the publisher’s own timing rules',

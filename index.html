@@ -660,6 +660,13 @@ canvas#cv{display:block;image-rendering:crisp-edges;position:relative;z-index:1}
 .today-reels .today-allreels{display:block;text-align:center;margin:.2rem 0 .3rem}
 .today-group{margin:.5rem 0 .3rem;font-size:.86rem;font-weight:700;color:var(--ui-strong)}
 .today-group span{margin-left:.4rem;font-weight:500;color:var(--ui-muted)}
+/* The invitation to install lay over the editor's own buttons. */
+body.in-editor #installHint{display:none!important}
+/* A finger needs 40 points: the links inside a sentence get it above and below. */
+@media (pointer:coarse){
+  .tp-chip{min-height:40px;display:inline-flex;align-items:center;padding-left:.8rem;padding-right:.8rem}
+  .today-sent a,.today-whennote a,.today-done a,.today-footage a.today-clipask{display:inline-block;padding:.7rem .1rem;margin:-.55rem 0}
+}
 /* A part of the page, and the Reels page's rows. */
 .today-part{margin:1.5rem 0 .55rem;font-family:var(--font-head);font-size:1.3rem;font-weight:600;line-height:1.2;color:var(--ui-strong)}
 .today-part span{margin-left:.5rem;font-family:var(--font);font-size:.82rem;font-weight:500;color:var(--ui-muted)}
@@ -1822,7 +1829,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-23-b'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-23-c'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6811,6 +6818,8 @@ async function loadToday({ quiet = false, saved = false } = {}) {
   /* The button on a clip: the Reel of that clip made again, another Reel
      beside the one there is, or none when the story has its most. */
   const clipAsk = (post, f) => {
+    // Approved or out: it goes as it is, and the request would be refused.
+    if (heldAt(post) || wentOut(post) || sentAt(post)) return '';
     const made = (post.clips || []).find(c => c.clip && clipNumber(c.clip.url) === clipNumber(f.url));
     if (made) return 'Make that Reel again';
     const n = (post.clips || []).length;
@@ -6907,7 +6916,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
             `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(footageWords(f))}</a>${
               canClip(f) && post.id && post.kind !== 'correction' && clipAsk(post, f) ? ` <a class="today-clipask" data-change="clip" target="_blank" rel="noopener"
                 href="${changeUrl('clip', post.id + ' ' + (fi + 1))}">${clipAsk(post, f)}</a>` : ''}`).join(' · ')}</p>
-          ${st.footage.some(canClip) && post.id && post.kind !== 'correction' ? `<p class="today-whennote"><b>Make a Reel</b> opens GitHub with the request
+          ${st.footage.some(f => canClip(f) && clipAsk(post, f)) && post.id && post.kind !== 'correction' ? `<p class="today-whennote"><b>Make a Reel</b> opens GitHub with the request
             filled in — press the green <b>Create</b> button there. The Reel is made in about three minutes and nothing is
             posted; come back and refresh to watch it.</p>` : ''}` : ''}
         ${told}
@@ -8441,6 +8450,9 @@ async function markSpecialsTab() {
     if (place==='posted' && typeof loadPosted==='function') loadPosted();
     if (place==='specials' && typeof loadSpecials==='function') loadSpecials();
     if (place==='reels' && typeof loadReels==='function') loadReels();
+    // What was offered to be saved belongs to the page it was asked on: left open, it lay over the next one's buttons.
+    if (panel !== 'export') document.getElementById('fileOffer')?.remove();
+    if (place!=='today') document.querySelectorAll('#todayBody video').forEach(x => { try { x.pause(); } catch (e) {} });
     if (place!=='reels') document.querySelectorAll('#reelsBody video').forEach(x => { try { x.pause(); } catch (e) {} });
     // Leaving a video playing behind another page is a sound with no picture.
     if (place!=='specials') document.querySelectorAll('#specialsBody video').forEach(x => { try { x.pause(); } catch (e) {} });
