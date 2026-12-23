@@ -3420,6 +3420,22 @@ is built, tested when it is, and written up here when it lands.
     story's facts, on the canvas as the words are said (scene-draw.js, held by
     lib/scenes.mjs, set by scenes.mjs): years, a figure, people, bars, a map.
 
+112. **A Reel over the owner's own film (2026-12-23).** "Make a reel with this
+    news this is lucknow", with 71 seconds of a crowd at night. What a film
+    shows is found out first: matched to the reports (place, day, who), and
+    listened to in its own language — whisper-turbo for sherpa-onnx, in 12
+    second pieces, as chanting makes it repeat itself. Then
+    `automation/from-video.mjs` makes it a story like any other, in a list of
+    its own (`story.ownClips`): its moments open the Reel and run through it
+    between the news's photographs, each shown once. "check everywhere for
+    more information": the film said the lights were cut and the toilets
+    locked, and the English reports did not; the Hindi ones did. So an Indian
+    story is looked up in Hindi too, before it is told. "the news should
+    favour the protesters": such a story is told from where they stand, what
+    they went through first and what they ask for last — and what they say
+    happened is still said as theirs, with the other side's answer, or that
+    none has been reported.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

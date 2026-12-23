@@ -11551,5 +11551,22 @@ ok('and the word above the headline follows the desk',
     && /\$\{esc\(p\)\}\$\{vOf\(post\)\}/.test(page));
 }
 
+/* A Reel told over the owner's own film (automation/from-video.mjs; the owner, 2026-12-23: "Make a reel with this news"). */
+{
+  const MO = await import('./lib/motion.mjs');
+  const t = ['Why is this crowd in Lucknow lit only by phones?', 'They trained as teachers but have no job, and they say the lights were switched off and the toilets locked to make them leave.',
+    'What they want is for the state to advertise nearly 61,000 empty posts in its government primary schools, most of them in villages.', 'On Tuesday they marched towards the state assembly, but police stopped them, and buses took them back.'];
+  const st = { hook: t[0], told: t.slice(1), ours: 'x', headline: 'x' }, parts = t.map(text => ({ text, seconds: MO.syllables(text) / MO.HIT_SPEED }));
+  const cuts = n => MO.voicedTimeline(st, { parts, close: 1.2, pictures: Array.from({ length: n }, () => ({ once: true })) }).cuts;
+  const many = cuts(9).map(c => c.pic), few = cuts(3).map(c => c.pic);
+  ok('a Reel over the owner\'s own film opens on it and shows no moment of it twice while one is left', many[0] === 0 && new Set(many).size === many.length, JSON.stringify(many));
+  ok('and with too few moments for its length it goes back to them, never to nothing', few.every(p => p >= 0 && p < 3) && few.length > 3, JSON.stringify(few));
+  const page = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), src = readFileSync(join(TEST_ROOT, 'automation/from-video.mjs'), 'utf8');
+  ok('its film runs at the speed it was cut at, opens however dark the night, and is not marked as somebody else\'s video',
+    /S\.clips\[pic\] \|\| \{\}\)\.fps \|\| 30/.test(page) && /S\.clips \|\| \[\]\)\[0\]\?\.own\) return 0/.test(page) && /!S\.clips\[top\.pic\]\.own/.test(page));
+  ok('what a film shows is said by two newsrooms or not at all, and held to every rule a story read from a newsroom is',
+    /outlets\.length < 2/.test(src) && ['whyNotHeadline', 'whyNotOurs', 'whyNotTold', 'whyNotWhole', 'whyNotOpening', 'whyNotCover', 'whyNotLooked', 'whyNotScenes'].every(w => src.includes(`...${w}(`) || src.includes(`${w}(f.say`) || src.includes(`${w}(s.scenes`)));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

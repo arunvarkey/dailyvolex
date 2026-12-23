@@ -105,6 +105,15 @@ sentence that begins with a word the last one ended on.
   caption that says only "centre": drop it. A face is never how we tell who it is.
 - Bad: `motion.mjs --drop --edition E --post P --picture N`, highest first.
 
+**The owner sends a video of a news event.** Find out what it shows (place, day,
+who; two newsrooms; search in Hindi too when it is India), listen to what is
+said in it, then `node automation/from-video.mjs --file <video> --story
+<story.json> --shots "10-16,17-21,…"` (`--try` first). Look at frames of it for
+the best moments: steady, bright enough, nothing across the picture. Commit and
+push `data/`; the builder makes the Reel. A protest is told from where the
+protesters stand; what they say happened stays "they say", with the police's or
+the government's answer, or that none is reported.
+
 ## 6. The one check
 
 Once in a session: `automation/ear-setup.sh` (a minute, free). Then:
