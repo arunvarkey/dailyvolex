@@ -47,7 +47,7 @@ export function missing(rows = [], up = {}) {
   return out;
 }
 
-/* What is on the account and not in our record: posted by hand, or published by Instagram as it answered with an error
+/* What is on the account and not in our record: put there by hand, or by Instagram as it answered with an error
    (the Chinese soldier's Reel, 2026-12-23: "an unexpected error … retry later", at the last step). Pure. */
 export function unrecorded(rows = [], media = [], { now = Date.now(), hours = 48 } = {}) {
   const ours = new Set(rows.map(r => String(r?.mediaId || '')));
