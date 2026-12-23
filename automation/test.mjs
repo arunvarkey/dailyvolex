@@ -11032,6 +11032,11 @@ ok('and the word above the headline follows the desk',
       JSON.stringify(got.map(g => g.title)) === '["Shubman Gill","Supreme Court of India"]' && got.length <= FP.MOST_FILE
       && got[0].role === 'Indian cricketer' && got[1].role === ''
       && /prop=pageimages%7Cpageprops%7Cdescription/.test(FP.wikiQuery(['A'])), JSON.stringify(got.map(g => g.title)));
+    ok('a website\'s own mark on a plain ground is no picture, by how flat it is and by its address; a pale sky with a jet in it is', await (async () => {
+      const AI = await import('./lib/articleimage.mjs'), n = 160 * 120, mark = new Uint8Array(n).fill(40), sky = new Uint8Array(n);
+      for (let i = 0; i < n; i++) { if (i % 160 > 70 && i % 160 < 84 && i > 7000 && i < 12000) mark[i] = 255; sky[i] = i % 160 > 40 && i % 160 < 90 && i > 6000 && i < 11000 ? 90 : 205 + Math.round(i / n * 24); }
+      return /plain ground/.test(MO.nothingToSee(mark, { width: 1200, height: 630 }) || '') && MO.nothingToSee(sky, { width: 1200, height: 630 }) === null
+        && AI.isFurniture('https://static.internazionale.it/assets/img/home-summary-img-substitute.png') && !AI.isFurniture('https://a.com/2026/12/jet.jpg'); })());
     ok('a portrait asked for by name has room beyond the three', (() => {
       const four = ['A One', 'B Two', 'C Three', 'D Four'].map(t => ({ title: t, name: t }));
       const back = { query: { pages: four.map((x, i) => ({ title: x.title, description: 'Chess player', pageimage: `${i}.jpg`, thumbnail: { source: `https://upload.wikimedia.org/a/${i}.jpg`, width: 1200, height: 1600 } })) } };
@@ -11337,8 +11342,8 @@ ok('and the word above the headline follows the desk',
 {
   const { splitOf, isSplit, stackOf, isStack, nothingToSee } = await import('./lib/motion.mjs');
   ok('a picture too dark to see anything in, or a strip cut from a wide one, is not a Reel\'s; a night street with its lamps on is', (() => {
-    const of = share => Uint8Array.from({ length: 4000 }, (_, i) => (i % 1000 < share * 1000 ? 200 : 45));
-    return /too dark/.test(nothingToSee(of(0.006))) && nothingToSee(of(0.08)) === null && nothingToSee(Uint8Array.from({ length: 4000 }, () => 100)) === null
+    const of = share => Uint8Array.from({ length: 4000 }, (_, i) => (i % 1000 < share * 1000 ? 200 : 45) + (i % 17));   // the grain a photograph has: one flat grey is a mark on a ground, below
+    return /too dark/.test(nothingToSee(of(0.006))) && nothingToSee(of(0.08)) === null && nothingToSee(Uint8Array.from({ length: 4000 }, (_, i) => 92 + (i % 17))) === null
       && /strip/.test(nothingToSee(of(0.5), { width: 1200, height: 315 })) && nothingToSee(of(0.5), { width: 1200, height: 675 }) === null && nothingToSee(null) === null
       && /seam\?\.bare/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'));
   })());

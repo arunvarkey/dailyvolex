@@ -871,7 +871,7 @@ async function makeAll(jobs, outDir) {
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
-                    voice: VOICE, pace: PACE, cut: CUT, form: FORM, asked: askedOf(r.story), better: betterOf('news', FORM), measured: measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story) }), hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, narration: r.told.join(' '), ...(ours.length ? { scenes: ours } : {}),
+                    voice: VOICE, pace: PACE, cut: CUT, form: FORM, asked: askedOf(r.story), better: betterOf('news', FORM), measured: measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story) }), hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, shown: (tl.cuts || []).map(c => [Math.round(c.at * 10) / 10, c.pic]), narration: r.told.join(' '), ...(ours.length ? { scenes: ours } : {}),
                     pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file ? { file: true, name: p.name } : {}), ...(p.who ? { who: p.who.name, whoAt: p.who.at } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}, the ${look} look`);
@@ -1275,7 +1275,8 @@ async function review() {
     stands.forEach(x => say(`   🔴 ${x}`));
     say(`   “${m.narration}”`);
     if (whole) say(`   the news: “${whole.news}”\n   why it matters: “${whole.matters}”`);
-    (m.pictures || []).forEach((x, i) => say(`   picture ${i}${x.who ? ` [${x.who}]` : x.file ? ' [FILE]' : ''}: ${x.url}  (${x.pageUrl || '-'})`));
+    const when = i => { const c = m.shown || [], at = c.map(([t, k], j) => (k === i ? `${Math.round(t)}–${Math.round(c[j + 1]?.[0] ?? p.seconds)} s` : null)).filter(Boolean); return c.length ? ` (${at.join(', ') || 'not shown'})` : ''; };
+    (m.pictures || []).forEach((x, i) => say(`   picture ${i}${x.who ? ` [${x.who}]` : x.file ? ' [FILE]' : ''}${when(i)}: ${x.url}  (${x.pageUrl || '-'})`));
     say(`   frames: ${sheet}`);
   }
   // What was heard is kept with those still ours to change: one badly said is made again after the push.

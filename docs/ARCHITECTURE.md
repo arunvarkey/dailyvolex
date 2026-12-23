@@ -3558,6 +3558,10 @@ is built, tested when it is, and written up here when it lands.
      the sides count the dead differently, each count is given with who says it.
 129. **A story is looked up again before its Reel is passed** (2026-12-23). Finland's said nobody knew where the drone came
      from; an hour later its air force said Russia. A picture new in the review is the sign that the story has moved.
+130. **A website's own mark is no picture** (2026-12-23). "In", white on navy, a site's stand-in for a photograph it had not
+     got, was on screen for seven seconds of a Reel about a dead man. `nothingToSee` refuses a picture that is more than 86
+     parts in a hundred one grey; an address that says "substitute" is furniture (`articleimage.mjs`).
+131. **The review says which picture is on the screen when** (`motion.shown`, 2026-12-23), so the right one is dropped.
 
 ## What still grows
 

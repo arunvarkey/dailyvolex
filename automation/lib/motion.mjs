@@ -616,7 +616,12 @@ export function nothingToSee(gray, { width = 0, height = 0 } = {}) {
   if (!n) return null;
   let light = 0, sum = 0;
   for (const x of gray) { sum += x; if (x > 110) light++; }
-  return light / n < 0.02 && sum / n < 62 ? 'too dark to see anything in' : null;
+  if (light / n < 0.02 && sum / n < 62) return 'too dark to see anything in';
+  /* A website's own mark on a plain ground: "In", white on navy, stood for seven seconds of Mahmood Habibi's Reel
+     (2026-12-23). More than 86 parts in a hundred of it one grey; of 242 covers and text cards the flattest had 82. */
+  const h = new Array(258).fill(0); for (const x of gray) h[x + 1]++;
+  let flat = 0; for (let i = 1; i < 257; i++) flat = Math.max(flat, h[i - 1] + h[i] + h[i + 1]);
+  return flat / n > 0.86 ? 'a mark on a plain ground, or nothing at all' : null;
 }
 
 export function distinctPictures(found, { most = MOST_PICTURES } = {}) {
