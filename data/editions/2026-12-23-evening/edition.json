@@ -1792,7 +1792,7 @@
           ],
           "carriedFrom": "2026-12-23-midday india-13",
           "moving": {
-            "at": "2026-12-23T12:17:35.098Z",
+            "at": "2026-12-23T12:46:43.387Z",
             "made": "india-9-moving"
           },
           "photoPassed": [
@@ -1907,11 +1907,11 @@
           "caption": "data/editions/2026-12-23-evening/caption-india-9-moving.txt",
           "alts": "",
           "coverKey": "1|The building Dawood's family lived in",
-          "drawn": "2026-12-23T12:17:35.098Z",
+          "drawn": "2026-12-23T12:46:43.387Z",
           "seconds": 45,
           "checked": null,
           "motion": {
-            "made": "2026-12-23T12:17:35.098Z",
+            "made": "2026-12-23T12:46:43.387Z",
             "script": "The Bombay High Court has turned down a plea to stop Mumbai's city corporation demolishing the Musafirkhana, once home to Dawood Ibrahim's family.",
             "headline": "Court lets Mumbai pull down the building Dawood’s family once lived in",
             "figures": [],
@@ -1927,20 +1927,32 @@
               "The last page has a bigger picture, and what happened or a question under it"
             ],
             "measured": {
-              "shot": 5.42,
+              "shot": 5.74,
               "wpm": 169,
-              "sharp": 1200,
+              "sharp": 338,
               "asks": 2,
               "again": 0,
               "blank": 0
             },
             "hook": "Why is Mumbai pulling down the building Dawood's family lived in?",
             "heard": 0.9640151515151515,
-            "look": "top",
+            "look": "paper",
             "mood": "justice",
             "music": "news bed, standard",
             "narration": "Why is Mumbai pulling down the building Dawood's family lived in? Because the city says the Musafirkhana, an old building in Bhendi Bazaar, is dangerous and dilapidated, and not because of who once lived there. Dawood Ibrahim, who is wanted for the 1993 Mumbai blasts, lived there with his family in the 1970s, before he fled India in 1986. The city began to tear it down in November, but two people who say they benefit from its trust went to court, and said there is a mosque on the ground floor. On Wednesday the Bombay High Court turned them down, and they now have three weeks to go to the Supreme Court. Until then nobody is allowed inside.",
             "scenes": [
+              {
+                "say": 1,
+                "word": "Bhendi",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "mh",
+                    "label": "Bhendi Bazaar, Mumbai"
+                  }
+                ]
+              },
               {
                 "say": 2,
                 "word": "1970s",
@@ -1963,6 +1975,14 @@
                     "t": "The court's decision"
                   }
                 ]
+              },
+              {
+                "say": 4,
+                "word": "three",
+                "kind": "number",
+                "big": "3 weeks",
+                "small": "to go to the Supreme Court",
+                "icon": "landmark"
               }
             ],
             "pictures": [
@@ -1973,23 +1993,27 @@
                 "middle": "287971c54d269696"
               },
               {
-                "url": "https://im.rediff.com/1200-630/news/2026/sep/court-justice-02.png",
-                "pageUrl": "https://www.rediff.com/news/report/bombay-high-court-dismisses-plea-against-dawood-ibrahim-home-demolition/20261223.htm",
-                "look": "b1b5b5b9b99ca5a1",
-                "middle": "6666666e491d4762"
+                "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Dawood_ibrahim.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+                "pageUrl": "https://en.wikipedia.org/wiki/Dawood_Ibrahim",
+                "look": "fcc78f2f2b2f3336",
+                "middle": "c78faf6b6b0f3733",
+                "file": true,
+                "name": "Dawood Ibrahim"
               },
               {
-                "url": "https://images.thedailyjagran.com/images/2026/12/23/template/image/Dawood-Ibrahim-1798022506495.webp",
-                "pageUrl": "https://www.thedailyjagran.com/india/news/bombay-hc-rejects-plea-against-demolition-of-dawood-ibrahims-former-residence-haji-ismail-haji-habib-musafirkhana-10341036",
-                "look": "1e3d2537f37369ad",
-                "middle": "1b5a66656474e466"
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Mumbai_03-2016_41_Bombay_High_Court.jpg/1920px-Mumbai_03-2016_41_Bombay_High_Court.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Bombay_High_Court",
+                "look": "fcf213b0e454c76c",
+                "middle": "66db987466b3a36f",
+                "file": true,
+                "name": "Bombay High Court"
               }
             ],
             "ear": {
               "heard": 0.991,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         },
         {
@@ -4115,6 +4139,6 @@
     "8 of 9 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T12:04:53.533Z",
-  "revisedAt": "2026-12-23T12:38:00.969Z",
+  "revisedAt": "2026-12-23T12:46:43.387Z",
   "checkedAt": "2026-12-23T12:04:53.533Z"
 }
