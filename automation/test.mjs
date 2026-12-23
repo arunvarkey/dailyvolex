@@ -10756,7 +10756,7 @@ ok('and the word above the headline follows the desk',
       return clock > 0.1 && clock < 0.25 && crowd === null && at(() => false) === null && /personAt\(img\) \?\? subjectAt\(img\)/.test(src); })());
     ok('where a picture\'s subject stands can be said by hand, comes before the page\'s own guess, and has the Reel made again', (() => {
       const src = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), h = { pictureHold: [{ match: 'abcdef', at: 0.25 }] };
-      return /\(S\.holds \|\| \[\]\)\[i\] \?\? personAt\(img\)/.test(src) && MO.askedOf(h) !== MO.askedOf({}) && MO.askedOf({}) === '[null,null,null]'
+      return /\? null : \(S\.holds \|\| \[\]\)\[i\] \?\? \(whole\(img, i\) \? null : personAt\(img\)/.test(src) && !/files \|\| \[\]\)\[i\] \|\| CLIPS/.test(src) && MO.askedOf(h) !== MO.askedOf({}) && MO.askedOf({}) === '[null,null,null]'
         && MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', holds: [0.25] }).holds[0] === 0.25; })());
     ok('a photograph set on words of the story is shown as they are said and not again; the one it opens on need not be the first, and the first is still seen', (() => {
       const st = { headline: 'x', ours: 'x', hook: 'One protest over wages, and 11 cases against one activist.', told: ['Thousands of workers came out in April to ask for better pay, and some of it turned violent.', 'The police said an activist, Akriti Chaudhary, and a journalist, Satyam Verma, had stirred it up.', 'But this month the High Court threw out the order and told the state to pay him Rs 10 lakh.'] };

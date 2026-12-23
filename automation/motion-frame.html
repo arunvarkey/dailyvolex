@@ -627,7 +627,11 @@ window.dvLoad = async (spec) => {
   const faces = ['700 40px Newsreader', '500 40px Newsreader', '700 40px Inter', '800 40px Inter', '600 40px "JetBrains Mono"'];
   await Promise.all(faces.map(f => document.fonts.load(f))); await document.fonts.ready;
   OPEN = openingPicture();
-  PERSON = IMGS.map((img, i) => ((S.files || [])[i] || CLIPS[i] || (S.scenes || [])[i] ? null : (S.holds || [])[i] ?? personAt(img) ?? subjectAt(img)));
+  /* What was said by hand comes first, for a file picture too; and a wide file picture is held on its person as any other
+     is: only the narrow ones are shown whole, and need no holding. A stranger stood at a dead man's shoulder for four
+     seconds, twice, because a FILE picture was not held at all (Mahmood Habibi, 2026-12-23). */
+  const whole = (img, i) => (S.files || [])[i] && (img.height > img.width * 0.9 || img.width < 900);
+  PERSON = IMGS.map((img, i) => (CLIPS[i] || (S.scenes || [])[i] ? null : (S.holds || [])[i] ?? (whole(img, i) ? null : personAt(img) ?? subjectAt(img))));
   HEAD = fit(S.headline, 700, SERIF, [66, 62, 58, 54, 50, 46, 42], W - 2 * PAD, 146, 1.06);
   LAST = fit(S.ask || S.headline, 700, SERIF, [96, 90, 84, 78, 72, 66], W - 2 * PAD, 330, 1.08);
   HOOKED = TL.hook ? fit(TL.hook.words.map(x => x.w).join(' '), 700, SERIF, [150, 140, 130, 120, 110, 100, 92, 84], W - 2 * PAD, 620, 1.04) : null;

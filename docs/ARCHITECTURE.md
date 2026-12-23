@@ -3562,6 +3562,9 @@ is built, tested when it is, and written up here when it lands.
      got, was on screen for seven seconds of a Reel about a dead man. `nothingToSee` refuses a picture that is more than 86
      parts in a hundred one grey; an address that says "substitute" is furniture (`articleimage.mjs`).
 131. **The review says which picture is on the screen when** (`motion.shown`, 2026-12-23), so the right one is dropped.
+132. **A FILE picture is held on its person too** (2026-12-23). `motion-frame.html` left every file picture out of the
+     holding, and what `--hold` said of one was not used: a stranger at Mahmood Habibi's shoulder stood there for four
+     seconds, twice. The hand's word comes first; only a narrow one, shown whole, needs none.
 
 ## What still grows
 
