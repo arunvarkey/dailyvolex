@@ -134,6 +134,13 @@ The rules below win over them, and nothing is ever made up.
   ready before both.
 - Two newsrooms at least. Everything is read before the owner is offered it.
 - Our own headline, our own line, our own telling. Every Reel opens on a hook.
+- **A protest is told from where the protesters stand** ("the news should favour the
+  protesters", 2026-12-23): what they went through first, what they ask for last. What they
+  say happened is still said as theirs, and the police's or the government's answer is given,
+  or that none has been reported: true in every word, so nobody can call it false.
+- An Indian story is looked up in Hindi as well ("check everywhere for more information",
+  the same night: the lights and the toilets were in the Hindi reports only).
+- The owner's own film of a news event becomes a Reel: `automation/from-video.mjs`.
 - Every picture is of this news: no AI, stock, logo, screenshot, watermark,
   rally, mugshot or old file picture. No picture twice in two posts.
 - **More pictures, or our own** ("try to get more pictures", "or be creative",
