@@ -66,7 +66,7 @@
       g.save(); g.translate(w / 2, h * (s.icon ? 0.6 : 0.52)); g.scale(0.7 + 0.3 * k, 0.7 + 0.3 * k);
       text(g, counting(s.big, up), 0, 0, { size: 260, family: SERIF, weight: 700, colour: INK, align: 'center', most: w - 120 }); g.restore();
       const k2 = out((t - 0.35) / 0.4);
-      g.globalAlpha = k2; text(g, s.small, w / 2, h * (s.icon ? 0.6 : 0.52) + 100 + (1 - k2) * 24, { size: 54, weight: 700, colour: SOFT, align: 'center', most: w - 120 }); g.globalAlpha = 1;
+      g.globalAlpha = k2; text(g, s.small, w / 2, h * (s.icon ? 0.6 : 0.52) + (/[gjpqy,]/.test(s.big) ? 124 : 100) + (1 - k2) * 24, { size: 54, weight: 700, colour: SOFT, align: 'center', most: w - 120 }); g.globalAlpha = 1;
       g.fillStyle = RUST; const bw = (w - 260) * out((t - 0.2) / 0.7); g.fillRect((w - bw) / 2, h * 0.86, bw, 10);
     },
     /* Every one of them a figure: { total: 325, parts: [{ n: 63, label: 'died', tone: 'rust' }, …] } */
@@ -102,7 +102,8 @@
         const bh = Math.min(150, step - 110); g.fillStyle = DEEP; g.beginPath(); g.roundRect(80, y + 70, room, bh, 14); g.fill();
         const bw = Math.max(40, room * (it.n / most) * k); g.fillStyle = last ? RUST : INK; g.beginPath(); g.roundRect(80, y + 70, bw, bh, 14); g.fill();
         const v = `${Math.round(it.n * k)}${s.unit ? ' ' + s.unit : ''}`;
-        g.font = `800 ${Math.round(bh * 0.5)}px ${SANS}`; g.fillStyle = SAND; g.textAlign = 'right'; g.fillText(v, 80 + bw - 28, y + 70 + bh * 0.68); g.textAlign = 'left';
+        g.font = `800 ${Math.round(bh * 0.5)}px ${SANS}`; // A short bar has no room for its figure: beside it, not cut off by it (mistletoe's "3", 2026-12-23).
+        const fits = bw > g.measureText(v).width + 56; g.fillStyle = fits ? SAND : INK; g.textAlign = fits ? 'right' : 'left'; g.fillText(v, 80 + bw + (fits ? -28 : 22), y + 70 + bh * 0.68); g.textAlign = 'left';
       });
     },
     /* What it opens, who was there: { title: 'An OBC certificate opens', items: [{ icon: 'graduation-cap', label: 'College places' }, …] } */
