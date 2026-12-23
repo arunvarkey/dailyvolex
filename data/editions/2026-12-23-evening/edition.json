@@ -5722,7 +5722,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-23T15:56:33.928Z",
+            "at": "2026-12-23T16:18:06.096Z",
             "made": "world-7-moving"
           },
           "pictureHold": [
@@ -7104,19 +7104,19 @@
           "caption": "data/editions/2026-12-23-evening/caption-world-7-moving.txt",
           "alts": "",
           "coverKey": "1|Finland shoots down a suspected drone",
-          "drawn": "2026-12-23T15:56:33.928Z",
-          "seconds": 42,
+          "drawn": "2026-12-23T16:18:06.096Z",
+          "seconds": 39,
           "checked": null,
           "motion": {
-            "made": "2026-12-23T15:56:33.928Z",
-            "script": "A Finnish fighter jet has shot down a suspected drone over central Finland, and nobody has said yet where it came from.",
-            "headline": "Finland’s fighter jets shoot down a suspected drone deep inside the country",
+            "made": "2026-12-23T16:18:06.096Z",
+            "script": "A Finnish fighter jet has shot down a suspected drone that the air force says flew in from Russia, but who sent it is not known.",
+            "headline": "Finland shoots down a suspected drone that flew in from Russia",
             "figures": [],
             "voice": "presenter-whole-feel",
             "pace": 1,
             "cut": 3,
             "form": 14,
-            "asked": "[null,null,null,[{\"match\":\"ce2eed3cfe98bafd4313ad9062b65dc7\",\"at\":0.78}]]",
+            "asked": "[\"images/864481\",null,null,[{\"match\":\"ce2eed3cfe98bafd4313ad9062b65dc7\",\"at\":0.78},{\"match\":\"images/864481\",\"at\":0.6}]]",
             "better": [
               "A number is right from the moment it shows, where it counted up through wrong ones",
               "What is drawn comes in as the voice says it: a year, a name, a place",
@@ -7125,29 +7125,49 @@
               "The last page has a bigger picture, and what happened or a question under it"
             ],
             "measured": {
-              "shot": 4.97,
+              "shot": 4.8,
               "wpm": 184,
               "sharp": 800,
               "asks": 2,
               "again": 0,
               "blank": 0
             },
-            "hook": "Whose drone did Finland just shoot out of its sky?",
-            "heard": 0.9722222222222223,
-            "look": "paper",
+            "hook": "Finland had not done this since the Second World War.",
+            "heard": 0.9818181818181818,
+            "look": "frame",
             "mood": "conflict",
             "music": "news bed, urgent",
-            "narration": "Whose drone did Finland just shoot out of its sky? It was a suspected drone, the air force says, and its jets had followed it for a long time before one opened fire on Wednesday, just before noon. They waited until it was over a part of central Finland where few people live, so that nobody below would be hurt. But where it came from has not been said, and the border guard is looking into it and is in touch with Russia's side. That border is 1,340 kilometres long, and Finland joined Nato in 2023, after Russia invaded Ukraine. Drones have strayed in several times this year, and Nato jets have shot some down over Latvia and Lithuania too.",
+            "narration": "Finland had not done this since the Second World War. On Wednesday its fighter jets shot something out of its sky, a drone or perhaps a missile, and the air force says it had flown in from Russia. The jets followed it for a long time, and waited until it was over a forest where few people live, so nobody below would be hurt. But nobody has said who sent it, Russia or Ukraine, or whether it was carrying explosives, and the wreck is still being searched for. Finland joined Nato in 2023 and shares 1,340 kilometres of border with Russia, so what came down matters far beyond that forest.",
             "scenes": [
               {
-                "say": 2,
-                "word": "central",
+                "say": 1,
+                "word": "sky",
                 "kind": "map",
                 "map": "world",
                 "marks": [
                   {
                     "id": "fi",
                     "label": "Finland"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "sent",
+                "kind": "list",
+                "title": "What nobody has said",
+                "items": [
+                  {
+                    "label": "Who sent it",
+                    "icon": "search"
+                  },
+                  {
+                    "label": "If it was a drone or a missile",
+                    "icon": "rocket"
+                  },
+                  {
+                    "label": "If it had explosives",
+                    "icon": "bomb"
                   }
                 ]
               },
@@ -7174,10 +7194,22 @@
                 "middle": "510521b2338f4383"
               },
               {
-                "url": "https://images.globalplayer.com/images/864481?crop=16_9&width=1200&signature=_1t50Kkc8mExhncjvyCNiQ4wV6c=",
-                "pageUrl": "https://www.lbc.co.uk/article/nato-fighter-jet-shoots-down-drone-finland-5Hjdpqd_2/",
-                "look": "0605072f2e221234",
-                "middle": "038b83474f483163"
+                "url": "https://d.ibtimes.com/en/full/4560587/drone.jpg",
+                "pageUrl": "https://www.ibtimes.com/finland-shoots-down-suspected-drone-airspace-3811242",
+                "look": "fefcc96070a087c6",
+                "middle": "fdacc8e8f16123cb"
+              },
+              {
+                "url": "https://cdn-attachments.timesofmalta.com/aebcf973530290e5e0252ab8e98235396577bb8d-1798039049-1cd782d5-1200x630.jpg",
+                "pageUrl": "https://timesofmalta.com/article/finland-air-force-shoots-unmanned-object-crossed-russia.1139008",
+                "look": "0505072f2e221234",
+                "middle": "098b43474f483963"
+              },
+              {
+                "url": "https://airlive.net/wp-content/uploads/2026/12/finnish-fa18-hornet.webp",
+                "pageUrl": "https://airlive.net/military/2026/12/23/finnish-f-a-18-hornets-shoot-down-suspected-drone-deep-inside-finland-after-tracking-it-from-the-russian-border/",
+                "look": "050f1f7371379f1f",
+                "middle": "060717f1e0270f7f"
               },
               {
                 "url": "https://img.turkiyetoday.com/images/2026/12/23/finland-shoots-down-likely-drone-deep-inside-its-airspace-3235123_20261223155217.jpg",
@@ -7196,7 +7228,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 2
+            "tries": 1
           }
         },
         {
@@ -9132,7 +9164,7 @@
             "now:https://telanganatoday.com/kerala-cricket-association-appoints-minu-chithambaram-as-chief-executive-officer"
           ],
           "moving": {
-            "at": "2026-12-23T15:56:33.928Z",
+            "at": "2026-12-23T16:18:06.096Z",
             "made": "sports-4-moving"
           },
           "photoPassed": [
@@ -9878,11 +9910,11 @@
           "caption": "data/editions/2026-12-23-evening/caption-sports-4-moving.txt",
           "alts": "",
           "coverKey": "1|The first woman in this cricket job",
-          "drawn": "2026-12-23T15:56:33.928Z",
+          "drawn": "2026-12-23T16:18:06.096Z",
           "seconds": 40,
           "checked": null,
           "motion": {
-            "made": "2026-12-23T15:56:33.928Z",
+            "made": "2026-12-23T16:18:06.096Z",
             "script": "Minu Chithambaram is the new CEO of the Kerala Cricket Association, the first woman to have that job at a state cricket body in India.",
             "headline": "Minu Chithambaram is the first woman CEO of a state cricket body in India",
             "figures": [],
@@ -9890,7 +9922,7 @@
             "pace": 1,
             "cut": 3,
             "form": 14,
-            "asked": "[null,null,[\"Sanju Samson\"]]",
+            "asked": "[null,[{\"match\":\"Sanju_Samson\",\"say\":4,\"word\":\"Samson\"}],[\"Sanju Samson\"]]",
             "better": [
               "A number is right from the moment it shows, where it counted up through wrong ones",
               "What is drawn comes in as the voice says it: a year, a name, a place",
@@ -9901,14 +9933,14 @@
             "measured": {
               "shot": 3.84,
               "wpm": 185,
-              "sharp": 800,
+              "sharp": 611,
               "asks": 2,
-              "again": 3,
+              "again": 0,
               "blank": 0
             },
             "hook": "No woman in India had ever held this cricket job.",
             "heard": 0.953974358974359,
-            "look": "top",
+            "look": "paper",
             "mood": "sport",
             "music": "news bed, light",
             "narration": "No woman in India had ever held this cricket job. Now Minu Chithambaram has it: she is the chief executive of the Kerala Cricket Association, the first woman to have that post at any state cricket body in the country. She is no newcomer, because she joined in 2012 to look after its money, and she has been doing the job as a stand-in since 2021. But what comes next is bigger: a hunt for 1,000 young players every year, with open trials for students whose schools have no team. Sanju Samson, who opens the batting for India, will help to train the ones who are picked, and a league for women is planned.",
@@ -9955,6 +9987,12 @@
             ],
             "pictures": [
               {
+                "url": "https://images.indianexpress.com/2026/12/Minu.jpg",
+                "pageUrl": "https://indianexpress.com/article/sports/cricket/minu-chithambaram-kerala-ca-first-woman-cricket-body-india-11018313/",
+                "look": "d81c94988a8b9909",
+                "middle": "3c9a331a0c142c46"
+              },
+              {
                 "url": "https://im.rediff.com/1200-630/cricket/2026/dec/21minu.jpg",
                 "pageUrl": "https://www.rediff.com/cricket/report/historic-minu-chithambaram-appointed-first-woman-ceo-of-kerala-cricket-association/20261222.htm",
                 "look": "050f094b0b1e0606",
@@ -9971,13 +10009,21 @@
                 "pageUrl": "https://telanganatoday.com/kerala-cricket-association-appoints-minu-chithambaram-as-chief-executive-officer",
                 "look": "938c6c6d47031303",
                 "middle": "9824a4a685113801"
+              },
+              {
+                "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Sanju_Samson_in_PMO_New_Delhi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+                "pageUrl": "https://en.wikipedia.org/wiki/Sanju_Samson",
+                "look": "f0e8e8f070d8dac6",
+                "middle": "f8e8f8b070fcdad6",
+                "file": true,
+                "name": "Sanju Samson"
               }
             ],
             "ear": {
               "heard": 1,
               "bad": []
             },
-            "tries": 2
+            "tries": 3
           }
         },
         {
@@ -10029,6 +10075,6 @@
     "13 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T16:05:25.636Z",
-  "revisedAt": "2026-12-23T16:12:59.237Z",
+  "revisedAt": "2026-12-23T16:18:06.096Z",
   "checkedAt": "2026-12-23T16:05:25.636Z"
 }
