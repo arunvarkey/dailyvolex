@@ -1813,7 +1813,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-23-g'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-23-h'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6600,8 +6600,10 @@ async function loadToday({ quiet = false, saved = false } = {}) {
     if (w.late) notOut.push(w);
     if (w.edition === data.id) heldPosts.set(w.id, { due: w.due, runUrl: w.runUrl, failed: w.failed });
   }
-  // The next post keeps a few minutes clear of the last one out (timing.mjs, GAP_MINUTES).
-  for (const row of new Set([...posted.values(), ...postedAll])) if (row.posted && row.as !== 'story' && Date.now() - Date.parse(row.posted) < 3600000) spokenFor.push(row.posted);
+  // What went out today, in India's day; and the next post keeps a few minutes clear of the last one out (timing.mjs, GAP_MINUTES).
+  const dayStart = T && T.indiaMidnight ? T.indiaMidnight(Date.now()).getTime() : Date.now() - 86400000;
+  const outToday = [...new Set([...posted.values(), ...postedAll])].filter(row => row.posted && row.as !== 'story' && Date.parse(row.posted) >= dayStart);
+  for (const row of outToday) spokenFor.push(row.posted);
 
   /* A time, by the clock on this phone — and what that is in India, if the
      phone is somewhere else. It used to be India's time first, and on a row
@@ -7026,9 +7028,9 @@ async function loadToday({ quiet = false, saved = false } = {}) {
     + `&body=${encodeURIComponent(`edition: ${edition}\n\nApproved from the DailyVolex app.`)}`;
   /* Two or three Reels at seven in India's evening, every day (the owner, 2026-12-23): offered until seven, one by one
      or together, and how many are set is said. */
-  const evening = !!T && !!T.beforeSeven && T.beforeSeven(), sevenNow = B && B.seven ? B.seven({ waiting: waitingAll, ledger: postedAll, ready: readyReels }) : null;
-  const forSeven = evening ? readyReels.filter(x => x.kind !== 'clip' && x.edition === data.id).slice(0, Math.max(0, 3 - (sevenNow ? sevenNow.set : 0))) : [];
-  const sevenHtml = () => !sevenNow || !evening ? '' : `${forSeven.length > 1 ? `<a class="today-btn today-approve today-seven" data-approve="${forSeven.map(x => esc(x.id)).join(' ')}" target="_blank" rel="noopener"
+  const sevenToCome = !!T && !!T.beforeSeven && T.beforeSeven(), sevenNow = B && B.seven ? B.seven({ waiting: waitingAll, ledger: postedAll, ready: readyReels }) : null;
+  const forSeven = sevenToCome ? readyReels.filter(x => x.kind !== 'clip' && x.edition === data.id).slice(0, Math.max(0, 3 - (sevenNow ? sevenNow.set : 0))) : [];
+  const sevenHtml = () => !sevenNow || !sevenToCome ? '' : `${forSeven.length > 1 ? `<a class="today-btn today-approve today-seven" data-approve="${forSeven.map(x => esc(x.id)).join(' ')}" target="_blank" rel="noopener"
         href="${askFor(data.id, forSeven.map(x => x.id).join(' ') + ' evening')}">Post these ${forSeven.length} at 7 pm India</a>` : ''}
       <p class="today-whennote">For 7 pm India tonight${abroad ? ` (${esc(dvPlain(here(sevenNow.at)))} ${dvZone})` : ''}: <b>${sevenNow.set || 'none'}</b> set. Two or three every day.</p>`;
   const reelCard = x => {
@@ -7037,7 +7039,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
           <video src="${esc(x.file)}${v}" controls playsinline preload="none" poster="${esc(x.cover)}${v}"></video>
           <p>${x.breaking ? '<b class="is-breaking">Breaking</b> · ' : x.kind === 'five' ? '<b>The 5 Ws</b> · ' : ''}${esc(String(x.head).slice(0, 90))}${x.seconds ? ` · ${esc(String(x.seconds))}s` : ''}</p>
           <a class="today-btn today-approve"${mark} target="_blank" rel="noopener" href="${askFor(x.edition, x.id + ' now')}">Post it now</a>
-          ${evening ? `<a class="today-btn ghost"${mark} target="_blank" rel="noopener" href="${askFor(x.edition, x.id + ' evening')}">Post at 7 pm India</a>` : ''}
+          ${sevenToCome ? `<a class="today-btn ghost"${mark} target="_blank" rel="noopener" href="${askFor(x.edition, x.id + ' evening')}">Post at 7 pm India</a>` : ''}
         </div>`;
   };
   document.querySelector('.mob-tab[data-panel="reels"]')?.classList.toggle('has-new', readyReels.length > 0);
