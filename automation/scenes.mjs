@@ -43,8 +43,8 @@ async function look(scenes, into, size = [1080, 860]) {
 }
 
 export async function main() {
-  const id = arg('edition'), post = arg('post'), set = arg('set'), pages = arg('pages'), into = arg('look'), who = arg('who'), open = arg('open'), only = arg('only'), clear = process.argv.includes('--clear');
-  if (!id || !post || (!set && !pages && !who && !open && !only && !clear && into == null)) throw new Error('usage: scenes.mjs --edition <id> --post <id> (--set \'[…]\' | --pages "url,url" | --look <folder> | --clear)');
+  const id = arg('edition'), post = arg('post'), set = arg('set'), pages = arg('pages'), into = arg('look'), who = arg('who'), open = arg('open'), only = arg('only'), cues = arg('at'), files = arg('file'), clear = process.argv.includes('--clear');
+  if (!id || !post || (!set && !pages && !who && !open && !only && cues == null && files == null && !clear && into == null)) throw new Error('usage: scenes.mjs --edition <id> --post <id> (--set \'[…]\' | --pages "url,url" | --at "part|sentence|word;;…" | --open part | --file "Name" | --look <folder> | --clear)');
   const edition = await load(ROOT, id), at = find(edition, post), story = at?.story;
   if (!story) throw new Error(`there is no ${post} in ${id}`);
   if (set) {
@@ -67,10 +67,21 @@ export async function main() {
     story.pictureWho = [...(story.pictureWho || []).filter(x => x.match !== match), { match, name, role, at: x }];
     story.scenes = story.scenes || [];
   }
+  /* --at "part of its address|2|Akriti": shown as sentence 2 says that word, and not again; "|again" if it may come back. */
+  if (cues != null) {
+    story.pictureAt = cues.split(';;').map(x => x.trim()).filter(Boolean).map(x => {
+      const [match, n, word, more] = x.split('|').map(y => y.trim()), say = Number(n), line = [story.hook, ...(story.told || [])][say];
+      if (!match || match.length < 6 || !Number.isInteger(say) || !line) throw new Error(`--at "part of its address|sentence|word": ${x}`);
+      if (word && !line.toLowerCase().includes(word.toLowerCase())) throw new Error(`“${word}” is not said in sentence ${say}`);
+      return { match, say, ...(word ? { word } : {}), ...(more === 'again' ? { again: true } : {}) };
+    });
+    if (!story.pictureAt.length) delete story.pictureAt;
+  }
+  if (files != null) { story.filesAlso = files.split(',').map(x => x.trim()).filter(Boolean); if (story.filesAlso.some(n => ![story.hook, ...(story.told || [])].join(' ').includes(n))) throw new Error('--file: a name the telling says'); if (!story.filesAlso.length) delete story.filesAlso; }
   if (open) { if (open.length < 6) throw new Error('--open: more of its address than that'); story.openWith = open; }
   if (only) { const parts = only.split(',').map(x => x.trim()).filter(Boolean); if (parts.some(x => x.length < 6)) throw new Error('--only: more of each address than that'); story.onlyPictures = parts; }
-  if (clear) { delete story.scenes; delete story.picturePages; delete story.pictureWho; delete story.openWith; delete story.onlyPictures; }
-  if (set || pages != null || who || open || only || clear) {
+  if (clear) { delete story.scenes; delete story.picturePages; delete story.pictureWho; delete story.openWith; delete story.onlyPictures; delete story.pictureAt; delete story.filesAlso; }
+  if (set || pages != null || who || open || only || cues != null || files != null || clear) {
     delete story.movingTried;   // looked for once in twelve hours — but not when what it is made of has just been put right
     await saveInPlace(ROOT, edition);
     const wrong = validate(await load(ROOT, id));

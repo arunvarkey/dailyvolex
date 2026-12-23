@@ -438,13 +438,16 @@ export function shotPlan(tl, pictures = 1) {
   const said = list.map(p => {
     // A picture of ours comes in on its own words (lib/scenes.mjs), and once.
     if (p?.scene) return sceneAt(tl, p.scene);
+    // One set on words of the story (scenes.mjs --at): a woman in the crowd stood there as the voice said who "had stirred it up" (Noida, 2026-12-23).
+    if (p?.cue) return sceneAt(tl, p.cue);
     if (!p?.name) return null;
     const last = clean(String(p.name).split(/\s+/).pop());
     const c = (tl.captions || []).find(k => k.words.some(w => clean(w) === last));
     return c ? c.at : null;
   });
-  const shown = new Set([0]);
-  const waiting = list.map((_, i) => i).filter(i => i && said[i] == null && !list[i]?.scene);
+  // The one it opens on, which need not be the first: it was, and the first was then never seen where another was asked for.
+  const first = Math.max(0, list.findIndex(p => p?.open)), shown = new Set(list[first]?.cue || (list[first]?.open && said[first] != null) ? [] : [first]);
+  const waiting = list.map((_, i) => i).filter(i => i !== first && said[i] == null && !list[i]?.scene);
   const pick = (at, now) => {
     const due = list.map((_, i) => i).filter(i => !shown.has(i) && said[i] != null && said[i] <= at + 1e-6);
     if (due.length) return due.sort((x, y) => said[x] - said[y])[0];
@@ -456,13 +459,13 @@ export function shotPlan(tl, pictures = 1) {
     if (!seen.length) return [...shown].filter(i => !list[i]?.scene).sort((x, y) => lastAt(x) - lastAt(y))[0] ?? now;
     return k < 0 ? [...seen].sort((x, y) => lastAt(x) - lastAt(y))[0] : seen.length > 1 ? seen[(k + 1) % seen.length] : now;
   };
-  const cuts = [{ at: 0, pic: 0, move: 'in' }];
+  const cuts = [{ at: 0, pic: first, move: 'in' }];
   const push = at => {
     const pic = pick(at, cuts[cuts.length - 1].pic), before = cuts.filter(c => c.pic === pic).length;
     shown.add(pic);
     // One that comes back comes back nearer, on one side and then the other (motion-frame.html, still).
     const moves = n > 1 ? MOVES : ONE_MOVES;
-    cuts.push({ at: r3(at), pic, move: list[pic]?.once ? 'named' : n > 1 && before ? AGAIN[(before - 1) % AGAIN.length] : moves[cuts.length % moves.length] });
+    cuts.push({ at: r3(at), pic, move: list[pic]?.once || list[pic]?.whole ? 'named' : n > 1 && before ? AGAIN[(before - 1) % AGAIN.length] : moves[cuts.length % moves.length] });
   };
   // The cuts on a name are kept first; an ordinary cut gives way to one that is near.
   const fixed = [...new Set(said.filter(at => at != null && at >= tl.hookEnd + SHOT_LEAST && tl.endAt - at >= SHOT_LEAST))].sort((x, y) => x - y);
@@ -678,6 +681,8 @@ export function candidates(edition, { room = MOST_PER_DAY, voice = null, told = 
    been passed over, or it was made without the voice the Reels now have,
    or under music that is not the channel's sound, or in an older form of
    the open and close (made again). Held and posted ones are left as they are. Pure. */
+/* What was asked by hand of a Reel's pictures: the one it opens on, the words one belongs to, whose portrait is wanted too. */
+export const askedOf = story => JSON.stringify([story?.openWith || null, story?.pictureAt?.length ? story.pictureAt : null, story?.filesAlso?.length ? story.filesAlso : null]);
 export function stale(edition, { held = [], posted = [], voice = null, sound = null, form = null, cut = null } = {}) {
   const out = [];
   const gone = id => (posted || []).some(r => r.edition === edition.id && r.post === id)
@@ -702,6 +707,8 @@ export function stale(edition, { held = [], posted = [], voice = null, sound = n
         || (form && !p.checked && p.motion.voice && (p.motion.form || 1) !== form && !(p.motion.form === 9 && !story.hook))
         || (badlySaid(p.motion) && (p.motion.tries || 1) < HEARD_TRIES)
         || (p.motion.narration != null && JSON.stringify(p.motion.scenes || []) !== JSON.stringify(story.scenes || []))
+        // Where its pictures go, set by hand since — and not of one looked at and passed.
+        || (p.motion.narration != null && !p.checked && askedOf(story) !== (p.motion.asked ?? askedOf({})))
         // Somebody in a picture named since: shown only as they are spoken of.
         || (p.motion.narration != null && (story.pictureWho || []).some(w => (p.motion.pictures || []).some(x => String(x.url).includes(w.match) && (x.who !== w.name || (x.whoAt ?? null) !== (w.at ?? null)))))
         || (p.motion.narration != null && p.motion.narration !== narrationOf(story).join(' ')))

@@ -10754,6 +10754,14 @@ ok('and the word above the headline follows the desk',
         const data = new Uint8ClampedArray(w * h * 4); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = busy(x / w) ? ((x + y) % 2 ? 230 : 20) : 90; data.set([v, v, v, 255], (y * w + x) * 4); } return { data }; } }) }) });
       const clock = at(x => x < 0.35), crowd = at(() => true);
       return clock > 0.1 && clock < 0.25 && crowd === null && at(() => false) === null && /personAt\(img\) \?\? subjectAt\(img\)/.test(src); })());
+    ok('a photograph set on words of the story is shown as they are said and not again; the one it opens on need not be the first, and the first is still seen', (() => {
+      const st = { headline: 'x', ours: 'x', hook: 'One protest over wages, and 11 cases against one activist.', told: ['Thousands of workers came out in April to ask for better pay, and some of it turned violent.', 'The police said an activist, Akriti Chaudhary, and a journalist, Satyam Verma, had stirred it up.', 'But this month the High Court threw out the order and told the state to pay him Rs 10 lakh.'] };
+      const pics = [{ name: 'Akriti Chaudhary and Satyam Verma', whole: true, once: false, cue: { say: 2, word: 'Akriti' } }, { open: true }, { cue: { say: 1, word: 'Thousands' }, once: true }, { cue: { say: 1, word: 'violent' }, once: true }];
+      const tl = MO.voicedTimeline(st, { parts: MO.narrationOf(st).map(text => ({ text, seconds: text.split(' ').length / 2.7 })), close: 1.5, pictures: pics });
+      const at = i => tl.cuts.filter(c => c.pic === i), said = w => tl.captions.find(c => c.words.some(x => x.startsWith(w))).at, verma = tl.captions.find(c => c.words.some(x => /^Verma/.test(x))).at;
+      const on = t => tl.cuts.filter(c => c.at <= t + 0.01).pop().pic;
+      return tl.cuts[0].pic === 1 && at(2).length === 1 && at(3).length === 1 && Math.abs(at(3)[0].at - said('violent')) < 0.02 && Math.abs(at(0)[0].at - said('Akriti')) < 0.02 && on(verma) === 0 && at(0)[0].move === 'named'
+        && MO.askedOf({ openWith: 'abcdef' }) !== MO.askedOf({}); })());
     ok('one photograph chosen by hand is enough for a Reel, and pictures put right by hand are tried again at once',
       /kept\.length < \(only\.length \? 1 : 2\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')) && /delete story\.movingTried;/.test(readFileSync(join(TEST_ROOT, 'automation/scenes.mjs'), 'utf8')));
     ok('a photograph named for one of the people in a story is shown as that name is said, never under another\'s', (() => {

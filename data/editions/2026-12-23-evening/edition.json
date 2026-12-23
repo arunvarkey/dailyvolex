@@ -2792,7 +2792,25 @@
           "moving": {
             "at": "2026-12-23T15:10:41.344Z",
             "made": "india-16-moving"
-          }
+          },
+          "pictureAt": [
+            {
+              "match": "69dcaa63ee4cd",
+              "say": 1,
+              "word": "Thousands"
+            },
+            {
+              "match": "L21lZGlhZDJjZjM2NzAt",
+              "say": 1,
+              "word": "violent"
+            },
+            {
+              "match": "dGhld2lyZS1pbi1wcm9kLXNvcnRkL21lZGlhZTY2MmYxNjAtZmVkMS0xMWYx",
+              "say": 2,
+              "word": "Akriti",
+              "again": true
+            }
+          ]
         },
         {
           "headline": "'Promoting 'Made-in-India' worldwide: PM Modi hits back at Oppn over Trump carpet row",
@@ -7579,6 +7597,14 @@
                   "t": "The new tour begins"
                 }
               ]
+            },
+            {
+              "say": 5,
+              "word": "deal",
+              "kind": "number",
+              "big": "3 years",
+              "small": "in Tamil Nadu",
+              "icon": "handshake"
             }
           ],
           "photoPassedLooks": [
@@ -7597,7 +7623,11 @@
           "moving": {
             "at": "2026-12-23T15:10:41.344Z",
             "made": "sports-2-moving"
-          }
+          },
+          "filesAlso": [
+            "Magnus Carlsen"
+          ],
+          "openWith": "Gukesh_in_2025"
         },
         {
           "headline": "Japan’s Akira Santillan given record seven-year tennis doping ban",

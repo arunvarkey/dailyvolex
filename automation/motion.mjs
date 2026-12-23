@@ -60,7 +60,7 @@ import { coverageFeeds, otherReports, isStockish, fileWanted, fileByAddress } fr
 import { downloadImage } from './lib/imagery.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
-import { faceIn, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
+import { faceIn, askedOf, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
 import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiveStale, fiveIdOf, isFive,
   FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { groupOf } from './lib/timing.mjs';
@@ -524,7 +524,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     // Three of the news itself are enough: a portrait from years ago, small and soft, came round three times in the Fraser-McGurk Reel (2026-12-22).
     if (kept.filter(p => !p.file).length >= ENOUGH_NEWS) break;
     if (passedOver(story, f.url)) continue;
-    if (!fileWanted(f, story)) { say(`  file picture of ${f.title}: not the one the story is about${f.place ? ' (a place)' : ''}`); continue; }
+    if (!fileWanted(f, story) && !(story.filesAlso || []).includes(f.name)) { say(`  file picture of ${f.title}: not the one the story is about${f.place ? ' (a place)' : ''}`); continue; }
     const raw = join(dir, `${key}-f${k}.raw`), out = join(dir, `${key}-f${k}.jpg`);
     k++;
     try {
@@ -807,7 +807,7 @@ async function makeAll(jobs, outDir) {
     /* Who is in a picture (scenes.mjs --who): it is shown as that name is said, with the name under it, and not again.
        The doctor's lawyer stood there, near, as the voice said "a psychiatrist, a psychologist and two nurses" had been
        convicted (Maradona, 2026-12-22): nobody is shown under words that are not about them. */
-    for (const p of pics) { const w = (at.story.pictureWho || []).find(x => String(p.url).includes(x.match)); if (w) p.who = { name: w.name, role: w.role, at: w.at ?? 0.5 }; }
+    for (const p of pics) { const w = (at.story.pictureWho || []).find(x => String(p.url).includes(x.match)); if (w) p.who = { name: w.name, role: w.role, at: w.at ?? 0.5, ...(/ and /.test(w.name) ? { both: true } : {}) }; }
     if (!pics.length) { say(`  ${j.post}: no picture to move`); TRIED.push({ edition: j.edition, post: j.post }); continue; }
     const view = { ...at.story, ours: told.join(' '), line: at.story.ours };
     // (A voice with something wrong in it is not kept.)
@@ -844,8 +844,9 @@ async function makeAll(jobs, outDir) {
         const people = titlesFor(r.told, { desk: r.section?.id });
         const tl = voicedTimeline(r.view, { open: said.open, close: said.close,
           ...(TOLD ? { rests: arcOf(r.told).map(a => a.rest) } : {}),
-          pictures: [...r.pics.map((p, i) => { const face = i && !p.who && !p.file && !p.own ? faceIn(p.url, people) : null;
-            return { name: p.who?.name || (p.file ? p.name : face), once: !!(p.who || p.own || p.person || face) }; }), ...(r.story.scenes || []).map(scene => ({ scene }))],
+          pictures: [...r.pics.map((p, i) => { const face = i && !p.who && !p.file && !p.own ? faceIn(p.url, people) : null, cue = (r.story.pictureAt || []).find(x => String(p.url).includes(x.match));
+            return { name: p.who?.name || (p.file ? p.name : face), once: cue ? !cue.again : !!(p.who || p.own || p.person || face), ...(cue ? { cue: { say: cue.say, word: cue.word } } : {}),
+              ...(p.who ? { whole: true } : {}), ...(r.story.openWith && String(p.url || '').includes(r.story.openWith) ? { open: true } : {}) }; }), ...(r.story.scenes || []).map(scene => ({ scene }))],
           parts: r.told.map((text, i) => ({ text, ...said.parts[i] })) });
         const mood = moodOf(r.story, r.section.id);
         const variant = variantFor(mood, { breaking: r.edition.kind === 'breaking' });
@@ -867,7 +868,7 @@ async function makeAll(jobs, outDir) {
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
-                    voice: VOICE, pace: PACE, cut: CUT, form: FORM, better: betterOf('news', FORM), measured: measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story) }), hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, narration: r.told.join(' '), ...(ours.length ? { scenes: ours } : {}),
+                    voice: VOICE, pace: PACE, cut: CUT, form: FORM, asked: askedOf(r.story), better: betterOf('news', FORM), measured: measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story) }), hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, narration: r.told.join(' '), ...(ours.length ? { scenes: ours } : {}),
                     pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file ? { file: true, name: p.name } : {}), ...(p.who ? { who: p.who.name, whoAt: p.who.at } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}, the ${look} look`);
