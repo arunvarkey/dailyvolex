@@ -136,7 +136,7 @@ A run the owner starts by hand builds as before.
 
 **The clock.** Doing what is due whenever something wakes is only half of it:
 something has to wake. `clock.yml` is one job that sleeps and, on every half
-hour from 06:30 to 23:00 in India, starts the watch (`lib/clock.mjs` decides
+hour, day and night, starts the watch (`lib/clock.mjs` decides
 when; `clock.mjs` does the asking). A job may run six hours, so before it
 ends it starts its successor. GitHub's schedule is still asked, but only to
 restart the clock if it has ever stopped; pushing `.github/clock-start` does
@@ -3565,6 +3565,8 @@ is built, tested when it is, and written up here when it lands.
 132. **A FILE picture is held on its person too** (2026-12-23). `motion-frame.html` left every file picture out of the
      holding, and what `--hold` said of one was not used: a stranger at Mahmood Habibi's shoulder stood there for four
      seconds, twice. The hand's word comes first; only a narrow one, shown whole, needs none.
+133. **The watch for breaking news does not sleep** (2026-12-23). It stopped from 23:00 to 06:30 in India, because "nobody
+     reads till seven". The owner is in Britain and posts then. `AWAKE` (`lib/clock.mjs`) is the whole day.
 
 ## What still grows
 

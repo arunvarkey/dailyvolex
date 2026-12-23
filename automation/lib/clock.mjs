@@ -27,10 +27,13 @@ const ms = t => (t instanceof Date ? t.getTime() : new Date(t).getTime());
 /* Minutes between ticks, on the clock: :00 and :30. */
 export const TICK_MINUTES = 30;
 
-/* The hours anybody is there to approve anything: 06:30 to 23:00 in India.
-   A watch at three at night can only open an issue nobody reads till seven,
-   by which time it is not breaking. */
-export const AWAKE = { from: 6 * 60 + 30, to: 23 * 60 };
+/* The hours anybody is there to approve anything: all of them. It was 06:30
+   to 23:00 in India, "a watch at three at night can only open an issue nobody
+   reads till seven". The owner lives in Britain, and posted six Reels at a
+   quarter to one in India's night (2026-12-23), the day they said "always,
+   when there is a news we post it": and from eleven at night until morning
+   nothing had looked for any. */
+export const AWAKE = { from: 0, to: 24 * 60 };
 
 const indiaMinutes = at => {
   const local = new Date(ms(at) + IST_MINUTES * MIN);

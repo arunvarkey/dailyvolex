@@ -5781,16 +5781,17 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
     nextTick('2026-12-05T09:07:10Z').toISOString() === '2026-12-05T09:30:00.000Z'
     && nextTick('2026-12-05T09:30:00Z').toISOString() === '2026-12-05T10:00:00.000Z'
     && TICK_MINUTES === 30);
-  ok('it starts the watch from half past six in the morning to eleven at night, in India',
-    isAwake('2026-12-05T01:00:00Z') && !isAwake('2026-12-05T00:59:00Z')
-    && isAwake('2026-12-05T17:29:00Z') && !isAwake('2026-12-05T17:30:00Z'));
-  ok('through a night it ticks and starts nothing', (() => {
+  // It slept from eleven at night until half past six in India; the owner posts from Britain at a quarter to one (2026-12-23).
+  ok('it starts the watch at every hour, the middle of India\'s night too',
+    isAwake('2026-12-05T01:00:00Z') && isAwake('2026-12-05T00:59:00Z')
+    && isAwake('2026-12-05T17:30:00Z') && isAwake('2026-12-05T21:30:00Z'));
+  ok('through a night every tick starts it', (() => {
     const night = clockPlan('2026-12-05T17:30:00Z', '2026-12-06T01:00:00Z');
-    return night.length === 15 && night.slice(0, -1).every(t => !t.start) && night.at(-1).start === true;
+    return night.length === 15 && night.every(t => t.start);
   })());
-  ok('in a day it starts the watch thirty-three times, in time for every edition', (() => {
+  ok('in a day it starts the watch every half hour, in time for every edition', (() => {
     const day = clockPlan('2026-12-05T00:00:00Z', '2026-12-05T23:59:00Z').filter(t => t.start).map(t => t.at.slice(11, 16));
-    return day.length === 33 && day.includes('02:30') && day.includes('07:00') && day.includes('12:00');
+    return day.length === 47 && day.includes('02:30') && day.includes('07:00') && day.includes('12:00');
   })(), '08:00, 12:30 and 17:30 in India are 02:30, 07:00 and 12:00 UTC');
   ok('the clock’s rule is pure: nothing in it is Node’s',
     !/from 'node:|require\(|process\./.test(readFileSync(join(TEST_ROOT, 'automation/lib/clock.mjs'), 'utf8')));

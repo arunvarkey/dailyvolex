@@ -4,7 +4,7 @@ name: Clock
 # and was started about three times a day, and on some days the builder was
 # not started at all. So the repository keeps its own time.
 #
-# One job that sleeps. On every half hour of the day in India it starts the
+# One job that sleeps. On every half hour, day and night, it starts the
 # watch — which looks for a breaking story and starts the builder if an
 # edition is due (automation/lib/clock.mjs decides when; lib/edition.mjs
 # decides what is due). A job may run six hours, so before this one ends it
