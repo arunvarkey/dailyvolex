@@ -11617,12 +11617,13 @@ ok('and the word above the headline follows the desk',
 /* 2026-12-23: the round-up had taken stories nobody had read, one under a newsroom's headline in capitals, and a newsroom's sentence under each of ours. */
 {
   const R = await import('./lib/roundup.mjs');
-  const st = (i, x = {}) => ({ headline: `Theirs number ${i} about river${i}`, display: x.ours ? `Ours number ${i} about river${i}` : undefined, original: `Theirs number ${i} about river${i}`, link: 'https://n.example/' + i, desk: i % 2 ? 'india' : 'world', score: 50 - i, published: '2026-12-23T08:00:00Z', ...x });
+  const about = ['', 'Bridge falls in Surat', 'Volcano erupts near Naples', 'Court frees fishermen', 'Tigers counted again in Corbett', 'Trains stop over fog', 'Chess comes home', '', '', 'Minister praises scheme'];
+  const st = (i, x = {}) => ({ headline: `${about[i]}, says paper`, display: x.ours ? `Ours: ${about[i]}` : undefined, original: `${about[i]}, says paper`, link: 'https://n.example/' + i, desk: i % 2 ? 'india' : 'world', score: 50 - i, published: '2026-12-23T08:00:00Z', ...x });
   const list = (id, stories) => ({ id, kind: 'daily', sections: [{ id: 'india', label: 'INDIA', stories, posts: [] }] });
-  const day = '2026-12-23', got = R.pick({ day, editions: [list(day, [st(1), st(2), st(9)]), list(day + '-evening', [1, 2, 3, 4, 5].map(i => st(i, { ours: `Our line on river${i}.` })))] }).stories;
+  const day = '2026-12-23', got = R.pick({ day, editions: [list(day, [st(1), st(2), st(9)]), list(day + '-evening', [1, 2, 3, 4, 5].map(i => st(i, { ours: `Our line on ${about[i]}.` })))] }).stories;
   ok('the round-up is of stories that were read, each with our headline and our line, whichever of the day\'s lists they were read in',
     got.length === 5 && got.every(x => /^Ours/.test(x.headline) && /^Our line/.test(x.line) && !('read' in x)), JSON.stringify(got.map(x => [x.headline, x.line])));
-  ok('and with too few read for one, the rest are asked too', R.pick({ day, editions: [list(day, [1, 2, 3, 4, 5].map(i => st(i))), list(day + '-evening', [st(6, { ours: 'Our line on river6.' })])] }).stories.length === 6);
+  ok('and with too few read for one, the rest are asked too', R.pick({ day, editions: [list(day, [1, 2, 3, 4, 5].map(i => st(i))), list(day + '-evening', [st(6, { ours: 'Our line on chess.' })])] }).stories.length === 6);
 }
 
 /* What the app shows (automation/lib/board.mjs), and places that hold nothing (the owner, 2026-12-23: "nothing works properly"). */
