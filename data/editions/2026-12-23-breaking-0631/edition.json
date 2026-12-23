@@ -1,0 +1,502 @@
+{
+  "id": "2026-12-23-breaking-0631",
+  "kind": "breaking",
+  "builtAt": "2026-12-23T06:31:32.109Z",
+  "pool": 1916,
+  "feedErrors": [
+    "gnews-nation: HTTP 429",
+    "et-markets: HTTP 403"
+  ],
+  "refusals": {
+    "read": 1916,
+    "published": 1,
+    "refused": 1660,
+    "consideredNotChosen": 255,
+    "byRule": {
+      "older than the window": {
+        "count": 1568,
+        "samples": [
+          {
+            "title": "Trump confirms deal to sell historic property near White House to his library foundation",
+            "source": "BBC News"
+          },
+          {
+            "title": "Russian air strikes kill at least seven in Ukraine on eve of Christmas ceasefire",
+            "source": "BBC News"
+          },
+          {
+            "title": "An uncontacted tribe has emerged from the Amazon in Brazil. What should happen now?",
+            "source": "BBC News"
+          },
+          {
+            "title": "India-Bangladesh tensions simmer as Hasina signals bid to return",
+            "source": "BBC News"
+          },
+          {
+            "title": "SpaceX makes historic double catch of Starship rocket",
+            "source": "BBC News"
+          },
+          {
+            "title": "Inside Trump's $25m deal to buy American Red Cross building",
+            "source": "BBC News"
+          },
+          {
+            "title": "Somalia's national airline is back, but for how long can it stay airborne?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Serbia blast death toll rises to 20 as Russia continues to deny involvement",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 60,
+        "samples": [
+          {
+            "title": "Gold muted as markets await US inflation data",
+            "source": "Reuters"
+          },
+          {
+            "title": "A 3.7bn-year-old continental core in Botswana is rewriting plate tectonics",
+            "source": "The Guardian"
+          },
+          {
+            "title": "How Afghan women pursue medical education despite Taliban restrictions on learning",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Activists in France sound alarm over country's far-right media machine",
+            "source": "CBC"
+          },
+          {
+            "title": "KP hospitals unable to pay enhanced stipend to house officers",
+            "source": "Dawn"
+          },
+          {
+            "title": "Kannada Cinema Roundtable: How was 2026 for Sandalwood?",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Australian national wanted in ₹239-crore bank fraud case extradited from Philippines: CBI",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Eight BCCL workers hospitalised due to suffocation after electrical fault in Dhanbad mine",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "not news": {
+        "count": 13,
+        "samples": [
+          {
+            "title": "Video. Latest news bulletin",
+            "source": "Euronews.com"
+          },
+          {
+            "title": "Parliament Winter Session Day 3 LIVE updates: Both Houses begin proceedings, Question Hour under way in Lok Sabha",
+            "source": "The Hindu"
+          },
+          {
+            "title": "India create history vs SL, leave Pakistan behind with record-breaking T20I feat",
+            "source": "Times of India"
+          },
+          {
+            "title": "Give 10% discount on railway tickets bought from vending machines: PAC",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Parliament Winter Session Live: Kiren Rijiju Says Govt Ready For Discussion On Tribal Rights Issue",
+            "source": "News18"
+          },
+          {
+            "title": "‘Electrolyser as a Service’: Decoding the GST classification puzzle in India's green hydrogen push",
+            "source": "Bar and Bench"
+          },
+          {
+            "title": "Stock markets decline in early trade on elevated crude oil prices, foreign fund outflows",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Rupee falls 13 paise to 92.95 against U.S. dollar in early trade",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "Xiang Biao on why China needs a rethink to give young people purpose",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "What Shreyas Iyer’s appointment as captain means for India’s ODI team",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "What Shreyas Iyer’s appointment as captain means for India’s ODI team",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "When business growth outpaces leadership capabilities, what should CEOs do differently?",
+            "source": "The Economic Times"
+          },
+          {
+            "title": "Technology mutual funds lose over 5% in 2026, emerge as worst performers. Should investors continue SIPs i",
+            "source": "The Economic Times"
+          },
+          {
+            "title": "What Shreyas Iyer’s appointment as captain means for India’s ODI team",
+            "source": "The Indian Express"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Clint Eastwood dead at 96",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "India’s Sugar Industry",
+            "source": "Press Information Bureau"
+          },
+          {
+            "title": "Government",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "Who is Juhi Bhatt?",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Shreyas Iyer to lead India against Zimbabwe; Ishan Kishan named vice-captain, no Vaibhav Sooryavanshi in",
+            "source": "The Times of India"
+          },
+          {
+            "title": "No godfather, no Grandmaster title: How an Andhra father went from chess novice to coaching some of India",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "AI is upending India’s legal sector and could reshape the profession’s future",
+            "source": "Scroll"
+          },
+          {
+            "title": "Despite NTCAs Objections, Wildlife Panel Recommends Proposals to Install Mobile Towers in Core Areas of Tiger Reserves",
+            "source": "TheWire.in"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "The Most-Read Vogue Business Stories of 2026",
+            "source": "Vogue"
+          },
+          {
+            "title": "India's Biggest Health Concerns: 10 Takeaways From The NDTV Lifeline Summit 2026",
+            "source": "NDTV"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Gauhati High Court orders Mizoram to compensate woman for mob attack triggered by police press release",
+            "source": "Bar and Bench"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Delhi fog: Air India, IndiGo issue advisories as over 150 flights face delays at IGI Airport",
+            "source": "Mint"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "PM Modi to unveil former PM Chaudhary Charan Singh's statue at his ancestral village in UP's Hapur",
+            "source": "Deccan Herald"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 35,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 9,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 0,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 14,
+    "newslaundry": 1,
+    "altnews": 10,
+    "gnews-wire": 17,
+    "gnews-newsminute": 9,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 0,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 24,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 16,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 9,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "9 workers found dead at Odisha home, suffocation from generator fumes suspected",
+          "display": "9 workers found dead at Odisha home, suffocation from generator fumes suspected",
+          "original": "9 workers found dead at Odisha home, suffocation from generator fumes suspected",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "India Today",
+                "title": "9 workers found dead at Odisha home, suffocation from generator fumes suspected",
+                "link": "https://www.indiatoday.in/india/story/9-labourers-found-dead-at-rented-home-in-odisha-cops-suspect-suffocation-from-generator-fumes-3067229-2026-12-23?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [
+                  "fumes"
+                ],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "9 workers die of suffocation after generator fumes fill house in Odisha; CM announces ₹4 lakh aid for kin",
+                "link": "https://www.hindustantimes.com/india-news/9-workers-die-of-suffocation-after-generator-fumes-fill-house-in-odisha-cm-announces-rs-4-lakh-aid-for-kin-101798004829334.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "fumes"
+                ],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "9 workers found dead in Odisha's Kandhamal, generator fumes suspected",
+                "link": "https://timesofindia.indiatimes.com/city/bhubaneswar/nine-workers-found-dead-in-kandhamal-generator-fumes-suspected/articleshow/136970357.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "fumes"
+                ],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline says “fumes” — a disagreement told as a fight. Every outlet carrying it uses wording like this.",
+              "The headline keeps this as somebody’s account; Hindustan Times states it as fact: “9 workers die of suffocation after generator fumes fill house in Odisha; CM announces ₹4 lakh aid for kin”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · Hindustan Times · India Today",
+          "sourceNames": [
+            "Times of India",
+            "Hindustan Times",
+            "India Today"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "HT Media / KK Birla family",
+            "Living Media"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "ANI",
+              "url": "https://x.com/ANI/status/2135611079674024214",
+              "page": "Hindustan Times",
+              "whose": "agency"
+            }
+          ],
+          "link": "https://www.indiatoday.in/india/story/9-labourers-found-dead-at-rented-home-in-odisha-cops-suspect-suffocation-from-generator-fumes-3067229-2026-12-23?utm_source=rss",
+          "summary": "At least nine labourers from Nayagarh were found dead in a rented house in Kandhamal district on Wednesday.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "At least nine labourers from Nayagarh were found dead in a rented house in Kandhamal district on Wednesday.",
+            "Police suspect they suffocated after inhaling exhaust fumes from a generator running indoors.",
+            "The workers, including masons, had been doing nearby construction work and staying together."
+          ],
+          "readFrom": "India Today",
+          "more": [
+            [
+              "Following information about the incident, senior police officers, including Kandhamal Superintendent of Police Ramendra Prasad, reached the spot.",
+              "The SP said the identities and addresses of the deceased, as well as the circumstances surrounding their deaths, would be established through a detailed investigation.",
+              "Odisha Chief Minister Mohan Charan Majhi expressed grief over the deaths and announced financial assistance of Rs 4 lakh each to the next of kin of the deceased."
+            ],
+            [
+              "The Chief Minister directed officials to conduct a detailed investigation and take strict action against those found responsible."
+            ]
+          ],
+          "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/representational-image-file-photo-itgd-232523968-16x9_0.png?VersionId=9FVOZjPHq0GDO2U6oDwdnSrqgTceW9hC",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/city/bhubaneswar/nine-workers-found-dead-in-kandhamal-generator-fumes-suspected/articleshow/136970357.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-136971277,imgsize-477776.cms"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/9-workers-die-of-suffocation-after-generator-fumes-fill-house-in-odisha-cm-announces-rs-4-lakh-aid-for-kin-101798004829334.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/23/1600x900/photo-1555861404-533a2800257f_1798004899946_vKo0_1798004917801_R4Uh_34e30fad-e2ba-4f1e-a8c3-5651ab8e546f_TiUW.jpg"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/story/9-labourers-found-dead-at-rented-home-in-odisha-cops-suspect-suffocation-from-generator-fumes-3067229-2026-12-23?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/representational-image-file-photo-itgd-232523968-16x9_0.png?VersionId=9FVOZjPHq0GDO2U6oDwdnSrqgTceW9hC"
+            }
+          ],
+          "published": "2026-12-23T05:52:27.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 17.15,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/city/bhubaneswar/nine-workers-found-dead-in-kandhamal-generator-fumes-suspected/articleshow/136970357.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-136971277,imgsize-477776.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “9 workers found dead at Odisha home, suffocation from generator fumes suspected”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "9 workers found dead at Odisha home, suffocation from generator fumes suspected",
+          "files": [
+            "data/editions/2026-12-23-breaking-0631/india/1/slide-1.jpg",
+            "data/editions/2026-12-23-breaking-0631/india/1/slide-2.jpg",
+            "data/editions/2026-12-23-breaking-0631/india/1/slide-3.jpg",
+            "data/editions/2026-12-23-breaking-0631/india/1/slide-4.jpg",
+            "data/editions/2026-12-23-breaking-0631/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-breaking-0631/india/1/slide-1.jpg",
+          "small": "data/editions/2026-12-23-breaking-0631/india/1/small.jpg",
+          "drawn": "2026-12-23T06:31:38.766Z",
+          "alts": "data/editions/2026-12-23-breaking-0631/india/1/alt.json",
+          "caption": "data/editions/2026-12-23-breaking-0631/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"9 workers found dead at Odisha home, suffoca…\" — The headline says “fumes” — a disagreement told as a fight. Every outlet carrying it uses wording like this.",
+    "\"9 workers found dead at Odisha home, suffoca…\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “9 workers die of suffocation after generator fumes fill house in Odisha; CM announces ₹4 lakh aid for kin”.",
+    "Feeds that failed: gnews-nation: HTTP 429; et-markets: HTTP 403",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
