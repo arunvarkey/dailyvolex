@@ -4529,12 +4529,12 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://www.bbc.co.uk/news/articles/cre33wvjq8qno?at_medium=RSS&at_campaign=rss",
-          "summary": "Traffic was suspended across a bridge connecting Russian-occupied mainland Ukraine to Crimea after 10 drones struck it, said Vladimir Saldo, the local Moscow-installed governor.",
+          "summary": "The ceasefire is to last 48 hours, from the first minutes of 24 December to the first minutes of 26 December, Moscow time.",
           "summaryFrom": "standfirst",
           "details": [
-            "Traffic was suspended across a bridge connecting Russian-occupied mainland Ukraine to Crimea after 10 drones struck it, said Vladimir Saldo, the local Moscow-installed governor.",
             "The ceasefire is to last 48 hours, from the first minutes of 24 December to the first minutes of 26 December, Moscow time.",
-            "Two more pauses are planned, over New Year and over the Orthodox Christmas in January, and the US helped to agree them."
+            "Two more pauses are planned, over New Year and over the Orthodox Christmas in January, and the US helped to agree them.",
+            "In the hours before the ceasefire began, Russian missiles and drones hit cities across Ukraine and killed at least 16 people."
           ],
           "readFrom": "BBC News",
           "more": [
@@ -4610,9 +4610,16 @@
                 "https://www.rte.ie/news/world/2026/1214/1602912-ukraine-russia-ceasefire/",
                 "https://www.washingtonpost.com/world/2026/12/11/russia-agrees-holiday-ceasefire-ukraine-after-trump-putin-call/"
               ]
+            },
+            {
+              "say": "In the hours before the ceasefire began, Russian missiles and drones hit cities across Ukraine and killed at least 16 people.",
+              "from": [
+                "https://www.ksl.com/article/51654088/an-hourslong-russian-barrage-on-the-eve-of-a-christmas-ceasefire-kills-16-in-ukraine",
+                "https://www.aol.com/articles/deadly-russian-air-strikes-kill-092121000.html"
+              ]
             }
           ],
-          "revised": 10,
+          "revised": 12,
           "theirHeadline": "Russia and Ukraine step up attacks on bridges ahead of first Christmas ceasefire",
           "ownHeadline": true,
           "ours": "Russia and Ukraine have begun a 48-hour ceasefire for Christmas, and both say they will answer if the other side breaks it.",
@@ -4621,7 +4628,7 @@
           "told": [
             "Russia and Ukraine have said theirs will, from the start of 24 December, in the first Christmas ceasefire of a war that has lasted nearly five years.",
             "It was agreed with help from the US, and two more pauses are planned, over New Year and over the Orthodox Christmas in January.",
-            "But only on Tuesday, a Russian air attack on the city of Zaporizhzhia killed six people, two of them after a supermarket was hit.",
+            "But in the hours before it began, Russian missiles and drones hit cities across Ukraine, and at least 16 people were killed.",
             "So both sides say they will answer if the other breaks it, and people there have two days to find out if the sky stays quiet."
           ],
           "whole": {
@@ -4629,10 +4636,12 @@
             "matters": "So both sides say they will answer if the other breaks it, and people there have two days to find out if the sky stays quiet."
           },
           "picturePages": [
-            "now:https://www.lbc.co.uk/article/russia-ukraine-christmas-ceasefire-5HjdprP_2/",
-            "now:https://euromaidanpress.com/2026/12/22/a-christmas-truce-is-meant-to-stop-the-missiles-zelenskyy-says-russia-is-preparing-new-strikes/",
-            "now:https://www.rte.ie/news/world/2026/1214/1602912-ukraine-russia-ceasefire/",
-            "now:https://censor.net/en/news/4040279/ukraine-will-respond-in-kind-to-russian-violations-of-holiday-ceasefire-zelenskyy"
+            "now:https://www.bbc.com/news/articles/cqgkk722013zo",
+            "now:https://www.ksl.com/article/51654088/an-hourslong-russian-barrage-on-the-eve-of-a-christmas-ceasefire-kills-16-in-ukraine",
+            "now:https://www.wmur.com/article/russian-barrage-ukraine-christmas-ceasefire/74781763",
+            "now:https://www.local10.com/business/2026/12/23/death-toll-in-hourslong-russian-barrage-on-ukraine-reaches-16/",
+            "now:https://www.yahoo.com/news/world/articles/ukraine-truce-starts-day-massive-211231285.html",
+            "now:https://www.lbc.co.uk/article/russia-ukraine-christmas-ceasefire-5HjdprP_2/"
           ],
           "scenes": [
             {
@@ -4665,22 +4674,39 @@
             },
             {
               "say": 3,
-              "word": "Zaporizhzhia",
-              "kind": "map",
-              "map": "world",
-              "marks": [
-                {
-                  "id": "ua",
-                  "label": "Ukraine"
-                }
-              ]
+              "word": "16",
+              "kind": "number",
+              "big": "16 killed",
+              "small": "in the hours before it began",
+              "icon": "flame"
             }
           ],
-          "toldAt": "2026-12-23T22:24:31.841Z",
+          "toldAt": "2026-12-23T22:42:12.468Z",
           "moving": {
             "at": "2026-12-23T22:40:43.099Z",
             "made": "world-7-moving"
-          }
+          },
+          "photoPassed": [
+            "https://assets.kyivindependent.com/content/images/2026/12/AP26357324536687_20261223-130540_20261223-170315-4x3.jpg",
+            "https://assets.kyivindependent.com/content/images/2026/12/AP26357324536687_20261223-130540_20261223-170315-16x9.jpg",
+            "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/24/thumbs_b_c_fa223addabbc7ae7c895a0b196c667d3.jpg",
+            "https://static.dw.com/image/75225060_804.jpg",
+            "https://static.dw.com/image/75225060_6.jpg",
+            "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/addd/live/296f2e00-fe10-11f1-946f-6352b676968a.jpg"
+          ],
+          "photoPassedLooks": [
+            "8e3696a6a66df1eb",
+            "2f77b62223cdf9cb",
+            "96d6d652a625f96b",
+            "3b9bb1b1e3e6bccc",
+            "978f2f371399150a",
+            "33076f6b3138b404",
+            "b6333a193527595a",
+            "b7b6b6b62e0e3915",
+            "7172b37165ddb992",
+            "e468d8d8ac6c6e0e",
+            "eadc9436cec78707"
+          ]
         },
         {
           "headline": "EU, Netherlands push back on new US chip curbs in latest trade dispute",
@@ -6096,7 +6122,7 @@
           ],
           "cover": "data/editions/2026-12-23/world/7/slide-1.jpg",
           "small": "data/editions/2026-12-23/world/7/small.jpg",
-          "drawn": "2026-12-23T22:23:48.895Z",
+          "drawn": "2026-12-23T22:42:07.428Z",
           "alts": "data/editions/2026-12-23/world/7/alt.json",
           "caption": "data/editions/2026-12-23/caption-world-7.txt",
           "commentOn": "",
@@ -8540,5 +8566,5 @@
     "41 of 52 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T06:33:29.557Z",
-  "revisedAt": "2026-12-23T22:40:43.099Z"
+  "revisedAt": "2026-12-23T22:42:12.469Z"
 }
