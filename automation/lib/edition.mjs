@@ -550,6 +550,11 @@ export function pointTo(today, edition, now = Date.now()) {
     ...(edition.own ? { own: true } : {}),
   };
   const out = { regular: today?.regular || null, breaking: [...(today?.breaking || [])] };
+  // The list just before: its Reels not posted yet stay on the Reels page when a new list comes (lib/board.mjs).
+  const was = out.regular && out.regular.id !== edition.id && slotOfId(edition.id) ? [out.regular] : [];
+  out.earlier = [...was, ...(today?.earlier || [])].filter((b, i, all) => b.id !== edition.id && all.findIndex(x => x.id === b.id) === i
+    && now - Date.parse(b.builtAt) < 48 * 3600000).slice(0, 2);
+  if (!out.earlier.length) delete out.earlier;
   if (slotOfId(edition.id)) out.regular = ptr;
   else if (edition.kind === 'breaking')
     out.breaking = [ptr, ...out.breaking.filter(b => b.id !== ptr.id)];

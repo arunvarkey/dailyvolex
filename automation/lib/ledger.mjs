@@ -84,6 +84,8 @@ export function record(ledger, { edition, plan, published = [], issue = null, no
 
     items.push({
       title: story.original || story.headline || p.label,
+      // Our own headline, which is what the app says went out; the title is the newsroom's, for matching.
+      ...(story.display && story.display !== (story.original || story.headline) ? { head: story.display } : {}),
       link: story.link || null,
       section: p.section || null,
       post: p.id || null,

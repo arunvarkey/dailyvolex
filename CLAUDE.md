@@ -114,6 +114,10 @@ The rules below win over them, and nothing is ever made up.
   The owner reads on a phone and is not technical.
 - Say nothing when there is nothing to say.
 
+- **The app is looked at as the owner sees it** ("I cant find the reel in dv" … "nothing
+  works properly", 2026-12-23): after a change to it, and before telling the owner to tap
+  something in it, open every page at phone size with the real lists and find that thing there.
+
 ## 3. Never
 
 - Never post, approve, or start a publish run. Only the owner's own `/approve`

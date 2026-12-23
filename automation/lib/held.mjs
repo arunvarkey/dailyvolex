@@ -25,6 +25,8 @@
  *             will: a post that may have gone out is never sent again.
  *   posted    Instagram gave a receipt
  *   failed    it was started, and no receipt came back
+ *   withdrawn its story was taken back before its time: passed over, and its
+ *             place is free again
  *
  * Pure. Entries in, entries out.
  */
@@ -77,16 +79,20 @@ export function takenTimes(entries = [], ledgerRows = [], { now = Date.now(), ga
      a post approved the minute the round-up went out would otherwise be
      made to wait half an hour for something that is not beside it. */
   const inTheLine = e => !/-roundup$/.test(String(e.edition || ''));
+  /* A place kept for a post that has gone out another way, or whose story was
+     withdrawn, is free. On 2026-12-23 three of the day's six were kept so — two
+     posted in the night with `now`, one taken back — and what the owner approved
+     next was put off to the 25th and the 26th. (One that went out is counted once, by the record.) */
   const held = entries
     .filter(e => e && String(e.run) !== String(except) && inTheLine(e))
-    .flatMap(e => (e.posts || []).map(p => ms(p.due)));
+    .flatMap(e => (e.posts || []).filter(p => p.state !== 'withdrawn' && !alreadyPosted(p, e.edition, ledgerRows)).map(p => ms(p.due)));
   const posted = (ledgerRows || []).filter(r => r && r.as !== 'story').map(r => ms(r.posted));
   return [...held, ...posted].filter(t => Number.isFinite(t) && t >= from)
     .map(t => new Date(t).toISOString());
 }
 
 /* The index the app reads. */
-export function indexOf(entries = [], now = Date.now()) {
+export function indexOf(entries = [], now = Date.now(), ledgerRows = []) {
   // Nothing in here but the entries: an index that carried the time it was
   // written would differ every time it was rebuilt, and every approval would
   // push a commit to say that nothing had changed.
@@ -96,7 +102,7 @@ export function indexOf(entries = [], now = Date.now()) {
     held: entries.filter(e => e && !isStale(e, now))
       .map(e => ({ run: e.run, runUrl: e.runUrl, issue: e.issue, edition: e.edition,
                    heldAt: e.heldAt,
-                   posts: (e.posts || []).filter(p => p.state !== 'posted')
+                   posts: (e.posts || []).filter(p => !finished(p, e.edition, ledgerRows))
                      .map(p => ({ id: p.id, label: p.label, due: p.due,
                                   ...(p.state === 'failed' ? { failed: true } : {}) })) }))
       .filter(e => e.posts.length)
@@ -111,6 +117,19 @@ export function alreadyPosted(post, edition, ledgerRows = []) {
   return (ledgerRows || []).some(r =>
     (r.edition && r.edition === edition && r.post === post.id)
     || (!r.edition && r.title && post.label && r.title === post.label));
+}
+
+/* Nothing more will come of it: out, by this approval or another, or taken back. */
+export const finished = (p, edition, ledgerRows = []) =>
+  p.state === 'posted' || p.state === 'withdrawn' || alreadyPosted(p, edition, ledgerRows);
+
+/* The story of a post was withdrawn: it, and anything made from it, is passed
+   over wherever it is lined up. The entries that change, changed. */
+export function takeBack(entries, edition, postId, now = Date.now()) {
+  const its = id => id === postId || String(id).startsWith(postId + '-');
+  return (entries || []).filter(e => e && e.edition === edition && (e.posts || []).some(p => !p.state && its(p.id)))
+    .map(e => ({ ...e, posts: e.posts.map(p => p.state || !its(p.id) ? p
+      : { ...p, state: 'withdrawn', at: new Date(now).toISOString() }) }));
 }
 
 /* ── One post a turn ──────────────────────────────────────────── */

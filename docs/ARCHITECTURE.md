@@ -3439,6 +3439,22 @@ is built, tested when it is, and written up here when it lands.
     stuck together: ETV Bharat's "thumbnail" pictures always carry the logo,
     and one saved as "untitled-design" was put together by hand. Both MARKED.
 
+113. **One board, and the app drawn from it (2026-12-23).** "I cant find the
+    reel in dv" … "its high time you correct everything nothing works
+    properly". Looked at whole, at the size of the owner's phone, it was
+    true: the Reels page said "none yet" with two ready and eight approved;
+    a breaking story's Reel was nowhere; one passed was hidden as "not read
+    yet"; "Goes out 2:30" stood on two rows, two days apart, in the UK's
+    time; one button would have posted twenty at once; and three of the day's
+    six places were kept for posts already out or withdrawn, so that new
+    approvals went to the 25th and 26th. `automation/lib/board.mjs` works out
+    once what is ready, waiting, out and being checked, and what each day
+    holds; Today and Reels both draw it. Every time has its day, India first.
+    `held.mjs` frees a place that holds nothing, `dv.mjs withdraw` takes a
+    story out of the line, and what goes out before 6 am in India uses up
+    none of that day's six (`DAY_OPENS`). Before an app change is sent, every
+    page is photographed at phone size with the real lists, and looked at.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

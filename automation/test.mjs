@@ -4990,11 +4990,11 @@ await (async () => {
       smallName('a/b/moving-cover.jpg') === 'a/b/moving-cover-small.jpg' && smallCanvas().includes(`c.width = ${CARD_SMALL}`)
       && smallCover('/nowhere', 'none.jpg') === '' && smallCover('/nowhere', '') === '');
     const page = readFileSync(join(TEST_ROOT, 'index.html'), 'utf8');
-    ok('the plan shows the day whole — what is out, what waits, the two checks — and proposes no story out or approved already, from whatever list',
-      /const spoken = new Set\(\[\.\.\.outToday\.map\(r => r\.title\), \.\.\.heldGroups\.map\(h => h\.label\)\]/.test(page) && page.includes('!spoken.has(plainName(story))')
-      && page.includes('six-routine') && page.includes('six-gone') && page.includes('Today’s plan'));
+    ok('what goes out is shown day by day, and no story out or approved already is proposed, from whatever list; nothing posts them all at once',
+      /const spoken = new Set\(\[\.\.\.outToday\.map\(r => r\.title\), \.\.\.waitingAll\.map\(w => w\.label\)\]/.test(page) && page.includes('!spoken.has(plainName(x.story))')
+      && page.includes('B.dayPlan(') && page.includes('six-out') && !/Post all \$\{/.test(page));
     ok('the list draws the small copy where a post has one, and the card itself where it has not',
-      page.includes('esc(post.small || slides[0])') && page.includes("esc(r.c.small || r.c.cover || '')") && page.includes("esc(c.small || c.cover || '')"));
+      page.includes('esc(post.small || slides[0])') && /cover: p\.small \|\| p\.cover \|\| ''/.test(readFileSync(join(TEST_ROOT, 'automation/lib/board.mjs'), 'utf8')) && page.includes("esc(c.small || c.cover || '')"));
     const from = page.slice(page.indexOf('async function loadToday('), page.indexOf("document.getElementById('refreshTop');"));
     ok('what the list is made of is asked for together, and a list that has not changed is not drawn again',
       !/fetch\('data\//.test(from.slice(0, from.indexOf('window.__todayPoll'))) && /for \(const f of TODAY_FILES\) get\(f\)/.test(from)
@@ -11566,6 +11566,38 @@ ok('and the word above the headline follows the desk',
     /S\.clips\[pic\] \|\| \{\}\)\.fps \|\| 30/.test(page) && /S\.clips \|\| \[\]\)\[0\]\?\.own\) return 0/.test(page) && /!S\.clips\[top\.pic\]\.own/.test(page));
   ok('what a film shows is said by two newsrooms or not at all, and held to every rule a story read from a newsroom is',
     /outlets\.length < 2/.test(src) && ['whyNotHeadline', 'whyNotOurs', 'whyNotTold', 'whyNotWhole', 'whyNotOpening', 'whyNotCover', 'whyNotLooked', 'whyNotScenes'].every(w => src.includes(`...${w}(`) || src.includes(`${w}(f.say`) || src.includes(`${w}(s.scenes`)));
+}
+
+/* What the app shows (automation/lib/board.mjs), and places that hold nothing (the owner, 2026-12-23: "nothing works properly"). */
+{
+  const B = await import('./lib/board.mjs'), T = await import('./lib/timing.mjs'), H = await import('./lib/held.mjs');
+  const now = Date.parse('2026-12-23T01:00:00Z'), ED = '2026-12-22-evening';
+  const story = (id, x = {}) => ({ headline: 'Story ' + id, display: 'Story ' + id, original: 'Theirs ' + id, link: 'https://n.example/' + id, coverLine: 'Few words ' + id, ...x });
+  const video = (id, x = {}) => ({ kind: 'video', id: id + '-moving', of: id, story: 'Story ' + id, files: ['f/' + id + '.mp4'], small: 's.jpg', seconds: 40, motion: { made: '2026-12-22T20:00:00Z' }, checked: '2026-12-22T21:00:00Z', ...x });
+  const list = { id: ED, kind: 'daily', builtAt: '2026-12-22T12:00:00Z', sections: [{ id: 'world', label: 'WORLD', stories: ['world-1', 'world-2', 'world-3', 'world-4', 'world-5'].map(i => story(i, i === 'world-4' ? { withdrawn: 'talk' } : {})),
+    posts: [video('world-1'), video('world-2'), video('world-3', { checked: null }), video('world-4'), video('world-5')] }] };
+  const breaking = { id: '2026-12-23-breaking-0016', kind: 'breaking', builtAt: '2026-12-23T00:16:00Z', sections: [{ id: 'india', label: 'INDIA', stories: [story('india-1')], posts: [video('india-1')] }] };
+  const held = [{ run: '1', runUrl: 'u', edition: ED, posts: [{ id: 'world-2-moving', label: 'Story world-2 (reel)', due: '2026-12-25T02:30:00Z' }, { id: 'world-4', label: 'Story world-4', due: '2026-12-23T07:30:00Z' }, { id: 'india-12', label: 'Out already', due: '2026-12-23T16:00:00Z' }] }];
+  const ledger = [{ edition: ED, post: 'india-12', title: 'Out already', kind: 'carousel', posted: '2026-12-22T23:16:00Z' }, { edition: 'before', post: 'world-9-moving', link: 'https://n.example/world-5', title: 'Theirs world-5', kind: 'video', posted: '2026-12-21T10:00:00Z' }];
+  const w = B.lineUp({ held, ledger, editions: [list], now });
+  ok('what has gone out another way, and what was withdrawn, is not counted as waiting', w.map(x => x.id).join() === 'world-2-moving' && w[0].label === 'Story world-2', JSON.stringify(w));
+  const r = B.reelsOf({ editions: [list, breaking], ledger, waiting: w, now });
+  ok('every Reel is where it belongs: ready with the breaking one first, waiting with its time, being checked; none withdrawn, and none of a story whose Reel is out',
+    r.ready.map(x => x.id).join() === 'india-1-moving,world-1-moving' && r.ready[0].edition === breaking.id && r.waiting.map(x => x.id).join() === 'world-2-moving' && r.waiting[0].due && r.waiting[0].head === 'Few words world-2'
+      && r.checking.map(x => x.id).join() === 'world-3-moving' && r.posted.length === 1, JSON.stringify({ ready: r.ready.map(x => x.id), w: r.waiting.map(x => x.id), c: r.checking.map(x => x.id) }));
+  ok('a time always has its day: today, tomorrow, then the day by name, by India\'s calendar',
+    [B.dayWords('2026-12-23T02:30:00Z', now), B.dayWords('2026-12-24T02:30:00Z', now), B.dayWords('2026-12-25T02:30:00Z', now), B.dayWords('2026-12-23T19:00:00Z', now)].join('|') === 'Today|Tomorrow|Fri 25 Dec|Tomorrow',
+    [B.dayWords('2026-12-25T02:30:00Z', now), B.dayWords('2026-12-23T19:00:00Z', now)].join('|'));
+  const days = B.dayPlan({ waiting: w, ledger, T, now });
+  ok('the days are laid out: today\'s free places, what is out, and the days after with what goes out in them',
+    days[0].name === 'Today' && days[0].out.length === 1 && days[0].rows.filter(x => x.state === 'free').length === 6 && days[1].key === '2026-12-25' && days[1].rows.some(x => x.state === 'waiting' && x.id === 'world-2-moving'), JSON.stringify(days.map(d => [d.key, d.out.length, d.rows.map(x => x.state)])));
+  const taken = H.takenTimes(H.takeBack(held, ED, 'world-4', now).concat([]), ledger, { now, since: T.indiaMidnight(now) });
+  ok('a place kept for a post already out, or withdrawn, is given to the next one approved; and a post of the small hours uses up none of the day\'s six',
+    T.places(6, { now, taken }).map(p => p.due.slice(0, 16)).join() === '2026-12-23T02:30,2026-12-23T05:30,2026-12-23T07:30,2026-12-23T11:30,2026-12-23T13:30,2026-12-23T16:00', JSON.stringify(taken));
+  const back = H.takeBack(held, ED, 'world-2', now);
+  ok('a story withdrawn takes its Reel out of the line with it, wherever it is lined up, and no other story\'s',
+    back.length === 1 && back[0].posts[0].state === 'withdrawn' && !back[0].posts[1].state && H.takeBack(held, 'another', 'world-2').length === 0
+      && H.indexOf(back, now, ledger).held.flatMap(e => e.posts).map(p => p.id).join() === 'world-4');
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

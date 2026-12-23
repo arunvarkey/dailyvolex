@@ -45,6 +45,9 @@ export const SHARE = { india: 3, world: 2, other: 1 };
 export const groupOf = section => (section === 'india' || section === 'world' ? section : 'other');
 /* A place missed by less than this is still open; two posts keep this far apart. */
 export const STILL_OPEN_MINUTES = 60, APART_MINUTES = 45;
+/* What goes out while India sleeps uses up none of the day's six: three posted with `now` at 4:46 in the
+   morning, India time, left no room for the evening of that day (2026-12-23). */
+export const DAY_OPENS = 6 * 60;
 
 /* Before that: no hours any more. The owner, 2026-12-16: "we dont need to stick to
    time or certain time for normal post go ahead when you get the news". An
@@ -96,7 +99,7 @@ export const indiaMidnight = at => new Date(india(at).midnight);
    at its own time or not. */
 export function dayPlaces(day, { now = Date.now(), taken = [] } = {}) {
   const midnight = india(day).midnight, t0 = ms(now);
-  const from = SIX_FROM > midnight && SIX_FROM < midnight + DAY * MIN ? SIX_FROM : midnight;
+  const opens = midnight + DAY_OPENS * MIN, from = SIX_FROM > opens && SIX_FROM < midnight + DAY * MIN ? SIX_FROM : opens;
   const used = taken.map(ms).filter(t => t >= from && t < midnight + DAY * MIN);
   let left = SIX.length - used.length;
   return SIX.map(s => {

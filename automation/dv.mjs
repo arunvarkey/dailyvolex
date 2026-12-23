@@ -39,7 +39,7 @@ import { plan } from './lib/plan.mjs';
 import { whatToAskAgain } from './lib/askagain.mjs';
 import { record } from './lib/ledger.mjs';
 import { decide, sayWhen, indiaClock, indiaMidnight, GAP_MINUTES } from './lib/timing.mjs';
-import { entryFor, takenTimes, indexOf, isStale, next, claim, settled, turnsFor, TURN_MS } from './lib/held.mjs';
+import { entryFor, takeBack, takenTimes, indexOf, isStale, next, claim, settled, turnsFor, TURN_MS } from './lib/held.mjs';
 import { sleepUntil } from './lib/wait.mjs';
 import { roundupCatchUp } from './lib/roundup.mjs';
 import { readFeed, fillIn, FEED } from './lib/readmore.mjs';
@@ -302,7 +302,7 @@ async function heldEntries() {
 async function writeHeldIndex(now = Date.now()) {
   for (const e of await heldEntries())
     if (isStale(e, now)) await rm(join(ROOT, HELD_DIR, `${e.run}.json`), { force: true });
-  const index = indexOf(await heldEntries(), now);
+  const index = indexOf(await heldEntries(), now, (await readJson(join(ROOT, 'data/ledger.json'), { posted: [] }))?.posted || []);
   await writeFile(join(ROOT, HELD_INDEX), JSON.stringify(index, null, 2) + '\n', 'utf8');
   return index;
 }
@@ -580,10 +580,19 @@ async function cmdWithdraw() {
   // at it (it may not be today's).
   edition.revisedAt = new Date().toISOString();
   await saveInPlace(ROOT, edition);
-  console.log(`${post} (“${named?.story || '?'}”) is withdrawn from ${id}: ${why}`);
+  // Lined up already: passed over, and its place in the day is free again.
+  const back = takeBack(await heldEntries(), id, post);
+  for (const e of back) await writeFile(join(ROOT, HELD_DIR, `${e.run}.json`), JSON.stringify(e, null, 2) + '\n', 'utf8');
+  await writeHeldIndex();
+  console.log(`${post} (“${named?.story || '?'}”) is withdrawn from ${id}: ${why}${back.length ? ' — it was lined up, and its place is free again' : ''}`);
+}
+/* The list of what is lined up, written again from the files and the record. */
+async function cmdHeldIndex() {
+  const x = await writeHeldIndex();
+  console.log(`${x.held.flatMap(e => e.posts).length} post(s) lined up`);
 }
 
-const COMMANDS = { offer: cmdOffer, reoffer: cmdReoffer, supersede: cmdSupersede, plan: cmdPlan, withdraw: cmdWithdraw,
+const COMMANDS = { offer: cmdOffer, reoffer: cmdReoffer, supersede: cmdSupersede, plan: cmdPlan, withdraw: cmdWithdraw, 'held-index': cmdHeldIndex,
                    record: cmdRecord, prune: cmdPrune, day: cmdDay, stamp: cmdStamp,
                    hold: cmdHold, due: cmdDue, until: cmdUntil, settle: cmdSettle,
                    release: cmdRelease, catchup: cmdCatchup, claim: cmdClaim,

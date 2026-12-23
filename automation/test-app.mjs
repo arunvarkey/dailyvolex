@@ -304,9 +304,9 @@ try {
       return r.sz < 128 && r.lines.every(l => ctx.measureText(l).width <= W); })()`));
 
   /* ── The three things it is for ─────────────────────────────── */
-  ok('there are five tabs: what to post, the evening round-up, Reels, what was posted, and making a card',
+  ok('there are five tabs: what to post, Reels beside it, what was posted, the evening round-up, and making a card',
     await js(`[...document.querySelectorAll('#mob-tabs .mob-tab')].map(t => t.dataset.panel).join()`)
-      === 'today,specials,reels,posted,editor');
+      === 'today,reels,posted,specials,editor');
   ok('the Specials tab is marked while tonight’s round-up has not been looked at',
     await until(`document.querySelector('.mob-tab[data-panel="specials"]').classList.contains('has-new')`));
   ok('the tab bar sits on the bottom of the screen',
@@ -322,11 +322,11 @@ try {
         && !b.querySelector('.tp-pick')
         && decodeURIComponent(b.querySelector('a.today-approve').href).includes('edition: ${edition.id}'); })()`),
     'the first breaking story the watch found took the place of the day’s eight');
-  ok('a breaking story\'s Reel is at the top of the page, over the day\'s plan, with its own button, though its cards are too old to offer',
-    await js(`(() => { const r = document.querySelectorAll('#todayBody .today-breakreel'); if (r.length !== 1) return 'found ' + r.length;
-      const a = r[0].querySelector('a.today-approve'), six = document.querySelector('#todayBody .today-six'), h = a ? decodeURIComponent(a.href) : '';
-      return r[0].querySelector('video') && h.includes('title=/approve india-1-moving now') && h.includes('edition: ${BR_ID}') && /Its few words/.test(r[0].textContent)
-        && (!six || (r[0].compareDocumentPosition(six) & 4)) && !document.querySelector('#todayBody details[data-id="${BR_ID}"]') ? 'yes' : 'no ' + h; })()`) === 'yes');
+  ok('a breaking story\'s Reel is at the top of the page, over what goes out, with its own buttons, though its cards are too old to offer',
+    await js(`(() => { const r = document.querySelectorAll('#todayBody .today-reelcard[data-reel="${BR_ID}|india-1-moving"]'); if (r.length !== 1) return 'found ' + r.length;
+      const h = [...r[0].querySelectorAll('a.today-btn')].map(a => decodeURIComponent(a.href)), six = document.querySelector('#todayBody .today-six');
+      return r[0].querySelector('video') && h.length === 2 && h[0].includes('title=/approve india-1-moving now') && h[1].includes('title=/approve india-1-moving evening') && h.every(x => x.includes('edition: ${BR_ID}'))
+        && /Breaking/.test(r[0].textContent) && /Its few words/.test(r[0].textContent) && (!six || (r[0].compareDocumentPosition(six) & 4)) && !document.querySelector('#todayBody details[data-id="${BR_ID}"]') ? 'yes' : 'no ' + h.join(); })()`) === 'yes');
   ok('every post offered is a row',
     await js(`${rows}.length`) === offered.length, `${await js(`${rows}.length`)} of ${offered.length}`);
   ok('a row shows the card, what it is about, and its headline — without being opened',
@@ -340,7 +340,7 @@ try {
   ok('a headline has the width of the row, not a column beside a label',
     await js(`${rows}.every(d => d.querySelector('.tp-head').getBoundingClientRect().width > 200)`));
   ok('the rows are grouped under India and International',
-    await js(`[...document.querySelectorAll('#todayBody .today-desk')].filter(h => !h.closest('.today-six') && !h.closest('.today-breakreel')).map(h => h.firstChild.textContent.trim()).join()`)
+    await js(`[...document.querySelectorAll('#todayBody .today-desk')].filter(h => !h.closest('.today-six')).map(h => h.firstChild.textContent.trim()).join()`)
       === ['Breaking', ...edition.sections.map(s => s.label[0] + s.label.slice(1).toLowerCase())].join());
 
   /* The channel's beat (lib/beat.mjs): a story on it says so to the owner,
@@ -350,8 +350,8 @@ try {
   ok('the sample edition has stories on the channel’s beat, on the India desk only',
     onBeat.length > 0 && edition.sections.filter(s => s.id !== 'india').every(s => s.stories.every(st => !st.beat)),
     `${onBeat.length} on the beat`);
-  ok('a story on the beat says so on its row, with the subject',
-    await js(`[...document.querySelectorAll('#todayBody .tp-meta')].some(m => /our beat: /.test(m.textContent))`));
+  ok('a story on the beat says so when it is opened, with the subject; its row says only what it is',
+    await js(`[...document.querySelectorAll('#todayBody .tp-body .today-why')].some(m => /our beat: /.test(m.textContent)) && ![...document.querySelectorAll('#todayBody .tp-meta')].some(m => /our beat|people pass|to check/.test(m.textContent))`));
   /* The clips going round (lib/footage.mjs): where a newsroom set a post
      into its report, the story says so to the owner, with the way to it. */
   const withFootage = edition.sections.flatMap(s => s.stories).filter(st => (st.footage || []).length);
@@ -478,14 +478,14 @@ try {
     await js(`!!window.__dvTiming && typeof window.__dvTiming.decide === 'function'`),
     'without them it cannot say when anything will go out');
   ok('a post that is waiting for its time says the time, on the row',
-    /^Goes out \d{1,2}:\d{2} ?(am|pm)$/.test(await js(`${heldRow}.querySelector('summary .tp-state.wait').textContent.trim()`)),
+    /^Goes out (today|tomorrow|[A-Z][a-z]{2} \d{1,2} [A-Z][a-z]{2}) \d{1,2}(:\d{2})? ?(am|pm)$/.test(await js(`${heldRow}.querySelector('summary .tp-state.wait').textContent.trim()`)),
     await js(`${heldRow}.querySelector('summary .tp-state')?.textContent`));
   ok('and cannot be ticked: it is already approved',
     await js(`!${heldRow}.querySelector('.tp-pick')`));
   ok('opened, it says it has NOT been posted yet, when it will be, and how to stop it or post it now', (() => true)()
     && await js(`(() => { const d = ${heldRow}; d.open = true; const box = d.querySelector('.today-sent');
       const links = [...box.querySelectorAll('a')];
-      return /Not posted yet — goes out at [0-9]{1,2}:[0-9]{2} ?(am|pm)/.test(box.textContent)
+      return /Not posted yet. Goes out (Today|Tomorrow|[A-Z][a-z]{2} [0-9]+ [A-Z][a-z]{2}), [0-9]{1,2}(:[0-9]{2})? ?(am|pm)/.test(box.textContent)
         && links.some(a => a.href === ${JSON.stringify(RUN_URL)} && /Stop it/.test(a.textContent))
         && [...d.querySelectorAll('a.today-btn.today-now')].some(a => /Post this one now/.test(a.textContent)
              && decodeURIComponent(a.href).includes('title=/approve ${heldPost.id} now'))
@@ -494,7 +494,7 @@ try {
   await js(`${heldRow}.open = false; 0`);
   ok('the button says when the post would go out, before it is pressed',
     await js(`(() => { const d = ${rows}[0]; const n = d.querySelector('.today-whennote');
-      return !!n && (/Goes out at/i.test(n.textContent) || /straight away/.test(n.textContent)); })()`),
+      return !!n && (/Goes out (Today|Tomorrow|[A-Z])/.test(n.textContent) || /straight away/.test(n.textContent)); })()`),
     'the timing rules are the same file the publisher uses, loaded by the page');
   /* "My screen has not refreshed and I cannot refresh." The way to refresh
      was a button under the last story. It is at the top now, with when this
@@ -508,12 +508,17 @@ try {
     await js(`!!document.getElementById('todayPull') && document.getElementById('todayPanel').contains(document.getElementById('todayPull'))`));
   /* One post an hour. The first thing the screen answers is how far ahead
      the channel is covered — every edition's posts, not only this one's. */
-  ok('the screen says what is lined up to go out, and when',
-    await js(`(() => { const n = document.querySelector('.today-lineup');
-      const t = n ? n.textContent.split(/[ \\n\\t]+/).join(' ') : '';
-      return /Lined up: 1 post, the next at [0-9]{1,2}:[0-9]{2} ?(am|pm)/.test(t)
-        && /None of these has been posted yet/.test(t) && /six a day/.test(t); })()`),
-    await js(`document.querySelector('.today-lineup')?.textContent`));
+  ok('the screen shows what goes out day by day: the post lined up, its picture, its time in India and a way to stop it; and no button that posts them all',
+    await js(`(() => { const s = document.querySelector('#todayBody .today-six'), li = s && [...s.querySelectorAll('.six-day li')].find(x => x.textContent.includes(${JSON.stringify(heldPost.story.slice(0, 30))}));
+      return !!li && /[0-9]{1,2}(:[0-9]{2})? ?(am|pm)/.test(li.querySelector('.six-when').textContent) && !!li.querySelector('img') && li.querySelector('a').href === ${JSON.stringify(RUN_URL)}
+        && /Cards · approved/.test(li.textContent) && /^Today/.test(s.querySelector('.six-day h4').textContent) && !/Post all/.test(document.getElementById('todayBody').textContent); })()`),
+    await js(`document.querySelector('#todayBody .today-six')?.innerText`));
+  ok('the Reels page has every Reel by its state: ready, with a button to post it; approved, with its day and time; posted',
+    await (async () => { await js(`window.dvShowPanel('reels'); 0`); await until(`!!document.querySelector('#rsReady .rs-card')`);
+      const r = await js(`(() => { const c = document.querySelector('#rsReady .rs-card[data-key="${BR_ID}|india-1-moving"]'), a = c && c.querySelector('a.today-approve');
+        return !!c && !!c.querySelector('video') && decodeURIComponent(a.href).includes('/approve india-1-moving now') && decodeURIComponent(a.href).includes('edition: ${BR_ID}')
+          && !!document.getElementById('rsWaiting') && !!document.getElementById('rsPosted') && !/none yet/.test(document.getElementById('reelsBody').textContent); })()`);
+      await js(`window.dvShowPanel('today'); 0`); return r; })());
   ok('where it would wait, there is a way to post it this minute',
     await js(`(() => { const n = ${rows}[0].querySelector('.today-whennote');
       if (!n) return false;
@@ -636,11 +641,11 @@ try {
   await js(`loadToday()`, true);
   await wait(300);
   const six = await js(`(() => { const s = document.querySelector('#todayBody .today-six'); const b = s && s.querySelector('.today-six-go'); if (!b) return null;
-      const u = new URL(b.href); return { ids: b.dataset.approve.split(' '), title: u.searchParams.get('title'), body: u.searchParams.get('body'), path: u.pathname, rows: s.querySelectorAll('.six-next li').length, routine: s.querySelectorAll('.six-routine li').length,
+      const u = new URL(b.href); return { ids: b.dataset.approve.split(' '), title: u.searchParams.get('title'), body: u.searchParams.get('body'), path: u.pathname, rows: s.querySelectorAll('.six-prop').length,
         first: document.querySelector('#todayBody .today-six, #todayBody details.today-post') === s, words: b.textContent.trim(), skip: s.querySelector('.six-other').dataset.skip }; })()`);
   ok('the day’s six stand first: one tap approves what is proposed, never a story still being read, never more than six',
     !!six && six.ids.length === 2 && six.ids.every(id => /-moving$/.test(id)) && !six.ids.includes(free[2] + '-moving') && six.rows === six.ids.length && !six.ids.includes(lateId) && new Set(six.ids).size === six.ids.length
-      && six.title === '/approve ' + six.ids.join(' ') && /edition: /.test(six.body) && six.path.endsWith('/issues/new') && six.routine === 2 && six.first && /^Approve /.test(six.words), JSON.stringify(six));
+      && six.title === '/approve ' + six.ids.join(' ') && /edition: /.test(six.body) && six.path.endsWith('/issues/new') && six.first && /^Approve /.test(six.words), JSON.stringify(six));
   await js(`document.querySelector('#todayBody .today-six .six-other').click()`);
   await wait(600);
   ok('“Another” passes a proposal over for the next, and nothing is approved by it',
@@ -667,7 +672,7 @@ try {
     await js(`(() => { const d = ${goneRow}; const all = ${rows};
       const head = [...document.querySelectorAll('#todayBody .today-desk')].find(h => /^Posted/.test(h.textContent.trim()));
       return d.classList.contains('is-posted') && !d.classList.contains('is-lined')
-        && /^✓ Posted \\d{1,2}[:.]\\d{2}/.test(d.querySelector('summary .tp-state.ok').textContent.trim())
+        && /^✓ Posted (today|yesterday) \\d{1,2}(:\\d{2})? ?(am|pm)/.test(d.querySelector('summary .tp-state.ok').textContent.trim())
         && !d.querySelector('.tp-pick') && !!head && head.classList.contains('is-posted-head')
         && all.indexOf(d) === all.length - 1
         && !!(head.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_FOLLOWING); })()`),

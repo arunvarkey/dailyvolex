@@ -1,0 +1,94 @@
+/* What the app shows, worked out in one place.
+ *
+ * The owner, 2026-12-23: "I cant find the reel in dv" … "its high time you
+ * correct everything nothing works properly". The Reels page said "none yet"
+ * with two ready and eight approved: it knew only of Reels made from a link.
+ * Times had no day ("Goes out 2:30" on two rows, two days apart). Posts
+ * already out, and one withdrawn, were counted as waiting. Each page had
+ * worked its own answer out of the same files. This is the one answer; the
+ * pages draw it (index.html), and the tests hold it (test.mjs).
+ *
+ * Pure. Nothing here reads a file, and nothing here can post.
+ */
+const ms = t => new Date(t).getTime();
+const IST = 330 * 60000, DAY = 86400000;
+export const indiaDay = t => new Date(ms(t) + IST).toISOString().slice(0, 10);
+
+/* A day by its name: today, tomorrow, then "Fri 25 Dec". By India's day. */
+export function dayWords(iso, now = Date.now()) {
+  const d = indiaDay(iso);
+  if (d === indiaDay(now)) return 'Today';
+  if (d === indiaDay(ms(now) + DAY)) return 'Tomorrow';
+  if (d === indiaDay(ms(now) - DAY)) return 'Yesterday';
+  return new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).replace(',', '');
+}
+/* A post's id says what it is: india-14, india-14-moving, india-9-5w. */
+export function partsOf(id) {
+  const m = /^([a-z]+)-(\d+)(?:-(.+))?$/.exec(String(id || '')) || [];
+  return { section: m[1] || '', n: m[2] || '', kind: !m[3] ? 'cards' : m[3] === '5w' ? 'five' : 'reel' };
+}
+const clean = label => String(label || '').replace(/ \((?:reel|the 5 ws)\)$/i, '').trim();
+
+/* Everything approved and still to go out, soonest first. Not what has gone
+   out another way, and not what was withdrawn. `late` is one that should be
+   out by now and is not. */
+export function lineUp({ held = [], ledger = [], editions = [], now = Date.now() }) {
+  const out = new Set((ledger || []).filter(r => r.edition && r.post).map(r => r.edition + '|' + r.post));
+  const off = new Set(editions.flatMap(e => (e.sections || []).flatMap(s => (s.stories || []).filter(st => st.withdrawn)
+    .map(st => e.id + '|' + (st.display || st.headline)))));
+  const seen = new Set();
+  return (held || []).filter(e => !/-roundup$/.test(String(e.edition || ''))).flatMap(e => (e.posts || []).map(p => ({
+    key: e.edition + '|' + p.id, edition: e.edition, id: p.id, due: p.due, label: clean(p.label || p.id), runUrl: e.runUrl || '',
+    ...partsOf(p.id), late: !!p.failed || ms(now) - ms(p.due) > 20 * 60000, failed: !!p.failed })))
+    .filter(p => !out.has(p.key) && !off.has(p.edition + '|' + p.label))
+    .sort((a, b) => ms(a.due) - ms(b.due))
+    .filter(p => !seen.has(p.key) && seen.add(p.key));
+}
+
+/* Day by day: what went out today, what is lined up, and today's places that
+   are free. `T` is the publisher's own timing (lib/timing.mjs). */
+export function dayPlan({ waiting = [], ledger = [], T, now = Date.now() }) {
+  const today = indiaDay(now), days = new Map();
+  const day = k => days.get(k) || days.set(k, { key: k, name: dayWords(k + 'T06:00:00Z', now), out: [], rows: [] }).get(k);
+  day(today);
+  for (const r of ledger || []) if (r.posted && r.as !== 'story' && indiaDay(r.posted) === today)
+    day(today).out.push({ state: 'out', at: r.posted, label: r.head || clean(r.title), link: r.permalink || '', edition: r.edition, id: r.post, cover: r.cover || '', ...partsOf(r.post) });
+  for (const w of waiting) if (!w.late) day(indiaDay(w.due)).rows.push({ state: 'waiting', at: w.due, ...w });
+  const taken = [...waiting.map(w => w.due), ...(ledger || []).filter(r => r.posted && r.as !== 'story').map(r => r.posted)];
+  if (T?.dayPlaces) for (const d of days.values())
+    for (const p of T.dayPlaces(d.key + 'T06:00:00Z', { now, taken })) if (p.open) d.rows.push({ state: 'free', at: p.due, want: p.want });
+  for (const d of days.values()) { d.rows.sort((a, b) => ms(a.at) - ms(b.at)); d.out.sort((a, b) => ms(b.at) - ms(a.at)); }
+  return [...days.values()].sort((a, b) => a.key < b.key ? -1 : 1);
+}
+
+/* Every Reel, by what can be done with it: `ready` to post, `waiting` for its
+   time, `posted`, and `checking` — made and not yet looked at. */
+export const READY_HOURS = 48;
+export function reelsOf({ editions = [], ledger = [], waiting = [], now = Date.now() }) {
+  const out = new Set((ledger || []).filter(r => r.edition && r.post).map(r => r.edition + '|' + r.post));
+  // A story with a Reel out has had its turn, whichever list it was in ("dont remake old posted reels").
+  const told = new Set((ledger || []).filter(r => r.kind === 'video' && r.as !== 'story').flatMap(r => [r.link, clean(r.title).toLowerCase()]).filter(Boolean));
+  const due = new Map(waiting.map(w => [w.key, w])), ready = [], checking = [], known = new Map();
+  for (const e of editions) for (const s of e.sections || []) for (const p of s.posts || []) {
+    if (p.kind !== 'video' || p.digest || !(p.files || []).length) continue;
+    const st = (s.stories || []).find(x => (x.display || x.headline) === p.story) || null, key = e.id + '|' + p.id;
+    const item = { key, edition: e.id, id: p.id, of: p.of || '', group: e.kind === 'breaking' ? 'breaking' : s.id, section: s.id, breaking: e.kind === 'breaking', own: !!e.own,
+      kind: p.explain ? 'five' : p.clip ? 'clip' : 'reel', head: (p.explain ? st?.fivew?.hook : st?.coverLine) || p.story || '', story: p.story || '',
+      kicker: st?.category || s.label || '', file: p.files[0], cover: p.small || p.cover || '', v: p.drawn || e.revisedAt || e.builtAt || '', seconds: p.seconds || null,
+      made: p.motion?.made || p.explain?.made || p.clip?.made || p.drawn || e.builtAt || '' };
+    known.set(key, item);
+    if (out.has(key) || due.has(key) || !st && !e.own || st?.withdrawn) continue;
+    if (ms(now) - ms(e.builtAt || 0) > READY_HOURS * 3600000) continue;
+    if (p.motion && [st?.link, st?.original, st?.display, st?.headline].some(x => x && told.has(/^http/.test(x) ? x : clean(x).toLowerCase()))) continue;
+    (p.checked || e.own || p.clip ? ready : checking).push(item);
+  }
+  const rank = x => (x.breaking ? 0 : 1);
+  ready.sort((a, b) => rank(a) - rank(b) || ms(b.made || 0) - ms(a.made || 0));
+  return { ready, checking,
+    waiting: waiting.filter(w => w.kind !== 'cards').map(w => ({ ...(known.get(w.key) || { head: w.label, story: w.label, cover: '', kind: w.kind }), ...{ key: w.key, edition: w.edition, id: w.id, due: w.due, runUrl: w.runUrl, late: w.late } })),
+    posted: (ledger || []).filter(r => r.kind === 'video' && r.as !== 'story').sort((a, b) => ms(b.posted) - ms(a.posted))
+      .map(r => ({ key: r.edition + '|' + r.post, head: known.get(r.edition + '|' + r.post)?.head || r.head || clean(r.title), cover: r.cover || '', at: r.posted, link: r.permalink || '', views: r.insights?.views ?? r.insights?.reach ?? null })) };
+}
+/* The small picture of a lined-up post in a list that is not open here. */
+export const coverOf = (edition, id) => { const p = partsOf(id); if (!p.section) return '';
+  const at = `data/editions/${edition}/${p.section}/${p.n}/`; return at + (p.kind === 'cards' ? 'small.jpg' : p.kind === 'five' ? 'moving-5w-cover-small.jpg' : 'moving-cover-small.jpg'); };
