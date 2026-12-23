@@ -1429,8 +1429,9 @@ ok('reaching the library reports the articles as read', (() => {
     /const tonight = !!data && data\.day === today;/.test(sp) && /if \(!tonight\) return/.test(sp));
   ok('it asks the publisher’s own rule when it would go out',
     /T\.decide\(\[id\], \{ now: Date\.now\(\), kind: 'roundup'/.test(sp));
-  ok('the offline cache leaves a video to the browser',
-    /url\.pathname\.endsWith\('\.mp4'\)\) return;/.test(fs.readFileSync(join(ROOT, 'sw.js'), 'utf8')));
+  // …but for one the site has not got yet, which is handed over in pieces (2026-12-23; tried in test.mjs).
+  ok('the offline cache leaves a video to the browser, and keeps none',
+    /url\.pathname\.endsWith\('\.mp4'\)\) \{\s*if \(REPO && marked\(url\)\) event\.respondWith\(film\([^\n]+\n\s*return;\s*\}/.test(fs.readFileSync(join(ROOT, 'sw.js'), 'utf8')));
   ok('the page can draw every frame the round-up is made of',
     ['rucover', 'rustory', 'ruclose', 'rureel'].every(l => app.includes(`case '${l}':`))
     && /'rucover','rustory','ruclose','rureel'\]\.includes\(v\)/.test(app)
