@@ -2698,14 +2698,14 @@
           "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Everyone accused over the Noida workers’ protest now has bail”.",
           "theirHeadline": "Allahabad HC Grants Bail to Satyam Verma, Akriti Chaudhary, Five Others in Multiple Noida Protest FIRs",
           "ownHeadline": true,
-          "revised": 12,
+          "revised": 20,
           "picturePages": [
-            "now:https://scroll.in/latest/1097943/noida-workers-protest-journalist-satyam-verma-activist-akriti-chaudhary-get-bail-in-multiple-firs",
-            "now:https://m.thewire.in/article/law/noida-workers-protest-satyam-verma-akriti-chaudhary-allahabad-high-court-firs",
-            "now:https://www.livelaw.in/high-court/allahabad-high-court/noida-workers-protest-allahabad-high-court-bail-satyam-verma-akriti-chaudhary-563798",
-            "https://theprint.in/india/the-human-cost-of-noida-workers-protest-crackdown-lives-upended-jobs-lost-studies-disrupted/3046479/",
-            "https://www.tribuneindia.com/news/india/noida-workers-protest-hc-quashes-former-du-students-nsa-detention/",
-            "https://thefederal.com/category/states/north/uttar-pradesh/worthy-of-highest-degree-derision-hc-strips-noida-dm-nsa-detention-powers-265752"
+            "https://www.aajtak.in/uttar-pradesh/story/noida-protest-salary-hike-demands-lpg-gas-room-rent-price-hike-overtime-duty-ntcpkb-dskc-2522748-2026-04-13",
+            "https://www.aajtak.in/uttar-pradesh/story/noida-labourer-protest-violent-wage-hike-demands-haryana-government-ntcpkb-dskc-2522688-2026-04-13",
+            "https://m.thewire.in/article/government/workers-protests-turn-violent-in-noida-adityanath-first-invokes-naxalism-angle-then-hikes-minimum-wages",
+            "https://www.outlookindia.com/national/noida-factory-workers-protest-turns-violent-over-wage-hike-demands",
+            "https://www.deccanherald.com/amp/story/india/uttar-pradesh/50-arrested-as-salary-hike-protest-in-noida-turns-violent-vehicles-torched-cops-attacked-3966131",
+            "https://theprint.in/india/the-human-cost-of-noida-workers-protest-crackdown-lives-upended-jobs-lost-studies-disrupted/3046479/"
           ],
           "ours": "The Allahabad High Court has given bail to journalist Satyam Verma, activist Akriti Chaudhary and five others, the last ones accused in the Noida workers' protest cases.",
           "looked": [
@@ -2729,34 +2729,37 @@
                 "https://thefederal.com/category/states/north/uttar-pradesh/worthy-of-highest-degree-derision-hc-strips-noida-dm-nsa-detention-powers-265752",
                 "https://dailypioneer.com/page1/hc-orders-withdrawal-of-noida-dm-nsa-powers"
               ]
+            },
+            {
+              "say": "Many of the workers were on 12-hour shifts for about Rs 13,000 a month.",
+              "from": [
+                "https://www.aajtak.in/uttar-pradesh/story/noida-workers-12-hours-job-13-thousand-salary-government-employee-increment-wage-story-of-protester-lclg-strc-2523595-2026-04-14",
+                "https://news4bharat.com/breaking-news/noida-workers-protest-wage-hike-up-government-response-april-2026"
+              ]
             }
           ],
           "coverLine": "One protest over wages, 11 cases",
           "hook": "One protest over wages, and 11 criminal cases against one activist.",
           "ask": "Did you hear about this protest?",
           "told": [
-            "Thousands of workers came out in Noida in April to ask for better pay, and when some of it turned violent the police opened case after case.",
-            "The activist is Akriti Chaudhary, and a journalist, Satyam Verma, was accused with her, because police say they stirred up the violence.",
-            "But this month the High Court threw out an order holding Verma under the National Security Act, which needs no trial, and told the state to pay him Rs 10 lakh.",
-            "Now it has given bail to both of them and five others, so everyone named has it.",
+            "Thousands of factory workers, many on 12-hour shifts for about Rs 13,000 a month, came out in Noida in April to ask for better pay, and some of it turned violent.",
+            "The police opened case after case, and said an activist, Akriti Chaudhary, and a journalist, Satyam Verma, had stirred it up.",
+            "But this month the High Court threw out an order holding Verma without trial under the National Security Act, and told the state to pay him Rs 10 lakh.",
+            "Now both of them and five others have bail, so everyone named does.",
             "The cases themselves go on."
           ],
           "whole": {
-            "news": "Now it has given bail to both of them and five others, so everyone named has it.",
-            "matters": "But this month the High Court threw out an order holding Verma under the National Security Act, which needs no trial, and told the state to pay him Rs 10 lakh."
+            "news": "Now both of them and five others have bail, so everyone named does.",
+            "matters": "But this month the High Court threw out an order holding Verma without trial under the National Security Act, and told the state to pay him Rs 10 lakh."
           },
           "scenes": [
             {
               "say": 1,
-              "word": "Noida",
-              "kind": "map",
-              "map": "india",
-              "marks": [
-                {
-                  "id": "up",
-                  "label": "Noida"
-                }
-              ]
+              "word": "13,000",
+              "kind": "number",
+              "big": "Rs 13,000",
+              "small": "a month, on 12-hour shifts",
+              "icon": "factory"
             },
             {
               "say": 3,
@@ -2770,7 +2773,26 @@
           "moving": {
             "at": "2026-12-23T14:38:44.745Z",
             "made": "india-16-moving"
-          }
+          },
+          "photoPassed": [
+            "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTUyYWE2OTAwLWE3MDktMTFmMS1hYjA2LTUzMzhlZGIwMWEwZS5qcGc=",
+            "https://maktoobmedia.com/og/7545cb86261bd4851eaa79d937cebf20fafdb655.jpg"
+          ],
+          "photoPassedLooks": [
+            "f8233b79f5c8f1e1",
+            "48e85ed4a60d60c4",
+            "9b3b3934d8561317",
+            "3eb4b4b91993b292"
+          ],
+          "pictureWho": [
+            {
+              "match": "dGhld2lyZS1pbi1wcm9kLXNvcnRkL21lZGlhZTY2MmYxNjAtZmVkMS0xMWYx",
+              "name": "Akriti Chaudhary and Satyam Verma",
+              "role": "the activist and the journalist",
+              "at": 0.5
+            }
+          ],
+          "openWith": "aajtak"
         }
       ],
       "posts": [
@@ -3159,7 +3181,7 @@
           ],
           "cover": "data/editions/2026-12-23-evening/india/16/slide-1.jpg",
           "small": "data/editions/2026-12-23-evening/india/16/small.jpg",
-          "drawn": "2026-12-23T14:09:16.239Z",
+          "drawn": "2026-12-23T14:41:05.536Z",
           "alts": "data/editions/2026-12-23-evening/india/16/alt.json",
           "caption": "data/editions/2026-12-23-evening/caption-india-16.txt",
           "commentOn": "",
@@ -4432,18 +4454,53 @@
           },
           "scenes": [
             {
+              "say": 1,
+              "word": "Canada",
+              "kind": "map",
+              "map": "world",
+              "marks": [
+                {
+                  "id": "ca",
+                  "label": "Canada"
+                }
+              ]
+            },
+            {
               "say": 2,
               "word": "Alberta",
               "kind": "number",
               "big": "350,000",
               "small": "people may have lost their data",
               "icon": "shield-alert"
+            },
+            {
+              "say": 4,
+              "word": "fraud",
+              "kind": "list",
+              "title": "The body that protects savings",
+              "items": [
+                {
+                  "label": "Covers a bank failing",
+                  "icon": "landmark"
+                },
+                {
+                  "label": "Not fraud or theft",
+                  "icon": "ban"
+                }
+              ]
             }
           ],
           "moving": {
             "at": "2026-12-23T14:38:44.745Z",
             "made": "world-6-moving"
-          }
+          },
+          "photoPassed": [
+            "https://i.cbc.ca/ais/16fe2d6f-9cc1-414d-94c0-43939e6bf70c,1797434042693/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C444%2C8517%2C4790%29%3B"
+          ],
+          "photoPassedLooks": [
+            "a2a9a9a0b0e0c002",
+            "444464e8d2900090"
+          ]
         }
       ],
       "posts": [
@@ -6861,6 +6918,6 @@
     "10 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T14:03:06.811Z",
-  "revisedAt": "2026-12-23T14:38:44.745Z",
+  "revisedAt": "2026-12-23T14:41:10.680Z",
   "checkedAt": "2026-12-23T14:03:06.811Z"
 }

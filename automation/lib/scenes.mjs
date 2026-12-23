@@ -31,7 +31,7 @@ export function whyNotScenes(scenes, story, { maps = null, icons = null } = {}) 
     const at = `scene ${i + 1}`;
     if (!KINDS.includes(s?.kind)) { why.push(`${at}: there is no kind “${s?.kind}” (${KINDS.join(', ')})`); return; }
     if (!Number.isInteger(s.say) || s.say < 1 || s.say >= told.length) why.push(`${at}: it is shown with sentence ${s.say}; 1 to ${told.length - 1}`);
-    else if (s.word && !new RegExp(`(?:^|[^\\p{L}\\p{N}])${s.word.replace(/[^\p{L}\p{N}]/gu, '\\$&')}`, 'iu').test(told[s.say])) why.push(`${at}: “${s.word}” is not said in sentence ${s.say}`);
+    else if (s.word && !new RegExp(`(?:^|[^\\p{L}\\p{N}])${s.word.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}`, 'iu').test(told[s.say])) why.push(`${at}: “${s.word}” is not said in sentence ${s.say}`);
     if (seen.has(s.say)) why.push(`${at}: sentence ${s.say} has a scene already`); seen.add(s.say);
     for (const f of figuresIn(wordsOf(s).join(' '))) if (!have.has(f) && !(WORDS[Number(f)] && new RegExp(`\\b${WORDS[Number(f)]}\\b`).test(low))) why.push(`${at}: ${f} is not in the story`);
     for (const w of wordsOf(s)) if (w.length > 34) why.push(`${at}: “${w}” is ${w.length} characters; 34 at most, to be read on a telephone`);
