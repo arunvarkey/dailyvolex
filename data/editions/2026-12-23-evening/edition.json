@@ -2766,7 +2766,11 @@
               "small": "to be paid to Satyam Verma",
               "icon": "scale"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-23T14:38:44.745Z",
+            "made": "india-16-moving"
+          }
         }
       ],
       "posts": [
@@ -3161,6 +3165,105 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-16-moving",
+          "of": "india-16",
+          "story": "Everyone accused over the Noida workers’ protest now has bail",
+          "files": [
+            "data/editions/2026-12-23-evening/india/16/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-23-evening/india/16/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23-evening/india/16/moving-cover.jpg",
+          "small": "data/editions/2026-12-23-evening/india/16/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23-evening/caption-india-16-moving.txt",
+          "alts": "",
+          "coverKey": "1|One protest over wages, 11 cases",
+          "drawn": "2026-12-23T14:38:44.745Z",
+          "seconds": 41,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-23T14:38:44.745Z",
+            "script": "The Allahabad High Court has given bail to journalist Satyam Verma, activist Akriti Chaudhary and five others, the last ones accused in the Noida workers' protest cases.",
+            "headline": "Everyone accused over the Noida workers’ protest now has bail",
+            "figures": [
+              "5"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 14,
+            "better": [
+              "A number is right from the moment it shows, where it counted up through wrong ones",
+              "What is drawn comes in as the voice says it: a year, a name, a place",
+              "A line by the picture fills as the story is told, so you see how little is left",
+              "A drawing moves closer while you read it, where it stood still",
+              "The last page has a bigger picture, and what happened or a question under it"
+            ],
+            "measured": {
+              "shot": 4.14,
+              "wpm": 180,
+              "sharp": 800,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "One protest over wages, and 11 criminal cases against one activist.",
+            "heard": 0.969668219193836,
+            "look": "paper",
+            "mood": "justice",
+            "music": "news bed, standard",
+            "narration": "One protest over wages, and 11 criminal cases against one activist. Thousands of workers came out in Noida in April to ask for better pay, and when some of it turned violent the police opened case after case. The activist is Akriti Chaudhary, and a journalist, Satyam Verma, was accused with her, because police say they stirred up the violence. But this month the High Court threw out an order holding Verma under the National Security Act, which needs no trial, and told the state to pay him Rs 10 lakh. Now it has given bail to both of them and five others, so everyone named has it. The cases themselves go on.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Noida",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "up",
+                    "label": "Noida"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "10",
+                "kind": "number",
+                "big": "Rs 10 lakh",
+                "small": "to be paid to Satyam Verma",
+                "icon": "scale"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://m.thewire.in/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhld2lyZS1pbi1wcm9kLXNvcnRkL21lZGlhZTY2MmYxNjAtZmVkMS0xMWYxLTkyMTAtZDk0MjlkZTgxZGY2LmpwZw==",
+                "pageUrl": "https://m.thewire.in/topic/law/noida-workers-protest-satyam-verma-akriti-chaudhary-allahabad-high-court-firs",
+                "look": "29353123235b7959",
+                "middle": "6c62302523dafad8"
+              },
+              {
+                "url": "https://maktoobmedia.com/og/7545cb86261bd4851eaa79d937cebf20fafdb655.jpg",
+                "pageUrl": "https://maktoobmedia.com/post?id=117223&slug=after-eight-months-in-jail-journalist-satyam-verma-activist-akriti-choudhary-and-five-others-get-bail-in-noida-workers-protest-cases",
+                "look": "9b3b3934d8561317",
+                "middle": "3eb4b4b91993b292"
+              },
+              {
+                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTUyYWE2OTAwLWE3MDktMTFmMS1hYjA2LTUzMzhlZGIwMWEwZS5qcGc=",
+                "pageUrl": "https://www.tribuneindia.com/news/india/noida-workers-protest-hc-quashes-former-du-students-nsa-detention/",
+                "look": "f8233b79f5c8f1e1",
+                "middle": "48e85ed4a60d60c4",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -3995,11 +4098,7 @@
             "0d3b6c93268c210b",
             "0e79ce11434e408a"
           ],
-          "openWith": "734989",
-          "moving": {
-            "at": "2026-12-23T14:18:49.476Z",
-            "made": "world-4-moving"
-          }
+          "openWith": "734989"
         },
         {
           "headline": "Rude awakening: Austrian man fined €150 for loud alarm clock",
@@ -4340,7 +4439,11 @@
               "small": "people may have lost their data",
               "icon": "shield-alert"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-23T14:38:44.745Z",
+            "made": "world-6-moving"
+          }
         }
       ],
       "posts": [
@@ -4904,25 +5007,25 @@
         },
         {
           "kind": "video",
-          "id": "world-4-moving",
-          "of": "world-4",
-          "story": "Spain stays out of Eurovision for a second year over Israel",
+          "id": "world-6-moving",
+          "of": "world-6",
+          "story": "Canada tells people to keep some cash in case cyberattacks stop the banks",
           "files": [
-            "data/editions/2026-12-23-evening/world/4/moving.mp4"
+            "data/editions/2026-12-23-evening/world/6/moving.mp4"
           ],
-          "cover": "data/editions/2026-12-23-evening/world/4/moving-cover.jpg",
-          "poster": "data/editions/2026-12-23-evening/world/4/moving-cover.jpg",
-          "small": "data/editions/2026-12-23-evening/world/4/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-23-evening/caption-world-4-moving.txt",
+          "cover": "data/editions/2026-12-23-evening/world/6/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23-evening/world/6/moving-cover.jpg",
+          "small": "data/editions/2026-12-23-evening/world/6/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23-evening/caption-world-6-moving.txt",
           "alts": "",
-          "coverKey": "1|Spain is out of Eurovision again",
-          "drawn": "2026-12-23T14:18:49.476Z",
-          "seconds": 44,
+          "coverKey": "1|Canada says: keep some cash",
+          "drawn": "2026-12-23T14:38:44.745Z",
+          "seconds": 38,
           "checked": null,
           "motion": {
-            "made": "2026-12-23T14:18:49.476Z",
-            "script": "Spain's public broadcaster RTVE says the country will not take part in Eurovision 2027, in protest at Israel's place in the contest.",
-            "headline": "Spain stays out of Eurovision for a second year over Israel",
+            "made": "2026-12-23T14:38:44.745Z",
+            "script": "Canada's government is telling people to hold some cash in case a cyberattack stops digital payments, as attacks there rise.",
+            "headline": "Canada tells people to keep some cash in case cyberattacks stop the banks",
             "figures": [],
             "voice": "presenter-whole-feel",
             "pace": 1,
@@ -4936,84 +5039,53 @@
               "The last page has a bigger picture, and what happened or a question under it"
             ],
             "measured": {
-              "shot": 4.28,
-              "wpm": 166,
-              "sharp": 1200,
+              "shot": 3.95,
+              "wpm": 187,
+              "sharp": 720,
               "asks": 2,
               "again": 0,
               "blank": 0
             },
-            "hook": "For 65 contests in a row, Spain never missed Eurovision.",
-            "heard": 0.9794307391758666,
-            "look": "frame",
-            "mood": "alarm",
+            "hook": "How long could you live without your bank card?",
+            "heard": 0.9702380952380952,
+            "look": "top",
+            "mood": "conflict",
             "music": "news bed, urgent",
-            "narration": "For 65 contests in a row, Spain never missed Eurovision. Now it is staying away for a second year, because Israel is still in the contest, its public broadcaster said on Wednesday. Its head has said that is painful to see, after attempts to reform the rules came to nothing, and Spain's government has harshly criticised Israel's military action in Gaza. But the organisers let Israel take part in 2026, and Israel's president said it has a place on every stage in the world. So the 2027 show in Burgas, Bulgaria, goes ahead without Spain, and without the Netherlands and Ireland, which are staying away too. Slovenia and Iceland have yet to say.",
+            "narration": "How long could you live without your bank card? Canada is asking its people to think about it, because cyberattacks there are rising, and the government now says to hold some cash in case digital payments stop. In Alberta alone, about 350,000 people may have had their details taken this month. But the advice made some people worry, and a few bank branches have run short of notes. The body that protects savings then said it does not cover money lost to fraud or theft, and its head had to say sorry for the confusion. What it does cover is a whole bank failing because of an attack.",
             "scenes": [
               {
-                "say": 1,
-                "word": "second",
-                "kind": "years",
-                "items": [
-                  {
-                    "y": "1961",
-                    "t": "Spain's first Eurovision"
-                  },
-                  {
-                    "y": "2026",
-                    "t": "Spain stays out"
-                  },
-                  {
-                    "y": "2027",
-                    "t": "Out for a second year"
-                  }
-                ]
-              },
-              {
-                "say": 4,
-                "word": "Spain",
-                "kind": "map",
-                "map": "world",
-                "marks": [
-                  {
-                    "id": "es",
-                    "label": "Spain"
-                  },
-                  {
-                    "id": "nl",
-                    "label": "Netherlands"
-                  },
-                  {
-                    "id": "ie",
-                    "label": "Ireland"
-                  }
-                ]
+                "say": 2,
+                "word": "Alberta",
+                "kind": "number",
+                "big": "350,000",
+                "small": "people may have lost their data",
+                "icon": "shield-alert"
               }
             ],
             "pictures": [
               {
-                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/cd5a7ed5e55b1e977a2690c24a2ec1e1674ed9469b05479a4ab6444a5ffeb162?t=og",
-                "pageUrl": "https://www.straitstimes.com/world/europe/spain-boycotts-2027-eurovision-contest-over-israels-presence",
-                "look": "212303070383a343",
-                "middle": "466821154c484256"
+                "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/23/ba39d4f5-a5af-4f8a-aadf-38199cb88dab_6719c594.jpg?itok=JF7Jb_bC&v=1798031964",
+                "pageUrl": "https://www.scmp.com/news/world/united-states-canada/article/3379165/cyberattacks-rise-canada-government-tells-bank-consumers-hold-cash",
+                "look": "61e6ceeef5f4f8f8",
+                "middle": "a08b95cb76d588c8"
               },
               {
-                "url": "https://img.turkiyetoday.com/images/2026/12/23/spains-to-skip-eurovision-2027-in-protest-at-israels-participation-3235125_20261223163031.jpeg",
-                "pageUrl": "https://www.turkiyetoday.com/culture/spains-to-skip-eurovision-2027-in-protest-at-israels-participation-3235125",
-                "look": "0d3b6c93268c210b",
-                "middle": "0e79ce11434e408a"
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/d05479fec058f7b8e1b6d040157eb333d6d258dfb6afd1ee9f3970e8985834b5?t=og",
+                "pageUrl": "https://www.straitstimes.com/world/canadas-banks-bolster-cyberattack-defences-as-government-tells-consumers-to-keep-cash-on-hand",
+                "look": "33656cceccede971",
+                "middle": "e2c3cf47c7c7e6e0"
               },
               {
-                "url": "https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/734989",
-                "pageUrl": "https://www.jpost.com/international/article-919123",
-                "look": "1712031797000000",
-                "middle": "1361901235080000"
+                "url": "https://globalnews.ca/wp-content/uploads/2026/12/1f84cc0147891d2e6b64e774bc20dcf9cb4ebc4f904bccb46278dcaafc107970_d73a6b.jpg?quality=65&strip=all&w=720&h=379&crop=1",
+                "pageUrl": "https://globalnews.ca/news/12203704/canada-bank-cash-shortages-emergency-adviceberattack-warning/",
+                "look": "131f0eccc2f8888c",
+                "middle": "b1162e0680081e16"
               },
               {
-                "url": "https://cyprus-mail.com/wp-content/uploads/2026/12/2026-12-23T114654Z_1168331322_RC2PALA0EONX_RTRMADP_3_MUSIC-EUROVISION-ISRAEL-SPAIN.jpg",
-                "pageUrl": "https://cyprus-mail.com/2026/12/23/spain-boycotts-2027-eurovision-contest-over-israels-presence",
-                "look": "4f4e064e4e5d1f2e",
-                "middle": "8797478796963f67"
+                "url": "https://i.cbc.ca/ais/16fe2d6f-9cc1-414d-94c0-43939e6bf70c,1797434042693/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C444%2C8517%2C4790%29%3B",
+                "pageUrl": "https://www.cbc.ca/news/world/cyberattacks-cash-canada-government-emergency-9.7463787",
+                "look": "a2a9a9a0b0e0c002",
+                "middle": "444464e8d2900090"
               }
             ],
             "ear": {
@@ -6789,6 +6861,6 @@
     "10 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T14:03:06.811Z",
-  "revisedAt": "2026-12-23T14:18:49.476Z",
+  "revisedAt": "2026-12-23T14:38:44.745Z",
   "checkedAt": "2026-12-23T14:03:06.811Z"
 }
