@@ -4017,7 +4017,11 @@
             "0d3b6c93268c210b",
             "0e79ce11434e408a"
           ],
-          "openWith": "734989"
+          "openWith": "734989",
+          "moving": {
+            "at": "2026-12-23T14:57:13.708Z",
+            "made": "world-4-moving"
+          }
         },
         {
           "headline": "Rude awakening: Austrian man fined €150 for loud alarm clock",
@@ -4412,7 +4416,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-23T14:38:44.745Z",
+            "at": "2026-12-23T14:57:13.708Z",
             "made": "world-6-moving"
           },
           "photoPassed": [
@@ -4997,11 +5001,11 @@
           "caption": "data/editions/2026-12-23-evening/caption-world-6-moving.txt",
           "alts": "",
           "coverKey": "1|Canada says: keep some cash",
-          "drawn": "2026-12-23T14:38:44.745Z",
+          "drawn": "2026-12-23T14:57:13.708Z",
           "seconds": 38,
           "checked": null,
           "motion": {
-            "made": "2026-12-23T14:38:44.745Z",
+            "made": "2026-12-23T14:57:13.708Z",
             "script": "Canada's government is telling people to hold some cash in case a cyberattack stops digital payments, as attacks there rise.",
             "headline": "Canada tells people to keep some cash in case cyberattacks stop the banks",
             "figures": [],
@@ -5017,7 +5021,7 @@
               "The last page has a bigger picture, and what happened or a question under it"
             ],
             "measured": {
-              "shot": 3.95,
+              "shot": 4.73,
               "wpm": 187,
               "sharp": 720,
               "asks": 2,
@@ -5026,11 +5030,23 @@
             },
             "hook": "How long could you live without your bank card?",
             "heard": 0.9702380952380952,
-            "look": "top",
+            "look": "paper",
             "mood": "conflict",
             "music": "news bed, urgent",
             "narration": "How long could you live without your bank card? Canada is asking its people to think about it, because cyberattacks there are rising, and the government now says to hold some cash in case digital payments stop. In Alberta alone, about 350,000 people may have had their details taken this month. But the advice made some people worry, and a few bank branches have run short of notes. The body that protects savings then said it does not cover money lost to fraud or theft, and its head had to say sorry for the confusion. What it does cover is a whole bank failing because of an attack.",
             "scenes": [
+              {
+                "say": 1,
+                "word": "Canada",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "ca",
+                    "label": "Canada"
+                  }
+                ]
+              },
               {
                 "say": 2,
                 "word": "Alberta",
@@ -5038,6 +5054,22 @@
                 "big": "350,000",
                 "small": "people may have lost their data",
                 "icon": "shield-alert"
+              },
+              {
+                "say": 4,
+                "word": "fraud",
+                "kind": "list",
+                "title": "The body that protects savings",
+                "items": [
+                  {
+                    "label": "Covers a bank failing",
+                    "icon": "landmark"
+                  },
+                  {
+                    "label": "Not fraud or theft",
+                    "icon": "ban"
+                  }
+                ]
               }
             ],
             "pictures": [
@@ -5058,19 +5090,13 @@
                 "pageUrl": "https://globalnews.ca/news/12203704/canada-bank-cash-shortages-emergency-adviceberattack-warning/",
                 "look": "131f0eccc2f8888c",
                 "middle": "b1162e0680081e16"
-              },
-              {
-                "url": "https://i.cbc.ca/ais/16fe2d6f-9cc1-414d-94c0-43939e6bf70c,1797434042693/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C444%2C8517%2C4790%29%3B",
-                "pageUrl": "https://www.cbc.ca/news/world/cyberattacks-cash-canada-government-emergency-9.7463787",
-                "look": "a2a9a9a0b0e0c002",
-                "middle": "444464e8d2900090"
               }
             ],
             "ear": {
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         },
         {
@@ -5160,6 +5186,133 @@
             ],
             "ear": {
               "heard": 0.992,
+              "bad": []
+            },
+            "tries": 1
+          }
+        },
+        {
+          "kind": "video",
+          "id": "world-4-moving",
+          "of": "world-4",
+          "story": "Spain stays out of Eurovision for a second year over Israel",
+          "files": [
+            "data/editions/2026-12-23-evening/world/4/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-23-evening/world/4/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23-evening/world/4/moving-cover.jpg",
+          "small": "data/editions/2026-12-23-evening/world/4/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23-evening/caption-world-4-moving.txt",
+          "alts": "",
+          "coverKey": "1|Spain is out of Eurovision again",
+          "drawn": "2026-12-23T14:57:13.708Z",
+          "seconds": 44,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-23T14:57:13.708Z",
+            "script": "Spain's public broadcaster RTVE says the country will not take part in Eurovision 2027, in protest at Israel's place in the contest.",
+            "headline": "Spain stays out of Eurovision for a second year over Israel",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 14,
+            "better": [
+              "A number is right from the moment it shows, where it counted up through wrong ones",
+              "What is drawn comes in as the voice says it: a year, a name, a place",
+              "A line by the picture fills as the story is told, so you see how little is left",
+              "A drawing moves closer while you read it, where it stood still",
+              "The last page has a bigger picture, and what happened or a question under it"
+            ],
+            "measured": {
+              "shot": 4.28,
+              "wpm": 166,
+              "sharp": 1200,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "For 65 contests in a row, Spain never missed Eurovision.",
+            "heard": 0.9794307391758666,
+            "look": "frame",
+            "mood": "alarm",
+            "music": "news bed, urgent",
+            "narration": "For 65 contests in a row, Spain never missed Eurovision. Now it is staying away for a second year, because Israel is still in the contest, its public broadcaster said on Wednesday. Its head has said that is painful to see, after attempts to reform the rules came to nothing, and Spain's government has harshly criticised Israel's military action in Gaza. But the organisers let Israel take part in 2026, and Israel's president said it has a place on every stage in the world. So the 2027 show in Burgas, Bulgaria, goes ahead without Spain, and without the Netherlands and Ireland, which are staying away too. Slovenia and Iceland have yet to say.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "second",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "1961",
+                    "t": "Spain's first Eurovision"
+                  },
+                  {
+                    "y": "2026",
+                    "t": "Spain stays out"
+                  },
+                  {
+                    "y": "2027",
+                    "t": "Out for a second year"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "Spain",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "es",
+                    "label": "Spain"
+                  },
+                  {
+                    "id": "nl",
+                    "label": "Netherlands"
+                  },
+                  {
+                    "id": "ie",
+                    "label": "Ireland"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/cd5a7ed5e55b1e977a2690c24a2ec1e1674ed9469b05479a4ab6444a5ffeb162?t=og",
+                "pageUrl": "https://www.straitstimes.com/world/europe/spain-boycotts-2027-eurovision-contest-over-israels-presence",
+                "look": "212303070383a343",
+                "middle": "466821154c484256"
+              },
+              {
+                "url": "https://img.haarets.co.il/bs/000001a2-a29e-db90-adfb-a6df22580000/c4/90/930597ef4d749176d420e5269372/941465.jpg?precrop=2200,1280,x0,y140&width=1200&height=630&cmsprod",
+                "pageUrl": "https://www.haaretz.com/israel-news/culture/2026-12-23/ty-article/spain-says-it-will-not-participate-in-2027-eurovision-continues-israel-boycott/000001a2-a29e-db90-adfb-a6df22580000",
+                "look": "dccdf1d9a9c9f3c3",
+                "middle": "9b93b298ce24cc91"
+              },
+              {
+                "url": "https://images.euronews.com/articles/stories/10/04/61/51/1920x1279_cmsv2_1f272980-95d1-543b-8b5e-8b0d9b226688-10046151.jpg",
+                "pageUrl": "https://www.euronews.com/2026/12/23/spain-confirms-eurovision-2027-boycott-over-israels-participation",
+                "look": "1e2eadcb696a6b37",
+                "middle": "2d6746d9d9c95553"
+              },
+              {
+                "url": "https://cyprus-mail.com/wp-content/uploads/2026/12/2026-12-23T114654Z_1168331322_RC2PALA0EONX_RTRMADP_3_MUSIC-EUROVISION-ISRAEL-SPAIN.jpg",
+                "pageUrl": "https://cyprus-mail.com/2026/12/23/spain-boycotts-2027-eurovision-contest-over-israels-presence",
+                "look": "4f4e064e4e5d1f2e",
+                "middle": "8797478796963f67"
+              },
+              {
+                "url": "https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/734989",
+                "pageUrl": "https://www.jpost.com/international/article-919123",
+                "look": "1712031797000000",
+                "middle": "1361901235080000"
+              }
+            ],
+            "ear": {
+              "heard": 1,
               "bad": []
             },
             "tries": 1
@@ -7095,6 +7248,6 @@
     "10 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T14:03:06.811Z",
-  "revisedAt": "2026-12-23T14:44:04.352Z",
+  "revisedAt": "2026-12-23T14:57:13.708Z",
   "checkedAt": "2026-12-23T14:03:06.811Z"
 }
