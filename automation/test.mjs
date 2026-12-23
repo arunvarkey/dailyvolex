@@ -11546,6 +11546,10 @@ ok('and the word above the headline follows the desk',
       const H = await import('./headline.mjs'), l1 = 'Alysson scores twice as ten-man Aston Villa win at Chelsea', l2 = 'The home side twice had goals ruled out by VAR in the second half.';
       return H.linesUnder({ headline: 'x', display: 'Aston Villa win at Chelsea with ten men, Alysson scoring twice', details: [l1, l2] }).join() === l2
         && H.linesUnder({ headline: 'x', display: 'Aston Villa win at Chelsea with ten men, Alysson scoring twice', details: [l1] }) === null; })());
+    ok('a line that is wrong is left off the cards by its own words, never the wrong one and never the last', await (async () => {
+      const { leaveOff } = await import('./headline.mjs'), of = () => ({ details: ['The strikes killed at least 19 people.', 'The strikes were on Wednesday.'] }), no = f => { try { f(); return false; } catch { return true; } };
+      const st = of(); leaveOff(st, ['at least 19 people']);
+      return st.details.join() === 'The strikes were on Wednesday.' && st.summary === st.details[0] && no(() => leaveOff(of(), ['The strikes'])) && no(() => leaveOff(of(), ['on Thursday'])) && no(() => leaveOff(st, ['on Wednesday'])); })());
   ok('a Chrome that does not come up is started again, three times, before the run is given up', await (async () => {
     const { launchChrome: go, CHROME_TRIES } = await import('./lib/cdp.mjs');
     let n = 0; const quiet = console.error; console.error = () => {};

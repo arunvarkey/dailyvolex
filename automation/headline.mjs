@@ -3,6 +3,8 @@
  *
  *   node automation/headline.mjs --edition <id> --post india-3 --say "Fog pile-up in Greater Noida leaves several injured"
  *   node automation/headline.mjs --edition <id> --post india-3 --clear      the newsroom's again
+ *   node automation/headline.mjs --edition <id> --post india-3 --leave "words of a line;;…"   that line is left off the cards (with --say or without)
+ *   … --with "The UN says at least eight civilians were killed." --from "https://…,https://…"   a fact looked up, on the cards: two newsrooms, as told.mjs --fact
  *
  * The owner, 2026-12-22: "yes switch to six posts a day and write our own
  * headlines". Written when the story is read, held to what the newsrooms
@@ -18,7 +20,7 @@ import { existsSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { load, saveInPlace, validate } from './lib/edition.mjs';
 import { find, whyNot, stamp } from './lib/revise.mjs';
-import { whyNotHeadline } from './lib/ours.mjs';
+import { whyNotHeadline, whyNotLooked } from './lib/ours.mjs';
 import { detailLinesOf } from './lib/compose.mjs';
 import { readJson } from './lib/store.mjs';
 import { serve, drawPost, renderOptions } from './render.mjs';
@@ -52,17 +54,35 @@ export function linesUnder(story) {
   return (story.details || []).length && !lines.length ? null : lines;
 }
 
+/* A line that is wrong, or one side's, is left off the cards ("at least 19 people", which was Pakistan's count of
+   militants given as the dead, 2026-12-23). Named by some of its own words. Pure but for the story. */
+export function leaveOff(story, parts) {
+  const said = l => String(l).toLowerCase(), all = story.details || [];
+  for (const p of parts) if (p.length < 8 || all.filter(l => said(l).includes(said(p))).length !== 1) throw new Error(`“${p}” is not in one line of the cards, and only one`);
+  const kept = all.filter(l => !parts.some(p => said(l).includes(said(p))));
+  if (!kept.length) throw new Error('that would leave no line on the cards: withdraw it instead');
+  story.details = kept; story.summary = kept[0];
+  return all.length - kept.length;
+}
+
 async function main() {
-  const id = arg('edition'), postId = arg('post'), say = arg('say'), clear = process.argv.includes('--clear');
-  if (!id || !postId || (!say && !clear)) throw new Error('usage: headline.mjs --edition <id> --post <id> (--say "…" | --clear)');
+  const id = arg('edition'), postId = arg('post'), say = arg('say'), clear = process.argv.includes('--clear'), leave = arg('leave'), put = arg('with'), from = String(arg('from') || '').split(',').map(x => x.trim()).filter(Boolean);
+  if (!id || !postId || (!say && !clear && !leave && !put)) throw new Error('usage: headline.mjs --edition <id> --post <id> (--say "…" | --clear | --leave "words of a line" | --with "a fact" --from "url,url")');
   const edition = await load(ROOT, id);
   const held = (await readJson(join(ROOT, 'data/held.json'), { held: [] })).held || [];
   const posted = (await readJson(join(ROOT, 'data/ledger.json'), { posted: [] })).posted || [];
   const no = whyNot(edition, postId, { held, posted });
   if (no) throw new Error(no);
   const { section, post, story, n } = find(edition, postId);
-  const line = clear ? null : say.replace(/\s+/g, ' ').replace(/(\w)'(?=\w)/g, '$1’').trim();
-  if (line) {
+  if (put) {
+    const why = whyNotLooked(put, from);
+    if (why.length) throw new Error(`not put on ${postId}: ${why.join('; ')}`);
+    story.looked = [...(story.looked || []).filter(l => l.say !== put.trim()), { say: put.trim(), from }];
+    story.details = [...(story.details || []).filter(l => l !== put.trim()), put.trim()];
+  }
+  if (leave) leaveOff(story, leave.split(';;').map(x => x.trim()).filter(Boolean));
+  const line = clear ? null : (say || story.display || story.headline).replace(/\s+/g, ' ').replace(/(\w)'(?=\w)/g, '$1’').trim();
+  if (line && say) {
     const why = whyNotHeadline(line, story);
     if (why.length) throw new Error(`not set on ${postId}: ${why.join('; ')}`);
     if (edition.sections.some(s => (s.stories || []).some(x => x !== story && (x.display || x.headline) === line))) throw new Error('another story in this list has that headline');
@@ -75,7 +95,7 @@ async function main() {
     execFileSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', lead, '-vf', 'crop=1080:756:0:0', '-q:v', '2', join(ROOT, path)]);
     story.photo = { ...story.photo, path };
   }
-  const { was, now } = retitle(section, story, line);
+  const now0 = story.display || story.headline, { was, now } = say || clear ? retitle(section, story, line) : { was: now0, now: now0 };
   const lines = linesUnder(story);
   if (!lines) throw new Error(`not set on ${postId}: every line of its second card says this headline again; say another part of the story`);
   if (lines.length) { story.details = lines; story.summary = lines[0]; }
