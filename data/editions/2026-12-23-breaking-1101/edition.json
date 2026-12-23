@@ -1,0 +1,453 @@
+{
+  "id": "2026-12-23-breaking-1101",
+  "kind": "breaking",
+  "builtAt": "2026-12-23T11:01:49.845Z",
+  "pool": 1913,
+  "feedErrors": [
+    "gnews-world: HTTP 429",
+    "indian-express: HTTP 429",
+    "gnews-india: HTTP 429"
+  ],
+  "refusals": {
+    "read": 1913,
+    "published": 1,
+    "refused": 1660,
+    "consideredNotChosen": 252,
+    "byRule": {
+      "older than the window": {
+        "count": 1569,
+        "samples": [
+          {
+            "title": "Serbia's student movement finally agrees choice for PM two months after ousting Vučić",
+            "source": "BBC News"
+          },
+          {
+            "title": "An uncontacted tribe has emerged from the Amazon in Brazil. What should happen now?",
+            "source": "BBC News"
+          },
+          {
+            "title": "India-Bangladesh tensions simmer as Hasina signals bid to return",
+            "source": "BBC News"
+          },
+          {
+            "title": "UK renews calls for release of Jimmy Lai following reports he is in hospital",
+            "source": "BBC News"
+          },
+          {
+            "title": "SpaceX makes historic double catch of Starship rocket",
+            "source": "BBC News"
+          },
+          {
+            "title": "Somalia's national airline is back, but for how long can it stay airborne?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Serbia blast death toll rises to 20 as Russia continues to deny involvement",
+            "source": "BBC News"
+          },
+          {
+            "title": "'Dunesday' lifts Hollywood box office past $10bn for first time since pandemic",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 66,
+        "samples": [
+          {
+            "title": "First commercial flight departs from Rene Mouawad airport in Lebanon",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Serbia’s student movement picks new PM in aftermath of deadly factory blast",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Clint Eastwood: From Hollywood to politics",
+            "source": "France 24"
+          },
+          {
+            "title": "Switzerland's Basel quarantines dozens after measles outbreak",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Some Thais deceived into fighting for Russia, others volunteered: foreign minister",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Shinzo Abe statue triggers row over Taiwanese leaders’ stance on Japan",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Here are the big stories from Karnataka today",
+            "source": "The Hindu"
+          },
+          {
+            "title": "SNGOU in Keralam to approach Chancellor, CM, UGC against denial of equivalency certificates to courses",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "not news": {
+        "count": 11,
+        "samples": [
+          {
+            "title": "US backs Israel on Hamas: Key takeaways from Trump-Eisenkot meeting",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Labour defends police cuts plan, amid reports number of forces will be halved – UK politics live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Parliament Winter Session Day 3 LIVE updates: Nirmala Sitharaman explains why additional funds are needed to ensure fertilizer supply",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Parliament Winter Session 2026 LIVE Updates: No Holiday In Parliament On Christmas Eve, Says Report",
+            "source": "NDTV"
+          },
+          {
+            "title": "8th Pay Commission: Will Employees Get Full Arrears? Here's What We Know",
+            "source": "NDTV"
+          },
+          {
+            "title": "Watch: PM Modi hugs Shami at UP rally amid buzz over political debut",
+            "source": "Times of India"
+          },
+          {
+            "title": "Video: Car rams 2 children on way home from school in Punjab; occupants flee",
+            "source": "India Today"
+          },
+          {
+            "title": "Parliament Winter Session Day 3 LIVE updates: Govt refutes under-reporting of Asansol mining victims",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "LTM Launches BlueVerse™ QuantumAssure™ to Address Cryptographic Risk in the AI and Quantum Era",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "From Promise to Practice: Lessons From Scientists Working With NAMs",
+            "source": "Technology Networks"
+          },
+          {
+            "title": "How Telangana can advance its aerospace and defence hub",
+            "source": "EY"
+          },
+          {
+            "title": "From Promise to Practice: Lessons From Scientists Working With NAMs",
+            "source": "Technology Networks"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Spanish State Research Agency funds six VHIO health research projects",
+            "source": "VHIO"
+          },
+          {
+            "title": "Spanish State Research Agency funds six VHIO health research projects",
+            "source": "VHIO"
+          },
+          {
+            "title": "Joseph Morris Butchers Join Leicestershire County Cricket Club as Official Partner and Sponsor of Claude Henderson for 2027",
+            "source": "Leicestershire County Cricket Club"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "‘I Promoted Your Carpets In US’: PM Modi Hits Out At Congress, SP Over Trump Remarks Row",
+            "source": "News18"
+          },
+          {
+            "title": "'Charan Singh Sahib's Soul Must Be Blessing Us': PM Modi Says Agriculture Recorded 4.5% Growth In A Decade",
+            "source": "News18"
+          },
+          {
+            "title": "Modi unveils former PM Chaudhary Charan Singh's statue in UP's Hapur",
+            "source": "Press Trust of India"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "NVIDIA Corp.",
+            "source": "AP News"
+          },
+          {
+            "title": "Clint Eastwood dies at 96",
+            "source": "France 24"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "A month after ex-fiancée marries another man, software engineer kills her during 'talks' over broken rela",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Can India Build a $1 Trillion Green Economy by 2047? Fortune India Boardroom",
+            "source": "Fortune India"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 37,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 0,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 11,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 0,
+    "toi-top": 40,
+    "gnews-india": 0,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 10,
+    "newslaundry": 1,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 15,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 28,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 21,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "China weighs broader rare earth curbs in response to US chip Bill: Sources",
+          "display": "China weighs broader rare earth curbs in response to US chip Bill: Sources",
+          "original": "China weighs broader rare earth curbs in response to US chip Bill: Sources",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "CNA",
+                "title": "China weighs broader rare earth curbs in response to US chip Bill: Sources",
+                "link": "https://www.channelnewsasia.com/east-asia/china-weighs-broader-rare-earth-curbs-in-response-us-chip-bill-sources-6734031",
+                "owner": "Mediacorp (Temasek, Singapore state investor)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Guardian",
+                "title": "China reportedly considering rare earth export ban after US curbs on AI chips",
+                "link": "https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Reuters",
+                "title": "EXCLUSIVE: China weighs broader rare earth export curbs in showdown over US chip bill, sources say",
+                "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQ3BseWtsOFN5NzhOcW1UMzVnMXE4RmlUWHluSlhweWtDMGNpOUQxaGRnYkJNUHpid2JmSldSeUV1SDBkWFVDZ1JfNnBWOGFCMzJwS1k4UHJjY2YwR3BaN3EweU9FbnVhSXl5SW9YMGNoamdhV3BvNE9JWjF0WVdXaDhLR1cwbEJrcjNEVVFZWDFIeGMzYlFJTDhEUzhwak9odEtBYno4akY0TGtmQTA1NWZRUl9MUWlCbjZCalFraTJGd19hMnc?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "showdown"
+                ],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Guardian · CNA",
+          "sourceNames": [
+            "Reuters",
+            "The Guardian",
+            "CNA"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Scott Trust",
+            "Mediacorp (Temasek, Singapore state investor)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.channelnewsasia.com/east-asia/china-weighs-broader-rare-earth-curbs-in-response-us-chip-bill-sources-6734031",
+          "summary": "The previously unreported discussions signal Beijing’s continued willingness to use its dominance of critical minerals as leverage against Washington’s escalating technology restrictions.",
+          "summaryFrom": "article",
+          "details": [
+            "The previously unreported discussions signal Beijing’s continued willingness to use its dominance of critical minerals as leverage against Washington’s escalating technology restrictions.",
+            "They raise the prospect that US efforts to constrain China’s chip industry could also disrupt semiconductor supply chains in the US and allied countries."
+          ],
+          "readFrom": "CNA",
+          "more": [
+            [
+              "China is considering sweeping new rare earth export restrictions, including a possible outright ban, in retaliation for US legislation targeting its access to advanced artificial intelligence chips and chipmaking equipment, two people familiar with the matter said.",
+              "Beijing is also weighing whether to extend its controls to foreign-made chipmaking equipment containing Chinese rare earths, one of the people said, potentially giving it leverage over semiconductor manufacturers worldwide, including in the United States."
+            ],
+            [
+              "The US Congress on Monday (Dec 21) approved legislation that would pressure allies, including the Netherlands and Japan, to tighten restrictions on chipmaking equipment sales to China or face unilateral US curbs.",
+              "Chinese officials have warned European chipmaking equipment suppliers in discussions dating back to October that they could face consequences for complying with US restrictions that harm Chinese companies, a third person briefed on the discussions said."
+            ]
+          ],
+          "feedImage": "https://dam.mediacorp.sg/image/upload/s--A95gfzSj--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-23T092539Z_3_LYNXMPEMBM0KI_RTROPTP_3_CHINA-RAREEARTHS-UNIVERSITIES.JPG?itok=S_beE50M",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQ3BseWtsOFN5NzhOcW1UMzVnMXE4RmlUWHluSlhweWtDMGNpOUQxaGRnYkJNUHpid2JmSldSeUV1SDBkWFVDZ1JfNnBWOGFCMzJwS1k4UHJjY2YwR3BaN3EweU9FbnVhSXl5SW9YMGNoamdhV3BvNE9JWjF0WVdXaDhLR1cwbEJrcjNEVVFZWDFIeGMzYlFJTDhEUzhwak9odEtBYno4akY0TGtmQTA1NWZRUl9MUWlCbjZCalFraTJGd19hMnc?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/0e7915edfb633884bc7797b6b67eca895fe755c3/0_9_4821_3856/master/4821.jpg?width=140&quality=85&auto=format&fit=max&s=ab7cfd6030a667519f6b7d4907ab7f3b"
+            },
+            {
+              "link": "https://www.channelnewsasia.com/east-asia/china-weighs-broader-rare-earth-curbs-in-response-us-chip-bill-sources-6734031",
+              "source": "CNA",
+              "feedImage": "https://dam.mediacorp.sg/image/upload/s--A95gfzSj--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-23T092539Z_3_LYNXMPEMBM0KI_RTROPTP_3_CHINA-RAREEARTHS-UNIVERSITIES.JPG?itok=S_beE50M"
+            }
+          ],
+          "published": "2026-12-23T10:29:15.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "significant",
+          "score": 13.05,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: CNA",
+            "license": "publisher",
+            "pageUrl": "https://www.channelnewsasia.com/east-asia/china-weighs-broader-rare-earth-curbs-in-response-us-chip-bill-sources-6734031",
+            "query": "(the feed)",
+            "url": "https://dam.mediacorp.sg/image/upload/s--A95gfzSj--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-23T092539Z_3_LYNXMPEMBM0KI_RTROPTP_3_CHINA-RAREEARTHS-UNIVERSITIES.JPG?itok=S_beE50M",
+            "size": "830×468",
+            "edge": 830,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “China weighs broader rare earth curbs in response to US chip Bill: Sources”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "China weighs broader rare earth curbs in response to US chip Bill: Sources",
+          "files": [
+            "data/editions/2026-12-23-breaking-1101/world/1/slide-1.jpg",
+            "data/editions/2026-12-23-breaking-1101/world/1/slide-2.jpg",
+            "data/editions/2026-12-23-breaking-1101/world/1/slide-3.jpg",
+            "data/editions/2026-12-23-breaking-1101/world/1/slide-4.jpg",
+            "data/editions/2026-12-23-breaking-1101/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-23-breaking-1101/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-23-breaking-1101/world/1/small.jpg",
+          "drawn": "2026-12-23T11:02:09.643Z",
+          "alts": "data/editions/2026-12-23-breaking-1101/world/1/alt.json",
+          "caption": "data/editions/2026-12-23-breaking-1101/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "Feeds that failed: gnews-world: HTTP 429; indian-express: HTTP 429; gnews-india: HTTP 429",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
