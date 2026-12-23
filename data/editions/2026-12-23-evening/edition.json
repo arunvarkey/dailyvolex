@@ -2790,7 +2790,7 @@
           ],
           "openWith": "aajtak",
           "moving": {
-            "at": "2026-12-23T15:10:41.344Z",
+            "at": "2026-12-23T15:45:25.030Z",
             "made": "india-16-moving"
           },
           "pictureAt": [
@@ -3636,11 +3636,11 @@
           "caption": "data/editions/2026-12-23-evening/caption-india-16-moving.txt",
           "alts": "",
           "coverKey": "1|One protest over wages, 11 cases",
-          "drawn": "2026-12-23T15:10:41.344Z",
+          "drawn": "2026-12-23T15:45:25.030Z",
           "seconds": 41,
           "checked": null,
           "motion": {
-            "made": "2026-12-23T15:10:41.344Z",
+            "made": "2026-12-23T15:45:25.030Z",
             "script": "The Allahabad High Court has given bail to journalist Satyam Verma, activist Akriti Chaudhary and five others, the last ones accused in the Noida workers' protest cases.",
             "headline": "Everyone accused over the Noida workers’ protest now has bail",
             "figures": [
@@ -3650,6 +3650,7 @@
             "pace": 1,
             "cut": 3,
             "form": 14,
+            "asked": "[\"aajtak\",[{\"match\":\"69dcaa63ee4cd\",\"say\":1,\"word\":\"Thousands\"},{\"match\":\"L21lZGlhZDJjZjM2NzAt\",\"say\":1,\"word\":\"violent\"},{\"match\":\"dGhld2lyZS1pbi1wcm9kLXNvcnRkL21lZGlhZTY2MmYxNjAtZmVkMS0xMWYx\",\"say\":2,\"word\":\"Akriti\",\"again\":true}],null]",
             "better": [
               "A number is right from the moment it shows, where it counted up through wrong ones",
               "What is drawn comes in as the voice says it: a year, a name, a place",
@@ -3658,11 +3659,11 @@
               "The last page has a bigger picture, and what happened or a question under it"
             ],
             "measured": {
-              "shot": 4.85,
+              "shot": 4.87,
               "wpm": 174,
               "sharp": 800,
               "asks": 2,
-              "again": 0,
+              "again": 2,
               "blank": 0
             },
             "hook": "One protest over wages, and 11 criminal cases against one activist.",
@@ -3724,7 +3725,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -7801,7 +7802,7 @@
             "a1dda3/article71848055"
           ],
           "moving": {
-            "at": "2026-12-23T15:10:41.344Z",
+            "at": "2026-12-23T15:45:25.030Z",
             "made": "sports-2-moving"
           },
           "filesAlso": [
@@ -8585,11 +8586,11 @@
           "caption": "data/editions/2026-12-23-evening/caption-sports-2-moving.txt",
           "alts": "",
           "coverKey": "1|Chess's new world title starts in Chennai",
-          "drawn": "2026-12-23T15:10:41.344Z",
+          "drawn": "2026-12-23T15:45:25.030Z",
           "seconds": 38,
           "checked": null,
           "motion": {
-            "made": "2026-12-23T15:10:41.344Z",
+            "made": "2026-12-23T15:45:25.030Z",
             "script": "Chennai, home of the chess champions Viswanathan Anand and D Gukesh, will hold the first round of the Total Chess World Championship Tour next year.",
             "headline": "Chennai will host the first round of chess’s new world tour",
             "figures": [],
@@ -8597,6 +8598,7 @@
             "pace": 1,
             "cut": 3,
             "form": 14,
+            "asked": "[\"Gukesh_in_2025\",null,[\"Magnus Carlsen\"]]",
             "better": [
               "A number is right from the moment it shows, where it counted up through wrong ones",
               "What is drawn comes in as the voice says it: a year, a name, a place",
@@ -8666,6 +8668,14 @@
                     "t": "The new tour begins"
                   }
                 ]
+              },
+              {
+                "say": 5,
+                "word": "deal",
+                "kind": "number",
+                "big": "3 years",
+                "small": "in Tamil Nadu",
+                "icon": "handshake"
               }
             ],
             "pictures": [
@@ -8696,7 +8706,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         },
         {
@@ -8842,6 +8852,6 @@
     "12 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T15:03:25.057Z",
-  "revisedAt": "2026-12-23T15:33:45.724Z",
+  "revisedAt": "2026-12-23T15:45:25.030Z",
   "checkedAt": "2026-12-23T15:03:25.057Z"
 }
