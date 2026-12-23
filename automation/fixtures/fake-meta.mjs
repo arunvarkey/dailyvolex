@@ -9,6 +9,9 @@
  *   nopage     a credential that can see no Page
  *   fbfails    the Page refuses the post
  *   igfails    Instagram refuses to publish
+ *   igghost    Instagram publishes, and answers with an error of its own
+ *   igagain    Instagram fails once, publishes nothing, and takes it the second time
+ *   igdown     Instagram fails every time, and publishes nothing
  *   thfails    Threads refuses to publish
  *   thslow     Threads says a container is in progress, once, before it is ready
  *   thnobody   Threads does not know the key
@@ -30,7 +33,7 @@ let asked = 0;
 const finished = new Set();
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 const refuse = (message, code = 200) => json({ error: { message, code } }, 400);
-let n = 0;
+let n = 0, sent = 0, lastCaption = '';
 
 globalThis.fetch = async (input, init = {}) => {
   const url = new URL(String(input));
@@ -99,8 +102,11 @@ globalThis.fetch = async (input, init = {}) => {
     : refuse('(#100) Tried accessing nonexisting field (instagram_business_account) on node type (User)', 100);
   if (path === 'me/accounts') return json({ data: KIND === 'nopage' || KIND === 'page' ? [] : [pageOf] });
   // Instagram.
-  if (path === `${process.env.IG_USER_ID}/media`) return json({ id: `container${++n}` });
-  if (/^container\d+$/.test(path)) return json({ status_code: 'FINISHED' });
+  if (path === `${process.env.IG_USER_ID}/media` && method === 'GET') return json({ data: [{ id: 'media1', timestamp: new Date().toISOString(), caption: lastCaption }, { id: 'media0', timestamp: '2026-01-01T00:00:00Z', caption: lastCaption }] });
+  if (path === `${process.env.IG_USER_ID}/media`) { if (params.get('caption')) lastCaption = params.get('caption'); return json({ id: `container${++n}` }); }
+  if (/^container\d+$/.test(path)) return json({ status_code: sent && KIND === 'igghost' ? 'PUBLISHED' : 'FINISHED' });
+  if (path === `${process.env.IG_USER_ID}/media_publish` && (KIND === 'igghost' || KIND === 'igdown' || (KIND === 'igagain' && !sent))) {
+    sent++; return json({ error: { message: 'An unexpected error has occurred. Please retry your request later.', code: 2 } }, 500); }
   if (path === `${process.env.IG_USER_ID}/media_publish`) return KIND === 'igfails' ? refuse('The media could not be published', 9007) : json({ id: 'media1' });
   if (path === 'media1') return json({ permalink: 'https://www.instagram.com/p/AAA/' });
   // The Page. In the Page's own name, or the request is refused.

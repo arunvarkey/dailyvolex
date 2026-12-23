@@ -569,7 +569,7 @@ jobs:
             if (!ok && !done) {
               // More are lined up behind this one, and they still go.
               await say(`❌ **${label}** did not go out — see [the run](${run}).`
-                + ` It will not be tried again by itself; approve it again if you want it.`
+                + ` It will not be tried again by itself. Look on Instagram first: it has published one and answered with an error. If it is not there, approve it again.`
                 + ` The rest of what you approved still goes out at its time.`);
               return;
             }
@@ -583,7 +583,7 @@ jobs:
             const more = !failed && left.remainingNote ? `\n\n${left.remainingNote}` : '';
             await say((posted ? `✅ Posted to Instagram: **${posted}**.` : 'Nothing was posted.')
               + (failed ? `\n\n❌ Did not go out: **${failed}** — see [the run](${run}).`
-                  + ` Approve it again if you want it.` : '')
+                  + ` Look on Instagram first: it has published one and answered with an error. If it is not there, approve it again.` : '')
               + more);
             // Whether to close is the planner's answer, not this file's: an
             // offer stays open while it still offers something, and an issue

@@ -203,6 +203,38 @@ async function waitForContainer(id, token, { tries = 30, gap = 2000 } = {}) {
   throw new Error('media container was not ready in time');
 }
 
+/* The last step, and what to do when Instagram answers it with an error of its own.
+ *
+ * On 2026-12-23 it said "An unexpected error has occurred. Please retry your request later" (500, code 2) of the
+ * Chinese soldier's Reel, and published it all the same: it was up on Instagram, not on Facebook or Threads, not in our
+ * record, and the owner was told that it had not gone out and to approve it again — which would have posted it twice.
+ * So the container is asked. PUBLISHED: it is out, and is found among the newest. FINISHED: it is not, and the same
+ * container is sent again — one container is published once, so this can never make two. A refusal (4xx) is a no. */
+const ASK_AGAIN = Number(process.env.DV_ASK_AGAIN_MS) || 15000;
+async function publishContainer(userId, creation, token, caption, { tries = 3 } = {}) {
+  const began = Date.now(), first = s => String(s || '').trim().split('\n')[0].trim();
+  for (let i = 1; ; i++) {
+    try { return await graph(`${userId}/media_publish`, { creation_id: creation, access_token: token }); }
+    catch (e) {
+      if (e.refused && i === 1) throw e;
+      console.warn(`${e.message} — asking Instagram whether it went out`);
+      let status = null;
+      for (let k = 0; k < 4; k++) {
+        await wait(ASK_AGAIN);
+        try { status = (await graph(creation, { fields: 'status_code', access_token: token }, 'GET')).status_code || null; } catch { continue; }
+        if (status === 'FINISHED') break;
+        if (status !== 'PUBLISHED') continue;
+        const up = await graph(`${userId}/media`, { fields: 'id,timestamp,caption', limit: '5', access_token: token }, 'GET').catch(() => null);
+        const it = (up?.data || []).find(x => Date.parse(x.timestamp) >= began - 120000 && first(x.caption) === first(caption));
+        if (it) { console.log('it is out: Instagram published it and answered with an error'); return { id: it.id }; }
+      }
+      if (status === 'PUBLISHED') throw new Error(`it is out on Instagram, but could not be found to be written down — do not send it again (${e.message})`);
+      if (status !== 'FINISHED' || i >= tries) throw e;
+      console.log(`it is not out — sending the same one again (${i + 1} of ${tries})`);
+    }
+  }
+}
+
 /* Check Instagram can actually fetch what it is about to be given. It pulls
    the file itself rather than accepting an upload, so an unreachable URL is a
    failure half way through a carousel rather than before it starts. */
@@ -459,9 +491,7 @@ async function publishOne(spec, { userId, token, dryRun }) {
   }
 
   console.log('publishing…');
-  const published = await graph(`${userId}/media_publish`, {
-    creation_id: container.id, access_token: token,
-  });
+  const published = await publishContainer(userId, container.id, token, caption);
 
   console.log(`published — media id ${published.id}`);
 

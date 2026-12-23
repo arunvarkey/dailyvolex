@@ -11357,7 +11357,9 @@ ok('and the word above the headline follows the desk',
 
 /* 2026-12-21: which of our posts are no longer up, and what Meta says of each. */
 {
-  const { missing, verdict } = await import('./still-up.mjs');
+  const { missing, verdict, unrecorded } = await import('./still-up.mjs');
+  const at = Date.parse('2026-12-23T16:00:00Z'), extra = unrecorded([{ mediaId: '1' }], [{ id: '1', timestamp: '2026-12-23T15:00:00+0000' }, { id: '2', timestamp: '2026-12-23T15:20:59+0000' }, { id: '3', timestamp: '2026-12-01T00:00:00+0000' }], { now: at });
+  ok('a post that is up and not in our record is found, an old one is left', extra.map(x => x.id).join() === '2');
   const rows = [{ mediaId: '1', fbId: '9_11', threadsId: '21' }, { mediaId: '2', fbId: '12', threadsId: '22' }, { mediaId: '3' }];
   const gone = missing(rows, { instagram: new Set(['1', '3']), facebook: new Set(['11']), threads: null });
   ok('a post not among what an account has up is named, a Facebook post by either part of its id, and an account not asked is not judged',

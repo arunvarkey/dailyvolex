@@ -42,7 +42,7 @@ function publish(kind, posts, { threads = false, threadsUser = '', fb = false } 
   const r = spawnSync(process.execPath, ['--import', './automation/fixtures/fake-meta.mjs', 'automation/publish.mjs',
     '--plan', `${W}/plan.json`, '--record', receipt], { cwd: ROOT, encoding: 'utf8',
     env: { ...process.env, IG_USER_ID: 'IGUSER', IG_ACCESS_TOKEN: TOKEN, FAKE_META: kind, FAKE_META_LOG: log,
-      THREADS_ACCESS_TOKEN: threads ? THREADS : '', THREADS_USER_ID: threadsUser, FB_ACCESS_TOKEN: fb ? FBKEY : '' } });
+      DV_ASK_AGAIN_MS: '5', THREADS_ACCESS_TOKEN: threads ? THREADS : '', THREADS_USER_ID: threadsUser, FB_ACCESS_TOKEN: fb ? FBKEY : '' } });
   const calls = existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
   let receipts = []; try { receipts = JSON.parse(readFileSync(join(ROOT, receipt), 'utf8')); } catch { /* none */ }
   return { status: r.status, out: `${r.stdout}\n${r.stderr}`, calls, receipts };
@@ -116,6 +116,19 @@ const toThreads = calls => calls.filter(c => c.path.startsWith('threads:'));
   const none = publish('ownpage', [cards]);
   ok('without that key the Instagram post goes out as ever and nothing is asked of the Page',
     none.status === 0 && none.receipts.length === 1 && toPage(none.calls).length === 0 && /Facebook: not posted there/.test(none.out));
+}
+
+/* Instagram's own error at the last step (2026-12-23): what happened is asked, never guessed. */
+{
+  const sends = r => r.calls.filter(c => c.path === 'IGUSER/media_publish').length;
+  const ghost = publish('igghost', [reel], { threads: true });
+  ok('published by Instagram with an error for an answer: found, written down, sent once, and on to the Page and Threads', ghost.status === 0 && sends(ghost) === 1
+    && ghost.receipts.length === 1 && ghost.receipts[0].mediaId === 'media1' && toPage(ghost.calls).length > 0 && toThreads(ghost.calls).length > 0, ghost.out.slice(-400));
+  const again = publish('igagain', [cards]);
+  ok('not published: the same one is sent again, and goes out once', again.status === 0 && sends(again) === 2 && again.receipts.length === 1
+    && new Set(again.calls.filter(c => c.path === 'IGUSER/media').map(c => c.path)).size === 1, again.out.slice(-400));
+  const down = publish('igdown', [cards]);
+  ok('and one that never goes is given up after three, with nothing written down', down.status !== 0 && sends(down) === 3 && !down.receipts.length && !toPage(down.calls).length, down.out.slice(-300));
 }
 
 /* Instagram refuses: nothing goes to Facebook instead. */

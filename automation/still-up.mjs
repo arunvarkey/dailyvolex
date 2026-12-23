@@ -100,7 +100,7 @@ async function main() {
       up.instagram = all.ids; say(`Instagram: ${up.instagram.size} posts up on the account`);
       const more = unrecorded(rows, [...all.extra.values()]);
       say(`UP ON INSTAGRAM AND NOT IN THE RECORD, last two days: ${more.length}`);
-      for (const x of more) say(`  ${x.timestamp} ${x.permalink} — ${String(x.caption || '').split('\n')[0].slice(0, 90)}`);
+      for (const x of more) say(`  ${x.timestamp} ${x.id} ${x.permalink} — ${String(x.caption || '').split('\n')[0].slice(0, 90)}`);
     }
     catch (e) { say(`Instagram: could not list — ${e.message}`); }
   }
