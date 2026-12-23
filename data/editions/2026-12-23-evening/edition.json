@@ -2468,7 +2468,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Rahul Gandhi stopped from visiting Asansol mine blast site amid rescue efforts”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Rahul Gandhi stopped from visiting Asansol mine blast site amid rescue efforts”. The card carries the photograph published with the report.",
+          "withdrawn": "a party leader's visit and his attack on the government: opposition talk"
         },
         {
           "headline": "Manipur: NPP working president Sheikh Noorul Hassan, Independent MLA Nishikant Singh Sapam join BJP",
@@ -2579,11 +2580,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Manipur: NPP working president Sheikh Noorul Hassan, Independent MLA Nishikant Singh Sapam join BJP”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Manipur: NPP working president Sheikh Noorul Hassan, Independent MLA Nishikant Singh Sapam join BJP”.",
+          "withdrawn": "politicians changing parties: party talk"
         },
         {
           "headline": "Allahabad HC Grants Bail to Satyam Verma, Akriti Chaudhary, Five Others in Multiple Noida Protest FIRs",
-          "display": "Allahabad HC Grants Bail to Satyam Verma, Akriti Chaudhary, Five Others in Multiple Noida Protest FIRs",
+          "display": "Everyone accused over the Noida workers’ protest now has bail",
           "original": "Allahabad HC Grants Bail to Satyam Verma, Akriti Chaudhary, Five Others in Multiple Noida Protest FIRs",
           "truncated": false,
           "lostAttribution": false,
@@ -2693,7 +2695,78 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Allahabad HC Grants Bail to Satyam Verma, Akriti Chaudhary, Five Others in Multiple Noida Protest FIRs”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Everyone accused over the Noida workers’ protest now has bail”.",
+          "theirHeadline": "Allahabad HC Grants Bail to Satyam Verma, Akriti Chaudhary, Five Others in Multiple Noida Protest FIRs",
+          "ownHeadline": true,
+          "revised": 12,
+          "picturePages": [
+            "now:https://scroll.in/latest/1097943/noida-workers-protest-journalist-satyam-verma-activist-akriti-chaudhary-get-bail-in-multiple-firs",
+            "now:https://m.thewire.in/article/law/noida-workers-protest-satyam-verma-akriti-chaudhary-allahabad-high-court-firs",
+            "now:https://www.livelaw.in/high-court/allahabad-high-court/noida-workers-protest-allahabad-high-court-bail-satyam-verma-akriti-chaudhary-563798",
+            "https://theprint.in/india/the-human-cost-of-noida-workers-protest-crackdown-lives-upended-jobs-lost-studies-disrupted/3046479/",
+            "https://www.tribuneindia.com/news/india/noida-workers-protest-hc-quashes-former-du-students-nsa-detention/",
+            "https://thefederal.com/category/states/north/uttar-pradesh/worthy-of-highest-degree-derision-hc-strips-noida-dm-nsa-detention-powers-265752"
+          ],
+          "ours": "The Allahabad High Court has given bail to journalist Satyam Verma, activist Akriti Chaudhary and five others, the last ones accused in the Noida workers' protest cases.",
+          "looked": [
+            {
+              "say": "The protest was in April, over wages, and there was arson and stone-throwing.",
+              "from": [
+                "https://theprint.in/india/the-human-cost-of-noida-workers-protest-crackdown-lives-upended-jobs-lost-studies-disrupted/3046479/",
+                "https://www.tribuneindia.com/news/india/noida-workers-protest-hc-quashes-former-du-students-nsa-detention/"
+              ]
+            },
+            {
+              "say": "Police say the two stirred up the violence.",
+              "from": [
+                "https://www.livelaw.in/high-court/allahabad-high-court/noida-workers-protest-allahabad-high-court-bail-satyam-verma-akriti-chaudhary-563798",
+                "https://theprint.in/india/the-human-cost-of-noida-workers-protest-crackdown-lives-upended-jobs-lost-studies-disrupted/3046479/"
+              ]
+            },
+            {
+              "say": "This month the High Court threw out the order holding Satyam Verma under the National Security Act, which lets a person be held without a trial, and told the state to pay him Rs 10 lakh.",
+              "from": [
+                "https://thefederal.com/category/states/north/uttar-pradesh/worthy-of-highest-degree-derision-hc-strips-noida-dm-nsa-detention-powers-265752",
+                "https://dailypioneer.com/page1/hc-orders-withdrawal-of-noida-dm-nsa-powers"
+              ]
+            }
+          ],
+          "coverLine": "One protest over wages, 11 cases",
+          "hook": "One protest over wages, and 11 criminal cases against one activist.",
+          "ask": "Did you hear about this protest?",
+          "told": [
+            "Thousands of workers came out in Noida in April to ask for better pay, and when some of it turned violent the police opened case after case.",
+            "The activist is Akriti Chaudhary, and a journalist, Satyam Verma, was accused with her, because police say they stirred up the violence.",
+            "But this month the High Court threw out an order holding Verma under the National Security Act, which needs no trial, and told the state to pay him Rs 10 lakh.",
+            "Now it has given bail to both of them and five others, so everyone named has it.",
+            "The cases themselves go on."
+          ],
+          "whole": {
+            "news": "Now it has given bail to both of them and five others, so everyone named has it.",
+            "matters": "But this month the High Court threw out an order holding Verma under the National Security Act, which needs no trial, and told the state to pay him Rs 10 lakh."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "Noida",
+              "kind": "map",
+              "map": "india",
+              "marks": [
+                {
+                  "id": "up",
+                  "label": "Noida"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "10",
+              "kind": "number",
+              "big": "Rs 10 lakh",
+              "small": "to be paid to Satyam Verma",
+              "icon": "scale"
+            }
+          ]
         }
       ],
       "posts": [
@@ -3071,48 +3144,8 @@
         },
         {
           "kind": "carousel",
-          "id": "india-14",
-          "story": "Rahul Gandhi stopped from visiting Asansol mine blast site amid rescue efforts",
-          "files": [
-            "data/editions/2026-12-23-evening/india/14/slide-1.jpg",
-            "data/editions/2026-12-23-evening/india/14/slide-2.jpg",
-            "data/editions/2026-12-23-evening/india/14/slide-3.jpg",
-            "data/editions/2026-12-23-evening/india/14/slide-4.jpg",
-            "data/editions/2026-12-23-evening/india/14/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-23-evening/india/14/slide-1.jpg",
-          "small": "data/editions/2026-12-23-evening/india/14/small.jpg",
-          "drawn": "2026-12-23T14:03:13.518Z",
-          "alts": "data/editions/2026-12-23-evening/india/14/alt.json",
-          "caption": "data/editions/2026-12-23-evening/caption-india-14.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-15",
-          "story": "Manipur: NPP working president Sheikh Noorul Hassan, Independent MLA Nishikant Singh Sapam join BJP",
-          "files": [
-            "data/editions/2026-12-23-evening/india/15/slide-1.jpg",
-            "data/editions/2026-12-23-evening/india/15/slide-2.jpg",
-            "data/editions/2026-12-23-evening/india/15/slide-3.jpg",
-            "data/editions/2026-12-23-evening/india/15/slide-4.jpg",
-            "data/editions/2026-12-23-evening/india/15/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-23-evening/india/15/slide-1.jpg",
-          "small": "data/editions/2026-12-23-evening/india/15/small.jpg",
-          "drawn": "2026-12-23T14:03:18.159Z",
-          "alts": "data/editions/2026-12-23-evening/india/15/alt.json",
-          "caption": "data/editions/2026-12-23-evening/caption-india-15.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-16",
-          "story": "Allahabad HC Grants Bail to Satyam Verma, Akriti Chaudhary, Five Others in Multiple Noida Protest FIRs",
+          "story": "Everyone accused over the Noida workers’ protest now has bail",
           "files": [
             "data/editions/2026-12-23-evening/india/16/slide-1.jpg",
             "data/editions/2026-12-23-evening/india/16/slide-2.jpg",
@@ -3122,7 +3155,7 @@
           ],
           "cover": "data/editions/2026-12-23-evening/india/16/slide-1.jpg",
           "small": "data/editions/2026-12-23-evening/india/16/small.jpg",
-          "drawn": "2026-12-23T14:03:22.751Z",
+          "drawn": "2026-12-23T14:09:16.239Z",
           "alts": "data/editions/2026-12-23-evening/india/16/alt.json",
           "caption": "data/editions/2026-12-23-evening/caption-india-16.txt",
           "commentOn": "",
@@ -3963,7 +3996,7 @@
         },
         {
           "headline": "Rude awakening: Austrian man fined €150 for loud alarm clock",
-          "display": "Rude awakening: Austrian man fined €150 for loud alarm clock",
+          "display": "Austrian lorry driver fined €150 because his alarm clock was too loud",
           "original": "Rude awakening: Austrian man fined €150 for loud alarm clock",
           "truncated": false,
           "lostAttribution": false,
@@ -4065,11 +4098,86 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Rude awakening: Austrian man fined €150 for loud alarm clock”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Austrian lorry driver fined €150 because his alarm clock was too loud”.",
+          "theirHeadline": "Rude awakening: Austrian man fined €150 for loud alarm clock",
+          "ownHeadline": true,
+          "revised": 12,
+          "ours": "A lorry driver in Austria has been fined €150 after a neighbour complained that his alarm clock was too loud.",
+          "looked": [
+            {
+              "say": "He often has to be up as early as five for work.",
+              "from": [
+                "https://www.cp24.com/news/world/2026/12/23/austrian-man-fined-150-euros-over-loud-alarm-clock/",
+                "https://gulfnews.com/world/europe/austrian-man-fined-150-euros-over-loud-alarm-clock-1.500793967"
+              ]
+            },
+            {
+              "say": "The alarm rang loudly on several different days and could be heard in other flats and on the stairs.",
+              "from": [
+                "https://www.cp24.com/news/world/2026/12/23/austrian-man-fined-150-euros-over-loud-alarm-clock/",
+                "https://insiderpaper.com/austrian-man-fined-150-euros-over-loud-alarm-clock/"
+              ]
+            },
+            {
+              "say": "The state government says it does not usually fine anybody just because an alarm clock rings and calls the case very unusual.",
+              "from": [
+                "https://www.cp24.com/news/world/2026/12/23/austrian-man-fined-150-euros-over-loud-alarm-clock/",
+                "https://gulfnews.com/world/europe/austrian-man-fined-150-euros-over-loud-alarm-clock-1.500793967"
+              ]
+            },
+            {
+              "say": "He has filed an appeal against the fine.",
+              "from": [
+                "https://www.cp24.com/news/world/2026/12/23/austrian-man-fined-150-euros-over-loud-alarm-clock/",
+                "https://gulfnews.com/world/europe/austrian-man-fined-150-euros-over-loud-alarm-clock-1.500793967"
+              ]
+            }
+          ],
+          "picturePages": [
+            "now:https://www.cp24.com/news/world/2026/12/23/austrian-man-fined-150-euros-over-loud-alarm-clock/",
+            "now:https://gulfnews.com/world/europe/austrian-man-fined-150-euros-over-loud-alarm-clock-1.500793967",
+            "now:https://insiderpaper.com/austrian-man-fined-150-euros-over-loud-alarm-clock/"
+          ],
+          "coverLine": "Fined for a loud alarm clock",
+          "hook": "Could the noise that wakes you up get you fined?",
+          "ask": "How many alarms does it take to wake you?",
+          "told": [
+            "It did for a lorry driver in Austria, who often has to be up as early as five for work, and who thought the letter was a joke.",
+            "But it was real, and it told him to pay 150 euros, because a neighbour had complained about his alarm clock.",
+            "Police came and other neighbours said the same: it rang loudly on several different days, and could be heard in their flats and on the stairs.",
+            "The state government says it does not usually fine anybody just because an alarm rings, and calls this case very unusual.",
+            "He has appealed, so whether he pays is not settled yet."
+          ],
+          "whole": {
+            "news": "But it was real, and it told him to pay 150 euros, because a neighbour had complained about his alarm clock.",
+            "matters": "The state government says it does not usually fine anybody just because an alarm rings, and calls this case very unusual."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "Austria",
+              "kind": "map",
+              "map": "world",
+              "marks": [
+                {
+                  "id": "at",
+                  "label": "Austria"
+                }
+              ]
+            },
+            {
+              "say": 2,
+              "word": "150",
+              "kind": "number",
+              "big": "150 euros",
+              "small": "for a loud alarm clock",
+              "icon": "clock"
+            }
+          ]
         },
         {
           "headline": "As cyberattacks rise in Canada, government tells bank consumers to hold cash",
-          "display": "As cyberattacks rise in Canada, government tells bank consumers to hold cash",
+          "display": "Canada tells people to keep some cash in case cyberattacks stop the banks",
           "original": "As cyberattacks rise in Canada, government tells bank consumers to hold cash",
           "truncated": false,
           "lostAttribution": false,
@@ -4135,7 +4243,6 @@
           "summaryFrom": "standfirst",
           "details": [
             "Canada's government took down several public-facing websites in November after unauthorised activity.",
-            "Canadian banks are spending millions on cybersecurity to protect deposits and client information as Prime Minister Mark Carney warns that cyberattacks could disrupt everyday life and the government advises Canadians to hold cash in case digital financial networks go down.",
             "Like elsewhere in the world, cyberincidents have increased in Canada over the past year."
           ],
           "readFrom": "The Straits Times",
@@ -4171,7 +4278,7 @@
           "score": 7.8,
           "addedAt": "2026-12-23T14:03:06.811Z",
           "photo": {
-            "path": "work/photos/world/photo-world-7.jpg",
+            "path": "work/photos/world/own-2026-12-23-evening-world-6.jpg",
             "credit": "Photo: South China Morning Post",
             "license": "publisher",
             "pageUrl": "https://www.scmp.com/news/world/united-states-canada/article/3379165/cyberattacks-rise-canada-government-tells-bank-consumers-hold-cash",
@@ -4184,7 +4291,49 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “As cyberattacks rise in Canada, government tells bank consumers to hold cash”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Canada tells people to keep some cash in case cyberattacks stop the banks”. The card carries the photograph published with the report.",
+          "theirHeadline": "As cyberattacks rise in Canada, government tells bank consumers to hold cash",
+          "ownHeadline": true,
+          "revised": 10,
+          "ours": "Canada's government is telling people to hold some cash in case a cyberattack stops digital payments, as attacks there rise.",
+          "looked": [
+            {
+              "say": "Some bank branches have run short of cash since the advice.",
+              "from": [
+                "https://globalnews.ca/news/12203704/canada-bank-cash-shortages-emergency-adviceberattack-warning/",
+                "https://mx.ibtimes.com/canada-banks-cash-cyberattack-fears-8556"
+              ]
+            }
+          ],
+          "picturePages": [
+            "now:https://globalnews.ca/news/12203704/canada-bank-cash-shortages-emergency-adviceberattack-warning/",
+            "now:https://www.straitstimes.com/world/canadas-banks-bolster-cyberattack-defences-as-government-tells-consumers-to-keep-cash-on-hand",
+            "now:https://www.cbc.ca/news/world/cyberattacks-cash-canada-government-emergency-9.7463787",
+            "now:https://cbc.ca/news/canada/nova-scotia/emergency-cash-checklist-digital-disruptions-federal-government-9.7467576"
+          ],
+          "coverLine": "Canada says: keep some cash",
+          "hook": "How long could you live without your bank card?",
+          "told": [
+            "Canada is asking its people to think about it, because cyberattacks there are rising, and the government now says to hold some cash in case digital payments stop.",
+            "In Alberta alone, about 350,000 people may have had their details taken this month.",
+            "But the advice made some people worry, and a few bank branches have run short of notes.",
+            "The body that protects savings then said it does not cover money lost to fraud or theft, and its head had to say sorry for the confusion.",
+            "What it does cover is a whole bank failing because of an attack."
+          ],
+          "whole": {
+            "news": "Canada is asking its people to think about it, because cyberattacks there are rising, and the government now says to hold some cash in case digital payments stop.",
+            "matters": "In Alberta alone, about 350,000 people may have had their details taken this month."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "Alberta",
+              "kind": "number",
+              "big": "350,000",
+              "small": "people may have lost their data",
+              "icon": "shield-alert"
+            }
+          ]
         }
       ],
       "posts": [
@@ -4710,7 +4859,7 @@
         {
           "kind": "carousel",
           "id": "world-5",
-          "story": "Rude awakening: Austrian man fined €150 for loud alarm clock",
+          "story": "Austrian lorry driver fined €150 because his alarm clock was too loud",
           "files": [
             "data/editions/2026-12-23-evening/world/5/slide-1.jpg",
             "data/editions/2026-12-23-evening/world/5/slide-2.jpg",
@@ -4719,7 +4868,7 @@
           ],
           "cover": "data/editions/2026-12-23-evening/world/5/slide-1.jpg",
           "small": "data/editions/2026-12-23-evening/world/5/small.jpg",
-          "drawn": "2026-12-23T14:03:27.032Z",
+          "drawn": "2026-12-23T14:08:04.503Z",
           "alts": "data/editions/2026-12-23-evening/world/5/alt.json",
           "caption": "data/editions/2026-12-23-evening/caption-world-5.txt",
           "commentOn": "",
@@ -4729,7 +4878,7 @@
         {
           "kind": "carousel",
           "id": "world-6",
-          "story": "As cyberattacks rise in Canada, government tells bank consumers to hold cash",
+          "story": "Canada tells people to keep some cash in case cyberattacks stop the banks",
           "files": [
             "data/editions/2026-12-23-evening/world/6/slide-1.jpg",
             "data/editions/2026-12-23-evening/world/6/slide-2.jpg",
@@ -4739,7 +4888,7 @@
           ],
           "cover": "data/editions/2026-12-23-evening/world/6/slide-1.jpg",
           "small": "data/editions/2026-12-23-evening/world/6/small.jpg",
-          "drawn": "2026-12-23T14:03:32.068Z",
+          "drawn": "2026-12-23T14:09:38.821Z",
           "alts": "data/editions/2026-12-23-evening/world/6/alt.json",
           "caption": "data/editions/2026-12-23-evening/caption-world-6.txt",
           "commentOn": "",
@@ -5110,31 +5259,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “MC Stan throws Bigg Boss 16 trophy in toilet after Yung DSA's Bigg Boss 20 win, deletes pics with Salman Khan after his remarks against him”."
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “MC Stan throws Bigg Boss 16 trophy in toilet after Yung DSA's Bigg Boss 20 win, deletes pics with Salman Khan after his remarks against him”.",
+          "withdrawn": "a television row told from Instagram posts: gossip"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "entertainment-3",
-          "story": "MC Stan throws Bigg Boss 16 trophy in toilet after Yung DSA's Bigg Boss 20 win, deletes pics with Salman Khan after his remarks against him",
-          "files": [
-            "data/editions/2026-12-23-evening/entertainment/3/slide-1.jpg",
-            "data/editions/2026-12-23-evening/entertainment/3/slide-2.jpg",
-            "data/editions/2026-12-23-evening/entertainment/3/slide-3.jpg",
-            "data/editions/2026-12-23-evening/entertainment/3/slide-4.jpg",
-            "data/editions/2026-12-23-evening/entertainment/3/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-23-evening/entertainment/3/slide-1.jpg",
-          "small": "data/editions/2026-12-23-evening/entertainment/3/small.jpg",
-          "drawn": "2026-12-23T14:03:38.042Z",
-          "alts": "data/editions/2026-12-23-evening/entertainment/3/alt.json",
-          "caption": "data/editions/2026-12-23-evening/caption-entertainment-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     },
     {
       "id": "science",
@@ -6142,7 +6271,7 @@
         },
         {
           "headline": "Japan’s Akira Santillan given record seven-year tennis doping ban",
-          "display": "Japan’s Akira Santillan given record seven-year tennis doping ban",
+          "display": "Tennis player Akira Santillan is banned for seven years over doping",
           "original": "Japan’s Akira Santillan given record seven-year tennis doping ban",
           "truncated": false,
           "lostAttribution": false,
@@ -6211,7 +6340,6 @@
           "summaryFrom": "standfirst",
           "details": [
             "The ban expires in December 2033 and is the largest suspension given by the ITIA for anti-doping violations.",
-            "Japanese tennis player Akira Santillan has been banned for seven years after admitting doping and tampering offences, the longest anti-doping sanction ever issued by the International Tennis Integrity Agency (ITIA).",
             "The 29-year-old admitted using the banned substance clenbuterol and receiving prohibited intravenous infusions in 2019, and later provided false medical evidence, the ITIA said on Tuesday."
           ],
           "readFrom": "Al Jazeera",
@@ -6235,7 +6363,7 @@
           "score": 9.7,
           "addedAt": "2026-12-23T14:03:06.811Z",
           "photo": {
-            "path": "work/photos/sports/photo-sports-4.jpg",
+            "path": "work/photos/sports/own-2026-12-23-evening-sports-3.jpg",
             "credit": "Photo: BBC Sport",
             "license": "publisher",
             "pageUrl": "https://www.bbc.co.uk/sport/tennis/articles/c3j44dgpv5p2o?at_medium=RSS&at_campaign=rss",
@@ -6248,7 +6376,68 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Japan’s Akira Santillan given record seven-year tennis doping ban”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Tennis player Akira Santillan is banned for seven years over doping”. The card carries the photograph published with the report.",
+          "ours": "Akira Santillan, a tennis player from Japan, has been banned for seven years after admitting doping and tampering offences.",
+          "revised": 10,
+          "looked": [
+            {
+              "say": "Investigators found it from phones and other digital records.",
+              "from": [
+                "https://tennisnow.com/santillan-hit-with-seven-year-doping-ban/",
+                "https://www.japantimes.co.jp/sports/2026/12/23/tennis/akira-santillan-ban-itia/"
+              ]
+            }
+          ],
+          "coverLine": "Seven years out of tennis",
+          "hook": "The drug was only half of what got him banned.",
+          "ask": "Is seven years too long, or fair?",
+          "told": [
+            "Akira Santillan, a tennis player from Japan, has admitted using clenbuterol, which is banned, and having infusions into his veins that the rules do not allow, back in 2019.",
+            "Nobody knew for years, until investigators went through phones and other digital records.",
+            "But what made it so much worse is that he had also given them false medical evidence, and that is an offence of its own.",
+            "So he has been banned for seven years, the longest that the body which polices doping in tennis has ever given.",
+            "He is 29, and he cannot play again until December 2033."
+          ],
+          "whole": {
+            "news": "So he has been banned for seven years, the longest that the body which polices doping in tennis has ever given.",
+            "matters": "But what made it so much worse is that he had also given them false medical evidence, and that is an offence of its own."
+          },
+          "picturePages": [
+            "now:https://www.japantimes.co.jp/sports/2026/12/23/tennis/akira-santillan-ban-itia/",
+            "now:https://tennisuptodate.com/atp/doping-was-only-part-of-it-akira-santillan-hit-with-record-seven-year-ban-after-misleading-investigators",
+            "now:https://tennisnow.com/santillan-hit-with-seven-year-doping-ban/"
+          ],
+          "theirHeadline": "Japan’s Akira Santillan given record seven-year tennis doping ban",
+          "ownHeadline": true,
+          "scenes": [
+            {
+              "say": 1,
+              "word": "2019",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "2019",
+                  "t": "The banned drug and the infusions"
+                },
+                {
+                  "y": "2026",
+                  "t": "Banned for seven years"
+                },
+                {
+                  "y": "2033",
+                  "t": "When he can play again"
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "seven",
+              "kind": "number",
+              "big": "7 years",
+              "small": "the longest it has ever given",
+              "icon": "ban"
+            }
+          ]
         }
       ],
       "posts": [
@@ -6439,7 +6628,7 @@
         {
           "kind": "carousel",
           "id": "sports-3",
-          "story": "Japan’s Akira Santillan given record seven-year tennis doping ban",
+          "story": "Tennis player Akira Santillan is banned for seven years over doping",
           "files": [
             "data/editions/2026-12-23-evening/sports/3/slide-1.jpg",
             "data/editions/2026-12-23-evening/sports/3/slide-2.jpg",
@@ -6447,7 +6636,7 @@
           ],
           "cover": "data/editions/2026-12-23-evening/sports/3/slide-1.jpg",
           "small": "data/editions/2026-12-23-evening/sports/3/small.jpg",
-          "drawn": "2026-12-23T14:03:41.073Z",
+          "drawn": "2026-12-23T14:09:55.819Z",
           "alts": "data/editions/2026-12-23-evening/sports/3/alt.json",
           "caption": "data/editions/2026-12-23-evening/caption-sports-3.txt",
           "commentOn": "",
@@ -6461,20 +6650,17 @@
     "INDIA: \"Kuldeep Sengar allowed out under police guar…\" — The headline states this as fact; LiveLaw reports it as somebody’s claim: “Unnao Rape Case: Delhi High Court Grants 7-Days Custody Parole To Kuldeep Singh Sengar On Medical Grounds”.",
     "INDIA: \"Court orders Sabarimala cleaned up: waste, t…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Kerala HC flags overcrowding, waste accumulation and fake passes at Sabarimala”.",
     "INDIA: \"Bombay High Court warns Mumbai’s city corpor…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Take action, else we'll have to request Mundhe: HC pulls up BMC over garbage crisis”.",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: no photo — every candidate failed to download (not an image (binary/octet-stream))",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
     "INTERNATIONAL: no photo — every candidate failed to download (only 3 KB — furniture, not a photograph; HTTP 401)",
     "INTERNATIONAL: no photo — every candidate failed to download (only 5 KB — furniture, not a photograph; HTTP 401)",
-    "ENTERTAINMENT: \"MC Stan throws Bigg Boss 16 trophy in toilet…\" — The headline states this as fact; Pragativadi reports it as somebody’s claim: “‘Laxmi Chi Respect’: Yung DSA Takes Cryptic Dig After MC Stan Flushes His Bigg Boss Trophy Post Salman…”.",
-    "ENTERTAINMENT: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "BUSINESS: also carried by CNA — not counted as corroboration.",
     "SPORTS: also carried by The Hindu, The Tribune — not counted as corroboration.",
     "SPORTS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "SPORTS: no photo — no picture — the owner’s choice",
-    "11 of 18 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "10 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T14:03:06.811Z",
-  "revisedAt": "2026-12-23T14:02:15.581Z",
-  "checkedAt": "2026-12-23T13:03:17.455Z"
+  "revisedAt": "2026-12-23T14:10:00.966Z",
+  "checkedAt": "2026-12-23T14:03:06.811Z"
 }

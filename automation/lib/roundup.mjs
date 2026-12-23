@@ -23,9 +23,9 @@
  * No desk takes it over — four from India at most, three from abroad, two
  * from any other — unless there is nothing else to fill it with.
  *
- * WHAT IS ON IT. The headline an outlet published, and under it, where there
- * is one, the line an outlet published about it. Nothing is written for the
- * round-up; nothing in it names an outlet; and there is no photograph on any
+ * WHAT IS ON IT. Stories that were read: the headline and the line we wrote
+ * for each when we read it (an outlet's own, where there is none of ours).
+ * Nothing is written for the round-up; nothing in it names an outlet; and there is no photograph on any
  * frame. It is the channel's own page of type from first to last.
  *
  * WHEN. It is made at half past seven in the evening in India, when most of
@@ -136,13 +136,15 @@ function poolOf(editions, ledgerRows) {
     || (r.title && (r.title === st.original || r.title === headline)));
 
   const seen = new Set(), links = new Set(), pool = [];
-  for (const ed of editions || []) {
+  // A story in two of the day's lists is taken from the one where it was read, with our headline and our line on it.
+  const read = st => !!String(st?.ours || '').trim();
+  for (const [ed, only] of [...(editions || []).map(e => [e, true]), ...(editions || []).map(e => [e, false])]) {
     // A correction is owed to a reader, not part of the day's news, and a
     // round-up is not made out of a round-up.
     if (!ed || ed.kind === 'correction' || ed.kind === 'roundup') continue;
     for (const sec of ed.sections || []) {
       for (const st of sec.stories || []) {
-        if (!st || st.usable === false || st.kind === 'correction' || st.withdrawn) continue;
+        if (!st || st.usable === false || st.kind === 'correction' || st.withdrawn || read(st) !== only) continue;
         const headline = String(st.display || st.headline || '').trim();
         if (!headline) continue;
         const key = norm(headline);
@@ -162,9 +164,9 @@ function poolOf(editions, ledgerRows) {
           corroboration: st.corroboration ?? 1,
           published: st.published || null,
           followsUp: st.followsUp || null,
-          // The line an outlet published about it, already checked: it does
-          // not name an outlet and does not only say the headline again.
-          line: secondLineOf(st) || '',
+          // Ours; or the line an outlet published about it, already checked: it
+          // does not name an outlet and does not only say the headline again.
+          line: String(st.ours || '').trim() || secondLineOf(st) || '', read: only,
           posted: wentOut(ed, post, st, headline),
           from: { edition: ed.id, post: post ? post.id : null },
         });
@@ -197,7 +199,10 @@ export function pick({ editions = [], ledgerRows = [], max = ROUNDUP.stories, le
   /* Of the day: “Today in 8 stories” had one of a week before in it, a Reel the
      owner made of it and posted that morning (2026-12-22, the Chhattisgarh Assembly). */
   const from = day ? Date.parse(`${day}T00:00:00Z`) - OLDEST_HOURS * 3600000 : -Infinity;
-  const pool = poolOf(editions, ledgerRows).filter(s => !s.published || !(Date.parse(s.published) < from));
+  const all = poolOf(editions, ledgerRows).filter(s => !s.published || !(Date.parse(s.published) < from));
+  /* Read, or posted: of the eight on 2026-12-23 one was one side's count of another country's dead, under a newsroom's
+     headline in capitals, from a morning list nobody had got to. Unread ones only where there is no round-up without. */
+  const known = all.filter(s => s.read || s.posted), pool = known.length >= least ? known : all;
   const ranked = [
     ...pool.filter(s => s.posted).sort(byWeight),
     ...pool.filter(s => !s.posted).sort(byWeight),
@@ -232,7 +237,7 @@ export function pick({ editions = [], ledgerRows = [], max = ROUNDUP.stories, le
   // Shown India first, then the world, then the rest — each most important
   // first, whichever way it got in.
   const place = s => { const at = DESK_ORDER.indexOf(s.desk); return at < 0 ? DESK_ORDER.length : at; };
-  const stories = chosen.sort((a, b) => place(a) - place(b) || byWeight(a, b)).map(({ followsUp, ...s }) => s);
+  const stories = chosen.sort((a, b) => place(a) - place(b) || byWeight(a, b)).map(({ followsUp, read, ...s }) => s);
   return { stories, pool: pool.length, posted: stories.filter(s => s.posted).length };
 }
 

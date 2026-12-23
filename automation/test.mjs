@@ -11614,6 +11614,17 @@ ok('and the word above the headline follows the desk',
     /outlets\.length < 2/.test(src) && ['whyNotHeadline', 'whyNotOurs', 'whyNotTold', 'whyNotWhole', 'whyNotOpening', 'whyNotCover', 'whyNotLooked', 'whyNotScenes'].every(w => src.includes(`...${w}(`) || src.includes(`${w}(f.say`) || src.includes(`${w}(s.scenes`)));
 }
 
+/* 2026-12-23: the round-up had taken stories nobody had read, one under a newsroom's headline in capitals, and a newsroom's sentence under each of ours. */
+{
+  const R = await import('./lib/roundup.mjs');
+  const st = (i, x = {}) => ({ headline: `Theirs number ${i} about river${i}`, display: x.ours ? `Ours number ${i} about river${i}` : undefined, original: `Theirs number ${i} about river${i}`, link: 'https://n.example/' + i, desk: i % 2 ? 'india' : 'world', score: 50 - i, published: '2026-12-23T08:00:00Z', ...x });
+  const list = (id, stories) => ({ id, kind: 'daily', sections: [{ id: 'india', label: 'INDIA', stories, posts: [] }] });
+  const day = '2026-12-23', got = R.pick({ day, editions: [list(day, [st(1), st(2), st(9)]), list(day + '-evening', [1, 2, 3, 4, 5].map(i => st(i, { ours: `Our line on river${i}.` })))] }).stories;
+  ok('the round-up is of stories that were read, each with our headline and our line, whichever of the day\'s lists they were read in',
+    got.length === 5 && got.every(x => /^Ours/.test(x.headline) && /^Our line/.test(x.line) && !('read' in x)), JSON.stringify(got.map(x => [x.headline, x.line])));
+  ok('and with too few read for one, the rest are asked too', R.pick({ day, editions: [list(day, [1, 2, 3, 4, 5].map(i => st(i))), list(day + '-evening', [st(6, { ours: 'Our line on river6.' })])] }).stories.length === 6);
+}
+
 /* What the app shows (automation/lib/board.mjs), and places that hold nothing (the owner, 2026-12-23: "nothing works properly"). */
 {
   const B = await import('./lib/board.mjs'), T = await import('./lib/timing.mjs'), H = await import('./lib/held.mjs');
