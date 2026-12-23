@@ -2294,7 +2294,11 @@
             "now:https://www.kenyans.co.ke/news/130492-kenya-announces-end-ebola-outbreak-after-42-days-without-new-cases",
             "now:https://nairobinews.co.ke/kenya-declared-ebola-free",
             "now:https://www.yahoo.com/news/world/articles/kenya-declares-end-ebola-outbreak-055733686.html"
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-23T10:55:54.402Z",
+            "made": "world-2-moving"
+          }
         },
         {
           "headline": "Hezbollah supporters block routes in Beirut, steps up anti-government protests in Lebanon",
@@ -2680,6 +2684,132 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-2-moving",
+          "of": "world-2",
+          "story": "Kenya declares its Ebola outbreak over after 42 days without a case",
+          "files": [
+            "data/editions/2026-12-23-midday/world/2/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-23-midday/world/2/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23-midday/world/2/moving-cover.jpg",
+          "small": "data/editions/2026-12-23-midday/world/2/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23-midday/caption-world-2-moving.txt",
+          "alts": "",
+          "coverKey": "1|42 days without a single case",
+          "drawn": "2026-12-23T10:55:54.402Z",
+          "seconds": 41,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-23T10:55:54.402Z",
+            "script": "Kenya has declared its Ebola outbreak over after 42 days without a new case, with nine people infected and two dead.",
+            "headline": "Kenya declares its Ebola outbreak over after 42 days without a case",
+            "figures": [
+              "42"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 13,
+            "better": [
+              "The opening picture fills the whole screen, where the foot of it was black",
+              "No empty moment: the opening line stays until the next words come",
+              "Numbers stand out: half as big again as the words round them, as they are said",
+              "A picture that comes back is a new, nearer shot, not the same one again",
+              "The person in a picture stays in it while the shot moves"
+            ],
+            "measured": {
+              "shot": 3.71,
+              "wpm": 185,
+              "sharp": 700,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "Why did Kenya wait 42 days to say Ebola was over?",
+            "heard": 0.9617777777777778,
+            "look": "top",
+            "mood": "grief",
+            "music": "news bed, sombre",
+            "narration": "Why did Kenya wait 42 days to say Ebola was over? Because that is twice the longest time the virus can hide in somebody before they fall ill, and in all of it nobody new did. It began in October, when a traveller who had caught it came in from Congo through Uganda, and nine people were infected and two of them died. But every case was traced to that one group, the last patient left hospital on November 11, and on Wednesday the outbreak was declared over. The danger is not gone, because Kenya's was one branch of an epidemic centred on Congo, the second largest on record, and there it is still spreading.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "twice",
+                "kind": "number",
+                "big": "42 days",
+                "small": "twice the virus's longest wait",
+                "icon": "calendar"
+              },
+              {
+                "say": 4,
+                "word": "Congo",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "cd",
+                    "label": "Congo"
+                  },
+                  {
+                    "id": "ke",
+                    "label": "Kenya"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/fdd423af3e1d8ba40e6e122ad0ca16fa672f580c4658879454c0479517c2b423?t=og",
+                "pageUrl": "https://www.straitstimes.com/world/kenya-declares-end-of-ebola-outbreak-after-42-day-countdown",
+                "look": "1d3d2d6d65253331",
+                "middle": "6feece86e7c1e0e0"
+              },
+              {
+                "url": "https://www.arabtimesonline.com/arabtimes/uploads/images/2026/12/23/155025.webp",
+                "pageUrl": "https://www.arabtimesonline.com/news/kenya-declares-end-of-ebola-outbreak-after-42-days-without-new-cases/",
+                "look": "09d9521b07030b09",
+                "middle": "083a909905194c0c"
+              },
+              {
+                "url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/23/thumbs_b_c_921af448ecb5a2a9044cb845576e1e1b.jpg",
+                "pageUrl": "https://aa.com.tr/en/africa/kenya-declares-end-to-ebola-outbreak-after-42-days/4168243",
+                "look": "20024a51351d0d2c",
+                "middle": "c09998b6763c0e4e"
+              },
+              {
+                "url": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-10/261018-ebola-kenya-congo-ww-1608-1aabff.jpg",
+                "pageUrl": "https://www.nbcnews.com/world/africa/kenya-declares-end-ebola-outbreak-deadly-congo-epidemic-continues-rcna616094",
+                "look": "bc744c4f6b5397b2",
+                "middle": "d9eb9f9d8c20b171"
+              },
+              {
+                "url": "https://i.cbc.ca/ais/cd072648-4c37-454b-8c84-98202a9edfb3,1798006209377/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C557%2C6000%2C3375%29%3B",
+                "pageUrl": "https://www.cbc.ca/news/health/kenya-ebola-outbreak-over-9.7472785",
+                "look": "11a9e98d85850587",
+                "middle": "246c8c0a0a4e4743"
+              },
+              {
+                "url": "https://www.kenyans.co.ke/files/styles/article_style/public/images/media/aden-duale-ebola-virus.jpg.webp?itok=0ojPUx92",
+                "pageUrl": "https://www.kenyans.co.ke/news/130492-kenya-announces-end-ebola-outbreak-after-42-days-without-new-cases",
+                "look": "4f66e4b4e4e0e9c4",
+                "middle": "8d8163d39b894c47"
+              },
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/bf02ba2ab055d3bc8ed731fc0107ff2b9dc7aca8e9b7b266cc43a52fec285f31/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Freuters.com%2F4eaefb7081479d87b7bf90313a6d3132.jpg_up.jpg",
+                "pageUrl": "https://www.yahoo.com/news/world/articles/kenya-declares-end-ebola-outbreak-055733686.html",
+                "look": "8d746eaaa7262a56",
+                "middle": "4ab2ce4dd76fedb3"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -3943,7 +4073,11 @@
             "now:https://womencricket.com/2026/12/23/sa-w-vs-ind-w-shafali-vermas-record-breaking-performance-help-india-clean-sweep-south-africa-in-the-odi-series/",
             "now:https://www.cricketworld.com/mandhana-and-verma-centuries-power-india-to-154-run-win-over-south-africa-in-3rd-odi/114937.htm",
             "now:https://www.india.com/sports/cricket/india-vs-south-africa-3rd-womens-odi-smriti-mandhana-shafali-verma-smash-centuries-as-india-post-378-5-8555872/"
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-23T10:55:54.402Z",
+            "made": "sports-3-moving"
+          }
         }
       ],
       "posts": [
@@ -3984,6 +4118,127 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "sports-3-moving",
+          "of": "sports-3",
+          "story": "Mandhana equals the world record, Shafali hits her first, India win 3-0",
+          "files": [
+            "data/editions/2026-12-23-midday/sports/3/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-23-midday/sports/3/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23-midday/sports/3/moving-cover.jpg",
+          "small": "data/editions/2026-12-23-midday/sports/3/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23-midday/caption-sports-3-moving.txt",
+          "alts": "",
+          "coverKey": "1|One more, and the record is hers",
+          "drawn": "2026-12-23T10:55:54.402Z",
+          "seconds": 43,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-23T10:55:54.402Z",
+            "script": "India's women have beaten South Africa by 154 runs to win the one-day series 3-0, with 137 from Smriti Mandhana and 131 from Shafali Verma.",
+            "headline": "Mandhana equals the world record, Shafali hits her first, India win 3-0",
+            "figures": [
+              "154",
+              "137"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 13,
+            "better": [
+              "The opening picture fills the whole screen, where the foot of it was black",
+              "No empty moment: the opening line stays until the next words come",
+              "Numbers stand out: half as big again as the words round them, as they are said",
+              "A picture that comes back is a new, nearer shot, not the same one again",
+              "The person in a picture stays in it while the shot moves"
+            ],
+            "measured": {
+              "shot": 6.62,
+              "wpm": 164,
+              "sharp": 800,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "One equalled a world record, the other made her first hundred.",
+            "heard": 0.9229309515516411,
+            "look": "paper",
+            "mood": "sport",
+            "music": "news bed, light",
+            "narration": "One equalled a world record, the other made her first hundred. Smriti Mandhana's 137 was her 15th century in one-day cricket, and no woman has made more, though Meg Lanning of Australia made just as many. At the other end Shafali Verma had never made one at all, until she hit 131 in the same innings and took India to 378 in Bloemfontein on Tuesday. Then she took the ball as well, with four wickets for 31 runs, and South Africa were all out for 224. So India won by 154 runs and took the series three-nil, away from home. One more hundred, and the record is Mandhana's alone.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "15th",
+                "kind": "bars",
+                "title": "Women's one-day hundreds",
+                "items": [
+                  {
+                    "n": 15,
+                    "label": "Smriti Mandhana"
+                  },
+                  {
+                    "n": 15,
+                    "label": "Meg Lanning"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "four",
+                "kind": "number",
+                "big": "4 for 31",
+                "small": "Shafali, after her 131",
+                "icon": "trophy"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://th-i.thgim.com/public/incoming/68p8z8/article71846839.ece/alternates/LANDSCAPE_1200/IMG_TH11SMRITI_2_1_I9GTQL08.jpg",
+                "pageUrl": "https://www.thehindu.com/sport/cricket/mandhana-shafalis-hit-centuries-as-india-complete-3-0-clean-sweep-of-south-africa/article71846820.ece",
+                "look": "b93b71650d5d353b",
+                "middle": "6ced91644e9ae6a4"
+              },
+              {
+                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTIxNWJkZmUwLWZlM2YtMTFmMS1iN2EyLTFkODBiNWVkMDQxMy5qcGc=",
+                "pageUrl": "https://www.tribuneindia.com/news/sports/india-women-sweep-south-africa-3-0-with-commanding-154-run-victory-in-bloemfontein/",
+                "look": "87d11251d1929484",
+                "middle": "05b131b4b81a9682"
+              },
+              {
+                "url": "https://d199tu0k5bsq7o.cloudfront.net/website-cms/427125-1798007221153-large.webp",
+                "pageUrl": "https://www.indiasportshub.com/articles/smriti-mandhana-and-shafali-verma-script-historic-double-century-show-as-india-sweep-south-africa-3-0",
+                "look": "1d9955351393d391",
+                "middle": "5e18da3a31393b2a"
+              },
+              {
+                "url": "https://media.telanganatoday.com/wp-content/uploads/2026/12/india-break-350-run-barrier-in-sweep-0308565e.jpg",
+                "pageUrl": "https://telanganatoday.com/india-break-350-run-barrier-in-sweep",
+                "look": "6a4a4e4c196d0b18",
+                "middle": "8c949586aa2e0959"
+              },
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/1a2d62aceea0f88147610b0abbbaa1512c8d1d27a89d2fc4d0682cbf13e95aa0/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fwillow_sports_articles_673%2F54eb241f38f727c5ec5e9b3ab71558a4.jpg",
+                "pageUrl": "https://sports.yahoo.com/general/articles/smriti-mandhana-shafali-verma-shine-065400479.html",
+                "look": "234d4d4c4aca4a6c",
+                "middle": "4886068e89899a86"
+              },
+              {
+                "url": "https://womencricket.com/wp-content/uploads/2026/12/India-Women-clean-sweep-South-Africa-Women-in-three-match-ODI-series.webp",
+                "pageUrl": "https://womencricket.com/2026/12/23/sa-w-vs-ind-w-shafali-vermas-record-breaking-performance-help-india-clean-sweep-south-africa-in-the-odi-series/",
+                "look": "010101c0838e8c8f",
+                "middle": "000001b5aa4b0d96"
+              }
+            ],
+            "ear": {
+              "heard": 0.99,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     }
@@ -4003,6 +4258,6 @@
     "3 of 10 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T10:24:02.353Z",
-  "revisedAt": "2026-12-23T10:29:58.097Z",
+  "revisedAt": "2026-12-23T10:55:54.402Z",
   "checkedAt": "2026-12-23T10:24:02.353Z"
 }
