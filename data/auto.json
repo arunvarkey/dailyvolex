@@ -1,9 +1,16 @@
 {
-  "on": false,
-  "hours": [],
-  "each": 1,
-  "issue": null,
-  "since": null,
+  "on": true,
+  "hours": [
+    "07:00",
+    "09:00",
+    "13:00",
+    "17:00",
+    "19:00",
+    "21:00"
+  ],
+  "each": 2,
+  "issue": 448,
+  "since": "2026-12-23T23:23:48.860Z",
   "stopped": null,
   "slots": []
 }
