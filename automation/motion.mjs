@@ -204,7 +204,9 @@ export async function plan(now = Date.now()) {
        whose story has a Reel out already is taken off. */
     for (const s of stale(edition, { held, posted, voice: VOICE, sound: SOUND, cut: CUT })) {
       if (s.off || isOut(s)) off.push({ edition: id, id: s.id });
-      else if (remakeWanted(edition, now, shown)) again.push({ edition: id, post: s.of, again: true, shown: shown.has(id) });
+      /* One taken off for a picture is made again in the same run. It was only taken off, and waited for whatever was
+         pushed next: Spain's and Chennai's, 2026-12-23, had nobody coming for them. */
+      if ((!s.off || s.again) && !isOut(s) && remakeWanted(edition, now, shown)) again.push({ edition: id, post: s.of, again: true, shown: shown.has(id) });
     }
   }
   // The list the app shows first.

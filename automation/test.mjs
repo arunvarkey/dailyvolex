@@ -10739,6 +10739,10 @@ ok('and the word above the headline follows the desk',
       const mine = tl.cuts.filter(c => c.pic === 2), said = tl.captions.find(c => c.words.some(w => /^Luque/.test(w)));
       return mine.length === 1 && mine[0].move === 'named' && Math.abs(mine[0].at - said.at) < 0.011 && tl.cuts.filter(c => c.pic < 2).length >= 3;
     })());
+    ok('a Reel of a story with no picture of its own, taken off for one bad one, is made again in the same run', (() => {
+      const st = { headline: 'Spain stays out', ours: 'x', hook: 'h', noPhoto: true, photoPassed: ['https://a.com/one-bad-logo.jpg'] };
+      const e = { id: 'e', sections: [{ id: 'world', stories: [st], posts: [{ kind: 'carousel', id: 'world-4', story: 'Spain stays out' }, { kind: 'video', id: 'world-4-moving', of: 'world-4', motion: { hook: 'h', pictures: [{ url: 'https://a.com/one-bad-logo.jpg' }] } }] }] };
+      const [s] = MO.stale(e); return s?.off && s.again && /if \(\(!s\.off \|\| s\.again\) && !isOut\(s\) && remakeWanted/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')); })());
     ok('a photograph named for one of the people in a story is shown as that name is said, never under another\'s', (() => {
       const two = [{ name: 'Viswanathan Anand' }, { name: 'D Gukesh' }, { name: 'Magnus Carlsen' }, { name: 'Chennai', place: true }];
       return MO.faceIn('https://im.rediff.com/1200-630/sports/2024/nov/14carlsen.gif', two) === 'Magnus Carlsen' && MO.faceIn('https://a.com/img/viswanathan-anand-vijay_1200x800.jpeg?x=carlsen', two) === 'Viswanathan Anand'
