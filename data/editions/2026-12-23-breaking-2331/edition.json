@@ -228,7 +228,7 @@
       "stories": [
         {
           "headline": "US, China extend trade truce by six months as Trump seeks to avoid fresh tariff war",
-          "display": "US, China extend trade truce by six months as Trump seeks to avoid fresh tariff war",
+          "display": "US and China extend their trade truce by six months",
           "original": "US, China extend trade truce by six months as Trump seeks to avoid fresh tariff war",
           "truncated": false,
           "lostAttribution": false,
@@ -309,7 +309,9 @@
           "summary": "The truce came after Trump waged a tariff war in early 2025 with China, pushing up the tariff on Chinese imports to as high as 145%.",
           "summaryFrom": "standfirst",
           "details": [
-            "The truce came after Trump waged a tariff war in early 2025 with China, pushing up the tariff on Chinese imports to as high as 145%."
+            "The truce came after Trump waged a tariff war in early 2025 with China, pushing up the tariff on Chinese imports to as high as 145%.",
+            "The truce now lasts until 10 July 2027, and would have ended on 10 January.",
+            "China is reported to be considering new limits on rare earths, over a US bill on computer chips."
           ],
           "feedImage": "https://static.toiimg.com/photo/msid-136998679,imgsize-63794.cms",
           "sources": [
@@ -340,28 +342,106 @@
           "section": "world",
           "tier": "significant",
           "score": 13.05,
-          "photo": {
-            "path": "work/photos/world/photo-world-2.jpg",
-            "credit": "Photo: NDTV",
-            "license": "publisher",
-            "pageUrl": "https://www.ndtv.com/world-news/trump-administration-says-the-us-and-china-have-agreed-to-extend-their-trade-truce-for-6-months-12506334#publisher=newsstand",
-            "query": "(the feed)",
-            "url": "https://c.ndtvimg.com/2026-09/p0t3fj1_scott-bessent_625x300_23_September_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US, China extend trade truce by six months as Trump seeks to avoid fresh tariff war”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US and China extend their trade truce by six months”.",
+          "looked": [
+            {
+              "say": "The truce now lasts until 10 July 2027, and would have ended on 10 January.",
+              "from": [
+                "https://investinglive.com/news/us-china-trade-truce-extended-to-july-10-but-a-january-1-chip-deadline-is-the-first-test",
+                "https://www.fxstreet.com/news/the-us-and-china-give-their-trade-truce-another-six-months-202612232209"
+              ]
+            },
+            {
+              "say": "Under it the US takes lower tariffs on Chinese goods, and China eases its limits on selling rare earths.",
+              "from": [
+                "https://en.bloomingbit.io/feed/news/127245",
+                "https://startupfortune.com/us-and-china-extend-their-rare-earth-truce-by-just-two-months-to-january/"
+              ]
+            },
+            {
+              "say": "China is reported to be considering new limits on rare earths, over a US bill on computer chips.",
+              "from": [
+                "https://investinglive.com/news/us-china-trade-truce-extended-to-july-10-but-a-january-1-chip-deadline-is-the-first-test",
+                "https://en.bloomingbit.io/feed/news/127245"
+              ]
+            }
+          ],
+          "revised": 10,
+          "theirHeadline": "US, China extend trade truce by six months as Trump seeks to avoid fresh tariff war",
+          "ownHeadline": true,
+          "ours": "The US and China have agreed to keep their trade truce for another six months, the US government says.",
+          "picturePages": [
+            "now:https://www.ndtv.com/world-news/trump-administration-says-the-us-and-china-have-agreed-to-extend-their-trade-truce-for-6-months-12506334",
+            "now:https://timesofindia.indiatimes.com/world/us/us-china-extend-trade-truce-by-six-months-as-trump-seeks-to-avoid-fresh-tariff-war/articleshow/136998672.cms",
+            "now:https://www.farmprogress.com/farm-policy/u-s-china-to-extend-trade-truce-by-six-months-bessent-says",
+            "now:https://www.fxstreet.com/news/the-us-and-china-give-their-trade-truce-another-six-months-202612232209",
+            "now:https://investinglive.com/news/us-china-trade-truce-extended-to-july-10-but-a-january-1-chip-deadline-is-the-first-test",
+            "https://www.cnbc.com/2026/09/24/us-china-trade-truce-bessent-trump-xi.html"
+          ],
+          "coverLine": "Six more months without a trade war",
+          "hook": "The US and China have put off their trade war again.",
+          "told": [
+            "They have agreed to keep their truce for another six months, until 10 July 2027, the US government says.",
+            "Under it the US charges less on Chinese goods, after tariffs that had reached 145% last year, and China eases its limits on selling rare earths, which phones and cars need.",
+            "But it could be tested long before July, as China is reported to be considering new limits on rare earths, over a US bill on computer chips.",
+            "If it fails, the high tariffs could come back, and with them higher prices for things the whole world buys from both."
+          ],
+          "toldAt": "2026-12-23T23:33:27.580Z",
+          "whole": {
+            "news": "They have agreed to keep their truce for another six months, until 10 July 2027, the US government says.",
+            "matters": "If it fails, the high tariffs could come back, and with them higher prices for things the whole world buys from both."
+          },
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.ndtv.com/world-news/trump-administration-says-the-us-and-china-have-agreed-to-extend-their-trade-truce-for-6-months-12506334#publisher=newsstand",
+            "https://c.ndtvimg.com/2026-09/p0t3fj1_scott-bessent_625x300_23_September_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "scenes": [
+            {
+              "say": 1,
+              "word": "six",
+              "kind": "number",
+              "big": "6 more months",
+              "small": "until 10 July 2027",
+              "icon": "calendar"
+            },
+            {
+              "say": 2,
+              "word": "145",
+              "kind": "number",
+              "big": "145%",
+              "small": "top US tariff on Chinese goods",
+              "icon": "percent"
+            },
+            {
+              "say": 3,
+              "word": "China",
+              "kind": "list",
+              "title": "What could break it",
+              "items": [
+                {
+                  "label": "China: new limits on rare earths",
+                  "icon": "ban"
+                },
+                {
+                  "label": "US: a bill on computer chips",
+                  "icon": "cpu"
+                }
+              ]
+            }
+          ]
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "US, China extend trade truce by six months as Trump seeks to avoid fresh tariff war",
+          "story": "US and China extend their trade truce by six months",
           "files": [
             "data/editions/2026-12-23-breaking-2331/world/1/slide-1.jpg",
             "data/editions/2026-12-23-breaking-2331/world/1/slide-2.jpg",
@@ -369,7 +449,7 @@
           ],
           "cover": "data/editions/2026-12-23-breaking-2331/world/1/slide-1.jpg",
           "small": "data/editions/2026-12-23-breaking-2331/world/1/small.jpg",
-          "drawn": "2026-12-23T23:31:49.550Z",
+          "drawn": "2026-12-23T23:33:17.200Z",
           "alts": "data/editions/2026-12-23-breaking-2331/world/1/alt.json",
           "caption": "data/editions/2026-12-23-breaking-2331/caption-world-1.txt",
           "commentOn": "",
@@ -380,8 +460,10 @@
     }
   ],
   "warnings": [
-    "\"US, China extend trade truce by six months a…\" — The headline states this as fact; AP News reports it as somebody’s claim: “Trump administration says the US and China have agreed to extend their trade truce for 6 months”.",
-    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
-    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "\"US and China extend their trade truce by six…\" — The headline states this as fact; AP News reports it as somebody’s claim: “Trump administration says the US and China have agreed to extend their trade truce for 6 months”.",
+    "no photo — no picture — the owner’s choice",
+    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it"
+  ],
+  "revisedAt": "2026-12-23T23:33:27.580Z",
+  "checkedAt": "2026-12-23T23:31:42.589Z"
 }
