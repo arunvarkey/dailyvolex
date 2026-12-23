@@ -71,6 +71,7 @@ export async function main() {
   if (only) { const parts = only.split(',').map(x => x.trim()).filter(Boolean); if (parts.some(x => x.length < 6)) throw new Error('--only: more of each address than that'); story.onlyPictures = parts; }
   if (clear) { delete story.scenes; delete story.picturePages; delete story.pictureWho; delete story.openWith; delete story.onlyPictures; }
   if (set || pages != null || who || open || only || clear) {
+    delete story.movingTried;   // looked for once in twelve hours — but not when what it is made of has just been put right
     await saveInPlace(ROOT, edition);
     const wrong = validate(await load(ROOT, id));
     if (wrong.length) throw new Error(`the edition is not fit to offer after the change: ${wrong.join('; ')}`);

@@ -461,7 +461,8 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     return out;
   }
   // With none of its own, two of the other newsrooms' at least, or no Reel: one picture nobody has checked is not enough.
-  if (!own && kept.length < 2) { say('  pictures: its own was taken off and fewer than two others were found — no Reel'); return []; }
+  // (One chosen by hand has been: Chennai's chess, 2026-12-23, had one named for it and no Reel.)
+  if (!own && kept.length < (only.length ? 1 : 2)) { say('  pictures: its own was taken off and fewer than two others were found — no Reel'); return []; }
 
   /* A few seconds of the video going round with the story (the owner,
      2026-12-20: "can we also add more pictures or videos"): a post on X a
