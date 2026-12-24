@@ -11991,6 +11991,7 @@ ok('and the word above the headline follows the desk',
   const post = { motion: { pictures: [{ url: 'https://a.com/1.jpg', pageUrl: 'https://a.com/n', file: true }, { url: 'https://b.com/2.jpg', pageUrl: 'https://b.com/n' }, { url: 'https://c.com/who.jpg', who: 'A Name' }, { url: 'https://upload.wikimedia.org/p.jpg', file: true, name: 'Dhaka' }, { url: 'https://x.com/s', clip: true }, { url: 'data/own/0.mp4' }] } };
   const story = { hadPictures: [{ url: 'https://b.com/2.jpg', page: null }, { url: 'https://d.com/3.jpg', page: 'https://d.com/n' }, { url: 'https://e.com/4.jpg', page: null }], photoPassed: ['https://e.com/4.jpg'] };
   const had = MO.hadPictures(story, post);
+  ok('a Reel is made again when only some of its pictures are to be shown, as when one is named (scenes.mjs --only)', MO.askedOf({}) !== MO.askedOf({ onlyPictures: ['a.jpg'] }) && MO.askedOf({ onlyPictures: [] }) === MO.askedOf({}));
   ok('a Reel made again starts from the pictures it had, but for a portrait, a place, a film and one passed over', JSON.stringify(had.map(x => x.url)) === JSON.stringify(['https://a.com/1.jpg', 'https://b.com/2.jpg', 'https://d.com/3.jpg'])
     && had[0].file === true && had[0].page === 'https://a.com/n' && !had[1].file && MO.hadPictures({}, null).length === 0
     && MO.hadPictures({ hadPictures: Array.from({ length: 30 }, (_, i) => ({ url: `https://a.com/${i}.jpg` })) }).length === MO.HAD_MOST, JSON.stringify(had));
