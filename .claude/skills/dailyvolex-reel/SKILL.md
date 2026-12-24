@@ -92,6 +92,8 @@ sentence that begins with a word the last one ended on.
 - A story told whole needs eight or more shots. Not enough photographs: name
   pages of the news, or older ones of the same people (shown as FILE):
   `scenes.mjs --edition E --post P --pages "now:https://…,https://…"`.
+  Those of the place itself, in its own language, first; not a small site that rewrites the wires, whose pictures
+  are made or from a library.
 - **Then draw what no photograph shows**, two or three a Reel, each on the word
   it is about: `--set '[{"say":2,"word":"prison","kind":"number","big":"6 years",
   "small":"in prison","icon":"landmark"}]'`. Kinds: `years` (a life in dates),
