@@ -1,0 +1,486 @@
+{
+  "id": "2026-12-24-breaking-1523",
+  "kind": "breaking",
+  "builtAt": "2026-12-24T15:23:25.821Z",
+  "pool": 2023,
+  "feedErrors": [],
+  "refusals": {
+    "read": 2023,
+    "published": 1,
+    "refused": 1811,
+    "consideredNotChosen": 211,
+    "byRule": {
+      "older than the window": {
+        "count": 1719,
+        "samples": [
+          {
+            "title": "Musk's SpaceX says it restricted satellite speeds in Ukraine over drone warfare",
+            "source": "BBC News"
+          },
+          {
+            "title": "Sale of Meta smart glasses banned in Netherlands",
+            "source": "BBC News"
+          },
+          {
+            "title": "Australian mainland set for first white Christmas in 20 years",
+            "source": "BBC News"
+          },
+          {
+            "title": "Prominent Zimbabwean anti-sanctions activist shot dead in South Africa",
+            "source": "BBC News"
+          },
+          {
+            "title": "Singapore bus driver shot dead by police after dramatic expressway chase",
+            "source": "BBC News"
+          },
+          {
+            "title": "South Korea's 'divorce of the century' closes as court confirms $700m settlement",
+            "source": "BBC News"
+          },
+          {
+            "title": "Peru landslide death toll jumps as rescue efforts continue",
+            "source": "BBC News"
+          },
+          {
+            "title": "Anthropic's internal AI agents could cheat safety controls, report says",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 57,
+        "samples": [
+          {
+            "title": "A stormy Christmas Eve and more travel disruption ahead for millions of Americans",
+            "source": "BBC News"
+          },
+          {
+            "title": "Nasa shares image of 'Christmas Tree' star cluster on holiday eve",
+            "source": "BBC News"
+          },
+          {
+            "title": "Hundreds of Palestinians gather in Bethlehem for Christmas Eve celebrations",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Why a Baltimore imam carried a rifle during Friday prayer sermon",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Stunning supermoon lights up Christmas Eve sky",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Look through the boardroom fug: Imperial Brands has capitulated too cheaply",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Middle East respiratory syndrome (MERS)",
+            "source": "World Health Organization (WHO)"
+          },
+          {
+            "title": "Special educators want more attention for inclusive education in CM Kaaval Mission",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "not news": {
+        "count": 23,
+        "samples": [
+          {
+            "title": "What might Grand Theft Auto set in Australia look like? New game Second Melbourne offers a glimpse",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Russia has violated Christmas ceasefire but most parts are ‘calm’, says Zelenskyy – as it happened",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Dutch court bans sale of Meta smart glasses over personal privacy concerns",
+            "source": "The Guardian"
+          },
+          {
+            "title": "UK politics: It should be easier for women to have more babies, says minister – as it happened",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Explained: 15 Demands Of Chhattisgarh's 'Sarv Adivasi Samaj'",
+            "source": "NDTV"
+          },
+          {
+            "title": "Watch: Tilak Varma's six over Barabati roof sparks India's revival after early blows",
+            "source": "Times of India"
+          },
+          {
+            "title": "South Dakota builder opposed sale of 129 lots for over $8m; loses court battle",
+            "source": "Times of India"
+          },
+          {
+            "title": "Robot quits its job? Humanoid abandons snow-clearing shovel, walks away in viral video",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Drought-hit rural households get 50 extra days of work",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Purvi Modi? Nirav Modi’s sister gets pardon, turns CBI approver in 2 PNB fraud cases",
+            "source": "Mint"
+          },
+          {
+            "title": "SEBI proposes wider automatic trading curbs to prevent insider trading",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "'Always Moves Around In Anger': Amit Shah Slams Rahul Gandhi Over 'Gaddar' Remark",
+            "source": "NDTV"
+          },
+          {
+            "title": "'Always Moves Around In Anger': Amit Shah Slams Rahul Gandhi Over 'Gaddar' Remark",
+            "source": "NDTV"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Cuba on edge as rumors of potential US military action rattle island",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Former Karnataka Chief Secretary Vandita Sharma-led committee to recommend reforms in university recruitment",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Meet proposes more pilgrim facilities at Sabarimala, TDB chief rules out blame game",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "UP Assembly polls 2027",
+            "source": "Deccan Herald"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "A Milton Keynes man inherited nearly half of his father's business in 2008, lost his job and saw his owne",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Trivariate Research CEO on what investors should anticipate in 2027",
+            "source": "CNBC"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Watch CNBC's full interview with Trivariate Research CEO Adam Parker",
+            "source": "CNBC"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 30,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 4,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 17,
+    "newslaundry": 1,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 21,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 24,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 19,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 6,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "2 Indian seafarers missing after oil tanker struck by projectile off Oman coast",
+          "display": "2 Indian seafarers missing after oil tanker struck by projectile off Oman coast",
+          "original": "2 Indian seafarers missing after oil tanker struck by projectile off Oman coast",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "2 Indian seafarers missing after oil tanker struck by projectile off Oman coast",
+                "link": "https://www.thehindu.com/news/national/2-indian-seafarers-missing-after-oil-tanker-struck-by-projectile-off-oman-coast/article71853757.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "India Today",
+                "title": "2 Indian seafarers missing after projectile hits oil tanker off Oman coast",
+                "link": "https://www.indiatoday.in/india/story/indian-seafarers-missing-mt-al-tarf-oil-tanker-projectile-strike-oman-3068414-2026-12-24?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NDTV",
+                "title": "2 Indian Sailors Missing After Projectile Strike On Tanker In Gulf of Oman",
+                "link": "https://www.ndtv.com/world-news/2-indian-sailors-missing-after-projectile-strike-on-tanker-in-gulf-of-oman-12509292#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "2 Indian seafarers missing after tanker hit by projectile off Oman; MEA condemns attack",
+                "link": "https://timesofindia.indiatimes.com/india/oil-tanker-hit-by-projectile-off-oman-coast-2-indian-seafarers-missing-mea-condemns-attack/articleshow/137016832.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Indian Express",
+                "title": "Two Indian seafarers missing after ship attacked in Gulf of Oman",
+                "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQTEVxRzZkRGZvMC0temZyLTR4OGdOS29paFFpWE9yOG9kcDhQMmNSOTZXTl9sWGNUZHo2Z3JxTTk1Z0lmWGZFQ2FqZFRSOVZ2eDQyX19VaUNtQXhINzBkajEzY2duelZOWElhanRkOHM3UUg1TmJQcU9ZQVF1U3I5dGpSTTR6VXNmbDRuLVVMdS1sNEZtRy1QWE5hYzA3NHhvSUJUNGQ1MVJkZi1IanlMSGUyMEVMQzI1cjJlanR5NFJYODlkUDJoWG5lRThsYWZI0gHXAUFVX3lxTE5BWDU1bHdGYUFIUElHa0hTSF9CLVFDZnVRdnU0NkVLSVdsel9yaGJCYUFmS0RXbGxOTlBpZG50dDZaQ21yX19SQjRKNFFhamxjT0pwV3pvVWptdnlkVU1GWmtuZ2hKZU40RDRETE9IRjlyMktraWJrNGJWdWhodEVlZEZ1dUtENFVZd3JKSXVwRV8tdGh0UUQyTENXaUFabTFONVR5S0lQUEQwaDFEU1RPNWFEQUhUWW1tVExNQWw1SFpVTFBSR2o1dW9hT210WkVmTERPVWVB?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; Times of India reports it as somebody’s claim: “2 Indian seafarers missing after tanker hit by projectile off Oman; MEA condemns attack”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · The Hindu · The Indian Express",
+          "sourceNames": [
+            "NDTV",
+            "The Hindu",
+            "The Indian Express",
+            "Times of India",
+            "India Today"
+          ],
+          "corroboration": 5,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "The Hindu Group (family-held)",
+            "Indian Express Group",
+            "Bennett, Coleman & Co",
+            "Living Media"
+          ],
+          "ownerCount": 5,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/2-indian-seafarers-missing-after-oil-tanker-struck-by-projectile-off-oman-coast/article71853757.ece",
+          "summary": "According to a statement from the Ministry of External Affairs, 13 Indian crew members were aboard the vessel, of which eight have been safely evacuated ashore, and three are receiving medical treatment for injuries.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "According to a statement from the Ministry of External Affairs, 13 Indian crew members were aboard the vessel, of which eight have been safely evacuated ashore, and three are receiving medical treatment for injuries.",
+            "Search and rescue operations for the two missing crew members are being carried out by Omani authorities, it said.",
+            "“Our Embassy in Oman is extending all possible assistance to the rescued and injured Indian nationals in coordination with the local agencies,” the statement said."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Condemning the attack, the Ministry said the continued attacks on commercial vessels and seafarers was a matter of “grave concern”.",
+              "Shipping Minister Sarbananda Sonowal, in a post on X, said, “I am deeply concerned to report that 2 Indian seafarers remain missing.”"
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/2sug1j/article71853784.ece/alternates/LANDSCAPE_1200/Iran_War_Strait_of_Hormuz_61686.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQN2RBX0pWejRvZ3FEZllZZGdsem02YkxOeDBiN3ZmUnd4a3BPZ2lGeU1GYjllbGEtN2kyT0lXOUgtS2NPZ3BrZ2lmNnZYWWZIVU9PU1hQWlBuV2VXc0dmYTRiNlhyRTFrVEQzckx3WlNZNEh2TkkyckVzZUVIRG1qb3RpYmhVN1RuaGdqNVItWGdXeHRLalh4WlN5RWFJU21oMno2LVZIYWJZQmRUZmo4YXRKbHFzZ9IBvgFBVV95cUxPbmZMcEJnZV9zU2o3OU11NzdSRF8yRGJmNkl6TS04bk1kenFIaFVQdE8zRlhBMzJtNEFWb2E3d19BdkNrNkQyY0RPQXpYd3Q3VjhkNXcxYnRBcE53UG5SdnQtV2IzandZdkVKTjVBZU02MXk2ODBhb3g5RFlGWFRWUm9LZXQxMkYyVThxOTdRTlNVcmhMdTRrQnRQRXYwNlNtMTVrR0o1S0NJUm5HRnM2VXR1Vkl1czdSN2ZTRm9n?oc=5",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.thehindu.com/news/national/2-indian-seafarers-missing-after-oil-tanker-struck-by-projectile-off-oman-coast/article71853757.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/2sug1j/article71853784.ece/alternates/LANDSCAPE_1200/Iran_War_Strait_of_Hormuz_61686.jpg"
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/2-indian-sailors-missing-after-projectile-strike-on-tanker-in-gulf-of-oman-12509292#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2019-05/i4bn2td8_oil-tanker-generic-pixabay_625x300_01_May_19.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQTEVxRzZkRGZvMC0temZyLTR4OGdOS29paFFpWE9yOG9kcDhQMmNSOTZXTl9sWGNUZHo2Z3JxTTk1Z0lmWGZFQ2FqZFRSOVZ2eDQyX19VaUNtQXhINzBkajEzY2duelZOWElhanRkOHM3UUg1TmJQcU9ZQVF1U3I5dGpSTTR6VXNmbDRuLVVMdS1sNEZtRy1QWE5hYzA3NHhvSUJUNGQ1MVJkZi1IanlMSGUyMEVMQzI1cjJlanR5NFJYODlkUDJoWG5lRThsYWZI0gHXAUFVX3lxTE5BWDU1bHdGYUFIUElHa0hTSF9CLVFDZnVRdnU0NkVLSVdsel9yaGJCYUFmS0RXbGxOTlBpZG50dDZaQ21yX19SQjRKNFFhamxjT0pwV3pvVWptdnlkVU1GWmtuZ2hKZU40RDRETE9IRjlyMktraWJrNGJWdWhodEVlZEZ1dUtENFVZd3JKSXVwRV8tdGh0UUQyTENXaUFabTFONVR5S0lQUEQwaDFEU1RPNWFEQUhUWW1tVExNQWw1SFpVTFBSR2o1dW9hT210WkVmTERPVWVB?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-24T15:17:16.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 13.6,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/2-indian-seafarers-missing-after-oil-tanker-struck-by-projectile-off-oman-coast/article71853757.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/2sug1j/article71853784.ece/alternates/LANDSCAPE_1200/Iran_War_Strait_of_Hormuz_61686.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “2 Indian seafarers missing after oil tanker struck by projectile off Oman coast”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "2 Indian seafarers missing after oil tanker struck by projectile off Oman coast",
+          "files": [
+            "data/editions/2026-12-24-breaking-1523/india/1/slide-1.jpg",
+            "data/editions/2026-12-24-breaking-1523/india/1/slide-2.jpg",
+            "data/editions/2026-12-24-breaking-1523/india/1/slide-3.jpg",
+            "data/editions/2026-12-24-breaking-1523/india/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-24-breaking-1523/india/1/slide-1.jpg",
+          "small": "data/editions/2026-12-24-breaking-1523/india/1/small.jpg",
+          "drawn": "2026-12-24T15:23:46.001Z",
+          "alts": "data/editions/2026-12-24-breaking-1523/india/1/alt.json",
+          "caption": "data/editions/2026-12-24-breaking-1523/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"2 Indian seafarers missing after oil tanker …\" — The headline states this as fact; Times of India reports it as somebody’s claim: “2 Indian seafarers missing after tanker hit by projectile off Oman; MEA condemns attack”.",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
