@@ -138,11 +138,12 @@
       const m = kit.maps?.[s.map]; if (!m) return;
       const boxes = s.marks.map(k => kit.box(s.map, k.id)), x1 = Math.min(...boxes.map(b => b.x)), y1 = Math.min(...boxes.map(b => b.y)), x2 = Math.max(...boxes.map(b => b.x + b.width)), y2 = Math.max(...boxes.map(b => b.y + b.height));
       const mw = Math.max(x2 - x1, (y2 - y1) * w / h) * 1.5, z = (w / mw) * (0.94 + 0.06 * out(t / 2.5));
-      g.save(); g.fillStyle = '#C8D5D3'; g.fillRect(0, 0, w, h);
+      // Kept to its own place: the countries were painted over the title above them.
+      g.save(); g.beginPath(); g.rect(0, 0, w, h); g.clip(); g.fillStyle = '#C8D5D3'; g.fillRect(0, 0, w, h);
       g.translate(w / 2, h / 2); g.scale(z, z); g.translate(-(x1 + x2) / 2, -(y1 + y2) / 2);
       g.lineWidth = 1.6 / z; g.strokeStyle = '#B7AA8E'; g.fillStyle = SAND;
       for (const r of Object.values(m.regions)) { const p = r.path || (r.path = new Path2D(r.d)); g.fill(p); g.stroke(p); }
-      s.marks.forEach((k, i) => { const a = out((t - beat(s, i, 0.4 + i) + 0.15) / 0.5); if (a > 0) { g.globalAlpha = a; g.fillStyle = i === s.marks.length - 1 ? RUST : INK; g.fill(m.regions[k.id].path); g.globalAlpha = 1; } });
+      s.marks.forEach((k, i) => { const a = out((t - beat(s, i, 0.4 + i) + 0.15) / 0.5); if (a > 0) { g.globalAlpha = a; g.fillStyle = s.journey && i < s.marks.length - 1 ? '#DDA58E' : RUST; g.fill(m.regions[k.id].path); g.strokeStyle = SAND; g.stroke(m.regions[k.id].path); g.globalAlpha = 1; } });   // one colour, the start of a journey paler: they were black beside red (the owner: "we certainly dont need this colour black and red")
       g.restore();
       const at = b => [w / 2 + (b.x + b.width / 2 - (x1 + x2) / 2) * z, h / 2 + (b.y + b.height / 2 - (y1 + y2) / 2) * z], pts = boxes.map((b, i) => { const p = s.marks[i].xy || (r => (r.mid ||= landMiddle(g, { path: r.path, box: b })))(m.regions[s.marks[i].id]); return at({ x: p[0], y: p[1], width: 0, height: 0 }); });   // xy: a town, where it is (lib/scenes.mjs, pinned)
       if (s.journey && pts.length > 1) {
