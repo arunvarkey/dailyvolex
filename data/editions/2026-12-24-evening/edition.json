@@ -3807,7 +3807,11 @@
               "match": "imgid-01mahcf0hwzz6y9pzstg15shs7",
               "at": 0.35
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-24T13:34:56.509Z",
+            "made": "india-18-moving"
+          }
         }
       ],
       "posts": [
@@ -5532,6 +5536,161 @@
             ]
           },
           "alone": "2026-12-24T13:18:25.563Z"
+        },
+        {
+          "kind": "video",
+          "id": "india-18-moving",
+          "of": "india-18",
+          "story": "65 street cleaners are given a free helicopter ride over Mangaluru",
+          "files": [
+            "data/editions/2026-12-24-evening/india/18/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-24-evening/india/18/moving-cover.jpg",
+          "poster": "data/editions/2026-12-24-evening/india/18/moving-cover.jpg",
+          "small": "data/editions/2026-12-24-evening/india/18/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-24-evening/caption-india-18-moving.txt",
+          "alts": "",
+          "coverKey": "1|Street cleaners take to the sky",
+          "drawn": "2026-12-24T13:34:56.509Z",
+          "seconds": 36,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-24T13:34:56.509Z",
+            "script": "A free helicopter ride over Mangaluru was given to 65 street cleaners from Dakshina Kannada, in Karnataka, as a thank you for their work.",
+            "headline": "65 street cleaners are given a free helicopter ride over Mangaluru",
+            "figures": [
+              "65"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 16,
+            "asked": "[null,null,null,[{\"match\":\"imgid-01mahcf0hwzz6y9pzstg15shs7\",\"at\":0.35}],{\"where\":\"Mangaluru · Tuesday\"}]",
+            "better": [
+              "No shot waits: none is on for more than three and a half seconds",
+              "Where and when it happened is on the first picture",
+              "“What’s new” and “Why it matters” are marked as they are told",
+              "A dark picture is lifted, so that it can be seen on a phone in daylight",
+              "The last page says how many newsrooms it was checked against"
+            ],
+            "measured": {
+              "shot": 3.32,
+              "wpm": 189,
+              "sharp": 1200,
+              "asks": 2,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "65 street cleaners got to see their streets from the sky.",
+            "heard": 0.978042328042328,
+            "look": "paper",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                6.3,
+                3
+              ],
+              [
+                8.8,
+                2
+              ],
+              [
+                11.5,
+                0
+              ],
+              [
+                13.7,
+                1
+              ],
+              [
+                16.5,
+                2
+              ],
+              [
+                19.5,
+                0
+              ],
+              [
+                22.4,
+                1
+              ],
+              [
+                24.9,
+                2
+              ],
+              [
+                27.6,
+                0
+              ],
+              [
+                30.5,
+                4
+              ]
+            ],
+            "narration": "65 street cleaners got to see their streets from the sky. Each of them was given a free helicopter ride over Mangaluru, on the coast of Karnataka, on Tuesday. They came from 13 towns and cities in Dakshina Kannada district, five from each, and were chosen by how long they had been keeping the place clean. It was the district's way of saying thank you, at a festival where everybody else pays for the same view. For many of them it was the first time in a helicopter, and one said they could not have paid for it, because a seat costs 3,700 rupees.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Mangaluru",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "ka",
+                    "label": "Mangaluru, Karnataka",
+                    "ll": [
+                      12.87,
+                      74.84
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "3,700",
+                "kind": "number",
+                "big": "₹3,700",
+                "small": "the price of one seat",
+                "icon": "indian-rupee"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://www.varthabharati.in/h-upload/2026/12/22/1601814-worker-2.jpg",
+                "pageUrl": "https://www.varthabharati.in/dakshinakannada/coastal-festival-civic-workers-enjoy-the-thrill-of-a-helicopter-ride-2300782",
+                "look": "1f17939e1e35bd1e",
+                "middle": "2f1713373bf676bb"
+              },
+              {
+                "url": "https://static.asianetnews.com/images/w-1280,h-720,format-jpg,imgid-01mahcf0hwzz6y9pzstg15shs7,imgname-heli-ride-in-mangaluru--1798027313724.jpg",
+                "pageUrl": "https://kannada.asianetnews.com/karnataka-districts/mangaluru-civic-workers-helicopter-ride-sns/articleshow-whmsv4m",
+                "look": "5969e09882c2c6fa",
+                "middle": "38d4503a829515d4"
+              },
+              {
+                "url": "https://d13ehy1a2y7dij.cloudfront.net/images/3550322/1797948550645.jpeg",
+                "pageUrl": "https://khanlist.com/story/65-civic-workers-from-13-ulbs-in-dakshina-kannada-enjoy-6423c4f9",
+                "look": "c343024a73d345c7",
+                "middle": "0303418d39b00303"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -10264,6 +10423,6 @@
     "10 of 23 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-24T12:50:20.694Z",
-  "revisedAt": "2026-12-24T13:28:30.689Z",
+  "revisedAt": "2026-12-24T13:34:56.509Z",
   "checkedAt": "2026-12-24T12:50:20.694Z"
 }
