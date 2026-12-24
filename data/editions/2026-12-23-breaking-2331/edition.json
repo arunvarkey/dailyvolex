@@ -459,7 +459,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-24T00:57:23.701Z",
+            "at": "2026-12-24T01:12:49.253Z",
             "made": "world-1-moving"
           }
         }
@@ -497,11 +497,11 @@
           "caption": "data/editions/2026-12-23-breaking-2331/caption-world-1-moving.txt",
           "alts": "",
           "coverKey": "1|Six more months without a trade war",
-          "drawn": "2026-12-24T00:57:23.701Z",
+          "drawn": "2026-12-24T01:12:49.253Z",
           "seconds": 39,
           "checked": null,
           "motion": {
-            "made": "2026-12-24T00:57:23.701Z",
+            "made": "2026-12-24T01:12:49.253Z",
             "script": "The US and China have agreed to keep their trade truce for another six months, the US government says.",
             "headline": "US and China extend their trade truce by six months",
             "figures": [
@@ -511,7 +511,7 @@
             "pace": 1,
             "cut": 3,
             "form": 14,
-            "asked": "[\"msid-136998679\",null,null,[{\"match\":\"msid-136998679\",\"at\":0.5},{\"match\":\"rtrmadp-3-iran-crisis-usa-sanctions\",\"at\":0.85}]]",
+            "asked": "[\"e1e0fe46-edb3\",null,null,[{\"match\":\"msid-136998679\",\"at\":0.5},{\"match\":\"rtrmadp-3-iran-crisis-usa-sanctions\",\"at\":0.85},{\"match\":\"e1e0fe46-edb3\",\"at\":0.5}]]",
             "better": [
               "A number is right from the moment it shows, where it counted up through wrong ones",
               "What is drawn comes in as the voice says it: a year, a name, a place",
@@ -529,57 +529,57 @@
             },
             "hook": "The US and China have put off their trade war again.",
             "heard": 0.9706140350877194,
-            "look": "top",
+            "look": "frame",
             "mood": "conflict",
             "music": "news bed, urgent",
             "shown": [
               [
                 0,
-                0
-              ],
-              [
-                3.6,
-                1
-              ],
-              [
-                5.8,
-                8
-              ],
-              [
-                9.3,
-                2
-              ],
-              [
-                12.4,
-                3
-              ],
-              [
-                14.4,
-                9
-              ],
-              [
-                18.3,
-                4
-              ],
-              [
-                20.7,
                 5
               ],
               [
-                24.7,
-                10
+                3.6,
+                0
               ],
               [
-                28.4,
+                5.8,
                 6
               ],
               [
-                30.9,
+                9.3,
+                1
+              ],
+              [
+                12.4,
+                2
+              ],
+              [
+                14.4,
                 7
               ],
               [
-                33.3,
+                18.3,
+                3
+              ],
+              [
+                20.7,
+                4
+              ],
+              [
+                24.7,
+                8
+              ],
+              [
+                28.4,
+                5
+              ],
+              [
+                30.9,
                 0
+              ],
+              [
+                33.3,
+                1
               ]
             ],
             "narration": "The US and China have put off their trade war again. They have agreed to keep their truce for another six months, until 10 July 2027, the US government says. Under it the US charges less on Chinese goods, after tariffs that had reached 145% last year, and China eases its limits on selling rare earths, which phones and cars need. But it could be tested long before that, as China is reported to be considering new limits, over a US bill on computer chips. If it fails, the high tariffs could come back, and with them higher prices for much of what the whole world buys.",
@@ -625,12 +625,6 @@
                 "middle": "88486c6c64646464"
               },
               {
-                "url": "https://media.cnn.com/api/v1/images/stellar/prod/2026-12-08t150725z-2133149924-rc2q3palmsnu-rtrmadp-3-iran-crisis-usa-sanctions.jpg?c=16x9&q=w_800,c_fill",
-                "pageUrl": "https://www.cnn.com/2026/12/23/business/us-china-extend-trade-truce",
-                "look": "57e7d3c38bab6273",
-                "middle": "2b8319d0d9d8cad9"
-              },
-              {
                 "url": "https://bl-i.thgim.com/public/incoming/gn8flf/article71850525.ece/alternates/LANDSCAPE_1200/2026-12-21T202653Z_233263977_RC2JCPAHUER6_RTRMADP_3_USA-TRUMP.JPG",
                 "pageUrl": "https://www.thehindubusinessline.com/news/world/us-china-extend-busan-trade-agreement-by-six-months-to-july-10/article71850524.ece",
                 "look": "89cd4d0d0d4dcccc",
@@ -641,12 +635,6 @@
                 "pageUrl": "https://www.supplychaindive.com/news/us-china-extend-trade-truce-by-six-months-as-talks-continue/886770/",
                 "look": "181bcfca25656d6d",
                 "middle": "3d1c9b14e6c6cecf"
-              },
-              {
-                "url": "https://static.washingtonsun.com/dims4/default/cc89893/2147483647/strip/true/crop/2836x1595+0+148/resize/1440x810!/quality/90/?url=https%3A%2F%2Fk2-prod-aji.s3.us-east-1.amazonaws.com%2Fbrightspot%2F95%2Fb9%2F42b04cbb4c6496a45d863142a499%2Fap26349852655325.jpg",
-                "pageUrl": "https://www.washingtonsun.com/foreign-policy/xi-trump-china-trade-truce-six-month-extension",
-                "look": "a919c95d5d5d3306",
-                "middle": "6c689c092fb6b181"
               },
               {
                 "url": "https://www.aljazeera.com/wp-content/uploads/2026/11/reuters_6aee21e3-1793991139.jpg?resize=1800%2C1800",
@@ -674,7 +662,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -685,6 +673,6 @@
     "no photo — no picture — the owner’s choice",
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it"
   ],
-  "revisedAt": "2026-12-24T00:57:23.701Z",
+  "revisedAt": "2026-12-24T01:12:49.253Z",
   "checkedAt": "2026-12-23T23:31:42.589Z"
 }
