@@ -15987,19 +15987,34 @@
                 "https://www.cbsnews.com/news/spacewalk-christmas-eve-space-station-repair/",
                 "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/"
               ]
+            },
+            {
+              "say": "They took off two of the pump's four fluid lines, and a clamp on the third would not come loose, so they had to leave it.",
+              "from": [
+                "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
+                "https://www.upi.com/Top_News/US/2026/12/24/nasa-spacewalk-repair-cooling-loop/9291798131786"
+              ]
+            },
+            {
+              "say": "The next walk is planned for Saturday, and engineers on the ground are working out a new way to free it.",
+              "from": [
+                "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
+                "https://phys.org/news/2026-12-astronauts-christmas-eve-spacewalk-iss.html"
+              ]
             }
           ],
           "ask": "Would you go out there to fix it?",
           "picturePages": [
-            "now:https://www.nasa.gov/blogs/spacestation/2026/12/24/spacewalkers-exit-station-to-replace-faulty-pump-with-spare/",
-            "now:https://www.upi.com/Top_News/US/2026/12/24/nasa-spacewalk-repair-cooling-loop/9291798131786",
-            "now:https://www.deccanherald.com/science/space/anil-menon-joshua-kutryk-on-emergency-spacewalk-to-repair-iss-cooling-system-4266633",
-            "now:https://www.cbsnews.com/news/spacewalk-christmas-eve-space-station-repair/",
-            "now:https://keyt.com/news/2026/12/24/astronauts-head-out-for-urgent-spacewalk-to-replace-failed-cooling-loop-on-space-station/",
+            "now:https://www.cbc.ca/news/science/canadian-astronaut-spacewalk-9.7474107",
+            "now:https://cfjctoday.com/2026/12/24/canadian-astronaut-joshua-kutryk-scheduled-to-conduct-another-spacewalk/",
+            "now:https://www.ctvnews.ca/sci-tech/article/canadian-astronaut-joshua-kutryk-scheduled-to-conduct-another-spacewalk/",
+            "now:https://www.france24.com/en/science/20261224-iss-astronauts-make-christmas-eve-spacewalk-to-replace-cooling-pump",
+            "now:https://spaceflightnow.com/2026/12/24/emergency-spacewalk-begins-to-replace-failed-space-station-coolant-pump/",
+            "now:https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
+            "now:https://www.wpxi.com/news/trending/astronauts-embark-christmas-eve-spacewalk-fix-failed-iss-pump-module/3KNZFORZAVA23OEHEOA7SJI4ZE/",
+            "now:https://www.aljazeera.com/news/2026/12/24/astronauts-spacewalk-to-fix-international-space-station-cooling-equipment",
             "now:https://phys.org/news/2026-12-astronauts-christmas-eve-spacewalk-iss.html",
-            "now:https://www.etvbharat.com/en/technology/indian-american-astronaut-anil-menon-set-for-christmas-eve-spacewalk-to-help-repair-iss-cooling-system-enn26122402192",
-            "now:https://www.wral.com/news/ap/astronauts-christmas-eve-spacewalk-iss-failure-december-2026/",
-            "now:https://spaceandsky.com/iss-christmas-eve-spacewalk-coolant-pump-repair/"
+            "now:https://www.wral.com/news/ap/astronauts-christmas-eve-spacewalk-iss-failure-december-2026/"
           ],
           "scenes": [
             {
@@ -16013,36 +16028,6 @@
                 },
                 {
                   "label": "One is still working"
-                }
-              ]
-            },
-            {
-              "say": 3,
-              "word": "seven",
-              "kind": "number",
-              "big": "7",
-              "small": "people on board, and safe",
-              "icon": "users"
-            },
-            {
-              "say": 4,
-              "word": "four",
-              "kind": "number",
-              "big": "4 hours",
-              "small": "and one line would not come loose",
-              "icon": "clock"
-            },
-            {
-              "say": 5,
-              "word": "Saturday",
-              "kind": "list",
-              "title": "On Saturday",
-              "items": [
-                {
-                  "label": "The old pump comes out"
-                },
-                {
-                  "label": "A spare one goes in"
                 }
               ]
             }
@@ -16068,6 +16053,25 @@
               "url": "https://images.wral.com/0bb3496a-0cb4-4573-a656-5340e2f5f6d9?w=1200&#x26;h=630&#x26;height=630",
               "page": "https://www.wral.com/news/ap/astronauts-christmas-eve-spacewalk-iss-failure-december-2026/"
             }
+          ],
+          "photoPassed": [
+            "https://nia-media-2024.s3.us-east-1.amazonaws.com/WhatsAppImage2026-12-24at2.47.38PM_20261224093034570.webp"
+          ],
+          "photoPassedLooks": [
+            "98524b57c5879f6f",
+            "382929322b235d9f"
+          ],
+          "revised": 2,
+          "pictureWho": [
+            {
+              "match": "202612234059017",
+              "name": "Anil Menon",
+              "role": "Astronaut and doctor",
+              "at": 0.5
+            }
+          ],
+          "pictureOld": [
+            "202612234059017"
           ]
         }
       ],
@@ -17545,6 +17549,6 @@
     "15 of 41 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-24T19:05:52.050Z",
-  "revisedAt": "2026-12-24T19:06:58.663Z",
+  "revisedAt": "2026-12-24T19:08:38.876Z",
   "checkedAt": "2026-12-24T19:05:52.050Z"
 }
