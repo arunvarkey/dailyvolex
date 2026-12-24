@@ -47,7 +47,7 @@ import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
 import { candidates, stale, bareOf, openingOf, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  distinctPictures, samePhoto, passedOver, hadPictures, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, splitOf, isSplit } from './lib/motion.mjs';
+  distinctPictures, samePhoto, passedOver, hadPictures, underTheBlamed, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, splitOf, isSplit } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
 import { MOST_FILE, titlesFor, wikiQuery, filePictures, galleryQuery, galleryPick } from './lib/filepics.mjs';
@@ -1340,6 +1340,7 @@ async function review() {
     if (whole) say(`   the news: “${whole.news}”\n   why it matters: “${whole.matters}”`);
     const when = i => { const c = m.shown || [], at = c.map(([t, k], j) => (k === i ? `${Math.round(t)}–${Math.round(c[j + 1]?.[0] ?? p.seconds)} s` : null)).filter(Boolean); return c.length ? ` (${at.join(', ') || 'not shown'})` : ''; };
     (m.pictures || []).forEach((x, i) => say(`   picture ${i}${x.who ? ` [${x.who}]` : x.file ? ' [FILE]' : ''}${when(i)}: ${x.url}  (${x.pageUrl || '-'})`));
+    if (p.motion) for (const b of underTheBlamed(await readJson(join(ROOT, dirname(p.files[0]), VOICE_FILE), null), m.shown || [], (m.pictures || []).length)) say(`   🟠 as it says “${b.words}”: picture ${b.pictures.join(', ')}. Nobody in ${b.pictures.length > 1 ? 'them' : 'it'} may be taken for them (scenes.mjs --set a drawing there, or --at another)`);
     say(`   frames: ${sheet}`);
   }
   // What was heard is kept with those still ours to change: one badly said is made again after the push.

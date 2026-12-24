@@ -3677,6 +3677,10 @@ is built, tested when it is, and written up here when it lands.
      at 54 in the morning and 61 were known to have died by the time the owner tapped it. The hourly check now lists every
      Reel still waiting that counts the dead, the missing or the trapped and was looked at more than three hours ago: look it
      up, tell it again if it has moved, and pass it again either way.
+155. **Who is on screen as the blamed are named** (`lib/motion.mjs`, `underTheBlamed`, 2026-12-24). Khyber's Reel said "the
+     Pakistani Taliban, who have fought the state" over the faces of men waiting outside a hospital. A picture cannot be read
+     for whose face is in it, but the words' own times are known, so `--review` now names, with 🟠, each photograph that is up
+     from a word like "Taliban", "accused" or "gunmen" to the end of its sentence. A drawing goes there instead.
 
 ## What still grows
 

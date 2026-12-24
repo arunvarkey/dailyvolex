@@ -12022,5 +12022,14 @@ ok('and the word above the headline follows the desk',
     && FB.owed(list(reel(peru, '2026-12-24T05:00:00Z')), { now }).some(l => /look each up again/.test(l)) && !FB.owed(list(reel(peru, '2026-12-24T05:00:00Z')), { now, posted: [{ edition: 'E', post: 'world-1-moving' }] }).some(l => /look each up again/.test(l)));
 }
 
+/* Mourners' faces, as the voice named the Taliban (Khyber, 2026-12-24). */
+{
+  const MO = await import('./lib/motion.mjs');
+  const voice = { open: 0, told: ['They came to pray.', 'Police blame the Taliban, who have fought here.', 'Hospitals are on alert.'], parts: [{ seconds: 2, times: [0, 0.4, 0.8, 1.2] }, { seconds: 4, times: [0, 0.5, 1, 1.4, 2, 2.4, 2.8, 3.3] }, { seconds: 2, times: [0, 0.5, 1, 1.4] }] };
+  const got = MO.underTheBlamed(voice, [[0, 0], [2.3, 1], [4.8, 2], [6.4, 3]], 4), drawn = MO.underTheBlamed(voice, [[0, 0], [2.3, 5], [6.4, 1]], 4);
+  ok('whoever is on screen as the words name whoever did it is pointed out to be looked at, and a drawing there is not', got.length === 1 && JSON.stringify(got[0].pictures) === '[1,2]' && /^Taliban, who/.test(got[0].words) && !drawn.length
+    && !MO.underTheBlamed(null).length && !MO.underTheBlamed({ told: ['Nine overs, no runs.'], parts: [{ seconds: 3, times: [0, 1, 2, 2.5] }] }, [[0, 0]], 2).length && /underTheBlamed\(await/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')), JSON.stringify(got));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

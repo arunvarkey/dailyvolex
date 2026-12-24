@@ -583,6 +583,27 @@ export function isVideoPage(url) {
   return /(?:^|\.)(?:youtube\.com|youtu\.be)$/i.test(host) || /\/(?:videos?|watch|tv|live-?tv|clips?)(?:\/|$)/i.test(path);
 }
 
+/* Who is on screen as the words name whoever did it: "police blame the Pakistani Taliban, who have fought the state" was
+   said over the faces of mourners outside a hospital (Khyber, 2026-12-24, seen before it was sent). For whoever looks at
+   the Reel: the words, and the photographs up from them to the end of their sentence. `voice` is its moving-voice.json (the
+   words' own times), `shown` its cuts; the pauses between sentences are about a third of a second. Pure. */
+const BLAMED = /^(?:taliban|militants?|terrorists?|extremists?|insurgents?|rebels?|fighters?|gunm[ae]n|attackers?|bombers?|killers?|murderers?|rapists?|suspects?|accused|kidnappers?|smugglers?|robbers?|thie(?:f|ves)|gang|gangs|fraudsters?|scammers?)$/i;
+export function underTheBlamed(voice, shown = [], photographs = 0) {
+  const out = []; let at = Number(voice?.open) || 0;
+  for (const [i, said] of (voice?.told || []).entries()) {
+    const part = voice.parts?.[i], words = String(said).split(/\s+/).filter(Boolean);
+    if (!part) break;
+    const k = words.findIndex(w => BLAMED.test(w.replace(/[^\p{L}]/gu, '')));
+    if (k >= 0) {
+      const from = at + (part.times?.[k] ?? 0), to = at + (part.seconds || 0);
+      const up = [...new Set(shown.filter(([t, n], j) => n < photographs && t < to - 0.2 && (shown[j + 1]?.[0] ?? Infinity) > from + 0.2).map(([, n]) => n))];
+      if (up.length) out.push({ words: words.slice(k).join(' '), pictures: up });
+    }
+    at += (part.seconds || 0) + 0.33;
+  }
+  return out;
+}
+
 /* The pictures a story's Reel had, kept with the story, so that one made again starts from them. The newsrooms are found
    through an aggregator, which refuses once it has been asked enough: on 2026-12-24 Hasina's was made again with better
    cutting and came back with three photographs of the six it had. The newest first; none passed over since, no portrait,
