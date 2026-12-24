@@ -11203,6 +11203,16 @@ ok('and the word above the headline follows the desk',
   ok('every photograph a page declares or sets in a captioned figure, each once, the widest of a srcset — never its logo, a related story\'s thumbnail, or a frame of a newscast',
     JSON.stringify(AI.imagesFrom(page, 'https://n.com/world/story-1')) === JSON.stringify(['https://n.com/a.jpg', 'https://n.com/b.jpg', 'https://n.com/c.jpg', 'https://n.com/d.jpg', 'https://n.com/e-1200.jpg', 'https://n.com/f.jpg']),
     JSON.stringify(AI.imagesFrom(page, 'https://n.com/world/story-1')));
+  const foot = `<figure class="wp-block-image"><a href="https://n.com/cinema/a-film-star"><img src="https://n.com/uploads/sallu.jpg"></a><figcaption>The film star's next</figcaption></figure>
+    <a href="/cinema/an-actress" class="card"><figure><img src="https://n.com/uploads/hh.jpg"><figcaption>An actress speaks</figcaption></figure></a>
+    <figure><img src="https://n.com/uploads/3.jpg"><figcaption><a href="/sport/x">The captain is out</a></figcaption></figure>
+    <figure><a href="https://n.com/uploads/bus-large.jpg"><img src="https://n.com/uploads/bus.jpg"></a><figcaption>The bus in the gorge</figcaption></figure>
+    <figure><a href="https://n.com/world/story-1/"><img src="https://n.com/uploads/road.jpg"></a><figcaption>The road</figcaption></figure>
+    <figure><img src="https://n.com/uploads/ward.jpg"><figcaption>Officials of the <a href="/topic/transport">transport department</a> at the hospital on Thursday morning. Photo: <a href="https://agency.org/x">Agency</a></figcaption></figure>
+    <script type="application/ld+json">{"@type":"ItemList","itemListElement":[{"@type":"NewsArticle","image":"https://n.com/uploads/other-story.jpg"}]}</script>`;
+  ok('a picture that is the way to another story is not one of this story: a film star stood over a school bus in a gorge (2026-12-24)',
+    JSON.stringify(AI.imagesFrom(foot, 'https://www.n.com/world/story-1')) === JSON.stringify(['https://n.com/uploads/bus.jpg', 'https://n.com/uploads/road.jpg', 'https://n.com/uploads/ward.jpg']),
+    JSON.stringify(AI.imagesFrom(foot, 'https://www.n.com/world/story-1')));
 }
 
 /* 2026-12-20: the 04:33 top-up's copy of the list took off the Manipur Reel

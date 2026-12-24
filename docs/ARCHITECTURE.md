@@ -3648,6 +3648,12 @@ is built, tested when it is, and written up here when it lands.
      only its pictures change, but a story with no photograph of its own has its Reel taken off the moment one
      in it is passed over, film and all, and the voice said everything again. Its sound is put by (`moving-sound.m4a`) and
      goes under the new film, then is deleted. One badly said is not kept.
+150. **A captioned picture can still be another story's** (`leadsAway`, 2026-12-24). A Reel of a school bus in a gorge came back
+     with a film star and an actress over it, from the foot of a Telugu paper's page. Its related stories are captioned
+     figures too, which was the only thing asked of a picture. Now one inside a link to another page of that site, or whose
+     caption is one, is not this story's; nor is anything in a page's data that is a list. It was turned away before it could
+     be posted, as every Reel is until it has been looked at, and that story has cards and no Reel: no photograph of it was
+     fit to show (the only real one was of hurt children).
 
 ## What still grows
 

@@ -245,7 +245,8 @@ function photosFromLd(html) {
       if (typeof one === 'string') out.push(one);
       else if (one && typeof one === 'object' && !isVideo(one) && typeof one.url === 'string') out.push(one.url);
     }
-    for (const key of ['@graph', 'mainEntity', 'mainEntityOfPage', 'itemListElement']) if (node[key]) walk(node[key]);
+    // (Not itemListElement: a list in a page's data is of other stories, each with its own picture.)
+    for (const key of ['@graph', 'mainEntity', 'mainEntityOfPage']) if (node[key]) walk(node[key]);
   };
   for (const m of String(html || '').matchAll(LD)) {
     let parsed;
@@ -258,6 +259,25 @@ function photosFromLd(html) {
    the Mandhana Reel (2026-12-23) were such, one of them of the match before. */
 const STRIP = /[?&](?:h|height|w|width)=(?:[1-9]?\d|1\d\d|2[0-3]\d)(?!\d)/i;
 const TELEVISION = /\/videos?\/|video[-_]?thumb|\/thumbnails?\/|ytimg\.com|\/vi\/[A-Za-z0-9_-]{11}\//i;
+/* A figure that is the way to another story: its picture is inside a link to another page, or its caption is one. A film
+   star and an actress, off the foot of a Telugu paper's page, stood over a school bus that had fallen into a gorge
+   (2026-12-24): each a captioned figure, each another story's. A link to the picture itself, to this page, or to another
+   site — a credit — is none. Pure. */
+export function leadsAway(fig, before, pageUrl) {
+  const words = h => String(h || '').replace(/<[^>]*>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+  const elsewhere = href => {
+    let to, here;
+    try { here = new URL(pageUrl); to = new URL(String(href || '').replace(/&amp;/g, '&'), pageUrl); } catch { return false; }
+    const host = u => u.hostname.replace(/^www\./, ''), path = u => u.pathname.replace(/\/+$/, '');
+    return /^https?:$/.test(to.protocol) && host(to) === host(here) && path(to) !== path(here) && path(to) !== '' && !/\.(?:jpe?g|png|webp|avif|gif)$/i.test(to.pathname);
+  };
+  const opened = String(before || '').slice(-1500), at = opened.toLowerCase().lastIndexOf('<a ');
+  if (at >= 0 && !/<\/a>/i.test(opened.slice(at)) && elsewhere(opened.slice(at).match(/href=["']([^"']+)["']/i)?.[1])) return true;
+  const caption = words(String(fig).match(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/i)?.[1]);
+  for (const m of String(fig).matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi))
+    if (elsewhere(m[1]) && (/<img\b/i.test(m[2]) || (caption && words(m[2]).length >= caption.length * 0.8))) return true;
+  return false;
+}
 export function imagesFrom(html, pageUrl, { most = 12 } = {}) {
   const text = String(html || '');
   const out = [];
@@ -276,6 +296,7 @@ export function imagesFrom(html, pageUrl, { most = 12 } = {}) {
     const fig = m[1];
     // A captioned figure that is a player holds a frame of television.
     if (!/<figcaption\b/i.test(fig) || /<(?:video|iframe)\b|player|data-video/i.test(fig)) continue;
+    if (leadsAway(fig, text.slice(Math.max(0, m.index - 1500), m.index), pageUrl)) continue;
     const img = fig.match(/<img\b[^>]*>/i)?.[0] || fig.match(/<source\b[^>]*>/i)?.[0];
     if (!img) continue;
     const attr = name => img.match(new RegExp(`\\s${name}=["']([^"']+)["']`, 'i'))?.[1];
