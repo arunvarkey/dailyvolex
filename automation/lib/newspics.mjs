@@ -167,9 +167,9 @@ function inLetters(path) {
 export function fileByAddress(url, published, { days = 7 } = {}) {
   let path;
   try { path = new URL(String(url)).pathname; } catch { return false; }
-  // "/2026/11/" or "/2026/11/24/", and Deccan Herald's "/2026-11-24/"
+  // "/2026/11/" or "/2026/11/24/" (or with the time after the day, "/2026/12/04154146/": Ronaldo of three weeks before the final), and Deccan Herald's "/2026-11-24/"
   // and Business Standard's "/2026-09/11/"
-  const m = path.match(/\/(20\d\d)\/(0[1-9]|1[0-2])(?:\/(0[1-9]|[12]\d|3[01]))?\//) || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\//)
+  const m = path.match(/\/(20\d\d)\/(0[1-9]|1[0-2])(?:\/(0[1-9]|[12]\d|3[01])(?:[01]\d|2[0-3])?(?:[0-5]\d[0-5]\d)?)?\//) || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\//)
     || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[01])\//)
     // and WION's, one word: "/2026/20260409/", a missile of April under Finland's drone (2026-12-23)
     || path.match(/\/(20\d\d)(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\//)
