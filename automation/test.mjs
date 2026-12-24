@@ -12000,6 +12000,8 @@ ok('and the word above the headline follows the desk',
     ok('a newsroom that prints its mark over its photographs is used only where the picture has been looked at, and a collage by its maker\'s name not at all', re.test('https://img.onmanorama.com/content/dam/mm/a.jpg') && re.test('https://images.insideflyer.com/img/0c/66/a-1200.webp') && !re.test('https://m.thewire.in/a.jpg') && /g\.had \|\|/.test(mk)
       && (await import('./lib/newspics.mjs')).isStockish('https://cdn.dnaindia.com/sites/default/files/2026/12/22/2763863-fotojet-2026-12-22t151715.210.jpg')
       && (await import('./lib/newspics.mjs')).isStockish('https://www.aljazeera.com/wp-content/uploads/2026/08/Interactive_Nepal_Glacial_collapse_Aug27_2026-01-1787826191.jpg')); }
+  { const n = MO.numbersOn([[0, 0], [3.2, 7], [6, 2]], 5, 9);
+    ok('the review writes on each frame which picture it is, so that the one meant is the one moved', n.length === 3 && /text='picture 0'.*between\(t,0\.00,3\.20\)/.test(n[0]) && /text='drawn'/.test(n[1]) && /text='picture 2'.*between\(t,6\.00,9\.00\)/.test(n[2]) && MO.numbersOn().length === 0); }
   ok('a Reel is made again when only some of its pictures are to be shown, as when one is named (scenes.mjs --only)', MO.askedOf({}) !== MO.askedOf({ onlyPictures: ['a.jpg'] }) && MO.askedOf({ onlyPictures: [] }) === MO.askedOf({}));
   ok('a Reel made again starts from the pictures it had, but for a portrait, a place, a film and one passed over', JSON.stringify(had.map(x => x.url)) === JSON.stringify(['https://a.com/1.jpg', 'https://b.com/2.jpg', 'https://d.com/3.jpg'])
     && had[0].file === true && had[0].page === 'https://a.com/n' && !had[1].file && MO.hadPictures({}, null).length === 0

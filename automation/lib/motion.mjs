@@ -583,6 +583,12 @@ export function isVideoPage(url) {
   return /(?:^|\.)(?:youtube\.com|youtu\.be)$/i.test(host) || /\/(?:videos?|watch|tv|live-?tv|clips?)(?:\/|$)/i.test(path);
 }
 
+/* The number of the picture written over it in the review's sheet: told by their place in a list alone, a lorry was moved to the words "found alive"
+   and the woman who had been rescued left under "have never been found" (Nepal, 2026-12-24). ffmpeg's own words, for before the frames are picked. */
+export function numbersOn(shown = [], photographs = 0, seconds = 0) {
+  return shown.map(([t, k], i) => `drawtext=text='${k < photographs ? `picture ${k}` : 'drawn'}':x=24:y=h-90:fontsize=54:fontcolor=black:box=1:boxcolor=yellow:boxborderw=12:enable='between(t,${(+t).toFixed(2)},${(shown[i + 1]?.[0] ?? seconds).toFixed(2)})'`);
+}
+
 /* Who is on screen as the words name whoever did it: "police blame the Pakistani Taliban, who have fought the state" was
    said over the faces of mourners outside a hospital (Khyber, 2026-12-24, seen before it was sent). For whoever looks at
    the Reel: the words, and the photographs up from them to the end of their sentence. `voice` is its moving-voice.json (the

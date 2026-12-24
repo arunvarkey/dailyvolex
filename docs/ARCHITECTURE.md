@@ -3688,6 +3688,12 @@ is built, tested when it is, and written up here when it lands.
      In the same post two reports counted the flights in ways that do not agree (21 a week to 43; 24 to 168): neither
      is told, only what is true of both, *more than double*.
 
+157. **The review's frames say which picture each is (2026-12-24).** Told apart by their order in a list, a lorry was moved to
+     the words "found alive" and the woman who had been rescued left under "have never been found". `numbersOn`
+     writes `picture 3` or `drawn` on every frame of the sheet; the number is the one `--drop` takes.
+     The same evening: blogs that draw their own pictures are passed over (`OFTEN_MARKED`), and `told.mjs` says so
+     when a Reel has no closing question of its own.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
