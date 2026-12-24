@@ -710,7 +710,10 @@ export function candidates(edition, { room = MOST_PER_DAY, voice = null, told = 
    or under music that is not the channel's sound, or in an older form of
    the open and close (made again). Held and posted ones are left as they are. Pure. */
 /* What was asked by hand of a Reel's pictures: the one it opens on, the words one belongs to, whose portrait is wanted too, where its subject stands. */
-export const askedOf = story => JSON.stringify([story?.openWith || null, story?.pictureAt?.length ? story.pictureAt : null, story?.filesAlso?.length ? story.filesAlso : null, ...(story?.pictureHold?.length ? [story.pictureHold] : [])]);
+export const askedOf = story => JSON.stringify([story?.openWith || null, story?.pictureAt?.length ? story.pictureAt : null, story?.filesAlso?.length ? story.filesAlso : null, ...(story?.pictureHold?.length ? [story.pictureHold] : []), ...(story?.pictureOld?.length ? [{ old: story.pictureOld }] : [])]);
+/* A picture said by hand to be older than the news, whatever its page: a forecast's own report has no picture of what has not
+   fallen yet, and shows last year's (scenes.mjs --old; snow due in Himachal, 2026-12-24). Pure. */
+export const oldPicture = (story, url) => (story?.pictureOld || []).some(x => x === 'all' || String(url || '').includes(x));
 export function stale(edition, { held = [], posted = [], voice = null, sound = null, form = null, cut = null } = {}) {
   const out = [];
   const gone = id => (posted || []).some(r => r.edition === edition.id && r.post === id)

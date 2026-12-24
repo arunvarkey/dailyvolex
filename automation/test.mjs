@@ -10784,6 +10784,14 @@ ok('and the word above the headline follows the desk',
       const on = t => tl.cuts.filter(c => c.at <= t + 0.01).pop().pic;
       return tl.cuts[0].pic === 1 && at(2).length === 1 && at(3).length === 1 && Math.abs(at(3)[0].at - said('violent')) < 0.02 && Math.abs(at(0)[0].at - said('Akriti')) < 0.02 && on(verma) === 0 && at(0)[0].move === 'named'
         && MO.askedOf({ openWith: 'abcdef' }) !== MO.askedOf({}); })());
+    ok('a picture older than the news is marked FILE by hand, on the opening and the cover too, and its Reel is made again', (() => {
+      const st = { pictureOld: ['lastyears-snow'] }, frame = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), cover = readFileSync(join(TEST_ROOT, 'automation/cover-frame.html'), 'utf8');
+      return MO.oldPicture(st, 'https://x.in/lastyears-snow.jpg') && !MO.oldPicture(st, 'https://x.in/today.jpg') && MO.oldPicture({ pictureOld: ['all'] }, 'https://x.in/today.jpg') && !MO.oldPicture({}, 'https://x.in/today.jpg')
+        && MO.askedOf(st) !== MO.askedOf({}) && MO.askedOf({ pictureOld: [] }) === MO.askedOf({})
+        && /\(S\.files \|\| \[\]\)\[OPEN\]\) \{[\s\S]{0,200}'FILE'/.test(frame) && /if \(s\.file\) \{[\s\S]{0,200}'FILE'/.test(cover); })());
+    ok('a cover has the news on it before an older picture, and an older one off a page named for it before none', (() => {
+      const own = { own: true }, now = { url: 'a' }, old = { url: 'b', file: true }, face = { url: 'c', file: true, name: 'Somebody' };
+      return MB.coverPick([old, now, own]) === own && MB.coverPick([old, now]) === now && MB.coverPick([face, old]) === old && MB.coverPick([face]) === null; })());
     ok('one photograph chosen by hand is enough for a Reel, and pictures put right by hand are tried again at once',
       /kept\.length < \(only\.length \? 1 : 2\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')) && /delete story\.movingTried;/.test(readFileSync(join(TEST_ROOT, 'automation/scenes.mjs'), 'utf8')));
     ok('a photograph named for one of the people in a story is shown as that name is said, never under another\'s', (() => {

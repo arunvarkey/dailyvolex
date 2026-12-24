@@ -61,7 +61,7 @@ import { isPng, pngsLast, PNG_WHILE, coverageFeeds, otherReports, isStockish, fi
 import { downloadImage } from './lib/imagery.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
-import { faceIn, askedOf, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
+import { faceIn, askedOf, oldPicture, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
 import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiveStale, fiveIdOf, isFive,
   FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { groupOf } from './lib/timing.mjs';
@@ -770,10 +770,13 @@ export async function draw(chrome, port, s, outFile, coverFile, { audio = null, 
 
 /* The cover of a Reel being made, from a picture already fetched for it; null
    (a frame of the film stands for it, as before) where it cannot be drawn. */
+/* The owner's own film; a photograph of the news; or, where every one is older than it, the first off a page named for the
+   story, marked FILE — a cover of words alone was all the sewer workers' families had (2026-12-24). Pure. */
+export const coverPick = pics => pics.find(p => p.own) || pics.find(p => !p.file && !p.clip) || pics.find(p => p.file && !p.name && !p.clip) || null;
 async function coverFor(chrome, port, { story, five = false, desk, pics }) {
-  const title = coverTitle(story, five), pic = pics.find(p => p.own) || pics.find(p => !p.file && !p.clip);
+  const title = coverTitle(story, five), pic = coverPick(pics);
   try {
-    const bytes = await drawCover(chrome, port, coverOf({ five, title, desk, photo: pic ? `/${pic.path.slice(ROOT.length + 1)}` : null }));
+    const bytes = await drawCover(chrome, port, coverOf({ five, title, desk, photo: pic ? `/${pic.path.slice(ROOT.length + 1)}` : null, file: !!pic && (!!pic.file || oldPicture(story, pic.url)) }));
     return { bytes, key: coverKey(title) };
   } catch (e) { say(`  its cover was not drawn — ${e.message}`); return { bytes: null, key: null }; }
 }
@@ -879,7 +882,7 @@ async function makeAll(jobs, outDir) {
         const desk = r.edition.kind === 'breaking' ? 'BREAKING NEWS' : r.story.category || r.section.label;
         look = nextLook(look);
         const ours = r.story.scenes || [];
-        const s = specOf(r.view, { desk, open: opening, photo: web[0], photos: [...web, ...ours.map(() => null)], scenes: [...web.map(() => null), ...ours.map((sc, i) => beating(tl, sc, r.pics.length + i))], files: r.pics.map(p => !!p.file),
+        const s = specOf(r.view, { desk, open: opening, photo: web[0], photos: [...web, ...ours.map(() => null)], scenes: [...web.map(() => null), ...ours.map((sc, i) => beating(tl, sc, r.pics.length + i))], files: r.pics.map(p => !!p.file || oldPicture(r.story, p.url)),
           straps: r.pics.map(p => p.who || (p.file && (p.role || p.person) ? { name: p.name, role: p.role || '' } : null)), timeline: tl, look,
           holds: r.pics.map(p => (r.story.pictureHold || []).find(x => String(p.url || '').includes(x.match))?.at ?? null),
           clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by, fps: p.fps || 30, own: !!p.own } : null)),
@@ -893,7 +896,7 @@ async function makeAll(jobs, outDir) {
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
                     voice: VOICE, pace: PACE, cut: CUT, form: FORM, asked: askedOf(r.story), better: betterOf('news', FORM), measured: measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story) }), hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, shown: (tl.cuts || []).map(c => [Math.round(c.at * 10) / 10, c.pic]), narration: r.told.join(' '), ...(ours.length ? { scenes: ours } : {}),
-                    pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file ? { file: true, name: p.name } : {}), ...(p.who ? { who: p.who.name, whoAt: p.who.at } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
+                    pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file || oldPicture(r.story, p.url) ? { file: true, name: p.name } : {}), ...(p.who ? { who: p.who.name, whoAt: p.who.at } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}, the ${look} look`);
       } catch (e) { say(`  ${r.post.id}: not made — ${e.message}`); }

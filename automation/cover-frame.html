@@ -86,6 +86,11 @@ function news(s, img) {
   ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
   name();
   fill(img, 0, TOP, W, EDGE - TOP);
+  // A picture older than the news says so on the cover too, where the grid shows it.
+  if (s.file) {
+    ctx.save(); ctx.textBaseline = 'alphabetic'; ctx.font = `700 30px ${MONO}`; const fw = ctx.measureText('FILE').width + 36;
+    ctx.fillStyle = 'rgba(22,19,15,0.62)'; ctx.fillRect(W - PAD - fw, TOP + 26, fw, 50); ctx.fillStyle = '#FFFFFF'; ctx.fillText('FILE', W - PAD - fw + 18, TOP + 62); ctx.restore();
+  }
   ctx.fillStyle = RUST; ctx.fillRect(0, EDGE, W, 8);
   ctx.textBaseline = 'alphabetic';
   ctx.font = `700 34px ${MONO}`; ctx.fillStyle = RUST; ctx.fillText(String(s.desk || '').toUpperCase(), PAD, EDGE + 78);

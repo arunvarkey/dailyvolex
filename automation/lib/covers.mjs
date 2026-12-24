@@ -27,8 +27,8 @@ export const coverTitle = (story, five = false) =>
   String((five && story?.fivew?.hook) || story?.coverLine || story?.display || story?.headline || '').trim();
 
 /* What the page is handed. `photo` is a path on the server, or null. */
-export const coverOf = ({ five = false, title, desk = '', photo = null }) =>
-  ({ kind: five ? 'five' : 'news', title, desk, photo });
+export const coverOf = ({ five = false, title, desk = '', photo = null, file = false }) =>
+  ({ kind: five ? 'five' : 'news', title, desk, photo, ...(photo && file ? { file: true } : {}) });
 
 /* What a cover was drawn from: a Reel whose key differs has an old one. */
 export const coverKey = title => `${COVER_FORM}|${title}`;

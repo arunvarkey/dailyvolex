@@ -3639,6 +3639,11 @@ is built, tested when it is, and written up here when it lands.
      exactly this. A line about what comes next is written by agencies from their files, and nobody goes back to it. Every
      “may”, “expected to” and “is due to” in a telling is looked up by itself, with the name and the thing, not with the
      news: the second search is what found it.
+148. **An old picture says so from the first frame** (`scenes.mjs --old "part"` or `--old all`, 2026-12-24). A forecast's own
+     report has no picture of what has not fallen yet: it shows last year's, and ours opened on it with nothing said. FILE
+     was marked only on pictures from a page named as older, and never on the opening or the cover, which are what most
+     people see. Now it is on all three. A story whose pictures are all older has one on its cover, marked, where it had
+     words alone.
 
 ## What still grows
 

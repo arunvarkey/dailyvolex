@@ -96,6 +96,8 @@ sentence that begins with a word the last one ended on.
   `scenes.mjs --edition E --post P --pages "now:https://…,https://…"`.
   Those of the place itself, in its own language, first; not a small site that rewrites the wires, whose pictures
   are made or from a library.
+- **A picture older than the news on a page of the news**: `scenes.mjs --old "part"`. A forecast: `--old all`, always,
+  since what is due has not happened yet. FILE is then on the opening and the cover as well.
 - **Then draw what no photograph shows**, two or three a Reel, each on the word
   it is about: `--set '[{"say":2,"word":"prison","kind":"number","big":"6 years",
   "small":"in prison","icon":"landmark"}]'`. Kinds: `years` (a life in dates),

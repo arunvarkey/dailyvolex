@@ -560,6 +560,12 @@ function drawHook(t) {
   ctx.fillStyle = '#FFFFFF'; ctx.fillText('Daily', PAD, 190);
   const dw = ctx.measureText('Daily').width;
   ctx.fillStyle = '#FFC2A4'; ctx.fillText('Volex', PAD + dw, 190); ctx.restore();
+  // An old picture says so here too: the first thing seen is the last place to leave it out (heavy snow due tomorrow, opened on last year's, 2026-12-24).
+  if ((S.files || [])[OPEN]) {
+    ctx.font = `600 28px ${MONO}`; const fw = ctx.measureText('FILE').width + 36;
+    ctx.fillStyle = 'rgba(22,19,15,0.62)'; round(W - PAD - fw, 150, fw, 46, 8); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.fillText('FILE', W - PAD - fw + 18, 183);
+  }
   const { font, size, lines, lh } = HOOKED, bh = lines.length * size * lh, y0 = 1480 - bh;
   ctx.font = /^BREAKING/.test(S.desk) ? `800 34px ${SANS}` : `600 32px ${MONO}`;
   const tw = ctx.measureText(S.desk).width + 36;
