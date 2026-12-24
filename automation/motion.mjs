@@ -1208,7 +1208,9 @@ async function drop() {
   // And by its look, so the same frame from another newsroom is passed over too.
   if (pic.look) at.story.photoPassedLooks = [...new Set([...(at.story.photoPassedLooks || []), pic.look, pic.middle].filter(Boolean))];
   await saveInPlace(ROOT, edition);
-  say(`${pic.url} passed over for “${at.post.story}”: its Reel is made again without it after the push`);
+  // Of an earlier list, a Reel is only made again for a story told lately: chess in Chennai was about to be taken off with nobody coming for it (2026-12-24).
+  const comes = (await plan()).make.some(m => m.edition === edition.id && m.post === at.post.id);
+  say(`${pic.url} passed over for “${at.post.story}”: ${comes ? 'its Reel is made again without it after the push' : '🟠 its Reel comes off, and none is made: the list is an earlier one. Say its telling again (told.mjs --say …) to have it made'}`);
 }
 
 /* The covers of Reels already on offer: drawn before a Reel had one of its
