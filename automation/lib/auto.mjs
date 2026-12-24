@@ -137,15 +137,18 @@ export const asTold = (story, post) => { const said = String(post?.motion?.narra
 /* May this one go by itself at `at`? `ready` is a Reel of lib/board.mjs's shelf: looked at, not out, not lined up,
    not withdrawn, its story not told by another Reel. */
 export const freeToGo = (r, at = Date.now()) => !!r && r.kind === 'reel' && !!r.alone && !r.again && !r.waits && !r.old
-  && ms(at) - ms(r.made || 0) < FRESH_HOURS * HOUR && ms(at) >= ms(r.made || 0);
+  && ms(at) - ms(r.made || 0) < FRESH_HOURS * HOUR && ms(at) >= ms(r.made || 0) && !(r.by && ms(at) > ms(r.by));
+/* "17:00" as India's next five o'clock: when a Reel is no use any more (motion.mjs --by). */
+export const nextAt = (h, now = Date.now()) => { if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(String(h || ''))) return null; const t = atOf(midnight(now), h); return new Date(t > ms(now) ? t : t + DAY).toISOString(); };
 
-/* What goes at `at`: the newest first, a second from another desk where there is one, and fewer by what the owner has
+/* What goes at `at`: one that is no use after a certain time (story.goBy: tonight's Moon, before it rises) before any
+   other, then the newest first, a second from another desk where there is one, and fewer by what the owner has
    already lined up for that hour themselves (`lined`, times). One picked before never is again (`state`): the owner
    stopped it, or it did not go out and may be on Instagram all the same. */
 export function choose({ ready = [], at, each = 1, lined = [], state = null }) {
   const t = ms(at), theirs = lined.filter(x => ms(x) >= t - 5 * MIN && ms(x) < t + 30 * MIN).length;
   const want = Math.max(0, each - theirs), before = new Set((state?.slots || []).flatMap(x => x.picks || []).map(p => p.edition + '|' + p.post)),
-    free = ready.filter(r => freeToGo(r, t) && !before.has(r.edition + '|' + r.id)), out = [];
+    free = ready.filter(r => freeToGo(r, t) && !before.has(r.edition + '|' + r.id)).sort((a, b) => (a.by ? ms(a.by) : Infinity) - (b.by ? ms(b.by) : Infinity) || 0), out = [];
   while (out.length < want && free.length) {
     const i = free.findIndex(r => !out.some(o => o.section === r.section));
     out.push(free.splice(i < 0 ? 0 : i, 1)[0]);
@@ -162,13 +165,14 @@ export function takeUp(state, { hour, picks, now = Date.now() }) {
 }
 
 /* The minute before it is sent: does it still go? `notice` is the message the owner had. */
-export function stillGoes({ state, said, notice, owner, story, post }) {
+export function stillGoes({ state, said, notice, owner, story, post, now = Date.now() }) {
   if (!said?.on) return { go: false, why: 'auto-post was turned off' };
   if (!state?.on || state.stopped) return { go: false, why: state?.stopped ? `auto-post stopped: ${state.stopped.why}` : 'auto-post is off' };
   if (!notice || notice.state !== 'open') return { go: false, why: 'you stopped it' };
   if ((notice.comments || []).some(c => c.user === owner && /^\s*\/?(?:stop|no|don'?t|cancel)\b/i.test(c.body || ''))) return { go: false, why: 'you stopped it' };
   if (!story || !post) return { go: false, why: 'it is not in the list any more' };
   if (story.withdrawn) return { go: false, why: 'its story was taken back' };
+  if (story.goBy && ms(now) > ms(story.goBy)) return { go: false, why: `it was only for before ${sayTime(story.goBy)}` };
   if (!post.checked || !post.alone) return { go: false, why: 'it was made again, or is to wait for your tap' };
   if (!asTold(story, post)) return { go: false, why: 'its story has moved on, and it is being made again' };
   const waits = waitsFor(story, post);

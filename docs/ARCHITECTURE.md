@@ -3630,6 +3630,11 @@ is built, tested when it is, and written up here when it lands.
 145. **Eight builders began from the same look**, so seven Reels came out alike. Each starts as many looks on as its place
      among them (`DV_SHARE`).
 
+146. **Some news has an hour it is no use after** (`story.goBy`, `motion.mjs --alone --by 17:00`, 2026-12-24). “Look to the
+     east just after sunset today” would have been as likely to go at nine at night as at five, the newest going first.
+     One with such an hour goes before the others, is not chosen for an hour after it, and is asked again the minute
+     before it is sent.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

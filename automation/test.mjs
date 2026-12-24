@@ -11873,6 +11873,9 @@ ok('and the word above the headline follows the desk',
   ok('by itself goes only a Reel marked free to go, that is today\'s, and not one kept for a tap', go([reel('a', 'india'), reel('b', 'world', { alone: '' }), reel('c', 'world', { waits: true }), reel('d', 'world', { again: true }),
     reel('e', 'world', { old: true }), reel('f', 'world', { kind: 'clip' }), reel('g', 'world', { made: '2026-12-22T20:00:00Z' })]) === 'a');
   ok('two at an hour come from two desks where there are two', go([reel('a', 'india'), reel('b', 'india'), reel('c', 'world')]) === 'a,c' && go([reel('a', 'india'), reel('b', 'india')]) === 'a,b');
+  ok('one that is no use after a certain hour goes before any other, and never after it', go([reel('a', 'india'), reel('b', 'world'), reel('moon', 'science', { by: day + '11:30:00Z' })]) === 'moon,a'
+    && go([reel('a', 'india'), reel('moon', 'science', { by: day + '01:29:00Z' })]) === 'a' && A.nextAt('17:00', day + '03:50:00Z') === day + '11:30:00.000Z' && A.nextAt('09:00', day + '03:50:00Z') > day + '23:59' && A.nextAt('5 pm') === null
+    && /only for before/.test(A.stillGoes({ state: on, said: { on: true }, notice: { state: 'open' }, owner: 'o', story: { goBy: day + '03:00:00Z' }, post: {}, now: day + '03:01:00Z' }).why));
   ok('what the owner lined up for the hour themselves counts', go([reel('a', 'india'), reel('b', 'world')], { lined: [day + '01:30:00Z'] }) === 'a' && go([reel('a', 'india')], { lined: [day + '01:30:00Z', day + '01:35:00Z'] }) === ''
     && go([reel('a', 'india')], { lined: [day + '13:30:00Z', day + '14:00:00Z'] }) === 'a');
   ok('one picked before is never picked again: it was stopped, or may be on Instagram all the same', go([reel('a', 'india'), reel('b', 'world')], { state: { slots: [{ at: 1, picks: [{ edition: '2026-12-24', post: 'a' }] }] } }) === 'b');

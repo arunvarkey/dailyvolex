@@ -54,7 +54,7 @@ import { MOST_FILE, titlesFor, wikiQuery, filePictures, galleryQuery, galleryPic
 import { BOT_AGENT } from './lib/agent.mjs';
 import { score, wav } from './lib/score.mjs';
 import { imagesFromArticle, isFurniture, biggerVariants } from './lib/articleimage.mjs';
-import { waitsFor, toMind } from './lib/auto.mjs';
+import { waitsFor, toMind, nextAt, sayTime } from './lib/auto.mjs';
 import { finder, nameIn, willNotBeRead } from './lib/roundabout.mjs';
 import { fetchFeed } from './lib/rss.mjs';
 import { isPng, pngsLast, PNG_WHILE, coverageFeeds, otherReports, isStockish, fileWanted, fileByAddress } from './lib/newspics.mjs';
@@ -1319,14 +1319,21 @@ function aloneOrNot(edition, p, yes, now) {
   say(`${p.id}: ${yes ? 'may go out by itself, at an hour of auto-post' : 'waits for the owner\'s tap. If nobody in it dies, is hurt, accused or charged and it is not politics: --alone'}${mind.length ? ` — mind: ${mind.join(', ')}` : ''}`);
   return yes;
 }
-/* The mark by itself, on one passed already, and taken back: --alone, --tap --edition <id> --reels world-11-moving */
+/* The mark by itself, on one passed already, and taken back: --alone, --tap --edition <id> --reels world-11-moving
+   With --by 17:00 (India's), it goes before any other, and never after that: the Moon that rises tonight. */
+function goBy(edition, p) {
+  if (!arg('by')) return;
+  const by = nextAt(arg('by')), story = find(edition, p.of)?.story;
+  if (!by) throw new Error(`--by ${arg('by')}: an hour of India's, as 17:00`);
+  story.goBy = by; say(`${p.id}: by itself only before ${sayTime(by)}, and before any other`);
+}
 async function markAlone(yes) {
   const edition = await load(ROOT, arg('edition')), ids = String(arg('reels') || '').split(',').map(x => x.trim()).filter(Boolean);
   if (!ids.length) throw new Error('which Reels? --reels world-11-moving,sports-2-moving');
   for (const id of ids) {
     const p = edition.sections.flatMap(s => s.posts || []).find(x => x.id === id && x.kind === 'video' && x.checked);
     if (!p) throw new Error(`there is no Reel ${id} in ${edition.id} that was looked at`);
-    if (yes) aloneOrNot(edition, p, true, new Date().toISOString()); else { delete p.alone; say(`${id}: waits for the owner's tap`); }
+    if (yes) { aloneOrNot(edition, p, true, new Date().toISOString()); goBy(edition, p); } else { delete p.alone; say(`${id}: waits for the owner's tap`); }
   }
   await saveInPlace(ROOT, edition);
 }
@@ -1360,7 +1367,7 @@ async function checkedReels() {
     p.against = { better: side.better, best: side.best, behind: side.behind };
     say(`${id}: better than the last one posted in ${side.better.length} — ${side.better.join(', ')}${side.best.length ? `; at its best in ${side.best.join(', ')}` : ''}${side.behind.length ? `; still to better: ${side.behind.join(', ')}` : ''}`);
     p.checked = now;
-    aloneOrNot(edition, p, flag('alone'), now);
+    aloneOrNot(edition, p, flag('alone'), now); goBy(edition, p);
   }
   await saveInPlace(ROOT, edition);
   say(`${ids.length} Reel(s) marked as looked at in ${edition.id}: ${ids.join(', ')}`);
