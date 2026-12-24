@@ -567,7 +567,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-24T15:56:09.590Z",
+            "at": "2026-12-24T16:16:11.510Z",
             "made": "world-1-moving"
           },
           "hadPictures": [
@@ -590,10 +590,6 @@
             },
             {
               "url": "https://www.thenews.pk/assets/uploads/updates/2026-12-24/1456309_012720_updates.jpg",
-              "page": "https://www.thenews.pk/story/1456309-suspected-suicide-blast-in-kps-khyber-leaves-at-least-17-dead-several-injured"
-            },
-            {
-              "url": "https://www.thenews.pk/assets/uploads/updates/2026-12-24/1456309_2488163_updates.jpg",
               "page": "https://www.thenews.pk/story/1456309-suspected-suicide-blast-in-kps-khyber-leaves-at-least-17-dead-several-injured"
             }
           ],
@@ -671,11 +667,11 @@
           "caption": "data/editions/2026-12-24-breaking-1031/caption-world-1-moving.txt",
           "alts": "",
           "coverKey": "1|Killed as they prayed at a funeral",
-          "drawn": "2026-12-24T15:56:09.590Z",
+          "drawn": "2026-12-24T16:16:11.510Z",
           "seconds": 43,
           "checked": null,
           "motion": {
-            "made": "2026-12-24T15:56:09.590Z",
+            "made": "2026-12-24T16:16:11.510Z",
             "script": "A suicide bomber attacked people praying at a funeral in Qambar Khel, a village in northwest Pakistan, on Thursday, and nobody has said they did it.",
             "headline": "At least 27 killed as bomber attacks a funeral in northwest Pakistan",
             "figures": [
@@ -685,7 +681,7 @@
             "pace": 1,
             "cut": 3,
             "form": 17,
-            "asked": "[null,[{\"match\":\"pic_1793851943\",\"say\":3,\"word\":\"Taliban\"},{\"match\":\"1456309_012720\",\"say\":3,\"word\":\"region\"}],null,{\"old\":[\"pic_1793851943\"]},{\"where\":\"Qambar Khel · Thursday\"},{\"only\":[\"614cad0a\",\"kyml3bfj8\",\"pic_1793851943\",\"China-8\",\"1456309_012720\",\"1456309_2488163\"]}]",
+            "asked": "[null,[{\"match\":\"kyml3bfj8_suicide-bomb\",\"say\":2,\"word\":\"village\"},{\"match\":\"pic_1793851943\",\"say\":3,\"word\":\"state\"}],null,{\"old\":[\"pic_1793851943\"]},{\"where\":\"Qambar Khel · Thursday\"},{\"only\":[\"614cad0a\",\"kyml3bfj8\",\"pic_1793851943\",\"China-8\",\"1456309_012720\",\"1456309_2488163\"]}]",
             "better": [
               "It moves from the very first moment, where the first second stood almost still",
               "The opening line has two shots, the second one closer",
@@ -694,11 +690,11 @@
               "Every last page asks people to send it on, which is what brings new people"
             ],
             "measured": {
-              "shot": 3.14,
+              "shot": 3.05,
               "wpm": 177,
               "sharp": 700,
               "asks": 2,
-              "mine": 0.29,
+              "mine": 0.35,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
@@ -709,7 +705,7 @@
             },
             "hook": "They had come to pray at a funeral.",
             "heard": 0.9696342305037957,
-            "look": "paper",
+            "look": "top",
             "mood": "grief",
             "music": "news bed, sombre",
             "shown": [
@@ -719,23 +715,23 @@
               ],
               [
                 2.4,
-                1
+                5
               ],
               [
-                5.1,
+                4.3,
+                5
+              ],
+              [
+                6,
                 3
               ],
               [
-                7.2,
-                6
+                8.5,
+                4
               ],
               [
-                9.2,
-                6
-              ],
-              [
-                11.2,
-                5
+                11.5,
+                1
               ],
               [
                 13.9,
@@ -747,50 +743,63 @@
               ],
               [
                 18.4,
-                7
+                6
               ],
               [
-                21.5,
+                21.1,
                 2
               ],
               [
-                24.3,
-                4
-              ],
-              [
-                26.5,
-                8
-              ],
-              [
-                28.7,
-                1
-              ],
-              [
-                31.2,
+                23.6,
                 3
               ],
               [
+                26.5,
+                7
+              ],
+              [
+                28.7,
+                7
+              ],
+              [
+                30.9,
+                4
+              ],
+              [
                 33.5,
-                5
-              ],
-              [
-                35.9,
-                9
-              ],
-              [
-                38.6,
                 0
+              ],
+              [
+                35.4,
+                0
+              ],
+              [
+                37.2,
+                8
+              ],
+              [
+                39,
+                8
               ]
             ],
             "narration": "They had come to pray at a funeral. Then, officials say, a suicide bomber set off explosives among the mourners, and at least 27 people were killed in northwest Pakistan on Thursday. It happened in the village of Qambar Khel, near Peshawar, during prayers for a local man, and dozens more were wounded. Police blame the Pakistani Taliban, who have fought the state in this region for years, but the group denies it and has condemned the attack. Pakistan says its fighters hide in Afghanistan, which Kabul denies, and a day earlier it had carried out air strikes across that border. Hospitals in Peshawar are on alert, and officials warn that the number of dead could still rise.",
             "scenes": [
               {
                 "say": 1,
-                "word": "27",
-                "kind": "number",
-                "big": "27",
-                "small": "killed, at least, officials say",
-                "icon": "users"
+                "word": "officials",
+                "kind": "list",
+                "title": "What officials say",
+                "items": [
+                  {
+                    "label": "A suicide bomber"
+                  },
+                  {
+                    "label": "Explosives among the mourners"
+                  },
+                  {
+                    "label": "At least 27 people killed"
+                  }
+                ]
               },
               {
                 "say": 3,
@@ -826,7 +835,7 @@
               },
               {
                 "say": 5,
-                "word": "alert",
+                "word": "officials",
                 "kind": "list",
                 "title": "Now",
                 "items": [
@@ -870,19 +879,13 @@
                 "pageUrl": "https://www.thenews.pk/story/1456309-suspected-suicide-blast-in-kps-khyber-leaves-at-least-17-dead-several-injured",
                 "look": "b3332d271b5a3a1a",
                 "middle": "73d0564a5a3a789c"
-              },
-              {
-                "url": "https://www.thenews.pk/assets/uploads/updates/2026-12-24/1456309_2488163_updates.jpg",
-                "pageUrl": "https://www.thenews.pk/story/1456309-suspected-suicide-blast-in-kps-khyber-leaves-at-least-17-dead-several-injured",
-                "look": "4707230b0b353d2d",
-                "middle": "0305a88c847b6b67"
               }
             ],
             "ear": {
               "heard": 0.983,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           },
           "against": {
             "better": [
@@ -938,6 +941,6 @@
     "Feeds that failed: dawn: HTTP 429",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-24T15:56:09.590Z",
+  "revisedAt": "2026-12-24T16:16:11.510Z",
   "checkedAt": "2026-12-24T10:31:59.257Z"
 }
