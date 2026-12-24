@@ -3672,7 +3672,11 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-24T03:15:11.313Z",
+            "made": "world-8-moving"
+          }
         },
         {
           "headline": "One town in Spain wins 808 million euros in the Christmas lottery",
@@ -4507,6 +4511,189 @@
             ],
             "ear": {
               "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
+        },
+        {
+          "kind": "video",
+          "id": "world-8-moving",
+          "of": "world-8",
+          "story": "Egypt says it has found where a son of Ramses the Second was laid to rest",
+          "files": [
+            "data/editions/2026-12-24/world/8/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-24/world/8/moving-cover.jpg",
+          "poster": "data/editions/2026-12-24/world/8/moving-cover.jpg",
+          "small": "data/editions/2026-12-24/world/8/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-24/caption-world-8-moving.txt",
+          "alts": "",
+          "coverKey": "1|Found after 3,200 years",
+          "drawn": "2026-12-24T03:15:11.313Z",
+          "seconds": 41,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-24T03:15:11.313Z",
+            "script": "Egypt says a shaft found at Saqqara holds stone coffins linked to Prince Khaemwaset, a son of King Ramses the Second, and his mother.",
+            "headline": "Egypt says it has found where a son of Ramses the Second was laid to rest",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 15,
+            "asked": "[null,null,null]",
+            "better": [
+              "Every picture is seen once before any of them comes back",
+              "The opening picture comes a step closer with every word",
+              "Drawings stand on the story's own photograph, where they stood on blank paper",
+              "The words still to come are lighter, so you can read on with the sound off",
+              "A time of day is said as people say it: five sixteen"
+            ],
+            "measured": {
+              "shot": 4.99,
+              "wpm": 184,
+              "sharp": 1200,
+              "asks": 1,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "Where was the prince called the first Egyptologist laid to rest?",
+            "heard": 0.9356060606060607,
+            "look": "top",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.6,
+                1
+              ],
+              [
+                6.4,
+                9
+              ],
+              [
+                11.4,
+                5
+              ],
+              [
+                14.1,
+                2
+              ],
+              [
+                17.8,
+                3
+              ],
+              [
+                20.8,
+                4
+              ],
+              [
+                23.2,
+                6
+              ],
+              [
+                26.4,
+                7
+              ],
+              [
+                30.2,
+                10
+              ],
+              [
+                34.6,
+                8
+              ],
+              [
+                37.1,
+                0
+              ]
+            ],
+            "narration": "Where was the prince called the first Egyptologist laid to rest? Egypt says it has the answer, a shaft 11 metres deep at Saqqara, outside Cairo, with great stone coffins at the bottom. It says they belonged to Prince Khaemwaset, a son of King Ramses the Second, and to his mother, Queen Isetnofret. He lived about 3,200 years ago, when the pyramids were already ancient, and he repaired the monuments of earlier kings. That is why scholars call him the world's first Egyptologist, and they have searched for his resting place for more than 100 years. It could settle a very old question, but officials have not said if he is inside, and the digging goes on.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Saqqara",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "eg",
+                    "label": "Saqqara, Egypt"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "100",
+                "kind": "number",
+                "big": "100 years",
+                "small": "of searching, and more",
+                "icon": "search"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://i.abcnewsfe.com/a/38add256-7742-4dab-abc1-1a4b3e01b104/wirestory_5eb9f7b45f487972bac6f72e1721cc8f_16x9.jpg?w=1200",
+                "pageUrl": "https://abcnews.com/Technology/wireStory/archaeologists-egypt-discover-burial-shaft-linked-son-king-139093329",
+                "look": "0703c3c3c94d4143",
+                "middle": "01810102182bb9b0"
+              },
+              {
+                "url": "https://newsimg.koreatimes.co.kr/2026/12/22/d0282ed3-738c-420f-9d80-52a22987b3ce.jpg",
+                "pageUrl": "https://www.koreatimes.co.kr/world/20261222/archaeologists-in-egypt-discover-a-burial-shaft-linked-to-son-of-king-ramses-ii",
+                "look": "5f33f7d3b175f430",
+                "middle": "9f3333b374f4f673"
+              },
+              {
+                "url": "https://www.thedailyscrumnews.com/wp-content/uploads/2026/12/omar-2.jpg",
+                "pageUrl": "https://www.thedailyscrumnews.com/egypt-unveils-burial-shaft-at-saqqara-linked-to-a-son-of-king-ramses-ii/",
+                "look": "3834271240c68d29",
+                "middle": "7c7a633990814e4c"
+              },
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/ff849288873b921fa00fc214aa0c346e0ff9f00970c39148fb14da3524cfce7c?t=og",
+                "pageUrl": "https://www.straitstimes.com/world/middle-east/archaeologists-in-egypt-discover-a-burial-shaft-linked-to-son-of-king-ramses-ii",
+                "look": "064268f2fafadada",
+                "middle": "2388d2b0ecec9cbc"
+              },
+              {
+                "url": "https://images.firstpost.com/uploads/2026/12/Egypt-2-2026-12-370825a4066afb731992cc9888b9e9c7.jpg?im=FitAndFill,width=1200,height=675",
+                "pageUrl": "https://www.firstpost.com/world/egypt-unveils-burial-shaft-of-ramses-iis-son-at-saqqara-finds-two-ancient-sarcophagi-14068153.html",
+                "look": "44464663f3ab33c7",
+                "middle": "838183c4686c5403"
+              },
+              {
+                "url": "https://egypt-museum.com/wp-content/uploads/2026/12/two-discovered-sarcophagi-attribued-to-Prince-Khaemwaset.jpg",
+                "pageUrl": "https://egypt-museum.com/egypt-unveiled-three-sarcophagi-to-prince-khaemwaset-son-of-ramesses-ii-in-saqqara/",
+                "look": "072327063623323b",
+                "middle": "07414303a3e36b5b"
+              },
+              {
+                "url": "https://i0.wp.com/egypt-museum.com/wp-content/uploads/2026/12/coffin-lid-featuring-an-unusual-depiction-of-Ptah.jpg?w=1200&ssl=1",
+                "pageUrl": "https://egypt-museum.com/egypt-unveiled-three-sarcophagi-to-prince-khaemwaset-son-of-ramesses-ii-in-saqqara/",
+                "look": "171331276f373747",
+                "middle": "171170674f5b53c7"
+              },
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/ccc0a74642399b7c1fcd202001f5f07ebff4feb113415c1b7564a0ee753ea54e/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fscientific_american_754%2F7cda4ab0a808378de88a03453d2eab29.jpg",
+                "pageUrl": "https://www.yahoo.com/news/science/articles/newly-discovered-burial-shaft-egypt-142700176.html",
+                "look": "7fcf1b32a28c9813",
+                "middle": "66cf1979630f5831"
+              },
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/95bc6dcaaad3d8fe2a5a196d4aeebef31bf79da2d75c902a12a0e7edd7bb4f2f/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fscientific_american_754%2F4373638a436188979cddcc50b64de14b.jpg",
+                "pageUrl": "https://www.yahoo.com/news/science/articles/newly-discovered-burial-shaft-egypt-142700176.html",
+                "look": "f6b235273d305899",
+                "middle": "f575746564349a1c"
+              }
+            ],
+            "ear": {
+              "heard": 0.983,
               "bad": []
             },
             "tries": 1
