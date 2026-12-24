@@ -6395,7 +6395,7 @@
           "coverKey": "1|Two days without war, for Christmas",
           "drawn": "2026-12-24T00:20:45.168Z",
           "seconds": 37,
-          "checked": null,
+          "checked": "2026-12-24T00:22:08.775Z",
           "motion": {
             "made": "2026-12-24T00:20:45.168Z",
             "script": "Russia and Ukraine have begun a 48-hour ceasefire for Christmas, and both say they will answer if the other side breaks it.",
@@ -6549,7 +6549,43 @@
               "heard": 0.991,
               "bad": []
             },
-            "tries": 1
+            "tries": 1,
+            "whole": true
+          },
+          "against": {
+            "better": [
+              "Shorter",
+              "A quicker opening line",
+              "More pictures",
+              "Nothing too long for one breath",
+              "Plainer words",
+              "An opening line that is not the headline again"
+            ],
+            "best": [
+              "Bigger pictures",
+              "Sharper pictures",
+              "Bigger words",
+              "A clearer voice",
+              "Fewer words on the cover",
+              "A better ending",
+              "Told as a story, one thing running into the next",
+              "An opening that fills the screen",
+              "No empty moment after the opening line",
+              "Numbers that stand out",
+              "No shot seen twice",
+              "The person stays in the picture",
+              "A whole story: what is new, and why it matters",
+              "Numbers right from the moment they show",
+              "Drawings that come in as they are said",
+              "A line that shows how little is left",
+              "Drawings that move",
+              "A last page that says what happened"
+            ],
+            "behind": [
+              "Quicker cuts",
+              "A steadier speaking pace",
+              "Nothing said twice"
+            ]
           }
         },
         {
@@ -7927,31 +7963,21 @@
           "tier": "notable",
           "score": 8.25,
           "addedAt": "2026-12-23T03:32:32.597Z",
-          "photo": {
-            "path": "work/photos/sports/own-2026-12-23-sports-3.jpg",
-            "credit": "Photo: BBC Sport",
-            "license": "publisher",
-            "pageUrl": "https://www.bbc.co.uk/sport/basketball/articles/cm9qqvpyd8ydo?at_medium=RSS&at_campaign=rss",
-            "query": "(the feed)",
-            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/c96a/live/6437cc90-fe60-11f1-8b9c-51a845b9d6e0.jpg",
-            "size": "1024×576",
-            "edge": 1024,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Las Vegas is getting an NBA team, and Seattle could be next”. The card carries the photograph published with the report.",
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Las Vegas is getting an NBA team, and Seattle could be next”.",
           "theirHeadline": "NBA approves new franchise in Las Vegas",
           "ownHeadline": true,
-          "revised": 17,
+          "revised": 18,
           "picturePages": [
-            "now:https://sports.yahoo.com/nba/articles/nba-approves-las-vegas-expansion-221256581.html",
             "now:https://www.reviewjournal.com/sports/nba/nothing-but-net-nba-owners-approve-las-vegas-expansion-walton-laurie-groups-13b-bid-okd-3930313/",
-            "now:https://www.seattletimes.com/sports/sonics/sonics-could-be-next-as-nba-approves-expansion-to-las-vegas/",
+            "now:https://www.sportico.com/leagues/basketball/2026/nba-las-vegas-expansion-walton-laurie-billion-1234952948/",
+            "now:https://www.espn.com/nba/story/_/id/50801947/expansion-las-vegas-seattle-ownership-updates",
             "now:https://www.nbcnewyork.com/nba/nba-approves-expansion-las-vegas/6479660/",
-            "now:https://www.casino.org/news/nba-awards-las-vegas-expansion-franchise-in-13-billion-deal/",
-            "now:https://sports.yahoo.com/nba/articles/las-vegas-lands-nba-expansion-202538843.html"
+            "now:https://www.seattletimes.com/sports/sonics/sonics-could-be-next-as-nba-approves-expansion-to-las-vegas/",
+            "now:https://sports.yahoo.com/nba/articles/nba-approves-las-vegas-expansion-221256581.html"
           ],
           "ours": "Las Vegas is to get an NBA team from the 2029-30 season, and one for Seattle is expected to follow.",
           "looked": [
@@ -8048,7 +8074,41 @@
           "moving": {
             "at": "2026-12-24T00:20:45.168Z",
             "made": "sports-3-moving"
-          }
+          },
+          "photoPassed": [
+            "https://s.yimg.com/lo/mysterio/api/427ac43c215472e39387b3c762664ccc993ffc54487f4b20134b7ab43b4646fb/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthegrio_yahoo_articles_946%2F4afaab0374fcd1b18a1e00f9b81c2658.jpg",
+            "https://www.casino.org/news/wp-content/uploads/2026/12/nba-1-1200x675.jpg",
+            "https://www.casino.org/news/wp-content/uploads/2026/12/nba-1.jpg",
+            "https://s.yimg.com/lo/mysterio/api/b0c126c43093c182632043f5619b699d7e77299895cdc6cb87fe76ccc6404243/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fusa_today_slideshows_242%2F5dbddbdb567e53048897ce57178ba33b",
+            "https://s.yimg.com/lo/mysterio/api/89696869334a23e553081b6539d4cc4526b1b06b7f9549da650e2b05cee8c5a8/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fusa_today_slideshows_242%2F39c4f577e24891959d583a0084375709",
+            "https://www.geo.tv/assets/uploads/updates/2026-12-23/696235_032248_updates.jpg",
+            "https://www.bbc.co.uk/sport/basketball/articles/cm9qqvpyd8ydo?at_medium=RSS&at_campaign=rss",
+            "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/c96a/live/6437cc90-fe60-11f1-8b9c-51a845b9d6e0.jpg"
+          ],
+          "photoPassedLooks": [
+            "0f0b193c6dd93165",
+            "0f0d1d6e662ef0c6",
+            "240e6a795862694d",
+            "a78664d859899d96",
+            "26240e7958694d49",
+            "66464ff89a4adccd",
+            "b73735b5e0e5f762",
+            "2767767662ca62d1",
+            "9f0f7763e3ee53f9",
+            "8f376763e3e7e653",
+            "89813333e5a52d39",
+            "0c2570f0c2d3de7c"
+          ],
+          "openWith": "skysports-las-vegas-nba",
+          "pictureAt": [
+            {
+              "match": "7592b5ac5f37226d827d",
+              "say": 4,
+              "word": "Seattle"
+            }
+          ],
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice"
         }
       ],
       "posts": [
@@ -8084,7 +8144,7 @@
           ],
           "cover": "data/editions/2026-12-23/sports/3/slide-1.jpg",
           "small": "data/editions/2026-12-23/sports/3/small.jpg",
-          "drawn": "2026-12-23T23:27:39.217Z",
+          "drawn": "2026-12-24T00:22:25.544Z",
           "alts": "data/editions/2026-12-23/sports/3/alt.json",
           "caption": "data/editions/2026-12-23/caption-sports-3.txt",
           "commentOn": "",
@@ -9088,6 +9148,7 @@
     "TECHNOLOGY: also carried by The Straits Times — not counted as corroboration.",
     "TECHNOLOGY: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "SPORTS: \"Rangers hit with ticket sanctions over fans'…\" has only ONE newsroom behind it.",
+    "SPORTS: no photo — no picture — the owner’s choice",
     "ENTERTAINMENT: \"Shah Rukh Khan-starrer King races past ₹30 c…\" was shortened — it lost “yet to break the records of Jawan and Pathaan”.",
     "ENTERTAINMENT: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "ENTERTAINMENT: \"Two film bodies demand apology from Naseerud…\" — The second card says “viral” — written to be clicked. It is the outlet’s word.",
@@ -9098,8 +9159,8 @@
     "BUSINESS: \"6 years on, government eases e-visa regime f…\" — The headline says “regime” — a label, not a description. Every outlet carrying it uses wording like this.",
     "BUSINESS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "Feeds that failed: newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
-    "41 of 52 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "40 of 52 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T06:33:29.557Z",
-  "revisedAt": "2026-12-24T00:20:45.168Z"
+  "revisedAt": "2026-12-24T00:22:19.712Z"
 }
