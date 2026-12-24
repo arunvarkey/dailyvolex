@@ -11365,6 +11365,7 @@ ok('and the word above the headline follows the desk',
   const { fileByAddress } = await import('./lib/newspics.mjs');
   ok('a picture whose name is the moment it was taken, months ago, is a file picture; one from this week is not',
     fileByAddress('https://th-i.thgim.com/public/incoming/c2yhb4/article71840716.ece/alternates/LANDSCAPE_1200/2026-06-09T050542Z', '2026-12-21T10:00:00Z')
+    && fileByAddress('https://image.cnbcfm.com/api/v1/image/108527173-17939031852025-04-11t081630z_353253419_rc2zudaxjbzh_rtrmadp_0_ukraine-crisis-pokrovsk-starlink.jpeg', '2026-12-23T10:00:00Z') && !fileByAddress('https://image.cnbcfm.com/api/v1/image/1-17939031852026-12-22t081630z_3_x.jpeg', '2026-12-23T10:00:00Z')
     && !fileByAddress('https://th-i.thgim.com/public/incoming/e4sbgu/article71840290.ece/alternates/LANDSCAPE_1200/2026-12-21T054329Z_720542495_RC2SKOASQB98_RTRMAD', '2026-12-21T10:00:00Z')
     && !fileByAddress('https://s.france24.com/media/display/x/w:1024/p:16x9/2026-12-19T160420Z-1108572943-RC23BPAV7449-RTRMADP-3', '2026-12-20T10:00:00Z'));
 }

@@ -3909,8 +3909,8 @@
           "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “SpaceX says it slowed Starlink in Ukraine over drones”.",
           "theirHeadline": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
           "ownHeadline": true,
-          "revised": 8,
-          "ours": "SpaceX says it has limited Starlink in Ukraine since October over drone use it had not allowed, and Ukrainian officials say that hurt their operations.",
+          "revised": 15,
+          "ours": "SpaceX says it put a speed limit on Starlink in Ukraine in October over drones, and has since lifted it, except where Russia is in control.",
           "looked": [
             {
               "say": "The limit was set at 128 kilometres an hour, the highest speed allowed on Ukraine's roads.",
@@ -3925,6 +3925,20 @@
                 "https://www.seattletimes.com/nation-world/spacex-says-it-throttled-starlink-in-ukraine-over-unauthorized-drone-use/",
                 "https://thehill.com/policy/defense/6300219-spacex-admits-starlink-ukraine-restrictions/"
               ]
+            },
+            {
+              "say": "SpaceX says it has lifted the limit to protect civilians, but keeps it in the parts of Ukraine that Russia holds.",
+              "from": [
+                "https://www.cbsnews.com/news/ukraine-starlink-spacex-restriction-explanation/",
+                "https://www.axios.com/2026/12/24/spacex-admits-throttling-ukraine-starlink"
+              ]
+            },
+            {
+              "say": "Ukrainian officials say that fighting for land Russia has taken is defence too.",
+              "from": [
+                "https://www.cbsnews.com/news/ukraine-starlink-spacex-restriction-explanation/",
+                "https://www.ksat.com/news/politics/2026/12/23/spacex-says-satellite-speed-restrictions-in-ukraine-are-tied-to-drone-warfare-use/"
+              ]
             }
           ],
           "picturePages": [
@@ -3933,18 +3947,19 @@
             "now:https://www.defensenews.com/industry/techwatch/2026/12/23/spacex-says-it-slowed-starlink-in-ukraine-claims-unauthorized-drone-use/",
             "now:https://thehill.com/policy/defense/6300219-spacex-admits-starlink-ukraine-restrictions/"
           ],
-          "coverLine": "SpaceX slowed Starlink in Ukraine",
-          "hook": "Ukraine's Starlink slowed in October, and now there is an answer.",
+          "coverLine": "Why Starlink slowed in Ukraine",
+          "hook": "Why did Starlink slow down in the middle of a war?",
           "told": [
-            "SpaceX, which runs Starlink, says it put a speed limit on it in October, because Ukraine was using it for drones without permission.",
-            "The limit was 128 kilometres an hour, the most a car may do on Ukraine's roads, so that nothing flying faster could stay connected.",
-            "But Ukraine says it was never warned, and its officials say the change got in the way of their operations against Russia.",
-            "The company says the limit is still there in the parts of Ukraine that Russia holds, and it shows how far a country at war can depend on one private company."
+            "SpaceX, which runs it, now says it put a speed limit on Starlink in Ukraine in October, because it was being used for drones without permission.",
+            "The limit was 128 kilometres an hour, the most a car may do on Ukraine's roads, so nothing flying faster could stay connected.",
+            "SpaceX says it has since lifted that limit to protect civilians, but not in the parts of Ukraine that Russia holds.",
+            "Ukraine says it was never warned, and its officials say that fighting for land Russia has taken is defence too.",
+            "It shows how far a country at war can depend on one private company."
           ],
-          "toldAt": "2026-12-24T02:42:09.277Z",
+          "toldAt": "2026-12-24T02:57:11.988Z",
           "whole": {
-            "news": "SpaceX, which runs Starlink, says it put a speed limit on it in October, because Ukraine was using it for drones without permission.",
-            "matters": "The company says the limit is still there in the parts of Ukraine that Russia holds, and it shows how far a country at war can depend on one private company."
+            "news": "SpaceX, which runs it, now says it put a speed limit on Starlink in Ukraine in October, because it was being used for drones without permission.",
+            "matters": "It shows how far a country at war can depend on one private company."
           },
           "scenes": [
             {
@@ -3971,13 +3986,22 @@
           "noPhoto": true,
           "photoPassed": [
             "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
-            "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/e206/live/38cbdfb0-ff14-11f1-83aa-1be806eb3ef7.jpg"
+            "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/e206/live/38cbdfb0-ff14-11f1-83aa-1be806eb3ef7.jpg",
+            "https://image.cnbcfm.com/api/v1/image/108527173-17939031852025-04-11t081630z_353253419_rc2zudaxjbzh_rtrmadp_0_ukraine-crisis-pokrovsk-starlink.jpeg?v=1793903207&w=1200&h=1080",
+            "https://www.aljazeera.com/wp-content/uploads/2026/12/ap_6b2c5cd91dc03-1798069465.jpg?resize=1920%2C1440"
           ],
           "photoError": "no picture — the owner’s choice",
           "moving": {
             "at": "2026-12-24T02:54:55.297Z",
             "made": "tech-1-moving"
-          }
+          },
+          "photoPassedLooks": [
+            "d6d6434b5255d3f1",
+            "9697c3c9d2d551f1",
+            "dcb264d9a53193ee",
+            "9d33c69c625051cf"
+          ],
+          "openWith": "580831"
         },
         {
           "headline": "A spacecraft goes up to learn how to store rocket fuel in orbit",
@@ -4129,7 +4153,7 @@
           ],
           "cover": "data/editions/2026-12-24/tech/1/slide-1.jpg",
           "small": "data/editions/2026-12-24/tech/1/small.jpg",
-          "drawn": "2026-12-24T02:42:41.433Z",
+          "drawn": "2026-12-24T02:57:06.784Z",
           "alts": "data/editions/2026-12-24/tech/1/alt.json",
           "caption": "data/editions/2026-12-24/caption-tech-1.txt",
           "commentOn": "",
@@ -5045,7 +5069,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "4 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-24T02:54:55.297Z",
+  "revisedAt": "2026-12-24T02:57:11.988Z",
   "checkedAt": "2026-12-24T02:52:44.626Z",
   "toppedAt": "2026-12-24T02:52:44.626Z"
 }

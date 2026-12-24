@@ -169,6 +169,8 @@ export function fileByAddress(url, published, { days = 7 } = {}) {
     || path.match(/\/(20\d\d)(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\//)
     // and an agency's file name, the moment it was taken: "/2026-06-09T050542Z", "/2026-12-08t150725z-…"
     || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T\d{4,6}Z?(?:[/._-]|$)/i)
+    // …wherever it stands in the name: CNBC's "…17939031852025-04-11t081630z_…", a soldier of April 2025 under this December's news
+    || path.match(/(20\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T\d{6}Z/i)
     // and the month in letters: rediff's "/2026/apr/" (April's Royals, 2026-12-24), NDTV's "_23_September_26."
     || inLetters(path) || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])\//);
   const at = typeof published === 'number' ? published : Date.parse(published || '');
