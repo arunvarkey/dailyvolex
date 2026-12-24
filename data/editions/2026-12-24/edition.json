@@ -2745,7 +2745,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-24T04:29:29.325Z",
+            "at": "2026-12-24T04:51:19.036Z",
             "made": "india-14-moving"
           }
         },
@@ -3247,11 +3247,11 @@
           "caption": "data/editions/2026-12-24/caption-india-14-moving.txt",
           "alts": "",
           "coverKey": "1|331 lives lost in the sewers",
-          "drawn": "2026-12-24T04:29:29.325Z",
+          "drawn": "2026-12-24T04:51:19.036Z",
           "seconds": 47,
           "checked": null,
           "motion": {
-            "made": "2026-12-24T04:29:29.325Z",
+            "made": "2026-12-24T04:51:19.036Z",
             "script": "The government has told Parliament that 331 people died cleaning sewers and septic tanks between 2021 and 2025, and campaigners count many more.",
             "headline": "331 people died cleaning India’s sewers in five years",
             "figures": [
@@ -3289,7 +3289,7 @@
               ],
               [
                 4.4,
-                2
+                4
               ],
               [
                 8.1,
@@ -3297,15 +3297,15 @@
               ],
               [
                 11,
-                0
+                2
               ],
               [
                 14.4,
-                1
+                3
               ],
               [
                 17.8,
-                3
+                5
               ],
               [
                 22.5,
@@ -3317,23 +3317,23 @@
               ],
               [
                 29.1,
-                4
+                6
               ],
               [
                 33.1,
-                0
+                2
               ],
               [
                 36.2,
-                1
+                3
               ],
               [
-                39.5,
+                38.3,
+                7
+              ],
+              [
+                41.7,
                 0
-              ],
-              [
-                42.4,
-                1
               ]
             ],
             "narration": "331 people went to clean a sewer and never came home. That is how many died in India's sewers and septic tanks between 2021 and 2025, the government has told Parliament, and the most were in 2022. Campaigners who work with their families count far more, and say 593 have died since the start of 2021. Sending anybody down without protection has been against the law since 2013, and the Supreme Court says each family is owed 30 lakh rupees. The government says these workers now get safety gear and training, and that contractors who break the rules can be blacklisted. Campaigners say machines can do this work, and that nobody needs to be sent down there at all.",
@@ -3374,14 +3374,40 @@
                 "big": "30 lakh rupees",
                 "small": "owed to each family",
                 "icon": "scale"
+              },
+              {
+                "say": 5,
+                "word": "machines",
+                "kind": "list",
+                "items": [
+                  {
+                    "label": "Machines to do this work"
+                  },
+                  {
+                    "label": "Nobody sent down at all"
+                  }
+                ]
               }
             ],
             "pictures": [
+              {
+                "url": "https://akm-img-a-in.tosshub.com/aajtak/images/story/202612/6b2c80c2e3920-331-sanitation-workers-died-during-sewer--septic-tank-cleaning-in-5-years-govt-241737809-16x9.jpeg",
+                "pageUrl": "https://www.aajtak.in/india/news/story/331-sanitation-workers-died-sewer-cleaning-five-years-india-ntc-aktw-dskc-2729292-2026-12-24",
+                "look": "af1f5b4d8fa7336b",
+                "middle": "cd5fb9274747db89"
+              },
               {
                 "url": "https://sabrangindia.in/wp-content/uploads/2026/08/The-protest-was-attended-by-sanitation-workers-th_1785865109531.webp",
                 "pageUrl": "https://sabrangindia.in/one-death-every-few-days-zero-accountability-sanitation-workers-protest-at-jantar-mantar/",
                 "look": "45191347732b2aa7",
                 "middle": "03382185aa6d4dd1",
+                "file": true
+              },
+              {
+                "url": "https://m.thewire.in/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhld2lyZS1pbi1wcm9kLXNvcnRkL21lZGlhMWRjM2YxZjAtOGE1NS0xMWYxLWIzYzgtMGY1YTI5OGZmMDcwLmpwZw==",
+                "pageUrl": "https://m.thewire.in/article/caste/safai-karamchari-andolan-numbers-government-asks-pm-to-admit-failure",
+                "look": "46d4ce979591b333",
+                "middle": "a6aa959622206130",
                 "file": true
               },
               {
@@ -3396,7 +3422,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         },
         {
@@ -9679,7 +9705,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "6 of 23 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-24T04:50:51.858Z",
+  "revisedAt": "2026-12-24T04:51:19.036Z",
   "checkedAt": "2026-12-24T04:05:03.762Z",
   "toppedAt": "2026-12-24T04:05:03.762Z"
 }
