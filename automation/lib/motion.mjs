@@ -479,6 +479,10 @@ export function shotPlan(tl, pictures = 1) {
   const waiting = list.map((_, i) => i).filter(i => i !== first && said[i] == null && !list[i]?.scene);
   const pick = (at, now) => {
     const due = list.map((_, i) => i).filter(i => !shown.has(i) && said[i] != null && said[i] <= at + 1e-6);
+    /* A drawing whose own word is being said comes in now, whatever photograph has been waiting longer: Rizwan's 1,326 came
+       two shots late, and stood on the screen as the voice said Kishan's 1,343 (2026-12-24). */
+    const drawn = due.find(i => list[i]?.scene && said[i] >= at - 0.3);
+    if (drawn != null) return drawn;
     if (due.length) return due.sort((x, y) => said[x] - said[y])[0];
     if (waiting.length) return waiting.shift();
     // Everything due has been seen: back to one already shown, not the one on screen.

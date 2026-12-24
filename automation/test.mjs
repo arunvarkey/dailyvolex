@@ -10981,6 +10981,14 @@ ok('and the word above the headline follows the desk',
     const a = lay(true), b = lay(false), shown = tl => tl.cuts.map((c, i) => [c.pic, c.at, tl.cuts[i + 1]?.at ?? tl.endAt]).filter(x => x[0] === 3), last = tl => Math.max(...shown(tl).map(x => x[2]));
     return last(a) >= a.voice.partsAt[3] - 0.06 && last(b) < b.voice.partsAt[3] - 0.5 && shown(a).every(x => x[2] - x[1] <= 3.7);
   })());
+  ok('a drawing comes in as its own word is said, whatever photograph is waiting', (() => {
+    const told = ['On Thursday he made 82 off 54 balls with a sore back, and went past the 1,326 runs another man made before him.', 'He has 1,343 this year, more than all but one.'];
+    const cue = (say, word) => ({ once: false, cue: { say, word } });
+    const tl = MO15.voicedTimeline({ hook: 'Only one man has more.', told, ours: 'x', headline: 'x' }, { parts: [{ text: 'Only one man has more.', seconds: 2 }, ...told.map(text => ({ text, seconds: text.split(' ').length / 2.8 }))], close: 1.2,
+      pictures: [{ open: true }, cue(1, 'Thursday'), cue(1, '82'), cue(1, 'made'), { scene: { say: 1, word: '1,326', kind: 'number', big: '1,326', small: 'x' } }] });
+    const in4 = tl.cuts.find(c => c.pic === 4), word = tl.captions.find(c => c.words.some(w => /1,326/.test(w)));
+    return !!in4 && Math.abs(in4.at - word.at) < 0.4;
+  })());
   ok('a Reel looked at and passed is not made again for a new form alone', (() => {
     const st = { headline: 'A', display: 'A', ours: 'L.', hook: 'H?', told: ['One.', 'Two.'], photo: { url: 'u' } }, p = { id: 'india-1-moving', of: 'india-1', kind: 'video', story: 'A' };
     const motion = { script: MO.scriptOf(st), headline: 'A', pictures: [], voice: 'v', music: 'news bed, x', form: MO.FORM - 1, narration: MO.narrationOf(st).join(' '), hook: 'H?', heard: 0.99 };
