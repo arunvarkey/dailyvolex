@@ -489,7 +489,9 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     const got = distinctPictures(found).length;
     if (got >= MOST_PICTURES || n >= 48) break;
     if (isPng(g.tries.at(-1)) && got >= PNG_WHILE && !(story.onlyPictures || []).some(x => g.tries.at(-1).includes(x))) { say(`  pictures: ${g.who || 'a newsroom'} — a PNG, most likely a drawing, and there are ${got} photographs: passed over`); continue; }
-    const tries = g.tries.filter(u => !seen.has(u) && !passedOver(story, u, g.pageUrl) && !others.has(u) && !MARKED.test(u) && !madeUp(u) && (!OFTEN_MARKED.test(u) || g.had || (story.onlyPictures || []).some(x => u.includes(x))));
+    /* Where only some are to be shown (scenes.mjs --only), another is not even fetched. It was, and left out by `take`; and when it was then
+       found to be two pictures in one, the last good one was thrown away for it: both astronauts' portraits, the same hour (2026-12-24). */
+    const tries = g.tries.filter(u => (!only.length || only.some(x => String(u).includes(x))) && !seen.has(u) && !passedOver(story, u, g.pageUrl) && !others.has(u) && !MARKED.test(u) && !madeUp(u) && (!OFTEN_MARKED.test(u) || g.had || (story.onlyPictures || []).some(x => u.includes(x))));
     if (!tries.length) continue;
     tries.forEach(u => seen.add(u));
     if (tries.some(isStockish)) { say(`  pictures: ${g.who || 'a newsroom'} — a stock or library picture, passed over`); continue; }

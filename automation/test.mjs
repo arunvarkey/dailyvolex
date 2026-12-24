@@ -12056,6 +12056,12 @@ ok('and the word above the headline follows the desk',
     && ['told.mjs', 'from-story.mjs'].every(f => /saidShort\(scriptShort\(/.test(readFileSync(join(TEST_ROOT, 'automation', f), 'utf8'))), JSON.stringify([short, fine]));
 }
 
+/* Two good portraits thrown away for pictures that were never to be shown (2026-12-24). */
+{
+  const src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'), loop = src.slice(src.indexOf('for (const g of pngsLast(groups))'), src.indexOf("say(`  pictures: ${kept.length} of the news's own`)"));
+  ok('where only some pictures are to be shown, another is not fetched, and so takes no good one with it', /const tries = g\.tries\.filter\(u => \(!only\.length \|\| only\.some\(x => String\(u\)\.includes\(x\)\)\) &&/.test(loop) && loop.indexOf('only.some') < loop.indexOf('downloadImage(') && loop.indexOf('downloadImage(') < loop.indexOf('found.pop()'));
+}
+
 /* Two pictures with a thin white line between them, twice in the Christmas Eve spacewalk (2026-12-24). */
 {
   const MO = await import('./lib/motion.mjs'), w = MO.RULED, h = MO.RULED_H, pic = white => Uint8Array.from({ length: w * h }, (_, i) => (white(i % w, Math.floor(i / w)) ? 255 : 30 + ((i * 37) % 170)));
