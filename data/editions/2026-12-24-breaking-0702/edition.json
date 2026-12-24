@@ -288,7 +288,7 @@
       "stories": [
         {
           "headline": "Magnitude 5.1 earthquake hits Bangladesh; tremors felt in Meghalaya, Assam, Sikkim",
-          "display": "Magnitude 5.1 earthquake hits Bangladesh; tremors felt in Meghalaya, Assam, Sikkim",
+          "display": "Earthquake in Bangladesh is felt in Assam and Meghalaya; no damage reported",
           "original": "Magnitude 5.1 earthquake hits Bangladesh; tremors felt in Meghalaya, Assam, Sikkim",
           "truncated": false,
           "lostAttribution": false,
@@ -417,28 +417,28 @@
           "section": "india",
           "tier": "lead",
           "score": 17.15,
-          "photo": {
-            "path": "work/photos/india/photo-india-2.jpg",
-            "credit": "Photo: Times of India",
-            "license": "publisher",
-            "pageUrl": "https://timesofindia.indiatimes.com/world/south-asia/magnitude-5-1-earthquake-hits-bangladesh-tremors-felt-in-meghalaya-assam-sikkim/articleshow/137005118.cms",
-            "query": "(the feed)",
-            "url": "https://static.toiimg.com/photo/msid-137005392,imgsize-796075.cms",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Magnitude 5.1 earthquake hits Bangladesh; tremors felt in Meghalaya, Assam, Sikkim”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Earthquake in Bangladesh is felt in Assam and Meghalaya; no damage reported”.",
+          "theirHeadline": "Magnitude 5.1 earthquake hits Bangladesh; tremors felt in Meghalaya, Assam, Sikkim",
+          "ownHeadline": true,
+          "revised": 3,
+          "ours": "A magnitude 5.1 earthquake shook Bangladesh on Thursday morning and was felt in Assam and Meghalaya, with no damage or injuries reported so far.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://timesofindia.indiatimes.com/world/south-asia/magnitude-5-1-earthquake-hits-bangladesh-tremors-felt-in-meghalaya-assam-sikkim/articleshow/137005118.cms",
+            "https://static.toiimg.com/photo/msid-137005392,imgsize-796075.cms"
+          ],
+          "photoError": "no picture — the owner’s choice"
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "india-1",
-          "story": "Magnitude 5.1 earthquake hits Bangladesh; tremors felt in Meghalaya, Assam, Sikkim",
+          "story": "Earthquake in Bangladesh is felt in Assam and Meghalaya; no damage reported",
           "files": [
             "data/editions/2026-12-24-breaking-0702/india/1/slide-1.jpg",
             "data/editions/2026-12-24-breaking-0702/india/1/slide-2.jpg",
@@ -448,7 +448,7 @@
           ],
           "cover": "data/editions/2026-12-24-breaking-0702/india/1/slide-1.jpg",
           "small": "data/editions/2026-12-24-breaking-0702/india/1/small.jpg",
-          "drawn": "2026-12-24T07:02:40.588Z",
+          "drawn": "2026-12-24T07:03:51.327Z",
           "alts": "data/editions/2026-12-24-breaking-0702/india/1/alt.json",
           "caption": "data/editions/2026-12-24-breaking-0702/caption-india-1.txt",
           "commentOn": "",
@@ -460,7 +460,9 @@
   ],
   "warnings": [
     "Every outlet carrying this is a IN conglomerate-owned newsroom — no wire service, trust-owned or reader-funded outlet has it.",
-    "Feeds that failed: newslaundry: answered, with no stories in it",
-    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "no photo — no picture — the owner’s choice",
+    "Feeds that failed: newslaundry: answered, with no stories in it"
+  ],
+  "revisedAt": "2026-12-24T07:03:45.241Z",
+  "checkedAt": "2026-12-24T07:02:23.077Z"
 }
