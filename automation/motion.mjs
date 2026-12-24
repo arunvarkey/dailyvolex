@@ -824,9 +824,10 @@ export function stirOf(film, from = 0.05, seconds = 1) {
    (a frame of the film stands for it, as before) where it cannot be drawn. */
 /* The owner's own film; a photograph of the news; or, where every one is older than it, the first off a page named for the
    story, marked FILE — a cover of words alone was all the sewer workers' families had (2026-12-24). Pure. */
-export const coverPick = pics => pics.find(p => p.own) || pics.find(p => !p.file && !p.clip) || pics.find(p => p.file && !p.name && !p.clip) || null;
+// (And the one it was said to open on, before any of those: scenes.mjs --open. The night sky's Reel opened on an hour of satellites over Chile and had a stack of them in a hold on its cover, 2026-12-24.)
+export const coverPick = (pics, open = null) => pics.find(p => p.own) || (open && pics.find(p => !p.clip && String(p.url || '').includes(open))) || pics.find(p => !p.file && !p.clip) || pics.find(p => p.file && !p.name && !p.clip) || null;
 async function coverFor(chrome, port, { story, five = false, desk, pics }) {
-  const title = coverTitle(story, five), pic = coverPick(pics);
+  const title = coverTitle(story, five), pic = coverPick(pics, story?.openWith);
   try {
     const bytes = await drawCover(chrome, port, coverOf({ five, title, desk, photo: pic ? `/${pic.path.slice(ROOT.length + 1)}` : null, file: !!pic && (!!pic.file || oldPicture(story, pic.url)) }));
     return { bytes, key: coverKey(title) };
