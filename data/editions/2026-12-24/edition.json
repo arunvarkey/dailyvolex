@@ -6021,7 +6021,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-24T04:40:35.408Z",
+            "at": "2026-12-24T05:22:40.054Z",
             "made": "world-11-moving"
           },
           "pictureWho": [
@@ -7563,11 +7563,11 @@
           "caption": "data/editions/2026-12-24/caption-world-11-moving.txt",
           "alts": "",
           "coverKey": "1|A $706 million divorce",
-          "drawn": "2026-12-24T04:40:35.408Z",
-          "seconds": 42,
+          "drawn": "2026-12-24T05:22:40.054Z",
+          "seconds": 44,
           "checked": null,
           "motion": {
-            "made": "2026-12-24T04:40:35.408Z",
+            "made": "2026-12-24T05:22:40.054Z",
             "script": "South Korea's top court has ordered SK Group chairman Chey Tae-won to pay his former wife 944 billion won, about 706 million dollars.",
             "headline": "South Korea’s top court tells SK chairman to pay former wife $706 million",
             "figures": [
@@ -7586,15 +7586,15 @@
               "A time of day is said as people say it: five sixteen"
             ],
             "measured": {
-              "shot": 5.88,
-              "wpm": 178,
+              "shot": 6.29,
+              "wpm": 171,
               "sharp": 1024,
               "asks": 1,
               "again": 0,
               "blank": 0
             },
             "hook": "South Korea calls it the divorce of the century.",
-            "heard": 0.946159844054581,
+            "heard": 0.9420738225492046,
             "look": "paper",
             "mood": "justice",
             "music": "news bed, standard",
@@ -7604,51 +7604,47 @@
                 0
               ],
               [
-                3.1,
+                3,
                 1
               ],
               [
-                6.5,
-                2
-              ],
-              [
-                8.5,
-                6
-              ],
-              [
-                14.4,
+                6.3,
                 3
               ],
               [
-                17.9,
+                8.3,
+                10
+              ],
+              [
+                14.5,
+                2
+              ],
+              [
+                17.3,
                 4
               ],
               [
-                21.3,
+                21.5,
+                11
+              ],
+              [
+                25.3,
                 5
               ],
               [
-                24.3,
-                0
+                28.6,
+                12
               ],
               [
-                27.2,
-                1
+                33.5,
+                6
               ],
               [
-                29.8,
-                7
-              ],
-              [
-                34.4,
-                2
-              ],
-              [
-                37.2,
-                3
+                36.3,
+                13
               ]
             ],
-            "narration": "South Korea calls it the divorce of the century. On Thursday the country's top court told Chey Tae-won, who runs the SK Group, to pay his former wife 944 billion won, about 706 million US dollars. Roh Soh-yeong is the daughter of a former president, and the fight over what they owned began in 2017. The ruling gives her one third of it and him two thirds, and he keeps his shares in the company. Two years ago another court had told him to pay even more, 1.38 trillion won. SK is the second-largest business group in the country, and he may have to sell or pledge some of those shares to find the money.",
+            "narration": "South Korea calls it the divorce of the century. On Thursday the country's top court told Chey Tae-won, who runs the SK Group, to pay his former wife 944 billion won, about 706 million US dollars. Roh Soh-yeong is the daughter of a former president, and the fight over what they owned began in 2017. The ruling gives her one third of it and him two thirds, and it is final. Two years ago another court had told him to pay even more, 1.38 trillion won. SK is the second-largest business group in the country, and to raise the money he has already sold about 1.65 million of his shares, though he is still its largest shareholder.",
             "scenes": [
               {
                 "say": 1,
@@ -7659,12 +7655,33 @@
                 "icon": "banknote"
               },
               {
+                "say": 3,
+                "word": "third",
+                "kind": "list",
+                "items": [
+                  {
+                    "label": "One third to Roh Soh-yeong"
+                  },
+                  {
+                    "label": "Two thirds to Chey Tae-won"
+                  }
+                ]
+              },
+              {
                 "say": 4,
                 "word": "1.38",
                 "kind": "number",
                 "big": "1.38 trillion won",
                 "small": "what a court had ordered in 2024",
                 "icon": "gavel"
+              },
+              {
+                "say": 5,
+                "word": "1.65",
+                "kind": "number",
+                "big": "1.65 million shares",
+                "small": "sold to raise the money",
+                "icon": "trending-down"
               }
             ],
             "pictures": [
@@ -7684,7 +7701,9 @@
                 "url": "https://image.koreajoongangdaily.com/13039148.jpg?imageId=13039148&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
                 "pageUrl": "https://www.koreajoongangdaily.com/business/sks-chey-must-pay-exwife-roh-944-billion-won-supreme-court-rules-finalizing-divorce-terms/13039104",
                 "look": "944edadadae66663",
-                "middle": "239e9c9998c3c3e0"
+                "middle": "239e9c9998c3c3e0",
+                "who": "Roh Soh-yeong",
+                "whoAt": 0.77
               },
               {
                 "url": "https://cassette.sphdigital.com.sg/image/businesstimes/532331e425b218fbb69d4dc3111837782075627365041f1977998a67e812d64b?t=og&f=webp&w=1200",
@@ -7693,20 +7712,44 @@
                 "middle": "0d0c0617868c0c84"
               },
               {
-                "url": "https://english-kyodo.ismcdn.jp/mwimgs/0/0/1200x/img_0020b0afbfbf667edc4667f47fdfcd5889027.jpg",
-                "pageUrl": "https://english.kyodonews.net/articles/-/95477",
-                "look": "a69c199959666656",
-                "middle": "e31b1a1a19819119"
+                "url": "https://img.khan.co.kr/news/2026/12/24/news-p.v1.20261224.e7e19cf9e93847e59a4245ef22269c7f_P1.jpg",
+                "pageUrl": "https://www.khan.co.kr/en/article/202612241046007/",
+                "look": "ccccceccc46e6373",
+                "middle": "8f8ed49f86e56969"
+              },
+              {
+                "url": "https://img.sbs.co.kr/newimg/news/20261224/202253164_1280.jpg",
+                "pageUrl": "https://news.sbs.co.kr/english/article.do?news_id=N1008908415",
+                "look": "ccccc84cc4949c8c",
+                "middle": "876e2c9426242426"
               },
               {
                 "url": "https://newsimg.koreatimes.co.kr/2026/12/24/916f13cb-f7ad-4444-987b-162f9c8ec9a6.jpg?w=1200",
                 "pageUrl": "https://www.koreatimes.co.kr/business/companies/20261224/supreme-court-finalizes-chey-tae-wons-706-mil-divorce-settlement",
                 "look": "09060747566248c8",
                 "middle": "0c130303b3abc91c"
+              },
+              {
+                "url": "https://image.koreajoongangdaily.com/?imageId=12958729&width=1200",
+                "pageUrl": "https://www.koreajoongangdaily.com/business/sks-chey-must-pay-exwife-roh-944-billion-won-supreme-court-rules-finalizing-divorce-terms/13039104",
+                "look": "0d0e1f39317a5919",
+                "middle": "4e2f3b7c75fd9c1c"
+              },
+              {
+                "url": "https://image.koreajoongangdaily.com/?imageId=13012552&width=1200",
+                "pageUrl": "https://www.koreajoongangdaily.com/business/sks-chey-must-pay-exwife-roh-944-billion-won-supreme-court-rules-finalizing-divorce-terms/13039104",
+                "look": "ef8b1d9c9e8e4f97",
+                "middle": "c5a4bb1b7b1e9637"
+              },
+              {
+                "url": "https://english-kyodo.ismcdn.jp/mwimgs/0/0/1200x/img_0020b0afbfbf667edc4667f47fdfcd5889027.jpg",
+                "pageUrl": "https://english.kyodonews.net/articles/-/95477",
+                "look": "a69c199959666656",
+                "middle": "e31b1a1a19819119"
               }
             ],
             "ear": {
-              "heard": 0.973,
+              "heard": 0.955,
               "bad": []
             },
             "tries": 1
@@ -10878,7 +10921,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "7 of 27 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-24T05:22:24.805Z",
+  "revisedAt": "2026-12-24T05:22:40.054Z",
   "checkedAt": "2026-12-24T05:04:41.817Z",
   "toppedAt": "2026-12-24T05:04:41.817Z"
 }
