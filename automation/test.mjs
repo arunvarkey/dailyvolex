@@ -10854,6 +10854,17 @@ ok('and the word above the headline follows the desk',
     })());
     ok('pictures laid side by side are seen by a soft join too, if it runs the whole height; a picture of the day is not', MO.isSplit({ score: 6, strong: 1 }) && MO.isSplit({ score: 13, strong: 0.95 })
       && !MO.isSplit({ score: 21.6, strong: 0.65 }) && !MO.isSplit({ score: 13.8, strong: 0.52 }) && !MO.isSplit({ score: 4.5, strong: 1 }) && !MO.isSplit(null));
+    ok('a Reel taken off for its picture leaves its sound behind, so that it is not said all over again', await (async () => {
+      const { keepSound, SOUND_FILE, VOICE_FILE } = await import('./motion.mjs'), { mkdtempSync, rmSync, writeFileSync: put, existsSync: is } = await import('node:fs'), { tmpdir } = await import('node:os');
+      const dir = mkdtempSync(join(tmpdir(), 'dv-sound-')), film = join(dir, 'moving.mp4'), asked = [];
+      const run = (cmd, args) => { asked.push([cmd, ...args].join(' ')); put(args.at(-1), 'x'); return { status: 0 }; };
+      try {
+        const none = keepSound(film, { run }); put(film, 'f');
+        const wordless = keepSound(film, { run }); put(join(dir, VOICE_FILE), '{}');
+        const yes = keepSound(film, { run }), src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8');
+        return !none && !wordless && yes && asked.length === 1 && /-vn -c:a copy/.test(asked[0]) && is(join(dir, SOUND_FILE)) && !keepSound(film, { run: () => ({ status: 1 }) })
+          && src.indexOf('keepSound(join(ROOT, p.files[0]))') < src.indexOf('takeOffReel(edition, s.id); n++') && /\[film, join\(dir, SOUND_FILE\)\]\.find/.test(src) && /rm\(join\(ROOT, dir, SOUND_FILE\)/.test(src);
+      } finally { rmSync(dir, { recursive: true, force: true }); } })());
     ok('a Reel whose pictures change keeps its voice: the same words, voice and music, and nothing else', await (async () => {
       const { sameVoice, VOICE_FILE, PACE, CUT, QUICKER } = await import('./motion.mjs');
       const kept = { voice: 'v', pace: PACE, cut: CUT, told: ['One.', 'Two.'], variant: 'standard', open: 0, close: 1.6, parts: [{ seconds: 1, times: [0] }, { seconds: 2 }], heard: 0.98 };

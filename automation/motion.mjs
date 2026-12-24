@@ -798,6 +798,15 @@ const beating = (tl, drawn, pic) => {
   return beats ? { ...scene, beats } : scene;
 };
 export const VOICE_FILE = 'moving-voice.json';
+/* One taken off for its picture goes with its film, and it was said all over again: thirteen minutes of the sixteen it took
+   the sewer workers' to come back without one photograph (2026-12-24). Its sound is put by, and used when it is made again. */
+export const SOUND_FILE = 'moving-sound.m4a';
+export function keepSound(film, { run = spawnSync } = {}) {
+  const dir = dirname(film), sound = join(dir, SOUND_FILE);
+  if (!existsSync(film) || !existsSync(join(dir, VOICE_FILE))) return false;
+  const p = run('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', film, '-vn', '-c:a', 'copy', sound], { encoding: 'utf8' });
+  return p.status === 0 && existsSync(sound);
+}
 export function sameVoice(kept, { told, voice, variant = null }) {
   return !!kept && kept.voice === voice && kept.pace === PACE && kept.cut === CUT && JSON.stringify(kept.told) === JSON.stringify(told) && (!variant || kept.variant === variant)
     && (kept.parts || []).length === told.length && kept.parts.every(p => p.seconds > 0) && kept.close > 0;
@@ -805,9 +814,11 @@ export function sameVoice(kept, { told, voice, variant = null }) {
 async function keptVoice(at, told, key, variant) {
   const dir = join(ROOT, dirname(at.post.files[0])), film = join(dir, 'moving.mp4');
   const kept = await readJson(join(dir, VOICE_FILE), null);
-  if (!sameVoice(kept, { told, voice: VOICE, variant }) || !existsSync(film)) return null;
+  // The film's own sound; or, for one taken off for a picture, the sound put by as its film went (keepSound).
+  const from = [film, join(dir, SOUND_FILE)].find(f => existsSync(f));
+  if (!sameVoice(kept, { told, voice: VOICE, variant }) || !from) return null;
   const sound = join(WORK, `${key}-kept.wav`);
-  const p = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', film, '-vn', '-c:a', 'pcm_s16le', sound], { encoding: 'utf8' });
+  const p = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', from, '-vn', '-c:a', 'pcm_s16le', sound], { encoding: 'utf8' });
   return p.status === 0 && existsSync(sound) ? { ...kept, sound } : null;
 }
 async function makeAll(jobs, outDir) {
@@ -1010,6 +1021,7 @@ async function takeOff(now, { only = null } = {}) {
     if (!offs.length) continue;
     for (const s of offs) {
       const p = (edition.sections.find(x => x.id === s.section).posts || []).find(x => x.id === s.id);
+      if (s.again && !badlySaid(p?.motion) && basename(String(p?.files?.[0] || '')) === 'moving.mp4') keepSound(join(ROOT, p.files[0]));
       for (const f of [...(p?.files || []), p?.cover, p?.small, p?.caption].filter(Boolean)) await rm(join(ROOT, f), { force: true });
       takeOffReel(edition, s.id); n++;
       // One to be made again from other pictures: its story is free to have a new one.
@@ -1084,6 +1096,7 @@ async function attach(now) {
     const caption = `${dirname(at.post.caption)}/caption-${id}.txt`;
     await copyFile(m.film, join(ROOT, film));
     if (m.said) await writeFile(join(ROOT, dir, VOICE_FILE), JSON.stringify(m.said) + '\n', 'utf8');
+    await rm(join(ROOT, dir, SOUND_FILE), { force: true });
     await copyFile(m.cover, join(ROOT, cover));
     let words = '';
     try { words = await readFile(join(ROOT, at.post.caption), 'utf8'); } catch {}

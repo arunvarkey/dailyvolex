@@ -3644,6 +3644,10 @@ is built, tested when it is, and written up here when it lands.
      was marked only on pictures from a page named as older, and never on the opening or the cover, which are what most
      people see. Now it is on all three. A story whose pictures are all older has one on its cover, marked, where it had
      words alone.
+149. **One photograph changed is five minutes, not sixteen** (`keepSound`, 2026-12-24). A Reel's voice was already kept when
+     only its pictures change, but a story with no photograph of its own has its Reel taken off the moment one
+     in it is passed over, film and all, and the voice said everything again. Its sound is put by (`moving-sound.m4a`) and
+     goes under the new film, then is deleted. One badly said is not kept.
 
 ## What still grows
 
