@@ -11992,6 +11992,9 @@ ok('and the word above the headline follows the desk',
   const post = { motion: { pictures: [{ url: 'https://a.com/1.jpg', pageUrl: 'https://a.com/n', file: true }, { url: 'https://b.com/2.jpg', pageUrl: 'https://b.com/n' }, { url: 'https://c.com/who.jpg', who: 'A Name' }, { url: 'https://upload.wikimedia.org/p.jpg', file: true, name: 'Dhaka' }, { url: 'https://x.com/s', clip: true }, { url: 'data/own/0.mp4' }] } };
   const story = { hadPictures: [{ url: 'https://b.com/2.jpg', page: null }, { url: 'https://d.com/3.jpg', page: 'https://d.com/n' }, { url: 'https://e.com/4.jpg', page: null }], photoPassed: ['https://e.com/4.jpg'] };
   const had = MO.hadPictures(story, post);
+  { const mk = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'), re = new RegExp(mk.match(/const OFTEN_MARKED = \/(.+)\/i;/)[1], 'i');
+    ok('a newsroom that prints its mark over its photographs is used only where the picture has been looked at, and a collage by its maker\'s name not at all', re.test('https://img.onmanorama.com/content/dam/mm/a.jpg') && !re.test('https://m.thewire.in/a.jpg') && /g\.had \|\|/.test(mk)
+      && (await import('./lib/newspics.mjs')).isStockish('https://cdn.dnaindia.com/sites/default/files/2026/12/22/2763863-fotojet-2026-12-22t151715.210.jpg')); }
   ok('a Reel is made again when only some of its pictures are to be shown, as when one is named (scenes.mjs --only)', MO.askedOf({}) !== MO.askedOf({ onlyPictures: ['a.jpg'] }) && MO.askedOf({ onlyPictures: [] }) === MO.askedOf({}));
   ok('a Reel made again starts from the pictures it had, but for a portrait, a place, a film and one passed over', JSON.stringify(had.map(x => x.url)) === JSON.stringify(['https://a.com/1.jpg', 'https://b.com/2.jpg', 'https://d.com/3.jpg'])
     && had[0].file === true && had[0].page === 'https://a.com/n' && !had[1].file && MO.hadPictures({}, null).length === 0

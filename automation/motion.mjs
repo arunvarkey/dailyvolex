@@ -351,6 +351,9 @@ export const madeUp = url => {
   return [url, plain, ...inside].some(x => MADE_UP.test(x));
 };
 const MARKED = /watermark|l_text:|overlay-|\/og-cache\/|etvbharat\/prod-images\/[^?]*thumbnail|untitled[-_]design|\/\/(?:[^/]*\.)?(?:imagecodex|startupfortune)\.com\/|\/\/img\.khan\.co\.kr\//i;
+// A newsroom that prints its mark over the photographs it took, faint and four times over: Manorama's, across the boats at Beypore that opened Lakshadweep's Reel
+// (2026-12-24, seen before it was sent). Used only when somebody has looked at the picture: named (scenes.mjs --only), or in the last Reel and left there.
+const OFTEN_MARKED = /\/\/(?:[^/]*\.)?(?:onmanorama|manoramaonline)\.com\//i;
 
 /* Up to four different photographs of the story: its own first, then each
    newsroom's — the picture its feed named, and every one its article
@@ -417,7 +420,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   const groups = [];
   // What its last Reel showed, first: a remake never has fewer (lib/motion.mjs, hadPictures).
   const reelBefore = edition.sections?.flatMap(x => x.posts || []).find(p => p.id === movingIdOf(post.id));
-  for (const p of hadPictures(story, reelBefore)) groups.push({ tries: [p.url], pageUrl: p.page, who: `had before, ${p.page ? new URL(p.page).hostname : 'its page not known'}`, file: !!p.file });
+  for (const p of hadPictures(story, reelBefore)) groups.push({ tries: [p.url], pageUrl: p.page, who: `had before, ${p.page ? new URL(p.page).hostname : 'its page not known'}`, file: !!p.file, had: true });
   /* Each newsroom's article opened — through the aggregator's address too
      (lib/newspics.mjs says why) — and then the other newsrooms reporting the
      same event. */
@@ -462,7 +465,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     const got = distinctPictures(found).length;
     if (got >= MOST_PICTURES || n >= 48) break;
     if (isPng(g.tries.at(-1)) && got >= PNG_WHILE && !(story.onlyPictures || []).some(x => g.tries.at(-1).includes(x))) { say(`  pictures: ${g.who || 'a newsroom'} — a PNG, most likely a drawing, and there are ${got} photographs: passed over`); continue; }
-    const tries = g.tries.filter(u => !seen.has(u) && !passedOver(story, u, g.pageUrl) && !others.has(u) && !MARKED.test(u) && !madeUp(u));
+    const tries = g.tries.filter(u => !seen.has(u) && !passedOver(story, u, g.pageUrl) && !others.has(u) && !MARKED.test(u) && !madeUp(u) && (!OFTEN_MARKED.test(u) || g.had || (story.onlyPictures || []).some(x => u.includes(x))));
     if (!tries.length) continue;
     tries.forEach(u => seen.add(u));
     if (tries.some(isStockish)) { say(`  pictures: ${g.who || 'a newsroom'} — a stock or library picture, passed over`); continue; }
