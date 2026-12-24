@@ -1922,7 +1922,11 @@
             "11496b2b2b639319",
             "b4dcc9cd49403130"
           ],
-          "openWith": "whitechristmasweatherforecast"
+          "openWith": "whitechristmasweatherforecast",
+          "moving": {
+            "at": "2026-12-24T03:49:47.315Z",
+            "made": "india-10-moving"
+          }
         }
       ],
       "posts": [
@@ -2207,6 +2211,136 @@
               "An opening line that is not the headline again",
               "Nothing said twice"
             ]
+          }
+        },
+        {
+          "kind": "video",
+          "id": "india-10-moving",
+          "of": "india-10",
+          "story": "Heavy snow is forecast for Himachal and Kashmir over Christmas",
+          "files": [
+            "data/editions/2026-12-24/india/10/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-24/india/10/moving-cover.jpg",
+          "poster": "data/editions/2026-12-24/india/10/moving-cover.jpg",
+          "small": "data/editions/2026-12-24/india/10/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-24/caption-india-10-moving.txt",
+          "alts": "",
+          "coverKey": "1|Heavy snow over Christmas",
+          "drawn": "2026-12-24T03:49:47.315Z",
+          "seconds": 39,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-24T03:49:47.315Z",
+            "script": "India's weather office expects heavy snow in Himachal Pradesh and Kashmir from December 25, and warns that roads could be slippery or jammed.",
+            "headline": "Heavy snow is forecast for Himachal and Kashmir over Christmas",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 15,
+            "asked": "[\"whitechristmasweatherforecast\",null,null]",
+            "better": [
+              "Every picture is seen once before any of them comes back",
+              "The opening picture comes a step closer with every word",
+              "Drawings stand on the story's own photograph, where they stood on blank paper",
+              "The words still to come are lighter, so you can read on with the sound off",
+              "A time of day is said as people say it: five sixteen"
+            ],
+            "measured": {
+              "shot": 4,
+              "wpm": 179,
+              "sharp": 1200,
+              "asks": 2,
+              "again": 1,
+              "blank": 0
+            },
+            "hook": "Snow is coming for Christmas, and it could be too much.",
+            "heard": 0.9478188478188478,
+            "look": "top",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.6,
+                1
+              ],
+              [
+                6.9,
+                0
+              ],
+              [
+                9.5,
+                1
+              ],
+              [
+                13.1,
+                0
+              ],
+              [
+                15.8,
+                1
+              ],
+              [
+                18.3,
+                0
+              ],
+              [
+                20.7,
+                2
+              ],
+              [
+                24.7,
+                1
+              ],
+              [
+                27.6,
+                0
+              ],
+              [
+                30.5,
+                1
+              ],
+              [
+                33.5,
+                0
+              ]
+            ],
+            "narration": "Snow is coming for Christmas, and it could be too much. India's weather office expects heavy snow in Himachal Pradesh and Kashmir from December 25, at its heaviest on the 26th and 27th. Manali, Kufri, Narkanda and Dalhousie could all turn white, and in Kashmir hotels say bookings for the holidays are already strong. But there is an orange alert for Chamba and Lahaul-Spiti, where the snow could be very heavy, and the roads there may be slippery or jammed. Early this month snow closed highways and left hundreds of tourists stuck, so carry warm clothes and food, and leave a day spare to come home.",
+            "scenes": [
+              {
+                "say": 3,
+                "word": "orange",
+                "kind": "number",
+                "big": "Orange alert",
+                "small": "Chamba and Lahaul-Spiti",
+                "icon": "triangle-alert"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://images.goodreturns.in/img/2026/12/whitechristmasweatherforecast-42851798018323.jpg",
+                "pageUrl": "https://www.goodreturns.in/news/white-christmas-weather-forecast-imd-warns-of-heavy-rains-snowfall-in-jammu-kashmir-himachal-pradesh-1556073.html",
+                "look": "0211110141630081",
+                "middle": "0930729088c84124"
+              },
+              {
+                "url": "https://www.millenniumpost.in/h-upload/2026/12/05/1070828-pti12052026000140a-1.jpg",
+                "pageUrl": "https://www.millenniumpost.in/nation/over-200-vehicles-stuck-in-snow-near-atal-tunnel-rescued-stranded-tourists-narrate-plight-685834",
+                "look": "850cbeb666948c30",
+                "middle": "26267763eb968cf8",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
           }
         }
       ]
@@ -6428,7 +6562,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "4 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-24T03:47:41.042Z",
+  "revisedAt": "2026-12-24T03:49:47.315Z",
   "checkedAt": "2026-12-24T02:52:44.626Z",
   "toppedAt": "2026-12-24T02:52:44.626Z"
 }
