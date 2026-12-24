@@ -7534,6 +7534,27 @@
               "small": "Nepali rupees for each family",
               "icon": "banknote"
             }
+          ],
+          "moving": {
+            "at": "2026-12-24T11:27:49.833Z",
+            "made": "world-9-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://dam.mediacorp.sg/image/upload/s--Mzx_aIUv--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-24T041337Z_1_LYNXMPEMBN07G_RTROPTP_3_NEPAL-FLOODS-DEATHS.JPG?itok=6V2d320z",
+              "page": "https://www.channelnewsasia.com/asia/nepal-flood-death-toll-rises-4568-hundreds-missing-declared-dead-6735486",
+              "file": true
+            },
+            {
+              "url": "https://www.asiaone.com/sites/default/files/styles/article_top_image/public/original_images/Dec2026/Nepal%20flood%20death%20toll%20reaches%204568%20as%20hundreds%20missing%20declared%20dead.jpg?itok=SGjc0DAy",
+              "page": "https://www.asiaone.com/asia/nepal-flood-death-toll-reaches-4568-hundreds-missing-declared-dead",
+              "file": true
+            },
+            {
+              "url": "https://everestchronicle.com/image/climate-crisis-fun.jpg",
+              "page": "https://everestchronicle.com/nepal-declares-3915-missing-in-august-floods-dead",
+              "file": true
+            }
           ]
         },
         {
@@ -9431,6 +9452,188 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-9-moving",
+          "of": "world-9",
+          "story": "Nepal declares 541 more people dead, four months after the floods",
+          "files": [
+            "data/editions/2026-12-24-midday/world/9/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-24-midday/world/9/moving-cover.jpg",
+          "poster": "data/editions/2026-12-24-midday/world/9/moving-cover.jpg",
+          "small": "data/editions/2026-12-24-midday/world/9/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-24-midday/caption-world-9-moving.txt",
+          "alts": "",
+          "coverKey": "1|541 more lost to Nepal's floods",
+          "drawn": "2026-12-24T11:27:49.833Z",
+          "seconds": 42,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-24T11:27:49.833Z",
+            "script": "Nepal has declared 541 more people dead who had been missing since the floods of August, 38 of them foreigners, so their families can settle their affairs.",
+            "headline": "Nepal declares 541 more people dead, four months after the floods",
+            "figures": [
+              "541"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 16,
+            "asked": "[null,null,null,{\"old\":[\"all\"]},{\"where\":\"Nepal · Thursday\"}]",
+            "better": [
+              "No shot waits: none is on for more than three and a half seconds",
+              "Where and when it happened is on the first picture",
+              "“What’s new” and “Why it matters” are marked as they are told",
+              "A dark picture is lifted, so that it can be seen on a phone in daylight",
+              "The last page says how many newsrooms it was checked against"
+            ],
+            "measured": {
+              "shot": 3.31,
+              "wpm": 181,
+              "sharp": 830,
+              "asks": 2,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "For four months, their families had no answer.",
+            "heard": 0.9924242424242425,
+            "look": "top",
+            "mood": "grief",
+            "music": "news bed, sombre",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.1,
+                1
+              ],
+              [
+                6.4,
+                2
+              ],
+              [
+                9.5,
+                3
+              ],
+              [
+                12.3,
+                0
+              ],
+              [
+                15.1,
+                1
+              ],
+              [
+                18.3,
+                2
+              ],
+              [
+                20.4,
+                4
+              ],
+              [
+                23.7,
+                0
+              ],
+              [
+                25.5,
+                0
+              ],
+              [
+                27.3,
+                1
+              ],
+              [
+                30.2,
+                5
+              ],
+              [
+                33.1,
+                2
+              ],
+              [
+                35.7,
+                0
+              ],
+              [
+                37.6,
+                0
+              ]
+            ],
+            "narration": "For four months, their families had no answer. On Thursday Nepal declared 541 more people dead, all of them missing since floods tore through the valleys on its border with China in August. Of those, 38 were foreigners, and most of the people lost in that month have never been found. By law a family in Nepal had to wait 12 years before somebody missing could be declared dead, but in October the government cut that to 45 days. It means they can have a death certificate, and with it 200,000 Nepali rupees in help, and settle what was left behind. And if anybody on the list is ever found alive, the decision can be undone.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "valleys",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "np",
+                    "label": "Nepal"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "12",
+                "kind": "list",
+                "title": "To be declared dead",
+                "items": [
+                  {
+                    "label": "Before: a wait of 12 years",
+                    "icon": "calendar"
+                  },
+                  {
+                    "label": "Since October: 45 days",
+                    "icon": "file-text"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "200,000",
+                "kind": "number",
+                "big": "200,000",
+                "small": "Nepali rupees for each family",
+                "icon": "banknote"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://dam.mediacorp.sg/image/upload/s--Mzx_aIUv--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-24T041337Z_1_LYNXMPEMBN07G_RTROPTP_3_NEPAL-FLOODS-DEATHS.JPG?itok=6V2d320z",
+                "pageUrl": "https://www.channelnewsasia.com/asia/nepal-flood-death-toll-rises-4568-hundreds-missing-declared-dead-6735486",
+                "look": "82c37a35322e3f7e",
+                "middle": "01043cb3716e6e5f",
+                "file": true
+              },
+              {
+                "url": "https://www.asiaone.com/sites/default/files/styles/article_top_image/public/original_images/Dec2026/Nepal%20flood%20death%20toll%20reaches%204568%20as%20hundreds%20missing%20declared%20dead.jpg?itok=SGjc0DAy",
+                "pageUrl": "https://www.asiaone.com/asia/nepal-flood-death-toll-reaches-4568-hundreds-missing-declared-dead",
+                "look": "27cfce5dd48cc6f3",
+                "middle": "c319195b3a0f0663",
+                "file": true
+              },
+              {
+                "url": "https://everestchronicle.com/image/climate-crisis-fun.jpg",
+                "pageUrl": "https://everestchronicle.com/nepal-declares-3915-missing-in-august-floods-dead",
+                "look": "1307171e0a1e0f1f",
+                "middle": "9106331f8d378e1f",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -12405,6 +12608,6 @@
     "11 of 32 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-24T11:02:53.432Z",
-  "revisedAt": "2026-12-24T11:08:44.808Z",
+  "revisedAt": "2026-12-24T11:27:49.833Z",
   "checkedAt": "2026-12-24T11:02:53.432Z"
 }
