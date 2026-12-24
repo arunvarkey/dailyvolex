@@ -361,7 +361,10 @@ if (clip) {
     ...listed('data/held.json', j => (j.held || []).filter(h => h.edition === id).flatMap(h => (h.posts || []).map(p => p.id))),
     ...listed('data/ledger.json', j => (j.posted || []).filter(p => p.edition === id).map(p => p.post)),
   ]);
-  const free = sec => (sec.posts || []).filter(p => p.kind === 'carousel' && !p.of && p.id !== postId && !busy.has(p.id));
+  /* …nor the one the app's test looks for after this, the story on the channel's beat: which is last on the desk goes by
+     what the day is searching for, and on 2026-12-24 it came to be that one. */
+  const wanted = sec => new Set((sec.stories || []).filter(st => (st.beat || []).length || (st.footage || []).length).map(st => st.display || st.headline));
+  const free = sec => (sec.posts || []).filter(p => p.kind === 'carousel' && !p.of && p.id !== postId && !busy.has(p.id) && !wanted(sec).has(p.story));
   const last = free(fullest).pop() || before.sections.flatMap(free).pop();
   writeFileSync(join(ROOT, 'work/remove-words.txt'), `/Remove ${last.id} not news`);
   const r = node(['automation/revise.mjs', '--edition', id, '--words-file', 'work/remove-words.txt', '--out', 'work/revise-remove.json']);
