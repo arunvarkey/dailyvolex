@@ -205,7 +205,7 @@ const SIZES = { news: f => ({ ...(f >= 12 ? { size: 850, type: 98 } : { size: 62
 
 /* What only the making knows, kept with the Reel (motion.measured). `asks`:
    2 a question written for it, or none allowed (people were hurt); 1 the general one. */
-export function measure(kind, { tl, words, widths = [], asks = 1, where = null, checked = 0, ours = null }) {
+export function measure(kind, { tl, words, widths = [], asks = 1, where = null, checked = 0, ours = null, drawn = false }) {
   let shots, spoken, more = {};
   if (kind === 'five') {
     const parts = tl.parts.filter(p => !['intro', 'when', 'end'].includes(p.w)).map(p => p.end - p.at);
@@ -214,7 +214,7 @@ export function measure(kind, { tl, words, widths = [], asks = 1, where = null, 
     const at = [...tl.cuts.map(c => c.at).filter(x => x < tl.endAt), tl.endAt];
     shots = at.slice(1).map((x, i) => x - at[i]).slice(1); spoken = tl.endAt - (tl.voice?.lineAt || 0) - 0.45;
     // The shots a viewer sees: not the one under the opening line. The same picture framed the same way is the same shot.
-    const seen = tl.cuts.filter(c => c.at >= tl.hookEnd - 1e-6 && c.at < tl.endAt).map(c => `${c.pic} ${c.move}`);
+    const seen = tl.cuts.filter(c => c.at >= tl.hookEnd - 1e-6 && c.at < tl.endAt).map(c => `${c.pic} ${c.move}${drawn && c.ground ? ' ' + c.ground : ''}`);   // (a drawn Reel's page changes its ground at every cut: it is not the same shot)
     more = { ...(ours ? { mine: mineOf(tl, ours) } : {}), ...(tl.hook?.cut != null ? { twoshot: 1 } : {}), dated: where ? 1 : 0, vouched: checked >= 2 ? 1 : 0, again: seen.length - new Set(seen).size, ...(tl.hook && tl.captions[0] ? { blank: +Math.max(0, tl.captions[0].at - tl.hookEnd - 0.35).toFixed(2) } : {}) };
   }
   return { shot: +Math.max(0, ...shots).toFixed(2), wpm: Math.round(words / Math.max(1, spoken) * 60),
