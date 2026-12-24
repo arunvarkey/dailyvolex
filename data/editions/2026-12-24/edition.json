@@ -2534,7 +2534,11 @@
               "marks": [
                 {
                   "id": "pe",
-                  "label": "San Gaban, Peru"
+                  "label": "San Gaban, Peru",
+                  "ll": [
+                    -13.44,
+                    -70.4
+                  ]
                 }
               ]
             },
@@ -3487,7 +3491,11 @@
               "marks": [
                 {
                   "id": "gr",
-                  "label": "Greece"
+                  "label": "Mieza, Greece",
+                  "ll": [
+                    40.64,
+                    22.12
+                  ]
                 }
               ]
             },
@@ -3657,7 +3665,11 @@
               "marks": [
                 {
                   "id": "eg",
-                  "label": "Saqqara, Egypt"
+                  "label": "Saqqara, Egypt",
+                  "ll": [
+                    29.84,
+                    31.22
+                  ]
                 }
               ]
             },
@@ -3676,7 +3688,10 @@
           "moving": {
             "at": "2026-12-24T03:15:11.313Z",
             "made": "world-8-moving"
-          }
+          },
+          "openWith": "two-discovered-sarcophagi",
+          "ask": "Would you climb down to see it?",
+          "revised": 1
         },
         {
           "headline": "One town in Spain wins 808 million euros in the Christmas lottery",
@@ -3775,7 +3790,11 @@
               "marks": [
                 {
                   "id": "es",
-                  "label": "Aranda de Duero, Spain"
+                  "label": "Aranda de Duero, Spain",
+                  "ll": [
+                    41.67,
+                    -3.69
+                  ]
                 }
               ]
             },
@@ -6913,7 +6932,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "4 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-24T03:15:38.126Z",
+  "revisedAt": "2026-12-24T03:16:55.157Z",
   "checkedAt": "2026-12-24T02:52:44.626Z",
   "toppedAt": "2026-12-24T02:52:44.626Z"
 }

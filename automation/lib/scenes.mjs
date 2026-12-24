@@ -50,7 +50,9 @@ export function whyNotScenes(scenes, story, { maps = null, icons = null } = {}) 
       for (const m of s.marks || []) {
         if (NO_MAP.has(`${s.map}:${m.id}`)) why.push(`${at}: ${m.id} is not drawn: its borders are disputed`);
         if (maps && !maps[s.map]?.regions?.[m.id]) why.push(`${at}: the ${s.map} map has no ${m.id}`);
-        if (m.ll && !(Array.isArray(m.ll) && m.ll[0] > 6 && m.ll[0] < 38 && m.ll[1] > 68 && m.ll[1] < 98)) why.push(`${at}: ll is [latitude, longitude], in India`);
+        if (m.ll && s.map === 'world' && !(Array.isArray(m.ll) && m.ll[0] > -58 && m.ll[0] < 83 && Math.abs(m.ll[1]) <= 180)) why.push(`${at}: ll is [latitude, longitude]`);
+        else if (m.ll && s.map === 'india' && !(Array.isArray(m.ll) && m.ll[0] > 6 && m.ll[0] < 38 && m.ll[1] > 68 && m.ll[1] < 98)) why.push(`${at}: ll is [latitude, longitude], in India`);
+        else if (s.map === 'world' && /,/.test(String(m.label || '')) && !m.ll) why.push(`${at}: “${m.label}” is a place in the country, and the dot would go to the country's middle: give it ll: [latitude, longitude], or name the country alone`);
         else if (s.map === 'india' && /,/.test(String(m.label || '')) && !m.ll && !townIn(m.label)) why.push(`${at}: “${m.label}” is a place in the state, and the dot would go to the state's middle: give it ll: [latitude, longitude]`);
       }
     }
@@ -70,8 +72,12 @@ export const TOWNS = { Mumbai: [18.96, 72.83], Delhi: [28.61, 77.21], Kolkata: [
   Mysuru: [12.3, 76.64], Mangaluru: [12.91, 74.86], Kochi: [9.93, 76.27], Kozhikode: [11.26, 75.78], Thiruvananthapuram: [8.52, 76.94], Sabarimala: [9.43, 77.08], Coimbatore: [11.02, 76.96], Madurai: [9.93, 78.12], Panaji: [15.49, 73.83] };
 const mercator = lat => (Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) * 180) / Math.PI;
 export const onIndia = ([lat, lon]) => [+(20.937 * lon - 1427.64).toFixed(1), +(837.81 - 20.9725 * mercator(lat)).toFixed(1)];
+/* The world's outlines are Mercator too, 169.11 W to 190.49 E and 83.6 N to 58.51 S over 1009.67 by 665.96: the borders of
+   ten countries fall within a unit or two of it. Saqqara, by Cairo, had its dot in the middle of the desert (2026-12-24). */
+export const onWorld = ([lat, lon]) => [+((lon + 169.110266) / 359.596545 * 1009.6727).toFixed(1), +((mercator(83.600842) - mercator(lat)) / (mercator(83.600842) - mercator(-58.508473)) * 665.963).toFixed(1)];
 const townIn = label => TOWNS[Object.keys(TOWNS).find(t => new RegExp(`\\b${t}\\b`).test(String(label || '')))] || null;
 export function pinned(scene) {
+  if (scene?.kind === 'map' && scene.map === 'world') return { ...scene, marks: (scene.marks || []).map(m => (m.ll ? { ...m, xy: onWorld(m.ll) } : m)) };
   if (scene?.kind !== 'map' || scene.map !== 'india') return scene;
   return { ...scene, marks: (scene.marks || []).map(m => { const ll = m.ll || townIn(m.label); return ll ? { ...m, xy: onIndia(ll) } : m; }) };
 }
