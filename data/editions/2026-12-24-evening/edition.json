@@ -4507,11 +4507,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Supreme Court restores Telangana HC order allowing Bishop A Simeon to resume episcopal duties”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Supreme Court restores Telangana HC order allowing Bishop A Simeon to resume episcopal duties”.",
+          "withdrawn": "a church's own dispute over its bishop, procedure only"
         },
         {
           "headline": "Tiger Kills 85-Year-Old Man In Karnataka's Kodagu, Angry Villagers Protest",
-          "display": "Tiger Kills 85-Year-Old Man In Karnataka's Kodagu, Angry Villagers Protest",
+          "display": "A tiger kills an elderly man in Kodagu, and his village wants it caught",
           "original": "Tiger Kills 85-Year-Old Man In Karnataka's Kodagu, Angry Villagers Protest",
           "truncated": false,
           "lostAttribution": false,
@@ -4580,7 +4581,8 @@
           "summary": "Villagers in Karnataka's Kodagu district protested with the body of a man killed by a tiger, demanding it be caught or shot and seeking compensation.",
           "summaryFrom": "standfirst",
           "details": [
-            "Villagers in Karnataka's Kodagu district protested with the body of a man killed by a tiger, demanding it be caught or shot and seeking compensation."
+            "Villagers in Karnataka's Kodagu district protested with the body of a man killed by a tiger, demanding it be caught or shot and seeking compensation.",
+            "Six days earlier a wild elephant killed four coffee workers in the same taluk, Ponnampet."
           ],
           "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/tigercoorgnews-2026-12-ea3165a9d9594bf490f69884949ac7af-1200x800.jpg",
           "sources": [
@@ -4601,25 +4603,142 @@
           "tier": "lead",
           "score": 15.35,
           "addedAt": "2026-12-24T16:33:53.036Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-25.jpg",
-            "credit": "Photo: News18",
-            "license": "publisher",
-            "pageUrl": "https://www.news18.com/india/tiger-kills-85-year-old-man-in-karnatakas-kodagu-angry-villagers-protest-ws-l-10482406.html",
-            "query": "(the feed)",
-            "url": "https://images.news18.com/ibnlive/uploads/2026/12/tigercoorgnews-2026-12-ea3165a9d9594bf490f69884949ac7af-1200x800.jpg",
-            "size": "1200×800",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Tiger Kills 85-Year-Old Man In Karnataka's Kodagu, Angry Villagers Protest”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “A tiger kills an elderly man in Kodagu, and his village wants it caught”.",
+          "looked": [
+            {
+              "say": "Six days earlier a wild elephant killed four coffee workers in the same taluk, Ponnampet.",
+              "from": [
+                "https://starofmysore.com/tusker-that-killed-four-captured-near-nagarahole/",
+                "https://www.deccanchronicle.com/southern-states/karnataka/four-killed-as-elephant-goes-on-rampage-in-kodagu-2015360"
+              ]
+            },
+            {
+              "say": "The elderly man was dragged away from a paddy field in Begur village in Kodagu on Thursday, and his body was found close by.",
+              "from": [
+                "https://starofmysore.com/tiger-attack/",
+                "https://publictv.in/another-tiger-attack-in-kodagu-man-died-on-spot/"
+              ]
+            },
+            {
+              "say": "Residents carried his body to the forest office and sat down in protest, asking for the tiger to be caught or shot and for compensation for the family.",
+              "from": [
+                "https://www.thetimesofbengal.com/general/karnataka-85-year-olds-death-in-tiger-attack-triggers-village-outrage/",
+                "https://starofmysore.com/tiger-attack/"
+              ]
+            },
+            {
+              "say": "Six days earlier a wild elephant killed four coffee workers in Ponnampet, the same part of Kodagu.",
+              "from": [
+                "https://starofmysore.com/tusker-that-killed-four-captured-near-nagarahole/",
+                "https://www.deccanchronicle.com/southern-states/karnataka/four-killed-as-elephant-goes-on-rampage-in-kodagu-2015360"
+              ]
+            },
+            {
+              "say": "The forest department has brought trained elephants and experts who can put the tiger to sleep.",
+              "from": [
+                "https://starofmysore.com/tiger-attack/",
+                "https://www.thetimesofbengal.com/general/karnataka-85-year-olds-death-in-tiger-attack-triggers-village-outrage/"
+              ]
+            }
+          ],
+          "theirHeadline": "Tiger Kills 85-Year-Old Man In Karnataka's Kodagu, Angry Villagers Protest",
+          "ownHeadline": true,
+          "revised": 8,
+          "ours": "Residents carried his body to the forest office and sat down there, asking for the tiger to be caught or shot and for help for his family.",
+          "coverLine": "A tiger in the paddy field",
+          "hook": "He went to his field, and a tiger was there.",
+          "told": [
+            "The elderly man was dragged away from a paddy field in Begur village, in Karnataka's Kodagu district, on Thursday, and his body was found close by.",
+            "People from the village carried it to the forest office and sat down there, asking for the tiger to be caught or shot and for help for his family.",
+            "They have reason to be afraid, because six days earlier a wild elephant killed four coffee workers in the same part of Kodagu.",
+            "The forest department has now brought trained elephants, and experts who can put the tiger to sleep, and the search for it is on."
+          ],
+          "toldAt": "2026-12-24T16:38:28.920Z",
+          "whole": {
+            "news": "The elderly man was dragged away from a paddy field in Begur village, in Karnataka's Kodagu district, on Thursday, and his body was found close by.",
+            "matters": "They have reason to be afraid, because six days earlier a wild elephant killed four coffee workers in the same part of Kodagu."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "Begur",
+              "kind": "map",
+              "map": "india",
+              "marks": [
+                {
+                  "id": "ka",
+                  "label": "Begur, Kodagu",
+                  "ll": [
+                    12.15,
+                    75.95
+                  ]
+                }
+              ]
+            },
+            {
+              "say": 2,
+              "word": "tiger",
+              "kind": "list",
+              "title": "What the village asks for",
+              "items": [
+                {
+                  "label": "The tiger caught or shot"
+                },
+                {
+                  "label": "Help for his family"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "six",
+              "kind": "list",
+              "title": "Six days in Kodagu",
+              "items": [
+                {
+                  "label": "An elephant kills four workers"
+                },
+                {
+                  "label": "A tiger kills one man"
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "trained",
+              "kind": "list",
+              "title": "The search",
+              "items": [
+                {
+                  "label": "Trained elephants"
+                },
+                {
+                  "label": "Experts to put it to sleep"
+                }
+              ]
+            }
+          ],
+          "picturePages": [
+            "now:https://starofmysore.com/tiger-attack/",
+            "now:https://www.thetimesofbengal.com/general/karnataka-85-year-olds-death-in-tiger-attack-triggers-village-outrage/",
+            "now:https://publictv.in/another-tiger-attack-in-kodagu-man-died-on-spot/",
+            "https://starofmysore.com/tusker-that-killed-four-captured-near-nagarahole/"
+          ],
+          "where": "Kodagu, Karnataka · Thursday",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.news18.com/india/tiger-kills-85-year-old-man-in-karnatakas-kodagu-angry-villagers-protest-ws-l-10482406.html",
+            "https://images.news18.com/ibnlive/uploads/2026/12/tigercoorgnews-2026-12-ea3165a9d9594bf490f69884949ac7af-1200x800.jpg"
+          ],
+          "photoError": "no picture — the owner’s choice"
         },
         {
           "headline": "Karnataka Common Entrance Test(CET) on April 16 & 17; application window open from January 10 to February 10",
-          "display": "Karnataka Common Entrance Test(CET) on April 16 & 17; application window open from January 10 to February 10",
+          "display": "Karnataka CET is on April 16 and 17, and forms open on January 10",
           "original": "Karnataka Common Entrance Test(CET) on April 16 & 17; application window open from January 10 to February 10",
           "truncated": false,
           "lostAttribution": false,
@@ -4727,7 +4846,7 @@
           "score": 9.8,
           "addedAt": "2026-12-24T16:33:53.036Z",
           "photo": {
-            "path": "work/photos/india/photo-india-26.jpg",
+            "path": "work/photos/india/own-2026-12-24-evening-india-25.jpg",
             "credit": "Photo: The Hindu",
             "license": "publisher",
             "pageUrl": "https://www.thehindu.com/news/national/karnataka/karnataka-examinations-authority-will-conduct-cet-2027-on-april-16-and-17/article71853227.ece",
@@ -4740,7 +4859,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Karnataka Common Entrance Test(CET) on April 16 & 17; application window open from January 10 to February 10”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Karnataka CET is on April 16 and 17, and forms open on January 10”. The card carries the photograph published with the report.",
+          "theirHeadline": "Karnataka Common Entrance Test(CET) on April 16 & 17; application window open from January 10 to February 10",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "Forms can be filled in until February 10, and students in government and aided colleges will get two mock tests before the exam."
         },
         {
           "headline": "High Court Orders Immediate Upgrade of Abhishek Banerjee's Security To Y-Category",
@@ -4886,7 +5009,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “High Court Orders Immediate Upgrade of Abhishek Banerjee's Security To Y-Category”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “High Court Orders Immediate Upgrade of Abhishek Banerjee's Security To Y-Category”. The card carries the photograph published with the report.",
+          "withdrawn": "a politician's security, party news"
         },
         {
           "headline": "Air India to more than double Mumbai overseas flights to counter Pakistan airspace curbs",
@@ -5055,7 +5179,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Air India to more than double Mumbai overseas flights to counter Pakistan airspace curbs”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Air India to more than double Mumbai overseas flights to counter Pakistan airspace curbs”.",
+          "withdrawn": "the same news as our Air India Reel that went out"
         }
       ],
       "posts": [
@@ -7022,28 +7147,8 @@
         },
         {
           "kind": "carousel",
-          "id": "india-23",
-          "story": "Supreme Court restores Telangana HC order allowing Bishop A Simeon to resume episcopal duties",
-          "files": [
-            "data/editions/2026-12-24-evening/india/23/slide-1.jpg",
-            "data/editions/2026-12-24-evening/india/23/slide-2.jpg",
-            "data/editions/2026-12-24-evening/india/23/slide-3.jpg",
-            "data/editions/2026-12-24-evening/india/23/slide-4.jpg",
-            "data/editions/2026-12-24-evening/india/23/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-24-evening/india/23/slide-1.jpg",
-          "small": "data/editions/2026-12-24-evening/india/23/small.jpg",
-          "drawn": "2026-12-24T16:34:14.405Z",
-          "alts": "data/editions/2026-12-24-evening/india/23/alt.json",
-          "caption": "data/editions/2026-12-24-evening/caption-india-23.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-24",
-          "story": "Tiger Kills 85-Year-Old Man In Karnataka's Kodagu, Angry Villagers Protest",
+          "story": "A tiger kills an elderly man in Kodagu, and his village wants it caught",
           "files": [
             "data/editions/2026-12-24-evening/india/24/slide-1.jpg",
             "data/editions/2026-12-24-evening/india/24/slide-2.jpg",
@@ -7051,7 +7156,7 @@
           ],
           "cover": "data/editions/2026-12-24-evening/india/24/slide-1.jpg",
           "small": "data/editions/2026-12-24-evening/india/24/small.jpg",
-          "drawn": "2026-12-24T16:34:16.856Z",
+          "drawn": "2026-12-24T16:39:56.777Z",
           "alts": "data/editions/2026-12-24-evening/india/24/alt.json",
           "caption": "data/editions/2026-12-24-evening/caption-india-24.txt",
           "commentOn": "",
@@ -7061,7 +7166,7 @@
         {
           "kind": "carousel",
           "id": "india-25",
-          "story": "Karnataka Common Entrance Test(CET) on April 16 & 17; application window open from January 10 to February 10",
+          "story": "Karnataka CET is on April 16 and 17, and forms open on January 10",
           "files": [
             "data/editions/2026-12-24-evening/india/25/slide-1.jpg",
             "data/editions/2026-12-24-evening/india/25/slide-2.jpg",
@@ -7071,47 +7176,9 @@
           ],
           "cover": "data/editions/2026-12-24-evening/india/25/slide-1.jpg",
           "small": "data/editions/2026-12-24-evening/india/25/small.jpg",
-          "drawn": "2026-12-24T16:34:21.232Z",
+          "drawn": "2026-12-24T16:37:45.526Z",
           "alts": "data/editions/2026-12-24-evening/india/25/alt.json",
           "caption": "data/editions/2026-12-24-evening/caption-india-25.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-26",
-          "story": "High Court Orders Immediate Upgrade of Abhishek Banerjee's Security To Y-Category",
-          "files": [
-            "data/editions/2026-12-24-evening/india/26/slide-1.jpg",
-            "data/editions/2026-12-24-evening/india/26/slide-2.jpg",
-            "data/editions/2026-12-24-evening/india/26/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-24-evening/india/26/slide-1.jpg",
-          "small": "data/editions/2026-12-24-evening/india/26/small.jpg",
-          "drawn": "2026-12-24T16:34:23.659Z",
-          "alts": "data/editions/2026-12-24-evening/india/26/alt.json",
-          "caption": "data/editions/2026-12-24-evening/caption-india-26.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-27",
-          "story": "Air India to more than double Mumbai overseas flights to counter Pakistan airspace curbs",
-          "files": [
-            "data/editions/2026-12-24-evening/india/27/slide-1.jpg",
-            "data/editions/2026-12-24-evening/india/27/slide-2.jpg",
-            "data/editions/2026-12-24-evening/india/27/slide-3.jpg",
-            "data/editions/2026-12-24-evening/india/27/slide-4.jpg",
-            "data/editions/2026-12-24-evening/india/27/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-24-evening/india/27/slide-1.jpg",
-          "small": "data/editions/2026-12-24-evening/india/27/small.jpg",
-          "drawn": "2026-12-24T16:34:28.403Z",
-          "alts": "data/editions/2026-12-24-evening/india/27/alt.json",
-          "caption": "data/editions/2026-12-24-evening/caption-india-27.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -9685,7 +9752,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Fidelity data breach cyberattack: 1.2 million customers' data exposed in major breach – Are US customers a”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Fidelity data breach cyberattack: 1.2 million customers' data exposed in major breach – Are US customers a”. The card carries the photograph published with the report.",
+          "withdrawn": "a British firm's customers, and the reports do not agree how many"
         }
       ],
       "posts": [
@@ -12064,24 +12132,6 @@
               "Nothing said twice"
             ]
           }
-        },
-        {
-          "kind": "carousel",
-          "id": "world-12",
-          "story": "Fidelity data breach cyberattack: 1.2 million customers' data exposed in major breach – Are US customers a",
-          "files": [
-            "data/editions/2026-12-24-evening/world/12/slide-1.jpg",
-            "data/editions/2026-12-24-evening/world/12/slide-2.jpg",
-            "data/editions/2026-12-24-evening/world/12/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-24-evening/world/12/slide-1.jpg",
-          "small": "data/editions/2026-12-24-evening/world/12/small.jpg",
-          "drawn": "2026-12-24T16:34:31.367Z",
-          "alts": "data/editions/2026-12-24-evening/world/12/alt.json",
-          "caption": "data/editions/2026-12-24-evening/caption-world-12.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
         }
       ]
     },
@@ -12380,29 +12430,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “6 years after opening his first preschool, Jeff Bezos plans an AI coach for parents”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “6 years after opening his first preschool, Jeff Bezos plans an AI coach for parents”. The card carries the photograph published with the report.",
+          "withdrawn": "one report, of a plan not yet made"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "tech-3",
-          "story": "6 years after opening his first preschool, Jeff Bezos plans an AI coach for parents",
-          "files": [
-            "data/editions/2026-12-24-evening/tech/3/slide-1.jpg",
-            "data/editions/2026-12-24-evening/tech/3/slide-2.jpg",
-            "data/editions/2026-12-24-evening/tech/3/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-24-evening/tech/3/slide-1.jpg",
-          "small": "data/editions/2026-12-24-evening/tech/3/small.jpg",
-          "drawn": "2026-12-24T16:34:34.220Z",
-          "alts": "data/editions/2026-12-24-evening/tech/3/alt.json",
-          "caption": "data/editions/2026-12-24-evening/caption-tech-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     },
     {
       "id": "sports",
@@ -15104,11 +15136,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Nasscom urges U.S. to consider wider benefits of global technology operations”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Nasscom urges U.S. to consider wider benefits of global technology operations”. The card carries the photograph published with the report.",
+          "withdrawn": "the industry's side only; the order itself is told instead"
         },
         {
           "headline": "Inflationary pressures becoming entrenched and broad-based: RBI Bulletin",
-          "display": "Inflationary pressures becoming entrenched and broad-based: RBI Bulletin",
+          "display": "Price rises are spreading to more things, the RBI warns",
           "original": "Inflationary pressures becoming entrenched and broad-based: RBI Bulletin",
           "truncated": false,
           "lostAttribution": false,
@@ -15184,8 +15217,7 @@
           "summary": "High-frequency indicators point to sustained growth momentum in Q3 of FY27, while food price pressures, global uncertainties and tighter financial conditions pose challenges",
           "summaryFrom": "standfirst",
           "details": [
-            "High-frequency indicators point to sustained growth momentum in Q3 of FY27, while food price pressures, global uncertainties and tighter financial conditions pose challenges",
-            "The broadening of inflationary pressures assumes significance for the trajectory of monetary policy, with the MPC retaining its calibrated tightening stance at the December policy review, after cumulatively raising the policy repo rate by 75 bps since October to 6 per cent."
+            "High-frequency indicators point to sustained growth momentum in Q3 of FY27, while food price pressures, global uncertainties and tighter financial conditions pose challenges"
           ],
           "readFrom": "Business Standard",
           "feedImage": null,
@@ -15224,34 +15256,196 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “Inflationary pressures becoming entrenched and broad-based: RBI Bulletin”."
+          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “Price rises are spreading to more things, the RBI warns”.",
+          "theirHeadline": "Inflationary pressures becoming entrenched and broad-based: RBI Bulletin",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "The RBI says rising prices are spreading to more things and getting harder to shake off, though the economy is still growing."
+        },
+        {
+          "headline": "US to study office jobs moved abroad, a worry for India's tech workers",
+          "display": "US to study office jobs moved abroad, a worry for India's tech workers",
+          "original": "Nasscom urges U.S. to consider wider benefits of global technology operations",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "BUSINESS",
+          "desk": "business",
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · The Free Press Journal · Deccan Chronicle · The Pioneer",
+          "sourceNames": [
+            "The Hindu",
+            "The Free Press Journal",
+            "Deccan Chronicle",
+            "The Pioneer"
+          ],
+          "corroboration": 4,
+          "link": "https://www.thehindu.com/business/Industry/nasscom-urges-us-to-consider-wider-benefits-of-global-technology-operations/article71852917.ece",
+          "summary": "Donald Trump ordered a study of the accounting, finance and engineering jobs that American companies have moved to other countries.",
+          "summaryFrom": "article",
+          "details": [
+            "Donald Trump ordered a study of the accounting, finance and engineering jobs that American companies have moved to other countries.",
+            "It is due within 45 days, and bans nothing today.",
+            "India has more than 2,100 such offices, and about 23 lakh people work in them."
+          ],
+          "more": [
+            [
+              "A second study, due in 90 days, will ask whether companies that work for the US government can be kept from moving jobs abroad.",
+              "The offices are run in India by foreign companies for their own work, from accounts to engineering."
+            ]
+          ],
+          "sources": [
+            {
+              "source": "The Hindu",
+              "title": "Nasscom urges U.S. to consider wider benefits of global technology operations",
+              "link": "https://www.thehindu.com/business/Industry/nasscom-urges-us-to-consider-wider-benefits-of-global-technology-operations/article71852917.ece"
+            },
+            {
+              "source": "The Free Press Journal",
+              "title": "Trump Targets White-Collar Job Offshoring, Is India's Booming GCC Sector At Risk?",
+              "link": "https://www.freepressjournal.in/business/trump-targets-white-collar-job-offshoring-is-indias-booming-gcc-sector-at-risk"
+            },
+            {
+              "source": "Deccan Chronicle",
+              "title": "After H-1B, Trump Turns Attention to GCCs",
+              "link": "https://www.deccanchronicle.com/southern-states/telangana/after-h-1b-trump-turns-attention-to-gccs-2017147"
+            },
+            {
+              "source": "The Pioneer",
+              "title": "Trump orders review of US companies shifting white-collar jobs overseas",
+              "link": "https://dailypioneer.com/world/trump-orders-review-of-us-companies-shifting-white-collar-jobs-overseas"
+            }
+          ],
+          "titles": [
+            "Nasscom urges U.S. to consider wider benefits of global technology operations",
+            "Trump Targets White-Collar Job Offshoring, Is India's Booming GCC Sector At Risk?",
+            "After H-1B, Trump Turns Attention to GCCs",
+            "Trump orders review of US companies shifting white-collar jobs overseas"
+          ],
+          "published": "2026-12-24T14:44:00Z",
+          "section": "business",
+          "tier": "lead",
+          "score": 10,
+          "addedAt": "2026-12-24T16:39:29.625Z",
+          "layout": "breaking",
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “US to study office jobs moved abroad, a worry for India's tech workers”.",
+          "ours": "The US has ordered a study of the office work American companies have moved abroad, but it bans nothing today.",
+          "ownHeadline": true,
+          "coverLine": "A US order and office jobs in India",
+          "hook": "Could a US order reach your office job in India?",
+          "told": [
+            "On Wednesday Donald Trump ordered a study of the accounting, finance and engineering jobs that American companies have moved to other countries.",
+            "A second one will ask whether firms that work for the US government can be kept from moving jobs abroad.",
+            "That matters here because foreign companies run more than 2,100 such offices in India, and about 23 lakh people work in them.",
+            "Nothing is banned today, and American companies can go on running their offices in India.",
+            "The date to watch is the first week of February, because the study is due within 45 days."
+          ],
+          "whole": {
+            "news": "On Wednesday Donald Trump ordered a study of the accounting, finance and engineering jobs that American companies have moved to other countries.",
+            "matters": "That matters here because foreign companies run more than 2,100 such offices in India, and about 23 lakh people work in them."
+          },
+          "toldAt": "2026-12-24T16:39:29.625Z",
+          "looked": [
+            {
+              "say": "On Wednesday Donald Trump ordered a study of the accounting, finance and engineering jobs that American companies have moved to other countries, due within 45 days, in the first week of February.",
+              "from": [
+                "https://www.socialnews.xyz/2026/12/24/trump-signs-memo-ordering-review-of-white-collar-job-offshoring-putting-indias-gcc-hubs-on-notice",
+                "https://www.freepressjournal.in/business/trump-targets-white-collar-job-offshoring-is-indias-booming-gcc-sector-at-risk"
+              ]
+            },
+            {
+              "say": "A second study, due in 90 days, will ask whether companies that work for the US government can be kept from moving jobs abroad.",
+              "from": [
+                "https://www.socialnews.xyz/2026/12/24/trump-signs-memo-ordering-review-of-white-collar-job-offshoring-putting-indias-gcc-hubs-on-notice",
+                "https://www.deccanchronicle.com/southern-states/telangana/after-h-1b-trump-turns-attention-to-gccs-2017147"
+              ]
+            },
+            {
+              "say": "Nothing is banned today: the order does not stop American companies from running offices in India.",
+              "from": [
+                "https://www.freepressjournal.in/business/trump-targets-white-collar-job-offshoring-is-indias-booming-gcc-sector-at-risk",
+                "https://www.deccanchronicle.com/southern-states/telangana/after-h-1b-trump-turns-attention-to-gccs-2017147"
+              ]
+            },
+            {
+              "say": "Foreign companies run more than 2,100 such offices in India, and about 23 lakh people work in them.",
+              "from": [
+                "https://yourstory.com/enterprise-story/2026/05/gccs-number-touch-2117-in-india-revenue-just-short-of-100-billion",
+                "https://www.businesstoday.in/technology/news/story/the-big-boom-how-indias-gcc-story-hits-2030-target-4-years-early-530265-2026-05-07"
+              ]
+            }
+          ],
+          "ask": "Do you work for a foreign company in India?",
+          "picturePages": [
+            "now:https://www.freepressjournal.in/business/trump-targets-white-collar-job-offshoring-is-indias-booming-gcc-sector-at-risk",
+            "now:https://www.socialnews.xyz/2026/12/24/trump-signs-memo-ordering-review-of-white-collar-job-offshoring-putting-indias-gcc-hubs-on-notice",
+            "now:https://www.deccanchronicle.com/southern-states/telangana/after-h-1b-trump-turns-attention-to-gccs-2017147",
+            "now:https://dailypioneer.com/world/trump-orders-review-of-us-companies-shifting-white-collar-jobs-overseas",
+            "now:https://www.wocult.com/news/trump-offshoring-memo-india-gcc-jobs",
+            "now:https://www.thehindu.com/business/Industry/nasscom-urges-us-to-consider-wider-benefits-of-global-technology-operations/article71852917.ece",
+            "https://yourstory.com/enterprise-story/2026/05/gccs-number-touch-2117-in-india-revenue-just-short-of-100-billion",
+            "https://www.businesstoday.in/technology/news/story/the-big-boom-how-indias-gcc-story-hits-2030-target-4-years-early-530265-2026-05-07"
+          ],
+          "scenes": [
+            {
+              "say": 1,
+              "word": "accounting",
+              "kind": "list",
+              "title": "The jobs it looks at",
+              "items": [
+                {
+                  "label": "Accounting"
+                },
+                {
+                  "label": "Finance"
+                },
+                {
+                  "label": "Engineering"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "23",
+              "kind": "number",
+              "big": "23 lakh",
+              "small": "people in India work in them",
+              "icon": "users"
+            },
+            {
+              "say": 4,
+              "word": "Nothing",
+              "kind": "list",
+              "title": "Today",
+              "items": [
+                {
+                  "label": "Nothing is banned"
+                },
+                {
+                  "label": "US firms can keep their offices"
+                }
+              ]
+            },
+            {
+              "say": 5,
+              "word": "February",
+              "kind": "number",
+              "big": "45 days",
+              "small": "until the study is due",
+              "icon": "calendar"
+            }
+          ],
+          "byHand": true,
+          "stat": null,
+          "backdrop": "editorial"
         }
       ],
       "posts": [
         {
           "kind": "carousel",
-          "id": "business-1",
-          "story": "Nasscom urges U.S. to consider wider benefits of global technology operations",
-          "files": [
-            "data/editions/2026-12-24-evening/business/1/slide-1.jpg",
-            "data/editions/2026-12-24-evening/business/1/slide-2.jpg",
-            "data/editions/2026-12-24-evening/business/1/slide-3.jpg",
-            "data/editions/2026-12-24-evening/business/1/slide-4.jpg",
-            "data/editions/2026-12-24-evening/business/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-24-evening/business/1/slide-1.jpg",
-          "small": "data/editions/2026-12-24-evening/business/1/small.jpg",
-          "drawn": "2026-12-24T16:34:41.876Z",
-          "alts": "data/editions/2026-12-24-evening/business/1/alt.json",
-          "caption": "data/editions/2026-12-24-evening/caption-business-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "business-2",
-          "story": "Inflationary pressures becoming entrenched and broad-based: RBI Bulletin",
+          "story": "Price rises are spreading to more things, the RBI warns",
           "files": [
             "data/editions/2026-12-24-evening/business/2/slide-1.jpg",
             "data/editions/2026-12-24-evening/business/2/slide-2.jpg",
@@ -15259,9 +15453,28 @@
           ],
           "cover": "data/editions/2026-12-24-evening/business/2/slide-1.jpg",
           "small": "data/editions/2026-12-24-evening/business/2/small.jpg",
-          "drawn": "2026-12-24T16:34:44.670Z",
+          "drawn": "2026-12-24T16:38:23.372Z",
           "alts": "data/editions/2026-12-24-evening/business/2/alt.json",
           "caption": "data/editions/2026-12-24-evening/caption-business-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "business-3",
+          "story": "US to study office jobs moved abroad, a worry for India's tech workers",
+          "files": [
+            "data/editions/2026-12-24-evening/business/3/slide-1.jpg",
+            "data/editions/2026-12-24-evening/business/3/slide-2.jpg",
+            "data/editions/2026-12-24-evening/business/3/slide-3.jpg",
+            "data/editions/2026-12-24-evening/business/3/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-24-evening/business/3/slide-1.jpg",
+          "small": "data/editions/2026-12-24-evening/business/3/small.jpg",
+          "drawn": "2026-12-24T16:39:34.524Z",
+          "alts": "data/editions/2026-12-24-evening/business/3/alt.json",
+          "caption": "data/editions/2026-12-24-evening/caption-business-3.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -15282,12 +15495,8 @@
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: \"Sheikh Hasina plans to return to Bangladesh …\" — The headline keeps this as somebody’s account; CNA states it as fact: “Bangladesh ex-PM Hasina to return on Dec 26 after two years in exile”.",
     "INDIA: no photo — no picture — the owner’s choice",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: \"Tiger Kills 85-Year-Old Man In Karnataka's K…\" — The headline says 85 killed; The Kodagu Express says 82. Figures like this move — check which is latest.",
-    "INDIA: also carried by CNA — not counted as corroboration.",
-    "INDIA: \"Air India to more than double Mumbai oversea…\" — The headline states this as fact; Telegraph India reports it as somebody’s claim: “Air India to double international flights from Mumbai from April 2027: Chandrasekaran”.",
-    "INDIA: \"Air India to more than double Mumbai oversea…\" — CNA and Reuters carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: \"A tiger kills an elderly man in Kodagu, and …\" — The headline says 85 killed; The Kodagu Express says 82. Figures like this move — check which is latest.",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: \"Mexico drops its case against a novelist acc…\" — The headline keeps this as somebody’s account; The Guardian states it as fact: “Outcry as Mexican vampire author charged with inciting real-life murder”.",
     "INTERNATIONAL: no photo — every candidate failed to download (only 5 KB — furniture, not a photograph; HTTP 401)",
     "INTERNATIONAL: \"South Korea’s top court tells SK chairman to…\" — The headline keeps this as somebody’s account; CNA states it as fact: “South Korea's top court orders SK chairman to pay ex-wife US$706 million in divorce settlement”.",
@@ -15297,15 +15506,12 @@
     "INTERNATIONAL: \"Ukraine’s Christmas truce holds, a day after…\" — The headline states this as fact; Reuters reports it as somebody’s claim: “Christmas truce takes hold in war-weary Ukraine, West calls for longer ceasefire”.",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
     "INTERNATIONAL: \"Fire burns down hundreds of homes in Cape To…\" — Reuters and The Straits Times carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
-    "INTERNATIONAL: \"Fidelity data breach cyberattack: 1.2 millio…\" — The headline says “exposed” — a verdict on the event. KarloBag.eu tells it without: “Fidelity International Data Breach: What Happened?”.",
-    "INTERNATIONAL: \"Fidelity data breach cyberattack: 1.2 millio…\" — The headline states this as fact; KarloBag.eu reports it as somebody’s claim: “Fidelity International Data Breach: What Happened?”.",
-    "TECHNOLOGY: \"6 years after opening his first preschool, J…\" has only ONE newsroom behind it.",
     "SPORTS: \"Rizvi hits 17 sixes in one innings, a Vijay …\" has only ONE newsroom behind it.",
     "BUSINESS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "Feeds that failed: gnews-world: HTTP 429",
-    "21 of 40 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "16 of 35 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "toppedAt": "2026-12-24T16:33:53.036Z",
-  "revisedAt": "2026-12-24T16:25:28.946Z",
-  "checkedAt": "2026-12-24T15:09:27.836Z"
+  "toppedAt": "2026-12-24T16:39:29.625Z",
+  "revisedAt": "2026-12-24T16:39:53.185Z",
+  "checkedAt": "2026-12-24T16:39:29.625Z"
 }
