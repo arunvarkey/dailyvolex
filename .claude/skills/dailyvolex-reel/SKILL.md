@@ -96,6 +96,10 @@ sentence that begins with a word the last one ended on.
   `scenes.mjs --edition E --post P --pages "now:https://…,https://…"`.
   Those of the place itself, in its own language, first; not a small site that rewrites the wires, whose pictures
   are made or from a library.
+- **Before telling a story for a Reel, ask what a camera could have seen of it.** A software accident, talks, a ruling
+  about nobody known: the papers have logos and stock art, and it is cards, no Reel. A 5 Ws needs a picture of the news
+  as well. Two were told, made and thrown away on 2026-12-24 (an AI's virtual wedding; a school bus whose only
+  photograph was of hurt children).
 - **A picture older than the news on a page of the news**: `scenes.mjs --old "part"`. A forecast: `--old all`, always,
   since what is due has not happened yet. FILE is then on the opening and the cover as well.
 - **Then draw what no photograph shows**, two or three a Reel, each on the word
