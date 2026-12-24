@@ -16988,7 +16988,16 @@
           "hadPictures": [
             {
               "url": "https://images.wral.com/0bb3496a-0cb4-4573-a656-5340e2f5f6d9?w=1200&#x26;h=630&#x26;height=630",
-              "page": "https://www.wral.com/news/ap/astronauts-christmas-eve-spacewalk-iss-failure-december-2026/"
+              "page": "https://www.wral.com/news/ap/astronauts-christmas-eve-spacewalk-iss-failure-december-2026/",
+              "file": true
+            },
+            {
+              "url": "https://www.nasa.gov/wp-content/uploads/2026/12/blog-menon-useva-102-122426.jpg",
+              "page": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/"
+            },
+            {
+              "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2d5cf2460e-1798135026.jpg?resize=1920%2C1440",
+              "page": "https://www.aljazeera.com/news/2026/12/24/astronauts-spacewalk-to-fix-international-space-station-cooling-equipment"
             },
             {
               "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/indian-origin-astronaut-anil-menon-to-step-out-of-space-station-what-will-he-do-052908213-16x9.jpg?VersionId=las0pCsE8uYrBvC53pP06HwIlp_9TFkJ",
@@ -17007,16 +17016,8 @@
               "page": "https://cfjctoday.com/2026/12/24/canadian-astronaut-joshua-kutryk-scheduled-to-conduct-another-spacewalk/"
             },
             {
-              "url": "https://www.nasa.gov/wp-content/uploads/2026/12/blog-menon-useva-102-122426.jpg",
-              "page": "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/"
-            },
-            {
               "url": "https://cmg-cmg-tv-10080-prod.cdn.arcpublishing.com/resizer/v2/https%3A%2F%2Fcloudfront-us-east-1.images.arcpublishing.com%2Fcmg%2F6P3BUIQSRZD23BBZIJIGIISWVE.jpg?auth=96f0e2bcb65e9b257fd0cccb6074e8c21e956b1c107a6f10bd75fdbe0b02feca&width=1200&height=630&smart=true",
               "page": "https://www.wpxi.com/news/trending/astronauts-embark-christmas-eve-spacewalk-fix-failed-iss-pump-module/3KNZFORZAVA23OEHEOA7SJI4ZE/"
-            },
-            {
-              "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2d5cf2460e-1798135026.jpg?resize=1920%2C1440",
-              "page": "https://www.aljazeera.com/news/2026/12/24/astronauts-spacewalk-to-fix-international-space-station-cooling-equipment"
             },
             {
               "url": "https://scx2.b-cdn.net/gfx/news/2026/the-international-spac-1.jpg",
@@ -17056,7 +17057,7 @@
             "the-international-spac-1"
           ],
           "moving": {
-            "at": "2026-12-24T19:49:05.342Z",
+            "at": "2026-12-24T20:04:58.639Z",
             "made": "science-4-moving"
           },
           "openWith": "blog-menon-useva-102-122426",
@@ -17611,11 +17612,11 @@
           "caption": "data/editions/2026-12-24-evening/caption-science-4-moving.txt",
           "alts": "",
           "coverKey": "1|A repair in space, on Christmas Eve",
-          "drawn": "2026-12-24T19:49:05.342Z",
+          "drawn": "2026-12-24T20:04:58.639Z",
           "seconds": 39,
           "checked": null,
           "motion": {
-            "made": "2026-12-24T19:49:05.342Z",
+            "made": "2026-12-24T20:04:58.639Z",
             "script": "Anil Menon, an American doctor with an Indian parent, went out with a Canadian to start replacing a pump that failed on Monday.",
             "headline": "Astronauts go out on Christmas Eve to fix the space station's cooling",
             "figures": [],
@@ -17623,7 +17624,7 @@
             "pace": 1,
             "cut": 3,
             "form": 17,
-            "asked": "[null,null,null,{\"old\":[\"202612234059017\"]},{\"where\":\"Space station · Thursday\"}]",
+            "asked": "[\"blog-menon-useva-102-122426\",null,null,{\"old\":[\"202612234059017\",\"0bb3496a-0cb4-4573\",\"9df5a624a64e8cd9982640ca50c73227\",\"the-international-spac-1\"]},{\"where\":\"Space station · Thursday\"},{\"only\":[\"blog-menon-useva-102-122426\",\"202612234059017\",\"0bb3496a-0cb4-4573\",\"9df5a624a64e8cd9982640ca50c73227\",\"afp_6b2d5cf2460e\",\"the-international-spac-1\"]}]",
             "better": [
               "It moves from the very first moment, where the first second stood almost still",
               "The opening line has two shots, the second one closer",
@@ -17632,9 +17633,9 @@
               "Every last page asks people to send it on, which is what brings new people"
             ],
             "measured": {
-              "shot": 3.32,
+              "shot": 3.5,
               "wpm": 201,
-              "sharp": 1080,
+              "sharp": 1200,
               "asks": 2,
               "mine": 0.36,
               "twoshot": 1,
@@ -17642,7 +17643,7 @@
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 11.65,
+              "stir": 11.31,
               "quiet": false
             },
             "hook": "Could you fix a broken cooler in space on Christmas Eve?",
@@ -17653,59 +17654,59 @@
             "shown": [
               [
                 0,
-                1
-              ],
-              [
-                3.5,
-                0
-              ],
-              [
-                6.5,
                 2
               ],
               [
-                9.3,
+                3.5,
+                2
+              ],
+              [
+                6.5,
+                0
+              ],
+              [
+                10,
+                1
+              ],
+              [
+                12.6,
                 3
               ],
               [
-                12.2,
-                6
-              ],
-              [
                 14.8,
-                10
-              ],
-              [
-                18.1,
                 4
               ],
               [
-                20.4,
-                11
+                18.1,
+                0
               ],
               [
-                23.3,
+                20.4,
                 5
               ],
               [
+                23.3,
+                3
+              ],
+              [
                 25.8,
-                12
+                6
               ],
               [
                 29,
-                7
+                0
               ],
               [
                 31,
-                7
+                0
               ],
               [
                 32.9,
-                13
+                7
               ],
               [
                 34.9,
-                13
+                7
               ]
             ],
             "narration": "Could you fix a broken cooler in space on Christmas Eve? On Thursday Anil Menon, an American doctor with an Indian parent, floated out of the space station with a Canadian, Joshua Kutryk, to begin replacing a pump that failed on Monday. The pump drives one of two loops that carry heat away, and the station is living on the other. If both were to stop, the seven on board might have to leave, so equipment they can spare is switched off. In six hours outside they took off two of the pump's four lines, but a clamp on the third would not come loose. The next walk is planned for Saturday, and engineers are working out how to free it.",
@@ -17760,43 +17761,20 @@
             ],
             "pictures": [
               {
-                "url": "https://d3pc1xvrcw35tl.cloudfront.net/ln/feedImages/1200x900/202612234059017_202612.jpg",
-                "pageUrl": "https://www.lokmattimes.com/technology/us-indian-american-astronaut-anil-menon-set-for-christmas-eve-spacewalk-a001-w02/",
-                "look": "060b0a1a983c22c2",
-                "middle": "03191919183a6989",
-                "file": true,
-                "who": "Anil Menon",
-                "whoAt": 0.5
-              },
-              {
                 "url": "https://images.wral.com/0bb3496a-0cb4-4573-a656-5340e2f5f6d9?w=1200&#x26;h=630&#x26;height=630",
                 "pageUrl": "https://www.wral.com/news/ap/astronauts-christmas-eve-spacewalk-iss-failure-december-2026/",
                 "look": "16020a1a12121312",
-                "middle": "3603091d39313135"
-              },
-              {
-                "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/indian-origin-astronaut-anil-menon-to-step-out-of-space-station-what-will-he-do-052908213-16x9.jpg?VersionId=las0pCsE8uYrBvC53pP06HwIlp_9TFkJ",
-                "pageUrl": "https://www.indiatoday.in/amp/science/story/iss-cooling-system-failure-anil-menon-christmas-eve-spacewalk-3067296-2026-12-23",
-                "look": "795a1a3531484d67",
-                "middle": "d9995a7ad1cdd6c2"
-              },
-              {
-                "url": "https://jay-ho.com/wp-content/uploads/2026/12/Anil-Menon-spacewalk-Earth-from-orbit.jpg",
-                "pageUrl": "https://jay-ho.com/2026-12-24-news-anil-menon-christmas-eve-spacewalk-iss/",
-                "look": "7f3f1f5776373b77",
-                "middle": "fe2f1fb7d3ee3cb3"
-              },
-              {
-                "url": "https://i.cbc.ca/ais/1.5219522,1563714185000/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C62%2C1686%2C948%29%3B",
-                "pageUrl": "https://www.cbc.ca/news/science/canadian-astronaut-spacewalk-9.7474107",
-                "look": "ede5e561c1c50100",
-                "middle": "cec2828883030200"
+                "middle": "3603091d39313135",
+                "file": true
               },
               {
                 "url": "https://media-cdn.socastsrm.com/wpRssService/imageRedirect?url=http%3A%2F%2Fmapi.cp.org%2Fasset-photos%2Fbb31a0a7-826a-4669-ab9c-6a5b39c5023a%2F9df5a624a64e8cd9982640ca50c73227c49d5222530ccb35ba5a5e206fb3dd55.jpg",
                 "pageUrl": "https://cfjctoday.com/2026/12/24/canadian-astronaut-joshua-kutryk-scheduled-to-conduct-another-spacewalk/",
                 "look": "09d9393999f87874",
-                "middle": "0c1cdcdc9cbc6c64"
+                "middle": "0c1cdcdc9cbc6c64",
+                "file": true,
+                "who": "Joshua Kutryk",
+                "whoAt": 0.5
               },
               {
                 "url": "https://www.nasa.gov/wp-content/uploads/2026/12/blog-menon-useva-102-122426.jpg",
@@ -17805,29 +17783,17 @@
                 "middle": "33bbb3343919220e"
               },
               {
-                "url": "https://cmg-cmg-tv-10080-prod.cdn.arcpublishing.com/resizer/v2/https%3A%2F%2Fcloudfront-us-east-1.images.arcpublishing.com%2Fcmg%2F6P3BUIQSRZD23BBZIJIGIISWVE.jpg?auth=96f0e2bcb65e9b257fd0cccb6074e8c21e956b1c107a6f10bd75fdbe0b02feca&width=1200&height=630&smart=true",
-                "pageUrl": "https://www.wpxi.com/news/trending/astronauts-embark-christmas-eve-spacewalk-fix-failed-iss-pump-module/3KNZFORZAVA23OEHEOA7SJI4ZE/",
-                "look": "ffd95965676d4b7b",
-                "middle": "ff1959c3c74d0cd9"
-              },
-              {
                 "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2d5cf2460e-1798135026.jpg?resize=1920%2C1440",
                 "pageUrl": "https://www.aljazeera.com/news/2026/12/24/astronauts-spacewalk-to-fix-international-space-station-cooling-equipment",
                 "look": "d99112300d59d065",
                 "middle": "981933610cd89064"
-              },
-              {
-                "url": "https://scx2.b-cdn.net/gfx/news/2026/the-international-spac-1.jpg",
-                "pageUrl": "https://phys.org/news/2026-12-astronauts-christmas-eve-spacewalk-iss.html",
-                "look": "2139217111066232",
-                "middle": "e4ece0d03007c171"
               }
             ],
             "ear": {
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -18824,6 +18790,6 @@
     "15 of 41 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-24T19:05:52.050Z",
-  "revisedAt": "2026-12-24T19:56:20.124Z",
+  "revisedAt": "2026-12-24T20:04:58.639Z",
   "checkedAt": "2026-12-24T19:05:52.050Z"
 }
