@@ -523,7 +523,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-24T11:12:49.694Z",
+            "at": "2026-12-24T11:36:15.022Z",
             "made": "world-1-moving"
           },
           "hadPictures": [
@@ -624,11 +624,11 @@
           "caption": "data/editions/2026-12-24-breaking-1031/caption-world-1-moving.txt",
           "alts": "",
           "coverKey": "1|Killed as they prayed at a funeral",
-          "drawn": "2026-12-24T11:12:49.694Z",
+          "drawn": "2026-12-24T11:36:15.022Z",
           "seconds": 43,
           "checked": null,
           "motion": {
-            "made": "2026-12-24T11:12:49.694Z",
+            "made": "2026-12-24T11:36:15.022Z",
             "script": "A suicide bomber attacked people praying at a funeral in Qambar Khel, a village in northwest Pakistan, on Thursday, and nobody has said they did it.",
             "headline": "At least 27 killed as bomber attacks a funeral in northwest Pakistan",
             "figures": [
@@ -638,7 +638,7 @@
             "pace": 1,
             "cut": 3,
             "form": 16,
-            "asked": "[null,[{\"match\":\"pic_1793851943\",\"say\":3,\"word\":\"Taliban\"}],null,{\"old\":[\"pic_1793851943\"]},{\"where\":\"Qambar Khel · Thursday\"},{\"only\":[\"614cad0a\",\"kyml3bfj8\",\"pic_1793851943\",\"China-8\",\"1456309_012720\",\"1456309_2488163\"]}]",
+            "asked": "[null,[{\"match\":\"pic_1793851943\",\"say\":3,\"word\":\"Taliban\"},{\"match\":\"1456309_012720\",\"say\":3,\"word\":\"region\"}],null,{\"old\":[\"pic_1793851943\"]},{\"where\":\"Qambar Khel · Thursday\"},{\"only\":[\"614cad0a\",\"kyml3bfj8\",\"pic_1793851943\",\"China-8\",\"1456309_012720\",\"1456309_2488163\"]}]",
             "better": [
               "No shot waits: none is on for more than three and a half seconds",
               "Where and when it happened is on the first picture",
@@ -658,7 +658,7 @@
             },
             "hook": "They had come to pray at a funeral.",
             "heard": 0.9710144927536232,
-            "look": "paper",
+            "look": "frame",
             "mood": "grief",
             "music": "news bed, sombre",
             "shown": [
@@ -684,15 +684,15 @@
               ],
               [
                 11.4,
-                4
-              ],
-              [
-                14.1,
                 5
               ],
               [
-                16.5,
+                14.1,
                 0
+              ],
+              [
+                16.5,
+                1
               ],
               [
                 18.4,
@@ -704,7 +704,7 @@
               ],
               [
                 23.2,
-                1
+                4
               ],
               [
                 25.2,
@@ -716,15 +716,15 @@
               ],
               [
                 31.4,
-                4
-              ],
-              [
-                34.2,
                 5
               ],
               [
-                37.4,
+                34.2,
                 0
+              ],
+              [
+                37.4,
+                1
               ]
             ],
             "narration": "They had come to pray at a funeral. Then, officials say, a suicide bomber set off explosives among the mourners, and at least 27 people were killed in northwest Pakistan on Thursday. It happened in the village of Qambar Khel, near Peshawar, during prayers for a local man, and more than 50 others were wounded. Nobody has said they did it, but police blame the Pakistani Taliban, who have fought the state in this region for years. Pakistan says those fighters hide in Afghanistan, which Kabul denies, and a day earlier it had carried out air strikes across that border. Hospitals in Peshawar are on alert, and officials warn that the number of dead could still rise.",
@@ -813,7 +813,7 @@
               "heard": 0.983,
               "bad": []
             },
-            "tries": 2
+            "tries": 3
           }
         }
       ]
@@ -824,6 +824,6 @@
     "Feeds that failed: dawn: HTTP 429",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-24T11:12:49.694Z",
+  "revisedAt": "2026-12-24T11:36:15.022Z",
   "checkedAt": "2026-12-24T10:31:59.257Z"
 }
