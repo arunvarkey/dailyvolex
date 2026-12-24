@@ -594,11 +594,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “NDA Parliamentary Party meet: MPs felicitate PM Modi over womens quota law, trade deals”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “NDA Parliamentary Party meet: MPs felicitate PM Modi over womens quota law, trade deals”. The card carries the photograph published with the report.",
+          "withdrawn": "a party's meeting to praise its own leader"
         },
         {
           "headline": "Delhi Assembly Passes Proposal to Rename 3 Constituencies",
-          "display": "Delhi Assembly Passes Proposal to Rename 3 Constituencies",
+          "display": "Delhi Assembly votes to rename Shakur Basti, Mustafabad and Najafgarh",
           "original": "Delhi Assembly Passes Proposal to Rename 3 Constituencies",
           "truncated": false,
           "lostAttribution": false,
@@ -660,10 +661,9 @@
             "it happened where the readers are"
           ],
           "link": "https://www.news18.com/videos/breaking-news/delhi-assembly-passes-proposal-to-rename-3-constituencies-what-are-the-new-names-delhi-news-10481363.html",
-          "summary": "Delhi Assembly has approved proposals to rename Shakur Basti, Mustafabad and Najafgarh constituencies, adopting the names Shriram Puram, Shiv Vihar and Nahargarh after BJP legislators and residents called for changes.",
+          "summary": "Supporters cited historical ties, local demographics and community appeals.",
           "summaryFrom": "standfirst",
           "details": [
-            "Delhi Assembly has approved proposals to rename Shakur Basti, Mustafabad and Najafgarh constituencies, adopting the names Shriram Puram, Shiv Vihar and Nahargarh after BJP legislators and residents called for changes.",
             "Supporters cited historical ties, local demographics and community appeals."
           ],
           "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1798093939_44b6d57e-a309-46a0-b80d-ab48d146b111-1200x720.jpeg",
@@ -685,7 +685,7 @@
           "tier": "significant",
           "score": 11.35,
           "photo": {
-            "path": "work/photos/india/photo-india-3.jpg",
+            "path": "work/photos/india/own-2026-12-24-midday-india-2.jpg",
             "credit": "Photo: Times of India",
             "license": "publisher",
             "pageUrl": "https://timesofindia.indiatimes.com/india/delhi-assembly-passes-proposal-to-rename-shakur-basti-mustafabad-and-najafgarh-constituencies/articleshow/137002584.cms",
@@ -698,7 +698,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Delhi Assembly Passes Proposal to Rename 3 Constituencies”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Delhi Assembly votes to rename Shakur Basti, Mustafabad and Najafgarh”. The card carries the photograph published with the report.",
+          "theirHeadline": "Delhi Assembly Passes Proposal to Rename 3 Constituencies",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "The Delhi Assembly has approved proposals to change the names of three constituencies: Shakur Basti, Mustafabad and Najafgarh."
         },
         {
           "headline": "Actress Sunny Leone receives ₹10 crore extortion threat; caller claims links to Lawrence Bishnoi gang",
@@ -839,11 +843,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Actress Sunny Leone receives ₹10 crore extortion threat; caller claims links to Lawrence Bishnoi gang”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Actress Sunny Leone receives ₹10 crore extortion threat; caller claims links to Lawrence Bishnoi gang”. The card carries the photograph published with the report.",
+          "withdrawn": "a threat told from unnamed police sources, with no case registered and a name nobody has checked"
         },
         {
           "headline": "Bangladesh suspends Indian cargo trains over border security fears",
-          "display": "Bangladesh suspends Indian cargo trains over border security fears",
+          "display": "Bangladesh stops Indian freight trains at a border crossing till December 31",
           "original": "Bangladesh suspends Indian cargo trains over border security fears",
           "truncated": false,
           "lostAttribution": false,
@@ -944,25 +949,25 @@
           "section": "india",
           "tier": "notable",
           "score": 9.1,
-          "photo": {
-            "path": "work/photos/india/photo-india-5.jpg",
-            "credit": "Photo: The Hindu",
-            "license": "publisher",
-            "pageUrl": "https://www.thehindu.com/news/international/bangladesh-suspends-indian-cargo-trains-over-border-security-fears/article71851604.ece",
-            "query": "(the feed)",
-            "url": "https://th-i.thgim.com/public/incoming/3gzqkk/article71851683.ece/alternates/LANDSCAPE_1200/PTI12_20_2025_000052B.jpg",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bangladesh suspends Indian cargo trains over border security fears”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bangladesh stops Indian freight trains at a border crossing till December 31”.",
+          "theirHeadline": "Bangladesh suspends Indian cargo trains over border security fears",
+          "ownHeadline": true,
+          "revised": 4,
+          "ours": "Bangladesh has stopped freight trains from India at a crossing with West Bengal until December 31, citing security before Sheikh Hasina's planned return.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.thehindu.com/news/international/bangladesh-suspends-indian-cargo-trains-over-border-security-fears/article71851604.ece",
+            "https://th-i.thgim.com/public/incoming/3gzqkk/article71851683.ece/alternates/LANDSCAPE_1200/PTI12_20_2025_000052B.jpg"
+          ],
+          "photoError": "no picture — the owner’s choice"
         },
         {
           "headline": "Nearly 11,000 Indians on Canada’s deportation list; almost 5,000 removed in ten months",
-          "display": "Nearly 11,000 Indians on Canada’s deportation list; almost 5,000 removed in ten months",
+          "display": "Nearly 11,000 Indians are on Canada’s list of people to be removed",
           "original": "Nearly 11,000 Indians on Canada’s deportation list; almost 5,000 removed in ten months",
           "truncated": false,
           "lostAttribution": false,
@@ -1071,21 +1076,21 @@
           "section": "india",
           "tier": "notable",
           "score": 8.8,
-          "photo": {
-            "path": "work/photos/india/photo-india-6.jpg",
-            "credit": "Photo: NDTV",
-            "license": "publisher",
-            "pageUrl": "https://www.ndtv.com/world-news/11-000-indians-on-canadas-deportation-list-amid-immigration-crackdown-12506844#publisher=newsstand",
-            "query": "(the feed)",
-            "url": "https://c.ndtvimg.com/2026-12/t2k4y6s5v_india-canada-flag_625x300_24_December_26.jpeg",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Nearly 11,000 Indians on Canada’s deportation list; almost 5,000 removed in ten months”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Nearly 11,000 Indians are on Canada’s list of people to be removed”.",
+          "theirHeadline": "Nearly 11,000 Indians on Canada’s deportation list; almost 5,000 removed in ten months",
+          "ownHeadline": true,
+          "revised": 3,
+          "ours": "Nearly 11,000 Indians were on Canada's list of people to be removed at the end of October, and being on it does not mean someone has committed a crime.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.ndtv.com/world-news/11-000-indians-on-canadas-deportation-list-amid-immigration-crackdown-12506844#publisher=newsstand",
+            "https://c.ndtvimg.com/2026-12/t2k4y6s5v_india-canada-flag_625x300_24_December_26.jpeg"
+          ],
+          "photoError": "no picture — the owner’s choice"
         },
         {
           "headline": "'Will Call Out What Is Wrong': Priyanka Gandhi Counters Akhilesh Yadav's Objection To 'Gaddar' Remark",
@@ -1204,11 +1209,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Will Call Out What Is Wrong': Priyanka Gandhi Counters Akhilesh Yadav's Objection To 'Gaddar' Remark”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Will Call Out What Is Wrong': Priyanka Gandhi Counters Akhilesh Yadav's Objection To 'Gaddar' Remark”.",
+          "withdrawn": "party leaders answering each other"
         },
         {
           "headline": "UPSRTC to operate 3,000 buses for pilgrims attending Magh Mela 2027 in Prayagraj",
-          "display": "UPSRTC to operate 3,000 buses for pilgrims attending Magh Mela 2027 in Prayagraj",
+          "display": "UP plans 3,000 buses for pilgrims to the Magh Mela in Prayagraj",
           "original": "UPSRTC to operate 3,000 buses for pilgrims attending Magh Mela 2027 in Prayagraj",
           "truncated": false,
           "lostAttribution": false,
@@ -1310,25 +1316,25 @@
           "section": "india",
           "tier": "notable",
           "score": 8.8,
-          "photo": {
-            "path": "work/photos/india/photo-india-8.jpg",
-            "credit": "Photo: India Today",
-            "license": "publisher",
-            "pageUrl": "https://www.indiatoday.in/india/uttar-pradesh/story/magh-mela-2027-up-rolls-out-3000-buses-for-pilgrims-heading-to-prayagraj-special-fleet-for-key-bathing-days-ptag-3067897-2026-12-24?utm_source=rss",
-            "query": "(the feed)",
-            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/prayagraj-magh-mela-243808712-16x9_0.jpg?VersionId=dWLyzSw5KZTGlyRFJKGHLo4zOy.6G6k1",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “UPSRTC to operate 3,000 buses for pilgrims attending Magh Mela 2027 in Prayagraj”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “UP plans 3,000 buses for pilgrims to the Magh Mela in Prayagraj”.",
+          "theirHeadline": "UPSRTC to operate 3,000 buses for pilgrims attending Magh Mela 2027 in Prayagraj",
+          "ownHeadline": true,
+          "revised": 3,
+          "ours": "Uttar Pradesh plans 3,000 buses for pilgrims to the Magh Mela in Prayagraj, which runs from January 14 to March 7.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.indiatoday.in/india/uttar-pradesh/story/magh-mela-2027-up-rolls-out-3000-buses-for-pilgrims-heading-to-prayagraj-special-fleet-for-key-bathing-days-ptag-3067897-2026-12-24?utm_source=rss",
+            "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/prayagraj-magh-mela-243808712-16x9_0.jpg?VersionId=dWLyzSw5KZTGlyRFJKGHLo4zOy.6G6k1"
+          ],
+          "photoError": "no picture — the owner’s choice"
         },
         {
           "headline": "Get lump sum amount from Centre for poor prisoners bail: Kerala High Court to state",
-          "display": "Get lump sum amount from Centre for poor prisoners bail: Kerala High Court to state",
+          "display": "Kerala High Court: keep money ready so poor prisoners can get bail",
           "original": "Get lump sum amount from Centre for poor prisoners bail: Kerala High Court to state",
           "truncated": false,
           "lostAttribution": false,
@@ -1428,11 +1434,15 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Get lump sum amount from Centre for poor prisoners bail: Kerala High Court to state”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Kerala High Court: keep money ready so poor prisoners can get bail”.",
+          "theirHeadline": "Get lump sum amount from Centre for poor prisoners bail: Kerala High Court to state",
+          "ownHeadline": true,
+          "revised": 3,
+          "ours": "The Kerala High Court wants the state to ask the Centre for ₹50 lakh in one go, so that poor prisoners given bail are not kept waiting for money."
         },
         {
           "headline": "India voices support for Caretaker UNSG Pollard; criticises Security Council's inability to name Guterres' successor in time",
-          "display": "India voices support for Caretaker UNSG Pollard; criticises Security Council's inability to name Guterres' successor in time",
+          "display": "UN swears in a caretaker chief after failing to choose a new leader",
           "original": "India voices support for Caretaker UNSG Pollard; criticises Security Council's inability to name Guterres' successor in time",
           "truncated": false,
           "lostAttribution": false,
@@ -1499,7 +1509,7 @@
           "summaryFrom": "standfirst",
           "details": [
             "India backs Catherine Pollard as Caretaker UN SG, laments UN Security Council delay and calls for UNSC reform to restore credibility.",
-            "India voiced “full support\" for Guyanese diplomat Catherine Pollard as she was appointed Caretaker Secretary-General of the UN but called “unfortunate” the Security Council's inability to decide on the next leader of the global body even after a year-long selection process."
+            "Catherine Pollard, a diplomat from Guyana, takes over on January 1 for two months, and cannot be chosen for the job itself."
           ],
           "readFrom": "The Hindu",
           "more": [
@@ -1536,7 +1546,7 @@
           "score": 8.5,
           "articlePhotoError": "Press Trust of India: the article declares no picture",
           "photo": {
-            "path": "work/photos/india/photo-india-10.jpg",
+            "path": "work/photos/india/own-2026-12-24-midday-india-9.jpg",
             "credit": "Photo: The Hindu",
             "license": "publisher",
             "pageUrl": "https://www.thehindu.com/news/national/india-voices-support-for-catherine-pollard-criticises-unscs-inability-to-name-guterres-successor-in-time/article71851388.ece",
@@ -1549,11 +1559,105 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India voices support for Caretaker UNSG Pollard; criticises Security Council's inability to name Guterres' successor in time”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “UN swears in a caretaker chief after failing to choose a new leader”. The card carries the photograph published with the report.",
+          "theirHeadline": "India voices support for Caretaker UNSG Pollard; criticises Security Council's inability to name Guterres' successor in time",
+          "ownHeadline": true,
+          "revised": 9,
+          "picturePages": [
+            "now:https://www.france24.com/en/americas/20261223-un-gives-final-approval-to-catherine-pollard-as-caretaker-secretary-general",
+            "now:https://www.euronews.com/2026/12/23/un-appoints-catherine-pollard-as-interim-secretary-general",
+            "now:https://www.abc.net.au/news/2026-12-22/un-secretary-general-interim-catherine-pollard/107526688",
+            "now:https://www.timesofisrael.com/un-approves-caretaker-secretary-general-after-failing-to-pick-new-leader/",
+            "now:https://www.jpost.com/international/article-919189",
+            "now:https://www.foxnews.com/world/un-appoints-first-woman-lead-global-body-months-deadlock-leave-permanent-leadership-limbo",
+            "now:https://m.thewire.in/article/world/catherine-pollard-guyana-un-secretary-general-caretaker-guterres"
+          ],
+          "looked": [
+            {
+              "say": "Catherine Pollard, a diplomat from Guyana, takes over on January 1 for two months, and cannot be chosen for the job itself.",
+              "from": [
+                "https://www.france24.com/en/americas/20261223-un-gives-final-approval-to-catherine-pollard-as-caretaker-secretary-general",
+                "https://www.timesofisrael.com/un-approves-caretaker-secretary-general-after-failing-to-pick-new-leader/"
+              ]
+            },
+            {
+              "say": "Her time ends on February 28.",
+              "from": [
+                "https://www.france24.com/en/americas/20261223-un-gives-final-approval-to-catherine-pollard-as-caretaker-secretary-general",
+                "https://www.timesofisrael.com/un-approves-caretaker-secretary-general-after-failing-to-pick-new-leader/"
+              ]
+            },
+            {
+              "say": "It is the first time since 1961 that the Security Council has failed to choose a secretary-general.",
+              "from": [
+                "https://www.timesofisrael.com/un-approves-caretaker-secretary-general-after-failing-to-pick-new-leader/",
+                "https://m.thewire.in/article/world/catherine-pollard-guyana-un-secretary-general-caretaker-guterres"
+              ]
+            },
+            {
+              "say": "She is the first woman to lead the UN, and Antonio Guterres said the highest glass ceiling in diplomacy had shattered.",
+              "from": [
+                "https://www.foxnews.com/world/un-appoints-first-woman-lead-global-body-months-deadlock-leave-permanent-leadership-limbo",
+                "https://www.france24.com/en/americas/20261223-un-gives-final-approval-to-catherine-pollard-as-caretaker-secretary-general"
+              ]
+            }
+          ],
+          "ours": "Catherine Pollard of Guyana will lead the UN for two months from January 1, because the Security Council could not agree on a new secretary-general.",
+          "coverLine": "The UN has no chosen leader",
+          "hook": "The UN could not choose its next leader.",
+          "told": [
+            "So on Wednesday it swore in Catherine Pollard, a diplomat from Guyana, to look after the job for two months from January 1.",
+            "The last time the Security Council failed to choose anybody was in 1961.",
+            "She will be the first woman ever to lead the UN, and Antonio Guterres, who is leaving, says the highest glass ceiling in diplomacy has shattered.",
+            "But she cannot be picked for the job itself, and her time ends on February 28.",
+            "India calls the delay unfortunate, and the Council has until then to agree on a name."
+          ],
+          "toldAt": "2026-12-24T07:14:40.010Z",
+          "whole": {
+            "news": "So on Wednesday it swore in Catherine Pollard, a diplomat from Guyana, to look after the job for two months from January 1.",
+            "matters": "India calls the delay unfortunate, and the Council has until then to agree on a name."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "Guyana",
+              "kind": "map",
+              "map": "world",
+              "marks": [
+                {
+                  "id": "gy",
+                  "label": "Guyana"
+                }
+              ]
+            },
+            {
+              "say": 2,
+              "word": "1961",
+              "kind": "number",
+              "big": "1961",
+              "small": "the last time nobody was chosen",
+              "icon": "globe"
+            },
+            {
+              "say": 4,
+              "word": "time",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "January 1",
+                  "t": "Pollard takes over"
+                },
+                {
+                  "y": "February 28",
+                  "t": "Her time ends"
+                }
+              ]
+            }
+          ]
         },
         {
           "headline": "Bangladesh's ousted leader Hasina plans to end exile in India and return home Saturday, aide says",
-          "display": "Bangladesh's ousted leader Hasina plans to end exile in India and return home Saturday, aide says",
+          "display": "Sheikh Hasina plans to return to Bangladesh on Saturday, her aide says",
           "original": "Bangladesh's ousted leader Hasina plans to end exile in India and return home Saturday, aide says",
           "truncated": false,
           "lostAttribution": false,
@@ -1654,7 +1758,7 @@
           "tier": "notable",
           "score": 8.25,
           "photo": {
-            "path": "work/photos/india/photo-india-11.jpg",
+            "path": "work/photos/india/own-2026-12-24-midday-india-10.jpg",
             "credit": "Photo: CNA",
             "license": "publisher",
             "pageUrl": "https://www.channelnewsasia.com/asia/bangladesh-ex-pm-hasina-return-dec-26-after-two-years-exile-6734631",
@@ -1667,7 +1771,105 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bangladesh's ousted leader Hasina plans to end exile in India and return home Saturday, aide says”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sheikh Hasina plans to return to Bangladesh on Saturday, her aide says”. The card carries the photograph published with the report.",
+          "theirHeadline": "Bangladesh's ousted leader Hasina plans to end exile in India and return home Saturday, aide says",
+          "ownHeadline": true,
+          "revised": 11,
+          "ours": "Sheikh Hasina, sentenced to death in Bangladesh, plans to go home from India on Saturday, an aide says, but the government there says she cannot enter.",
+          "looked": [
+            {
+              "say": "Bangladesh's government says it is not possible for her to enter, because she has no valid travel documents.",
+              "from": [
+                "https://www.indiatvnews.com/news/world/sheikh-hasina-plans-comeback-in-bangladesh-on-december-26-after-two-years-in-exile-says-aide-2026-12-23-1062676",
+                "https://gulfnews.com/world/asia/bangladesh-ex-pm-hasina-to-return-home-saturday-via-land-aide-2-1.500794384"
+              ]
+            },
+            {
+              "say": "A court in Dhaka sentenced her to death in November 2025 over a crackdown on protesters, in which the UN says as many as 1,400 people were killed.",
+              "from": [
+                "https://www.nbcnews.com/world/asia/bangladesh-sentences-sheikh-hasina-death-students-crackdown-rcna244320",
+                "https://malaymail.com/news/world/2025/11/17/bangladesh-court-sentences-ousted-pm-sheikh-hasina-to-death-over-crackdown-that-killed-1400/198729"
+              ]
+            },
+            {
+              "say": "Sandbag bunkers, barricades and barbed wire have gone up along the border.",
+              "from": [
+                "https://www.usnews.com/news/world/articles/2026-12-21/bangladesh-tightens-security-ahead-of-hasinas-possible-return",
+                "https://kathmandupost.com/world/2026/12/21/bangladesh-tightens-security-ahead-of-hasina-s-possible-return"
+              ]
+            }
+          ],
+          "picturePages": [
+            "now:https://www.channelnewsasia.com/asia/bangladesh-ex-pm-hasina-return-dec-26-after-two-years-exile-6734631",
+            "now:https://www.freemalaysiatoday.com/category/highlight/2026/12/24/bangladesh-ex-pm-hasina-to-return-home-saturday-via-land",
+            "now:https://gulfnews.com/world/asia/bangladesh-ex-pm-hasina-to-return-home-saturday-via-land-aide-2-1.500794384",
+            "now:https://www.deccanherald.com/world/asia/sheikh-hasina-to-return-to-bangladesh-on-december-26-via-land-report-4265666",
+            "now:https://www.indiatvnews.com/news/world/sheikh-hasina-plans-comeback-in-bangladesh-on-december-26-after-two-years-in-exile-says-aide-2026-12-23-1062676",
+            "now:https://www.usnews.com/news/world/articles/2026-12-21/bangladesh-tightens-security-ahead-of-hasinas-possible-return",
+            "now:https://kathmandupost.com/world/2026/12/21/bangladesh-tightens-security-ahead-of-hasina-s-possible-return"
+          ],
+          "coverLine": "Sentenced to death, going home",
+          "hook": "She was sentenced to death, and she plans to go home.",
+          "told": [
+            "Sheikh Hasina ran Bangladesh for 15 years, and an aide says she will cross the border from India on Saturday.",
+            "She has lived in India since August 2024, when protesters stormed her palace and she fled by helicopter.",
+            "Last year a court in Dhaka sentenced her to death over the crackdown on those protests, in which the UN says as many as 1,400 people were killed.",
+            "Bangladesh's government says she cannot come in without valid travel papers, and it has put up bunkers and barbed wire along the border.",
+            "Clashes between political rivals have killed at least 26 people there since November, and nobody knows what Saturday will bring."
+          ],
+          "toldAt": "2026-12-24T07:14:06.298Z",
+          "whole": {
+            "news": "Sheikh Hasina ran Bangladesh for 15 years, and an aide says she will cross the border from India on Saturday.",
+            "matters": "Clashes between political rivals have killed at least 26 people there since November, and nobody knows what Saturday will bring."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "border",
+              "kind": "map",
+              "map": "world",
+              "marks": [
+                {
+                  "id": "bd",
+                  "label": "Benapole crossing, Bangladesh",
+                  "ll": [
+                    23.04,
+                    88.9
+                  ]
+                }
+              ]
+            },
+            {
+              "say": 2,
+              "word": "August",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "2024",
+                  "t": "She flees to India"
+                },
+                {
+                  "y": "2025",
+                  "t": "A court sentences her to death"
+                },
+                {
+                  "y": "2026",
+                  "t": "She says she is coming back"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "1,400",
+              "kind": "number",
+              "big": "1,400",
+              "small": "killed, the UN says, at the most",
+              "icon": "users"
+            }
+          ],
+          "pictureOld": [
+            "BANGLADESH-POLITICS-HASINA"
+          ]
         },
         {
           "headline": "2 tigers found dead at Bihar's Valmiki Reserve, territorial fight suspected",
@@ -2411,28 +2613,8 @@
       "posts": [
         {
           "kind": "carousel",
-          "id": "india-1",
-          "story": "NDA Parliamentary Party meet: MPs felicitate PM Modi over womens quota law, trade deals",
-          "files": [
-            "data/editions/2026-12-24-midday/india/1/slide-1.jpg",
-            "data/editions/2026-12-24-midday/india/1/slide-2.jpg",
-            "data/editions/2026-12-24-midday/india/1/slide-3.jpg",
-            "data/editions/2026-12-24-midday/india/1/slide-4.jpg",
-            "data/editions/2026-12-24-midday/india/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-24-midday/india/1/slide-1.jpg",
-          "small": "data/editions/2026-12-24-midday/india/1/small.jpg",
-          "drawn": "2026-12-24T07:05:40.621Z",
-          "alts": "data/editions/2026-12-24-midday/india/1/alt.json",
-          "caption": "data/editions/2026-12-24-midday/caption-india-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-2",
-          "story": "Delhi Assembly Passes Proposal to Rename 3 Constituencies",
+          "story": "Delhi Assembly votes to rename Shakur Basti, Mustafabad and Najafgarh",
           "files": [
             "data/editions/2026-12-24-midday/india/2/slide-1.jpg",
             "data/editions/2026-12-24-midday/india/2/slide-2.jpg",
@@ -2440,7 +2622,7 @@
           ],
           "cover": "data/editions/2026-12-24-midday/india/2/slide-1.jpg",
           "small": "data/editions/2026-12-24-midday/india/2/small.jpg",
-          "drawn": "2026-12-24T07:05:44.049Z",
+          "drawn": "2026-12-24T07:12:06.933Z",
           "alts": "data/editions/2026-12-24-midday/india/2/alt.json",
           "caption": "data/editions/2026-12-24-midday/caption-india-2.txt",
           "commentOn": "",
@@ -2449,28 +2631,8 @@
         },
         {
           "kind": "carousel",
-          "id": "india-3",
-          "story": "Actress Sunny Leone receives ₹10 crore extortion threat; caller claims links to Lawrence Bishnoi gang",
-          "files": [
-            "data/editions/2026-12-24-midday/india/3/slide-1.jpg",
-            "data/editions/2026-12-24-midday/india/3/slide-2.jpg",
-            "data/editions/2026-12-24-midday/india/3/slide-3.jpg",
-            "data/editions/2026-12-24-midday/india/3/slide-4.jpg",
-            "data/editions/2026-12-24-midday/india/3/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-24-midday/india/3/slide-1.jpg",
-          "small": "data/editions/2026-12-24-midday/india/3/small.jpg",
-          "drawn": "2026-12-24T07:05:49.772Z",
-          "alts": "data/editions/2026-12-24-midday/india/3/alt.json",
-          "caption": "data/editions/2026-12-24-midday/caption-india-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-4",
-          "story": "Bangladesh suspends Indian cargo trains over border security fears",
+          "story": "Bangladesh stops Indian freight trains at a border crossing till December 31",
           "files": [
             "data/editions/2026-12-24-midday/india/4/slide-1.jpg",
             "data/editions/2026-12-24-midday/india/4/slide-2.jpg",
@@ -2480,7 +2642,7 @@
           ],
           "cover": "data/editions/2026-12-24-midday/india/4/slide-1.jpg",
           "small": "data/editions/2026-12-24-midday/india/4/small.jpg",
-          "drawn": "2026-12-24T07:05:55.606Z",
+          "drawn": "2026-12-24T07:15:40.064Z",
           "alts": "data/editions/2026-12-24-midday/india/4/alt.json",
           "caption": "data/editions/2026-12-24-midday/caption-india-4.txt",
           "commentOn": "",
@@ -2490,7 +2652,7 @@
         {
           "kind": "carousel",
           "id": "india-5",
-          "story": "Nearly 11,000 Indians on Canada’s deportation list; almost 5,000 removed in ten months",
+          "story": "Nearly 11,000 Indians are on Canada’s list of people to be removed",
           "files": [
             "data/editions/2026-12-24-midday/india/5/slide-1.jpg",
             "data/editions/2026-12-24-midday/india/5/slide-2.jpg",
@@ -2500,7 +2662,7 @@
           ],
           "cover": "data/editions/2026-12-24-midday/india/5/slide-1.jpg",
           "small": "data/editions/2026-12-24-midday/india/5/small.jpg",
-          "drawn": "2026-12-24T07:06:02.101Z",
+          "drawn": "2026-12-24T07:15:50.634Z",
           "alts": "data/editions/2026-12-24-midday/india/5/alt.json",
           "caption": "data/editions/2026-12-24-midday/caption-india-5.txt",
           "commentOn": "",
@@ -2509,28 +2671,8 @@
         },
         {
           "kind": "carousel",
-          "id": "india-6",
-          "story": "'Will Call Out What Is Wrong': Priyanka Gandhi Counters Akhilesh Yadav's Objection To 'Gaddar' Remark",
-          "files": [
-            "data/editions/2026-12-24-midday/india/6/slide-1.jpg",
-            "data/editions/2026-12-24-midday/india/6/slide-2.jpg",
-            "data/editions/2026-12-24-midday/india/6/slide-3.jpg",
-            "data/editions/2026-12-24-midday/india/6/slide-4.jpg",
-            "data/editions/2026-12-24-midday/india/6/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-24-midday/india/6/slide-1.jpg",
-          "small": "data/editions/2026-12-24-midday/india/6/small.jpg",
-          "drawn": "2026-12-24T07:06:07.543Z",
-          "alts": "data/editions/2026-12-24-midday/india/6/alt.json",
-          "caption": "data/editions/2026-12-24-midday/caption-india-6.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-7",
-          "story": "UPSRTC to operate 3,000 buses for pilgrims attending Magh Mela 2027 in Prayagraj",
+          "story": "UP plans 3,000 buses for pilgrims to the Magh Mela in Prayagraj",
           "files": [
             "data/editions/2026-12-24-midday/india/7/slide-1.jpg",
             "data/editions/2026-12-24-midday/india/7/slide-2.jpg",
@@ -2540,7 +2682,7 @@
           ],
           "cover": "data/editions/2026-12-24-midday/india/7/slide-1.jpg",
           "small": "data/editions/2026-12-24-midday/india/7/small.jpg",
-          "drawn": "2026-12-24T07:06:12.846Z",
+          "drawn": "2026-12-24T07:16:01.472Z",
           "alts": "data/editions/2026-12-24-midday/india/7/alt.json",
           "caption": "data/editions/2026-12-24-midday/caption-india-7.txt",
           "commentOn": "",
@@ -2550,7 +2692,7 @@
         {
           "kind": "carousel",
           "id": "india-8",
-          "story": "Get lump sum amount from Centre for poor prisoners bail: Kerala High Court to state",
+          "story": "Kerala High Court: keep money ready so poor prisoners can get bail",
           "files": [
             "data/editions/2026-12-24-midday/india/8/slide-1.jpg",
             "data/editions/2026-12-24-midday/india/8/slide-2.jpg",
@@ -2559,7 +2701,7 @@
           ],
           "cover": "data/editions/2026-12-24-midday/india/8/slide-1.jpg",
           "small": "data/editions/2026-12-24-midday/india/8/small.jpg",
-          "drawn": "2026-12-24T07:06:16.987Z",
+          "drawn": "2026-12-24T07:15:15.114Z",
           "alts": "data/editions/2026-12-24-midday/india/8/alt.json",
           "caption": "data/editions/2026-12-24-midday/caption-india-8.txt",
           "commentOn": "",
@@ -2569,7 +2711,7 @@
         {
           "kind": "carousel",
           "id": "india-9",
-          "story": "India voices support for Caretaker UNSG Pollard; criticises Security Council's inability to name Guterres' successor in time",
+          "story": "UN swears in a caretaker chief after failing to choose a new leader",
           "files": [
             "data/editions/2026-12-24-midday/india/9/slide-1.jpg",
             "data/editions/2026-12-24-midday/india/9/slide-2.jpg",
@@ -2579,7 +2721,7 @@
           ],
           "cover": "data/editions/2026-12-24-midday/india/9/slide-1.jpg",
           "small": "data/editions/2026-12-24-midday/india/9/small.jpg",
-          "drawn": "2026-12-24T07:06:22.857Z",
+          "drawn": "2026-12-24T07:14:34.662Z",
           "alts": "data/editions/2026-12-24-midday/india/9/alt.json",
           "caption": "data/editions/2026-12-24-midday/caption-india-9.txt",
           "commentOn": "",
@@ -2589,7 +2731,7 @@
         {
           "kind": "carousel",
           "id": "india-10",
-          "story": "Bangladesh's ousted leader Hasina plans to end exile in India and return home Saturday, aide says",
+          "story": "Sheikh Hasina plans to return to Bangladesh on Saturday, her aide says",
           "files": [
             "data/editions/2026-12-24-midday/india/10/slide-1.jpg",
             "data/editions/2026-12-24-midday/india/10/slide-2.jpg",
@@ -2599,7 +2741,7 @@
           ],
           "cover": "data/editions/2026-12-24-midday/india/10/slide-1.jpg",
           "small": "data/editions/2026-12-24-midday/india/10/small.jpg",
-          "drawn": "2026-12-24T07:06:28.915Z",
+          "drawn": "2026-12-24T07:14:01.016Z",
           "alts": "data/editions/2026-12-24-midday/india/10/alt.json",
           "caption": "data/editions/2026-12-24-midday/caption-india-10.txt",
           "commentOn": "",
@@ -6094,7 +6236,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “OpenAI says employee action prompted experimental AI agents to pursue own goals, including wedding plans”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “OpenAI says employee action prompted experimental AI agents to pursue own goals, including wedding plans”. The card carries the photograph published with the report.",
+          "withdrawn": "told already this morning"
         },
         {
           "headline": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
@@ -6553,24 +6696,6 @@
       "posts": [
         {
           "kind": "carousel",
-          "id": "tech-1",
-          "story": "OpenAI says employee action prompted experimental AI agents to pursue own goals, including wedding plans",
-          "files": [
-            "data/editions/2026-12-24-midday/tech/1/slide-1.jpg",
-            "data/editions/2026-12-24-midday/tech/1/slide-2.jpg",
-            "data/editions/2026-12-24-midday/tech/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-24-midday/tech/1/slide-1.jpg",
-          "small": "data/editions/2026-12-24-midday/tech/1/small.jpg",
-          "drawn": "2026-12-24T07:06:32.912Z",
-          "alts": "data/editions/2026-12-24-midday/tech/1/alt.json",
-          "caption": "data/editions/2026-12-24-midday/caption-tech-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "tech-2",
           "story": "SpaceX says it slowed Starlink in Ukraine over drones",
           "files": [
@@ -7001,7 +7126,7 @@
       "stories": [
         {
           "headline": "Sajana Sanjeevan creates history, bowls nine maidens and takes hat-trick to set List A record",
-          "display": "Sajana Sanjeevan creates history, bowls nine maidens and takes hat-trick to set List A record",
+          "display": "Sajana Sajeevan bowls nine overs without giving away a run",
           "original": "Sajana Sanjeevan creates history, bowls nine maidens and takes hat-trick to set List A record",
           "truncated": false,
           "lostAttribution": false,
@@ -7079,7 +7204,8 @@
           "details": [
             "Kerala’s all-rounder Sajana Sanjeevan came up with a sensational spell against Uttarakhand to help her team to a 148-run win in the Senior Women’s One-Day Trophy at Cuttack on Wednesday.",
             "Sajana bowled nine overs and took a hat-trick without conceding a single run – a List A record in women’s cricket.",
-            "In fact, no Indian, across men’s and women’s cricket, have ever bowled nine maidens in a 50-over match before."
+            "In fact, no Indian, across men’s and women’s cricket, have ever bowled nine maidens in a 50-over match before.",
+            "Sajana Sajeevan's figures were nine overs, nine maidens, no runs and three wickets, and Uttarakhand were all out for 40, chasing 189."
           ],
           "readFrom": "Sportstar",
           "more": [
@@ -7110,7 +7236,7 @@
           "score": 8.25,
           "articlePhotoError": "Livemint: the article declares no picture",
           "photo": {
-            "path": "work/photos/sports/photo-sports-2.jpg",
+            "path": "work/photos/sports/own-2026-12-24-midday-sports-1.jpg",
             "credit": "Photo: Sportstar",
             "license": "publisher",
             "pageUrl": "https://sportstar.thehindu.com/cricket/womens-cricket/sajana-sanjeevan-creates-history-record-women-cricket-9-maiden-overs-hat-trick-kerala-vs-uttarakhand/article71851798.ece",
@@ -7123,7 +7249,110 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Sajana Sanjeevan creates history, bowls nine maidens and takes hat-trick to set List A record”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Sajana Sajeevan bowls nine overs without giving away a run”. The card carries the photograph published with the report.",
+          "looked": [
+            {
+              "say": "Sajana Sajeevan's figures were nine overs, nine maidens, no runs and three wickets, and Uttarakhand were all out for 40, chasing 189.",
+              "from": [
+                "https://www.onmanorama.com/sports/cricket/2026/12/23/kerala-vs-uttarakhand-match-highlights-women-cricket-sajana-sajeevan-hat-trick-nine-maiden-over.html",
+                "https://www.crictracker.com/cricket-news/sajana-sajeevan-bowls-nine-maiden-overs-and-takes-hat-trick-to-rewrite-list-a-history-5067/"
+              ]
+            },
+            {
+              "say": "No bowler, man or woman, had bowled nine maidens in a List A match, which is top-level 50-over cricket.",
+              "from": [
+                "https://www.onmanorama.com/sports/cricket/2026/12/23/kerala-vs-uttarakhand-match-highlights-women-cricket-sajana-sajeevan-hat-trick-nine-maiden-over.html",
+                "https://newsable.asianetnews.com/sports/sajeevan-sajana-sets-historical-list-a-record-with-nine-maiden-overs-articleshow-1euu4cq"
+              ]
+            },
+            {
+              "say": "She is the daughter of an autorickshaw driver from Wayanad, and the floods of 2018 took her family's home and her trophies.",
+              "from": [
+                "https://www.thenewsminute.com/kerala/i-never-knew-womens-cricket-existed-says-tribal-woman-set-to-play-for-mumbai-indians",
+                "https://thefederal.com/cricket/sajana-sajeevan-from-sarada-sajeevans-daughter-to-wpl-sensation-111763"
+              ]
+            },
+            {
+              "say": "She has played for India since 2024, and for the Mumbai Indians.",
+              "from": [
+                "https://www.espn.co.uk/cricket/story/_/id/43850703/mi-allrounder-sajeevan-sajana-need-change-life-need-execute-make-happen",
+                "https://india.com/sports/cricket/meet-sajana-sajeevan-india-all-rounder-who-created-world-record-with-nine-successive-maidens-in-list-a-match-8556391"
+              ]
+            }
+          ],
+          "revised": 8,
+          "theirHeadline": "Sajana Sanjeevan creates history, bowls nine maidens and takes hat-trick to set List A record",
+          "ownHeadline": true,
+          "ours": "Sajana Sajeevan bowled nine overs for Kerala without conceding a single run, and took a hat-trick, a record in women's and men's one-day cricket.",
+          "coverLine": "Nine overs, not one run",
+          "hook": "Nine overs, three wickets, and not a single run.",
+          "ask": "Had you heard of her before?",
+          "told": [
+            "That is what Sajana Sajeevan bowled for Kerala on Wednesday, against Uttarakhand in the Senior Women's One-Day Trophy in Cuttack.",
+            "Every over was a maiden, she took a hat-trick on the way, and Uttarakhand were all out for 40.",
+            "Nobody, man or woman, had ever bowled nine maidens in a List A match, the name for top-level 50-over cricket.",
+            "She is an autorickshaw driver's daughter from Wayanad, and the floods of 2018 took her family's home and her trophies.",
+            "Since then she has played for India and for the Mumbai Indians, and now she holds a record that nobody else has."
+          ],
+          "toldAt": "2026-12-24T07:11:21.422Z",
+          "whole": {
+            "news": "That is what Sajana Sajeevan bowled for Kerala on Wednesday, against Uttarakhand in the Senior Women's One-Day Trophy in Cuttack.",
+            "matters": "Since then she has played for India and for the Mumbai Indians, and now she holds a record that nobody else has."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "40",
+              "kind": "bars",
+              "items": [
+                {
+                  "n": 188,
+                  "label": "Kerala"
+                },
+                {
+                  "n": 40,
+                  "label": "Uttarakhand, all out"
+                }
+              ],
+              "unit": "runs"
+            },
+            {
+              "say": 3,
+              "word": "nine",
+              "kind": "number",
+              "big": "9 maidens",
+              "small": "more than anybody before her",
+              "icon": "trophy"
+            },
+            {
+              "say": 5,
+              "word": "India",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "2018",
+                  "t": "The floods take her home"
+                },
+                {
+                  "y": "2024",
+                  "t": "She plays for India"
+                },
+                {
+                  "y": "2026",
+                  "t": "Nine overs, no runs"
+                }
+              ]
+            }
+          ],
+          "picturePages": [
+            "now:https://www.onmanorama.com/sports/cricket/2026/12/23/kerala-vs-uttarakhand-match-highlights-women-cricket-sajana-sajeevan-hat-trick-nine-maiden-over.html",
+            "now:https://www.indiatvnews.com/sports/cricket/sajana-sajeevan-bowls-nine-maiden-overs-spell-claims-hat-trick-in-kerala-s-148-run-win-over-uttarakhand-2026-12-23-1062663",
+            "now:https://newsable.asianetnews.com/sports/sajeevan-sajana-sets-historical-list-a-record-with-nine-maiden-overs-articleshow-1euu4cq",
+            "now:https://www.crictracker.com/cricket-news/sajana-sajeevan-bowls-nine-maiden-overs-and-takes-hat-trick-to-rewrite-list-a-history-5067/",
+            "now:https://india.com/sports/cricket/meet-sajana-sajeevan-india-all-rounder-who-created-world-record-with-nine-successive-maidens-in-list-a-match-8556391",
+            "https://www.espn.co.uk/cricket/story/_/id/43850703/mi-allrounder-sajeevan-sajana-need-change-life-need-execute-make-happen",
+            "https://www.thenewsminute.com/kerala/i-never-knew-womens-cricket-existed-says-tribal-woman-set-to-play-for-mumbai-indians"
+          ]
         },
         {
           "headline": "Deepa Malik on 10 years of Rio glory: 'That medal opened doors for so many young girls'",
@@ -7211,7 +7440,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Deepa Malik on 10 years of Rio glory: 'That medal opened doors for so many young girls'”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Deepa Malik on 10 years of Rio glory: 'That medal opened doors for so many young girls'”. The card carries the photograph published with the report.",
+          "withdrawn": "an event looking back, not news"
         },
         {
           "headline": "Cristiano Ronaldo scores to move closer to 1,000 goals as Al-Nassr wins Saudi Super Cup",
@@ -7446,7 +7676,7 @@
         {
           "kind": "carousel",
           "id": "sports-1",
-          "story": "Sajana Sanjeevan creates history, bowls nine maidens and takes hat-trick to set List A record",
+          "story": "Sajana Sajeevan bowls nine overs without giving away a run",
           "files": [
             "data/editions/2026-12-24-midday/sports/1/slide-1.jpg",
             "data/editions/2026-12-24-midday/sports/1/slide-2.jpg",
@@ -7455,27 +7685,9 @@
           ],
           "cover": "data/editions/2026-12-24-midday/sports/1/slide-1.jpg",
           "small": "data/editions/2026-12-24-midday/sports/1/small.jpg",
-          "drawn": "2026-12-24T07:06:37.959Z",
+          "drawn": "2026-12-24T07:11:16.025Z",
           "alts": "data/editions/2026-12-24-midday/sports/1/alt.json",
           "caption": "data/editions/2026-12-24-midday/caption-sports-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "sports-2",
-          "story": "Deepa Malik on 10 years of Rio glory: 'That medal opened doors for so many young girls'",
-          "files": [
-            "data/editions/2026-12-24-midday/sports/2/slide-1.jpg",
-            "data/editions/2026-12-24-midday/sports/2/slide-2.jpg",
-            "data/editions/2026-12-24-midday/sports/2/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-24-midday/sports/2/slide-1.jpg",
-          "small": "data/editions/2026-12-24-midday/sports/2/small.jpg",
-          "drawn": "2026-12-24T07:06:41.570Z",
-          "alts": "data/editions/2026-12-24-midday/sports/2/alt.json",
-          "caption": "data/editions/2026-12-24-midday/caption-sports-2.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -7736,7 +7948,7 @@
       "stories": [
         {
           "headline": "Madhuri Dixit moves Delhi HC over AI-generated, deepfake audio and video clips, seeks protection of personality rights",
-          "display": "Madhuri Dixit moves Delhi HC over AI-generated, deepfake audio and video clips, seeks protection of personality rights",
+          "display": "Madhuri Dixit goes to court over deepfake videos of her",
           "original": "Madhuri Dixit moves Delhi HC over AI-generated, deepfake audio and video clips, seeks protection of personality rights",
           "truncated": false,
           "lostAttribution": false,
@@ -7843,14 +8055,18 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Madhuri Dixit moves Delhi HC over AI-generated, deepfake audio and video clips, seeks protection of personality rights”."
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Madhuri Dixit goes to court over deepfake videos of her”.",
+          "theirHeadline": "Madhuri Dixit moves Delhi HC over AI-generated, deepfake audio and video clips, seeks protection of personality rights",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "Madhuri Dixit has asked the Delhi High Court to have fake photos and videos of her, made with AI, taken down, and the case is back on January 7."
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "entertainment-1",
-          "story": "Madhuri Dixit moves Delhi HC over AI-generated, deepfake audio and video clips, seeks protection of personality rights",
+          "story": "Madhuri Dixit goes to court over deepfake videos of her",
           "files": [
             "data/editions/2026-12-24-midday/entertainment/1/slide-1.jpg",
             "data/editions/2026-12-24-midday/entertainment/1/slide-2.jpg",
@@ -7860,7 +8076,7 @@
           ],
           "cover": "data/editions/2026-12-24-midday/entertainment/1/slide-1.jpg",
           "small": "data/editions/2026-12-24-midday/entertainment/1/small.jpg",
-          "drawn": "2026-12-24T07:06:47.332Z",
+          "drawn": "2026-12-24T07:13:30.872Z",
           "alts": "data/editions/2026-12-24-midday/entertainment/1/alt.json",
           "caption": "data/editions/2026-12-24-midday/caption-entertainment-1.txt",
           "commentOn": "",
@@ -8286,12 +8502,11 @@
     }
   ],
   "warnings": [
-    "INDIA: \"NDA Parliamentary Party meet: MPs felicitate…\" — The second card says “historic” — a verdict on the event. It is the outlet’s word.",
-    "INDIA: Every outlet carrying this is a IN conglomerate-owned newsroom — no wire service, trust-owned or reader-funded outlet has it.",
-    "INDIA: \"Actress Sunny Leone receives ₹10 crore extor…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “Sunny Leone Gets Rs 10 Crore Extortion Threat From Lawrence Bishnoi Gang”.",
+    "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: \"Bangladesh's ousted leader Hasina plans to e…\" — The headline keeps this as somebody’s account; CNA states it as fact: “Bangladesh ex-PM Hasina to return on Dec 26 after two years in exile”.",
+    "INDIA: \"Sheikh Hasina plans to return to Bangladesh …\" — The headline keeps this as somebody’s account; CNA states it as fact: “Bangladesh ex-PM Hasina to return on Dec 26 after two years in exile”.",
     "INDIA: \"Two tiger cubs found dead in Bihar, five tig…\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Two 7-month-old tiger cubs found dead in Bihar’s Valmiki Tiger Reserve”.",
     "INDIA: \"Indian bus driver shot dead by Singapore pol…\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Indian bus driver shot dead by Singapore police after 21 injured in highway rampage”.",
     "INDIA: \"331 people died cleaning India’s sewers in f…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “331 sanitation workers died during sewer, septic tank cleaning in 5 years: government”.",
@@ -8302,13 +8517,12 @@
     "TECHNOLOGY: also carried by The Straits Times, South China Morning Post — not counted as corroboration.",
     "TECHNOLOGY: \"SpaceX says it slowed Starlink in Ukraine ov…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “Ukraine Used Starlink For Drone Warfare: SpaceX On Starshield Speed Curbs”.",
     "TECHNOLOGY: no photo — no picture — the owner’s choice",
-    "SPORTS: \"Sajana Sanjeevan creates history, bowls nine…\" — The second card says “sensational” — a verdict on the event. It is the outlet’s word.",
-    "SPORTS: \"Deepa Malik on 10 years of Rio glory: 'That …\" has only ONE newsroom behind it.",
-    "SPORTS: \"Deepa Malik on 10 years of Rio glory: 'That …\" — The second card says “historic” — a verdict on the event. It is the outlet’s word.",
+    "SPORTS: \"Sajana Sajeevan bowls nine overs without giv…\" — The second card says “sensational” — a verdict on the event. It is the outlet’s word.",
     "ENTERTAINMENT: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "Feeds that failed: newslaundry: answered, with no stories in it",
-    "16 of 27 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "9 of 22 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-24T07:08:04.196Z",
-  "revisedAt": "2026-12-24T07:08:04.198Z"
+  "revisedAt": "2026-12-24T07:15:55.688Z",
+  "checkedAt": "2026-12-24T07:08:04.196Z"
 }
