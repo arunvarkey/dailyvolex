@@ -10,8 +10,7 @@
  *
  *   node automation/from-video.mjs --file <video> --story <story.json> --shots "0-6,17-21,33-37"
  *
- *   story.json: { headline, ours, details[], more[], hook, told[], news, matters, cover, ask, category, section,
- *                 sources: [{ source, title, link }], facts: [{ say, from[] }], scenes[], pages[] }
+ *   story.json is in the shape lib/handmade.mjs gives.
  *   --shots   the moments to use, in seconds, the opening one first (six seconds; the rest four)
  *   --crop    how the picture is trimmed (ffmpeg crop), for a film with an edge
  *
@@ -24,8 +23,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { TODAY, create, dirFor, idFor, pointTo, saveInPlace, load, validate } from './lib/edition.mjs';
-import { whyNotOurs, whyNotHeadline, whyNotTold, whyNotWhole, whyNotOpening, whyNotCover, whyNotAsk, whyNotLooked } from './lib/ours.mjs';
-import { whyNotScenes } from './lib/scenes.mjs';
+import { storyOf, whyNotComplete, whyNotFit } from './lib/handmade.mjs';
 import { serve, drawPost, renderOptions } from './render.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -36,26 +34,10 @@ async function main() {
   const file = arg('file'), from = arg('story'), shots = String(arg('shots') || '').split(',').filter(Boolean).map(x => x.split('-').map(Number));
   if (!file || !from || !shots.length || shots.some(([a, b]) => !(b > a))) throw new Error('usage: from-video.mjs --file <video> --story <story.json> --shots "0-6,17-21"');
   const s = JSON.parse(readFileSync(from, 'utf8')), now = new Date(), id = idFor({ kind: 'breaking', at: now }), sec = s.section || 'india';
-  const outlets = [...new Set((s.sources || []).map(x => x.source))];
-  if (outlets.length < 2) throw new Error('what a film shows is said by two newsrooms at least, or it is not said');
-  const story = {
-    headline: s.headline, display: s.headline, original: s.sources[0].title, truncated: false, lostAttribution: false, usable: true,
-    category: s.category || 'INDIA', desk: sec, conflicts: [], followsUp: null, source: outlets.join(' · '), sourceNames: outlets, corroboration: outlets.length,
-    link: s.sources[0].link, summary: s.details[0], summaryFrom: 'article', details: s.details, more: s.more?.length ? [s.more] : [], sources: s.sources,
-    titles: s.sources.map(x => x.title), published: s.published || now.toISOString(), section: sec, tier: 'lead', score: 10, addedAt: now.toISOString(), layout: 'breaking',
-    alt: `A news card from @dailyvolex, headed ${s.category || 'INDIA'}. It reads: “${s.headline}”.`,
-    ours: s.ours, ownHeadline: true, coverLine: s.cover, hook: s.hook, told: s.told, whole: { news: s.told[s.news - 1], matters: s.told[s.matters - 1] },
-    looked: (s.facts || []).map(f => ({ say: f.say, from: f.from })), ...(s.ask ? { ask: s.ask } : {}), ...(s.pages?.length ? { picturePages: s.pages } : {}),
-  };
+  // What a film shows is said by two newsrooms at least, or it is not said; and all of it is held to what any story is (lib/handmade.mjs).
   const maps = JSON.parse(readFileSync(join(ROOT, 'automation/explain/maps.json'), 'utf8')), icons = JSON.parse(readFileSync(join(ROOT, 'automation/explain/icons.json'), 'utf8')).icons;
-  const why = [
-    ...(s.facts || []).flatMap(f => whyNotLooked(f.say, f.from).map(w => `the fact “${f.say}”: ${w}`)),
-    ...whyNotHeadline(s.headline, { ...story, headline: story.original, display: story.original }).map(w => `the headline: ${w}`), ...whyNotOurs(s.ours, story).map(w => `our line: ${w}`), ...whyNotTold(s.told, story).map(w => `the telling: ${w}`),
-    ...whyNotWhole(s.news, s.matters, s.told), ...whyNotOpening(s.hook, story).map(w => `the hook: ${w}`), ...whyNotCover(s.cover, story).map(w => `the cover: ${w}`),
-    ...(s.ask ? whyNotAsk(s.ask, story).map(w => `the question: ${w}`) : []), ...(s.scenes?.length ? whyNotScenes(s.scenes, story, { maps, icons }) : []),
-  ];
+  const part = whyNotComplete(s), story = part.length ? null : storyOf(s, now), why = story ? whyNotFit(s, story, { maps, icons }) : part;
   if (why.length) throw new Error(`not fit to tell:\n  ${why.join('\n  ')}`);
-  if (s.scenes?.length) story.scenes = s.scenes;
   if (process.argv.includes('--try')) { console.log(`${s.headline}\n  “${s.hook} ${s.told.join(' ')}”\n  ${[s.hook, ...s.told].join(' ').split(/\s+/).length} words: fit to tell`); return; }
 
   const home = join(dirFor(id), sec, 'film'), crop = arg('crop');

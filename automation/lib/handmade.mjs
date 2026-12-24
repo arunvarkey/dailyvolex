@@ -1,0 +1,60 @@
+/* A story written by hand from newsrooms' reports, for the two tools that take one: automation/from-video.mjs (the
+ * owner's own film) and automation/from-story.mjs (news the lists did not bring). It comes in one shape,
+ *
+ *   { headline, ours, details[], more[], hook, told[], news, matters, cover, ask, category, section, published,
+ *     sources: [{ source, title, link }], facts: [{ say, from[] }], scenes[], pages[] }
+ *
+ * and is held to what a story read from a list is held to (lib/ours.mjs), and to two newsrooms at least. Pure.
+ */
+import { whyNotOurs, whyNotHeadline, whyNotTold, whyNotWhole, whyNotOpening, whyNotCover, whyNotAsk, whyNotLooked } from './ours.mjs';
+import { whyNotScenes } from './scenes.mjs';
+import { reelOut } from './better.mjs';
+import { toldAlready } from './select.mjs';
+
+const host = u => { try { const x = new URL(u); return x.protocol === 'https:' ? x.hostname.replace(/^(?:www|m|amp)\./, '') : ''; } catch { return ''; } };
+export const outletsOf = s => [...new Set((s?.sources || []).map(x => String(x?.source || '').trim()).filter(Boolean))];
+
+/* What has to be there before any of it is read: two newsrooms, each with the page it said it on, and every part of a telling. */
+export function whyNotComplete(s) {
+  const why = [], src = s?.sources || [];
+  if (outletsOf(s).length < 2 || new Set(src.map(x => host(x?.link)).filter(Boolean)).size < 2) why.push('two newsrooms at least, each with its own page (sources: source, title, link)');
+  if (src.some(x => !host(x?.link) || !String(x?.title || '').trim())) why.push('a source without its title or its https:// page');
+  for (const k of ['headline', 'ours', 'hook', 'cover']) if (!String(s?.[k] || '').trim()) why.push(`no ${k}`);
+  if (!(s?.details || []).length) why.push('no details for its cards');
+  if (!(s?.told || []).length || !s.told[s.news - 1] || !s.told[s.matters - 1]) why.push('no telling, or it does not say which sentence is the news and which is why it matters');
+  if (s?.published != null && Number.isNaN(Date.parse(s.published))) why.push('its day (published) cannot be read');
+  return why;
+}
+
+export function storyOf(s, now = new Date()) {
+  const outlets = outletsOf(s), at = now.toISOString(), kicker = s.category || 'INDIA';
+  return {
+    headline: s.headline, display: s.headline, original: s.sources[0].title, truncated: false, lostAttribution: false, usable: true,
+    category: kicker, desk: s.section || 'india', conflicts: [], followsUp: null, source: outlets.join(' · '), sourceNames: outlets, corroboration: outlets.length,
+    link: s.sources[0].link, summary: s.details[0], summaryFrom: 'article', details: s.details, more: s.more?.length ? [s.more] : [], sources: s.sources,
+    titles: s.sources.map(x => x.title), published: s.published || at, section: s.section || 'india', tier: 'lead', score: 10, addedAt: at, layout: 'breaking',
+    alt: `A news card from @dailyvolex, headed ${kicker}. It reads: “${s.headline}”.`,
+    ours: s.ours, ownHeadline: true, coverLine: s.cover, hook: s.hook, told: s.told, whole: { news: s.told[s.news - 1], matters: s.told[s.matters - 1] },
+    toldAt: at, looked: (s.facts || []).map(f => ({ say: f.say, from: f.from })), ...(s.ask ? { ask: s.ask } : {}), ...(s.pages?.length ? { picturePages: s.pages } : {}),
+    ...(s.scenes?.length ? { scenes: s.scenes } : {}), byHand: true,
+  };
+}
+
+export function whyNotFit(s, story, { maps = {}, icons = {} } = {}) {
+  const say = (what, list) => (list || []).map(w => `${what}: ${w}`);
+  return [
+    ...(s.facts || []).flatMap(f => say(`the fact “${f.say}”`, whyNotLooked(f.say, f.from))),
+    ...say('the headline', whyNotHeadline(s.headline, { ...story, headline: story.original, display: story.original })),
+    ...say('our line', whyNotOurs(s.ours, story)), ...say('the telling', whyNotTold(s.told, story)), ...whyNotWhole(s.news, s.matters, s.told),
+    ...say('the hook', whyNotOpening(s.hook, story)), ...say('the cover', whyNotCover(s.cover, story)),
+    ...(s.ask ? say('the question', whyNotAsk(s.ask, story)) : []), ...(s.scenes?.length ? whyNotScenes(s.scenes, story, { maps, icons }) : []),
+  ];
+}
+
+/* Told already: a Reel of it is out ("dont remake old posted reels"), or it is on offer in a list the app shows, whose own story is told instead. */
+export function whyNotNew(story, { posted = [], near = [] } = {}) {
+  const out = reelOut(story, posted, toldAlready), pages = new Set(story.sources.map(x => String(x.link).split(/[?#]/)[0]));
+  const twin = near.find(x => [x.link, ...(x.sources || []).map(y => y.link)].some(u => u && pages.has(String(u).split(/[?#]/)[0]))
+    || [story.headline, story.original].some(h => toldAlready(h, [x.headline, x.original, x.display].filter(Boolean).map(title => ({ title })))));
+  return [...(out ? [`a Reel of it went out already: “${String(out.title).replace(/\s*\(reel\)$/, '')}”`] : []), ...(twin ? [`it is on offer already: “${twin.display || twin.headline}”`] : [])];
+}

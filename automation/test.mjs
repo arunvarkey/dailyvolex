@@ -11679,8 +11679,27 @@ ok('and the word above the headline follows the desk',
   const page = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), src = readFileSync(join(TEST_ROOT, 'automation/from-video.mjs'), 'utf8');
   ok('its film runs at the speed it was cut at, opens however dark the night, and is not marked as somebody else\'s video',
     /S\.clips\[pic\] \|\| \{\}\)\.fps \|\| 30/.test(page) && /S\.clips \|\| \[\]\)\[0\]\?\.own\) return 0/.test(page) && /!S\.clips\[top\.pic\]\.own/.test(page));
+  const hand = readFileSync(join(TEST_ROOT, 'automation/lib/handmade.mjs'), 'utf8'), HM = await import('./lib/handmade.mjs');
   ok('what a film shows is said by two newsrooms or not at all, and held to every rule a story read from a newsroom is',
-    /outlets\.length < 2/.test(src) && ['whyNotHeadline', 'whyNotOurs', 'whyNotTold', 'whyNotWhole', 'whyNotOpening', 'whyNotCover', 'whyNotLooked', 'whyNotScenes'].every(w => src.includes(`...${w}(`) || src.includes(`${w}(f.say`) || src.includes(`${w}(s.scenes`)));
+    /whyNotComplete\(s\)/.test(src) && /whyNotFit\(s, story/.test(src)
+    && ['whyNotHeadline', 'whyNotOurs', 'whyNotTold', 'whyNotWhole', 'whyNotOpening', 'whyNotCover', 'whyNotLooked', 'whyNotAsk', 'whyNotScenes'].every(w => hand.slice(hand.indexOf('export function whyNotFit')).includes(`${w}(`)));
+  /* 2026-12-24: stories written by hand for auto-post (automation/from-story.mjs). */
+  const good = { headline: 'A huge mosaic turns up at Alexander’s school', ours: 'A floor of pebbles has come up in Greece.', hook: 'What was under Alexander’s school?', cover: 'Under Alexander’s school', details: ['It is a floor of pebbles.'],
+    told: ['Diggers found a floor of pebbles.', 'It is the largest of its time.'], news: 1, matters: 2, section: 'science', published: '2026-12-21',
+    sources: [{ source: 'One', title: 'Mosaic found at Alexander’s school in Greece', link: 'https://www.one.example/a?x=1' }, { source: 'Two', title: 'Pebble mosaic uncovered in Mieza', link: 'https://two.example/b' }] };
+  const lacks = x => HM.whyNotComplete({ ...good, ...x }).length > 0;
+  ok('a story written by hand names two newsrooms with a page each, and has every part of a telling', !HM.whyNotComplete(good).length
+    && lacks({ sources: good.sources.slice(0, 1) }) && lacks({ sources: [good.sources[0], { ...good.sources[1], source: 'One' }] }) && lacks({ sources: [good.sources[0], { ...good.sources[1], link: 'https://one.example/c' }] })
+    && lacks({ sources: [good.sources[0], { ...good.sources[1], link: 'http://two.example/b' }] }) && lacks({ hook: '' }) && lacks({ ours: ' ' }) && lacks({ told: [] }) && lacks({ matters: 3 }) && lacks({ published: 'Monday' }) && lacks({ details: [] }));
+  const made = HM.storyOf(good, new Date('2026-12-24T03:00:00Z'));
+  ok('it becomes a story like any other, told, on its own desk, with the day the newsrooms had it', made.hook === good.hook && made.whole.news === good.told[0] && made.desk === 'science' && made.published === '2026-12-21'
+    && made.toldAt === '2026-12-24T03:00:00.000Z' && MO.scriptOf(made) && MO.candidates({ kind: 'daily', sections: [{ id: 'science', stories: [made], posts: [{ kind: 'carousel', id: 'science-1', story: made.headline }] }] }, { told: true, voice: 'v', others: true }).length === 1);
+  ok('one whose Reel is out, or that is on offer already, is not told again', !HM.whyNotNew(made, {}).length
+    && HM.whyNotNew(made, { posted: [{ kind: 'video', title: 'A huge mosaic turns up at Alexander’s school (reel)' }] }).length === 1
+    && HM.whyNotNew(made, { near: [{ headline: 'Something else', link: 'https://www.one.example/a' }] }).length === 1
+    && !HM.whyNotNew(made, { posted: [{ kind: 'video', title: 'Trains stop over fog (reel)' }], near: [{ headline: 'Trains stop over fog', link: 'https://n.example/1' }] }).length);
+  const tool = readFileSync(join(TEST_ROOT, 'automation/from-story.mjs'), 'utf8');
+  ok('all of them go into the list shown, or none, and nothing marks a Reel of theirs as looked at or free to go', tool.indexOf('if (wrong.length) throw') < tool.indexOf('await saveInPlace(') && !/\.checked\b|\.alone\b/.test(tool));
 }
 
 /* 2026-12-23: the round-up had taken stories nobody had read, one under a newsroom's headline in capitals, and a newsroom's sentence under each of ours. */
