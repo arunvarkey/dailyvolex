@@ -11034,6 +11034,7 @@ ok('and the word above the headline follows the desk',
       && NP.isStockish('https://cf-images.assettype.com/deccanherald/2026-11-30/r1z0qs8p/Parliament')
       && !NP.isStockish('https://x.com/uploads/senate-confirms-103-nominees-capitol.jpg')
       && NP.fileByAddress('https://images.cnbctv18.com/uploads/2026/11/us-senate-2026-11-5a66.jpg', '2026-12-19T22:00:00Z')
+      && NP.fileByAddress('https://th-i.thgim.com/public/incoming/3gzqkk/article71851683.ece/alternates/LANDSCAPE_1200/PTI12_20_2025_000052B.jpg', '2026-12-24T06:54:27Z') && !NP.fileByAddress('https://th-i.thgim.com/public/incoming/5hoj38/article71851400.ece/alternates/LANDSCAPE_1200/AP12_24_2026_000001B.jpg', '2026-12-24T03:52:52Z')
       && NP.fileByAddress('https://media.worldsoccertalk.com/wp-content/uploads/sites/6/2026/12/04154146/ronaldo-44.webp', '2026-12-24T03:53:00Z') && !NP.fileByAddress('https://media.x.com/wp-content/uploads/2026/12/23220146/final.webp', '2026-12-24T03:53:00Z') && !NP.fileByAddress('https://media.x.com/wp-content/uploads/2026/12/final.webp', '2026-12-24T03:53:00Z')
       && !NP.fileByAddress('https://images.news18.com/ibnlive/uploads/2026/12/resized-1600.jpg', '2026-12-20T05:00:00Z')
       && !NP.fileByAddress('https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b26.jpg', '2026-12-19T12:00:00Z')

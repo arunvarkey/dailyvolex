@@ -180,6 +180,10 @@ export function fileByAddress(url, published, { days = 7 } = {}) {
     // and the month in letters: rediff's "/2026/apr/" (April's Royals, 2026-12-24), NDTV's "_23_September_26."
     || inLetters(path) || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])\//);
   const at = typeof published === 'number' ? published : Date.parse(published || '');
+  /* Indian agencies name theirs month first, in the name itself: "PTI12_20_2025_000052B", border guards of a year before
+     under trains stopped this week; AP's "AP12_24_2026_000001B" was of the day. It is the picture's own day, so it is asked first. */
+  const own = path.match(/(?:PTI|AP|ANI|AFP|UNI)[ _-]?(0[1-9]|1[0-2])[_-](0[1-9]|[12]\d|3[01])[_-](20\d\d)(?!\d)/i);
+  if (own && at) return at - Date.UTC(+own[3], +own[1] - 1, +own[2], 23, 59) > days * 86_400_000;
   if (!m || !at) return false;
   const day = m[3] ? +m[3] : new Date(Date.UTC(+m[1], +m[2], 0)).getUTCDate();
   return at - Date.UTC(+m[1], +m[2] - 1, day, 23, 59) > days * 86_400_000;
