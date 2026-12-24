@@ -947,6 +947,9 @@ function alike(a, b) {
   return 1 - row[m] / most >= (most < 5 ? 0.66 : 0.5);
 }
 export const RUSHED = 6, HOLE = 0.6;    // syllables a second; seconds
+// How long a word takes by itself: by its length; a name said by its letters, by each of them ("ICICI", a second long, was
+// taken for a wait and the whole Reel said again, eighteen minutes for nothing — 2026-12-24).
+const ownTime = w => { const by = forSpeech(w).replace(/[^\p{L} ]/gu, '').split(' ').filter(Boolean); return by.length > 1 && by.every(x => x.length === 1) ? 0.21 * by.length : 0.05 * w.length; };
 export function earOf({ told = [], signOff = SIGN_OFF, heard = [], seconds = null, parts = null }) {
   const lines = [...told, ...(signOff ? [signOff] : [])], said = lines.flatMap((l, i) => spoken(l).map(w => ({ w, i })));
   const got = (heard || []).flatMap(([w, at]) => spoken(w).map(x => ({ w: x, at })));
@@ -973,7 +976,7 @@ export function earOf({ told = [], signOff = SIGN_OFF, heard = [], seconds = nul
   // A word left on the wrong side of a cut: "sp…" / "y. After prison": a long wait after the first word of a line, with no stop printed there.
   (parts || []).forEach((p, i) => {
     const ws = pieces(told[i] || '').flat(), t = p?.times || [];
-    if (ws.length > 2 && t.length > 1 && !/[,.;:?!\u2013\u2014]$/.test(ws[0]) && !/\d/.test(ws[0] + ws[1]) && t[1] - t[0] - 0.05 * ws[0].length > HOLE - 0.05) bad.push(`a hole after “${ws[0]}”: “${told[i]}”`);
+    if (ws.length > 2 && t.length > 1 && !/[,.;:?!\u2013\u2014]$/.test(ws[0]) && !/\d/.test(ws[0] + ws[1]) && t[1] - t[0] - ownTime(ws[0]) > HOLE - 0.05) bad.push(`a hole after “${ws[0]}”: “${told[i]}”`);
   });
   return { heard: r3(whole), bad };
 }

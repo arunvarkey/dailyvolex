@@ -12067,6 +12067,8 @@ ok('and the word above the headline follows the desk',
 {
   const { forSpeech } = await import('./lib/motion.mjs');
   ok('a bank, a board or an institute known by its letters is said by them; one said as a word still is', forSpeech('ICICI follows HDFC on UPI, and UIDAI and EPFO too') === 'I C I C I follows H D F C on U P I, and U I D A I and E P F O too' && forSpeech('NASA and AIIMS') === 'NASA and AIIMS', forSpeech('ICICI follows HDFC on UPI, and UIDAI and EPFO too'));
+  const { earOf } = await import('./lib/motion.mjs'), holes = (line, times) => earOf({ told: ['One two three.', line, 'Four five six.'], parts: [{}, { seconds: 6, times }, {}] }).bad.filter(x => /a hole after/.test(x)).length;
+  ok('a name said by its letters is not a hole in the voice; a real wait after it is, and after any word', holes('ICICI follows on January 7, for all.', [0, 1.03, 2.06, 2.34, 2.9, 3.4, 3.6]) === 0 && holes('ICICI follows on January 7, for all.', [0, 1.9, 2.4, 2.6, 2.9, 3.4, 3.6]) === 1 && holes('Spy follows on January 7, for all.', [0, 1.03, 2.06, 2.34, 2.9, 3.4, 3.6]) === 1);
 }
 
 /* A news channel's mark at the edge of the picture a Reel opened on, seen in its ninth making (2026-12-24). */
