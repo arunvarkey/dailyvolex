@@ -3586,6 +3586,10 @@ is built, tested when it is, and written up here when it lands.
      they are opened last now, and only while there are fewer than five photographs (`pngsLast`, `lib/newspics.mjs`); and a
      picture black from top to bottom down an eighth of one side is passed over (`nothingToSee`). The moment of a crash, though
      the people in it are blurred, is taken off by whoever looks: no rule can see it.
+137. **A builder for each Reel** (2026-12-24). Two Reels on one builder took 33 minutes, one alone 14. `BUILDERS` is eight.
+     And an old picture is known when its address has the month in letters ("/2026/apr/", "23_September_26") or an agency's
+     stamp in small ones (`fileByAddress`): April's Royals stood in the Reel of their sale. Of 297 pictures kept, it finds four,
+     all of them old.
 
 ## What still grows
 

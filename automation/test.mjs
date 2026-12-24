@@ -11850,6 +11850,12 @@ ok('and the word above the headline follows the desk',
   const NP = await import('./lib/newspics.mjs'), MO = await import('./lib/motion.mjs'), g = u => ({ tries: [u] });
   ok('a PNG is opened after the photographs, and only while they are few', NP.pngsLast([g('https://a.com/El-nino.png'), g('https://a.com/b.jpg'), g('https://a.com/c.png?x=1'), g('https://a.com/png/d.webp')]).map(x => x.tries[0].slice(14)).join() === 'b.jpg,png/d.webp,El-nino.png,c.png?x=1'
     && /isPng\(g\.tries\.at\(-1\)\) && got >= PNG_WHILE/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
+  ok('an old picture is known by its address when the month is in letters, or the agency\'s stamp in small ones', (() => {
+    const old = u => NP.fileByAddress(u, '2026-12-23T23:00:00Z');
+    return old('https://im.rediff.com/1200-630/cricket/2026/apr/30dc-rr-team.jpg') && old('https://c.ndtvimg.com/2026-09/p0t3fj1_scott-bessent_625x300_23_September_26.jpeg')
+      && old('https://media.cnn.com/api/v1/images/stellar/prod/2026-12-08t150725z-2133149924-rc2q3-iran-crisis.jpg') && !old('https://c.ndtvimg.com/2026-12/k4xfmp3fu_smhh_625x300_22_December_26.png')
+      && !old('https://im.rediff.com/1200-630/cricket/2026/dec/23rr.jpg') && !old('https://bl-i.thgim.com/x/2026-12-21T202653Z_233263977_RC2J.JPG') && !old('https://a.com/may/be/fine.jpg');
+  })());
   const W = 160, H = 120, pic = black => Uint8Array.from({ length: W * H }, (_, i) => (black(i % W, Math.floor(i / W)) ? 4 : 60 + ((i * 37) % 150)));
   ok('a picture with black beside it is passed over, and one that is only dark in places is not', /black beside it/.test(MO.nothingToSee(pic(x => x < 40), { width: 1200, height: 675, across: W }) || '') && /black beside it/.test(MO.nothingToSee(pic(x => x > 130), { width: 1200, height: 675, across: W }) || '')
     && MO.nothingToSee(pic(x => x < 10), { width: 1200, height: 675, across: W }) === null && MO.nothingToSee(pic((x, y) => x < 40 && y < 90), { width: 1200, height: 675, across: W }) === null);

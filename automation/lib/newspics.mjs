@@ -150,6 +150,14 @@ export const isStockish = url => STOCKISH.test(String(url || '')) || isGenericNa
    that was not even the Senate's). A month alone is taken at its last day.
    Of the 194 pictures kept, three were so: that chamber, a company's July
    picture, and a November election graphic — all file pictures. */
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const monthNo = w => String(MONTHS.indexOf(w.slice(0, 3).toLowerCase()) + 1).padStart(2, '0');
+function inLetters(path) {
+  const M = '(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*', a = path.match(new RegExp(`/(20\\d\\d)/${M}/(?:(0[1-9]|[12]\\d|3[01])/)?`, 'i'));
+  if (a) return [a[0], a[1], monthNo(a[2]), a[3]];
+  const b = path.match(new RegExp(`[_-](0?[1-9]|[12]\\d|3[01])[_-]${M}[_-](?:20)?(\\d\\d)(?=[._-]|$)`, 'i'));
+  return b ? [b[0], '20' + b[3], monthNo(b[2]), b[1]] : null;
+}
 export function fileByAddress(url, published, { days = 7 } = {}) {
   let path;
   try { path = new URL(String(url)).pathname; } catch { return false; }
@@ -159,8 +167,10 @@ export function fileByAddress(url, published, { days = 7 } = {}) {
     || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[01])\//)
     // and WION's, one word: "/2026/20260409/", a missile of April under Finland's drone (2026-12-23)
     || path.match(/\/(20\d\d)(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\//)
-    // and The Hindu's file name, the moment it was taken: "/2026-06-09T050542Z"
-    || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T\d{4,6}Z?(?:[/._-]|$)/);
+    // and an agency's file name, the moment it was taken: "/2026-06-09T050542Z", "/2026-12-08t150725z-…"
+    || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T\d{4,6}Z?(?:[/._-]|$)/i)
+    // and the month in letters: rediff's "/2026/apr/" (April's Royals, 2026-12-24), NDTV's "_23_September_26."
+    || inLetters(path) || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])\//);
   const at = typeof published === 'number' ? published : Date.parse(published || '');
   if (!m || !at) return false;
   const day = m[3] ? +m[3] : new Date(Date.UTC(+m[1], +m[2], 0)).getUTCDate();
