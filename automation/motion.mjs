@@ -1138,6 +1138,12 @@ export async function followed(m, read = id => load(ROOT, id).catch(() => null))
   if (edition !== m.edition) say(`  ${m.edition} ${m.of}: its story is in ${edition} now, as ${of}`);
   return edition === m.edition ? m : { ...m, edition, of };
 }
+/* A Reel passed while a run planned before was making it over again: the bank alerts' was put back a take worse, and its mark
+   taken off, minutes after it had been sent to the owner (2026-12-24). One looked at stands, unless something in it is wrong. */
+export function passedSince(edition, id, { held = [], posted = [] } = {}) {
+  const on = (edition?.sections || []).flatMap(x => x.posts || []).find(p => p.id === id);
+  return !!on?.checked && !stale(edition, { held, posted, voice: VOICE, sound: SOUND, cut: CUT }).some(x => x.id === id);
+}
 async function attach(now) {
   const kept = await readJson(MADE, { made: [] });
   const made = [];
@@ -1171,6 +1177,7 @@ async function attach(now) {
       : m.motion.narration != null && m.motion.narration !== narrationOf(story).join(' ') ? 'its telling changed while it was made'
       : m.motion.pictures.some(p => passedOver(story, p.url, p.pageUrl)) ? 'a picture in it was passed over meanwhile'
       : posted.some(r => r.edition === m.edition && r.post === id) || held.some(e => e?.edition === m.edition && (e.posts || []).some(p => p.id === id)) ? 'its Reel is held or posted'
+      : passedSince(edition, id, { held, posted }) ? 'the one on offer was looked at and passed meanwhile, and nothing is wrong with it'
       : null;
     if (why) { say(`  ${m.edition} ${m.of}: not put in — ${why}`); continue; }
     const dir = dirname(at.post.files[0]);

@@ -12063,6 +12063,15 @@ ok('and the word above the headline follows the desk',
     && ['told.mjs', 'from-story.mjs'].every(f => /saidShort\(scriptShort\(/.test(readFileSync(join(TEST_ROOT, 'automation', f), 'utf8'))), JSON.stringify([short, fine]));
 }
 
+/* A Reel passed while an older run was making it over again (the bank alerts', 2026-12-24). */
+{
+  const { passedSince } = await import('./motion.mjs'), src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8');
+  const story = { headline: 'A thing happened', ours: 'What it means.', told: ['One.', 'Two.'], hook: 'What happened?' };
+  const list = (checked, more = {}) => ({ id: 'e', sections: [{ id: 'india', stories: [{ ...story, ...more }], posts: [{ id: 'india-1', story: 'A thing happened', files: ['x/1.jpg'] }, { id: 'india-1-moving', kind: 'video', of: 'india-1', checked, story: 'A thing happened', files: ['x/moving.mp4'], motion: { script: 'What it means.', headline: 'A thing happened', pictures: [], heard: 0.99 } }] }] });
+  const { scriptOf } = await import('./lib/motion.mjs'), bare = { headline: 'A thing happened', summary: 'It happened today.' }, good = list('2026-12-24T22:05:00Z'); good.sections[0].stories = [bare]; good.sections[0].posts[1].motion.script = scriptOf(bare);
+  ok('a Reel looked at and passed is not put aside for one an older run made', passedSince(good, 'india-1-moving') === true && passedSince(list(null), 'india-1-moving') === false && passedSince(list('2026-12-24T22:05:00Z', { withdrawn: { why: 'x' } }), 'india-1-moving') === false && passedSince({ sections: [] }, 'india-1-moving') === false && /passedSince\(edition, id, \{ held, posted \}\) \? 'the one on offer was looked at/.test(src));
+}
+
 /* A bank whose name is its letters: five of them, three vowels, said as one odd word (2026-12-24). */
 {
   const { forSpeech } = await import('./lib/motion.mjs');
