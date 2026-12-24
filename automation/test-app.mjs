@@ -476,13 +476,15 @@ try {
      ("make sure every function is working properly") three of 247 would have been refused: "Make a Reel of it" on
      posts approved already. */
   {
-    const { plan } = await import('./lib/plan.mjs'), { asked, whyNot } = await import('./lib/revise.mjs'), { said } = await import('./lib/feedback.mjs');
+    const { plan } = await import('./lib/plan.mjs'), { asked, whyNot } = await import('./lib/revise.mjs'), { said } = await import('./lib/feedback.mjs'), { parseAsk } = await import('./lib/auto.mjs');
     await js(`loadReels()`, true); await js(`loadToday()`, true); await wait(300);
     const links = JSON.parse(await js(`JSON.stringify([...new Set([...document.querySelectorAll('#todayBody a[href*="/issues/new"], #reelsBody a[href*="/issues/new"]')].map(a => a.href))])`));
     const eds = {}, held = JSON.parse(readFileSync(HELD_FILE, 'utf8')).held, posted = JSON.parse(readFileSync(LEDGER_FILE, 'utf8')).posted, bad = [];
     for (const href of links) {
       const q = new URL(href).searchParams, t = q.get('title'), id = (/edition: (\S+)/.exec(q.get('body') || '') || [])[1];
       if (/^\/(no)?comment /.test(t)) continue;
+      // The switch of auto-post is about no post: "turn it off" is on the page only while it is on, as it was from 2026-12-23.
+      if (/^\/auto\b/.test(t)) { const a = parseAsk(t, q.get('body') || ''); if (a.error) bad.push(t + ': ' + a.error); continue; }
       const e = eds[id] ||= JSON.parse(readFileSync(join(ROOT, 'data/editions', id, 'edition.json'), 'utf8'));
       if (t.startsWith('/approve')) { const p = plan(e, t, { fromOffer: false, current: e }), want = t.replace(/^\/approve /, '').replace(/ (now|evening)$/, '');
         if (p.error || p.posts.filter(x => x.kind !== 'reel').map(x => x.id).join(' ') !== want.replace(/ reel$/, '')) bad.push(t + ': ' + (p.error || 'another post')); }

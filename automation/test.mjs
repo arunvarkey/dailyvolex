@@ -10519,6 +10519,7 @@ ok('and the word above the headline follows the desk',
     } else console.log('SKIP  the voice\'s cutting, as numpy is not here');
   }
   /* 2026-12-20: "it still sounds like ai" — and a voice reading "Rs 92.5 cr" as it is printed is one reason. */
+  ok('a clock time with no am or pm is said as people say it (2026-12-24: "five:sixteen")', (await import('./lib/motion.mjs')).numbersSaid('at 5:16 in Kolkata, 5:00 and 9:05, and 1:42.5 for the race').startsWith("at five sixteen in Kolkata, five o'clock and nine oh five, and one:"));
   ok('the voice is given the words as a newsreader says them; the captions keep the printed ones',
     MO.forSpeech('Cybercriminals took Rs 92.5 crore, Rs 3.5 cr from the BCCI.') === 'Cybercriminals took ninety-two point five crore rupees, three point five crore rupees from the B C C I.'
     && MO.forSpeech('The US said the WHO and the UN met in the U.S. on Dec 21-22.') === 'The U S said the W H O and the U N met in the U S on December twenty-first to twenty-second.'

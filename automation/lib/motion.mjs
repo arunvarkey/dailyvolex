@@ -873,6 +873,8 @@ export function numbersSaid(text) {
     // times: "6:28 am", "6.15pm"
     .replace(/\b(\d{1,2})[:.](\d{2})\s*(a\.?m\.?|p\.?m\.?)(?=\W|$)/gi, (_, h, m, ap) =>
       `${numberWords(h)}${+m ? ' ' + (m[0] === '0' ? 'oh ' + ONES[+m[1]] : under100(+m)) : ''} ${/^a/i.test(ap) ? 'a m' : 'p m'}`)
+    // …and without either: "5:16 in Kolkata" was "five:sixteen" (2026-12-24)
+    .replace(/(?<![\d:.])([01]?\d|2[0-3]):([0-5]\d)(?![\d:]|\.\d)/g, (_, h, m) => `${numberWords(+h)} ${m === '00' ? (+h > 12 ? 'hundred' : "o'clock") : m[0] === '0' ? 'oh ' + ONES[+m[1]] : under100(+m)}`)
     .replace(/\b(\d{1,2})\s*(am|pm)\b/gi, (_, h, ap) => `${numberWords(h)} ${ap[0].toLowerCase()} m`)
     // a bowler's figures: "2/53"
     .replace(/\b(\d{1,2})\/(\d{1,3})\b/g, (_, w, r) => `${numberWords(w)} for ${numberWords(r)}`)
