@@ -4970,7 +4970,11 @@
             "dcb264d9a53193ee",
             "9d33c69c625051cf"
           ],
-          "openWith": "580831"
+          "openWith": "580831",
+          "moving": {
+            "at": "2026-12-24T03:13:40.561Z",
+            "made": "tech-1-moving"
+          }
         },
         {
           "headline": "A spacecraft goes up to learn how to store rocket fuel in orbit",
@@ -5145,6 +5149,147 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "tech-1-moving",
+          "of": "tech-1",
+          "story": "SpaceX says it slowed Starlink in Ukraine over drones",
+          "files": [
+            "data/editions/2026-12-24/tech/1/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-24/tech/1/moving-cover.jpg",
+          "poster": "data/editions/2026-12-24/tech/1/moving-cover.jpg",
+          "small": "data/editions/2026-12-24/tech/1/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-24/caption-tech-1-moving.txt",
+          "alts": "",
+          "coverKey": "1|Why Starlink slowed in Ukraine",
+          "drawn": "2026-12-24T03:13:40.561Z",
+          "seconds": 40,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-24T03:13:40.561Z",
+            "script": "SpaceX says it put a speed limit on Starlink in Ukraine in October over drones, and has since lifted it, except where Russia is in control.",
+            "headline": "SpaceX says it slowed Starlink in Ukraine over drones",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 15,
+            "asked": "[\"580831\",null,null]",
+            "better": [
+              "Every picture is seen once before any of them comes back",
+              "The opening picture comes a step closer with every word",
+              "Drawings stand on the story's own photograph, where they stood on blank paper",
+              "The words still to come are lighter, so you can read on with the sound off",
+              "A time of day is said as people say it: five sixteen"
+            ],
+            "measured": {
+              "shot": 4.65,
+              "wpm": 187,
+              "sharp": 1200,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "Why did Starlink slow down in the middle of a war?",
+            "heard": 0.9760869565217392,
+            "look": "top",
+            "mood": "conflict",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.2,
+                1
+              ],
+              [
+                6.1,
+                0
+              ],
+              [
+                7.9,
+                2
+              ],
+              [
+                12.6,
+                3
+              ],
+              [
+                16.1,
+                1
+              ],
+              [
+                20.2,
+                0
+              ],
+              [
+                24,
+                1
+              ],
+              [
+                26.9,
+                0
+              ],
+              [
+                29.3,
+                1
+              ],
+              [
+                31.8,
+                0
+              ],
+              [
+                34.5,
+                1
+              ]
+            ],
+            "narration": "Why did Starlink slow down in the middle of a war? SpaceX, which runs it, now says it put a speed limit on Starlink in Ukraine in October, because it was being used for drones without permission. The limit was 128 kilometres an hour, the most a car may do on Ukraine's roads, so nothing flying faster could stay connected. SpaceX says it has since lifted that limit to protect civilians, but not in the parts of Ukraine that Russia holds. Ukraine says it was never warned, and its officials say that fighting for land Russia has taken is defence too. It shows how far a country at war can depend on one private company.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "October",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "ua",
+                    "label": "Ukraine"
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "128",
+                "kind": "number",
+                "big": "128 km/h",
+                "small": "the limit put on Starlink",
+                "icon": "satellite"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://s.militarnyi.com/okIizSI_4BnRo7pz/i/1200x630/p/2/2b/44271d81d9c55a5db0b2d6a36bff72b2.jpg",
+                "pageUrl": "https://militarnyi.com/en/news/spacex-restricts-starlink-use-in-ukraine-over-unauthorized-deployment-of-terminals-on-drones/",
+                "look": "1fc7c7f262e0c1cd",
+                "middle": "1d871171c0940912"
+              },
+              {
+                "url": "https://img.sbs.co.kr/newimg/news/20261224/202253090_1280.jpg",
+                "pageUrl": "https://news.sbs.co.kr/english/article.do?news_id=N1008907762",
+                "look": "5f5f3e3e1e1e1e0c",
+                "middle": "3fbfff7f7d4f3716"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -6252,7 +6397,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "4 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-24T03:13:31.783Z",
+  "revisedAt": "2026-12-24T03:13:40.561Z",
   "checkedAt": "2026-12-24T02:52:44.626Z",
   "toppedAt": "2026-12-24T02:52:44.626Z"
 }
