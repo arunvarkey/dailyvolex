@@ -15439,7 +15439,22 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-24T17:14:07.793Z",
+            "made": "business-3-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://cdn.prod.website-files.com/695be2519d4f14c945499bf6/6b2d229787ec126ae55aa035_photo-1583131962119-7cc1e9e7c78b.jpeg",
+              "page": "https://www.wocult.com/news/trump-offshoring-memo-india-gcc-jobs"
+            },
+            {
+              "url": "https://akm-img-a-in.tosshub.com/businesstoday/images/story/202605/69fc3ce687af3-india-is-now-home-to-2-117-gccs-employing-236-million-professionals-over-the-last-five-years-alone-071855914-16x9.jpeg",
+              "page": "https://www.businesstoday.in/technology/news/story/the-big-boom-how-indias-gcc-story-hits-2030-target-4-years-early-530265-2026-05-07",
+              "file": true
+            }
+          ]
         }
       ],
       "posts": [
@@ -15479,6 +15494,193 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "business-3-moving",
+          "of": "business-3",
+          "story": "US to study office jobs moved abroad, a worry for India's tech workers",
+          "files": [
+            "data/editions/2026-12-24-evening/business/3/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-24-evening/business/3/moving-cover.jpg",
+          "poster": "data/editions/2026-12-24-evening/business/3/moving-cover.jpg",
+          "small": "data/editions/2026-12-24-evening/business/3/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-24-evening/caption-business-3-moving.txt",
+          "alts": "",
+          "coverKey": "1|A US order and office jobs in India",
+          "drawn": "2026-12-24T17:14:07.793Z",
+          "seconds": 40,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-24T17:14:07.793Z",
+            "script": "The US has ordered a study of the office work American companies have moved abroad, but it bans nothing today.",
+            "headline": "US to study office jobs moved abroad, a worry for India's tech workers",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 17,
+            "asked": "[null,null,null]",
+            "better": [
+              "It moves from the very first moment, where the first second stood almost still",
+              "The opening line has two shots, the second one closer",
+              "Each word of the opening line lands as it is said",
+              "The end runs back into the beginning, so that it plays round again",
+              "Every last page asks people to send it on, which is what brings new people"
+            ],
+            "measured": {
+              "shot": 3.2,
+              "wpm": 176,
+              "sharp": 1050,
+              "asks": 2,
+              "mine": 0.4,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 4.59,
+              "quiet": false
+            },
+            "hook": "Could a US order reach your office job in India?",
+            "heard": 0.9498316498316498,
+            "look": "paper",
+            "mood": "economy",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.5,
+                1
+              ],
+              [
+                6.1,
+                2
+              ],
+              [
+                8.2,
+                2
+              ],
+              [
+                10.1,
+                0
+              ],
+              [
+                13,
+                1
+              ],
+              [
+                15.7,
+                0
+              ],
+              [
+                18.8,
+                1
+              ],
+              [
+                20.8,
+                1
+              ],
+              [
+                22.8,
+                3
+              ],
+              [
+                25.9,
+                4
+              ],
+              [
+                29.1,
+                0
+              ],
+              [
+                31,
+                0
+              ],
+              [
+                32.9,
+                5
+              ],
+              [
+                35.3,
+                5
+              ]
+            ],
+            "narration": "Could a US order reach your office job in India? On Wednesday Donald Trump ordered a study of the accounting, finance and engineering jobs that American companies have moved to other countries. A second one will ask whether firms that work for the US government can be kept from moving jobs abroad. That matters here because foreign companies run more than 2,100 such offices in India, and about 23 lakh people work in them. Nothing is banned today, and American companies can go on running their offices in India. The date to watch is the first week of February, because the study is due within 45 days.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "accounting",
+                "kind": "list",
+                "title": "The jobs it looks at",
+                "items": [
+                  {
+                    "label": "Accounting"
+                  },
+                  {
+                    "label": "Finance"
+                  },
+                  {
+                    "label": "Engineering"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "23",
+                "kind": "number",
+                "big": "23 lakh",
+                "small": "people in India work in them",
+                "icon": "users"
+              },
+              {
+                "say": 4,
+                "word": "Nothing",
+                "kind": "list",
+                "title": "Today",
+                "items": [
+                  {
+                    "label": "Nothing is banned"
+                  },
+                  {
+                    "label": "US firms can keep their offices"
+                  }
+                ]
+              },
+              {
+                "say": 5,
+                "word": "February",
+                "kind": "number",
+                "big": "45 days",
+                "small": "until the study is due",
+                "icon": "calendar"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://cdn.prod.website-files.com/695be2519d4f14c945499bf6/6b2d229787ec126ae55aa035_photo-1583131962119-7cc1e9e7c78b.jpeg",
+                "pageUrl": "https://www.wocult.com/news/trump-offshoring-memo-india-gcc-jobs",
+                "look": "a545654dd9313170",
+                "middle": "4686c6a698f2f1da"
+              },
+              {
+                "url": "https://akm-img-a-in.tosshub.com/businesstoday/images/story/202605/69fc3ce687af3-india-is-now-home-to-2-117-gccs-employing-236-million-professionals-over-the-last-five-years-alone-071855914-16x9.jpeg",
+                "pageUrl": "https://www.businesstoday.in/technology/news/story/the-big-boom-how-indias-gcc-story-hits-2030-target-4-years-early-530265-2026-05-07",
+                "look": "684d4ec295cb83aa",
+                "middle": "dca6a60a5a2c045d",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     }
@@ -15513,6 +15715,6 @@
     "15 of 34 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-24T16:39:29.625Z",
-  "revisedAt": "2026-12-24T16:57:20.504Z",
+  "revisedAt": "2026-12-24T17:14:07.793Z",
   "checkedAt": "2026-12-24T16:39:29.625Z"
 }
