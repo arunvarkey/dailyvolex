@@ -1941,7 +1941,7 @@
           ],
           "openWith": "whitechristmasweatherforecast",
           "moving": {
-            "at": "2026-12-24T03:49:47.315Z",
+            "at": "2026-12-24T04:16:15.562Z",
             "made": "india-10-moving"
           }
         },
@@ -3083,11 +3083,11 @@
           "caption": "data/editions/2026-12-24/caption-india-10-moving.txt",
           "alts": "",
           "coverKey": "1|Heavy snow over Christmas",
-          "drawn": "2026-12-24T03:49:47.315Z",
+          "drawn": "2026-12-24T04:16:15.562Z",
           "seconds": 39,
           "checked": null,
           "motion": {
-            "made": "2026-12-24T03:49:47.315Z",
+            "made": "2026-12-24T04:16:15.562Z",
             "script": "India's weather office expects heavy snow in Himachal Pradesh and Kashmir from December 25, and warns that roads could be slippery or jammed.",
             "headline": "Heavy snow is forecast for Himachal and Kashmir over Christmas",
             "figures": [],
@@ -3108,12 +3108,12 @@
               "wpm": 179,
               "sharp": 1200,
               "asks": 2,
-              "again": 1,
+              "again": 0,
               "blank": 0
             },
             "hook": "Snow is coming for Christmas, and it could be too much.",
             "heard": 0.9478188478188478,
-            "look": "top",
+            "look": "paper",
             "mood": "serious",
             "music": "news bed, standard",
             "shown": [
@@ -3127,11 +3127,11 @@
               ],
               [
                 6.9,
-                0
+                2
               ],
               [
                 9.5,
-                1
+                3
               ],
               [
                 13.1,
@@ -3143,23 +3143,23 @@
               ],
               [
                 18.3,
-                0
-              ],
-              [
-                20.7,
                 2
               ],
               [
-                24.7,
-                1
+                20.7,
+                4
               ],
               [
-                27.6,
+                24.7,
                 0
               ],
               [
-                30.5,
+                27.6,
                 1
+              ],
+              [
+                30.5,
+                2
               ],
               [
                 33.5,
@@ -3168,6 +3168,22 @@
             ],
             "narration": "Snow is coming for Christmas, and it could be too much. India's weather office expects heavy snow in Himachal Pradesh and Kashmir from December 25, at its heaviest on the 26th and 27th. Manali, Kufri, Narkanda and Dalhousie could all turn white, and in Kashmir hotels say bookings for the holidays are already strong. But there is an orange alert for Chamba and Lahaul-Spiti, where the snow could be very heavy, and the roads there may be slippery or jammed. Early this month snow closed highways and left hundreds of tourists stuck, so carry warm clothes and food, and leave a day spare to come home.",
             "scenes": [
+              {
+                "say": 1,
+                "word": "26th",
+                "kind": "list",
+                "title": "When it is due",
+                "items": [
+                  {
+                    "label": "Dec 25: it begins",
+                    "icon": "cloud-rain"
+                  },
+                  {
+                    "label": "Dec 26 and 27: the heaviest",
+                    "icon": "snowflake"
+                  }
+                ]
+              },
               {
                 "say": 3,
                 "word": "orange",
@@ -3190,13 +3206,20 @@
                 "look": "850cbeb666948c30",
                 "middle": "26267763eb968cf8",
                 "file": true
+              },
+              {
+                "url": "https://static.asianetnews.com/images/w-1280,h-720,format-jpg,imgid-01m93b77nb9zh119ajndw7zpq6,imgname-snowfall-in-himachal-61bf899c90274513b6e35f3a03ccf454-1796482506411.png",
+                "pageUrl": "https://newsable.asianetnews.com/gallery/india/himachal-pradesh-snowfall-update-shimla-snowfall-video-viral-over-200-vehicles-rescued-near-atal-tunnel-roads-closed-9x7uw2e",
+                "look": "ccccd6b63ab8f3c3",
+                "middle": "83836363796d6d00",
+                "file": true
               }
             ],
             "ear": {
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         },
         {
@@ -4766,11 +4789,7 @@
           ],
           "openWith": "1798043447",
           "ask": "What would you do with your share?",
-          "revised": 1,
-          "moving": {
-            "at": "2026-12-24T04:06:09.525Z",
-            "made": "world-9-moving"
-          }
+          "revised": 1
         },
         {
           "headline": "5 Missing, Buildings Damaged In China Chemical Plant Explosion",
@@ -6126,185 +6145,6 @@
               "A last page that says what happened"
             ],
             "behind": []
-          }
-        },
-        {
-          "kind": "video",
-          "id": "world-9-moving",
-          "of": "world-9",
-          "story": "One town in Spain wins 808 million euros in the Christmas lottery",
-          "files": [
-            "data/editions/2026-12-24/world/9/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-24/world/9/moving-cover.jpg",
-          "poster": "data/editions/2026-12-24/world/9/moving-cover.jpg",
-          "small": "data/editions/2026-12-24/world/9/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-24/caption-world-9-moving.txt",
-          "alts": "",
-          "coverKey": "1|One town, one winning number",
-          "drawn": "2026-12-24T04:06:09.525Z",
-          "seconds": 42,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-24T04:06:09.525Z",
-            "script": "The top prize in Spain's Christmas lottery has gone almost entirely to one town, Aranda de Duero, worth about 808 million euros in all.",
-            "headline": "One town in Spain wins 808 million euros in the Christmas lottery",
-            "figures": [
-              "808"
-            ],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 15,
-            "asked": "[\"1798043447\",null,null]",
-            "better": [
-              "Every picture is seen once before any of them comes back",
-              "The opening picture comes a step closer with every word",
-              "Drawings stand on the story's own photograph, where they stood on blank paper",
-              "The words still to come are lighter, so you can read on with the sound off",
-              "A time of day is said as people say it: five sixteen"
-            ],
-            "measured": {
-              "shot": 4.88,
-              "wpm": 179,
-              "sharp": 1200,
-              "asks": 2,
-              "again": 0,
-              "blank": 0
-            },
-            "hook": "What would your town do with 808 million euros?",
-            "heard": 0.9774074074074074,
-            "look": "paper",
-            "mood": "serious",
-            "music": "news bed, standard",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                3.7,
-                1
-              ],
-              [
-                6.3,
-                6
-              ],
-              [
-                10,
-                2
-              ],
-              [
-                14.1,
-                3
-              ],
-              [
-                17.1,
-                4
-              ],
-              [
-                21.9,
-                7
-              ],
-              [
-                26.4,
-                5
-              ],
-              [
-                30,
-                0
-              ],
-              [
-                32.7,
-                1
-              ],
-              [
-                35.1,
-                2
-              ],
-              [
-                37.8,
-                3
-              ]
-            ],
-            "narration": "What would your town do with 808 million euros? Aranda de Duero, a town in the north of Spain, has just won that in the country's Christmas lottery, nearly all of it with one number. The number was 11076, and one shop in the town had sold almost every ticket that carried it. A ticket costs 20 euros, and each of these has won 400,000 euros before tax, with more than 1,400 families said to have a share. In Spain people buy a number together, at work or in a family, and the whole country watches the draw every December. That is why a win like this does not change one life, it changes a whole town.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "Spain",
-                "kind": "map",
-                "map": "world",
-                "marks": [
-                  {
-                    "id": "es",
-                    "label": "Aranda de Duero, Spain",
-                    "ll": [
-                      41.67,
-                      -3.69
-                    ]
-                  }
-                ]
-              },
-              {
-                "say": 3,
-                "word": "400,000",
-                "kind": "bars",
-                "items": [
-                  {
-                    "n": 20,
-                    "label": "A ticket costs"
-                  },
-                  {
-                    "n": 400000,
-                    "label": "It won, before tax"
-                  }
-                ],
-                "unit": "euros"
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://unn.ua/img/2026/12/23/1798043447-4364-large.webp",
-                "pageUrl": "https://unn.ua/en/news/one-number-changed-the-life-of-an-entire-city-hundreds-of-spaniards-won-808-million-euros",
-                "look": "a33331355bc35e76",
-                "middle": "e979cb7bb49abaf3"
-              },
-              {
-                "url": "https://s1.ppllstatics.com/burgosconecta/www/multimedia/loteria/2026/12/22/PHOTO-2026-12-22-11-39-12-U201482830473pkB-U40999132900diD-1200x840@Burgosconecta.jpg",
-                "pageUrl": "https://www.burgosconecta.es/loteria/navidad/sorteo-loteria-navidad-directo-20261221074101-di.html",
-                "look": "20276372b4b6b2a2",
-                "middle": "6543eba153332363"
-              },
-              {
-                "url": "https://cdn.eu.getarena.im/cm/6b2a6effb713a038b7fa52ab.jpg?w=1200&q=85",
-                "pageUrl": "https://www.burgosconecta.es/loteria/navidad/sorteo-loteria-navidad-directo-20261221074101-di.html",
-                "look": "d15151fdb4b4dc4c",
-                "middle": "b0b0903626b29c8c"
-              },
-              {
-                "url": "https://cdn.eu.getarena.im/cm/6b2a5e64e874af5501777a4d.jpeg?w=1200&q=85",
-                "pageUrl": "https://www.burgosconecta.es/loteria/navidad/sorteo-loteria-navidad-directo-20261221074101-di.html",
-                "look": "e36262561af8f0d0",
-                "middle": "e2e14bbbd9dcb090"
-              },
-              {
-                "url": "https://cdn.eu.getarena.im/cm/6b2a5b9507cc14cf63cf2a7e.jpeg?w=1200&q=85",
-                "pageUrl": "https://www.burgosconecta.es/loteria/navidad/sorteo-loteria-navidad-directo-20261221074101-di.html",
-                "look": "f353573536266dcd",
-                "middle": "b9b1b3327265444c"
-              },
-              {
-                "url": "https://static.telemadrid.es/clip/5cb63b4e-a37c-4e95-8d78-1092b336b2db_facebook-aspect-ratio_default_0.jpg",
-                "pageUrl": "https://www.telemadrid.es/sorteo-loteria-navidad/gordo-navidad-11076-cae-aranda-duero-cadiz-malaga-plasencia_1_2888087.html",
-                "look": "67072d89cc5c1711",
-                "middle": "d7859d990636b7b2"
-              }
-            ],
-            "ear": {
-              "heard": 1,
-              "bad": []
-            },
-            "tries": 1
           }
         },
         {
@@ -9123,7 +8963,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "6 of 23 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-24T04:13:56.207Z",
+  "revisedAt": "2026-12-24T04:16:15.562Z",
   "checkedAt": "2026-12-24T04:05:03.762Z",
   "toppedAt": "2026-12-24T04:05:03.762Z"
 }
