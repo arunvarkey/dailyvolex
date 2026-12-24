@@ -105,6 +105,8 @@ async function main() {
   const letters = lettersIn([hook, say].filter(Boolean).join(' '));
   if (letters.length) console.log(`${postId}: does it say what these are? ${letters.join(', ')}`);
   if (story.whole && news != null) console.log(`${postId}: the news — “${story.whole.news}”\n${postId}: why it matters — “${story.whole.matters}”`);
+  // Two Reels in one evening ended on the question any story could end on (2026-12-24): one of its own is asked for while it is being told.
+  if (story.told && !story.ask && questionFor(story.display || story.headline, theRest(story))) console.log(`${postId}: 🟠 no question of its own, so it ends on “${questionFor(story.display || story.headline, theRest(story))}”: give it one with --ask "…"`);
   if (say || clear) console.log(clear ? `${postId}: our telling is taken off` : `${postId}: ${story.told.length} sentences, ${story.told.join(' ').split(/\s+/).length} words`);
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch(err => { console.error(`told: ${err.message}`); process.exit(1); });
