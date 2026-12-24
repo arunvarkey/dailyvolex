@@ -59,11 +59,14 @@ export function linesUnder(story) {
 /* A line that is wrong, or one side's, is left off the cards ("at least 19 people", which was Pakistan's count of
    militants given as the dead, 2026-12-23). Named by some of its own words. Pure but for the story. */
 export function leaveOff(story, parts) {
-  const said = l => String(l).toLowerCase(), all = story.details || [];
+  // The later cards too: a chief minister's three lines stood on the third card and could not be taken off (2026-12-24).
+  const said = l => String(l).toLowerCase(), later = (story.more || []).flat(), all = [...new Set([...(story.details || []), ...later])];
   for (const p of parts) if (p.length < 8 || all.filter(l => said(l).includes(said(p))).length !== 1) throw new Error(`“${p}” is not in one line of the cards, and only one`);
-  const kept = all.filter(l => !parts.some(p => said(l).includes(said(p))));
-  if (!kept.length) throw new Error('that would leave no line on the cards: withdraw it instead');
-  story.details = kept; story.summary = kept[0];
+  const stays = l => !parts.some(p => said(l).includes(said(p))), first = (story.details || []).filter(stays);
+  if (!first.length) throw new Error('that would leave no line on the cards: withdraw it instead');
+  const kept = all.filter(stays);
+  story.details = first; story.summary = first[0];
+  if (story.more) { story.more = story.more.map(c => c.filter(stays)).filter(c => c.length); if (!story.more.length) delete story.more; }
   return all.length - kept.length;
 }
 

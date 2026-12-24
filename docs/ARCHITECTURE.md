@@ -3682,6 +3682,12 @@ is built, tested when it is, and written up here when it lands.
      for whose face is in it, but the words' own times are known, so `--review` now names, with 🟠, each photograph that is up
      from a word like "Taliban", "accused" or "gunmen" to the end of its sentence. A drawing goes there instead.
 
+156. **A line could be left off the second card only (2026-12-24).** The Air India post was told from a chief minister's
+     press conference, and his three lines stood on the third card: `headline.mjs --leave` could not reach them.
+     `leaveOff` now looks at every card (`story.more`), several at once (`--leave "words;;words"`), and a card left with no line goes.
+     In the same post two reports counted the flights in ways that do not agree (21 a week to 43; 24 to 168): neither
+     is told, only what is true of both, *more than double*.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

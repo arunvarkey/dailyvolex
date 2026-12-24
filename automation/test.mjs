@@ -11664,6 +11664,10 @@ ok('and the word above the headline follows the desk',
       const { leaveOff } = await import('./headline.mjs'), of = () => ({ details: ['The strikes killed at least 19 people.', 'The strikes were on Wednesday.'] }), no = f => { try { f(); return false; } catch { return true; } };
       const st = of(); leaveOff(st, ['at least 19 people']);
       return st.details.join() === 'The strikes were on Wednesday.' && st.summary === st.details[0] && no(() => leaveOff(of(), ['The strikes'])) && no(() => leaveOff(of(), ['on Thursday'])) && no(() => leaveOff(st, ['on Wednesday'])); })());
+    ok('a line on a later card can be left off as well, and an emptied card goes', (await (async () => {
+      const { leaveOff } = await import('./headline.mjs'), st = { details: ['The airline adds 14 cities.', 'The minister praised it.'], more: [['The minister thanked a company.'], ['London goes to 21 a week.', 'The minister spoke of cargo.']] };
+      const n = leaveOff(st, ['thanked a company', 'spoke of cargo', 'praised it']);
+      return n === 3 && st.details.join() === 'The airline adds 14 cities.' && JSON.stringify(st.more) === '[["London goes to 21 a week."]]' && leaveOff(st, ['London goes to']) === 1 && !('more' in st); })()));
   ok('a Chrome that does not come up is started again, three times, before the run is given up', await (async () => {
     const { launchChrome: go, CHROME_TRIES } = await import('./lib/cdp.mjs');
     let n = 0; const quiet = console.error; console.error = () => {};
