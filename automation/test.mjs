@@ -12006,6 +12006,10 @@ ok('and the word above the headline follows the desk',
     ok('a newsroom that prints its mark over its photographs is used only where the picture has been looked at, and a collage by its maker\'s name not at all', re.test('https://img.onmanorama.com/content/dam/mm/a.jpg') && re.test('https://images.insideflyer.com/img/0c/66/a-1200.webp') && !re.test('https://m.thewire.in/a.jpg') && /g\.had \|\|/.test(mk)
       && (await import('./lib/newspics.mjs')).isStockish('https://cdn.dnaindia.com/sites/default/files/2026/12/22/2763863-fotojet-2026-12-22t151715.210.jpg')
       && (await import('./lib/newspics.mjs')).isStockish('https://www.aljazeera.com/wp-content/uploads/2026/08/Interactive_Nepal_Glacial_collapse_Aug27_2026-01-1787826191.jpg')); }
+  { const st = { headline: 'A', display: 'A', tier: 'lead', photo: {}, ours: 'A.', told: ['B.'], hook: 'C?' }, post = { id: 'india-1', kind: 'carousel', story: 'A' }, reel = { id: 'india-1-moving', kind: 'video', of: 'india-1', motion: { pictures: [] } };
+    const of = (story, posts) => ({ id: 'e', sections: [{ id: 'india', stories: [story], posts }] });
+    ok('a story with no picture fit to show keeps its words, and no Reel of it is tried again', MO.candidates(of(st, [post]), { told: true }).length === 1 && MO.candidates(of({ ...st, noReel: 'none' }, [post]), { told: true }).length === 0
+      && MO.stale(of({ ...st, noReel: 'none' }, [post, reel])).every(x => x.off && !x.again) && MO.stale(of({ ...st, noReel: 'none' }, [post, reel])).length === 1); }
   { const n = MO.numbersOn([[0, 0], [3.2, 7], [6, 2]], 5, 9);
     ok('the review writes on each frame which picture it is, so that the one meant is the one moved', n.length === 3 && /text='picture 0'.*between\(t,0\.00,3\.20\)/.test(n[0]) && /text='drawn'/.test(n[1]) && /text='picture 2'.*between\(t,6\.00,9\.00\)/.test(n[2]) && MO.numbersOn().length === 0); }
   ok('a Reel is made again when only some of its pictures are to be shown, as when one is named (scenes.mjs --only)', MO.askedOf({}) !== MO.askedOf({ onlyPictures: ['a.jpg'] }) && MO.askedOf({ onlyPictures: [] }) === MO.askedOf({}));

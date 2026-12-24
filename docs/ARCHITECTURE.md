@@ -3699,6 +3699,12 @@ is built, tested when it is, and written up here when it lands.
      would have been refused as told already, for good, once a first had gone out. `pageOf` (lib/better.mjs) drops only
      where the reader came from and keeps what names the page; `reelOut`, `whyNotNew` and `sameClip` use it.
 
+159. **Some stories have no picture fit to show, and that is an answer (2026-12-24).** Bihar's order on sirens was made
+     into a Reel three times: pictures a machine had drawn, a shop's horn, a lettered poster, a minister's face. Each
+     round held the builder and put a Reel on the app that had to come off again. `motion.mjs --drop --all "why"`
+     settles it (`story.noReel`): the Reel comes off, the words stay, and nothing tries again. An order, a rule or a
+     court paper seldom has a photograph of its own: ask what there would be to photograph before telling one.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

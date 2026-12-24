@@ -29,6 +29,7 @@
  *        stories taken off or that lost their picture; the ones to make again
  *        are made on the builder after the push
  *   node automation/motion.mjs --drop --edition <id> --post <post> --picture <n>
+ *   node automation/motion.mjs --drop --edition <id> --post <post> --all "why"   no Reel of it, now or later: its words stay
  *        a picture of a Reel that should not be in it: passed over for the
  *        story, and the Reel made again without it
  *   node automation/motion.mjs --review --edition <id> [--reels a,b]   everything about a Reel in one
@@ -1192,6 +1193,13 @@ async function drop() {
   const at = find(edition, arg('post'));
   if (!at) throw new Error(`there is no post ${arg('post')} in ${edition.id}`);
   const reel = (at.section.posts || []).find(p => p.id === movingIdOf(at.post.id));
+  // --all "why": nothing fit to show was found, so its words stay and no Reel is tried again. Bihar's sirens were made three times over, of pictures a machine drew, posters and a minister's face (2026-12-24).
+  if (arg('all')) {
+    const pics = reel?.motion?.pictures || [];
+    at.story.noReel = arg('all'); at.story.photoPassed = [...new Set([...(at.story.photoPassed || []), ...pics.map(x => x.url)])];
+    await saveInPlace(ROOT, edition);
+    say(`${at.post.id}: no Reel, its words stay — ${at.story.noReel} (motion.mjs --again takes the one there is off)`); return;
+  }
   const pic = reel?.motion?.pictures?.[Number(arg('picture'))];
   if (!pic) throw new Error(`${movingIdOf(at.post.id)} has no picture ${arg('picture')}`);
   // A story with no picture of its own: its Reel's first picture is another newsroom's, passed over as any other.
