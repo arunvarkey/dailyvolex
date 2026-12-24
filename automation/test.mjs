@@ -10975,6 +10975,12 @@ ok('and the word above the headline follows the desk',
     return B.mineOf(tl, [2]) === 0.2 && B.mineOf(tl, [1, 2]) === 0.45 && B.mineOf(tl, []) === 0 && B.mineOf({ cuts: [], endAt: 0 }, [1]) === null && B.measure('news', { tl, words: 9, ours: [2] }).mine === 0.2 && !('mine' in B.measure('news', { tl, words: 9 }))
       && B.against(r(0.4), r(0.2)).better.includes('More of it our own work') && B.against(r(0.2), r(0.2)).behind.includes('More of it our own work') && B.against(r(0.36), r(0.4)).best.includes('More of it our own work');
   })());
+  ok('a drawing set to stay is up until its sentence is over, so that nobody\'s picture comes in under another\'s name', (() => {
+    const told = ['He has scored more than anybody else from a country like his this year.', 'The one man ahead of him is Karanbir Singh, who plays for Austria and made a great many more last year.', 'India won the match and the series with it on the night.'];
+    const lay = stay => MO15.voicedTimeline({ hook: 'Only one man has more.', told, ours: 'x', headline: 'x' }, { parts: [{ text: 'Only one man has more.', seconds: 2 }, ...told.map(text => ({ text, seconds: text.split(' ').length / 2.8 }))], close: 1.2, pictures: [{ open: true }, {}, {}, { scene: { say: 2, word: 'one', kind: 'bars', items: [{}, {}, {}], ...(stay ? { stay: true } : {}) } }] });
+    const a = lay(true), b = lay(false), shown = tl => tl.cuts.map((c, i) => [c.pic, c.at, tl.cuts[i + 1]?.at ?? tl.endAt]).filter(x => x[0] === 3), last = tl => Math.max(...shown(tl).map(x => x[2]));
+    return last(a) >= a.voice.partsAt[3] - 0.06 && last(b) < b.voice.partsAt[3] - 0.5 && shown(a).every(x => x[2] - x[1] <= 3.7);
+  })());
   ok('a Reel looked at and passed is not made again for a new form alone', (() => {
     const st = { headline: 'A', display: 'A', ours: 'L.', hook: 'H?', told: ['One.', 'Two.'], photo: { url: 'u' } }, p = { id: 'india-1-moving', of: 'india-1', kind: 'video', story: 'A' };
     const motion = { script: MO.scriptOf(st), headline: 'A', pictures: [], voice: 'v', music: 'news bed, x', form: MO.FORM - 1, narration: MO.narrationOf(st).join(' '), hook: 'H?', heard: 0.99 };

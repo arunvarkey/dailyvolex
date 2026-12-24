@@ -13283,15 +13283,16 @@
           "scenes": [
             {
               "say": 1,
-              "word": "82",
+              "word": "1,326",
               "kind": "number",
-              "big": "82 off 54",
-              "small": "with a back spasm",
-              "icon": "flame"
+              "big": "1,326",
+              "small": "Rizwan's runs in 2021, passed",
+              "icon": "flame",
+              "stay": true
             },
             {
               "say": 3,
-              "word": "Karanbir",
+              "word": "one",
               "kind": "bars",
               "title": "T20I runs in one year",
               "items": [
@@ -13307,7 +13308,8 @@
                   "label": "Rizwan, 2021",
                   "n": 1326
                 }
-              ]
+              ],
+              "stay": true
             },
             {
               "say": 4,
@@ -13362,6 +13364,35 @@
             {
               "url": "https://argusnewdashboard.s3.ap-south-1.amazonaws.com/article/1798127918734_70d90ee5-44bb-48e2-b46f-6981082f39be.webp",
               "page": "https://argusenglish.in/sports/ishan-kishans-record-breaking-82-lifts-india-to-1918-at-barabati-stadium"
+            }
+          ],
+          "photoPassed": [
+            "https://static.india.com/wp-content/uploads/2026/12/Ishan-Kishan-1.jpg",
+            "https://thenewsmill.com/wp-content/uploads/2026/12/ishan-kishan-closes-in-on-rizwans-record-for-most-t20i-runs.jpg.webp"
+          ],
+          "photoPassedLooks": [
+            "8d9e0a6c267b791b",
+            "5d190dac2dedadbc",
+            "64390f29b2b23331",
+            "e4a82d4d31717130"
+          ],
+          "pictureOld": [
+            "imgname-image-f7996de0",
+            "image-1798125889590"
+          ],
+          "openWith": "Ishan-KIshan-record",
+          "pictureAt": [
+            {
+              "match": "A0CF2193-67E4-417D",
+              "say": 1,
+              "word": "Thursday",
+              "again": true
+            },
+            {
+              "match": "1798127918734_70d90ee5",
+              "say": 1,
+              "word": "82",
+              "again": true
             }
           ]
         }

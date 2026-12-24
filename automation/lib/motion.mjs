@@ -507,6 +507,10 @@ export function shotPlan(tl, pictures = 1) {
     if (fixed.includes(c.at)) { push(c.at); continue; }
     const next = fixed.find(f => f > c.at);
     if (next != null && next - c.at < SHOT_LEAST) continue;
+    /* A drawing set to stay (`stay`) is up until its sentence is over, cut on itself where that is long: with it gone after
+       three seconds, Ishan Kishan's face came in as the voice said another batter's name and his runs (2026-12-24). */
+    const on = list[cuts[cuts.length - 1].pic]?.scene, over = on?.stay ? tl.voice?.partsAt?.[on.say + 1] ?? tl.endAt : null;
+    if (over != null && c.at < over - 0.05) continue;
     // A caption a breath early is as good: cuts land on a caption, and they come every second or two.
     const scene = list[cuts[cuts.length - 1].pic]?.scene, hold = scene ? holdOf(scene) : aim, after = (tl.captions || [])[i + 1]?.at ?? tl.endAt;
     if (c.at - last >= hold - 0.25 || (after - last > SHOT_MOST && c.at - last >= (scene ? hold - 0.7 : SHOT_LEAST))) push(c.at);
@@ -522,11 +526,16 @@ export function cutIn(cuts, tl, list = []) {
     const end = cuts[k + 1]?.at ?? tl.endAt, long = end - c.at;
     // (Somebody named, or set on their own words, is held on: their name stands under them.)
     if (!k || long <= SHOT_MOST + 0.2 || long < 2 * LEAST || ((list[c.pic]?.once || list[c.pic]?.whole) && !list[c.pic]?.scene)) return;
-    const middle = c.at + long / 2, near = xs => xs.filter(x => x - c.at >= LEAST && end - x >= LEAST).sort((a, b) => Math.abs(a - middle) - Math.abs(b - middle))[0];
-    // On a caption, as every cut is; where none comes in time, on a word.
-    const at = near((tl.captions || []).map(x => x.at)) ?? near((tl.captions || []).flatMap(x => (x.words || []).map((_, i) => x.at + i * (x.step || 0)))) ?? middle;
-    const scene = !!list[c.pic]?.scene, used = new Set([...cuts, ...out].filter(x => x.pic === c.pic).map(x => x.move));
-    out.push({ at: r3(at), pic: c.pic, move: scene ? 'behind' : AGAIN.find(m => !used.has(m)) || 'closer', ...(scene ? { from: c.at, ground: 1 } : {}) });
+    /* In as many as leave none of them longer than SHOT_MOST: a drawing that stays for a long sentence was cut once, and one
+       half of it waited 4.3 seconds. On a caption, as every cut is, where that does it; or else on a word. */
+    const parts = Math.max(2, Math.ceil(long / (SHOT_MOST + 0.2))), caps = (tl.captions || []).map(x => x.at), words = (tl.captions || []).flatMap(x => (x.words || []).map((_, w) => x.at + w * (x.step || 0))), scene = !!list[c.pic]?.scene;
+    for (let n = 1, from = c.at; n < parts; n++) {
+      const aim = c.at + long * n / parts, left = parts - n, near = xs => xs.filter(x => x - from >= LEAST && end - x >= LEAST * left).sort((a, b) => Math.abs(a - aim) - Math.abs(b - aim))[0];
+      const fits = x => x != null && x - from <= SHOT_MOST + 0.2 && end - x <= (SHOT_MOST + 0.2) * left, cap = near(caps), word = near(words), at = fits(cap) ? cap : fits(word) ? word : cap ?? word ?? aim;
+      const used = new Set([...cuts, ...out].filter(x => x.pic === c.pic).map(x => x.move));
+      out.push({ at: r3(at), pic: c.pic, move: scene ? 'behind' : AGAIN.find(m => !used.has(m)) || 'closer', ...(scene ? { from: c.at, ground: n } : {}) });
+      from = at;
+    }
   });
   return out;
 }

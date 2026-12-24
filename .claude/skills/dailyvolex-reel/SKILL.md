@@ -107,6 +107,8 @@ sentence that begins with a word the last one ended on.
   about nobody known: the papers have logos and stock art, and it is cards, no Reel. A 5 Ws needs a picture of the news
   as well. Two were told, made and thrown away on 2026-12-24 (an AI's virtual wedding; a school bus whose only
   photograph was of hurt children).
+- **Somebody named that no picture is of**: a drawing on that sentence with `"stay": true`, so that nobody else's face is
+  up as their name is said (Kishan's, under Karanbir Singh's, 2026-12-24).
 - **Where and when, always**: `scenes.mjs --where "Kuwait City · Wednesday"`, a place the story names and a day as it is
   said. It stands on the first picture, and a Reel without it is behind the last one posted.
 - **A picture older than the news on a page of the news**: `scenes.mjs --old "part"`. A forecast: `--old all`, always,
