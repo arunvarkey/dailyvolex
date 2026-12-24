@@ -10465,6 +10465,10 @@
             {
               "url": "https://local12.com/resources/media2/16x9/792/1320/5x0/90/ec8f14ac-7ee1-4dfe-9493-c5373d1232a0-Screenshot20261224104852.png",
               "page": "https://local12.com/news/nation-world/rare-hippo-born-days-before-christmas-at-virginia-zoo"
+            },
+            {
+              "url": "https://local12.com/resources/media2/16x9/794/1320/3x0/90/8c4590af-e8cd-4e0d-a329-71353050a85c-Screenshot20261224104831.png",
+              "page": "https://local12.com/news/nation-world/rare-hippo-born-days-before-christmas-at-virginia-zoo"
             }
           ],
           "photoPassed": [
@@ -10473,7 +10477,11 @@
           "photoPassedLooks": [
             "1c9c9bebee78f0a3",
             "ba8bb3efaef35cf8"
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-24T19:42:06.476Z",
+            "made": "world-13-moving"
+          }
         }
       ],
       "posts": [
@@ -12871,6 +12879,216 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-13-moving",
+          "of": "world-13",
+          "story": "A rare baby pygmy hippo is born four days before Christmas",
+          "files": [
+            "data/editions/2026-12-24-evening/world/13/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-24-evening/world/13/moving-cover.jpg",
+          "poster": "data/editions/2026-12-24-evening/world/13/moving-cover.jpg",
+          "small": "data/editions/2026-12-24-evening/world/13/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-24-evening/caption-world-13-moving.txt",
+          "alts": "",
+          "coverKey": "1|Six kilos, and a hippo",
+          "drawn": "2026-12-24T19:42:06.476Z",
+          "seconds": 35,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-24T19:42:06.476Z",
+            "script": "A zoo in the American state of Virginia has a new pygmy hippo, a kind with fewer than 2,500 grown ones left in the wild.",
+            "headline": "A rare baby pygmy hippo is born four days before Christmas",
+            "figures": [
+              "4"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 17,
+            "asked": "[null,null,null,{\"where\":\"Virginia, US · Monday\"}]",
+            "better": [
+              "It moves from the very first moment, where the first second stood almost still",
+              "The opening line has two shots, the second one closer",
+              "Each word of the opening line lands as it is said",
+              "The end runs back into the beginning, so that it plays round again",
+              "Every last page asks people to send it on, which is what brings new people"
+            ],
+            "measured": {
+              "shot": 3.06,
+              "wpm": 205,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.46,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 8.04,
+              "quiet": false
+            },
+            "hook": "This baby weighed 6 kilos, and he is a hippo.",
+            "heard": 0.958845029239766,
+            "look": "paper",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.3,
+                1
+              ],
+              [
+                5.9,
+                2
+              ],
+              [
+                8.3,
+                5
+              ],
+              [
+                10,
+                5
+              ],
+              [
+                12.3,
+                6
+              ],
+              [
+                15.4,
+                3
+              ],
+              [
+                17.9,
+                7
+              ],
+              [
+                20.5,
+                7
+              ],
+              [
+                22.6,
+                8
+              ],
+              [
+                25.6,
+                4
+              ],
+              [
+                28.1,
+                0
+              ],
+              [
+                30.2,
+                0
+              ]
+            ],
+            "narration": "This baby weighed 6 kilos, and he is a hippo. He is a pygmy hippo, born four days before Christmas at a zoo in the American state of Virginia. His mother is Iris and his father is Corwin, and after three daughters he is their first son. There is a reason people are so pleased to see him: fewer than 2,500 grown ones are thought to be left in the wild. All of those live in West Africa, where most of their forest has been cleared for farms. For now he is staying close to his mother, away from the crowds, and he still has no name.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Virginia",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "us",
+                    "label": "Virginia, United States",
+                    "ll": [
+                      37.4,
+                      -77.7
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "three",
+                "kind": "list",
+                "title": "The family",
+                "items": [
+                  {
+                    "label": "Three daughters"
+                  },
+                  {
+                    "label": "And now a son"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "2,500",
+                "kind": "number",
+                "big": "2,500",
+                "small": "fewer than this left in the wild",
+                "icon": "paw-print"
+              },
+              {
+                "say": 4,
+                "word": "West",
+                "kind": "map",
+                "map": "world",
+                "title": "Their home in West Africa",
+                "marks": [
+                  {
+                    "id": "sl",
+                    "label": "Sierra Leone"
+                  },
+                  {
+                    "id": "ci",
+                    "label": "Ivory Coast"
+                  },
+                  {
+                    "id": "lr",
+                    "label": "Liberia"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://ewscripps.brightspotcdn.com/dims4/default/db9a88d/2147483647/strip/true/crop/6048x3175+0+318/resize/1200x630!/quality/90/?url=http%3A%2F%2Fewscripps-brightspot.s3.amazonaws.com%2Fbb%2F88%2F5e83bf4748fca3cc176e358d3554%2Fhippo-calf-5.jpg",
+                "pageUrl": "https://www.wtvr.com/news/local-news/baby-pygmy-hippo-born-dec-24-2026",
+                "look": "1e3d3571d3c37267",
+                "middle": "5b6ffbb21994b1c2"
+              },
+              {
+                "url": "https://local12.com/resources/media2/16x9/798/1320/4x0/90/e99cb614-be79-4a7a-917c-7d6d7b8b1335-Screenshot20261224104837.png",
+                "pageUrl": "https://local12.com/news/nation-world/rare-hippo-born-days-before-christmas-at-virginia-zoo",
+                "look": "3d3471d3c3726767",
+                "middle": "6ffbb29994d3e2e3"
+              },
+              {
+                "url": "https://local12.com/resources/media2/16x9/794/1320/7x0/90/1d164a75-6263-4aec-9033-30549b3de0b6-Screenshot20261224104845.png",
+                "pageUrl": "https://local12.com/news/nation-world/rare-hippo-born-days-before-christmas-at-virginia-zoo",
+                "look": "304c5454b4a6dc78",
+                "middle": "f8863132d2c9ded9"
+              },
+              {
+                "url": "https://local12.com/resources/media2/16x9/792/1320/5x0/90/ec8f14ac-7ee1-4dfe-9493-c5373d1232a0-Screenshot20261224104852.png",
+                "pageUrl": "https://local12.com/news/nation-world/rare-hippo-born-days-before-christmas-at-virginia-zoo",
+                "look": "2e2d46dac0ccaf3f",
+                "middle": "ef86011c2c6e6edb"
+              },
+              {
+                "url": "https://local12.com/resources/media2/16x9/794/1320/3x0/90/8c4590af-e8cd-4e0d-a329-71353050a85c-Screenshot20261224104831.png",
+                "pageUrl": "https://local12.com/news/nation-world/rare-hippo-born-days-before-christmas-at-virginia-zoo",
+                "look": "242c3831acede939",
+                "middle": "62666ce4666e6c68"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -14749,15 +14967,7 @@
           "stat": null,
           "backdrop": "editorial",
           "where": "Vijay Hazare Trophy · Thursday",
-          "moving": {
-            "at": "2026-12-24T19:35:05.952Z",
-            "made": "sports-6-moving"
-          },
           "hadPictures": [
-            {
-              "url": "https://media.telanganatoday.com/wp-content/uploads/2026/12/jaiswal-ton-helps-mumbai-beat-hyderabad-b5c2f75d.jpg",
-              "page": "https://telanganatoday.com/jaiswal-ton-helps-mumbai-beat-hyderabad"
-            },
             {
               "url": "https://revsportz.in/wp-content/uploads/2026/12/jaiswal-e1798110683381.jpeg",
               "page": "https://revsportz.in/hat-trick-of-centuries-for-yashasvi-jaiswal-in-vijay-hazare-trophy/"
@@ -14765,10 +14975,6 @@
             {
               "url": "https://news24online.com/wp-content/uploads/2026/12/samson-2026-12-14T133720.721.jpg",
               "page": "https://news24online.com/sports/cricket/vijay-hazare-trophy-2026-27-yashasvi-jaiswal-smashes-93-after-india-odi-snub-sends-strong-message-to-selectors/963060"
-            },
-            {
-              "url": "https://www.rajasthanroyals.com/static-assets/waf-images/a1/68/48/16-9/xr3elrlPC4.jpg",
-              "page": "https://www.rajasthanroyals.com/latest-news/vijay-hazare-trophy-2026-27-yashasvi-jaiswal-century-mumbai-hyderabad-report"
             },
             {
               "url": "https://cf-img-a-in.tosshub.com/lingo/stak/images/story/202612/6b2cf6ca1393a-yashasvi-jaiswal-244113400-16x9.png",
@@ -15614,223 +15820,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "sports-6-moving",
-          "of": "sports-6",
-          "story": "Jaiswal has 511 runs in five innings, and is not in India’s one-day team",
-          "files": [
-            "data/editions/2026-12-24-evening/sports/6/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-24-evening/sports/6/moving-cover.jpg",
-          "poster": "data/editions/2026-12-24-evening/sports/6/moving-cover.jpg",
-          "small": "data/editions/2026-12-24-evening/sports/6/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-24-evening/caption-sports-6-moving.txt",
-          "alts": "",
-          "coverKey": "1|Three hundreds, never out",
-          "drawn": "2026-12-24T19:35:05.952Z",
-          "seconds": 45,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-24T19:35:05.952Z",
-            "script": "He has 511 runs in five innings for Mumbai, and is not in India's one-day team.",
-            "headline": "Jaiswal hits his third hundred in six days, all of them not out",
-            "figures": [
-              "6"
-            ],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 17,
-            "asked": "[null,null,null,{\"where\":\"Vijay Hazare Trophy · Thursday\"}]",
-            "better": [
-              "It moves from the very first moment, where the first second stood almost still",
-              "The opening line has two shots, the second one closer",
-              "Each word of the opening line lands as it is said",
-              "The end runs back into the beginning, so that it plays round again",
-              "Every last page asks people to send it on, which is what brings new people"
-            ],
-            "measured": {
-              "shot": 3.55,
-              "wpm": 166,
-              "sharp": 1024,
-              "asks": 2,
-              "mine": 0.4,
-              "twoshot": 1,
-              "dated": 1,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 7.36,
-              "quiet": false
-            },
-            "hook": "Three hundreds in six days, and nobody got him out.",
-            "heard": 0.8687655899718986,
-            "look": "frame",
-            "mood": "sport",
-            "music": "news bed, light",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                3.1,
-                1
-              ],
-              [
-                4.9,
-                5
-              ],
-              [
-                7,
-                5
-              ],
-              [
-                9.4,
-                4
-              ],
-              [
-                13,
-                6
-              ],
-              [
-                14.9,
-                6
-              ],
-              [
-                16.7,
-                2
-              ],
-              [
-                19,
-                2
-              ],
-              [
-                21.6,
-                7
-              ],
-              [
-                24.7,
-                3
-              ],
-              [
-                26.5,
-                0
-              ],
-              [
-                29,
-                2
-              ],
-              [
-                30.8,
-                8
-              ],
-              [
-                33.5,
-                8
-              ],
-              [
-                36.3,
-                3
-              ],
-              [
-                38.8,
-                0
-              ]
-            ],
-            "narration": "Three hundreds in six days, and nobody got him out. Yashasvi Jaiswal made 133 not out on Thursday, in 106 balls, as Mumbai beat Hyderabad by seven wickets. Before that came 106 not out against Jharkhand and 166 not out against Saurashtra, all in the Vijay Hazare Trophy, India's one-day cup. That makes 511 runs in five innings, with a 93 and a 13 before the hundreds began. And yet he is not in India's one-day team, where Rohit Sharma and Shubman Gill open, and both of them made hundreds against Sri Lanka this month. The next one-day World Cup is in October, and hundreds like these are how a batter asks to be there.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "133",
-                "kind": "number",
-                "big": "133",
-                "small": "not out, in 106 balls",
-                "icon": "trophy"
-              },
-              {
-                "say": 2,
-                "word": "106",
-                "kind": "list",
-                "title": "Three in a row, all not out",
-                "items": [
-                  {
-                    "label": "106 v Jharkhand"
-                  },
-                  {
-                    "label": "166 v Saurashtra"
-                  },
-                  {
-                    "label": "133 v Hyderabad"
-                  }
-                ]
-              },
-              {
-                "say": 3,
-                "word": "511",
-                "kind": "number",
-                "big": "511",
-                "small": "runs, in five innings",
-                "icon": "trending-up"
-              },
-              {
-                "say": 4,
-                "word": "Rohit",
-                "kind": "list",
-                "title": "India's one-day openers",
-                "items": [
-                  {
-                    "label": "Rohit Sharma"
-                  },
-                  {
-                    "label": "Shubman Gill"
-                  }
-                ],
-                "stay": true
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://media.telanganatoday.com/wp-content/uploads/2026/12/jaiswal-ton-helps-mumbai-beat-hyderabad-b5c2f75d.jpg",
-                "pageUrl": "https://telanganatoday.com/jaiswal-ton-helps-mumbai-beat-hyderabad",
-                "look": "1010101010103030",
-                "middle": "3030103030303030"
-              },
-              {
-                "url": "https://revsportz.in/wp-content/uploads/2026/12/jaiswal-e1798110683381.jpeg",
-                "pageUrl": "https://revsportz.in/hat-trick-of-centuries-for-yashasvi-jaiswal-in-vijay-hazare-trophy/",
-                "look": "a38595b6b7970e1e",
-                "middle": "812937f173b69637"
-              },
-              {
-                "url": "https://news24online.com/wp-content/uploads/2026/12/samson-2026-12-14T133720.721.jpg",
-                "pageUrl": "https://news24online.com/sports/cricket/vijay-hazare-trophy-2026-27-yashasvi-jaiswal-smashes-93-after-india-odi-snub-sends-strong-message-to-selectors/963060",
-                "look": "b537fdad31393933",
-                "middle": "73b797d7da6c6c78"
-              },
-              {
-                "url": "https://www.rajasthanroyals.com/static-assets/waf-images/a1/68/48/16-9/xr3elrlPC4.jpg",
-                "pageUrl": "https://www.rajasthanroyals.com/latest-news/vijay-hazare-trophy-2026-27-yashasvi-jaiswal-century-mumbai-hyderabad-report",
-                "look": "1312969e3a9015c7",
-                "middle": "343437795575354b"
-              },
-              {
-                "url": "https://cf-img-a-in.tosshub.com/lingo/stak/images/story/202612/6b2cf6ca1393a-yashasvi-jaiswal-244113400-16x9.png",
-                "pageUrl": "https://thesportstak.com/cricket/story/yashasvi-jaiswal-completes-hat-trick-of-list-a-centuries-presents-case-for-odi-world-cup-2027-arste-3572499-2026-12-24",
-                "look": "cccc4c8d9d92ba38",
-                "middle": "0f8fcf1b1931707c"
-              }
-            ],
-            "ear": {
-              "heard": 0.981,
-              "bad": [
-                "the opening line is not clear: “Three hundreds in six days, and nobody got him out.”"
-              ]
-            },
-            "tries": 1
-          }
         }
       ]
     },
@@ -18425,6 +18414,6 @@
     "15 of 41 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-24T19:05:52.050Z",
-  "revisedAt": "2026-12-24T19:36:47.145Z",
+  "revisedAt": "2026-12-24T19:42:06.476Z",
   "checkedAt": "2026-12-24T19:05:52.050Z"
 }
