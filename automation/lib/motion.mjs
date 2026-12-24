@@ -736,6 +736,24 @@ export function ruledOf(gray, w = RULED, h = RULED_H) {
   const best = a => { let b = 0; for (let i = Math.floor(a.length * 0.12); i < a.length * 0.88; i++) { const near = d => Math.min(...[5, 6, 7, 8, 9].map(k => a[Math.min(a.length - 1, Math.max(0, i + d * k))])); b = Math.max(b, a[i] - Math.max(near(-1), near(1))); } return +b.toFixed(2); };
   return { down: best(share(w, h, (x, y) => gray[y * w + x])), across: best(share(h, w, (y, x) => gray[y * w + x])) };
 }
+/* A border printed round a photograph, or a line along one side of it: gold, over the head of Jaiswal in the first frame of his
+   Reel (2026-12-24). How much of each side to cut off, as a share of it: the lines from the edge in that are one flat colour,
+   up to a sixth, where what comes next is plainly not. A sky has no such step in it, and a cut there would do no harm. `rgb` is
+   w by h, three to a point. null where there is nothing to cut. Pure. */
+export const BORDER_W = 320, BORDER_H = 240;
+export function borderOf(rgb, w = BORDER_W, h = BORDER_H) {
+  if (!rgb || rgb.length < w * h * 3) return null;
+  const px = (x, y, c) => rgb[(y * w + x) * 3 + c], side = (n, m, at) => {
+    const line = i => Array.from({ length: m }, (_, k) => [0, 1, 2].map(c => at(i, k, c))), far = (p, q) => Math.max(...p.map((v, c) => Math.abs(v - q[c])));
+    const mean = l => [0, 1, 2].map(c => l.reduce((a, p) => a + p[c], 0) / l.length), first = mean(line(0)), share = (l, ok) => l.filter(ok).length / l.length;
+    let i = 0; while (i < n && share(line(i), p => far(p, first) < 20) >= 0.97) i++;
+    if (!i || i > n / 6) return 0;
+    // One line of a small picture is half border and half photograph.
+    return share(line(Math.min(n - 1, i + 1)), p => far(p, first) > 34) >= 0.7 ? +((i + 1) / n).toFixed(4) : 0;
+  };
+  const cut = { top: side(h, w, (i, k, c) => px(k, i, c)), bottom: side(h, w, (i, k, c) => px(k, h - 1 - i, c)), left: side(w, h, (i, k, c) => px(i, k, c)), right: side(w, h, (i, k, c) => px(w - 1 - i, k, c)) };
+  return Object.values(cut).some(Boolean) ? cut : null;
+}
 export const isRuled = r => !!r && (r.down >= 0.7 || r.across >= 0.8);
 /* A picture with nothing to see in it: a night sky and the back of a lorry stood for three seconds of Iran's Reel
    (2026-12-22), a strip 315 high cut from a wide one. Under one part in fifty of it lighter than 110, and dark all

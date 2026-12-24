@@ -12056,6 +12056,15 @@ ok('and the word above the headline follows the desk',
     && ['told.mjs', 'from-story.mjs'].every(f => /saidShort\(scriptShort\(/.test(readFileSync(join(TEST_ROOT, 'automation', f), 'utf8'))), JSON.stringify([short, fine]));
 }
 
+/* A gold line printed over Jaiswal's head, in the first frame of his Reel (2026-12-24). */
+{
+  const MO = await import('./lib/motion.mjs'), w = MO.BORDER_W, h = MO.BORDER_H, of = f => { const a = new Uint8Array(w * h * 3); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) a.set(f(x, y), (y * w + x) * 3); return a; };
+  const photo = (x, y) => [40 + ((x * 7 + y * 13) % 120), 60 + ((x * 3 + y * 5) % 90), 50 + ((x + y * 11) % 100)], line = MO.borderOf(of((x, y) => (y < 7 ? [216, 175, 69] : photo(x, y)))), round = MO.borderOf(of((x, y) => (x < 6 || x > w - 7 || y < 6 || y > h - 7 ? [255, 255, 255] : photo(x, y))));
+  const sky = MO.borderOf(of((x, y) => (y < 120 ? [120 + y / 2, 160 + y / 3, 220] : photo(x, y)))), plain = MO.borderOf(of(photo));
+  ok('a line or a border printed round a photograph is cut off it, and a sky is not', line && line.top > 0.028 && line.top < 0.04 && !line.bottom && round && ['top', 'bottom', 'left', 'right'].every(k => round[k] > 0.015 && round[k] < 0.04) && !sky && !plain && !MO.borderOf(null)
+    && /borderOf\(r\.stdout\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')), JSON.stringify([line, round, sky, plain]));
+}
+
 /* Two good portraits thrown away for pictures that were never to be shown (2026-12-24). */
 {
   const src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'), loop = src.slice(src.indexOf('for (const g of pngsLast(groups))'), src.indexOf("say(`  pictures: ${kept.length} of the news's own`)"));

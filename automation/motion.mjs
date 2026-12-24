@@ -40,7 +40,7 @@
 
 import { spawn, spawnSync } from 'node:child_process';
 import { readFile, writeFile, readdir, rm, mkdir, copyFile, stat } from 'node:fs/promises';
-import { existsSync, readFileSync, appendFileSync } from 'node:fs';
+import { existsSync, readFileSync, appendFileSync, renameSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, basename } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -48,7 +48,7 @@ import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
 import { candidates, stale, bareOf, openingOf, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  distinctPictures, samePhoto, passedOver, hadPictures, underTheBlamed, numbersOn, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, ruledOf, isRuled, RULED, RULED_H, splitOf, isSplit } from './lib/motion.mjs';
+  distinctPictures, samePhoto, passedOver, hadPictures, underTheBlamed, numbersOn, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, ruledOf, isRuled, RULED, RULED_H, borderOf, BORDER_W, BORDER_H, splitOf, isSplit } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
 import { MOST_FILE, titlesFor, wikiQuery, filePictures, galleryQuery, galleryPick } from './lib/filepics.mjs';
@@ -338,7 +338,13 @@ function seamOf(file) {
 
 /* A picture as the page will draw it: a JPEG no wider than 1600. */
 function normalise(from, to) {
-  return ff(['-i', from, '-vf', "scale='min(1600,iw)':-2", '-frames:v', '1', '-q:v', '3', to]).status === 0;
+  if (ff(['-i', from, '-vf', "scale='min(1600,iw)':-2", '-frames:v', '1', '-q:v', '3', to]).status !== 0) return false;
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-i', to, '-vf', `scale=${BORDER_W}:${BORDER_H},format=rgb24`, '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 22 }), b = r.status === 0 ? borderOf(r.stdout) : null;
+  if (b) {
+    const cut = to.replace(/\.jpg$/, '-cut.jpg'), crop = `crop=iw*${(1 - b.left - b.right).toFixed(4)}:ih*${(1 - b.top - b.bottom).toFixed(4)}:iw*${b.left}:ih*${b.top}`;
+    if (ff(['-i', to, '-vf', `${crop},scale=trunc(iw/2)*2:trunc(ih/2)*2`, '-frames:v', '1', '-q:v', '3', cut]).status === 0 && existsSync(cut)) { renameSync(cut, to); say(`  a border printed round a picture cut off: ${Object.entries(b).filter(([, v]) => v).map(([k, v]) => `${k} ${Math.round(v * 100)}%`).join(', ')}`); }
+  }
+  return true;
 }
 
 // One finder for the run: the aggregator is asked a few at a time, and not again once it refuses (lib/roundabout.mjs).
