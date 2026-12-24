@@ -581,7 +581,7 @@
           ],
           "photoError": "no picture — the owner’s choice",
           "moving": {
-            "at": "2026-12-24T15:42:37.514Z",
+            "at": "2026-12-24T16:05:31.021Z",
             "made": "india-1-moving"
           },
           "hadPictures": [
@@ -629,11 +629,11 @@
           "caption": "data/editions/2026-12-24-breaking-1523/caption-india-1-moving.txt",
           "alts": "",
           "coverKey": "1|Two sailors, still missing",
-          "drawn": "2026-12-24T15:42:37.514Z",
+          "drawn": "2026-12-24T16:05:31.021Z",
           "seconds": 40,
           "checked": null,
           "motion": {
-            "made": "2026-12-24T15:42:37.514Z",
+            "made": "2026-12-24T16:05:31.021Z",
             "script": "Eight of the 13 Indian crew are safely ashore, three are being treated, and two have not been found.",
             "headline": "Two Indian sailors missing after an attack on a ship off Oman",
             "figures": [
@@ -642,28 +642,32 @@
             "voice": "presenter-whole-feel",
             "pace": 1,
             "cut": 3,
-            "form": 16,
+            "form": 17,
             "asked": "[null,null,null,{\"where\":\"Shinas, Oman · Thursday\"}]",
             "better": [
-              "No shot waits: none is on for more than three and a half seconds",
-              "Where and when it happened is on the first picture",
-              "“What’s new” and “Why it matters” are marked as they are told",
-              "A dark picture is lifted, so that it can be seen on a phone in daylight",
-              "The last page says how many newsrooms it was checked against"
+              "It moves from the very first moment, where the first second stood almost still",
+              "The opening line has two shots, the second one closer",
+              "Each word of the opening line lands as it is said",
+              "The end runs back into the beginning, so that it plays round again",
+              "Every last page asks people to send it on, which is what brings new people"
             ],
             "measured": {
               "shot": 3.1,
               "wpm": 195,
               "sharp": 800,
               "asks": 2,
+              "mine": 0.42,
+              "twoshot": 1,
               "dated": 1,
               "vouched": 1,
               "again": 0,
-              "blank": 0
+              "blank": 0,
+              "stir": 1.05,
+              "quiet": false
             },
             "hook": "Of 13 Indian sailors on this ship, two are still missing.",
             "heard": 0.9685786435786435,
-            "look": "top",
+            "look": "paper",
             "mood": "conflict",
             "music": "news bed, urgent",
             "shown": [
@@ -697,15 +701,15 @@
               ],
               [
                 18.9,
-                0
+                4
               ],
               [
-                21.7,
-                1
+                21.1,
+                4
               ],
               [
                 23.8,
-                4
+                5
               ],
               [
                 26.9,
@@ -759,6 +763,20 @@
                 ]
               },
               {
+                "say": 3,
+                "word": "different",
+                "kind": "list",
+                "title": "What was hit?",
+                "items": [
+                  {
+                    "label": "India: the tanker"
+                  },
+                  {
+                    "label": "British agency: a tug tied to it"
+                  }
+                ]
+              },
+              {
                 "say": 4,
                 "word": "seven",
                 "kind": "number",
@@ -785,7 +803,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -795,6 +813,6 @@
     "\"Two Indian sailors missing after an attack o…\" — The headline states this as fact; Times of India reports it as somebody’s claim: “2 Indian seafarers missing after tanker hit by projectile off Oman; MEA condemns attack”.",
     "no photo — no picture — the owner’s choice"
   ],
-  "revisedAt": "2026-12-24T15:42:37.514Z",
+  "revisedAt": "2026-12-24T16:05:31.021Z",
   "checkedAt": "2026-12-24T15:23:25.821Z"
 }
