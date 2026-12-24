@@ -123,6 +123,12 @@ push `data/`; the builder makes the Reel. A protest is told from where the
 protesters stand; what they say happened stays "they say", with the police's or
 the government's answer, or that none is reported.
 
+**Too few are free to go by themselves** (`auto.mjs --next`). Look for finds, records, launches, art and wildlife of the
+last two or three days in the newsrooms (WebSearch, extended), and write them in one file for
+`node automation/from-story.mjs --stories <file.json>` (`--try` first; the shape is in `lib/handmade.mjs`). Two newsrooms
+each, with their pages; a figure they differ on is left out; nothing told that is only known and in no report. The Reel
+is made after the push, and looked at and passed like any other.
+
 ## 6. The one check
 
 Once in a session: `automation/ear-setup.sh` (a minute, free). Then:

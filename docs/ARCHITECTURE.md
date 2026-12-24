@@ -3600,6 +3600,14 @@ is built, tested when it is, and written up here when it lands.
      El Niño was to go by itself, and with it two the owner had been sent to tap. Three are kept now, a whole day of
      them (`EARLIER_SHOWN`, lib/edition.mjs). `auto.mjs --next` is read after every new list, not only before an hour.
 
+140. **What the lists do not bring is written by hand** (2026-12-24). Auto-post asks for twelve Reels a day that can go
+     without a tap, and the lists bring three or four: most of the news is deaths, courts and politics, as it is. So
+     finds, records and launches are looked for in the newsrooms themselves and put in with
+     `automation/from-story.mjs`: one shape for a story (`lib/handmade.mjs`, shared with the owner's film), two
+     newsrooms at least, every rule a story from a list is held to, not one whose Reel is out or that is on offer
+     already, all of them or none. A figure two reports give differently is left out of the telling (three coffins in
+     one, two in another: “great stone coffins”), and so is what is only known and not in a report.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
