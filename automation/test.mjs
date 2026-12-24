@@ -12035,6 +12035,9 @@ ok('and the word above the headline follows the desk',
   const W = 160, H = 120, pic = black => Uint8Array.from({ length: W * H }, (_, i) => (black(i % W, Math.floor(i / W)) ? 4 : 60 + ((i * 37) % 150)));
   ok('a picture with black beside it is passed over, and one that is only dark in places is not', /black beside it/.test(MO.nothingToSee(pic(x => x < 40), { width: 1200, height: 675, across: W }) || '') && /black beside it/.test(MO.nothingToSee(pic(x => x > 130), { width: 1200, height: 675, across: W }) || '')
     && MO.nothingToSee(pic(x => x < 10), { width: 1200, height: 675, across: W }) === null && MO.nothingToSee(pic((x, y) => x < 40 && y < 90), { width: 1200, height: 675, across: W }) === null);
+  const cut = who => Uint8Array.from({ length: W * H }, (_, i) => (who(i % W, Math.floor(i / W)) ? 30 + ((i * 37) % 190) : 255));
+  ok('somebody cut out and set on white is passed over; a white sky over a street, or a white wall on one side, is not', /set on white/.test(MO.nothingToSee(cut((x, y) => x > 60 && x < 110 && y > 14), { width: 1200, height: 675, across: W }) || '')
+    && MO.nothingToSee(cut((x, y) => y > 50), { width: 1200, height: 675, across: W }) === null && MO.nothingToSee(cut(x => x > 60), { width: 1200, height: 675, across: W }) === null);
 }
 
 /* Aditya Mittal, named in the first words after the hook, was seen six seconds later (2026-12-24). */

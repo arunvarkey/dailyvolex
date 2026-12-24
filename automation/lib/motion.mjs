@@ -743,6 +743,10 @@ export function nothingToSee(gray, { width = 0, height = 0, across = 0 } = {}) {
   if (across > 8 && n % across === 0) {
     const black = c => { for (let i = c; i < n; i += across) if (gray[i] > 18) return false; return true; }, side = Math.ceil(across / 8);
     if ([0, across - side].some(from => Array.from({ length: side }, (_, k) => from + k).every(black))) return 'black beside it: an upright film in a wide frame';
+    /* Somebody cut out of a studio picture and set on white: it opened Jaiswal's Reel, half of it empty (2026-12-24). White, 250 of
+       255, over seven parts in ten of both sides and the top; of 142 photographs of the news not one is. */
+    const down = n / across, rim = Math.max(2, Math.round(across / 16)), cap = Math.max(1, Math.round(down / 15)), white = (x0, x1, y0, y1) => { let w = 0, all = 0; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { all++; if (gray[y * across + x] >= 250) w++; } return w / all; };
+    if (Math.min(white(0, rim, 0, down), white(across - rim, across, 0, down), white(0, across, 0, cap)) >= 0.7) return 'cut out and set on white';
   }
   let flat = 0; for (let i = 1; i < 257; i++) flat = Math.max(flat, h[i - 1] + h[i] + h[i + 1]);
   return flat / n > 0.86 ? 'a mark on a plain ground, or nothing at all' : null;
