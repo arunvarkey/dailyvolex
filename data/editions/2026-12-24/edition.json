@@ -5374,7 +5374,7 @@
           "backdrop": null,
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “South Korea’s top court tells SK chairman to pay former wife $706 million”. The card carries the photograph published with the report.",
           "ours": "South Korea's top court has ordered SK Group chairman Chey Tae-won to pay his former wife 944 billion won, about 706 million dollars.",
-          "revised": 14,
+          "revised": 16,
           "looked": [
             {
               "say": "The top court told Chey to pay 944 billion won, about 706 million US dollars, and said he keeps his shares in SK Inc.",
@@ -5391,10 +5391,10 @@
               ]
             },
             {
-              "say": "Analysts say Chey may have to sell or pledge shares to find the money, but expect him to keep control of the group.",
+              "say": "Chey has already sold about 1.65 million of his shares in SK Inc. to raise the 944 billion won, and he is still its largest shareholder.",
               "from": [
-                "https://theedgemalaysia.com/node/830920",
-                "https://www.nst.com.my/world/world/2026/12/1605217/south-koreas-top-court-upholds-sk-chairman-cheys-divorce-settlement"
+                "https://news.sbs.co.kr/english/article.do?news_id=N1008833967",
+                "https://en.sedaily.com/finance/2026/10/02/chey-tae-won-sells-23-percent-sk-stake-to-fund-divorce"
               ]
             }
           ],
@@ -5403,20 +5403,23 @@
           "told": [
             "On Thursday the country's top court told Chey Tae-won, who runs the SK Group, to pay his former wife 944 billion won, about 706 million US dollars.",
             "Roh Soh-yeong is the daughter of a former president, and the fight over what they owned began in 2017.",
-            "The ruling gives her one third of it and him two thirds, and he keeps his shares in the company.",
+            "The ruling gives her one third of it and him two thirds, and it is final.",
             "Two years ago another court had told him to pay even more, 1.38 trillion won.",
-            "SK is the second-largest business group in the country, and he may have to sell or pledge some of those shares to find the money."
+            "SK is the second-largest business group in the country, and to raise the money he has already sold about 1.65 million of his shares, though he is still its largest shareholder."
           ],
-          "toldAt": "2026-12-24T04:13:49.440Z",
+          "toldAt": "2026-12-24T04:42:05.972Z",
           "whole": {
             "news": "On Thursday the country's top court told Chey Tae-won, who runs the SK Group, to pay his former wife 944 billion won, about 706 million US dollars.",
-            "matters": "SK is the second-largest business group in the country, and he may have to sell or pledge some of those shares to find the money."
+            "matters": "SK is the second-largest business group in the country, and to raise the money he has already sold about 1.65 million of his shares, though he is still its largest shareholder."
           },
           "picturePages": [
+            "now:https://www.khan.co.kr/en/article/202612241046007/",
+            "now:https://en.sedaily.com/society/2026/12/24/court-ends-chey-roh-divorce-fight-confirms-944-billion-won",
+            "now:https://news.sbs.co.kr/english/article.do?news_id=N1008908415",
             "now:https://www.koreatimes.co.kr/business/companies/20261224/supreme-court-finalizes-chey-tae-wons-706-mil-divorce-settlement",
-            "now:https://theedgemalaysia.com/node/830920",
-            "now:https://www.nst.com.my/world/world/2026/12/1605217/south-koreas-top-court-upholds-sk-chairman-cheys-divorce-settlement",
-            "now:https://www.asiaone.com/asia/south-koreas-top-court-upholds-sk-chairman-cheys-divorce-settlement"
+            "now:https://www.koreajoongangdaily.com/business/sks-chey-must-pay-exwife-roh-944-billion-won-supreme-court-rules-finalizing-divorce-terms/13039104",
+            "now:https://english.kyodonews.net/articles/-/95477",
+            "now:https://theedgemalaysia.com/node/830920"
           ],
           "theirHeadline": "South Korea's 'divorce of the century' closes as court confirms $700m settlement",
           "ownHeadline": true,
@@ -5430,18 +5433,47 @@
               "icon": "banknote"
             },
             {
+              "say": 3,
+              "word": "third",
+              "kind": "list",
+              "items": [
+                {
+                  "label": "One third to Roh Soh-yeong"
+                },
+                {
+                  "label": "Two thirds to Chey Tae-won"
+                }
+              ]
+            },
+            {
               "say": 4,
               "word": "1.38",
               "kind": "number",
               "big": "1.38 trillion won",
               "small": "what a court had ordered in 2024",
               "icon": "gavel"
+            },
+            {
+              "say": 5,
+              "word": "1.65",
+              "kind": "number",
+              "big": "1.65 million shares",
+              "small": "sold to raise the money",
+              "icon": "trending-down"
             }
           ],
           "moving": {
             "at": "2026-12-24T04:40:35.408Z",
             "made": "world-11-moving"
-          }
+          },
+          "pictureWho": [
+            {
+              "match": "13039148",
+              "name": "Roh Soh-yeong",
+              "role": "Chey Tae-won's former wife",
+              "at": 0.77
+            }
+          ]
         }
       ],
       "posts": [
@@ -9658,7 +9690,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "6 of 23 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-24T04:40:35.408Z",
+  "revisedAt": "2026-12-24T04:42:05.972Z",
   "checkedAt": "2026-12-24T04:05:03.762Z",
   "toppedAt": "2026-12-24T04:05:03.762Z"
 }

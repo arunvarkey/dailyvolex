@@ -37,6 +37,8 @@ is right.
   question a stranger would ask on hearing it, written down before the script.
   Why was he in prison? How long? Who let him out? Why did they refuse? Each has
   its answer in the script. Nobody knows: the script says so.
+- Every “may”, “expected to” or “due to” is searched for by itself, with the name and the thing: it may have
+  happened already (shares a man “may have to sell” had been sold seven weeks before, docs/ARCHITECTURE.md 147).
 - What is missing is looked up on two newsrooms' own pages and kept:
   `told.mjs --fact "…" --from "url,url"`.
 - A "first", "only", "never", "last" is searched for outside its own reports.

@@ -3634,6 +3634,11 @@ is built, tested when it is, and written up here when it lands.
      east just after sunset today” would have been as likely to go at nine at night as at five, the newest going first.
      One with such an hour goes before the others, is not chosen for an hour after it, and is asked again the minute
      before it is sent.
+147. **What “may” happen may have happened already** (2026-12-24). The first reports of a ruling said the man it went against
+     “may have to sell or pledge” shares to find the money, and so did our telling; he had sold them seven weeks before, for
+     exactly this. A line about what comes next is written by agencies from their files, and nobody goes back to it. Every
+     “may”, “expected to” and “is due to” in a telling is looked up by itself, with the name and the thing, not with the
+     news: the second search is what found it.
 
 ## What still grows
 
