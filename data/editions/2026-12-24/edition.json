@@ -1986,7 +1986,7 @@
           ],
           "openWith": "whitechristmasweatherforecast",
           "moving": {
-            "at": "2026-12-24T05:01:56.369Z",
+            "at": "2026-12-24T05:30:16.657Z",
             "made": "india-10-moving"
           },
           "pictureOld": [
@@ -3927,11 +3927,11 @@
           "caption": "data/editions/2026-12-24/caption-india-10-moving.txt",
           "alts": "",
           "coverKey": "1|Heavy snow over Christmas",
-          "drawn": "2026-12-24T05:01:56.369Z",
+          "drawn": "2026-12-24T05:30:16.657Z",
           "seconds": 39,
           "checked": null,
           "motion": {
-            "made": "2026-12-24T05:01:56.369Z",
+            "made": "2026-12-24T05:30:16.657Z",
             "script": "India's weather office expects heavy snow in Himachal Pradesh and Kashmir from December 25, and warns that roads could be slippery or jammed.",
             "headline": "Heavy snow is forecast for Himachal and Kashmir over Christmas",
             "figures": [],
@@ -3939,7 +3939,7 @@
             "pace": 1,
             "cut": 3,
             "form": 15,
-            "asked": "[\"whitechristmasweatherforecast\",null,null]",
+            "asked": "[\"whitechristmasweatherforecast\",null,null,{\"old\":[\"all\"]}]",
             "better": [
               "Every picture is seen once before any of them comes back",
               "The opening picture comes a step closer with every word",
@@ -3950,14 +3950,14 @@
             "measured": {
               "shot": 4.5,
               "wpm": 179,
-              "sharp": 1200,
+              "sharp": 800,
               "asks": 2,
               "again": 0,
               "blank": 0
             },
             "hook": "Snow is coming for Christmas, and it could be too much.",
             "heard": 0.9478188478188478,
-            "look": "top",
+            "look": "paper",
             "mood": "serious",
             "music": "news bed, standard",
             "shown": [
@@ -3971,39 +3971,39 @@
               ],
               [
                 6.9,
-                0
-              ],
-              [
-                9.5,
                 2
               ],
               [
+                9.5,
+                5
+              ],
+              [
                 11.8,
-                3
+                6
               ],
               [
                 15.8,
-                1
+                3
               ],
               [
                 18.3,
-                0
-              ],
-              [
-                20.7,
                 4
               ],
               [
-                24.7,
-                1
+                20.7,
+                7
               ],
               [
-                27.6,
+                24.7,
                 0
               ],
               [
+                27.6,
+                1
+              ],
+              [
                 31.8,
-                5
+                8
               ]
             ],
             "narration": "Snow is coming for Christmas, and it could be too much. India's weather office expects heavy snow in Himachal Pradesh and Kashmir from December 25, at its heaviest on the 26th and 27th. Manali, Kufri, Narkanda and Dalhousie could all turn white, and in Kashmir hotels say bookings for the holidays are already strong. But there is an orange alert for Chamba and Lahaul-Spiti, where the snow could be very heavy, and the roads there may be slippery or jammed. Early this month snow closed highways and left hundreds of tourists stuck, so carry warm clothes and food, and leave a day spare to come home.",
@@ -4078,7 +4078,8 @@
                 "url": "https://images.goodreturns.in/img/2026/12/whitechristmasweatherforecast-42851798018323.jpg",
                 "pageUrl": "https://www.goodreturns.in/news/white-christmas-weather-forecast-imd-warns-of-heavy-rains-snowfall-in-jammu-kashmir-himachal-pradesh-1556073.html",
                 "look": "0211110141630081",
-                "middle": "0930729088c84124"
+                "middle": "0930729088c84124",
+                "file": true
               },
               {
                 "url": "https://www.millenniumpost.in/h-upload/2026/12/05/1070828-pti12052026000140a-1.jpg",
@@ -4086,13 +4087,34 @@
                 "look": "850cbeb666948c30",
                 "middle": "26267763eb968cf8",
                 "file": true
+              },
+              {
+                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWQ4MjZkZTAwLWZkZTUtMTFmMS04MjUyLTExN2QzZTZmNDUwOC5qcGc=",
+                "pageUrl": "https://www.tribuneindia.com/news/j-k/snow-rain-disrupt-kashmir-key-roads-shut-and-train-services-hit/",
+                "look": "36b697f4c16d261a",
+                "middle": "77772626d6d64b19",
+                "file": true
+              },
+              {
+                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWE4NDI0ZTgwLWYwZTktMTFmMS1iZjQ2LThmMTIyOWM0OWE3YS5qcGc=",
+                "pageUrl": "https://www.tribuneindia.com/news/himachal/himachal-over-350-vehicles-stranded-after-heavy-snowfall-near-atal-tunnel-evacuated/",
+                "look": "8098f4646488480a",
+                "middle": "b8dce46474a8c808",
+                "file": true
+              },
+              {
+                "url": "https://sundayguardianlive.com/wp-content/uploads/2026/12/image-61.jpeg",
+                "pageUrl": "https://sundayguardianlive.com/news/tourists-return-as-fresh-snowfall-sweeps-kashmir-331962/",
+                "look": "0323363c69a52d5c",
+                "middle": "01a159fdc543cf6c",
+                "file": true
               }
             ],
             "ear": {
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         },
         {
@@ -11128,7 +11150,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "7 of 27 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-24T05:29:54.631Z",
+  "revisedAt": "2026-12-24T05:30:16.657Z",
   "checkedAt": "2026-12-24T05:04:41.817Z",
   "toppedAt": "2026-12-24T05:04:41.817Z"
 }
