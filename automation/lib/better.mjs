@@ -41,6 +41,13 @@ export const BETTER = {
       'The words still to come are lighter, so you can read on with the sound off',
       'A time of day is said as people say it: five sixteen',
     ] },
+    16: { on: '2026-12-24', what: [
+      'No shot waits: none is on for more than three and a half seconds',
+      'Where and when it happened is on the first picture',
+      '“What’s new” and “Why it matters” are marked as they are told',
+      'A dark picture is lifted, so that it can be seen on a phone in daylight',
+      'The last page says how many newsrooms it was checked against',
+    ] },
   },
   five: {
     4: { on: '2026-12-22', what: [
@@ -133,7 +140,14 @@ export const POINTS = [
   { key: 'ground', say: 'Drawings on the story\'s own photograph', step: 1, best: { news: 1 } },
   { key: 'ahead', say: 'Words you can read ahead of the voice', step: 1, best: { news: 1 } },
   { key: 'clock', say: 'Times said as people say them', step: 1, best: { news: 1 } },
+  // Five more, the same afternoon (form 16): the Reels of the morning had used up the last five.
+  { key: 'swift', say: 'No shot that waits', step: 1, best: { news: 1 } },
+  { key: 'dated', say: 'Where and when, on the first picture', step: 1, best: { news: 1 } },
+  { key: 'marked', say: 'What is new and why it matters, marked', step: 1, best: { news: 1 } },
+  { key: 'lifted', say: 'No picture too dark to see', step: 1, best: { news: 1 } },
+  { key: 'vouched', say: 'How many newsrooms it was checked against', step: 1, best: { news: 1 } },
 ];
+export const SWIFT = 3.6;
 /* What a script is like to listen to, from its words alone: how long its
    sentences run, how many of its words are long ones, how much of the opening
    line the headline has said already, and how much is said a second time.
@@ -160,11 +174,11 @@ const count = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 const SIZES = { news: f => ({ ...(f >= 12 ? { size: 850, type: 98 } : { size: 620, type: 78 }),
   ...(f >= 13 ? { open: 1920, figure: 147, person: 1, blank: 0 } : { open: 1180, figure: f >= 12 ? 98 : 78, person: 0, blank: 0.35 }),
   ...Object.fromEntries(['exact', 'cued', 'line', 'closer', 'last'].map(k => [k, f >= 14 ? 1 : 0])),
-  ...Object.fromEntries(['once', 'nearer', 'ground', 'ahead', 'clock'].map(k => [k, f >= 15 ? 1 : 0])) }), five: f => (f >= 5 ? { size: 590, type: 88 } : { size: 500, type: 64 }) };
+  ...Object.fromEntries(['once', 'nearer', 'ground', 'ahead', 'clock'].map(k => [k, f >= 15 ? 1 : 0])), ...Object.fromEntries(['marked', 'lifted'].map(k => [k, f >= 16 ? 1 : 0])) }), five: f => (f >= 5 ? { size: 590, type: 88 } : { size: 500, type: 64 }) };
 
 /* What only the making knows, kept with the Reel (motion.measured). `asks`:
    2 a question written for it, or none allowed (people were hurt); 1 the general one. */
-export function measure(kind, { tl, words, widths = [], asks = 1 }) {
+export function measure(kind, { tl, words, widths = [], asks = 1, where = null, checked = 0 }) {
   let shots, spoken, more = {};
   if (kind === 'five') {
     const parts = tl.parts.filter(p => !['intro', 'when', 'end'].includes(p.w)).map(p => p.end - p.at);
@@ -174,7 +188,7 @@ export function measure(kind, { tl, words, widths = [], asks = 1 }) {
     shots = at.slice(1).map((x, i) => x - at[i]).slice(1); spoken = tl.endAt - (tl.voice?.lineAt || 0) - 0.45;
     // The shots a viewer sees: not the one under the opening line. The same picture framed the same way is the same shot.
     const seen = tl.cuts.filter(c => c.at >= tl.hookEnd - 1e-6 && c.at < tl.endAt).map(c => `${c.pic} ${c.move}`);
-    more = { again: seen.length - new Set(seen).size, ...(tl.hook && tl.captions[0] ? { blank: +Math.max(0, tl.captions[0].at - tl.hookEnd - 0.35).toFixed(2) } : {}) };
+    more = { dated: where ? 1 : 0, vouched: checked >= 2 ? 1 : 0, again: seen.length - new Set(seen).size, ...(tl.hook && tl.captions[0] ? { blank: +Math.max(0, tl.captions[0].at - tl.hookEnd - 0.35).toFixed(2) } : {}) };
   }
   return { shot: +Math.max(0, ...shots).toFixed(2), wpm: Math.round(words / Math.max(1, spoken) * 60),
     sharp: widths.length ? Math.min(...widths) : null, asks, ...more };
@@ -184,7 +198,7 @@ export function measure(kind, { tl, words, widths = [], asks = 1 }) {
 export function marksOf(post) {
   const kind = post?.explain ? 'five' : 'news', m = post?.motion || post?.explain || {}, x = m.measured || {};
   return { kind, seconds: post?.seconds ?? null, hook: m.hook ? count(m.hook) : 99, pictures: (m.pictures || []).length + (m.scenes || []).length,
-    ...SIZES[kind](m.form || 1), ...(kind === 'news' && x.blank != null ? { blank: x.blank } : {}), again: kind === 'news' ? x.again ?? null : null, whole: kind === 'news' ? (m.whole ? 1 : 0) : null, sharp: x.sharp ?? null, shot: x.shot ?? null, heard: m.ear?.heard ?? m.heard ?? null,
+    ...SIZES[kind](m.form || 1), ...(kind === 'news' ? { dated: x.dated ?? 0, vouched: x.vouched ?? 0, swift: x.shot == null ? null : +((m.form || 1) >= 16 && x.shot <= SWIFT) } : {}), ...(kind === 'news' && x.blank != null ? { blank: x.blank } : {}), again: kind === 'news' ? x.again ?? null : null, whole: kind === 'news' ? (m.whole ? 1 : 0) : null, sharp: x.sharp ?? null, shot: x.shot ?? null, heard: m.ear?.heard ?? m.heard ?? null,
     pace: x.wpm != null ? Math.abs(x.wpm - NEWSREADER) : null,
     ...scriptMarks(m.hook, m.narration, m.headline || post?.story, kind),
     cover: post?.coverKey ? count(String(post.coverKey).split('|').slice(1).join(' ')) : null, ask: x.asks ?? 0 };

@@ -3654,6 +3654,15 @@ is built, tested when it is, and written up here when it lands.
      caption is one, is not this story's; nor is anything in a page's data that is a list. It was turned away before it could
      be posted, as every Reel is until it has been looked at, and that story has cards and no Reel: no photograph of it was
      fit to show (the only real one was of hurt children).
+151. **Form 16: five more, the same afternoon** (`lib/better.mjs`, 2026-12-24). A Reel is offered only if it is better than the
+     last one posted in five points, and the morning's had used up form 15's: Hasina's was better in two. So: (a) no shot
+     waits (`SHOT_MOST`, `cutIn`): a cut comes a caption early rather than late, and a drawing that runs on is cut on
+     itself, another of the story's photographs coming up behind it. The longest shot of a day's Reels went from about 4.7
+     seconds to 3.4. (b) Where and when, on the first picture (`scenes.mjs --where "Kuwait City · Wednesday"`): the place
+     was drawn in the first three seconds, and since 2026-12-22 the opening line covered them, so nobody had seen it. (c)
+     “WHAT'S NEW” and “WHY IT MATTERS” beside the desk's name as those sentences are said (`markedAt`). (d) A dark picture
+     is lifted (`liftFor`), its light only. (e) The last page says how many newsrooms it was checked against
+     (`newsroomsOf`), a number and none of their names. (b) is set by hand for every Reel, or it counts against it.
 
 ## What still grows
 

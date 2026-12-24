@@ -305,7 +305,7 @@ export function openingOf(pics, asked = null) {
   const ok = light.findIndex(x => x >= LIGHT_ENOUGH);
   return ok >= 0 ? ok : Math.max(0, light.indexOf(Math.max(...light, -1)));
 }
-export const FORM = 15;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. 14: figures true from the first, drawings on the words, the line that fills, a last page that says what happened; 15: no picture again before all are seen, an opening that comes closer with each word, drawings on the story's photograph, the words to come lighter, times said. Another form is made again
+export const FORM = 16;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. 14: figures true from the first, drawings on the words, the line that fills, a last page that says what happened; 15: no picture again before all are seen, an opening that comes closer with each word, drawings on the story's photograph, the words to come lighter, times said. Another form is made again
 /* No line in a rush: a voice left to itself said one line of a Reel at 150 words a minute and the next at 210, and
    the last, where the story lands, at 200. How much a line is slowed, 1 for as it is. Counted as it is said:
    "1963" is two words. Pure. */
@@ -442,6 +442,11 @@ const MOVES = ['in', 'across', 'out', 'rise', 'back'], AGAIN = ['nearL', 'nearR'
 export const ONE_MOVES = ['in', 'closeL', 'wide', 'closeR', 'out', 'across'];
 // A drawn scene is read, not only seen: it stays longer.
 export const SCENE_HOLD = 3.6;
+/* No longer than there is something to read: two things are read in under three seconds, four in more. And no shot waits:
+   a cut lands on a caption, and one that would keep the shot past this comes a caption early (form 16, 2026-12-24). A
+   drawing that still runs longer is cut on itself, another of the story's photographs coming up behind it. */
+export const SHOT_MOST = 3.4;
+export const holdOf = scene => { const n = (scene?.items || scene?.marks || scene?.parts || []).length; return n >= 4 ? SCENE_HOLD : n === 3 ? 3.2 : scene?.kind === 'map' ? 2.6 : 2.8; };
 export function shotPlan(tl, pictures = 1) {
   const list = Array.isArray(pictures) ? (pictures.length ? pictures : [{}]) : Array.from({ length: Math.max(1, Math.floor(pictures) || 1) }, () => ({}));
   const n = list.length, aim = n > 1 ? SHOT : SHOT_ONE;
@@ -485,16 +490,50 @@ export function shotPlan(tl, pictures = 1) {
   // One named in the first words after the hook comes in with them: too near for a cut of its own, it had waited six seconds, for the
   // next (Aditya Mittal under "Who now owns the team …? Aditya Mittal does", 2026-12-24).
   if (tl.endAt - tl.hookEnd >= SHOT_LEAST) push(tl.hookEnd, SHOT_LEAST);
-  for (const c of tl.captions || []) {
+  for (const [i, c] of (tl.captions || []).entries()) {
     const last = cuts[cuts.length - 1].at;
     if (tl.endAt - c.at < SHOT_LEAST || c.at - last < SHOT_LEAST - 1e-9) continue;
     if (fixed.includes(c.at)) { push(c.at); continue; }
     const next = fixed.find(f => f > c.at);
     if (next != null && next - c.at < SHOT_LEAST) continue;
     // A caption a breath early is as good: cuts land on a caption, and they come every second or two.
-    if (c.at - last >= (list[cuts[cuts.length - 1].pic]?.scene ? SCENE_HOLD : aim) - 0.25) push(c.at);
+    const scene = list[cuts[cuts.length - 1].pic]?.scene, hold = scene ? holdOf(scene) : aim, after = (tl.captions || [])[i + 1]?.at ?? tl.endAt;
+    if (c.at - last >= hold - 0.25 || (after - last > SHOT_MOST && c.at - last >= (scene ? hold - 0.7 : SHOT_LEAST))) push(c.at);
   }
-  return cuts;
+  return cutIn(cuts, tl, list);
+}
+/* A shot that runs past SHOT_MOST all the same is cut in two on the caption nearest its middle: a photograph to a nearer
+   part of itself, a drawing to itself with another photograph behind it (`from`: when it began to be drawn). Pure. */
+export function cutIn(cuts, tl, list = []) {
+  const out = [], LEAST = SHOT_LEAST;
+  cuts.forEach((c, k) => {
+    out.push(c);
+    const end = cuts[k + 1]?.at ?? tl.endAt, long = end - c.at;
+    // (Somebody named, or set on their own words, is held on: their name stands under them.)
+    if (!k || long <= SHOT_MOST + 0.2 || long < 2 * LEAST || ((list[c.pic]?.once || list[c.pic]?.whole) && !list[c.pic]?.scene)) return;
+    const middle = c.at + long / 2, near = xs => xs.filter(x => x - c.at >= LEAST && end - x >= LEAST).sort((a, b) => Math.abs(a - middle) - Math.abs(b - middle))[0];
+    // On a caption, as every cut is; where none comes in time, on a word.
+    const at = near((tl.captions || []).map(x => x.at)) ?? near((tl.captions || []).flatMap(x => (x.words || []).map((_, i) => x.at + i * (x.step || 0)))) ?? middle;
+    const scene = !!list[c.pic]?.scene, used = new Set([...cuts, ...out].filter(x => x.pic === c.pic).map(x => x.move));
+    out.push({ at: r3(at), pic: c.pic, move: scene ? 'behind' : AGAIN.find(m => !used.has(m)) || 'closer', ...(scene ? { from: c.at, ground: 1 } : {}) });
+  });
+  return out;
+}
+/* "WHAT'S NEW" and "WHY IT MATTERS", beside the desk's name as those sentences are said (form 16): which of a Reel's
+   sentences are which is set with every telling (lib/ours.mjs, wholeOf). Pure. */
+export function markedAt(whole, told, partsAt) {
+  const of = (line, text) => { const i = line ? told.indexOf(line) : -1; return i > 0 && partsAt?.[i] != null ? [{ at: partsAt[i], until: r3(partsAt[i] + 3), text }] : []; };
+  const news = of(whole?.news, 'WHAT’S NEW'), why = whole?.matters === whole?.news ? [] : of(whole?.matters, 'WHY IT MATTERS');
+  return [...news, ...why];
+}
+/* How many newsrooms' reports a story was held to: those it came from, and those its facts were looked up in. Each site
+   once. Pure. */
+export function newsroomsOf(story) {
+  const site = u => { try { const h = new URL(u).hostname.replace(/^(?:www|m|amp|en|english|telugu|hindi)\./, ''); return /(?:^|\.)google\.com$/.test(h) ? null : h; } catch { return null; } };
+  const known = new Set([...(story?.sources || []).map(x => site(x?.link)), ...(story?.looked || []).flatMap(f => (f?.from || []).map(site))].filter(Boolean));
+  const bare = x => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '').replace(/^the/, '');
+  const names = [...new Set((story?.sources || []).filter(x => !site(x?.link)).map(x => bare(String(x?.source || '').split('·')[0])))].filter(n => n.length > 2 && ![...known].some(h => bare(h).includes(n)));
+  return known.size + names.length;
 }
 
 /* Two pictures that are one photograph — the same agency frame on two
@@ -710,7 +749,7 @@ export function candidates(edition, { room = MOST_PER_DAY, voice = null, told = 
    or under music that is not the channel's sound, or in an older form of
    the open and close (made again). Held and posted ones are left as they are. Pure. */
 /* What was asked by hand of a Reel's pictures: the one it opens on, the words one belongs to, whose portrait is wanted too, where its subject stands. */
-export const askedOf = story => JSON.stringify([story?.openWith || null, story?.pictureAt?.length ? story.pictureAt : null, story?.filesAlso?.length ? story.filesAlso : null, ...(story?.pictureHold?.length ? [story.pictureHold] : []), ...(story?.pictureOld?.length ? [{ old: story.pictureOld }] : [])]);
+export const askedOf = story => JSON.stringify([story?.openWith || null, story?.pictureAt?.length ? story.pictureAt : null, story?.filesAlso?.length ? story.filesAlso : null, ...(story?.pictureHold?.length ? [story.pictureHold] : []), ...(story?.pictureOld?.length ? [{ old: story.pictureOld }] : []), ...(story?.where ? [{ where: story.where }] : [])]);
 /* A picture said by hand to be older than the news, whatever its page: a forecast's own report has no picture of what has not
    fallen yet, and shows last year's (scenes.mjs --old; snow due in Himachal, 2026-12-24). Pure. */
 export const oldPicture = (story, url) => (story?.pictureOld || []).some(x => x === 'all' || String(url || '').includes(x));
@@ -971,11 +1010,11 @@ export function nextLook(last) {
 }
 
 /* What the page is told to draw. */
-export function spec(story, { scenes = null, desk, photo, photos = null, files = null, straps = null, holds = null, timeline: tl = null, look = 'paper', clips = null, where = null, ask = null, open = null }) {
+export function spec(story, { scenes = null, desk, photo, photos = null, files = null, straps = null, holds = null, timeline: tl = null, look = 'paper', clips = null, where = null, ask = null, open = null, marks = null, checked = 0 }) {
   const nums = hookOf(story);
   return {
     // Where it happened, as television puts it on the first shot (motion-frame.html, drawWhere).
-    where: where ? String(where).toUpperCase() : null,
+    where: where ? String(where).toUpperCase() : null, marks: marks || [], checked: checked >= 2 ? checked : 0,
     look: LOOKS.includes(look) ? look : 'paper',
     ask: ask || null, open: Number.isInteger(open) && open >= 0 ? open : null,
     clips: clips || [], scenes: scenes || [],

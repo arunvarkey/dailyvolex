@@ -61,7 +61,7 @@ import { isPng, pngsLast, PNG_WHILE, coverageFeeds, otherReports, isStockish, fi
 import { downloadImage } from './lib/imagery.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
-import { faceIn, askedOf, oldPicture, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
+import { faceIn, askedOf, oldPicture, markedAt, newsroomsOf, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
 import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiveStale, fiveIdOf, isFive,
   FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { groupOf } from './lib/timing.mjs';
@@ -306,6 +306,16 @@ function hashOf(file, middle = false) {
 function lightOf(file) {
   const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', 'scale=32:20,format=gray', '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 20 });
   return r.status === 0 && r.stdout.length ? r.stdout.reduce((a, b) => a + b, 0) / r.stdout.length : 0;
+}
+/* A dark picture is lifted, so that it can be seen on a phone in daylight (form 16): the bus on Singapore's expressway at
+   night, rescuers at a mine's mouth. Only its light, by no more than half a stop or so, and nothing in it is changed. */
+export const TOO_DARK = 70, LIFTED = 84, MOST_LIFT = 1.6;
+export const liftFor = light => (light > 4 && light < TOO_DARK ? +Math.min(MOST_LIFT, Math.log(light / 255) / Math.log(LIFTED / 255)).toFixed(2) : 1);
+function lift(p) {
+  if (!p?.path || p.clip) return;
+  const by = liftFor(lightOf(p.path)); if (by <= 1.03) return;
+  const out = p.path.replace(/(\.\w+)$/, '-lit$1');
+  if (spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', p.path, '-vf', `eq=gamma=${by}`, '-q:v', '2', out]).status === 0 && existsSync(out)) { p.path = out; say(`  a dark picture lifted, gamma ${by}`); }
 }
 /* Whether a picture is two set side by side, or one over the other (lib/motion.mjs, splitOf, stackOf). */
 const SEAM_W = 160, SEAM_H = 120;
@@ -794,7 +804,9 @@ async function coverFor(chrome, port, { story, five = false, desk, pics }) {
 const beating = (tl, drawn, pic) => {
   const scene = pinned(drawn);
   const k = (tl.cuts || []).findIndex(c => c.pic === pic); if (k < 0) return scene;
-  const beats = sceneBeats(tl, scene, tl.cuts[k].at, tl.cuts[k + 1]?.at ?? tl.endAt);
+  // One cut on itself (lib/motion.mjs, cutIn) is still being drawn after that cut.
+  const next = tl.cuts.slice(k + 1).find(c => c.pic !== pic || c.move !== 'behind');
+  const beats = sceneBeats(tl, scene, tl.cuts[k].at, next?.at ?? tl.endAt);
   return beats ? { ...scene, beats } : scene;
 };
 export const VOICE_FILE = 'moving-voice.json';
@@ -843,6 +855,7 @@ async function makeAll(jobs, outDir) {
        convicted (Maradona, 2026-12-22): nobody is shown under words that are not about them. */
     for (const p of pics) { const w = (at.story.pictureWho || []).find(x => String(p.url).includes(x.match)); if (w) p.who = { name: w.name, role: w.role, at: w.at ?? 0.5, ...(/ and /.test(w.name) ? { both: true } : {}) }; }
     if (!pics.length) { say(`  ${j.post}: no picture to move`); TRIED.push({ edition: j.edition, post: j.post }); continue; }
+    for (const p of pics) lift(p);
     const view = { ...at.story, ours: told.join(' '), line: at.story.ours };
     // (A voice with something wrong in it is not kept.)
     const was = (at.section.posts || []).find(p => p.id === movingIdOf(at.post.id))?.motion;
@@ -892,12 +905,12 @@ async function makeAll(jobs, outDir) {
         const web = r.pics.map(p => `/${p.path.slice(ROOT.length + 1)}`);
         const desk = r.edition.kind === 'breaking' ? 'BREAKING NEWS' : r.story.category || r.section.label;
         look = nextLook(look);
-        const ours = r.story.scenes || [];
+        const ours = r.story.scenes || [], where = r.story.where || r.pics.find(p => p.place)?.name || r.pics.where || null, checked = newsroomsOf(r.story);
         const s = specOf(r.view, { desk, open: opening, photo: web[0], photos: [...web, ...ours.map(() => null)], scenes: [...web.map(() => null), ...ours.map((sc, i) => beating(tl, sc, r.pics.length + i))], files: r.pics.map(p => !!p.file || oldPicture(r.story, p.url)),
           straps: r.pics.map(p => p.who || (p.file && (p.role || p.person) ? { name: p.name, role: p.role || '' } : null)), timeline: tl, look,
           holds: r.pics.map(p => (r.story.pictureHold || []).find(x => String(p.url || '').includes(x.match))?.at ?? null),
           clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by, fps: p.fps || 30, own: !!p.own } : null)),
-          where: r.pics.find(p => p.place)?.name || r.pics.where || null, ask: endingOf(r.story) });
+          where, ask: endingOf(r.story), checked, marks: markedAt(wholeOf(r.story), r.told, tl.voice.partsAt) });
         const dir = outDir(r);
         await mkdir(dir.root, { recursive: true });
         const face = await coverFor(chrome, port, { story: r.story, desk, pics: r.pics });
@@ -906,7 +919,7 @@ async function makeAll(jobs, outDir) {
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
-                    voice: VOICE, pace: PACE, cut: CUT, form: FORM, asked: askedOf(r.story), better: betterOf('news', FORM), measured: measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story) }), hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, shown: (tl.cuts || []).map(c => [Math.round(c.at * 10) / 10, c.pic]), narration: r.told.join(' '), ...(ours.length ? { scenes: ours } : {}),
+                    voice: VOICE, pace: PACE, cut: CUT, form: FORM, asked: askedOf(r.story), better: betterOf('news', FORM), measured: measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story), where, checked }), hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, shown: (tl.cuts || []).map(c => [Math.round(c.at * 10) / 10, c.pic]), narration: r.told.join(' '), ...(ours.length ? { scenes: ours } : {}),
                     pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file || oldPicture(r.story, p.url) ? { file: true, name: p.name } : {}), ...(p.who ? { who: p.who.name, whoAt: p.who.at } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}, the ${look} look`);

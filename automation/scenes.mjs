@@ -10,6 +10,7 @@
  *   node automation/scenes.mjs --edition <id> --post india-3 --only "part,part,…"   these and no others: each has been looked at
  *   node automation/scenes.mjs --edition <id> --post india-3 --hold "part of the picture's address|0.25;;…"   where across it (0 to 1) what it is of stands, when the page's own guess lets the shot drift off it
  *   node automation/scenes.mjs --edition <id> --post india-3 --old "part,part"   a picture older than the news though its page is of the news: shown as FILE; "all" for a forecast, whose pictures are all of another time
+ *   node automation/scenes.mjs --edition <id> --post india-3 --where "Kuwait City · Wednesday"   where and when it happened, on the first picture after the opening line
  *   node automation/scenes.mjs --edition <id> --post india-3 --clear
  *   node automation/scenes.mjs --edition <id> --post india-3 --look work/scene   draws each, to be looked at first
  *
@@ -30,6 +31,18 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = name => { const i = process.argv.indexOf(`--${name}`); return i >= 0 ? process.argv[i + 1] ?? '' : null; };
 const json = async p => JSON.parse(await readFile(join(ROOT, p), 'utf8'));
 
+/* Where and when, on the first picture: a place the telling or its reports name, and a day; short enough to be read at a
+   glance. Pure. */
+const DAYS = /^(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day(?: (?:morning|afternoon|evening|night))?$|^(?:Today|Tonight|This week|This month)$|^(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}$/;
+export function whyNotWhere(where, story) {
+  const why = [], [place, day] = String(where).split('·').map(x => x.trim());
+  if (String(where).length > 34) why.push(`it is ${String(where).length} characters; 34 at most`);
+  if (!place || !day) why.push('a place and a day, "Kuwait City · Wednesday"');
+  if (day && !DAYS.test(day)) why.push(`“${day}” is not a day as it is said`);
+  const all = [story?.hook, story?.headline, story?.display, story?.summary, ...(story?.told || []), ...(story?.details || []), ...(story?.more || []).flat(), ...(story?.looked || []).map(f => f.say), ...(story?.scenes || []).flatMap(s => (s.marks || []).map(m => m.label))].join(' ').toLowerCase();
+  if (place && !place.toLowerCase().split(/[\s,]+/).filter(w => w.length > 2).every(w => all.includes(w))) why.push(`“${place}” is not in the story`);
+  return why;
+}
 async function look(scenes, into, size = [1080, 860]) {
   await mkdir(into, { recursive: true });
   const { server, port } = await serve(ROOT), chrome = await launchChrome({ port: 9377 });
@@ -45,8 +58,8 @@ async function look(scenes, into, size = [1080, 860]) {
 }
 
 export async function main() {
-  const id = arg('edition'), post = arg('post'), set = arg('set'), pages = arg('pages'), into = arg('look'), who = arg('who'), open = arg('open'), only = arg('only'), cues = arg('at'), files = arg('file'), holds = arg('hold'), old = arg('old'), clear = process.argv.includes('--clear');
-  if (!id || !post || (!set && !pages && !who && !open && !only && cues == null && files == null && holds == null && old == null && !clear && into == null)) throw new Error('usage: scenes.mjs --edition <id> --post <id> (--set \'[…]\' | --pages "url,url" | --at "part|sentence|word;;…" | --open part | --file "Name" | --look <folder> | --clear)');
+  const id = arg('edition'), post = arg('post'), set = arg('set'), pages = arg('pages'), into = arg('look'), who = arg('who'), open = arg('open'), only = arg('only'), cues = arg('at'), files = arg('file'), holds = arg('hold'), old = arg('old'), where = arg('where'), clear = process.argv.includes('--clear');
+  if (!id || !post || (!set && !pages && !who && !open && !only && cues == null && files == null && holds == null && old == null && where == null && !clear && into == null)) throw new Error('usage: scenes.mjs --edition <id> --post <id> (--set \'[…]\' | --pages "url,url" | --at "part|sentence|word;;…" | --open part | --file "Name" | --look <folder> | --clear)');
   const edition = await load(ROOT, id), at = find(edition, post), story = at?.story;
   if (!story) throw new Error(`there is no ${post} in ${id}`);
   if (set) {
@@ -89,10 +102,14 @@ export async function main() {
   }
   if (files != null) { story.filesAlso = files.split(',').map(x => x.trim()).filter(Boolean); if (story.filesAlso.some(n => ![story.hook, ...(story.told || [])].join(' ').includes(n))) throw new Error('--file: a name the telling says'); if (!story.filesAlso.length) delete story.filesAlso; }
   if (old != null) { story.pictureOld = old.split(',').map(x => x.trim()).filter(Boolean); if (story.pictureOld.some(x => x !== 'all' && x.length < 6)) throw new Error('--old: more of each address than that, or "all"'); if (!story.pictureOld.length) delete story.pictureOld; }
+  if (where != null) {
+    const bad = where.trim() ? whyNotWhere(where, story) : []; if (bad.length) throw new Error(`--where: ${bad.join('; ')}`);
+    if (where.trim()) story.where = where.trim(); else delete story.where;
+  }
   if (open) { if (open.length < 6) throw new Error('--open: more of its address than that'); story.openWith = open; }
   if (only) { const parts = only.split(',').map(x => x.trim()).filter(Boolean); if (parts.some(x => x.length < 6)) throw new Error('--only: more of each address than that'); story.onlyPictures = parts; }
-  if (clear) { delete story.scenes; delete story.picturePages; delete story.pictureWho; delete story.openWith; delete story.onlyPictures; delete story.pictureAt; delete story.filesAlso; delete story.pictureHold; delete story.pictureOld; }
-  if (set || pages != null || who || open || only || cues != null || files != null || holds != null || old != null || clear) {
+  if (clear) { delete story.scenes; delete story.picturePages; delete story.pictureWho; delete story.openWith; delete story.onlyPictures; delete story.pictureAt; delete story.filesAlso; delete story.pictureHold; delete story.pictureOld; delete story.where; }
+  if (set || pages != null || who || open || only || cues != null || files != null || holds != null || old != null || where != null || clear) {
     delete story.movingTried;   // looked for once in twelve hours — but not when what it is made of has just been put right
     await saveInPlace(ROOT, edition);
     const wrong = validate(await load(ROOT, id));

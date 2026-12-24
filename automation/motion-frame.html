@@ -104,6 +104,7 @@ function subjectAt(img) {
   return best && best[1] - best[0] <= SUBJECT_MOST * w ? (best[0] + best[1]) / 2 / w : null;
 }
 const KIT = {};
+let GROUNDS = [];   // the story's photographs, soft, for its drawings to stand on: the one it opens on, then the others
 let PERSON = [];
 // A shot's place across the picture, kept to where the person stays between the edges.
 function hold(pic, img, w, h, zoom, fx) {
@@ -137,7 +138,12 @@ function framing(cut, p, t = 0) {
      last if the shot outlasts it — and barely moved, as film is not panned. */
   // A picture of ours is drawn as its shot runs (automation/scene-draw.js).
   const sc = (S.scenes || [])[pic];
-  if (sc) { const g = img.getContext('2d'); window.drawScene(g, img.width, img.height, sc, Math.max(0, t - cut.at), KIT); return { img, pic, zoom: 1, fx: 0.5, fy: 0.5 }; }
+  // Cut on itself, it goes on being drawn from where it began (cut.from), with another of the story's photographs behind it.
+  if (sc) {
+    const g = img.getContext('2d'), k = cut.ground ? 0.05 * (1 - easeOut((t - cut.at) / 0.26)) : 0;
+    window.drawScene(g, img.width, img.height, sc, Math.max(0, t - (cut.from ?? cut.at)), { ...KIT, photo: GROUNDS[(cut.ground || 0) % Math.max(1, GROUNDS.length)] || null });
+    return { img, pic, zoom: 1 + k, fx: 0.5, fy: 0.5 };
+  }
   const fr = CLIPS[pic];
   if (fr && fr.length) {
     const k = Math.min(fr.length - 1, Math.max(0, Math.floor((t - cut.at) * ((S.clips[pic] || {}).fps || 30))));
@@ -163,6 +169,7 @@ function still(cut, img, pic, e, f) {
     // A picture that comes back is not the same shot again: nearer, on one side and then the other.
     case 'nearL': return { img, pic, zoom: 1.36 + 0.05 * e, fx: 0.18 + 0.12 * e, fy: head };
     case 'nearR': return { img, pic, zoom: 1.41 - 0.05 * e, fx: 0.84 - 0.12 * e, fy: head };
+    case 'closer': return { img, pic, zoom: 1.7 + 0.06 * e, fx: 0.5, fy: head };
     // Somebody named: held on them, near, and never travelling to the one beside them, whose face the name would then stand under.
     // Two people named together are both seen; one of a crowd is held on, near.
     case 'named': { const z = ((S.straps || [])[pic] || {}).both ? 1 + 0.04 * e : 1.55 + 0.05 * e, seen = Math.min(1, W / (img.width * Math.max(W / img.width, PHOTO_H / img.height) * z)), m = ((S.straps || [])[pic] || {}).at ?? 0.5;
@@ -290,6 +297,7 @@ function drawHead(t) {
     ctx.fillStyle = PAPER; round(PAD, deskY - 36, w, 48, 8); ctx.fill();
     ctx.fillStyle = RUST; ctx.fillText(S.desk, PAD + 18, deskY - 2);
   } else ctx.fillText(S.desk, PAD, deskY);
+  drawMark(t, deskY);
   ctx.translate(PAD, 0); ctx.scale(1 + 0.04 * (1 - p), 1 + 0.04 * (1 - p)); ctx.translate(-PAD, 0);
   ctx.font = HEAD.font;
   const y0 = deskY + 40 + HEAD.size;
@@ -302,6 +310,21 @@ function drawHead(t) {
       ctx.fillText(w, x, y0 + i * HEAD.size * HEAD.lh); x += ctx.measureText(w + ' ').width;
     });
   });
+  ctx.restore();
+}
+
+/* "WHAT'S NEW", "WHY IT MATTERS": a tab at the end of the desk's own line while that sentence is said (lib/motion.mjs,
+   markedAt), so that somebody reading with the sound off knows which this is. */
+function drawMark(t, deskY) {
+  const m = (S.marks || []).find(x => t >= x.at - 0.1 && t < x.until);
+  if (!m) return;
+  const k = easeOut((t - m.at + 0.1) / 0.3) * clamp((m.until - t) / 0.25), breaking = /^BREAKING/.test(S.desk);
+  if (k <= 0) return;
+  ctx.save(); ctx.globalAlpha *= k; ctx.shadowColor = 'transparent';
+  ctx.font = `800 32px ${SANS}`;
+  const w = ctx.measureText(m.text).width + 44, x = W - PAD - w + (1 - k) * 50;
+  ctx.fillStyle = breaking ? INK : RUST; round(x, deskY - 40, w, 56, 10); ctx.fill();
+  ctx.fillStyle = '#FFFFFF'; ctx.fillText(m.text, x + 22, deskY - 1);
   ctx.restore();
 }
 
@@ -494,14 +517,25 @@ function drawLast(e, out) {
   ctx.fillStyle = INK; ctx.fillText('Daily', PAD, by); const dw = ctx.measureText('Daily').width;
   ctx.fillStyle = RUST; ctx.fillText('Volex', PAD + dw, by);
   ctx.fillStyle = INK; ctx.font = `700 44px ${SANS}`; ctx.fillText('Follow @dailyvolex', PAD, by + 70);
+  // What our name is worth: how many newsrooms' reports this was held to. A number, and none of their names.
+  if (S.checked) {
+    ctx.font = `600 32px ${MONO}`; ctx.fillStyle = SOFT; ctx.fillText(`Checked against ${S.checked} newsrooms`, PAD + 46, by + 142);
+    ctx.strokeStyle = RUST; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(PAD + 4, by + 131); ctx.lineTo(PAD + 14, by + 141); ctx.lineTo(PAD + 32, by + 119); ctx.stroke();
+  }
 }
 
 /* Where it happened, on the first shot, as television puts it: a dot and the
    place, sliding in at the top of the picture and gone before the second
    shot (the owner, 2026-12-20: "i want improvement in everything"). */
 function drawWhere(t) {
-  if (!S.where || t > 3.4) return;
-  const k = easeOut((t - 0.35) / 0.4) * clamp((3.4 - t) / 0.3);
+  /* On the first picture after the opening line: it was drawn in the first three seconds, and since 2026-12-22 the
+     opening line has covered those — nobody had seen it since. And the day with it (scenes.mjs --where). */
+  const from = TL.hook ? TL.hook.until + LIFT * 0.5 : 0.35, to = from + 3.05;
+  if (!S.where || t < from || t > to) return;
+  const on = (TL.cuts || []).filter(c => c.at <= t).pop();
+  if (on && (S.scenes || [])[on.pic]) return;   // never over a drawing's own words
+  const k = easeOut((t - from) / 0.4) * clamp((to - t) / 0.3);
   if (k <= 0) return;
   // Clear of the figure's card and of Instagram's own row at the top of the screen.
   const x0 = (L.card ? L.card.x : 0) + PAD, y = L.whereY;
@@ -640,7 +674,9 @@ window.dvLoad = async (spec) => {
     const c = document.createElement('canvas'), g = c.getContext('2d'), i = IMGS[OPEN]; c.width = L.card ? L.card.w : W; c.height = PHOTO_H;
     const r = Math.max(c.width / i.width, c.height / i.height) * 1.12; g.filter = 'blur(14px) saturate(1.2)';
     g.drawImage(i, (c.width - i.width * r) / 2, (c.height - i.height * r) * 0.42, i.width * r, i.height * r); KIT.photo = c;
-  } else KIT.photo = null;
+    const soft = i => { const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = KIT.photo.width; c.height = KIT.photo.height; const r = Math.max(c.width / i.width, c.height / i.height) * 1.12; g.filter = 'blur(14px) saturate(1.2)'; g.drawImage(i, (c.width - i.width * r) / 2, (c.height - i.height * r) * 0.42, i.width * r, i.height * r); return c; };
+    GROUNDS = [KIT.photo, ...IMGS.filter((_, k) => k !== OPEN && !(spec.scenes || [])[k] && !CLIPS[k]).slice(0, 1).map(soft)];
+  } else { KIT.photo = null; GROUNDS = []; }
   /* What was said by hand comes first, for a file picture too; and a wide file picture is held on its person as any other
      is: only the narrow ones are shown whole, and need no holding. A stranger stood at a dead man's shoulder for four
      seconds, twice, because a FILE picture was not held at all (Mahmood Habibi, 2026-12-23). */

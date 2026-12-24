@@ -10615,7 +10615,7 @@ ok('and the word above the headline follows the desk',
   ok('the place a story happened is on its first shot, as television puts it, when a place is known',
     MO.spec({ display: 'x' }, { photo: 'a', where: 'Kangpokpi' }).where === 'KANGPOKPI' && MO.spec({ display: 'x' }, { photo: 'a' }).where === null
     && /function drawWhere\(t\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'))
-    && /where: r\.pics\.find\(p => p\.place\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
+    && /where = r\.story\.where \|\| r\.pics\.find\(p => p\.place\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
   /* 2026-12-20: "make a different reel each time". */
   ok('each Reel takes the look after the last one made, and the page is told which',
     MO.nextLook(null) === 'paper' && MO.nextLook('paper') === 'top' && MO.nextLook('top') === 'frame' && MO.nextLook('frame') === 'paper'
@@ -10692,9 +10692,28 @@ ok('and the word above the headline follows the desk',
         && MO.spec(asked, { desk: 'World', photo: 'a', ask: CAP.endingOf(asked) }).ask === asked.ask;
     })());
     /* And then: "every reel should be better than the old reel in 5 points until you run out of points". */
+    /* 2026-12-24, form 16. The Reels of the morning had used up the last five, and the next three were each refused for a shot that waited. */
+    ok('no shot waits: a cut comes a caption early rather than late, and a drawing that runs on is cut on itself, still being drawn', (() => {
+      const st = { headline: 'x', ours: 'x', hook: 'Nine overs, three wickets, and not a single run.', told: ['That is what Sajana bowled for Kerala on Wednesday, against Uttarakhand in the trophy in Cuttack.', 'Every over was a maiden, she took a hat-trick on the way, and Uttarakhand were all out for 40.', 'Nobody, man or woman, had ever bowled nine maidens in a match before that one.'] };
+      const lay = pics => MO.voicedTimeline(st, { parts: MO.narrationOf(st).map(text => ({ text, seconds: text.split(' ').length / 2.9 })), close: 1.5, pictures: pics });
+      const tl = lay([{ open: true }, {}, {}, {}, { scene: { say: 2, word: '40', kind: 'bars', items: [{}, {}] } }]), longs = t => t.cuts.slice(1).map((c, i) => (t.cuts[i + 2]?.at ?? t.endAt) - c.at);
+      const long = MO.cutIn([{ at: 0, pic: 0, move: 'in' }, { at: 3, pic: 1, move: 'across' }, { at: 9, pic: 0, move: 'nearL' }], { captions: [{ at: 3 }, { at: 5.8 }, { at: 9 }], endAt: 11 }, [{ open: true }, { scene: { items: [{}, {}] } }]);
+      return longs(tl).every(x => x <= BET.SWIFT + 0.001 && x >= MO.SHOT_LEAST - 0.001) && long.length === 4 && long[2].at === 5.8 && long[2].pic === 1 && long[2].from === 3 && long[2].ground === 1 && long[2].move === 'behind'
+        && MO.cutIn([{ at: 0, pic: 0 }, { at: 3, pic: 1 }], { captions: [], endAt: 9 }, [{}, { once: true }]).length === 2 && MO.holdOf({ items: [1, 2] }) < MO.holdOf({ items: [1, 2, 3, 4] });
+    })());
+    ok('what is new and why it matters are marked as they are said, where and when stand on the first picture, and the last page counts the newsrooms, by no name', await (async () => {
+      const told = ['Hook.', 'The news.', 'More.', 'Why.'], SC = await import('./scenes.mjs');
+      const st = { hook: 'Hook.', told: told.slice(1), details: ['It was in Kuwait City.'], sources: [{ source: 'Reuters', link: 'https://news.google.com/x' }, { source: 'The Hindu', link: 'https://www.thehindu.com/a' }, { source: 'The Hindu · Sport', link: 'https://news.google.com/y' }], looked: [{ from: ['https://www.espn.com/a', 'https://thehindu.com/b'] }] };
+      const m = MO.markedAt({ news: 'The news.', matters: 'Why.' }, told, [0, 3, 6, 9]), page = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8');
+      return m.length === 2 && m[0].at === 3 && /NEW/.test(m[0].text) && m[1].at === 9 && /MATTERS/.test(m[1].text) && !MO.markedAt(null, told, [0, 3]).length && MO.markedAt({ news: 'The news.', matters: 'The news.' }, told, [0, 3]).length === 1
+        && MO.newsroomsOf(st) === 3 && MO.newsroomsOf({}) === 0 && MO.spec({ display: 'x' }, { photo: 'a', checked: 1 }).checked === 0 && MO.spec({ display: 'x' }, { photo: 'a', checked: 4 }).checked === 4
+        && !SC.whyNotWhere('Kuwait City · Wednesday', st).length && SC.whyNotWhere('Paris · Wednesday', st).length && SC.whyNotWhere('Kuwait City', st).length && SC.whyNotWhere('Kuwait City · soon', st).length && MO.askedOf({ where: 'x' }) !== MO.askedOf({})
+        && /TL\.hook\.until/.test(page.slice(page.indexOf('function drawWhere'), page.indexOf('function draw(t)'))) && /Checked against \$\{S\.checked\} newsrooms/.test(page);
+    })());
+    ok('a dark picture is lifted a little, and one that is light enough is left', MB.liftFor(40) > 1.3 && MB.liftFor(40) <= MB.MOST_LIFT && MB.liftFor(60) > 1.1 && MB.liftFor(60) < MB.liftFor(40) && MB.liftFor(90) === 1 && MB.liftFor(2) === 1);
     ok('a Reel is offered only if it is better than the last one posted in five points, or has none left to better', (() => {
       const reel = (o, m) => ({ seconds: 29, coverKey: '1|Six words on the cover here', ...o, motion: { form: MO.FORM, whole: true, hook: 'He needed only 32 balls.', heard: 0.96, pictures: [{}, {}, {}, {}],
-        measured: { shot: 2.9, wpm: 165, sharp: 1200, asks: 2 }, ...m } });
+        measured: { shot: 2.9, wpm: 165, sharp: 1200, asks: 2, dated: 1, vouched: 1 }, ...m } });
       const old = { seconds: 40, coverKey: '1|A cover of nine words is more than wanted', motion: { form: 11, heard: 0.9, pictures: [{}] } };
       const first = BET.against(reel(), old), top = BET.against(reel(), reel()), poor = BET.against(reel({}, { pictures: [{}], measured: { shot: 6, wpm: 165, sharp: 500, asks: 2 } }), reel());
       const rows = [{ post: 'a-1-moving', edition: 'e', posted: '2026-12-22T10:00:00Z' }, { post: 'a-2-moving', edition: 'e', posted: '2026-12-22T12:00:00Z' }, { post: 'a-3-5w', edition: 'e', posted: '2026-12-22T13:00:00Z' }];
