@@ -12,6 +12,8 @@
  *   igghost    Instagram publishes, and answers with an error of its own
  *   igagain    Instagram fails once, publishes nothing, and takes it the second time
  *   igdown     Instagram fails every time, and publishes nothing
+ *   filebusy   the film's host is busy for the first two looks
+ *   filegone   the film is not there at all
  *   thfails    Threads refuses to publish
  *   thslow     Threads says a container is in progress, once, before it is ready
  *   thnobody   Threads does not know the key
@@ -29,7 +31,7 @@ const G = 'https://graph.facebook.com/v21.0/';
 const T = 'https://graph.threads.net/v1.0/';
 const TH = process.env.THREADS_ACCESS_TOKEN;
 const FB = process.env.FB_ACCESS_TOKEN || null;      // the Page's own key, where one is set
-let asked = 0;
+let asked = 0, looked = 0;
 const finished = new Set();
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 const refuse = (message, code = 200) => json({ error: { message, code } }, 400);
@@ -73,6 +75,7 @@ globalThis.fetch = async (input, init = {}) => {
   }
   if (!String(input).startsWith(G)) {
     // A card or a film, asked for to see that it can be reached.
+    if ((KIND === 'filebusy' && ++looked <= 2) || KIND === 'filegone') return new Response('busy', { status: KIND === 'filegone' ? 404 : 429 });
     const film = /\.mp4$/.test(url.pathname);
     return new Response(new Uint8Array(64), { status: 200, headers: { 'content-type': film
       ? (url.hostname.endsWith('github.io') ? 'video/mp4' : 'application/octet-stream') : 'image/jpeg' } });

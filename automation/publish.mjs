@@ -238,9 +238,17 @@ async function publishContainer(userId, creation, token, caption, { tries = 3 } 
 /* Check Instagram can actually fetch what it is about to be given. It pulls
    the file itself rather than accepting an upload, so an unreachable URL is a
    failure half way through a carousel rather than before it starts. */
+/* Asked again before it is given up: with five posts going out in the same minute the file's host was busy for a moment, one look was all it got,
+   and the sewers' Reel "did not go out" with nothing wrong in it (2026-12-24). A little over a minute in all. */
+const LOOKS = [1 / 3, 2 / 3, 4 / 3, 8 / 3];
 async function reachable(url) {
-  const r = await fetch(url, { method: 'GET', headers: { range: 'bytes=0-0' } }).catch(() => null);
-  return r?.ok ? (r.headers.get('content-type') || '') : null;
+  for (let i = 0; ; i++) {
+    const r = await fetch(url, { method: 'GET', headers: { range: 'bytes=0-0' } }).catch(() => null);
+    if (r?.ok) return r.headers.get('content-type') || '';
+    if (i >= LOOKS.length) return null;
+    console.log(`the file could not be fetched just then (${r?.status || 'no answer'}) — looking again (${i + 1} of ${LOOKS.length})`);
+    await new Promise(done => setTimeout(done, ASK_AGAIN * LOOKS[i]));
+  }
 }
 
 /* A reel.

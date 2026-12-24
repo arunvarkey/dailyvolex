@@ -223,6 +223,12 @@ const toThreads = calls => calls.filter(c => c.path.startsWith('threads:'));
   ok('the round-up’s Stories are not put on Threads, which has none', s.status === 0 && toThreads(s.calls).length === 0);
 }
 
+{
+  const busy = publish('filebusy', [reel]), gone = publish('filegone', [reel]);
+  ok('a film whose host is busy for a moment is looked for again, and goes out', busy.status === 0 && busy.receipts.length === 1 && /looking again \(2 of/.test(busy.out), busy.out.slice(-300));
+  ok('…and one that is not there at all does not', gone.status !== 0 && gone.receipts.length === 0 && /not publicly reachable/.test(gone.out) && at(gone.calls, 'IGUSER/media') < 0, gone.out.slice(-300));
+}
+
 rmSync(join(ROOT, W), { recursive: true, force: true });
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
