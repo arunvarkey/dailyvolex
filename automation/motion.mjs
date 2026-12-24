@@ -67,7 +67,7 @@ import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiv
   FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { groupOf } from './lib/timing.mjs';
 import { endingOf } from './caption.mjs';
-import { betterOf, measure, against, lastOut, reelOut, whyStill } from './lib/better.mjs';
+import { betterOf, measure, against, lastOut, reelOut, whyStill, MINE } from './lib/better.mjs';
 import { sceneBeats, pinned } from './lib/scenes.mjs';
 import { carriedTo } from './lib/plan.mjs';
 import { toldAlready } from './lib/select.mjs';
@@ -940,7 +940,7 @@ async function makeAll(jobs, outDir) {
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
-                    voice: VOICE, pace: PACE, cut: CUT, form: FORM, asked: askedOf(r.story), better: betterOf('news', FORM), measured: { ...measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story), where, checked }), stir: stirOf(dir.film), quiet: variant === 'sombre' }, hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, shown: (tl.cuts || []).map(c => [Math.round(c.at * 10) / 10, c.pic]), narration: r.told.join(' '), ...(ours.length ? { scenes: ours } : {}),
+                    voice: VOICE, pace: PACE, cut: CUT, form: FORM, asked: askedOf(r.story), better: betterOf('news', FORM), measured: { ...measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story), where, checked, ours: [...r.pics.map((p, i) => (p.own ? i : -1)), ...ours.map((_, i) => r.pics.length + i)].filter(i => i >= 0) }), stir: stirOf(dir.film), quiet: variant === 'sombre' }, hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, shown: (tl.cuts || []).map(c => [Math.round(c.at * 10) / 10, c.pic]), narration: r.told.join(' '), ...(ours.length ? { scenes: ours } : {}),
                     pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file || oldPicture(r.story, p.url) ? { file: true, name: p.name } : {}), ...(p.who ? { who: p.who.name, whoAt: p.who.at } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}, the ${look} look`);
@@ -1356,6 +1356,7 @@ async function review() {
     wrong += stands.length ? 1 : 0;
     say(`\n${stands.length ? '🔴' : '✅'} ${p.id} — ${p.seconds} s${m.ear ? `, ${Math.round(100 * m.ear.heard)}% heard` : ''}${out(p.id) ? ' (approved or posted: left as it is)' : ''}`);
     stands.forEach(x => say(`   🔴 ${x}`));
+    if (m.measured?.mine != null) say(`   ${m.measured.mine >= MINE ? '' : '🟠 only '}${Math.round(100 * m.measured.mine)}% of it is our own work (${Math.round(100 * MINE)}% is wanted: another drawing, scenes.mjs --set)`);
     say(`   “${m.narration}”`);
     if (whole) say(`   the news: “${whole.news}”\n   why it matters: “${whole.matters}”`);
     const when = i => { const c = m.shown || [], at = c.map(([t, k], j) => (k === i ? `${Math.round(t)}–${Math.round(c[j + 1]?.[0] ?? p.seconds)} s` : null)).filter(Boolean); return c.length ? ` (${at.join(', ') || 'not shown'})` : ''; };

@@ -108,6 +108,7 @@ export function owedBetter(now = Date.now()) {
    hook or its telling is made shorter, or it is left out.
    `best` is where a point is as good as it need be; `step` the least that
    counts as better. Pure. */
+export const MINE = 0.35;
 export const POINTS = [
   { key: 'seconds', say: 'Shorter', lower: true, step: 1, best: { news: 48, five: 48 } },
   { key: 'hook', say: 'A quicker opening line', lower: true, step: 1, best: { news: 11, five: 11 } },
@@ -160,6 +161,10 @@ export const POINTS = [
   { key: 'landing', say: 'Opening words that land as they are said', step: 1, best: { news: 1 } },
   { key: 'round', say: 'An end that runs into the beginning', step: 1, best: { news: 1 } },
   { key: 'sent', say: 'Asked for to be sent on', step: 1, best: { news: 1 } },
+  /* How much of its time is of our own making: drawn by us, or the owner's film. The owner sent Facebook's own page the same
+     evening: "Creators receive the greatest distribution when they primarily post content that is created by them." Of
+     the 24 Reels out in two days it was a quarter; four drawings make it two fifths. */
+  { key: 'mine', say: 'More of it our own work', step: 0.05, best: { news: MINE } },
 ];
 export const SWIFT = 3.6;
 /* How much the first second of a Reel moves: how far, of 255, the picture has changed from each tenth of a second to the
@@ -200,7 +205,7 @@ const SIZES = { news: f => ({ ...(f >= 12 ? { size: 850, type: 98 } : { size: 62
 
 /* What only the making knows, kept with the Reel (motion.measured). `asks`:
    2 a question written for it, or none allowed (people were hurt); 1 the general one. */
-export function measure(kind, { tl, words, widths = [], asks = 1, where = null, checked = 0 }) {
+export function measure(kind, { tl, words, widths = [], asks = 1, where = null, checked = 0, ours = null }) {
   let shots, spoken, more = {};
   if (kind === 'five') {
     const parts = tl.parts.filter(p => !['intro', 'when', 'end'].includes(p.w)).map(p => p.end - p.at);
@@ -210,17 +215,24 @@ export function measure(kind, { tl, words, widths = [], asks = 1, where = null, 
     shots = at.slice(1).map((x, i) => x - at[i]).slice(1); spoken = tl.endAt - (tl.voice?.lineAt || 0) - 0.45;
     // The shots a viewer sees: not the one under the opening line. The same picture framed the same way is the same shot.
     const seen = tl.cuts.filter(c => c.at >= tl.hookEnd - 1e-6 && c.at < tl.endAt).map(c => `${c.pic} ${c.move}`);
-    more = { ...(tl.hook?.cut != null ? { twoshot: 1 } : {}), dated: where ? 1 : 0, vouched: checked >= 2 ? 1 : 0, again: seen.length - new Set(seen).size, ...(tl.hook && tl.captions[0] ? { blank: +Math.max(0, tl.captions[0].at - tl.hookEnd - 0.35).toFixed(2) } : {}) };
+    more = { ...(ours ? { mine: mineOf(tl, ours) } : {}), ...(tl.hook?.cut != null ? { twoshot: 1 } : {}), dated: where ? 1 : 0, vouched: checked >= 2 ? 1 : 0, again: seen.length - new Set(seen).size, ...(tl.hook && tl.captions[0] ? { blank: +Math.max(0, tl.captions[0].at - tl.hookEnd - 0.35).toFixed(2) } : {}) };
   }
   return { shot: +Math.max(0, ...shots).toFixed(2), wpm: Math.round(words / Math.max(1, spoken) * 60),
     sharp: widths.length ? Math.min(...widths) : null, asks, ...more };
+}
+
+/* The share of the story's time under a picture of our own: `ours`, the numbers of those drawn by us or filmed by the
+   owner. The last page is not counted. Pure. */
+export function mineOf(tl, ours) {
+  const cuts = (tl.cuts || []).filter(c => c.at < tl.endAt), long = cuts.map((c, i) => (cuts[i + 1]?.at ?? tl.endAt) - c.at), all = long.reduce((a, b) => a + b, 0);
+  return all > 0 ? +(long.reduce((a, x, i) => a + (ours.includes(cuts[i].pic) ? x : 0), 0) / all).toFixed(2) : null;
 }
 
 /* A Reel's own numbers, from its post; null where nothing was measured (one made before this). */
 export function marksOf(post) {
   const kind = post?.explain ? 'five' : 'news', m = post?.motion || post?.explain || {}, x = m.measured || {};
   return { kind, seconds: post?.seconds ?? null, hook: m.hook ? count(m.hook) : 99, pictures: (m.pictures || []).length + (m.scenes || []).length,
-    ...SIZES[kind](m.form || 1), ...(kind === 'news' ? { dated: x.dated ?? 0, vouched: x.vouched ?? 0, swift: x.shot == null ? null : +((m.form || 1) >= 16 && x.shot <= SWIFT), alive: x.stir == null ? ((m.form || 1) >= 17 ? null : 0) : +!whyStill(m), twoshot: (m.form || 1) >= 17 ? x.twoshot ?? null : 0 } : {}), ...(kind === 'news' && x.blank != null ? { blank: x.blank } : {}), again: kind === 'news' ? x.again ?? null : null, whole: kind === 'news' ? (m.whole ? 1 : 0) : null, sharp: x.sharp ?? null, shot: x.shot ?? null, heard: m.ear?.heard ?? m.heard ?? null,
+    ...SIZES[kind](m.form || 1), ...(kind === 'news' ? { dated: x.dated ?? 0, vouched: x.vouched ?? 0, swift: x.shot == null ? null : +((m.form || 1) >= 16 && x.shot <= SWIFT), alive: x.stir == null ? ((m.form || 1) >= 17 ? null : 0) : +!whyStill(m), twoshot: (m.form || 1) >= 17 ? x.twoshot ?? null : 0 } : {}), ...(kind === 'news' && x.blank != null ? { blank: x.blank } : {}), again: kind === 'news' ? x.again ?? null : null, whole: kind === 'news' ? (m.whole ? 1 : 0) : null, mine: kind === 'news' ? x.mine ?? null : null, sharp: x.sharp ?? null, shot: x.shot ?? null, heard: m.ear?.heard ?? m.heard ?? null,
     pace: x.wpm != null ? Math.abs(x.wpm - NEWSREADER) : null,
     ...scriptMarks(m.hook, m.narration, m.headline || post?.story, kind),
     cover: post?.coverKey ? count(String(post.coverKey).split('|').slice(1).join(' ')) : null, ask: x.asks ?? 0 };

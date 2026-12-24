@@ -3720,8 +3720,9 @@ is built, tested when it is, and written up here when it lands.
      only a little nearer where the page does not know whom to hold), its words land as they are said, its last moments are
      its own first picture coming down again, and every last page asks for it to be sent on. Quieter where somebody died
      (`calm`). `stirOf` measures the first second of the finished film, and one that hardly moves is not passed (`STIRS`).
-     Not ours to fix in a film: Instagram stops recommending accounts that mostly share what others made, so drawings of
-     our own and the owner's own film are worth more than another newsroom's photograph.
+     And Instagram and Facebook stop recommending accounts that mostly share what others made: the owner sent Facebook's
+     own page of it the same evening. `mineOf` is the share of a Reel's time under a drawing of ours or the owner's film;
+     of 24 out in two days it was a quarter. `MINE`, 35%, is what four drawings make, and it is a point like the others.
 162. **A Reel for nine o'clock was refused at nine o'clock and two seconds (2026-12-24).** Seventeen sixes had been passed
      with `--by 21:00`, chosen for the nine o'clock hour, and put away as it struck: "it was only for before 9:00 pm". The
      hour it was chosen for is in time, and twenty minutes on (`IN_TIME`, lib/auto.mjs). One put away is not chosen again by

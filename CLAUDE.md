@@ -173,6 +173,10 @@ The rules below win over them, and nothing is ever made up.
   short (`scenes.mjs --pages`; an older one of the same people says FILE), and up
   to four drawn by us from the story's own facts: the years, a map, a figure, the
   people counted, a record beside the old one (`scenes.mjs --set`, `--look`).
+  **Four drawn in every Reel**, a third of its time at least (the owner sent
+  Facebook's own page, 2026-12-24: "Creators receive the greatest distribution when
+  they primarily post content that is created by them … avoid reposting videos from
+  other platforms"; ours was a quarter). The owner's own film is worth most.
 - **The voice is the one with the most views on our own account** ("the voice should
   be the one with the highest view on instagram … our account", 2026-12-22): Chatterbox
   after the presenter, with feeling (`presenter-whole-feel`), which read the Gurugram

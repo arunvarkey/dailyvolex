@@ -10968,6 +10968,13 @@ ok('and the word above the headline follows the desk',
       && B.whyStill(m(1.2)) && !B.whyStill(m(4)) && !B.whyStill(m(2.4, { quiet: true })) && B.whyStill(m(1.4, { quiet: true })) && !B.whyStill({ form: 16, measured: { stir: 0.5 } }) && !B.whyStill(m(null))
       && B.measure('news', { tl, words: 20 }).twoshot === 1 && /rush = 1 - easeOut\(t \/ RUSH\)/.test(page) && /drawImage\(FIRST, 0, -H \* \(1 - a\)\)/.test(page) && /send it to a friend/.test(page) && /stir: stirOf\(dir\.film\)/.test(maker) && /throw new Error\(`\$\{id\}: \$\{whyStill/.test(maker);
   })());
+  /* The owner sent Facebook's page the same evening: "the greatest distribution when they primarily post content that is created by them". */
+  ok('how much of a Reel is our own work is measured, by its time, and more of it is better', await (async () => {
+    const B = await import('./lib/better.mjs'), tl = { endAt: 20, hookEnd: 3, captions: [], voice: {}, cuts: [{ at: 0, pic: 0 }, { at: 5, pic: 1 }, { at: 10, pic: 2 }, { at: 14, pic: 0 }, { at: 21, pic: 1 }] };
+    const r = mine => ({ seconds: 40, motion: { form: 17, measured: { mine } } });
+    return B.mineOf(tl, [2]) === 0.2 && B.mineOf(tl, [1, 2]) === 0.45 && B.mineOf(tl, []) === 0 && B.mineOf({ cuts: [], endAt: 0 }, [1]) === null && B.measure('news', { tl, words: 9, ours: [2] }).mine === 0.2 && !('mine' in B.measure('news', { tl, words: 9 }))
+      && B.against(r(0.4), r(0.2)).better.includes('More of it our own work') && B.against(r(0.2), r(0.2)).behind.includes('More of it our own work') && B.against(r(0.36), r(0.4)).best.includes('More of it our own work');
+  })());
   ok('a Reel looked at and passed is not made again for a new form alone', (() => {
     const st = { headline: 'A', display: 'A', ours: 'L.', hook: 'H?', told: ['One.', 'Two.'], photo: { url: 'u' } }, p = { id: 'india-1-moving', of: 'india-1', kind: 'video', story: 'A' };
     const motion = { script: MO.scriptOf(st), headline: 'A', pictures: [], voice: 'v', music: 'news bed, x', form: MO.FORM - 1, narration: MO.narrationOf(st).join(' '), hook: 'H?', heard: 0.99 };

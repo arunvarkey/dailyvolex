@@ -115,6 +115,7 @@ export async function main() {
     const wrong = validate(await load(ROOT, id));
     if (wrong.length) throw new Error(`the edition is not fit to offer after the change: ${wrong.join('; ')}`);
     console.log(`${post}: ${(story.scenes || []).length} drawn picture(s), ${(story.picturePages || []).length} more page(s) to look on`);
+    if (set && (story.scenes || []).length < 4) console.log(`🟠 ${post}: four drawings are wanted, so that a third of the Reel is our own work (lib/better.mjs, MINE)`);
   }
   if (into != null) { await look((story.scenes || []).map(pinned), join(ROOT, into || 'work/scene')); console.log(`drawn into ${into || 'work/scene'}`); }
 }

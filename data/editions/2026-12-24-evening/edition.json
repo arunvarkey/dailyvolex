@@ -8276,6 +8276,20 @@
               "icon": "store"
             },
             {
+              "say": 4,
+              "word": "wrong",
+              "kind": "list",
+              "title": "Meta says",
+              "items": [
+                {
+                  "label": "The court has got it wrong"
+                },
+                {
+                  "label": "It will appeal"
+                }
+              ]
+            },
+            {
               "say": 5,
               "word": "100,000",
               "kind": "number",
@@ -13120,6 +13134,23 @@
               "big": "60 days",
               "small": "until the eggs could hatch",
               "icon": "calendar"
+            },
+            {
+              "say": 5,
+              "word": "fenced",
+              "kind": "list",
+              "title": "The nest, for now",
+              "items": [
+                {
+                  "label": "Fenced off"
+                },
+                {
+                  "label": "Left where it is"
+                },
+                {
+                  "label": "Neighbours keeping watch"
+                }
+              ]
             }
           ],
           "byHand": true,
