@@ -5970,6 +5970,16 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
   ok('adding to an edition moves its time on, and nothing else',
     (() => { const t2 = pointTo(t1, { ...day, toppedAt: '2026-12-05T10:02:00.000Z' }, now);
       return t2.regular.toppedAt === '2026-12-05T10:02:00.000Z' && t2.regular.id === day.id && t2.breaking.length === 1; })());
+  // 2026-12-24: the morning list took yesterday's morning off, and a Reel free to go at nine with it.
+  ok('a whole day of lists stays in sight behind a new one, newest first, and nothing two days old', (() => {
+    const list = (id, slot, builtAt) => ({ id, kind: 'daily', slot, builtAt });
+    let t = null; const say = (e, at) => { t = pointTo(t, e, Date.parse(at)); };
+    for (const [d, s, h] of [['22', 'evening', '12'], ['23', 'morning', '02'], ['23', 'midday', '07'], ['23', 'evening', '12'], ['24', 'morning', '02']])
+      say(list(`2026-12-${d}${s === 'morning' ? '' : '-' + s}`, s, `2026-12-${d}T${h}:30:00.000Z`), `2026-12-${d}T${h}:31:00Z`);
+    const day1 = t.earlier.map(e => e.id).join() === '2026-12-23-evening,2026-12-23-midday,2026-12-23' && t.regular.id === '2026-12-24';
+    say(list('2026-12-26', 'morning', '2026-12-26T01:30:00.000Z'), '2026-12-26T01:31:00Z');
+    return day1 && t.earlier.map(e => e.id).join() === '2026-12-24';
+  })());
   ok('a breaking story half a day old is no longer listed, and a correction never is',
     pointTo(t1, day, now + 13 * 3600000).breaking.length === 0
     && pointTo(t0, { id: '2026-12-05-correction-1100', kind: 'correction', builtAt: '2026-12-05T09:31:00.000Z' }, now).breaking.length === 0

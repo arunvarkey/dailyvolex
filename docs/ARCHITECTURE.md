@@ -3595,6 +3595,11 @@ is built, tested when it is, and written up here when it lands.
      (`shotPlan`). And a headline that reads like a Reel already out says so in red when it is set (`headline.mjs`): the
      mine's ten arrests, shortened, read as its families' jobs of two days before, and for fifty minutes nobody made it.
 
+139. **A new list may not take a ready Reel off the shelf** (2026-12-24). Only the two lists before the one shown were kept in sight.
+     On 24 December the morning list was the fourth in a day, so the one of 23 December's morning went, an hour before
+     El Niño was to go by itself, and with it two the owner had been sent to tap. Three are kept now, a whole day of
+     them (`EARLIER_SHOWN`, lib/edition.mjs). `auto.mjs --next` is read after every new list, not only before an hour.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

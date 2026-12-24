@@ -540,6 +540,8 @@ export async function saveSpecial(root, edition) {
   return dir;
 }
 
+/* How many lists before the one shown are kept in sight: a day of them. */
+export const EARLIER_SHOWN = 3;
 /* The pointer the phone reads, after `edition` has been saved. Pure. */
 export function pointTo(today, edition, now = Date.now()) {
   const ptr = {
@@ -550,10 +552,12 @@ export function pointTo(today, edition, now = Date.now()) {
     ...(edition.own ? { own: true } : {}),
   };
   const out = { regular: today?.regular || null, breaking: [...(today?.breaking || [])] };
-  // The list just before: its Reels not posted yet stay on the Reels page when a new list comes (lib/board.mjs).
+  /* The lists just before: their Reels not posted yet stay on the Reels page when a new list comes (lib/board.mjs), and
+     auto-post finds them there. A whole day of them: with two, the morning list of 24 December took the one of the
+     23rd off, and with it El Niño, free to go an hour later, and two sent to the owner to tap. */
   const was = out.regular && out.regular.id !== edition.id && slotOfId(edition.id) ? [out.regular] : [];
   out.earlier = [...was, ...(today?.earlier || [])].filter((b, i, all) => b.id !== edition.id && all.findIndex(x => x.id === b.id) === i
-    && now - Date.parse(b.builtAt) < 48 * 3600000).slice(0, 2);
+    && now - Date.parse(b.builtAt) < 48 * 3600000).slice(0, EARLIER_SHOWN);
   if (!out.earlier.length) delete out.earlier;
   if (slotOfId(edition.id)) out.regular = ptr;
   else if (edition.kind === 'breaking')
