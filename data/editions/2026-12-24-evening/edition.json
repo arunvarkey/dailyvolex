@@ -19009,7 +19009,11 @@
           },
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-24T22:04:11.437Z",
+            "made": "business-5-moving"
+          }
         }
       ],
       "posts": [
@@ -19360,6 +19364,223 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "business-5-moving",
+          "of": "business-5",
+          "story": "HDFC and ICICI will stop texts for UPI payments up to Rs 500 from January",
+          "files": [
+            "data/editions/2026-12-24-evening/business/5/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-24-evening/business/5/moving-cover.jpg",
+          "poster": "data/editions/2026-12-24-evening/business/5/moving-cover.jpg",
+          "small": "data/editions/2026-12-24-evening/business/5/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-24-evening/caption-business-5-moving.txt",
+          "alts": "",
+          "coverKey": "1|The text your bank will stop sending",
+          "drawn": "2026-12-24T22:04:11.437Z",
+          "seconds": 39,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-24T22:04:11.437Z",
+            "script": "HDFC Bank stops on January 1 and ICICI Bank on January 7, so a small payment you never made will be easier to miss.",
+            "headline": "HDFC and ICICI will stop texts for UPI payments up to Rs 500 from January",
+            "figures": [
+              "500"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 17,
+            "asked": "[null,null,null]",
+            "better": [
+              "It moves from the very first moment, where the first second stood almost still",
+              "The opening line has two shots, the second one closer",
+              "Each word of the opening line lands as it is said",
+              "The end runs back into the beginning, so that it plays round again",
+              "Every last page asks people to send it on, which is what brings new people"
+            ],
+            "measured": {
+              "shot": 3.48,
+              "wpm": 181,
+              "sharp": 1440,
+              "asks": 2,
+              "mine": 1,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 5.43,
+              "quiet": false
+            },
+            "hook": "Your phone may stay silent when money leaves your account.",
+            "heard": 0.9502262443438914,
+            "look": "frame",
+            "mood": "economy",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.4,
+                1
+              ],
+              [
+                6.7,
+                1
+              ],
+              [
+                9.3,
+                2
+              ],
+              [
+                11.8,
+                3
+              ],
+              [
+                15.3,
+                3
+              ],
+              [
+                18.6,
+                4
+              ],
+              [
+                20.5,
+                4
+              ],
+              [
+                22.3,
+                0
+              ],
+              [
+                24.5,
+                5
+              ],
+              [
+                26.7,
+                5
+              ],
+              [
+                28.4,
+                6
+              ],
+              [
+                30.2,
+                6
+              ],
+              [
+                32.4,
+                7
+              ],
+              [
+                34.4,
+                7
+              ]
+            ],
+            "narration": "Your phone may stay silent when money leaves your account. From January 1, HDFC Bank will stop texting customers about UPI payments of Rs 500 or less. ICICI follows on January 7, for all kinds of electronic payment that small. New Reserve Bank rules leave it to each bank whether such a sum needs a message. A bigger one will still bring a text, and email goes on for any amount, if you have signed up for it. So if somebody takes a little at a time, nothing may warn you until you look. Give your bank an email address, and go through your statement each week.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "January",
+                "kind": "number",
+                "big": "January 1",
+                "small": "when HDFC Bank's texts stop",
+                "icon": "calendar"
+              },
+              {
+                "say": 1,
+                "word": "500",
+                "kind": "number",
+                "big": "Rs 500",
+                "small": "or less, paid by UPI",
+                "icon": "smartphone"
+              },
+              {
+                "say": 2,
+                "word": "ICICI",
+                "kind": "number",
+                "big": "January 7",
+                "small": "when ICICI Bank's texts stop",
+                "icon": "calendar"
+              },
+              {
+                "say": 3,
+                "word": "rules",
+                "kind": "list",
+                "title": "What the new rules say",
+                "items": [
+                  {
+                    "label": "Up to Rs 500: the bank decides",
+                    "icon": "landmark"
+                  },
+                  {
+                    "label": "Above Rs 500: a text must come",
+                    "icon": "message-square"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "email",
+                "kind": "number",
+                "big": "Every amount",
+                "small": "still comes to your email",
+                "icon": "file-text"
+              },
+              {
+                "say": 5,
+                "word": "little",
+                "kind": "number",
+                "big": "Easy to miss",
+                "small": "a small payment you never made",
+                "icon": "triangle-alert"
+              },
+              {
+                "say": 6,
+                "word": "Give",
+                "kind": "list",
+                "title": "Two things to do",
+                "items": [
+                  {
+                    "label": "Give the bank your email",
+                    "icon": "file-text"
+                  },
+                  {
+                    "label": "Read your statement each week",
+                    "icon": "search"
+                  }
+                ]
+              }
+            ],
+            "plate": {
+              "icons": [
+                "message-square",
+                "smartphone",
+                "ban"
+              ],
+              "tone": "indigo"
+            },
+            "pictures": [
+              {
+                "url": "drawn:message-square+smartphone+ban",
+                "pageUrl": null,
+                "look": "4c0f2b2d2b0e8ea9",
+                "middle": "cc1f2b2d2b0e8ea9"
+              }
+            ],
+            "ear": {
+              "heard": 0.991,
+              "bad": [
+                "a hole after “ICICI”: “ICICI follows on January 7, for all kinds of electronic payment that small.”"
+              ]
+            },
+            "tries": 1
+          }
         }
       ]
     }
@@ -19394,6 +19615,6 @@
     "15 of 42 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-24T21:17:23.222Z",
-  "revisedAt": "2026-12-24T21:19:25.851Z",
+  "revisedAt": "2026-12-24T22:04:11.437Z",
   "checkedAt": "2026-12-24T21:17:23.222Z"
 }
