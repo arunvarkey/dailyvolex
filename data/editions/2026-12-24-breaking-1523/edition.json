@@ -579,7 +579,21 @@
             "https://www.thehindu.com/news/national/2-indian-seafarers-missing-after-oil-tanker-struck-by-projectile-off-oman-coast/article71853757.ece",
             "https://th-i.thgim.com/public/incoming/2sug1j/article71853784.ece/alternates/LANDSCAPE_1200/Iran_War_Strait_of_Hormuz_61686.jpg"
           ],
-          "photoError": "no picture — the owner’s choice"
+          "photoError": "no picture — the owner’s choice",
+          "moving": {
+            "at": "2026-12-24T15:42:37.514Z",
+            "made": "india-1-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTczODJiMzEwLWZmYTgtMTFmMS05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
+              "page": "https://www.tribuneindia.com/news/india/2-indian-seafarers-missing-after-oil-tanker-struck-by-projectile-off-oman-coast/"
+            },
+            {
+              "url": "https://cms.patrika.com/wp-content/uploads/2026/12/Oil-Tanker-Attack.webp",
+              "page": "https://www.patrika.com/world-news/gulf-of-oman-oil-tanker-attack-two-indian-sailors-missing-21296979"
+            }
+          ]
         }
       ],
       "posts": [
@@ -600,6 +614,179 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-1-moving",
+          "of": "india-1",
+          "story": "Two Indian sailors missing after an attack on a ship off Oman",
+          "files": [
+            "data/editions/2026-12-24-breaking-1523/india/1/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-24-breaking-1523/india/1/moving-cover.jpg",
+          "poster": "data/editions/2026-12-24-breaking-1523/india/1/moving-cover.jpg",
+          "small": "data/editions/2026-12-24-breaking-1523/india/1/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-24-breaking-1523/caption-india-1-moving.txt",
+          "alts": "",
+          "coverKey": "1|Two sailors, still missing",
+          "drawn": "2026-12-24T15:42:37.514Z",
+          "seconds": 40,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-24T15:42:37.514Z",
+            "script": "Eight of the 13 Indian crew are safely ashore, three are being treated, and two have not been found.",
+            "headline": "Two Indian sailors missing after an attack on a ship off Oman",
+            "figures": [
+              "2"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 16,
+            "asked": "[null,null,null,{\"where\":\"Shinas, Oman · Thursday\"}]",
+            "better": [
+              "No shot waits: none is on for more than three and a half seconds",
+              "Where and when it happened is on the first picture",
+              "“What’s new” and “Why it matters” are marked as they are told",
+              "A dark picture is lifted, so that it can be seen on a phone in daylight",
+              "The last page says how many newsrooms it was checked against"
+            ],
+            "measured": {
+              "shot": 3.1,
+              "wpm": 195,
+              "sharp": 800,
+              "asks": 2,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "Of 13 Indian sailors on this ship, two are still missing.",
+            "heard": 0.9685786435786435,
+            "look": "top",
+            "mood": "conflict",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.1,
+                1
+              ],
+              [
+                6.1,
+                2
+              ],
+              [
+                7.9,
+                2
+              ],
+              [
+                10.8,
+                3
+              ],
+              [
+                13.7,
+                0
+              ],
+              [
+                16.2,
+                1
+              ],
+              [
+                18.9,
+                0
+              ],
+              [
+                21.7,
+                1
+              ],
+              [
+                23.8,
+                4
+              ],
+              [
+                26.9,
+                0
+              ],
+              [
+                30,
+                1
+              ],
+              [
+                33,
+                0
+              ],
+              [
+                35.3,
+                0
+              ]
+            ],
+            "narration": "Of 13 Indian sailors on this ship, two are still missing. The tanker Al Tarf was at anchor off Shinas, in Oman, when it was attacked on Thursday, India's government says. Eight of the Indian sailors are safely ashore, with one from Bangladesh, and three more are being treated in hospital. A British shipping agency gives a different account, and says it was a tug tied to the tanker that was hit. By June, at least seven Indian sailors had already been killed in attacks on ships in this war, and more ships with Indian crews have been hit since. Who fired this time has not been said, and Oman's coast guard is still searching for the two men.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Shinas",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "om",
+                    "label": "Shinas, Oman",
+                    "ll": [
+                      24.74,
+                      56.47
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "Eight",
+                "kind": "list",
+                "items": [
+                  {
+                    "label": "8 safely ashore"
+                  },
+                  {
+                    "label": "3 in hospital"
+                  },
+                  {
+                    "label": "2 missing"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "seven",
+                "kind": "number",
+                "big": "7 or more",
+                "small": "Indian sailors killed by June",
+                "icon": "ship"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTczODJiMzEwLWZmYTgtMTFmMS05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
+                "pageUrl": "https://www.tribuneindia.com/news/india/2-indian-seafarers-missing-after-oil-tanker-struck-by-projectile-off-oman-coast/",
+                "look": "0303050721301e27",
+                "middle": "0201020340702d66"
+              },
+              {
+                "url": "https://cms.patrika.com/wp-content/uploads/2026/12/Oil-Tanker-Attack.webp",
+                "pageUrl": "https://www.patrika.com/world-news/gulf-of-oman-oil-tanker-attack-two-indian-sailors-missing-21296979",
+                "look": "c7e36764e8ae2738",
+                "middle": "07c266e66e46a6b8"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     }
@@ -608,6 +795,6 @@
     "\"Two Indian sailors missing after an attack o…\" — The headline states this as fact; Times of India reports it as somebody’s claim: “2 Indian seafarers missing after tanker hit by projectile off Oman; MEA condemns attack”.",
     "no photo — no picture — the owner’s choice"
   ],
-  "revisedAt": "2026-12-24T15:28:40.254Z",
+  "revisedAt": "2026-12-24T15:42:37.514Z",
   "checkedAt": "2026-12-24T15:23:25.821Z"
 }
