@@ -23,6 +23,8 @@ import { find, whyNot, stamp } from './lib/revise.mjs';
 import { whyNotHeadline, whyNotLooked } from './lib/ours.mjs';
 import { detailLinesOf } from './lib/compose.mjs';
 import { readJson } from './lib/store.mjs';
+import { reelOut } from './lib/better.mjs';
+import { toldAlready } from './lib/select.mjs';
 import { serve, drawPost, renderOptions } from './render.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -107,5 +109,8 @@ async function main() {
   const wrong = validate(await load(ROOT, id));
   if (wrong.length) throw new Error(`the list is not fit to offer after the change: ${wrong.join('; ')}`);
   console.log(`${postId}: “${now}”\n   was “${was}”`);
+  // Its new words may be those of a Reel already out: then no Reel is made of it, and nobody said so for fifty minutes (the mine, 2026-12-24).
+  const before = reelOut(story, posted, toldAlready);
+  if (before) console.log(`🔴 ${postId}: it now reads as “${before.title}”, a Reel that is out (${String(before.posted).slice(0, 16)}): no Reel is made of it. If this is new news, say in the headline what is new.`);
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch(e => { console.error(`headline: ${e.message}`); process.exit(1); });
