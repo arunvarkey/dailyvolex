@@ -2297,10 +2297,11 @@
           "ownHeadline": true,
           "ours": "At least 54 people are dead and 60 missing after a landslide in southern Peru, the second to hit the country in a week.",
           "picturePages": [
+            "now:https://elcomercio.pe/peru/puno/puno-huaico-de-gran-magnitud-en-san-gaban-arrastra-buses-y-combis-y-deja-muertos-y-desaparecidos-ultimas-noticia/",
+            "now:https://diariocorreo.pe/edicion/puno/huaico-en-puno-mas-de-250-efectivos-buscan-a-60-desaparecidos-en-san-gaban-noticia",
+            "now:https://rpp.pe/peru/puno/huaico-en-puno-aumenta-cifra-de-muertos-en-san-gaban-noticia-1724007",
+            "now:https://www.radionacional.gob.pe/noticias/nacionales/puno-huaico-en-la-interoceanica-sur-deja-54-fallecidos-y-60-heridos",
             "now:https://bnonews.com/index.php/2026/12/death-toll-from-peru-landslide-rises-to-54-60-still-missing/",
-            "now:https://thebostonreport.com/2026/12/23/peru-landslide-puno-san-gaban-death-toll/",
-            "now:https://antigua.news/2026/12/22/peru-puno-san-gaban-landslide-search",
-            "now:https://www.newsy-today.com/peru-san-gaban-mudslide-kills-31-second-five-days/",
             "now:https://www.aljazeera.com/news/2026/12/23/dozens-dead-in-second-landslide-to-hit-peru-in-a-week"
           ],
           "coverLine": "54 dead, 60 missing in Peru",
@@ -2341,7 +2342,20 @@
           "moving": {
             "at": "2026-12-24T02:58:05.244Z",
             "made": "world-1-moving"
-          }
+          },
+          "photoPassed": [
+            "https://cdn.sanity.io/images/83r2m4ky/production/df62d735e9dabd052531053266a5d1770ea6c271-1672x941.png?w=1200&fit=max&fm=jpg&q=65",
+            "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/30df/live/7b4b5330-fe32-11f1-b462-6bbda1ac84cb.png",
+            "https://i0.wp.com/thebostonreport.com/wp-content/uploads/2026/12/san-gaban-puno-peru-bridge.jpg"
+          ],
+          "photoPassedLooks": [
+            "3c34ec9cac6f281c",
+            "f366c636968ee464",
+            "8a8f8a4044482053",
+            "050d0c9202440410",
+            "181c078b6361dd5e",
+            "183c070dc4e4bebf"
+          ]
         },
         {
           "headline": "\"Reprehensible\": Canada Summons Russian Ambassador Over Drone Strike In Kyiv",
@@ -2930,10 +2944,11 @@
             }
           ],
           "picturePages": [
-            "now:https://abcnews.com/Entertainment/wireStory/court-closes-case-mexican-vampire-author-accused-inciting-139157745",
             "now:https://www.yahoo.com/news/world/articles/court-closes-case-against-mexican-000334772.html",
-            "now:https://www.newser.com/story/402145/vampire-novelist-charged-with-inspiring-copycat-killing.html",
-            "now:https://www.sfgate.com/entertainment/article/court-closes-case-against-mexican-vampire-author-22595995.php"
+            "now:https://www.sfgate.com/entertainment/article/court-closes-case-against-mexican-vampire-author-22595995.php",
+            "now:https://www.infobae.com/america/the-new-york-times/2026/12/22/escribio-una-novela-de-vampiros-autoridades-de-mexico-lo-acusan-de-inspirar-un-asesinato/",
+            "now:https://www.eldiario.es/cultura/fiscalia-mexicana-detiene-escritor-novela-vampiros-apologia-feminicidio_1_13752619.html",
+            "now:https://www.telemundo.com/noticias/noticias-telemundo/internacional/sergio-rodriguez-escrito-mexico-novela-vampiros-asesinato-jalisco-rcna615960"
           ],
           "coverLine": "Arrested over his own novel",
           "hook": "He wrote a vampire novel, and police arrested him for it.",
@@ -2950,6 +2965,18 @@
             "matters": "It matters to anyone who writes, as the state's governor now says nobody can be prosecuted for a novel."
           },
           "scenes": [
+            {
+              "say": 1,
+              "word": "Mexico",
+              "kind": "map",
+              "map": "world",
+              "marks": [
+                {
+                  "id": "mx",
+                  "label": "Mexico"
+                }
+              ]
+            },
             {
               "say": 2,
               "word": "2013",
@@ -2972,12 +2999,41 @@
               "big": "1,000 copies",
               "small": "of the novel given back, and more",
               "icon": "book-open"
+            },
+            {
+              "say": 5,
+              "word": "governor",
+              "kind": "list",
+              "title": "What Mexico says now",
+              "items": [
+                {
+                  "label": "Free expression comes first",
+                  "icon": "megaphone"
+                },
+                {
+                  "label": "No trial for writing a novel",
+                  "icon": "gavel"
+                }
+              ]
             }
           ],
           "moving": {
             "at": "2026-12-24T02:57:45.245Z",
             "made": "world-5-moving"
-          }
+          },
+          "photoPassed": [
+            "https://cdn.newser.com/image/1732199-17-20261223132852-vampire-novelist-charged-inspiring-copycat-killing.jpeg",
+            "https://cdn.newser.com/image/1732206-12-20261223141003.jpeg",
+            "https://s.abcnews.com/images/US/abc_news_default_2000x2000_update_16x9_992.jpg"
+          ],
+          "photoPassedLooks": [
+            "43420c2870000c1c",
+            "8081cf48d8100e3e",
+            "0daaaa8aaaaa8a28",
+            "064c4c4d4d49c9c9",
+            "2858cf4bcb9d1838",
+            "f03c95949e3b7cf8"
+          ]
         },
         {
           "headline": "Venezuelan shipping tycoon Ruperti says his detention followed bid to recoup $610 million from PDVSA",

@@ -3616,6 +3616,13 @@ is built, tested when it is, and written up here when it lands.
 142. **A red mark on the automatic tests is read the same hour.** They had failed since 23:47 the night before, over a
      button the app's test did not know (`/auto off`, there only while auto-post is on), and nobody looked.
 
+143. **Of the first four Reels of 24 December, none could be sent as it came.** Another newsroom's name was the first thing
+     in one and its last page (“abc_news_default…”: `STAND_IN`, lib/newspics.mjs); a bus on a mountain road under
+     “the second deadly landslide” was a made picture with a news site's name on it; zoo tigers stood for two dead cubs;
+     a company's sign opened another. Pages of small sites that write from the wires bring made and library pictures.
+     So the pages asked for (`scenes.mjs --pages`) are those of the place itself, in its own language: Peru's papers
+     for Peru, not a site in Antigua.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

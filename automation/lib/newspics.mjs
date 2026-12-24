@@ -141,8 +141,12 @@ export const PNG_WHILE = 5;
 export const isPng = u => /\.png(?:$|[?&#])/i.test(String(u || ''));
 export const pngsLast = groups => [...groups.filter(g => !isPng(g.tries?.at(-1))), ...groups.filter(g => isPng(g.tries?.at(-1)))];
 // Several pictures made into one is no photograph of anything: "…/MixCollage-21-Dec-2026-…" in the Gurugram fire's Reel.
-const MADE_UP = /collage|montage|composite|mosaic|split-?screen|side-?by-?side/i;
-export const isStockish = url => STOCKISH.test(String(url || '')) || isGenericName(url) || MADE_UP.test(String(url || '').split('?')[0].split('/').pop() || '');
+// (Not "mosaic": one was the news itself, found at Alexander's school, 24 December.)
+const MADE_UP = /collage|montage|composite|split-?screen|side-?by-?side/i;
+/* What a newsroom shows where it has no picture: its own name. "abc_news_default_2000x2000_…" opened the Reel of a novelist in
+   Mexico, came back twice and ended it (24 December, seen before it was sent). */
+const STAND_IN = /news[-_]?default|(?:^|[-_])default[-_](?:image|img|thumb|og|share|social|logo|\d{3,4}x\d{3,4})|place-?holder|fall-?back|no[-_]?image|(?:^|[-_])(?:site|share|social|og)[-_](?:logo|image|default)/i;
+export const isStockish = url => STOCKISH.test(String(url || '')) || isGenericName(url) || [MADE_UP, STAND_IN].some(x => x.test(String(url || '').split('?')[0].split('/').pop() || ''));
 
 /* A picture its newsroom put up a week or more before the story: a file
    picture, whatever it shows. Many addresses say when ("…/uploads/2026/11/

@@ -10966,6 +10966,12 @@ ok('and the word above the headline follows the desk',
       && fig('Train stopped at Platform 4 with 300 people aboard') === '[{"n":"300","pre":"","label":"people aboard"}]'
       && (await import('./lib/newspics.mjs')).isStockish('https://images.news18.com/ibnlive/uploads/2026/12/MixCollage-21-Dec-2026-10-05-AM-4517.jpg')
       && !(await import('./lib/newspics.mjs')).isStockish('https://akm-img-a-in.tosshub.com/businesstoday/images/story/202612/6b28c-gurugram-fire-211323109-16x9.png'));
+    ok('what a newsroom shows where it has no picture is its own name, and is no picture; a mosaic may be the news itself', await (async () => {
+      const { isStockish } = await import('./lib/newspics.mjs');
+      return isStockish('https://s.abcnews.com/images/US/abc_news_default_2000x2000_update_16x9_992.jpg') && isStockish('https://x.example/img/og-default.jpg?x=1') && isStockish('https://x.example/a/placeholder-1200.png') && isStockish('https://x.example/default-image.jpg')
+        && !isStockish('https://www.heritagedaily.com/wp-content/uploads/2026/12/mieza-mosaic-1.jpg') && !isStockish('https://s.abcnews.com/images/International/greece-mosaic-ap-jef-251221_1766_hpMain_16x9_992.jpg')
+        && !isStockish('https://x.example/2026/12/court-defaulters-bank.jpg');
+    })());
     ok('"10 to 12" is one figure, "415 to 5" a vote of two, and a label does not end on "were"',
       fig('Around 10 to 12 fire tenders were rushed') === '[{"n":"10–12","pre":"Around","label":"fire tenders"}]'
       && JSON.stringify(MO.figures('overrode the veto by 415 to 5 votes').map(f => f.n)) === '["415","5"]', fig('Around 10 to 12 fire tenders were rushed'));
