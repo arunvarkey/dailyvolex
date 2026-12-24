@@ -12063,6 +12063,12 @@ ok('and the word above the headline follows the desk',
     && ['told.mjs', 'from-story.mjs'].every(f => /saidShort\(scriptShort\(/.test(readFileSync(join(TEST_ROOT, 'automation', f), 'utf8'))), JSON.stringify([short, fine]));
 }
 
+/* A bank whose name is its letters: five of them, three vowels, said as one odd word (2026-12-24). */
+{
+  const { forSpeech } = await import('./lib/motion.mjs');
+  ok('a bank, a board or an institute known by its letters is said by them; one said as a word still is', forSpeech('ICICI follows HDFC on UPI, and UIDAI and EPFO too') === 'I C I C I follows H D F C on U P I, and U I D A I and E P F O too' && forSpeech('NASA and AIIMS') === 'NASA and AIIMS', forSpeech('ICICI follows HDFC on UPI, and UIDAI and EPFO too'));
+}
+
 /* A news channel's mark at the edge of the picture a Reel opened on, seen in its ninth making (2026-12-24). */
 {
   const src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'), { wholeSheet } = await import('./motion.mjs'), dir = join(TEST_ROOT, 'work', `whole-test-${process.pid}`);

@@ -1064,7 +1064,7 @@ export function numbersSaid(text) {
    said as words ("NATO", "ISRO", "BRICS") are said so. */
 const SAID_AS_WORDS = new Set(['AAP', 'BRICS', 'NATO', 'NASA', 'ISRO', 'SEBI', 'FIFA', 'UEFA', 'OPEC', 'AIIMS', 'UNICEF', 'UNESCO', 'ASEAN',
   'SAARC', 'COVID', 'NEET', 'NITI', 'ISIS', 'SWAT', 'RAM', 'SIM', 'PIN', 'OTT']);
-const SAID_AS_LETTERS = new Set(['AIADMK', 'AIMIM', 'AIFF', 'IAEA', 'OECD', 'IOC', 'UEFA_']);
+const SAID_AS_LETTERS = new Set(['AIADMK', 'AIMIM', 'AIFF', 'IAEA', 'OECD', 'IOC', 'UEFA_', 'ICICI', 'IDBI', 'UIDAI', 'EPFO', 'AICTE', 'ICAI', 'NIELIT', 'IIIT']);
 const spelt = w => SPELL[w] || (SAID_AS_LETTERS.has(w) ? w.split('').join(' ') : SAID_AS_WORDS.has(w) || w.length > 5 ? w
   : w.length <= 3 || (w.match(/[AEIOU]/g) || []).length <= 1 ? w.split('').join(' ') : w);
 export function forSpeech(text) {
