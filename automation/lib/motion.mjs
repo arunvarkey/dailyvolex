@@ -457,7 +457,7 @@ export const SCENE_HOLD = 3.6;
    a cut lands on a caption, and one that would keep the shot past this comes a caption early (form 16, 2026-12-24). A
    drawing that still runs longer is cut on itself, another of the story's photographs coming up behind it. */
 export const SHOT_MOST = 3.4;
-export const holdOf = scene => { const n = (scene?.items || scene?.marks || scene?.parts || []).length; return n >= 4 ? SCENE_HOLD : n === 3 ? 3.2 : scene?.kind === 'map' ? 2.6 : 2.8; };
+export const holdOf = scene => { const n = (scene?.items || scene?.marks || scene?.parts || []).length; return n >= 4 ? SCENE_HOLD : n === 3 ? 3.6 : scene?.kind === 'map' ? 3.1 : 3.5; };   // 3.2, 2.6 and 2.8 until 2026-12-24: four of them made 29% of a Reel, and a third is wanted (lib/better.mjs, MINE)
 export function shotPlan(tl, pictures = 1) {
   const list = Array.isArray(pictures) ? (pictures.length ? pictures : [{}]) : Array.from({ length: Math.max(1, Math.floor(pictures) || 1) }, () => ({}));
   const n = list.length, aim = n > 1 ? SHOT : SHOT_ONE;

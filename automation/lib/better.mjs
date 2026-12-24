@@ -108,7 +108,7 @@ export function owedBetter(now = Date.now()) {
    hook or its telling is made shorter, or it is left out.
    `best` is where a point is as good as it need be; `step` the least that
    counts as better. Pure. */
-export const MINE = 0.35;
+export const MINE = 0.33;
 export const POINTS = [
   { key: 'seconds', say: 'Shorter', lower: true, step: 1, best: { news: 48, five: 48 } },
   { key: 'hook', say: 'A quicker opening line', lower: true, step: 1, best: { news: 11, five: 11 } },

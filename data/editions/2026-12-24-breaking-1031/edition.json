@@ -504,11 +504,20 @@
           "scenes": [
             {
               "say": 1,
-              "word": "27",
-              "kind": "number",
-              "big": "27",
-              "small": "killed, at least, officials say",
-              "icon": "users"
+              "word": "officials",
+              "kind": "list",
+              "title": "What officials say",
+              "items": [
+                {
+                  "label": "A suicide bomber"
+                },
+                {
+                  "label": "Explosives among the mourners"
+                },
+                {
+                  "label": "At least 27 people killed"
+                }
+              ]
             },
             {
               "say": 3,
@@ -544,7 +553,7 @@
             },
             {
               "say": 5,
-              "word": "alert",
+              "word": "officials",
               "kind": "list",
               "title": "Now",
               "items": [
@@ -591,7 +600,8 @@
           "photoPassed": [
             "https://www.thenews.pk/assets/uploads/updates/2026-12-24/1456309_5143663_updates.jpg",
             "https://idsb.tmgrup.com.tr/ly/uploads/images/2026/12/24/thumbs/1200x675/476360.jpg",
-            "https://images.firstpost.com/uploads/2026/12/Firstpost-1920x1080-239-2026-12-56e0e635cf3de30628f790e8d38e72ee-1200x675.jpg?im=FitAndFill,width=1200,height=675"
+            "https://images.firstpost.com/uploads/2026/12/Firstpost-1920x1080-239-2026-12-56e0e635cf3de30628f790e8d38e72ee-1200x675.jpg?im=FitAndFill,width=1200,height=675",
+            "https://www.thenews.pk/assets/uploads/updates/2026-12-24/1456309_2488163_updates.jpg"
           ],
           "photoPassedLooks": [
             "330f47656b5790a6",
@@ -599,7 +609,9 @@
             "4f31317767c76763",
             "5e796ad3858147e0",
             "1733639a920b694e",
-            "b7a1c99c3a8aca9e"
+            "b7a1c99c3a8aca9e",
+            "4707230b0b353d2d",
+            "0305a88c847b6b67"
           ],
           "onlyPictures": [
             "614cad0a",
@@ -614,14 +626,14 @@
           ],
           "pictureAt": [
             {
-              "match": "pic_1793851943",
-              "say": 3,
-              "word": "Taliban"
+              "match": "kyml3bfj8_suicide-bomb",
+              "say": 2,
+              "word": "village"
             },
             {
-              "match": "1456309_012720",
+              "match": "pic_1793851943",
               "say": 3,
-              "word": "region"
+              "word": "state"
             }
           ]
         }

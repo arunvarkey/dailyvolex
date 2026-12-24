@@ -3722,7 +3722,7 @@ is built, tested when it is, and written up here when it lands.
      (`calm`). `stirOf` measures the first second of the finished film, and one that hardly moves is not passed (`STIRS`).
      And Instagram and Facebook stop recommending accounts that mostly share what others made: the owner sent Facebook's
      own page of it the same evening. `mineOf` is the share of a Reel's time under a drawing of ours or the owner's film;
-     of 24 out in two days it was a quarter. `MINE`, 35%, is what four drawings make, and it is a point like the others.
+     of 24 out in two days it was a quarter. `MINE`, a third, is what four drawings make, each up for some three and a half seconds (`holdOf`), and it is a point like the others.
 162. **A Reel for nine o'clock was refused at nine o'clock and two seconds (2026-12-24).** Seventeen sixes had been passed
      with `--by 21:00`, chosen for the nine o'clock hour, and put away as it struck: "it was only for before 9:00 pm". The
      hour it was chosen for is in time, and twenty minutes on (`IN_TIME`, lib/auto.mjs). One put away is not chosen again by
