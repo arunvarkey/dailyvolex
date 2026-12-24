@@ -37,6 +37,7 @@
  *
  * Pure. What to make and how, or why not; automation/clip.mjs does it.
  */
+import { pageOf } from './better.mjs';
 
 export const CLIP_MIN = 3;
 export const CLIP_MAX = 90;
@@ -56,7 +57,7 @@ export const clipFilesOf = (folder, n = 1) => n > 1
 export function sameClip(a, b) {
   const na = postNumber(a), nb = postNumber(b);
   if (na || nb) return na === nb;
-  const plain = u => String(u || '').split(/[?#]/)[0].replace(/\/+$/, '').toLowerCase();
+  const plain = u => { const [at, id] = pageOf(u).split('?'); return at.replace(/\/+$/, '').toLowerCase() + (id ? `?${id}` : ''); };   // two films on YouTube differ only after the ?
   return !!plain(a) && plain(a) === plain(b);
 }
 

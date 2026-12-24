@@ -8,7 +8,7 @@
  */
 import { whyNotOurs, whyNotHeadline, whyNotTold, whyNotWhole, whyNotOpening, whyNotCover, whyNotAsk, whyNotLooked } from './ours.mjs';
 import { whyNotScenes } from './scenes.mjs';
-import { reelOut } from './better.mjs';
+import { pageOf, reelOut } from './better.mjs';
 import { toldAlready } from './select.mjs';
 
 const host = u => { try { const x = new URL(u); return x.protocol === 'https:' ? x.hostname.replace(/^(?:www|m|amp)\./, '') : ''; } catch { return ''; } };
@@ -53,8 +53,8 @@ export function whyNotFit(s, story, { maps = {}, icons = {} } = {}) {
 
 /* Told already: a Reel of it is out ("dont remake old posted reels"), or it is on offer in a list the app shows, whose own story is told instead. */
 export function whyNotNew(story, { posted = [], near = [] } = {}) {
-  const out = reelOut(story, posted, toldAlready), pages = new Set(story.sources.map(x => String(x.link).split(/[?#]/)[0]));
-  const twin = near.find(x => [x.link, ...(x.sources || []).map(y => y.link)].some(u => u && pages.has(String(u).split(/[?#]/)[0]))
+  const out = reelOut(story, posted, toldAlready), pages = new Set(story.sources.map(x => pageOf(x.link)));
+  const twin = near.find(x => [x.link, ...(x.sources || []).map(y => y.link)].some(u => u && pages.has(pageOf(u)))
     || [story.headline, story.original].some(h => toldAlready(h, [x.headline, x.original, x.display].filter(Boolean).map(title => ({ title })))));
   return [...(out ? [`a Reel of it went out already: “${String(out.title).replace(/\s*\(reel\)$/, '')}”`] : []), ...(twin ? [`it is on offer already: “${twin.display || twin.headline}”`] : [])];
 }

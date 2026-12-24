@@ -217,6 +217,15 @@ export function against(now, before) {
   return { better, best, behind, ok: better.length >= FIVE || !behind.length };
 }
 
+/* The page an address is of, without what says only where the reader came from (?utm_source=rss). What names the page itself is kept: every
+   story of Daijiworld's is newsDisplay?newsID=…, and the street cleaners' helicopter was refused as "on offer already", for a leopard (2026-12-24). Pure. */
+const NAMES_THE_PAGE = /^(?:id|n|p|v|no|idx|[a-z]{0,2}id|(?:news|story|article|post)[-_]?(?:id|no))$/i;
+export function pageOf(url) {
+  const [path, query = ''] = String(url || '').split('#')[0].split('?');
+  const kept = query.split('&').filter(x => { const [k, v] = x.split('='); return v && NAMES_THE_PAGE.test(k) && !/^n?cid$/i.test(k); }).sort();
+  return path + (kept.length ? `?${kept.join('&')}` : '');
+}
+
 /* The Reel of a story that has gone out already, in whatever list and under
    whatever headline: null when there is none. The owner, 2026-12-22: "dont
    remake old posted reels". The mine families' Reel was posted at 07:43 from
@@ -225,7 +234,7 @@ export function against(now, before) {
    headline the story has had is tried against what was posted (`same`:
    select.mjs, toldAlready), and its reports' addresses. Pure. */
 export function reelOut(story, posted, same) {
-  const page = u => String(u || '').split(/[?#]/)[0];
+  const page = pageOf;
   const heads = [story?.headline, story?.original, story?.display, ...(story?.framing?.versions || []).map(v => v?.title)].filter(Boolean);
   const pages = new Set([story?.link, ...(story?.sources || []).map(s => s?.link)].filter(Boolean).map(page));
   return (posted || []).filter(r => r?.kind === 'video' && r.section !== 'roundup').find(r => {

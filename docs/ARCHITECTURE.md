@@ -3694,6 +3694,11 @@ is built, tested when it is, and written up here when it lands.
      The same evening: blogs that draw their own pictures are passed over (`OFTEN_MARKED`), and `told.mjs` says so
      when a Reel has no closing question of its own.
 
+158. **Two stories of one newsroom were taken for one (2026-12-24).** Addresses were cut at the `?` before they were
+     compared, and every story of some newsrooms is one page with a number after it (`newsDisplay?newsID=…`): a second
+     would have been refused as told already, for good, once a first had gone out. `pageOf` (lib/better.mjs) drops only
+     where the reader came from and keeps what names the page; `reelOut`, `whyNotNew` and `sameClip` use it.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

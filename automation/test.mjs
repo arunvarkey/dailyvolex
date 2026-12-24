@@ -11779,6 +11779,12 @@ ok('and the word above the headline follows the desk',
   const made = HM.storyOf(good, new Date('2026-12-24T03:00:00Z'));
   ok('it becomes a story like any other, told, on its own desk, with the day the newsrooms had it', made.hook === good.hook && made.whole.news === good.told[0] && made.desk === 'science' && made.published === '2026-12-21'
     && made.toldAt === '2026-12-24T03:00:00.000Z' && MO.scriptOf(made) && MO.candidates({ kind: 'daily', sections: [{ id: 'science', stories: [made], posts: [{ kind: 'carousel', id: 'science-1', story: made.headline }] }] }, { told: true, voice: 'v', others: true }).length === 1);
+  { const B = await import('./lib/better.mjs'), C3 = await import('./lib/clip.mjs'), dw = n => `https://daijiworld.com/news/newsDisplay?newsID=${n}`;
+    ok('two stories of a newsroom whose addresses differ only after the ? are two, and one with a tracking tail is one', B.pageOf(dw(1339791)) !== B.pageOf(dw(1339769)) && B.pageOf(dw(1) + '&utm_source=rss') === B.pageOf(dw(1))
+      && B.pageOf('https://a.example/x?traffic_source=rss#top') === 'https://a.example/x' && B.pageOf('https://a.example/x?ex_cid=OTC-RSS&ncid=2') === 'https://a.example/x' && B.pageOf(null) === ''
+      && !HM.whyNotNew({ ...made, sources: made.sources.map(x => ({ ...x, link: dw(1339791) })) }, { near: [{ headline: 'A leopard is pulled from a well', link: dw(1339769) }] }).length
+      && !B.reelOut({ headline: 'Street cleaners fly', link: dw(2) }, [{ kind: 'video', title: 'A leopard (reel)', more: dw(1) }], () => false) && !!B.reelOut({ headline: 'x', link: dw(1) }, [{ kind: 'video', title: 'A leopard (reel)', more: dw(1) }], () => false)
+      && !C3.sameClip('https://www.youtube.com/watch?v=aaaaaaaaaaa', 'https://www.youtube.com/watch?v=bbbbbbbbbbb') && C3.sameClip('https://www.youtube.com/watch?v=aaaaaaaaaaa&t=4', 'https://www.youtube.com/watch?v=aaaaaaaaaaa')); }
   ok('one whose Reel is out, or that is on offer already, is not told again', !HM.whyNotNew(made, {}).length
     && HM.whyNotNew(made, { posted: [{ kind: 'video', title: 'A huge mosaic turns up at Alexander’s school (reel)' }] }).length === 1
     && HM.whyNotNew(made, { near: [{ headline: 'Something else', link: 'https://www.one.example/a' }] }).length === 1
