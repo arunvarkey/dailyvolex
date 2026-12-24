@@ -8140,7 +8140,7 @@
           "photoError": "no picture — the owner’s choice",
           "ask": "Which city would you pick for the next team?",
           "moving": {
-            "at": "2026-12-24T01:04:01.746Z",
+            "at": "2026-12-24T01:44:46.091Z",
             "made": "sports-3-moving"
           }
         }
@@ -8199,11 +8199,11 @@
           "caption": "data/editions/2026-12-23/caption-sports-3-moving.txt",
           "alts": "",
           "coverKey": "1|Las Vegas is getting an NBA team",
-          "drawn": "2026-12-24T01:04:01.746Z",
+          "drawn": "2026-12-24T01:44:46.091Z",
           "seconds": 40,
           "checked": null,
           "motion": {
-            "made": "2026-12-24T01:04:01.746Z",
+            "made": "2026-12-24T01:44:46.091Z",
             "script": "Las Vegas is to get an NBA team from the 2029-30 season, and one for Seattle is expected to follow.",
             "headline": "Las Vegas is getting an NBA team, and Seattle could be next",
             "figures": [],
@@ -8224,18 +8224,18 @@
               "wpm": 176,
               "sharp": 1200,
               "asks": 2,
-              "again": 2,
+              "again": 0,
               "blank": 0
             },
             "hook": "13 billion dollars, for a basketball team that has never played.",
             "heard": 0.9613181818181818,
-            "look": "top",
+            "look": "paper",
             "mood": "sport",
             "music": "news bed, light",
             "shown": [
               [
                 0,
-                0
+                2
               ],
               [
                 5.1,
@@ -8247,19 +8247,19 @@
               ],
               [
                 10.8,
-                0
-              ],
-              [
-                13.1,
-                0
-              ],
-              [
-                16.3,
                 3
               ],
               [
+                13.1,
+                1
+              ],
+              [
+                16.3,
+                6
+              ],
+              [
                 20,
-                0
+                4
               ],
               [
                 22.8,
@@ -8267,19 +8267,19 @@
               ],
               [
                 25.5,
-                4
+                7
               ],
               [
                 27.5,
-                1
-              ],
-              [
-                31.8,
                 5
               ],
               [
+                31.8,
+                8
+              ],
+              [
                 35.2,
-                0
+                1
               ]
             ],
             "narration": "13 billion dollars, for a basketball team that has never played. That is the reported cost of bringing the NBA to Las Vegas, now that the owners of its 30 teams have voted for it. It goes to a group led by Nancy and Bill Laurie, reported to be paying 10.5 billion to join and the rest for an arena, with a first season expected in 2029. The league has not had a new one since Charlotte's, which began playing in 2004. Seattle could be next, a city with no team since its own moved to Oklahoma in 2008, and that vote is expected early in 2027.",
@@ -8326,6 +8326,30 @@
             ],
             "pictures": [
               {
+                "url": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-12/170726-las-vegas-ac-1120p-597dcd.jpg",
+                "pageUrl": "https://www.nbcnews.com/sports/nba/nba-votes-las-vegas-expansion-team-rcna615076",
+                "look": "b387971f4d44186c",
+                "middle": "496333199512b4af"
+              },
+              {
+                "url": "https://ewscripps.brightspotcdn.com/dims4/default/c39d94f/2147483647/strip/true/crop/1024x538+0+72/resize/1200x630!/quality/90/?url=http%3A%2F%2Fewscripps-brightspot.s3.amazonaws.com%2Fb9%2Fea%2Ff66623db475eb847a033f80e46a2%2Fap26278754533826.jpg",
+                "pageUrl": "https://www.scrippsnews.com/sports/las-vegas-lands-nba-team-after-decades-of-attempts",
+                "look": "694d5dd9cdc4d4d8",
+                "middle": "c68e1b790d83695d"
+              },
+              {
+                "url": "https://e0.365dm.com/26/12/1600x900/skysports-las-vegas-nba_7440183.jpg?20261222234617&outputformat&#x3D;webp",
+                "pageUrl": "https://www.skysports.com/nba/news/13626934/nba-las-vegas-awarded-an-nba-franchise-with-new-team-joining-from-2029-30-season",
+                "look": "1f939b8b23420703",
+                "middle": "3e32190c91810509"
+              },
+              {
+                "url": "https://e0.365dm.com/26/12/2048x1152/skysports-las-vegas-nba_7440184.jpg?20261222234654",
+                "pageUrl": "https://www.skysports.com/nba/news/13626934/nba-las-vegas-awarded-an-nba-franchise-with-new-team-joining-from-2029-30-season",
+                "look": "4948cd496509086c",
+                "middle": "98989adac5480cc6"
+              },
+              {
                 "url": "https://s.yimg.com/lo/mysterio/api/2a3b9054fb30a60266288ea8639bd97e7c84287f8b809c88984522068728252e/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fusa_today_sports_articles_558%2Fc3e5bdee35983069b50eaa750c21104c.jpg",
                 "pageUrl": "https://sports.yahoo.com/nba/articles/nba-approves-las-vegas-expansion-221256581.html",
                 "look": "73634303392f0f0f",
@@ -8336,12 +8360,6 @@
                 "pageUrl": "https://sports.yahoo.com/nba/articles/nba-approves-las-vegas-expansion-221256581.html",
                 "look": "179697074b584ace",
                 "middle": "131b3b0a8c9cd99f"
-              },
-              {
-                "url": "https://www.sportico.com/wp-content/uploads/2026/12/NBA-VEGAS-1.png?w=1200",
-                "pageUrl": "https://www.sportico.com/leagues/basketball/2026/nba-las-vegas-expansion-walton-laurie-billion-1234952948/",
-                "look": "0c2c0c4e0dc9731b",
-                "middle": "0eae8f9e8f8cf13c"
               }
             ],
             "ear": {
@@ -9154,5 +9172,5 @@
     "40 of 52 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T06:33:29.557Z",
-  "revisedAt": "2026-12-24T01:11:10.687Z"
+  "revisedAt": "2026-12-24T01:44:46.091Z"
 }
