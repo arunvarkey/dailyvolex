@@ -10809,7 +10809,7 @@ ok('and the word above the headline follows the desk',
       const st = { pictureOld: ['lastyears-snow'] }, frame = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), cover = readFileSync(join(TEST_ROOT, 'automation/cover-frame.html'), 'utf8');
       return MO.oldPicture(st, 'https://x.in/lastyears-snow.jpg') && !MO.oldPicture(st, 'https://x.in/today.jpg') && MO.oldPicture({ pictureOld: ['all'] }, 'https://x.in/today.jpg') && !MO.oldPicture({}, 'https://x.in/today.jpg')
         && MO.askedOf(st) !== MO.askedOf({}) && MO.askedOf({ pictureOld: [] }) === MO.askedOf({})
-        && /\(S\.files \|\| \[\]\)\[OPEN\]\) \{[\s\S]{0,200}'FILE'/.test(frame) && /if \(s\.file\) \{[\s\S]{0,200}'FILE'/.test(cover); })());
+        && /\(S\.files \|\| \[\]\)\[OPEN\]\) \{[\s\S]{0,200}'FILE'/.test(frame) && /if \(s\.file\) \{[\s\S]{0,200}'FILE'/.test(cover) && /Math\.abs\(L\.whereY - L\.strapY\) < 130 \? L\.tagY/.test(frame); })());
     ok('a cover has the news on it before an older picture, and an older one off a page named for it before none', (() => {
       const own = { own: true }, now = { url: 'a' }, old = { url: 'b', file: true }, face = { url: 'c', file: true, name: 'Somebody' };
       return MB.coverPick([old, now, own]) === own && MB.coverPick([old, now]) === now && MB.coverPick([face, old]) === old && MB.coverPick([face]) === null

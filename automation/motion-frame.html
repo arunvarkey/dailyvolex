@@ -545,7 +545,8 @@ function drawWhere(t) {
   const k = easeOut((t - from) / 0.4) * clamp((to - t) / 0.3);
   if (k <= 0) return;
   // Clear of the figure's card and of Instagram's own row at the top of the screen.
-  const x0 = (L.card ? L.card.x : 0) + PAD, y = L.whereY;
+  // …and of a name: "Space station · Thursday" stood across Anil Menon's, both at the foot of the picture (2026-12-24).
+  const x0 = (L.card ? L.card.x : 0) + PAD, y = on && (S.straps || [])[on.pic] && Math.abs(L.whereY - L.strapY) < 130 ? L.tagY : L.whereY;
   ctx.save(); ctx.globalAlpha = k;
   ctx.font = `600 30px ${MONO}`;
   const w = ctx.measureText(S.where).width + 76;
