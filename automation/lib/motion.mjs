@@ -725,6 +725,18 @@ export function stackOf(gray, w, h) {
   return splitOf(on, h, w);
 }
 export const isStack = s => !!s && s.score >= 4 && s.strong >= 0.86;
+/* Or with a thin white line between them, which a small picture blurs away: a red circle on a spacecraft beside a hand waving,
+   and two portraits in one frame, both in the Christmas Eve spacewalk (2026-12-24). How much of a column (or a row) is white
+   where what stands a little to each side of it is not. The two had 0.94 and 0.89, a third nobody had seen 0.70; of 141
+   photographs the nearest were a volleyball net, across, at 0.69 and then 0.54. Asked at RULED by RULED_H. Pure. */
+export const RULED = 480, RULED_H = 360;
+export function ruledOf(gray, w = RULED, h = RULED_H) {
+  if (!gray || gray.length < w * h) return null;
+  const share = (n, m, at) => Array.from({ length: n }, (_, a) => { let k = 0; for (let b = 0; b < m; b++) if (at(a, b) >= 225) k++; return k / m; });
+  const best = a => { let b = 0; for (let i = Math.floor(a.length * 0.12); i < a.length * 0.88; i++) { const near = d => Math.min(...[5, 6, 7, 8, 9].map(k => a[Math.min(a.length - 1, Math.max(0, i + d * k))])); b = Math.max(b, a[i] - Math.max(near(-1), near(1))); } return +b.toFixed(2); };
+  return { down: best(share(w, h, (x, y) => gray[y * w + x])), across: best(share(h, w, (y, x) => gray[y * w + x])) };
+}
+export const isRuled = r => !!r && (r.down >= 0.7 || r.across >= 0.8);
 /* A picture with nothing to see in it: a night sky and the back of a lorry stood for three seconds of Iran's Reel
    (2026-12-22), a strip 315 high cut from a wide one. Under one part in fifty of it lighter than 110, and dark all
    over; of 34 covers used the darkest, a real one, had three. Or a strip, blown up to three times its height. Pure. */

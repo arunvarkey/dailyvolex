@@ -3751,6 +3751,13 @@ is built, tested when it is, and written up here when it lands.
      (`plateGround`), always as a card. It is not for one person's story, nor for what somebody photographed. Being a new
      kind of post, it waits for the owner's tap until they say otherwise (`DRAWN_ALONE`, lib/auto.mjs).
 
+166. **What the eye caught in six Reels, made into checks (2026-12-24).** Six were made for the next morning and five sent back.
+     Each reason is now looked for before a Reel is made: a video's thumbnail with its play button (`MARKED`); a podcast's
+     lettered cards (`OFTEN_MARKED`); somebody cut out and set on white (`nothingToSee`); two pictures with a thin white line
+     between them, which the join test blurs away (`ruledOf`: 0.94, 0.89 and 0.70 against 0.54 for the nearest photograph);
+     "Space station · Thursday" laid across a name. The cover is the picture a Reel was said to open on (`coverPick`), a
+     helpline is said a figure at a time ("one nine three zero", `numbersSaid`), and a map is one colour under its title.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

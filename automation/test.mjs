@@ -12040,6 +12040,14 @@ ok('and the word above the headline follows the desk',
     && MO.nothingToSee(cut((x, y) => y > 50), { width: 1200, height: 675, across: W }) === null && MO.nothingToSee(cut(x => x > 60), { width: 1200, height: 675, across: W }) === null);
 }
 
+/* Two pictures with a thin white line between them, twice in the Christmas Eve spacewalk (2026-12-24). */
+{
+  const MO = await import('./lib/motion.mjs'), w = MO.RULED, h = MO.RULED_H, pic = white => Uint8Array.from({ length: w * h }, (_, i) => (white(i % w, Math.floor(i / w)) ? 255 : 30 + ((i * 37) % 170)));
+  const down = pic(x => x > 238 && x < 242), frame = pic((x, y) => (y === 50 || y === 51) && x > 20 && x < 440), net = pic((x, y) => y > 60 && y < 64 && x % 10 < 6), wall = pic(x => x > 240), post = pic((x, y) => x > 238 && x < 242 && y > 200);
+  ok('two pictures joined by a thin white line are known for what they are; a net, a white wall and a post are not', [down, frame].every(g => MO.isRuled(MO.ruledOf(g))) && ![net, wall, post].some(g => MO.isRuled(MO.ruledOf(g))) && !MO.isRuled(MO.ruledOf(null))
+    && /isRuled\(line\) \? \{ joined: true/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')), JSON.stringify([down, frame, net, wall, post].map(g => MO.ruledOf(g))));
+}
+
 /* Aditya Mittal, named in the first words after the hook, was seen six seconds later (2026-12-24). */
 {
   const MO = await import('./lib/motion.mjs');

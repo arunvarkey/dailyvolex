@@ -48,7 +48,7 @@ import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
 import { candidates, stale, bareOf, openingOf, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  distinctPictures, samePhoto, passedOver, hadPictures, underTheBlamed, numbersOn, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, splitOf, isSplit } from './lib/motion.mjs';
+  distinctPictures, samePhoto, passedOver, hadPictures, underTheBlamed, numbersOn, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, ruledOf, isRuled, RULED, RULED_H, splitOf, isSplit } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
 import { MOST_FILE, titlesFor, wikiQuery, filePictures, galleryQuery, galleryPick } from './lib/filepics.mjs';
@@ -332,7 +332,8 @@ function seamOf(file) {
   const side = splitOf(r.stdout, SEAM_W, SEAM_H), over = stackOf(r.stdout, SEAM_W, SEAM_H);
   const box = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', file], { encoding: 'utf8' }).stdout?.trim().split(',').map(Number) || [];
   const bare = nothingToSee(r.stdout, { width: box[0], height: box[1], across: SEAM_W });
-  return { ...(isStack(over) && !isSplit(side) ? { ...over, joined: true } : { ...side, joined: isSplit(side) }), ...(bare ? { bare } : {}) };
+  const big = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', `scale=${RULED}:${RULED_H},format=gray`, '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 22 }), line = big.status === 0 ? ruledOf(big.stdout) : null;
+  return { ...(isStack(over) && !isSplit(side) ? { ...over, joined: true } : { ...side, joined: isSplit(side) }), ...(isRuled(line) ? { joined: true, score: line.down, strong: line.across, at: 'a white line' } : {}), ...(bare ? { bare } : {}) };
 }
 
 /* A picture as the page will draw it: a JPEG no wider than 1600. */
