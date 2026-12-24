@@ -31,6 +31,7 @@ import { movingIdOf } from './lib/motion.mjs';
 import { fiveIdOf } from './lib/explain.mjs';
 import { questionFor, theRest } from './caption.mjs';
 import { readJson } from './lib/store.mjs';
+import { scriptShort, saidShort } from './lib/better.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = name => { const i = process.argv.indexOf(`--${name}`); return i >= 0 ? process.argv[i + 1] : null; };
@@ -108,5 +109,6 @@ async function main() {
   // Two Reels in one evening ended on the question any story could end on (2026-12-24): one of its own is asked for while it is being told.
   if (story.told && !story.ask && questionFor(story.display || story.headline, theRest(story))) console.log(`${postId}: 🟠 no question of its own, so it ends on “${questionFor(story.display || story.headline, theRest(story))}”: give it one with --ask "…"`);
   if (say || clear) console.log(clear ? `${postId}: our telling is taken off` : `${postId}: ${story.told.length} sentences, ${story.told.join(' ').split(/\s+/).length} words`);
+  if (say) for (const l of saidShort(scriptShort(story.hook, story.told, story.display || story.headline))) console.log(l);
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch(err => { console.error(`told: ${err.message}`); process.exit(1); });

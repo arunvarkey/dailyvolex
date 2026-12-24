@@ -23,6 +23,7 @@ import { dirname, join } from 'node:path';
 import { TODAY, load, placeOf, saveInPlace, topUp, validate } from './lib/edition.mjs';
 import { storyOf, whyNotComplete, whyNotFit, whyNotNew } from './lib/handmade.mjs';
 import { waitsFor } from './lib/auto.mjs';
+import { scriptShort, saidShort } from './lib/better.mjs';
 import { DESKS } from './lib/sections.mjs';
 import { serve, drawPost, renderOptions } from './render.mjs';
 
@@ -49,6 +50,7 @@ async function main() {
   for (const { story } of ready) {
     const w = waitsFor(story), said = [story.hook, ...story.told].join(' ');
     console.log(`${only ? 'fit to tell' : 'told'}: ${story.headline}\n  “${said}”\n  ${said.split(/\s+/).length} words · ${w.length ? `waits for a tap (${w.map(x => `${x.what}: ${x.word}`).join('; ')})` : 'may go by itself'}`);
+    for (const l of saidShort(scriptShort(story.hook, story.told, story.headline))) console.log(`  ${l}`);
   }
   if (wrong.length) throw new Error(`not fit to tell:\n  ${wrong.join('\n  ')}`);
   if (only) return;

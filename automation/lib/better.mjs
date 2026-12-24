@@ -196,6 +196,16 @@ export function scriptMarks(hook, narration, headline, kind = 'five') {
     plain: r(words.filter(w => w.replace(/['’-]/g, '').length >= 10).length / Math.max(1, words.length)),
     fresh: open.length ? r(open.filter(w => head.has(w)).length / open.length) : 1, twice: r(again / Math.max(1, n)) };
 }
+/* What a telling falls short in, said as it is written and not when its Reel has been made: the bank refunds' was made
+   twice, for a word too many said again (2026-12-24). Each point of the script that is not at its best, and the words
+   it says more than once. Pure. */
+export function scriptShort(hook, told, headline) {
+  const m = scriptMarks(hook, [hook, ...(told || [])].filter(Boolean).join(' '), headline, 'news'), out = [];
+  for (const k of ['sentence', 'breath', 'plain', 'fresh', 'twice']) { const p = POINTS.find(x => x.key === k); if (m[k] != null && m[k] > p.best.news + 1e-9) out.push({ key: k, say: p.say, is: m[k], best: p.best.news }); }
+  const seen = new Map(); for (const s of [hook, ...(told || [])]) for (const w of telling(s)) seen.set(w, (seen.get(w) || 0) + 1);
+  return { out, again: [...seen].filter(([, n]) => n > 1).map(([w]) => w) };
+}
+export const saidShort = ({ out, again }) => out.map(x => `🟠 the script: not at its best in “${x.say}” (${x.is}; ${x.best})${x.key === 'twice' ? ` — said again: ${again.join(', ')}` : ''}`);
 export const NEWSREADER = 171;          // words a minute with its rests; 148 until the owner's "a bit faster" (2026-12-22)
 const count = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 const SIZES = { news: f => ({ ...(f >= 12 ? { size: 850, type: 98 } : { size: 620, type: 78 }),

@@ -12040,6 +12040,14 @@ ok('and the word above the headline follows the desk',
     && MO.nothingToSee(cut((x, y) => y > 50), { width: 1200, height: 675, across: W }) === null && MO.nothingToSee(cut(x => x > 60), { width: 1200, height: 675, across: W }) === null);
 }
 
+/* The bank refunds' Reel was made twice for words said again (2026-12-24): said as the telling is written. */
+{
+  const B = await import('./lib/better.mjs'), hook = 'If you are cheated online, your bank may soon pay.', head = 'Reserve Bank rule pays back part of small online frauds';
+  const short = B.scriptShort(hook, ['Your bank pays for an online fraud, and the bank must report the fraud.', 'The bank has to prove the fraud was yours.'], head), fine = B.scriptShort('Nobody saw it coming.', ['A village in Assam woke on Tuesday to a river where its road had been, and began to build a bridge out of bamboo.'], 'Flood cuts off a village');
+  ok('a script that says a thing twice is told so as it is written, with the words', short.out.some(x => x.key === 'twice') && short.again.includes('bank') && short.again.includes('fraud') && B.saidShort(short).some(l => /said again: .*bank/.test(l)) && !fine.out.some(x => x.key === 'twice')
+    && ['told.mjs', 'from-story.mjs'].every(f => /saidShort\(scriptShort\(/.test(readFileSync(join(TEST_ROOT, 'automation', f), 'utf8'))), JSON.stringify([short, fine]));
+}
+
 /* Two pictures with a thin white line between them, twice in the Christmas Eve spacewalk (2026-12-24). */
 {
   const MO = await import('./lib/motion.mjs'), w = MO.RULED, h = MO.RULED_H, pic = white => Uint8Array.from({ length: w * h }, (_, i) => (white(i % w, Math.floor(i / w)) ? 255 : 30 + ((i * 37) % 170)));
