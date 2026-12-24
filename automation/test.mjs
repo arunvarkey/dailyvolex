@@ -12040,6 +12040,13 @@ ok('and the word above the headline follows the desk',
     && MO.nothingToSee(cut((x, y) => y > 50), { width: 1200, height: 675, across: W }) === null && MO.nothingToSee(cut(x => x > 60), { width: 1200, height: 675, across: W }) === null);
 }
 
+/* "#NewReserveBank" under the bank refunds (2026-12-24). */
+{
+  const { ownTags } = await import('./lib/tags.mjs'), of = (ours, ...details) => ownTags({ ours, headline: 'x', details }).join(' ');
+  ok('what is new about a name is no part of its tag, and New York is New York still', of('New Reserve Bank rules let a customer get money back.', 'Under the Reserve Bank rule, customers are paid.').startsWith('#ReserveBank') && of('New York banned gas stoves in new homes.', 'The mayor of York was not asked.').includes('#NewYork')
+    && of('New Delhi shut its schools for a week.', 'Schools in Delhi will open on Monday.').includes('#NewDelhi') && of('New Development Bank lends to a railway.', 'The lender signed on Monday.').includes('#NewDevelopmentBank'));
+}
+
 /* The bank refunds' Reel was made twice for words said again (2026-12-24): said as the telling is written. */
 {
   const B = await import('./lib/better.mjs'), hook = 'If you are cheated online, your bank may soon pay.', head = 'Reserve Bank rule pays back part of small online frauds';

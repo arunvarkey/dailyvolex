@@ -94,6 +94,7 @@ const joins = w => JOIN.has(w) || w === 'the';
 // Words that are no name alone but begin a place's: "New York", "West Bengal",
 // "South Africa", "Old Delhi" (2026-12-19: "A New York jury" gave #York).
 const PLACE_START = new Set(['New', 'North', 'South', 'East', 'West', 'Old']);
+const NEW_PLACES = /^(?:York|Delhi|Zealand|Jersey|Orleans|Mexico|Hampshire|South Wales|Guinea|England|Caledonia|Haven|Town|Jalpaiguri|Brunswick|Year)\b/;
 // Words that make a post with the title after them: "Prime Minister", "Coal Minister".
 const POST_WORDS = new Set(['Prime', 'Home', 'Lieutenant', 'District', 'Sessions', 'Principal', 'Additional', 'Union', 'Deputy',
   'Foreign', 'Finance', 'Defence', 'Defense', 'External', 'Affairs', 'Coal', 'Shipping', 'Cooperation', 'Parliamentary', 'Commerce',
@@ -213,7 +214,10 @@ export function ownTags(story) {
   // word is no name by itself ("Consortium of National Law Universities").
   const fit = name => (asTag(name) || !/\s(?:of|the)\s/.test(name) ? [name]
     : name.split(/\s+(?:of\s+the|of|the)\s+/).filter(p => /\s/.test(p) || /^[A-Z]{2,}$/.test(p)));
-  for (const name of sentencesOf(story).flatMap(l => namesIn(l, text)).flatMap(fit)) {
+  /* "New Reserve Bank rules let…" gave #NewReserveBank (2026-12-24): a line that opens on what is new about something it names. The
+     word goes where the story writes the rest of the name without it; New York and New Delhi keep theirs. */
+  const newly = name => { const m = /^New (\p{Lu}.*)$/u.exec(name); return m && !NEW_PLACES.test(m[1]) && new RegExp(`(?<!\\bNew )\\b${m[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'u').test(text) ? m[1] : name; };
+  for (const name of sentencesOf(story).flatMap(l => namesIn(l, text)).flatMap(fit).map(newly)) {
     if (NOT_NAMES.has(name) || PARTIES.has(name) || OUTLETS.test(name) || aChild(name, text)) continue;
     if (name.split(' ').every(w => NOT_NAMES.has(w) || joins(w))) continue;
     // "Chinakuri No. 3 coal mine": the full stop of "No." ended the name there,
