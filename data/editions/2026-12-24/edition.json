@@ -3540,7 +3540,7 @@
           "stat": null,
           "backdrop": "editorial",
           "moving": {
-            "at": "2026-12-24T03:15:11.313Z",
+            "at": "2026-12-24T03:45:29.338Z",
             "made": "world-8-moving"
           },
           "openWith": "two-discovered-sarcophagi",
@@ -4048,11 +4048,11 @@
           "caption": "data/editions/2026-12-24/caption-world-8-moving.txt",
           "alts": "",
           "coverKey": "1|Found after 3,200 years",
-          "drawn": "2026-12-24T03:15:11.313Z",
+          "drawn": "2026-12-24T03:45:29.338Z",
           "seconds": 41,
           "checked": null,
           "motion": {
-            "made": "2026-12-24T03:15:11.313Z",
+            "made": "2026-12-24T03:45:29.338Z",
             "script": "Egypt says a shaft found at Saqqara holds stone coffins linked to Prince Khaemwaset, a son of King Ramses the Second, and his mother.",
             "headline": "Egypt says it has found where a son of Ramses the Second was laid to rest",
             "figures": [],
@@ -4060,7 +4060,7 @@
             "pace": 1,
             "cut": 3,
             "form": 15,
-            "asked": "[null,null,null]",
+            "asked": "[\"two-discovered-sarcophagi\",null,null]",
             "better": [
               "Every picture is seen once before any of them comes back",
               "The opening picture comes a step closer with every word",
@@ -4071,8 +4071,8 @@
             "measured": {
               "shot": 4.99,
               "wpm": 184,
-              "sharp": 1200,
-              "asks": 1,
+              "sharp": 800,
+              "asks": 2,
               "again": 0,
               "blank": 0
             },
@@ -4084,15 +4084,15 @@
             "shown": [
               [
                 0,
-                0
+                5
               ],
               [
                 3.6,
-                1
+                0
               ],
               [
                 6.4,
-                9
+                10
               ],
               [
                 11.4,
@@ -4100,35 +4100,35 @@
               ],
               [
                 14.1,
-                2
+                1
               ],
               [
                 17.8,
-                3
+                2
               ],
               [
                 20.8,
-                4
+                3
               ],
               [
                 23.2,
-                6
+                4
               ],
               [
                 26.4,
-                7
+                6
               ],
               [
                 30.2,
-                10
+                11
               ],
               [
                 34.6,
-                8
+                7
               ],
               [
                 37.1,
-                0
+                8
               ]
             ],
             "narration": "Where was the prince called the first Egyptologist laid to rest? Egypt says it has the answer, a shaft 11 metres deep at Saqqara, outside Cairo, with great stone coffins at the bottom. It says they belonged to Prince Khaemwaset, a son of King Ramses the Second, and to his mother, Queen Isetnofret. He lived about 3,200 years ago, when the pyramids were already ancient, and he repaired the monuments of earlier kings. That is why scholars call him the world's first Egyptologist, and they have searched for his resting place for more than 100 years. It could settle a very old question, but officials have not said if he is inside, and the digging goes on.",
@@ -4141,7 +4141,11 @@
                 "marks": [
                   {
                     "id": "eg",
-                    "label": "Saqqara, Egypt"
+                    "label": "Saqqara, Egypt",
+                    "ll": [
+                      29.84,
+                      31.22
+                    ]
                   }
                 ]
               },
@@ -4158,8 +4162,8 @@
               {
                 "url": "https://i.abcnewsfe.com/a/38add256-7742-4dab-abc1-1a4b3e01b104/wirestory_5eb9f7b45f487972bac6f72e1721cc8f_16x9.jpg?w=1200",
                 "pageUrl": "https://abcnews.com/Technology/wireStory/archaeologists-egypt-discover-burial-shaft-linked-son-king-139093329",
-                "look": "0703c3c3c94d4143",
-                "middle": "01810102182bb9b0"
+                "look": "0303c3c3c94d4943",
+                "middle": "038101021c2bb9b0"
               },
               {
                 "url": "https://newsimg.koreatimes.co.kr/2026/12/22/d0282ed3-738c-420f-9d80-52a22987b3ce.jpg",
@@ -4198,23 +4202,29 @@
                 "middle": "171170674f5b53c7"
               },
               {
+                "url": "https://scx2.b-cdn.net/gfx/news/hires/2026/egypt-antiquities-3.jpg",
+                "pageUrl": "https://phys.org/news/2026-12-archaeologists-egypt-burial-shaft-linked.html",
+                "look": "0c464662b2b3c3e1",
+                "middle": "4ec3c7e5e961c0c0"
+              },
+              {
+                "url": "https://scx1.b-cdn.net/csz/news/800a/2026/egypt-antiquities-2.jpg",
+                "pageUrl": "https://phys.org/news/2026-12-archaeologists-egypt-burial-shaft-linked.html",
+                "look": "a8a84840c7a2b1b0",
+                "middle": "4d4d848882226070"
+              },
+              {
                 "url": "https://s.yimg.com/lo/mysterio/api/ccc0a74642399b7c1fcd202001f5f07ebff4feb113415c1b7564a0ee753ea54e/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fscientific_american_754%2F7cda4ab0a808378de88a03453d2eab29.jpg",
                 "pageUrl": "https://www.yahoo.com/news/science/articles/newly-discovered-burial-shaft-egypt-142700176.html",
                 "look": "7fcf1b32a28c9813",
                 "middle": "66cf1979630f5831"
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/95bc6dcaaad3d8fe2a5a196d4aeebef31bf79da2d75c902a12a0e7edd7bb4f2f/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fscientific_american_754%2F4373638a436188979cddcc50b64de14b.jpg",
-                "pageUrl": "https://www.yahoo.com/news/science/articles/newly-discovered-burial-shaft-egypt-142700176.html",
-                "look": "f6b235273d305899",
-                "middle": "f575746564349a1c"
               }
             ],
             "ear": {
               "heard": 0.983,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         },
         {
@@ -5091,7 +5101,11 @@
             "6e7686c7cc8a4988"
           ],
           "ask": "Would you go to space if you could?",
-          "revised": 1
+          "revised": 1,
+          "moving": {
+            "at": "2026-12-24T03:45:29.338Z",
+            "made": "tech-2-moving"
+          }
         }
       ],
       "posts": [
@@ -5312,6 +5326,169 @@
               "A steadier speaking pace",
               "Nothing said twice"
             ]
+          }
+        },
+        {
+          "kind": "video",
+          "id": "tech-2-moving",
+          "of": "tech-2",
+          "story": "A spacecraft goes up to learn how to store rocket fuel in orbit",
+          "files": [
+            "data/editions/2026-12-24/tech/2/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-24/tech/2/moving-cover.jpg",
+          "poster": "data/editions/2026-12-24/tech/2/moving-cover.jpg",
+          "small": "data/editions/2026-12-24/tech/2/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-24/caption-tech-2-moving.txt",
+          "alts": "",
+          "coverKey": "1|A filling station in space",
+          "drawn": "2026-12-24T03:45:29.338Z",
+          "seconds": 39,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-24T03:45:29.338Z",
+            "script": "A small spacecraft has been launched from New Zealand to learn how to store and move liquid oxygen in orbit, so that rockets could one day refuel in space.",
+            "headline": "A spacecraft goes up to learn how to store rocket fuel in orbit",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 15,
+            "asked": "[null,null,null]",
+            "better": [
+              "Every picture is seen once before any of them comes back",
+              "The opening picture comes a step closer with every word",
+              "Drawings stand on the story's own photograph, where they stood on blank paper",
+              "The words still to come are lighter, so you can read on with the sound off",
+              "A time of day is said as people say it: five sixteen"
+            ],
+            "measured": {
+              "shot": 4.75,
+              "wpm": 195,
+              "sharp": 1392,
+              "asks": 2,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "How would you fill up a rocket that is already in space?",
+            "heard": 0.983652312599681,
+            "look": "paper",
+            "mood": "economy",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.3,
+                1
+              ],
+              [
+                6.8,
+                5
+              ],
+              [
+                10.2,
+                0
+              ],
+              [
+                12.6,
+                1
+              ],
+              [
+                15.9,
+                6
+              ],
+              [
+                20.6,
+                7
+              ],
+              [
+                25,
+                2
+              ],
+              [
+                28.6,
+                3
+              ],
+              [
+                31.4,
+                4
+              ],
+              [
+                34.1,
+                0
+              ]
+            ],
+            "narration": "How would you fill up a rocket that is already in space? Nobody has a filling station up there yet, so on Wednesday a small spacecraft left New Zealand to learn how one could work. On board is liquid oxygen, which rockets need to burn their fuel, and it has to stay colder than minus 180 degrees. The Sun's heat turns it back into gas, so for nine months it will practise stopping that, and moving it between tanks. Eta Space, the company behind it, has money from NASA and wants a real depot in orbit by 2030. A rocket that can fill up on the way could carry more to the Moon and to Mars.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "New",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "nz",
+                    "label": "New Zealand"
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "minus",
+                "kind": "number",
+                "big": "-180°C",
+                "small": "and colder, to stay liquid",
+                "icon": "snowflake"
+              },
+              {
+                "say": 3,
+                "word": "nine",
+                "kind": "number",
+                "big": "9 months",
+                "small": "of trying it out in orbit",
+                "icon": "satellite"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://www.satellitetoday.com/wp-content/uploads/2026/12/F104-LIFTOFF_sml-copy.jpg",
+                "pageUrl": "https://www.satellitetoday.com/launch/2026/12/23/rocket-lab-launches-loxsat-mission-for-nasa/",
+                "look": "0101010101128ace",
+                "middle": "0000100010110a0b"
+              },
+              {
+                "url": "https://www.nasa.gov/wp-content/uploads/2026/12/loxsat-blog-image.jpg",
+                "pageUrl": "https://nasa.gov/blogs/smallsatellites/2026/12/23/loxsat-launch",
+                "look": "92a9a9ececeec3c2",
+                "middle": "3b2464c7cecdc9c9"
+              },
+              {
+                "url": "https://spaceandsky.com/wp-content/uploads/2026/12/loxsat-nasa-liquid-oxygen-orbit-test-eta-space-2.jpg",
+                "pageUrl": "https://spaceandsky.com/loxsat-nasa-liquid-oxygen-orbit-test-eta-space/",
+                "look": "4c0c5c9a93968f8e",
+                "middle": "9e868e393337571f"
+              },
+              {
+                "url": "https://spaceandsky.com/wp-content/uploads/2026/12/loxsat-nasa-liquid-oxygen-orbit-test-eta-space-3.jpg",
+                "pageUrl": "https://spaceandsky.com/loxsat-nasa-liquid-oxygen-orbit-test-eta-space/",
+                "look": "f3e63531717069d8",
+                "middle": "f1d37260e0f8c498"
+              },
+              {
+                "url": "https://spaceandsky.com/wp-content/uploads/2026/12/loxsat-nasa-liquid-oxygen-orbit-test-eta-space-4.jpg",
+                "pageUrl": "https://spaceandsky.com/loxsat-nasa-liquid-oxygen-orbit-test-eta-space/",
+                "look": "0f0b0f0f2f0f4a4b",
+                "middle": "040d0d4d4f0a898d"
+              }
+            ],
+            "ear": {
+              "heard": 0.991,
+              "bad": []
+            },
+            "tries": 1
           }
         }
       ]
@@ -6265,7 +6442,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "4 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-24T03:44:17.093Z",
+  "revisedAt": "2026-12-24T03:45:29.338Z",
   "checkedAt": "2026-12-24T02:52:44.626Z",
   "toppedAt": "2026-12-24T02:52:44.626Z"
 }
