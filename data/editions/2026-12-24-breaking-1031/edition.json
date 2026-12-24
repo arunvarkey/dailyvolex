@@ -488,6 +488,38 @@
               "big": "27",
               "small": "killed, at least, officials say",
               "icon": "users"
+            },
+            {
+              "say": 3,
+              "word": "Nobody",
+              "kind": "list",
+              "title": "Who did it?",
+              "items": [
+                {
+                  "label": "Nobody has said they did",
+                  "icon": "search"
+                },
+                {
+                  "label": "Police blame the Pakistani Taliban",
+                  "icon": "shield-alert"
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "Pakistan",
+              "kind": "list",
+              "title": "Two countries",
+              "items": [
+                {
+                  "label": "Pakistan: they hide in Afghanistan",
+                  "icon": "flag"
+                },
+                {
+                  "label": "Kabul denies it",
+                  "icon": "ban"
+                }
+              ]
             }
           ],
           "moving": {
@@ -544,6 +576,13 @@
           ],
           "pictureOld": [
             "pic_1793851943"
+          ],
+          "pictureAt": [
+            {
+              "match": "pic_1793851943",
+              "say": 3,
+              "word": "Taliban"
+            }
           ]
         }
       ],
