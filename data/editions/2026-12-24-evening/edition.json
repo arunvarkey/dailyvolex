@@ -13318,7 +13318,33 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-24T19:21:05.282Z",
+            "made": "tech-4-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://i.cbc.ca/ais/1.6344983,1792197451556/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C0%2C959%2C539%29%3B",
+              "page": "https://www.cbc.ca/news/science/spacex-one-million-data-centres-space-9.7436957"
+            },
+            {
+              "url": "https://cdn.eso.org/images/screen/eso2607a.jpg",
+              "page": "https://www.eso.org/public/news/eso2614/"
+            },
+            {
+              "url": "https://www.astronomy.com/wp-content/uploads/2026/12/noirlab2206b.jpg?resize=1200,630",
+              "page": "https://www.astronomy.com/science/fcc-approves-spacexs-million-satellite-data-center/"
+            },
+            {
+              "url": "https://cdn.mos.cms.futurecdn.net/NTEGfRA4LXJQLRDfyTVS6N-1600-80.jpg",
+              "page": "https://www.space.com/space-exploration/satellites/spacexs-1-million-orbiting-ai-data-centers-could-ruin-astronomy-scientists-say"
+            },
+            {
+              "url": "https://static.scientificamerican.com/dam/asset/6751fa75-dfa0-4615-a19e-ecdbd7a3f02e/Unknown.jpeg?m=1787234505.14&w=1200",
+              "page": "https://www.scientificamerican.com/article/orbital-data-centers-could-transform-our-night-sky-forever/"
+            }
+          ]
         }
       ],
       "posts": [
@@ -13340,6 +13366,205 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "tech-4-moving",
+          "of": "tech-4",
+          "story": "SpaceX may put up a million satellites, and astronomers fear for the night sky",
+          "files": [
+            "data/editions/2026-12-24-evening/tech/4/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-24-evening/tech/4/moving-cover.jpg",
+          "poster": "data/editions/2026-12-24-evening/tech/4/moving-cover.jpg",
+          "small": "data/editions/2026-12-24-evening/tech/4/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-24-evening/caption-tech-4-moving.txt",
+          "alts": "",
+          "coverKey": "1|A million new lights in the sky",
+          "drawn": "2026-12-24T19:21:05.282Z",
+          "seconds": 41,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-24T19:21:05.282Z",
+            "script": "SpaceX has permission to put a million computers in orbit for AI, and astronomers say the night sky everywhere would change.",
+            "headline": "SpaceX may put up a million satellites, and astronomers fear for the night sky",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 17,
+            "asked": "[null,null,null]",
+            "better": [
+              "It moves from the very first moment, where the first second stood almost still",
+              "The opening line has two shots, the second one closer",
+              "Each word of the opening line lands as it is said",
+              "The end runs back into the beginning, so that it plays round again",
+              "Every last page asks people to send it on, which is what brings new people"
+            ],
+            "measured": {
+              "shot": 3.2,
+              "wpm": 178,
+              "sharp": 959,
+              "asks": 2,
+              "mine": 0.34,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 5.81,
+              "quiet": false
+            },
+            "hook": "What if half the lights in the night sky were satellites?",
+            "heard": 0.9805194805194805,
+            "look": "top",
+            "mood": "science",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.7,
+                1
+              ],
+              [
+                6.8,
+                5
+              ],
+              [
+                10,
+                2
+              ],
+              [
+                12.2,
+                6
+              ],
+              [
+                15.4,
+                3
+              ],
+              [
+                18.2,
+                4
+              ],
+              [
+                21.3,
+                0
+              ],
+              [
+                23.3,
+                1
+              ],
+              [
+                25.3,
+                2
+              ],
+              [
+                27.4,
+                7
+              ],
+              [
+                30.3,
+                3
+              ],
+              [
+                32.2,
+                3
+              ],
+              [
+                34.3,
+                8
+              ],
+              [
+                36.1,
+                8
+              ]
+            ],
+            "narration": "What if half the lights in the night sky were satellites? In November the United States let SpaceX put up to a million satellites in orbit, each one a computer for artificial intelligence. About 17,000 are working up there now, and most of those are SpaceX's too. A study by the European Southern Observatory found that hundreds of the new ones could be seen for much of every night. At times it would be several thousand, about as many as the stars you can see with your own eyes. SpaceX says it will limit the harm, and it may never launch that many, but one country's yes would change everybody's sky.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "million",
+                "kind": "number",
+                "big": "1 million",
+                "small": "satellites, at the most",
+                "icon": "satellite"
+              },
+              {
+                "say": 2,
+                "word": "17,000",
+                "kind": "number",
+                "big": "17,000",
+                "small": "satellites working in orbit now",
+                "icon": "satellite"
+              },
+              {
+                "say": 4,
+                "word": "stars",
+                "kind": "list",
+                "title": "What you could see at times",
+                "items": [
+                  {
+                    "label": "Several thousand satellites"
+                  },
+                  {
+                    "label": "About as many stars"
+                  }
+                ]
+              },
+              {
+                "say": 5,
+                "word": "one",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "us",
+                    "label": "Allowed by the United States"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://i.cbc.ca/ais/1.6344983,1792197451556/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C0%2C959%2C539%29%3B",
+                "pageUrl": "https://www.cbc.ca/news/science/spacex-one-million-data-centres-space-9.7436957",
+                "look": "a0e07030549999d3",
+                "middle": "e4e4b1f0123c3811"
+              },
+              {
+                "url": "https://cdn.eso.org/images/screen/eso2607a.jpg",
+                "pageUrl": "https://www.eso.org/public/news/eso2614/",
+                "look": "0f1c1d1f1f1f1700",
+                "middle": "0d1f1e1f3f1f3300"
+              },
+              {
+                "url": "https://www.astronomy.com/wp-content/uploads/2026/12/noirlab2206b.jpg?resize=1200,630",
+                "pageUrl": "https://www.astronomy.com/science/fcc-approves-spacexs-million-satellite-data-center/",
+                "look": "070b311311030b13",
+                "middle": "cbc8644070049c55"
+              },
+              {
+                "url": "https://cdn.mos.cms.futurecdn.net/NTEGfRA4LXJQLRDfyTVS6N-1600-80.jpg",
+                "pageUrl": "https://www.space.com/space-exploration/satellites/spacexs-1-million-orbiting-ai-data-centers-could-ruin-astronomy-scientists-say",
+                "look": "2f0f1f1733372800",
+                "middle": "8f4f1f7be3c3db00"
+              },
+              {
+                "url": "https://static.scientificamerican.com/dam/asset/6751fa75-dfa0-4615-a19e-ecdbd7a3f02e/Unknown.jpeg?m=1787234505.14&w=1200",
+                "pageUrl": "https://www.scientificamerican.com/article/orbital-data-centers-could-transform-our-night-sky-forever/",
+                "look": "f61b0f4701018200",
+                "middle": "715c0f0300000000"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -17669,6 +17894,6 @@
     "15 of 41 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-24T19:05:52.050Z",
-  "revisedAt": "2026-12-24T19:20:09.128Z",
+  "revisedAt": "2026-12-24T19:21:05.282Z",
   "checkedAt": "2026-12-24T19:05:52.050Z"
 }
