@@ -523,7 +523,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-24T11:02:39.819Z",
+            "at": "2026-12-24T11:12:49.694Z",
             "made": "world-1-moving"
           },
           "hadPictures": [
@@ -619,11 +619,11 @@
           "caption": "data/editions/2026-12-24-breaking-1031/caption-world-1-moving.txt",
           "alts": "",
           "coverKey": "1|Killed as they prayed at a funeral",
-          "drawn": "2026-12-24T11:02:39.819Z",
+          "drawn": "2026-12-24T11:12:49.694Z",
           "seconds": 43,
           "checked": null,
           "motion": {
-            "made": "2026-12-24T11:02:39.819Z",
+            "made": "2026-12-24T11:12:49.694Z",
             "script": "A suicide bomber attacked people praying at a funeral in Qambar Khel, a village in northwest Pakistan, on Thursday, and nobody has said they did it.",
             "headline": "At least 27 killed as bomber attacks a funeral in northwest Pakistan",
             "figures": [
@@ -633,7 +633,7 @@
             "pace": 1,
             "cut": 3,
             "form": 16,
-            "asked": "[null,null,null,{\"old\":[\"pic_1793851943\"]},{\"where\":\"Qambar Khel · Thursday\"},{\"only\":[\"614cad0a\",\"kyml3bfj8\",\"pic_1793851943\",\"China-8\",\"1456309_012720\",\"1456309_2488163\"]}]",
+            "asked": "[null,[{\"match\":\"pic_1793851943\",\"say\":3,\"word\":\"Taliban\"}],null,{\"old\":[\"pic_1793851943\"]},{\"where\":\"Qambar Khel · Thursday\"},{\"only\":[\"614cad0a\",\"kyml3bfj8\",\"pic_1793851943\",\"China-8\",\"1456309_012720\",\"1456309_2488163\"]}]",
             "better": [
               "No shot waits: none is on for more than three and a half seconds",
               "Where and when it happened is on the first picture",
@@ -642,7 +642,7 @@
               "The last page says how many newsrooms it was checked against"
             ],
             "measured": {
-              "shot": 3.37,
+              "shot": 3.46,
               "wpm": 176,
               "sharp": 700,
               "asks": 2,
@@ -653,7 +653,7 @@
             },
             "hook": "They had come to pray at a funeral.",
             "heard": 0.9710144927536232,
-            "look": "frame",
+            "look": "paper",
             "mood": "grief",
             "music": "news bed, sombre",
             "shown": [
@@ -667,7 +667,7 @@
               ],
               [
                 5.2,
-                2
+                3
               ],
               [
                 7.3,
@@ -679,47 +679,47 @@
               ],
               [
                 11.4,
-                3
-              ],
-              [
-                14.1,
                 4
               ],
               [
-                16.5,
+                14.1,
                 5
               ],
               [
-                19.1,
+                16.5,
                 0
               ],
               [
-                21.8,
+                18.4,
+                7
+              ],
+              [
+                20.7,
+                2
+              ],
+              [
+                23.2,
                 1
               ],
               [
                 25.2,
-                2
+                8
               ],
               [
-                27.1,
+                28.6,
                 3
               ],
               [
-                30.1,
+                31.4,
                 4
               ],
               [
-                33,
+                34.2,
                 5
               ],
               [
-                35.4,
+                37.4,
                 0
-              ],
-              [
-                38,
-                1
               ]
             ],
             "narration": "They had come to pray at a funeral. Then, officials say, a suicide bomber set off explosives among the mourners, and at least 27 people were killed in northwest Pakistan on Thursday. It happened in the village of Qambar Khel, near Peshawar, during prayers for a local man, and more than 50 others were wounded. Nobody has said they did it, but police blame the Pakistani Taliban, who have fought the state in this region for years. Pakistan says those fighters hide in Afghanistan, which Kabul denies, and a day earlier it had carried out air strikes across that border. Hospitals in Peshawar are on alert, and officials warn that the number of dead could still rise.",
@@ -731,6 +731,38 @@
                 "big": "27",
                 "small": "killed, at least, officials say",
                 "icon": "users"
+              },
+              {
+                "say": 3,
+                "word": "Nobody",
+                "kind": "list",
+                "title": "Who did it?",
+                "items": [
+                  {
+                    "label": "Nobody has said they did",
+                    "icon": "search"
+                  },
+                  {
+                    "label": "Police blame the Pakistani Taliban",
+                    "icon": "shield-alert"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "Pakistan",
+                "kind": "list",
+                "title": "Two countries",
+                "items": [
+                  {
+                    "label": "Pakistan: they hide in Afghanistan",
+                    "icon": "flag"
+                  },
+                  {
+                    "label": "Kabul denies it",
+                    "icon": "ban"
+                  }
+                ]
               }
             ],
             "pictures": [
@@ -756,7 +788,7 @@
               {
                 "url": "https://wenewsenglish.com/wp-content/uploads/2026/12/China-8.jpg",
                 "pageUrl": "https://wenewsenglish.com/at-least-12-killed-in-blast-during-funeral-praye/",
-                "look": "5799aa39bdbc3cb6",
+                "look": "5799aa399dbc3cb6",
                 "middle": "1bdcc8687a6feeb5"
               },
               {
@@ -776,7 +808,7 @@
               "heard": 0.983,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -787,6 +819,6 @@
     "Feeds that failed: dawn: HTTP 429",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-24T11:02:39.819Z",
+  "revisedAt": "2026-12-24T11:12:49.694Z",
   "checkedAt": "2026-12-24T10:31:59.257Z"
 }
