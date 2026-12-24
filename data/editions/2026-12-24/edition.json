@@ -734,7 +734,7 @@
             "now:https://english.punjabkesari.com/india/two-tiger-cubs-were-found-dead-in-a-mustard-field-near-valmiki-tiger-reserve-in-bihars-west-champaran-district"
           ],
           "moving": {
-            "at": "2026-12-24T02:57:03.722Z",
+            "at": "2026-12-24T03:13:58.479Z",
             "made": "india-1-moving"
           },
           "photoPassed": [
@@ -2001,11 +2001,11 @@
           "caption": "data/editions/2026-12-24/caption-india-1-moving.txt",
           "alts": "",
           "coverKey": "1|Two tiger cubs, dead in a field",
-          "drawn": "2026-12-24T02:57:03.722Z",
+          "drawn": "2026-12-24T03:13:58.479Z",
           "seconds": 39,
           "checked": null,
           "motion": {
-            "made": "2026-12-24T02:57:03.722Z",
+            "made": "2026-12-24T03:13:58.479Z",
             "script": "Two seven-month-old tiger cubs have been found dead near Bihar's Valmiki Tiger Reserve, taking its tiger deaths this year to five.",
             "headline": "Two tiger cubs found dead in Bihar, five tigers lost at Valmiki this year",
             "figures": [
@@ -2014,14 +2014,14 @@
             "voice": "presenter-whole-feel",
             "pace": 1,
             "cut": 3,
-            "form": 14,
+            "form": 15,
             "asked": "[null,null,null]",
             "better": [
-              "A number is right from the moment it shows, where it counted up through wrong ones",
-              "What is drawn comes in as the voice says it: a year, a name, a place",
-              "A line by the picture fills as the story is told, so you see how little is left",
-              "A drawing moves closer while you read it, where it stood still",
-              "The last page has a bigger picture, and what happened or a question under it"
+              "Every picture is seen once before any of them comes back",
+              "The opening picture comes a step closer with every word",
+              "Drawings stand on the story's own photograph, where they stood on blank paper",
+              "The words still to come are lighter, so you can read on with the sound off",
+              "A time of day is said as people say it: five sixteen"
             ],
             "measured": {
               "shot": 4.51,
@@ -2033,7 +2033,7 @@
             },
             "hook": "Two tiger cubs were found dead in a mustard field.",
             "heard": 0.981304347826087,
-            "look": "paper",
+            "look": "frame",
             "mood": "grief",
             "music": "news bed, sombre",
             "shown": [
@@ -2047,39 +2047,39 @@
               ],
               [
                 7.1,
-                5
+                2
               ],
               [
                 10.6,
-                2
+                0
               ],
               [
                 13.5,
                 3
               ],
               [
-                16.3,
-                4
+                17.6,
+                1
               ],
               [
-                19.6,
+                20.3,
                 0
               ],
               [
-                22.6,
+                23.2,
                 1
               ],
               [
                 26,
-                6
+                4
               ],
               [
                 30.5,
-                7
+                5
               ],
               [
                 34.1,
-                2
+                0
               ]
             ],
             "narration": "Two tiger cubs were found dead in a mustard field. They were seven months old, a male and a female, found on Wednesday near Valmiki Tiger Reserve in Bihar, and forest officers think a fight over territory may have killed them. An adult male tiger will sometimes kill cubs that are not its own, but nobody can be certain until the examination of their bodies is finished. What puzzles the officers is the place, a farm field about 10 kilometres from the forest where the cubs belonged. Valmiki has now lost five tigers this year, and one of the others died on an illegal electric fence put up by farmers.",
@@ -2097,6 +2097,22 @@
                       27.33,
                       84.12
                     ]
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "adult",
+                "kind": "list",
+                "title": "How did they die?",
+                "items": [
+                  {
+                    "label": "Likely: a fight over territory",
+                    "icon": "paw-print"
+                  },
+                  {
+                    "label": "Not certain until tests finish",
+                    "icon": "search"
                   }
                 ]
               },
@@ -2125,35 +2141,17 @@
                 "middle": "03272736030abc7f"
               },
               {
-                "url": "https://img.mathrubhumi.com/view/acePublic/alias/contentid/1vyzwrnvvg5rqt22xgo/2/cubs-png.jpeg?$p=f162f31&f=16%3A9&w=1200&q=1",
-                "pageUrl": "https://english.mathrubhumi.com/news/india/five-tiger-deaths-reported-in-bihars-vtr-in-2026-as-two-more-cubs-found-dead-b3hm9zr2",
-                "look": "4c4c4c8c8b0f3517",
-                "middle": "96969f0c0c55f733"
-              },
-              {
                 "url": "https://imgs.etvbharat.com/etvbharat/prod-images/23-12-2026/1200-675-28418398-1012-28418398-1798035562378.jpg",
                 "pageUrl": "https://www.etvbharat.com/en/state/two-tiger-cubs-found-dead-at-valmiki-tiger-reserve-in-bihar-enn26122304021",
                 "look": "8e84cd8d8d1e2e9d",
                 "middle": "4f2786cd0c1e9f9f"
-              },
-              {
-                "url": "https://patnapress.com/wp-content/uploads/2026/12/Bihar-Valmiki-Tiger-Reserve-Tiger-Cubs-Dead.jpeg",
-                "pageUrl": "https://patnapress.com/two-tiger-cubs-found-dead-pipra-valmiki-tiger-reserve-infanticide/",
-                "look": "2dad3b2931317923",
-                "middle": "a6a6ecac696049e9"
-              },
-              {
-                "url": "https://menafn.com/updates/pr/2026-12/23/I_a225fimage_story.jpg",
-                "pageUrl": "https://menafn.com/1112157814/Bihar-Two-Tiger-Cubs-Found-Dead-In-Mustard-Field-Near-Valmiki-Tiger-Reserve",
-                "look": "9b9d9d5cdc646419",
-                "middle": "5d343e9e9dd6e618"
               }
             ],
             "ear": {
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         },
         {
@@ -5109,7 +5107,11 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-24T03:13:58.479Z",
+            "made": "tech-2-moving"
+          }
         }
       ],
       "posts": [
@@ -5286,6 +5288,181 @@
             ],
             "ear": {
               "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
+        },
+        {
+          "kind": "video",
+          "id": "tech-2-moving",
+          "of": "tech-2",
+          "story": "A spacecraft goes up to learn how to store rocket fuel in orbit",
+          "files": [
+            "data/editions/2026-12-24/tech/2/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-24/tech/2/moving-cover.jpg",
+          "poster": "data/editions/2026-12-24/tech/2/moving-cover.jpg",
+          "small": "data/editions/2026-12-24/tech/2/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-24/caption-tech-2-moving.txt",
+          "alts": "",
+          "coverKey": "1|A filling station in space",
+          "drawn": "2026-12-24T03:13:58.479Z",
+          "seconds": 39,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-24T03:13:58.479Z",
+            "script": "A small spacecraft has been launched from New Zealand to learn how to store and move liquid oxygen in orbit, so that rockets could one day refuel in space.",
+            "headline": "A spacecraft goes up to learn how to store rocket fuel in orbit",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 15,
+            "asked": "[null,null,null]",
+            "better": [
+              "Every picture is seen once before any of them comes back",
+              "The opening picture comes a step closer with every word",
+              "Drawings stand on the story's own photograph, where they stood on blank paper",
+              "The words still to come are lighter, so you can read on with the sound off",
+              "A time of day is said as people say it: five sixteen"
+            ],
+            "measured": {
+              "shot": 4.75,
+              "wpm": 195,
+              "sharp": 1200,
+              "asks": 1,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "How would you fill up a rocket that is already in space?",
+            "heard": 0.983652312599681,
+            "look": "top",
+            "mood": "economy",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.3,
+                1
+              ],
+              [
+                6.8,
+                3
+              ],
+              [
+                10.2,
+                7
+              ],
+              [
+                13.8,
+                2
+              ],
+              [
+                15.9,
+                8
+              ],
+              [
+                20.6,
+                9
+              ],
+              [
+                25,
+                4
+              ],
+              [
+                28.6,
+                5
+              ],
+              [
+                31.4,
+                6
+              ],
+              [
+                34.1,
+                0
+              ]
+            ],
+            "narration": "How would you fill up a rocket that is already in space? Nobody has a filling station up there yet, so on Wednesday a small spacecraft left New Zealand to learn how one could work. On board is liquid oxygen, which rockets need to burn their fuel, and it has to stay colder than minus 180 degrees. The Sun's heat turns it back into gas, so for nine months it will practise stopping that, and moving it between tanks. Eta Space, the company behind it, has money from NASA and wants a real depot in orbit by 2030. A rocket that can fill up on the way could carry more to the Moon and to Mars.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "New",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "nz",
+                    "label": "New Zealand"
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "minus",
+                "kind": "number",
+                "big": "-180°C",
+                "small": "and colder, to stay liquid",
+                "icon": "snowflake"
+              },
+              {
+                "say": 3,
+                "word": "nine",
+                "kind": "number",
+                "big": "9 months",
+                "small": "of trying it out in orbit",
+                "icon": "satellite"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://www.satellitetoday.com/wp-content/uploads/2026/12/F104-LIFTOFF_sml-copy.jpg",
+                "pageUrl": "https://www.satellitetoday.com/launch/2026/12/23/rocket-lab-launches-loxsat-mission-for-nasa/",
+                "look": "0101010101128ace",
+                "middle": "0000100010110a0b"
+              },
+              {
+                "url": "https://www.nasa.gov/wp-content/uploads/2026/12/loxsat-blog-image.jpg",
+                "pageUrl": "https://nasa.gov/blogs/smallsatellites/2026/12/23/loxsat-launch",
+                "look": "92a9a9ececeec3c2",
+                "middle": "3b2464c7cecdc9c9"
+              },
+              {
+                "url": "https://cms.interestingengineering.com/wp-content/uploads/2026/12/nasa-loxsat-cryogenic-propellant-demonstration.jpg",
+                "pageUrl": "https://interestingengineering.com/space/nasa-loxsat-cryogenic-propellant-test",
+                "look": "a9b9ecaceecec3c0",
+                "middle": "6e7686c7cc8a4988"
+              },
+              {
+                "url": "https://orbital-wire.com/wp-content/uploads/2026/12/rocket-lab-electron-nasa-loxsat-new-zealand.webp",
+                "pageUrl": "https://orbital-wire.com/launch-mission-tracking/rocket-lab-electron-nasa-loxsat-new-zealand/",
+                "look": "9106262590da2911",
+                "middle": "1523c2b45434a420"
+              },
+              {
+                "url": "https://spaceandsky.com/wp-content/uploads/2026/12/loxsat-nasa-liquid-oxygen-orbit-test-eta-space-2.jpg",
+                "pageUrl": "https://spaceandsky.com/loxsat-nasa-liquid-oxygen-orbit-test-eta-space/",
+                "look": "4c0c5c9a93968f8e",
+                "middle": "9e868e393337571f"
+              },
+              {
+                "url": "https://spaceandsky.com/wp-content/uploads/2026/12/loxsat-nasa-liquid-oxygen-orbit-test-eta-space-3.jpg",
+                "pageUrl": "https://spaceandsky.com/loxsat-nasa-liquid-oxygen-orbit-test-eta-space/",
+                "look": "f3e63531717069d8",
+                "middle": "f1d37260e0f8c498"
+              },
+              {
+                "url": "https://spaceandsky.com/wp-content/uploads/2026/12/loxsat-nasa-liquid-oxygen-orbit-test-eta-space-4.jpg",
+                "pageUrl": "https://spaceandsky.com/loxsat-nasa-liquid-oxygen-orbit-test-eta-space/",
+                "look": "0f0b0f0f2f0f4a4b",
+                "middle": "040d0d4d4f0a898d"
+              }
+            ],
+            "ear": {
+              "heard": 0.991,
               "bad": []
             },
             "tries": 1
@@ -6397,7 +6574,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "4 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-24T03:13:40.561Z",
+  "revisedAt": "2026-12-24T03:13:58.479Z",
   "checkedAt": "2026-12-24T02:52:44.626Z",
   "toppedAt": "2026-12-24T02:52:44.626Z"
 }
