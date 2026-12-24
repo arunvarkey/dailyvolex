@@ -16050,7 +16050,25 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "where": "Space station · Thursday"
+          "where": "Space station · Thursday",
+          "moving": {
+            "at": "2026-12-24T19:06:58.663Z",
+            "made": "science-4-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://d3pc1xvrcw35tl.cloudfront.net/ln/feedImages/1200x900/202612234059017_202612.jpg",
+              "page": "https://www.lokmattimes.com/technology/us-indian-american-astronaut-anil-menon-set-for-christmas-eve-spacewalk-a001-w02/"
+            },
+            {
+              "url": "https://nia-media-2024.s3.us-east-1.amazonaws.com/WhatsAppImage2026-12-24at2.47.38PM_20261224093034570.webp",
+              "page": "https://www.newindiaabroad.com/english/podcast/diaspora/anil-menon-s-christmas-eve-spacewalk-5-key-things-to-know-nasa"
+            },
+            {
+              "url": "https://images.wral.com/0bb3496a-0cb4-4573-a656-5340e2f5f6d9?w=1200&#x26;h=630&#x26;height=630",
+              "page": "https://www.wral.com/news/ap/astronauts-christmas-eve-spacewalk-iss-failure-december-2026/"
+            }
+          ]
         }
       ],
       "posts": [
@@ -16579,6 +16597,187 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "science-4-moving",
+          "of": "science-4",
+          "story": "Astronauts go out on Christmas Eve to fix the space station's cooling",
+          "files": [
+            "data/editions/2026-12-24-evening/science/4/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-24-evening/science/4/moving-cover.jpg",
+          "poster": "data/editions/2026-12-24-evening/science/4/moving-cover.jpg",
+          "small": "data/editions/2026-12-24-evening/science/4/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-24-evening/caption-science-4-moving.txt",
+          "alts": "",
+          "coverKey": "1|A repair in space, on Christmas Eve",
+          "drawn": "2026-12-24T19:06:58.663Z",
+          "seconds": 39,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-24T19:06:58.663Z",
+            "script": "Anil Menon, an American doctor with an Indian parent, went out with a Canadian to start replacing a pump that failed on Monday.",
+            "headline": "Astronauts go out on Christmas Eve to fix the space station's cooling",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 17,
+            "asked": "[null,null,null,{\"where\":\"Space station · Thursday\"}]",
+            "better": [
+              "It moves from the very first moment, where the first second stood almost still",
+              "The opening line has two shots, the second one closer",
+              "Each word of the opening line lands as it is said",
+              "The end runs back into the beginning, so that it plays round again",
+              "Every last page asks people to send it on, which is what brings new people"
+            ],
+            "measured": {
+              "shot": 3.34,
+              "wpm": 205,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.38,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 16.53,
+              "quiet": false
+            },
+            "hook": "Could you fix a broken cooler in space on Christmas Eve?",
+            "heard": 0.9725388740668878,
+            "look": "paper",
+            "mood": "science",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                1
+              ],
+              [
+                3.5,
+                0
+              ],
+              [
+                6.5,
+                2
+              ],
+              [
+                9.3,
+                0
+              ],
+              [
+                12.2,
+                1
+              ],
+              [
+                14.9,
+                3
+              ],
+              [
+                18.2,
+                2
+              ],
+              [
+                20.5,
+                4
+              ],
+              [
+                23.3,
+                0
+              ],
+              [
+                25.2,
+                5
+              ],
+              [
+                28.2,
+                1
+              ],
+              [
+                31.5,
+                6
+              ],
+              [
+                33.9,
+                6
+              ]
+            ],
+            "narration": "Could you fix a broken cooler in space on Christmas Eve? On Thursday Anil Menon, an American doctor with an Indian parent, floated out of the space station with a Canadian, Joshua Kutryk, to begin replacing a pump that failed on Monday. The pump drives one of two loops that carry heat away, and the station is living on the other. If both were to stop, the seven on board might have to leave, so equipment they can spare is switched off. After about four hours one small line would not come loose, and they left it for the next walk. That is on Saturday, when the old pump is to come out and a spare one is to go in.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "two",
+                "kind": "list",
+                "title": "Two loops carry the heat away",
+                "items": [
+                  {
+                    "label": "One stopped on Monday"
+                  },
+                  {
+                    "label": "One is still working"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "seven",
+                "kind": "number",
+                "big": "7",
+                "small": "people on board, and safe",
+                "icon": "users"
+              },
+              {
+                "say": 4,
+                "word": "four",
+                "kind": "number",
+                "big": "4 hours",
+                "small": "and one line would not come loose",
+                "icon": "clock"
+              },
+              {
+                "say": 5,
+                "word": "Saturday",
+                "kind": "list",
+                "title": "On Saturday",
+                "items": [
+                  {
+                    "label": "The old pump comes out"
+                  },
+                  {
+                    "label": "A spare one goes in"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://d3pc1xvrcw35tl.cloudfront.net/ln/feedImages/1200x900/202612234059017_202612.jpg",
+                "pageUrl": "https://www.lokmattimes.com/technology/us-indian-american-astronaut-anil-menon-set-for-christmas-eve-spacewalk-a001-w02/",
+                "look": "060b0a1a983c22c2",
+                "middle": "03191919183a6989"
+              },
+              {
+                "url": "https://nia-media-2024.s3.us-east-1.amazonaws.com/WhatsAppImage2026-12-24at2.47.38PM_20261224093034570.webp",
+                "pageUrl": "https://www.newindiaabroad.com/english/podcast/diaspora/anil-menon-s-christmas-eve-spacewalk-5-key-things-to-know-nasa",
+                "look": "98524b57c5879f6f",
+                "middle": "382929322b235d9f"
+              },
+              {
+                "url": "https://images.wral.com/0bb3496a-0cb4-4573-a656-5340e2f5f6d9?w=1200&#x26;h=630&#x26;height=630",
+                "pageUrl": "https://www.wral.com/news/ap/astronauts-christmas-eve-spacewalk-iss-failure-december-2026/",
+                "look": "16020a1a12121312",
+                "middle": "3603091d39313135"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -17346,6 +17545,6 @@
     "15 of 41 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-24T19:05:52.050Z",
-  "revisedAt": "2026-12-24T18:09:55.688Z",
+  "revisedAt": "2026-12-24T19:06:58.663Z",
   "checkedAt": "2026-12-24T19:05:52.050Z"
 }
