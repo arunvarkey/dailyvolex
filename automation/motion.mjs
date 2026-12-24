@@ -353,7 +353,8 @@ export const madeUp = url => {
 const MARKED = /watermark|l_text:|overlay-|\/og-cache\/|etvbharat\/prod-images\/[^?]*thumbnail|untitled[-_]design|\/\/(?:[^/]*\.)?(?:imagecodex|startupfortune)\.com\/|\/\/img\.khan\.co\.kr\//i;
 // A newsroom that prints its mark over the photographs it took, faint and four times over: Manorama's, across the boats at Beypore that opened Lakshadweep's Reel
 // (2026-12-24, seen before it was sent). Used only when somebody has looked at the picture: named (scenes.mjs --only), or in the last Reel and left there.
-const OFTEN_MARKED = /\/\/(?:[^/]*\.)?(?:onmanorama|manoramaonline|onlinekhabar)\.com\//i;
+// The same for blogs that draw their own: a poster with the blog's name on it, an engraving of an airport, planes nobody flew (Air India's fourteen cities, 2026-12-24).
+const OFTEN_MARKED = /\/\/(?:[^/]*\.)?(?:onmanorama|manoramaonline|onlinekhabar|livefromalounge|insideflyer|lapaasvoice)\.com\//i;
 
 /* Up to four different photographs of the story: its own first, then each
    newsroom's — the picture its feed named, and every one its article

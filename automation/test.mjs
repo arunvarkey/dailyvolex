@@ -11997,7 +11997,7 @@ ok('and the word above the headline follows the desk',
   const story = { hadPictures: [{ url: 'https://b.com/2.jpg', page: null }, { url: 'https://d.com/3.jpg', page: 'https://d.com/n' }, { url: 'https://e.com/4.jpg', page: null }], photoPassed: ['https://e.com/4.jpg'] };
   const had = MO.hadPictures(story, post);
   { const mk = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'), re = new RegExp(mk.match(/const OFTEN_MARKED = \/(.+)\/i;/)[1], 'i');
-    ok('a newsroom that prints its mark over its photographs is used only where the picture has been looked at, and a collage by its maker\'s name not at all', re.test('https://img.onmanorama.com/content/dam/mm/a.jpg') && !re.test('https://m.thewire.in/a.jpg') && /g\.had \|\|/.test(mk)
+    ok('a newsroom that prints its mark over its photographs is used only where the picture has been looked at, and a collage by its maker\'s name not at all', re.test('https://img.onmanorama.com/content/dam/mm/a.jpg') && re.test('https://images.insideflyer.com/img/0c/66/a-1200.webp') && !re.test('https://m.thewire.in/a.jpg') && /g\.had \|\|/.test(mk)
       && (await import('./lib/newspics.mjs')).isStockish('https://cdn.dnaindia.com/sites/default/files/2026/12/22/2763863-fotojet-2026-12-22t151715.210.jpg')
       && (await import('./lib/newspics.mjs')).isStockish('https://www.aljazeera.com/wp-content/uploads/2026/08/Interactive_Nepal_Glacial_collapse_Aug27_2026-01-1787826191.jpg')); }
   ok('a Reel is made again when only some of its pictures are to be shown, as when one is named (scenes.mjs --only)', MO.askedOf({}) !== MO.askedOf({ onlyPictures: ['a.jpg'] }) && MO.askedOf({ onlyPictures: [] }) === MO.askedOf({}));
