@@ -10710,7 +10710,8 @@ ok('and the word above the headline follows the desk',
         && !SC.whyNotWhere('Kuwait City · Wednesday', st).length && SC.whyNotWhere('Paris · Wednesday', st).length && SC.whyNotWhere('Kuwait City', st).length && SC.whyNotWhere('Kuwait City · soon', st).length && MO.askedOf({ where: 'x' }) !== MO.askedOf({})
         && /TL\.hook\.until/.test(page.slice(page.indexOf('function drawWhere'), page.indexOf('function draw(t)'))) && /Checked against \$\{S\.checked\} newsrooms/.test(page);
     })());
-    ok('a dark picture is lifted a little, and one that is light enough is left', MB.liftFor(40) > 1.3 && MB.liftFor(40) <= MB.MOST_LIFT && MB.liftFor(60) > 1.1 && MB.liftFor(60) < MB.liftFor(40) && MB.liftFor(90) === 1 && MB.liftFor(2) === 1);
+    ok('a dark picture is lifted a little, and one that is light enough is left', MB.liftFor(40) > 1.3 && MB.liftFor(40) <= MB.MOST_LIFT && MB.liftFor(60) > 1.1 && MB.liftFor(60) < MB.liftFor(40) && MB.liftFor(90) === 1 && MB.liftFor(2) === 1
+      && MB.liftFor(40, 90) > 1.3 && MB.liftFor(58, 179) === 1 && MB.liftFor(62, 150) === 1);
     ok('a Reel is offered only if it is better than the last one posted in five points, or has none left to better', (() => {
       const reel = (o, m) => ({ seconds: 29, coverKey: '1|Six words on the cover here', ...o, motion: { form: MO.FORM, whole: true, hook: 'He needed only 32 balls.', heard: 0.96, pictures: [{}, {}, {}, {}],
         measured: { shot: 2.9, wpm: 165, sharp: 1200, asks: 2, dated: 1, vouched: 1 }, ...m } });

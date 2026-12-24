@@ -302,18 +302,22 @@ function hashOf(file, middle = false) {
   const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', vf, '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 20 });
   return r.status === 0 && r.stdout.length >= 72 ? dhash(r.stdout) : null;
 }
-/* How light it is, 0 to 255: a crowd at night, nearly black, does not open a Reel (lib/motion.mjs, openingOf). */
-function lightOf(file) {
+/* How light it is, 0 to 255: a crowd at night, nearly black, does not open a Reel (lib/motion.mjs, openingOf). With `part`,
+   how light the lightest part of it is: 0.95, what 95 in a hundred of it is darker than. */
+function lightOf(file, part = null) {
   const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', 'scale=32:20,format=gray', '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 20 });
-  return r.status === 0 && r.stdout.length ? r.stdout.reduce((a, b) => a + b, 0) / r.stdout.length : 0;
+  if (r.status !== 0 || !r.stdout.length) return 0;
+  return part == null ? r.stdout.reduce((a, b) => a + b, 0) / r.stdout.length : [...r.stdout].sort((a, b) => a - b)[Math.min(r.stdout.length - 1, Math.floor(r.stdout.length * part))];
 }
 /* A dark picture is lifted, so that it can be seen on a phone in daylight (form 16): the bus on Singapore's expressway at
-   night, rescuers at a mine's mouth. Only its light, by no more than half a stop or so, and nothing in it is changed. */
-export const TOO_DARK = 70, LIFTED = 84, MOST_LIFT = 1.6;
-export const liftFor = light => (light > 4 && light < TOO_DARK ? +Math.min(MOST_LIFT, Math.log(light / 255) / Math.log(LIFTED / 255)).toFixed(2) : 1);
+   night, rescuers at a mine's mouth. Only its light, by no more than half a stop or so, and nothing in it is changed. Not one
+   with something well lit in it already: that is somebody's face in a dark hall, and lifting it makes their skin a colour it
+   is not (Catherine Pollard at the UN, 2026-12-24, seen before it was sent). */
+export const TOO_DARK = 70, LIFTED = 84, MOST_LIFT = 1.6, WELL_LIT = 105;
+export const liftFor = (light, lit = 0) => (light > 4 && light < TOO_DARK && lit < WELL_LIT ? +Math.min(MOST_LIFT, Math.log(light / 255) / Math.log(LIFTED / 255)).toFixed(2) : 1);
 function lift(p) {
   if (!p?.path || p.clip) return;
-  const by = liftFor(lightOf(p.path)); if (by <= 1.03) return;
+  const by = liftFor(lightOf(p.path), lightOf(p.path, 0.95)); if (by <= 1.03) return;
   const out = p.path.replace(/(\.\w+)$/, '-lit$1');
   if (spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', p.path, '-vf', `eq=gamma=${by}`, '-q:v', '2', out]).status === 0 && existsSync(out)) { p.path = out; say(`  a dark picture lifted, gamma ${by}`); }
 }

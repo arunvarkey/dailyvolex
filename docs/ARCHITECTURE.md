@@ -3661,7 +3661,8 @@ is built, tested when it is, and written up here when it lands.
      seconds to 3.4. (b) Where and when, on the first picture (`scenes.mjs --where "Kuwait City · Wednesday"`): the place
      was drawn in the first three seconds, and since 2026-12-22 the opening line covered them, so nobody had seen it. (c)
      “WHAT'S NEW” and “WHY IT MATTERS” beside the desk's name as those sentences are said (`markedAt`). (d) A dark picture
-     is lifted (`liftFor`), its light only. (e) The last page says how many newsrooms it was checked against
+     is lifted (`liftFor`), its light only, and only where nothing in it is well lit: a face in a dark hall came out paler
+     than it is, seen before it was sent. (e) The last page says how many newsrooms it was checked against
      (`newsroomsOf`), a number and none of their names. (b) is set by hand for every Reel, or it counts against it.
 152. **A Reel made again starts from the pictures it had** (`lib/motion.mjs`, `hadPictures`; kept as `story.hadPictures`,
      2026-12-24). The other newsrooms are found through an aggregator, which refuses once it has been asked enough, and a
