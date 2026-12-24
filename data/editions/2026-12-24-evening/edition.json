@@ -15937,14 +15937,14 @@
             "On Thursday Anil Menon, an American doctor with an Indian parent, floated out of the space station with a Canadian, Joshua Kutryk, to begin replacing a pump that failed on Monday.",
             "The pump drives one of two loops that carry heat away, and the station is living on the other.",
             "If both were to stop, the seven on board might have to leave, so equipment they can spare is switched off.",
-            "After about four hours one small line would not come loose, and they left it for the next walk.",
-            "That is on Saturday, when the old pump is to come out and a spare one is to go in."
+            "In six hours outside they took off two of the pump's four lines, but a clamp on the third would not come loose.",
+            "The next walk is planned for Saturday, and engineers are working out how to free it."
           ],
           "whole": {
             "news": "On Thursday Anil Menon, an American doctor with an Indian parent, floated out of the space station with a Canadian, Joshua Kutryk, to begin replacing a pump that failed on Monday.",
             "matters": "If both were to stop, the seven on board might have to leave, so equipment they can spare is switched off."
           },
-          "toldAt": "2026-12-24T18:53:31.735Z",
+          "toldAt": "2026-12-24T19:08:58.804Z",
           "looked": [
             {
               "say": "Anil Menon and Joshua Kutryk, a Canadian, went outside the space station on Thursday to begin replacing a pump that failed on Monday.",
@@ -16001,6 +16001,13 @@
                 "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
                 "https://phys.org/news/2026-12-astronauts-christmas-eve-spacewalk-iss.html"
               ]
+            },
+            {
+              "say": "The spacewalk lasted a little over six hours.",
+              "from": [
+                "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/",
+                "https://www.cbc.ca/news/science/canadian-astronaut-spacewalk-9.7474107"
+              ]
             }
           ],
           "ask": "Would you go out there to fix it?",
@@ -16030,6 +16037,39 @@
                   "label": "One is still working"
                 }
               ]
+            },
+            {
+              "say": 3,
+              "word": "seven",
+              "kind": "number",
+              "big": "7",
+              "small": "people on board, and safe",
+              "icon": "users"
+            },
+            {
+              "say": 4,
+              "word": "took",
+              "kind": "list",
+              "title": "The pump has four lines",
+              "items": [
+                {
+                  "label": "Two are off"
+                },
+                {
+                  "label": "One is stuck"
+                },
+                {
+                  "label": "One is still to do"
+                }
+              ]
+            },
+            {
+              "say": 5,
+              "word": "Saturday",
+              "kind": "number",
+              "big": "Saturday",
+              "small": "the next walk, to try again",
+              "icon": "calendar"
             }
           ],
           "byHand": true,
@@ -16061,7 +16101,7 @@
             "98524b57c5879f6f",
             "382929322b235d9f"
           ],
-          "revised": 2,
+          "revised": 4,
           "pictureWho": [
             {
               "match": "202612234059017",
@@ -17549,6 +17589,6 @@
     "15 of 41 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-24T19:05:52.050Z",
-  "revisedAt": "2026-12-24T19:08:38.876Z",
+  "revisedAt": "2026-12-24T19:08:58.805Z",
   "checkedAt": "2026-12-24T19:05:52.050Z"
 }
