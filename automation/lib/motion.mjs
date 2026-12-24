@@ -305,7 +305,7 @@ export function openingOf(pics, asked = null) {
   const ok = light.findIndex(x => x >= LIGHT_ENOUGH);
   return ok >= 0 ? ok : Math.max(0, light.indexOf(Math.max(...light, -1)));
 }
-export const FORM = 16;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. 14: figures true from the first, drawings on the words, the line that fills, a last page that says what happened; 15: no picture again before all are seen, an opening that comes closer with each word, drawings on the story's photograph, the words to come lighter, times said. Another form is made again
+export const FORM = 17;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. 14: figures true from the first, drawings on the words, the line that fills, a last page that says what happened; 15: no picture again before all are seen, an opening that comes closer with each word, drawings on the story's photograph, the words to come lighter, times said; 17: an opening that lands, a second shot inside its line, words that land, the end running into the beginning, sending it on asked for. Another form is made again
 /* No line in a rush: a voice left to itself said one line of a Reel at 150 words a minute and the next at 210, and
    the last, where the story lands, at 200. How much a line is slowed, 1 for as it is. Counted as it is said:
    "1963" is two words. Pure. */
@@ -347,6 +347,16 @@ export function arcOf(texts) {
     return { pace: i === 0 ? 0.88 : slow ? 0.84 : rising ? 0.94 : 1.03, gain: i === 0 ? -1 : slow ? -4 : rising ? -2 : 0,
       rest: i === 0 ? 0 : i === 1 ? 0.9 : +((slow ? 0.7 : rising ? 0.55 : 0.4) + (n[i - 1] <= 4 ? 0.2 : 0)).toFixed(2) };
   });
+}
+/* Where the opening is cut to its second shot, nearer: on a word, the one after a comma or a stop where there is one, or
+   else the one nearest half way; never in its first 0.8 of a second or its last 0.7, and not in a line too short to be
+   two shots. Pure. */
+export function secondShot(hook) {
+  const ws = hook?.words || [], ok = ws.map((x, i) => ({ at: x.at, i })).filter(x => x.i && x.at >= 0.8 && x.at <= (hook.until || 0) - 0.7);
+  if (ws.length < 4 || !ok.length) return null;
+  const mid = (hook.until || 0) / 2, near = list => list.reduce((a, b) => (Math.abs(b.at - mid) < Math.abs(a.at - mid) ? b : a)).at;
+  const turns = ok.filter(x => /[,.;:?!\u2014]["”’']?$/.test(ws[x.i - 1].w));
+  return near(turns.length ? turns : ok);
 }
 export const LAND = 0.25, shortLine = text => String(text || '').trim().split(/\s+/).length <= 4;
 export function voicedTimeline(story, { open = 0, line = 0, parts = null, close = 0, pictures = 1, rests = null }) {
@@ -397,6 +407,7 @@ export function voicedTimeline(story, { open = 0, line = 0, parts = null, close 
      not a word on it for half a second, just where people decide to leave
      (2026-12-22). */
   if (hooked && captions.length) hook.until = hookEnd = r3(Math.max(hookEnd, captions[0].at - HOOK_LIFT));
+  if (hooked) hook.cut = secondShot(hook);
   for (const [i, c] of captions.entries()) {
     const before = captions[i - 1]?.words;
     c.key = keyWords(c.words, !before || /[.?!]["”’']?$/.test(before[before.length - 1]));
@@ -1049,13 +1060,13 @@ export function nextLook(last) {
 }
 
 /* What the page is told to draw. */
-export function spec(story, { scenes = null, desk, photo, photos = null, files = null, straps = null, holds = null, timeline: tl = null, look = 'paper', clips = null, where = null, ask = null, open = null, marks = null, checked = 0 }) {
+export function spec(story, { scenes = null, desk, photo, photos = null, files = null, straps = null, holds = null, timeline: tl = null, look = 'paper', clips = null, where = null, ask = null, open = null, marks = null, checked = 0, calm = false }) {
   const nums = hookOf(story);
   return {
     // Where it happened, as television puts it on the first shot (motion-frame.html, drawWhere).
     where: where ? String(where).toUpperCase() : null, marks: marks || [], checked: checked >= 2 ? checked : 0,
     look: LOOKS.includes(look) ? look : 'paper',
-    ask: ask || null, open: Number.isInteger(open) && open >= 0 ? open : null,
+    calm: !!calm, ask: ask || null, open: Number.isInteger(open) && open >= 0 ? open : null,
     clips: clips || [], scenes: scenes || [],
     desk: String(desk || '').toUpperCase(),
     headline: story.display || story.headline,

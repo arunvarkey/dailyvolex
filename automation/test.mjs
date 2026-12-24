@@ -10955,6 +10955,19 @@ ok('and the word above the headline follows the desk',
       && cuts[0] === 2 && new Set(cuts.slice(0, 4)).size === 4 && /i === opening \? \{ open: true \}/.test(maker) && /open: opening, photo/.test(maker)
       && /AHEAD = 0\.6/.test(page) && /KIT\.photo = c/.test(page) && /ground\(g, w, h, t, kit\.photo\)/.test(draw) && /toLocaleString\('en-US'\)/.test(draw);
   })());
+  /* 2026-12-24, form 17. "Check in the internet what we need to do in each reel to get more reach": those who leave, leave
+     in the first three seconds, and the first second of ours stood almost still. */
+  ok('the opening is never still: it lands, is cut nearer on a word, the words land, and the end runs into the beginning', await (async () => {
+    const words = (ts, ws) => ws.map((w, i) => ({ w, at: ts[i] })), S = MO15.secondShot, B = await import('./lib/better.mjs');
+    const page = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), maker = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8');
+    const six = ['His', 'team', 'was', 'in', 'trouble', 'until'], turn = ['For', 'two', 'hours,', 'the', 'bus', 'stopped.'], at = [0.35, 0.6, 0.9, 1.3, 1.7, 2.1];
+    const tl = MO15.voicedTimeline({ hook: 'For two hours, the bus would not stop.', told: ['It was chased.'], ours: 'x', headline: 'x' }, { parts: [{ text: 'For two hours, the bus would not stop.', seconds: 2.4 }, { text: 'It was chased along the road for miles.', seconds: 3 }], close: 1.2, pictures: 2 });
+    const m = (stir, o = {}) => ({ form: 17, measured: { stir, ...o } });
+    return S({ until: 3, words: words(at, six) }) === 1.3 && S({ until: 3, words: words(at, turn) }) === 1.3 && S({ until: 1.4, words: words(at, six) }) === null && S({ until: 3, words: words(at, six).slice(0, 3) }) === null && S(null) === null
+      && tl.hook.cut > 0.8 && tl.hook.cut < tl.hook.until - 0.69
+      && B.whyStill(m(1.2)) && !B.whyStill(m(4)) && !B.whyStill(m(2.4, { quiet: true })) && B.whyStill(m(1.4, { quiet: true })) && !B.whyStill({ form: 16, measured: { stir: 0.5 } }) && !B.whyStill(m(null))
+      && B.measure('news', { tl, words: 20 }).twoshot === 1 && /rush = 1 - easeOut\(t \/ RUSH\)/.test(page) && /drawImage\(FIRST, 0, -H \* \(1 - a\)\)/.test(page) && /send it to a friend/.test(page) && /stir: stirOf\(dir\.film\)/.test(maker) && /throw new Error\(`\$\{id\}: \$\{whyStill/.test(maker);
+  })());
   ok('a Reel looked at and passed is not made again for a new form alone', (() => {
     const st = { headline: 'A', display: 'A', ours: 'L.', hook: 'H?', told: ['One.', 'Two.'], photo: { url: 'u' } }, p = { id: 'india-1-moving', of: 'india-1', kind: 'video', story: 'A' };
     const motion = { script: MO.scriptOf(st), headline: 'A', pictures: [], voice: 'v', music: 'news bed, x', form: MO.FORM - 1, narration: MO.narrationOf(st).join(' '), hook: 'H?', heard: 0.99 };
@@ -11936,7 +11949,9 @@ ok('and the word above the headline follows the desk',
   ok('two at an hour come from two desks where there are two', go([reel('a', 'india'), reel('b', 'india'), reel('c', 'world')]) === 'a,c' && go([reel('a', 'india'), reel('b', 'india')]) === 'a,b');
   ok('one that is no use after a certain hour goes before any other, and never after it', go([reel('a', 'india'), reel('b', 'world'), reel('moon', 'science', { by: day + '11:30:00Z' })]) === 'moon,a'
     && go([reel('a', 'india'), reel('moon', 'science', { by: day + '01:29:00Z' })]) === 'a' && A.nextAt('17:00', day + '03:50:00Z') === day + '11:30:00.000Z' && A.nextAt('09:00', day + '03:50:00Z') > day + '23:59' && A.nextAt('5 pm') === null
-    && /only for before/.test(A.stillGoes({ state: on, said: { on: true }, notice: { state: 'open' }, owner: 'o', story: { goBy: day + '03:00:00Z' }, post: {}, now: day + '03:01:00Z' }).why));
+    && /only for before/.test(A.stillGoes({ state: on, said: { on: true }, notice: { state: 'open' }, owner: 'o', story: { goBy: day + '03:00:00Z' }, post: {}, now: day + '03:21:00Z' }).why)
+    && !/only for before/.test(A.stillGoes({ state: on, said: { on: true }, notice: { state: 'open' }, owner: 'o', story: { goBy: day + '03:00:00Z' }, post: {}, now: day + '03:00:02Z' }).why)
+    && !/only for before/.test(A.stillGoes({ state: on, said: { on: true }, notice: { state: 'open' }, owner: 'o', story: { goBy: day + '03:00:00Z' }, post: {}, now: day + '03:05:30Z' }).why));
   ok('what the owner lined up for the hour themselves counts', go([reel('a', 'india'), reel('b', 'world')], { lined: [day + '01:30:00Z'] }) === 'a' && go([reel('a', 'india')], { lined: [day + '01:30:00Z', day + '01:35:00Z'] }) === ''
     && go([reel('a', 'india')], { lined: [day + '13:30:00Z', day + '14:00:00Z'] }) === 'a');
   ok('one picked before is never picked again: it was stopped, or may be on Instagram all the same', go([reel('a', 'india'), reel('b', 'world')], { state: { slots: [{ at: 1, picks: [{ edition: '2026-12-24', post: 'a' }] }] } }) === 'b');

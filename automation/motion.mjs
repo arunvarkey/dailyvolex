@@ -67,7 +67,7 @@ import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiv
   FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { groupOf } from './lib/timing.mjs';
 import { endingOf } from './caption.mjs';
-import { betterOf, measure, against, lastOut, reelOut } from './lib/better.mjs';
+import { betterOf, measure, against, lastOut, reelOut, whyStill } from './lib/better.mjs';
 import { sceneBeats, pinned } from './lib/scenes.mjs';
 import { carriedTo } from './lib/plan.mjs';
 import { toldAlready } from './lib/select.mjs';
@@ -790,6 +790,15 @@ export async function draw(chrome, port, s, outFile, coverFile, { audio = null, 
   return secs;
 }
 
+/* How much a stretch of a film moves (lib/better.mjs, STIRS): ten pictures a second, small and grey, each taken from the
+   next. From just after its first frame, which is its cover. Null where it cannot be read. */
+export function stirOf(film, from = 0.05, seconds = 1) {
+  const p = spawnSync('ffmpeg', ['-hide_banner', '-ss', String(from), '-t', String(seconds), '-i', film, '-vf',
+    'fps=10,scale=180:320,format=gray,tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-', '-f', 'null', '-'], { encoding: 'utf8' });
+  const v = [...String(p.stdout || '').matchAll(/YAVG=([\d.]+)/g)].map(m => Number(m[1]));
+  return v.length ? +(v.reduce((a, b) => a + b, 0) / v.length).toFixed(2) : null;
+}
+
 /* The cover of a Reel being made, from a picture already fetched for it; null
    (a frame of the film stands for it, as before) where it cannot be drawn. */
 /* The owner's own film; a photograph of the news; or, where every one is older than it, the first off a page named for the
@@ -922,7 +931,7 @@ async function makeAll(jobs, outDir) {
           straps: r.pics.map(p => p.who || (p.file && (p.role || p.person) ? { name: p.name, role: p.role || '' } : null)), timeline: tl, look,
           holds: r.pics.map(p => (r.story.pictureHold || []).find(x => String(p.url || '').includes(x.match))?.at ?? null),
           clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by, fps: p.fps || 30, own: !!p.own } : null)),
-          where, ask: endingOf(r.story), checked, marks: markedAt(wholeOf(r.story), r.told, tl.voice.partsAt) });
+          where, ask: endingOf(r.story), checked, calm: variant === 'sombre', marks: markedAt(wholeOf(r.story), r.told, tl.voice.partsAt) });
         const dir = outDir(r);
         await mkdir(dir.root, { recursive: true });
         const face = await coverFor(chrome, port, { story: r.story, desk, pics: r.pics });
@@ -931,7 +940,7 @@ async function makeAll(jobs, outDir) {
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
-                    voice: VOICE, pace: PACE, cut: CUT, form: FORM, asked: askedOf(r.story), better: betterOf('news', FORM), measured: measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story), where, checked }), hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, shown: (tl.cuts || []).map(c => [Math.round(c.at * 10) / 10, c.pic]), narration: r.told.join(' '), ...(ours.length ? { scenes: ours } : {}),
+                    voice: VOICE, pace: PACE, cut: CUT, form: FORM, asked: askedOf(r.story), better: betterOf('news', FORM), measured: { ...measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story), where, checked }), stir: stirOf(dir.film), quiet: variant === 'sombre' }, hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, shown: (tl.cuts || []).map(c => [Math.round(c.at * 10) / 10, c.pic]), narration: r.told.join(' '), ...(ours.length ? { scenes: ours } : {}),
                     pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file || oldPicture(r.story, p.url) ? { file: true, name: p.name } : {}), ...(p.who ? { who: p.who.name, whoAt: p.who.at } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}, the ${look} look`);
@@ -1342,7 +1351,7 @@ async function review() {
     const sheet = join(dir, `${edition.id}-${p.id}.jpg`);
     ffOk(['-i', join(ROOT, p.files[0]), '-vf', [...numbersOn(p.motion ? m.shown : [], (m.pictures || []).length, p.seconds), `fps=1,scale=340:-1,tile=8x${Math.ceil((p.seconds + 1) / 8)}`].join(','), '-frames:v', '1', sheet]);
     const stands = [...(m.ear ? m.ear.bad : ['nobody has listened to it (automation/ear-setup.sh)']), ...(m.heard != null && m.heard < HEARD_ENOUGH ? [`${Math.round(100 * m.heard)}% heard as it was made`] : []),
-      ...(p.motion && !whole ? ['its story is not told whole'] : []), ...(p.motion ? whyChoppy(story?.told).map(w => `it is read like a list: ${w}`) : []), ...(whole && ![whole.news, whole.matters].every(x => String(m.narration || '').includes(x)) ? ['it was told again since'] : []),
+      ...(p.motion && !whole ? ['its story is not told whole'] : []), ...(p.motion && whyStill(m) ? [whyStill(m)] : []), ...(p.motion ? whyChoppy(story?.told).map(w => `it is read like a list: ${w}`) : []), ...(whole && ![whole.news, whole.matters].every(x => String(m.narration || '').includes(x)) ? ['it was told again since'] : []),
       ...(side.ok ? [] : [`better than the last one posted in ${side.better.length} points, not five: still to better ${side.behind.join(', ')}`])];
     wrong += stands.length ? 1 : 0;
     say(`\n${stands.length ? '🔴' : '✅'} ${p.id} — ${p.seconds} s${m.ear ? `, ${Math.round(100 * m.ear.heard)}% heard` : ''}${out(p.id) ? ' (approved or posted: left as it is)' : ''}`);
@@ -1412,6 +1421,7 @@ async function checkedReels() {
       if (![whole.news, whole.matters].every(x => String(p.motion.narration || '').includes(x))) throw new Error(`${id}: it was told again since this film was made — it is made again first`);
       const choppy = whyChoppy(story.told);
       if (choppy.length) throw new Error(`${id}: it is told like a list, not a story — ${choppy.join('; ')}`);
+      if (whyStill(p.motion)) throw new Error(`${id}: ${whyStill(p.motion)}`);
       p.motion.whole = true;
       say(`${id}: the news — “${whole.news}”; why it matters — “${whole.matters}”. Would somebody who has never heard of it know what happened, who they are, why now, and why it matters?`);
     }

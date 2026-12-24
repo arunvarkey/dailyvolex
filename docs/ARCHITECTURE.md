@@ -3711,6 +3711,21 @@ is built, tested when it is, and written up here when it lands.
      out, with a place kept for the world; four hard ones at most, two a desk (`HARD_MOST`, `HARD_DESK`). A count that goes on
      is left out after eight hours (`countOld`) unless it has been looked up: `roundup.mjs --since "…" --line "…" --edition
      --post --from` says what it is now, for the round-up only, and `--pick` shows what would be in it.
+161. **What brings a Reel to people who do not follow us (2026-12-24).** The owner: "check in the internet what we need to
+     do in each reel to get more reach and engagement". Instagram says three things: how long it is watched, how often it
+     is sent on, how often it is liked; sending weighs most for those who do not follow. It publishes no weights and no
+     best length, and the studies that do disagree. What could be measured was measured, on our own films: from one tenth
+     of a second to the next the picture changed by 4 to 5.5 in the middle of a Reel and by 0.6 to 4.1 in its first second.
+     So form 17: the opening picture lands from one side and nearer (`RUSH`), is cut to a second shot on a word (`secondShot`;
+     only a little nearer where the page does not know whom to hold), its words land as they are said, its last moments are
+     its own first picture coming down again, and every last page asks for it to be sent on. Quieter where somebody died
+     (`calm`). `stirOf` measures the first second of the finished film, and one that hardly moves is not passed (`STIRS`).
+     Not ours to fix in a film: Instagram stops recommending accounts that mostly share what others made, so drawings of
+     our own and the owner's own film are worth more than another newsroom's photograph.
+162. **A Reel for nine o'clock was refused at nine o'clock and two seconds (2026-12-24).** Seventeen sixes had been passed
+     with `--by 21:00`, chosen for the nine o'clock hour, and put away as it struck: "it was only for before 9:00 pm". The
+     hour it was chosen for is in time, and twenty minutes on (`IN_TIME`, lib/auto.mjs). One put away is not chosen again by
+     itself; it waits for the owner's tap, and they are told in red.
 
 ## What still grows
 

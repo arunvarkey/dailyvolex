@@ -164,7 +164,10 @@ export function takeUp(state, { hour, picks, now = Date.now() }) {
   return { state: { ...state, slots: [...(state.slots || []), slot].sort((a, b) => ms(a.at) - ms(b.at)).slice(-60) }, turns };
 }
 
-/* The minute before it is sent: does it still go? `notice` is the message the owner had. */
+/* The minute before it is sent: does it still go? `notice` is the message the owner had. One for "by 21:00" chosen for
+   nine o'clock is sent as nine o'clock strikes, and five minutes on when it is the second: it was refused, two seconds
+   late, for being after nine (Rizvi's seventeen sixes, 2026-12-24). The hour it was chosen for is in time. */
+export const IN_TIME = 20 * MIN;
 export function stillGoes({ state, said, notice, owner, story, post, now = Date.now() }) {
   if (!said?.on) return { go: false, why: 'auto-post was turned off' };
   if (!state?.on || state.stopped) return { go: false, why: state?.stopped ? `auto-post stopped: ${state.stopped.why}` : 'auto-post is off' };
@@ -172,7 +175,7 @@ export function stillGoes({ state, said, notice, owner, story, post, now = Date.
   if ((notice.comments || []).some(c => c.user === owner && /^\s*\/?(?:stop|no|don'?t|cancel)\b/i.test(c.body || ''))) return { go: false, why: 'you stopped it' };
   if (!story || !post) return { go: false, why: 'it is not in the list any more' };
   if (story.withdrawn) return { go: false, why: 'its story was taken back' };
-  if (story.goBy && ms(now) > ms(story.goBy)) return { go: false, why: `it was only for before ${sayTime(story.goBy)}` };
+  if (story.goBy && ms(now) > ms(story.goBy) + IN_TIME) return { go: false, why: `it was only for before ${sayTime(story.goBy)}` };
   if (!post.checked || !post.alone) return { go: false, why: 'it was made again, or is to wait for your tap' };
   if (!asTold(story, post)) return { go: false, why: 'its story has moved on, and it is being made again' };
   const waits = waitsFor(story, post);

@@ -62,6 +62,13 @@ Before writing, load where the session has them: `short-form-video-script`,
 4. **The news and why it matters** are each a sentence of their own
    (`--news N --matters N`).
 5. **The end is the strongest fact or what comes next**, and answers the hook.
+6. **Who would send this, and to whom?** Being sent on is what brings people who
+   do not follow us (the owner, 2026-12-24: "what we need to do in each reel to
+   get more reach"). Name them before writing: a parent, a commuter, a cricket
+   friend. If there is nobody, choose another story, or find what in this one
+   somebody would want a friend to know. A drawing of our own beats another
+   newsroom's photograph wherever it tells the same thing: Instagram counts
+   what an account made itself.
 6. Letters nobody knows are explained or left out. Still true tomorrow.
 7. It works with the sound off: the captions alone tell it.
 8. Said aloud once. Ask "so what?". Then set it:

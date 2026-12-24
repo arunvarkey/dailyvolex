@@ -48,6 +48,14 @@ export const BETTER = {
       'A dark picture is lifted, so that it can be seen on a phone in daylight',
       'The last page says how many newsrooms it was checked against',
     ] },
+    /* The owner, 2026-12-24: "check in the internet what we need to do in each reel to get more reach and engagement". */
+    17: { on: '2026-12-24', what: [
+      'It moves from the very first moment, where the first second stood almost still',
+      'The opening line has two shots, the second one closer',
+      'Each word of the opening line lands as it is said',
+      'The end runs back into the beginning, so that it plays round again',
+      'Every last page asks people to send it on, which is what brings new people',
+    ] },
   },
   five: {
     4: { on: '2026-12-22', what: [
@@ -146,8 +154,22 @@ export const POINTS = [
   { key: 'marked', say: 'What is new and why it matters, marked', step: 1, best: { news: 1 } },
   { key: 'lifted', say: 'No picture too dark to see', step: 1, best: { news: 1 } },
   { key: 'vouched', say: 'How many newsrooms it was checked against', step: 1, best: { news: 1 } },
+  // Five for the first seconds and the last (form 17). The first is measured on the finished film, not taken as read.
+  { key: 'alive', say: 'A first second that moves', step: 1, best: { news: 1 } },
+  { key: 'twoshot', say: 'A second, closer shot in the opening', step: 1, best: { news: 1 } },
+  { key: 'landing', say: 'Opening words that land as they are said', step: 1, best: { news: 1 } },
+  { key: 'round', say: 'An end that runs into the beginning', step: 1, best: { news: 1 } },
+  { key: 'sent', say: 'Asked for to be sent on', step: 1, best: { news: 1 } },
 ];
 export const SWIFT = 3.6;
+/* How much the first second of a Reel moves: how far, of 255, the picture has changed from each tenth of a second to the
+   next (motion.mjs, stirOf). Eleven of ours of 2026-12-24 had 0.6 to 4.1 and some 5 in their middles; most of those who
+   leave do so then. Under this it is refused, and made again. Where somebody died it may be quieter. */
+export const STIRS = 3, STIRS_QUIET = 2;
+export function whyStill(m) {
+  const x = m?.measured || {}, least = x.quiet ? STIRS_QUIET : STIRS;
+  return (m?.form || 1) >= 17 && x.stir != null && x.stir < least ? `its first second hardly moves (${x.stir}; ${least} at least): open on another picture (scenes.mjs --open)` : null;
+}
 /* What a script is like to listen to, from its words alone: how long its
    sentences run, how many of its words are long ones, how much of the opening
    line the headline has said already, and how much is said a second time.
@@ -174,7 +196,7 @@ const count = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 const SIZES = { news: f => ({ ...(f >= 12 ? { size: 850, type: 98 } : { size: 620, type: 78 }),
   ...(f >= 13 ? { open: 1920, figure: 147, person: 1, blank: 0 } : { open: 1180, figure: f >= 12 ? 98 : 78, person: 0, blank: 0.35 }),
   ...Object.fromEntries(['exact', 'cued', 'line', 'closer', 'last'].map(k => [k, f >= 14 ? 1 : 0])),
-  ...Object.fromEntries(['once', 'nearer', 'ground', 'ahead', 'clock'].map(k => [k, f >= 15 ? 1 : 0])), ...Object.fromEntries(['marked', 'lifted'].map(k => [k, f >= 16 ? 1 : 0])) }), five: f => (f >= 5 ? { size: 590, type: 88 } : { size: 500, type: 64 }) };
+  ...Object.fromEntries(['once', 'nearer', 'ground', 'ahead', 'clock'].map(k => [k, f >= 15 ? 1 : 0])), ...Object.fromEntries(['marked', 'lifted'].map(k => [k, f >= 16 ? 1 : 0])), ...Object.fromEntries(['landing', 'round', 'sent'].map(k => [k, f >= 17 ? 1 : 0])) }), five: f => (f >= 5 ? { size: 590, type: 88 } : { size: 500, type: 64 }) };
 
 /* What only the making knows, kept with the Reel (motion.measured). `asks`:
    2 a question written for it, or none allowed (people were hurt); 1 the general one. */
@@ -188,7 +210,7 @@ export function measure(kind, { tl, words, widths = [], asks = 1, where = null, 
     shots = at.slice(1).map((x, i) => x - at[i]).slice(1); spoken = tl.endAt - (tl.voice?.lineAt || 0) - 0.45;
     // The shots a viewer sees: not the one under the opening line. The same picture framed the same way is the same shot.
     const seen = tl.cuts.filter(c => c.at >= tl.hookEnd - 1e-6 && c.at < tl.endAt).map(c => `${c.pic} ${c.move}`);
-    more = { dated: where ? 1 : 0, vouched: checked >= 2 ? 1 : 0, again: seen.length - new Set(seen).size, ...(tl.hook && tl.captions[0] ? { blank: +Math.max(0, tl.captions[0].at - tl.hookEnd - 0.35).toFixed(2) } : {}) };
+    more = { ...(tl.hook?.cut != null ? { twoshot: 1 } : {}), dated: where ? 1 : 0, vouched: checked >= 2 ? 1 : 0, again: seen.length - new Set(seen).size, ...(tl.hook && tl.captions[0] ? { blank: +Math.max(0, tl.captions[0].at - tl.hookEnd - 0.35).toFixed(2) } : {}) };
   }
   return { shot: +Math.max(0, ...shots).toFixed(2), wpm: Math.round(words / Math.max(1, spoken) * 60),
     sharp: widths.length ? Math.min(...widths) : null, asks, ...more };
@@ -198,7 +220,7 @@ export function measure(kind, { tl, words, widths = [], asks = 1, where = null, 
 export function marksOf(post) {
   const kind = post?.explain ? 'five' : 'news', m = post?.motion || post?.explain || {}, x = m.measured || {};
   return { kind, seconds: post?.seconds ?? null, hook: m.hook ? count(m.hook) : 99, pictures: (m.pictures || []).length + (m.scenes || []).length,
-    ...SIZES[kind](m.form || 1), ...(kind === 'news' ? { dated: x.dated ?? 0, vouched: x.vouched ?? 0, swift: x.shot == null ? null : +((m.form || 1) >= 16 && x.shot <= SWIFT) } : {}), ...(kind === 'news' && x.blank != null ? { blank: x.blank } : {}), again: kind === 'news' ? x.again ?? null : null, whole: kind === 'news' ? (m.whole ? 1 : 0) : null, sharp: x.sharp ?? null, shot: x.shot ?? null, heard: m.ear?.heard ?? m.heard ?? null,
+    ...SIZES[kind](m.form || 1), ...(kind === 'news' ? { dated: x.dated ?? 0, vouched: x.vouched ?? 0, swift: x.shot == null ? null : +((m.form || 1) >= 16 && x.shot <= SWIFT), alive: x.stir == null ? ((m.form || 1) >= 17 ? null : 0) : +!whyStill(m), twoshot: (m.form || 1) >= 17 ? x.twoshot ?? null : 0 } : {}), ...(kind === 'news' && x.blank != null ? { blank: x.blank } : {}), again: kind === 'news' ? x.again ?? null : null, whole: kind === 'news' ? (m.whole ? 1 : 0) : null, sharp: x.sharp ?? null, shot: x.shot ?? null, heard: m.ear?.heard ?? m.heard ?? null,
     pace: x.wpm != null ? Math.abs(x.wpm - NEWSREADER) : null,
     ...scriptMarks(m.hook, m.narration, m.headline || post?.story, kind),
     cover: post?.coverKey ? count(String(post.coverKey).split('|').slice(1).join(' ')) : null, ask: x.asks ?? 0 };

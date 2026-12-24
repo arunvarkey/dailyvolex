@@ -469,7 +469,7 @@ function drawCaption(t) {
    moments let go into the loop. */
 function drawEnd(t) {
   if (t < TL.endAt) return;
-  const e = t - TL.endAt, out = clamp((TL.total - 0.35 - t) / 0.3);
+  const e = t - TL.endAt, out = FIRST ? 1 : clamp((TL.total - 0.35 - t) / 0.3);
   const rise = easeOut(e / 0.5);
   ctx.save();
   ctx.globalAlpha = out;
@@ -509,7 +509,8 @@ function drawLast(e, out) {
   });
   const y = 895 + (lines.length - 1) * size * lh, a = easeOut((e - 0.8) / 0.35);
   ctx.globalAlpha = out * a;
-  ctx.font = `700 44px ${SANS}`; ctx.fillStyle = RUST; ctx.fillText(S.ask ? 'Tell us in the comments' : 'Send this to someone who should see it', PAD, y + 84);
+  // What carries a Reel to people who do not follow us is being sent on (2026-12-24): asked for on every last page.
+  ctx.font = `700 44px ${SANS}`; ctx.fillStyle = RUST; ctx.fillText(S.ask ? 'Tell us, and send it to a friend' : 'Send this to someone who should see it', PAD, y + 84);
   const n = easeOut((e - 1.1) / 0.35), by = Math.max(1330, y + 200);
   ctx.globalAlpha = out * n;
   ctx.fillStyle = 'rgba(22,19,15,0.15)'; ctx.fillRect(PAD, by - 96, cw * n, 3);
@@ -553,7 +554,13 @@ function draw(t) {
   // Under the hook there is nothing to see: the Reel begins as it lifts.
   if (TL.hook && t < TL.hook.until) { drawHook(t); return; }
   drawPhoto(t); drawWhere(t); drawHead(t); drawNumber(t); drawCaption(t); drawEnd(t); drawHook(t);
+  /* Round again: its own first picture comes down over the last page as it went up from the report, the opening line on
+     it, so that it plays on from the end into the beginning. It came back to the report's first photograph, under a
+     headline and half a figure. */
+  if (FIRST) { const a = easeIO((t - (TL.total - ROUND)) / (ROUND - 0.06)); if (a > 0) ctx.drawImage(FIRST, 0, -H * (1 - a)); }
 }
+const ROUND = 0.4;
+let FIRST = null;
 
 /* The hook: the first two or three seconds, one short sentence as big as the
    screen will hold, over the story's own picture, each word lit as it is said
@@ -570,7 +577,17 @@ function drawHook(t) {
      words, soft, in its own colours. That was black, and with the words above
      Instagram's own caption, a quarter of the first thing seen was nothing. */
   // It comes a step closer with every word (2026-12-24): it drew slowly back, whatever was said.
-  const z = 1.04 + 0.018 * h.words.slice(0, 11).reduce((a, x) => a + easeOut((t - x.at) / 0.3), 0), fx = hold(OPEN, f.img, W, PH, z, 0.5), fy = S.focusY ?? 0.42;
+  /* And it is never still (the owner, the same evening: "what we need to do in each reel to get more reach"). Measured on
+     eleven of ours, the first second moved half as much as the middle at best, and the first second is where people
+     decide. So it lands: nearer and from one side, into its place in three quarters of a second, travelling on from
+     there; and half way through the line it is cut to a second shot, nearer (h.cut, lib/motion.mjs) — near only where
+     the page knows whom to hold: without, a man at the picture's edge was cut out of his own story. Where somebody died
+     it comes in more quietly. */
+  const soft = S.calm ? 0.5 : 1, rush = 1 - easeOut(t / RUSH), near = h.cut != null && t >= h.cut, snap = near ? 0.09 * (1 - easeOut((t - h.cut) / 0.26)) : 0;
+  const cover0 = Math.max(W / f.img.width, PH / f.img.height), known = PERSON[OPEN] != null, punch = near ? Math.max(1.12, Math.min(known ? 1.34 : 1.16, 2.7 / cover0)) : 1;
+  const z = (1.04 + 0.018 * h.words.slice(0, 11).reduce((a, x) => a + easeOut((t - x.at) / 0.3), 0) + 0.2 * soft * rush) * punch + snap;
+  const along = clamp(t / (h.until + LIFT)), home0 = hold(OPEN, f.img, W, PH, z, known ? 0.3 + 0.4 * along : 0.46 + 0.08 * along), side = home0 > 0.5 ? -1 : 1;
+  const fx = clamp(home0 + side * 0.34 * soft * rush), fy = (S.focusY ?? 0.42) * (near && known ? 0.75 : 1);
   ctx.save(); ctx.filter = 'blur(38px) saturate(1.25) brightness(0.9)';
   cover(f.img, -90, PH - 560, W + 180, H - PH + 650, 1.05, fx, 1); ctx.restore();
   if (!SOFT_EDGE) { SOFT_EDGE = document.createElement('canvas'); SOFT_EDGE.width = W; SOFT_EDGE.height = PH; }
@@ -615,14 +632,16 @@ function drawHook(t) {
       ctx.globalAlpha = 0.52 + 0.48 * p;
       ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 3;
       ctx.fillStyle = (t >= at && t < Math.max(next, at + 0.12)) || /\d/.test(w) ? LIT : '#FFFFFF';
-      ctx.fillText(w, x, y);
+      // Each word lands as it is said: a little large, and into its place.
+      const wide = ctx.measureText(w).width, big = t >= at ? 1 + Math.min(0.16, 44 / wide) * (1 - easeOut((t - at) / 0.24)) : 1, mx = x + wide / 2, my = y - size * 0.32;
+      ctx.save(); ctx.translate(mx, my); ctx.scale(big, big); ctx.translate(-mx, -my); ctx.fillText(w, x, y); ctx.restore();
       x += ctx.measureText(w + ' ').width; i++;
     });
   });
   ctx.restore();
 }
 let HOOKED = null, LAST = null, OPEN = 0, SOFT_EDGE = null;
-const LIFT = 0.35;                      // the hook lifting away: lib/motion.mjs, HOOK_LIFT
+const LIFT = 0.35, RUSH = 0.75;         // the hook lifting away: lib/motion.mjs, HOOK_LIFT; its picture landing
 /* The picture the Reel opens on is chosen where its cuts are laid (lib/motion.mjs, openingOf) and given as S.open; this
    is for a page drawn without one. The first that is light enough to see behind
    the words — the mine families' opened on a crowd at night, nearly black, with
@@ -685,6 +704,8 @@ window.dvLoad = async (spec) => {
   HEAD = fit(S.headline, 700, SERIF, [66, 62, 58, 54, 50, 46, 42], W - 2 * PAD, 146, 1.06);
   LAST = fit(S.ask || S.headline, 700, SERIF, [96, 90, 84, 78, 72, 66], W - 2 * PAD, 330, 1.08);
   HOOKED = TL.hook ? fit(TL.hook.words.map(x => x.w).join(' '), 700, SERIF, [150, 140, 130, 120, 110, 100, 92, 84], W - 2 * PAD, 620, 1.04) : null;
+  FIRST = null;
+  if (HOOKED) { drawHook(0); const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(cv, 0, 0); FIRST = c; }
   window.dvFontsOk = faces.every(f => document.fonts.check(f));
   window.dvReady = true;
   return { ok: window.dvFontsOk, seconds: TL.total, people: PERSON.filter(x => x != null).length };
