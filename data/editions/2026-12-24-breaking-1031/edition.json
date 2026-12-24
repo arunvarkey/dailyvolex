@@ -376,7 +376,7 @@
           "summaryFrom": "standfirst",
           "details": [
             "The bombing took place in the village of Qambar Khel in Khyber Pakhtunkhwa province, which borders Afghanistan, said Bilal Faizi, a spokesman for Pakistan’s emergency services.",
-            "At least 27 people were killed and more than 50 wounded during the funeral prayers, officials say."
+            "At least 27 people were killed and dozens more were wounded, officials say. Police blame the Pakistani Taliban, who deny it."
           ],
           "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/24/614cad0a-d7a7-40df-bfbb-54278b052f5d_7e40cb54.jpg?itok=9SW37Ohm&v=1798105821",
           "sources": [
@@ -451,11 +451,32 @@
                 "https://dunyanews.tv/en/Pakistan/990001-27-killed-over-50-injured-in-suicide-attack-during-funeral-prayers-in",
                 "https://thursdaytimes.com/2026/12/24/news/political/bara-funeral-blast-toll-rises-to-27-more-than-50-injured/"
               ]
+            },
+            {
+              "say": "At least 27 people were killed and dozens more were wounded, officials say. Police blame the Pakistani Taliban, who deny it.",
+              "from": [
+                "https://www.washingtontimes.com/news/2026/dec/24/suicide-bomber-kills-27-people-injures-20-funeral-northwestern/",
+                "https://gulfnews.com/world/asia/pakistan/funeral-bombing-kills-at-least-14-mourners-in-northwestern-pakistan-1.500794906"
+              ]
+            },
+            {
+              "say": "Police blame the Pakistani Taliban, but the group denies it did it and has condemned the attack.",
+              "from": [
+                "https://www.washingtontimes.com/news/2026/dec/24/suicide-bomber-kills-27-people-injures-20-funeral-northwestern/",
+                "https://gulfnews.com/world/asia/pakistan/funeral-bombing-kills-at-least-14-mourners-in-northwestern-pakistan-1.500794906"
+              ]
+            },
+            {
+              "say": "At least 27 people were killed and dozens more were wounded, officials say.",
+              "from": [
+                "https://www.washingtontimes.com/news/2026/dec/24/suicide-bomber-kills-27-people-injures-20-funeral-northwestern/",
+                "https://www.koreatimes.co.kr/world/20261224/suicide-bomber-kills-27-at-funeral-in-pakistan"
+              ]
             }
           ],
           "theirHeadline": "Suicide bomber kills 14, wounds 32 at funeral in northwestern Pakistan",
           "ownHeadline": true,
-          "revised": 8,
+          "revised": 12,
           "where": "Qambar Khel · Thursday",
           "picturePages": [
             "now:https://www.usnews.com/news/world/articles/2026-12-24/bomb-kills-10-people-at-a-funeral-gathering-in-northwestern-pakistan",
@@ -470,15 +491,15 @@
           "hook": "They had come to pray at a funeral.",
           "told": [
             "Then, officials say, a suicide bomber set off explosives among the mourners, and at least 27 people were killed in northwest Pakistan on Thursday.",
-            "It happened in the village of Qambar Khel, near Peshawar, during prayers for a local man, and more than 50 others were wounded.",
-            "Nobody has said they did it, but police blame the Pakistani Taliban, who have fought the state in this region for years.",
-            "Pakistan says those fighters hide in Afghanistan, which Kabul denies, and a day earlier it had carried out air strikes across that border.",
+            "It happened in the village of Qambar Khel, near Peshawar, during prayers for a local man, and dozens more were wounded.",
+            "Police blame the Pakistani Taliban, who have fought the state in this region for years, but the group denies it and has condemned the attack.",
+            "Pakistan says its fighters hide in Afghanistan, which Kabul denies, and a day earlier it had carried out air strikes across that border.",
             "Hospitals in Peshawar are on alert, and officials warn that the number of dead could still rise."
           ],
-          "toldAt": "2026-12-24T10:50:39.570Z",
+          "toldAt": "2026-12-24T15:36:28.905Z",
           "whole": {
             "news": "Then, officials say, a suicide bomber set off explosives among the mourners, and at least 27 people were killed in northwest Pakistan on Thursday.",
-            "matters": "Pakistan says those fighters hide in Afghanistan, which Kabul denies, and a day earlier it had carried out air strikes across that border."
+            "matters": "Pakistan says its fighters hide in Afghanistan, which Kabul denies, and a day earlier it had carried out air strikes across that border."
           },
           "scenes": [
             {
@@ -491,17 +512,17 @@
             },
             {
               "say": 3,
-              "word": "Nobody",
+              "word": "Police",
               "kind": "list",
               "title": "Who did it?",
               "items": [
                 {
-                  "label": "Nobody has said they did",
-                  "icon": "search"
-                },
-                {
                   "label": "Police blame the Pakistani Taliban",
                   "icon": "shield-alert"
+                },
+                {
+                  "label": "The group denies it",
+                  "icon": "ban"
                 }
               ]
             },
@@ -603,7 +624,7 @@
           ],
           "cover": "data/editions/2026-12-24-breaking-1031/world/1/slide-1.jpg",
           "small": "data/editions/2026-12-24-breaking-1031/world/1/small.jpg",
-          "drawn": "2026-12-24T10:50:34.531Z",
+          "drawn": "2026-12-24T15:36:23.696Z",
           "alts": "data/editions/2026-12-24-breaking-1031/world/1/alt.json",
           "caption": "data/editions/2026-12-24-breaking-1031/caption-world-1.txt",
           "commentOn": "",
@@ -870,6 +891,6 @@
     "Feeds that failed: dawn: HTTP 429",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-24T11:36:15.022Z",
+  "revisedAt": "2026-12-24T15:36:28.905Z",
   "checkedAt": "2026-12-24T10:31:59.257Z"
 }
