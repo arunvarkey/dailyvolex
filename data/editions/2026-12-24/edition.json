@@ -1912,12 +1912,52 @@
               ]
             },
             {
+              "say": 2,
+              "word": "Manali",
+              "kind": "list",
+              "title": "Could turn white",
+              "items": [
+                {
+                  "label": "Manali",
+                  "icon": "mountain"
+                },
+                {
+                  "label": "Kufri",
+                  "icon": "mountain"
+                },
+                {
+                  "label": "Narkanda",
+                  "icon": "mountain"
+                },
+                {
+                  "label": "Dalhousie",
+                  "icon": "mountain"
+                }
+              ]
+            },
+            {
               "say": 3,
               "word": "orange",
               "kind": "number",
               "big": "Orange alert",
               "small": "Chamba and Lahaul-Spiti",
               "icon": "triangle-alert"
+            },
+            {
+              "say": 4,
+              "word": "carry",
+              "kind": "list",
+              "title": "If you go",
+              "items": [
+                {
+                  "label": "Warm clothes and food",
+                  "icon": "thermometer"
+                },
+                {
+                  "label": "A day spare to come home",
+                  "icon": "calendar"
+                }
+              ]
             }
           ],
           "byHand": true,
@@ -1927,7 +1967,8 @@
             "https://img.jagranjosh.com/images/2026/12/23/template/image/IMD-Weather-Report-Today-December-23-2026-1797999533270.webp",
             "https://images.thedailyjagran.com/images/2026/12/23/template/image/SNOWFALL-1797998587907.webp",
             "https://news24online.com/wp-content/uploads/2026/12/IMD-forecast-December-22.jpg.jpeg",
-            "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTAyOGY0MGEwLWZlYmUtMTFmMS05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc="
+            "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTAyOGY0MGEwLWZlYmUtMTFmMS05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
+            "https://static.asianetnews.com/images/w-1280,h-720,format-jpg,imgid-01m93b77nb9zh119ajndw7zpq6,imgname-snowfall-in-himachal-61bf899c90274513b6e35f3a03ccf454-1796482506411.png"
           ],
           "photoPassedLooks": [
             "0b073131317b6b22",
@@ -1937,7 +1978,9 @@
             "8151d1983969a0a7",
             "0050181998c84a47",
             "11496b2b2b639319",
-            "b4dcc9cd49403130"
+            "b4dcc9cd49403130",
+            "ccccd6b63ab8f3c3",
+            "83836363796d6d00"
           ],
           "openWith": "whitechristmasweatherforecast",
           "moving": {
