@@ -293,7 +293,7 @@
       "stories": [
         {
           "headline": "Suicide bomber kills 14, wounds 32 at funeral in northwestern Pakistan",
-          "display": "At least 17 killed as bomber attacks a funeral in northwest Pakistan",
+          "display": "At least 27 killed as bomber attacks a funeral in northwest Pakistan",
           "original": "Suicide bomber kills 14, wounds 32 at funeral in northwestern Pakistan",
           "truncated": false,
           "lostAttribution": false,
@@ -376,7 +376,7 @@
           "summaryFrom": "standfirst",
           "details": [
             "The bombing took place in the village of Qambar Khel in Khyber Pakhtunkhwa province, which borders Afghanistan, said Bilal Faizi, a spokesman for Pakistan’s emergency services.",
-            "At least 17 people were killed and more than 20 wounded during the funeral prayers, officials say, and the number could rise."
+            "At least 27 people were killed and more than 50 wounded during the funeral prayers, officials say."
           ],
           "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/24/614cad0a-d7a7-40df-bfbb-54278b052f5d_7e40cb54.jpg?itok=9SW37Ohm&v=1798105821",
           "sources": [
@@ -415,7 +415,7 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “At least 17 killed as bomber attacks a funeral in northwest Pakistan”. The card carries the photograph published with the report.",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “At least 27 killed as bomber attacks a funeral in northwest Pakistan”. The card carries the photograph published with the report.",
           "looked": [
             {
               "say": "At least 17 people were killed and more than 20 wounded during the funeral prayers, officials say, and the number could rise.",
@@ -444,11 +444,18 @@
                 "https://www.dailysabah.com/world/asia-pacific/suspected-suicide-blast-at-funeral-kills-13-in-nw-pakistan",
                 "https://www.usnews.com/news/world/articles/2026-12-24/bomb-kills-10-people-at-a-funeral-gathering-in-northwestern-pakistan"
               ]
+            },
+            {
+              "say": "At least 27 people were killed and more than 50 wounded during the funeral prayers, officials say.",
+              "from": [
+                "https://dunyanews.tv/en/Pakistan/990001-27-killed-over-50-injured-in-suicide-attack-during-funeral-prayers-in",
+                "https://thursdaytimes.com/2026/12/24/news/political/bara-funeral-blast-toll-rises-to-27-more-than-50-injured/"
+              ]
             }
           ],
           "theirHeadline": "Suicide bomber kills 14, wounds 32 at funeral in northwestern Pakistan",
           "ownHeadline": true,
-          "revised": 6,
+          "revised": 8,
           "where": "Qambar Khel · Thursday",
           "picturePages": [
             "now:https://www.usnews.com/news/world/articles/2026-12-24/bomb-kills-10-people-at-a-funeral-gathering-in-northwestern-pakistan",
@@ -462,23 +469,23 @@
           "coverLine": "Killed as they prayed at a funeral",
           "hook": "They had come to pray at a funeral.",
           "told": [
-            "Then, officials say, a suicide bomber set off explosives among the mourners, and at least 17 people were killed in northwest Pakistan on Thursday.",
-            "It happened in the village of Qambar Khel, near Peshawar, during prayers for a local man, and more than 20 others were wounded.",
+            "Then, officials say, a suicide bomber set off explosives among the mourners, and at least 27 people were killed in northwest Pakistan on Thursday.",
+            "It happened in the village of Qambar Khel, near Peshawar, during prayers for a local man, and more than 50 others were wounded.",
             "Nobody has said they did it, but police blame the Pakistani Taliban, who have fought the state in this region for years.",
             "Pakistan says those fighters hide in Afghanistan, which Kabul denies, and a day earlier it had carried out air strikes across that border.",
             "Hospitals in Peshawar are on alert, and officials warn that the number of dead could still rise."
           ],
-          "toldAt": "2026-12-24T10:33:42.602Z",
+          "toldAt": "2026-12-24T10:50:39.570Z",
           "whole": {
-            "news": "Then, officials say, a suicide bomber set off explosives among the mourners, and at least 17 people were killed in northwest Pakistan on Thursday.",
+            "news": "Then, officials say, a suicide bomber set off explosives among the mourners, and at least 27 people were killed in northwest Pakistan on Thursday.",
             "matters": "Pakistan says those fighters hide in Afghanistan, which Kabul denies, and a day earlier it had carried out air strikes across that border."
           },
           "scenes": [
             {
               "say": 1,
-              "word": "17",
+              "word": "27",
               "kind": "number",
-              "big": "17",
+              "big": "27",
               "small": "killed, at least, officials say",
               "icon": "users"
             }
@@ -524,6 +531,30 @@
               "url": "https://www.thenews.pk/assets/uploads/updates/2026-12-24/1456309_5143663_updates.jpg",
               "page": "https://www.thenews.pk/story/1456309-suspected-suicide-blast-in-kps-khyber-leaves-at-least-17-dead-several-injured"
             }
+          ],
+          "photoPassed": [
+            "https://www.thenews.pk/assets/uploads/updates/2026-12-24/1456309_5143663_updates.jpg",
+            "https://idsb.tmgrup.com.tr/ly/uploads/images/2026/12/24/thumbs/1200x675/476360.jpg",
+            "https://images.firstpost.com/uploads/2026/12/Firstpost-1920x1080-239-2026-12-56e0e635cf3de30628f790e8d38e72ee-1200x675.jpg?im=FitAndFill,width=1200,height=675"
+          ],
+          "photoPassedLooks": [
+            "330f47656b5790a6",
+            "580aa28a8a3330a6",
+            "4f31317767c76763",
+            "5e796ad3858147e0",
+            "1733639a920b694e",
+            "b7a1c99c3a8aca9e"
+          ],
+          "onlyPictures": [
+            "614cad0a",
+            "kyml3bfj8",
+            "pic_1793851943",
+            "China-8",
+            "1456309_012720",
+            "1456309_2488163"
+          ],
+          "pictureOld": [
+            "pic_1793851943"
           ]
         }
       ],
@@ -531,7 +562,7 @@
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "At least 17 killed as bomber attacks a funeral in northwest Pakistan",
+          "story": "At least 27 killed as bomber attacks a funeral in northwest Pakistan",
           "files": [
             "data/editions/2026-12-24-breaking-1031/world/1/slide-1.jpg",
             "data/editions/2026-12-24-breaking-1031/world/1/slide-2.jpg",
@@ -539,7 +570,7 @@
           ],
           "cover": "data/editions/2026-12-24-breaking-1031/world/1/slide-1.jpg",
           "small": "data/editions/2026-12-24-breaking-1031/world/1/small.jpg",
-          "drawn": "2026-12-24T10:33:30.336Z",
+          "drawn": "2026-12-24T10:50:34.531Z",
           "alts": "data/editions/2026-12-24-breaking-1031/world/1/alt.json",
           "caption": "data/editions/2026-12-24-breaking-1031/caption-world-1.txt",
           "commentOn": "",
@@ -550,7 +581,7 @@
           "kind": "video",
           "id": "world-1-moving",
           "of": "world-1",
-          "story": "At least 17 killed as bomber attacks a funeral in northwest Pakistan",
+          "story": "At least 27 killed as bomber attacks a funeral in northwest Pakistan",
           "files": [
             "data/editions/2026-12-24-breaking-1031/world/1/moving.mp4"
           ],
@@ -737,10 +768,10 @@
     }
   ],
   "warnings": [
-    "\"At least 17 killed as bomber attacks a funer…\" — The headline says 32 injured; NDTV says 34. Figures like this move — check which is latest.",
+    "\"At least 27 killed as bomber attacks a funer…\" — The headline says 32 injured; NDTV says 34. Figures like this move — check which is latest.",
     "Feeds that failed: dawn: HTTP 429",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-24T10:48:58.880Z",
+  "revisedAt": "2026-12-24T10:50:39.570Z",
   "checkedAt": "2026-12-24T10:31:59.257Z"
 }
