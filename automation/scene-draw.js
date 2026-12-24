@@ -42,10 +42,10 @@
     g.save(); g.translate(x, y); g.scale(size / 24, size / 24); g.strokeStyle = colour; g.lineWidth = wide; g.lineCap = g.lineJoin = 'round';
     for (const p of [].concat(d)) g.stroke(new Path2D(p)); g.restore();
   }
-  function ground(g, w, h, t, photo = null) {
+  function ground(g, w, h, t, photo = null, whole = false) {
     g.fillStyle = SAND; g.fillRect(0, 0, w, h);
     // On the story's own photograph, soft and pale, so that what is drawn belongs to it (2026-12-24).
-    if (photo) { g.save(); g.globalAlpha = 0.3; g.drawImage(photo, 0, 0, w, h); g.restore(); }
+    if (photo) { g.save(); g.globalAlpha = whole ? 1 : 0.3; g.drawImage(photo, 0, 0, w, h); g.restore(); if (whole) return; }
     // A slow drift of paper lines, so it is never a still.
     g.strokeStyle = 'rgba(22,19,15,0.055)'; g.lineWidth = 2;
     for (let y = -80 + ((t * 10) % 64); y < h; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
@@ -126,7 +126,8 @@
       s.items.forEach((it, i) => {
         const k = pop((t - beat(s, i, 0.2 + i * 0.6)) / 0.35), y = top + step * i; if (k <= 0) return;
         g.globalAlpha = clamp(k); const dx = (1 - clamp(k)) * 60;
-        g.fillStyle = '#F4F1EA'; g.beginPath(); g.roundRect(70 + dx, y + 14, w - 140, step - 28, 18); g.fill();
+        // White, and lifted, on a drawn Reel's cream: the cards' edges were lost in it.
+        g.save(); if (kit.plate) { g.shadowColor = 'rgba(22,19,15,0.2)'; g.shadowBlur = 26; g.shadowOffsetY = 8; } g.fillStyle = kit.plate ? '#FFFFFF' : '#F4F1EA'; g.beginPath(); g.roundRect(70 + dx, y + 14, w - 140, step - 28, 18); g.fill(); g.restore();
         g.fillStyle = RUST; g.beginPath(); g.roundRect(70 + dx, y + 14, 14, step - 28, 7); g.fill();
         if (it.icon) icon(g, kit.icons?.[it.icon], 120 + dx, y + step / 2 - 48, 96, RUST, 1.8);
         text(g, it.label, (it.icon ? 256 : 120) + dx, y + step / 2 + 20, { size: 58, weight: 800, most: w - 380 }); g.globalAlpha = 1;
@@ -159,9 +160,48 @@
       });
     },
   };
-  window.drawScene = (g, w, h, s, t, kit = {}) => { g.save(); ground(g, w, h, t, kit.photo);
+  window.drawScene = (g, w, h, s, t, kit = {}) => { g.save(); ground(g, w, h, t, kit.photo, !!kit.plate);
     // It moves closer while it is read, as a photograph does: a drawing stood still.
     const z = 1 + CLOSER * clamp(t / 5); g.translate(w / 2, h / 2); g.scale(z, z); g.translate(-w / 2, -h / 2);
     if (s.title) { text(g, s.title, w / 2, 76, { size: 46, weight: 800, align: 'center', most: w - 100 }); g.translate(0, 90); h -= 90; } DRAW[s.kind]?.(g, w, h, s, t, kit); g.restore(); };
+  /* The picture a drawn Reel opens on (2026-12-24). Eight stories of one day were told in words alone because no honest
+     photograph of them was to be had: an exam's dates, what a bank must pay back, sirens off ministers' cars. This is ours,
+     as a poster is: the thing it is about as large as the page holds, printed in two colours a little out of register, over
+     its state or its country where it has one, and what goes with it round the edges. No words are in it: the hook goes over
+     it. { icons: ['shield', 'indian-rupee', 'smartphone'], tone: 'teal', map: 'india', id: 'br' } */
+  const PLATE = { teal: ['#12514F', '#1C6B67', '#F2B84B'], indigo: ['#2C3470', '#3E4893', '#F2A65A'], plum: ['#5A2B52', '#77406D', '#F4C45C'], clay: ['#9A4A2A', '#B8613B', '#F6D27A'], forest: ['#2B5B3C', '#3C764F', '#F3C35A'], ochre: ['#A8701B', '#C48A2E', '#FBE3A6'] };
+  window.PLATE_TONES = Object.keys(PLATE);
+  const rays = (g, w, h, x, y, turn, colour, a) => { g.save(); g.translate(x, y); g.rotate(turn); g.fillStyle = colour; g.globalAlpha = a; const r = Math.hypot(w, h); for (let i = 0; i < 14; i++) { g.rotate(2 * Math.PI / 14); g.beginPath(); g.moveTo(0, 0); g.lineTo(r, -r * 0.112); g.lineTo(r, r * 0.112); g.closePath(); g.fill(); } g.restore(); };
+  /* What the rest of a drawn Reel stands on, in the poster's own colours: 'deep' behind the captions, and three light ones
+     for its drawings to be read on, a different one each time. The poster itself, blurred, had its shield showing through
+     behind every figure. */
+  window.plateGround = (g, w, h, tone, kind) => {
+    const [deep, mid, bright] = PLATE[tone] || PLATE.teal;
+    if (kind === 'deep') { g.fillStyle = deep; g.fillRect(0, 0, w, h); rays(g, w, h, w / 2, h * 0.36, 0.2, mid, 0.5); return; }
+    const [base, ray, a] = [['#F4F1EA', bright, 0.3], [bright, '#F4F1EA', 0.26], ['#F4F1EA', mid, 0.2]][kind % 3];
+    g.fillStyle = base; g.fillRect(0, 0, w, h); rays(g, w, h, w * [0.5, 0.12, 0.88][kind % 3], h * [1.1, 0.04, 0.1][kind % 3], 0.1 + kind * 0.7, ray, a);
+  };
+  window.drawPlate = (g, w, h, s, kit = {}) => {
+    const [deep, mid, bright] = PLATE[s.tone] || PLATE.teal, CREAM = '#F4F1EA', cx = w / 2, cy = h * 0.44, big = w * 0.5;
+    let seed = [...String((s.icons || []).join() + s.tone)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7); const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32;
+    g.save(); g.fillStyle = deep; g.fillRect(0, 0, w, h);
+    // Rays from behind it, as wide as they are far apart.
+    rays(g, w, h, cx, cy, rnd(), mid, 0.55);
+    const region = s.map && s.id && kit.maps?.[s.map]?.regions?.[s.id];
+    if (region) {
+      const b = kit.box(s.map, s.id), z = Math.min(w * 0.88 / b.width, h * 0.7 / b.height), p = new Path2D(region.d);
+      g.save(); g.translate(cx, cy); g.scale(z, z); g.translate(-(b.x + b.width / 2), -(b.y + b.height / 2)); g.fillStyle = bright; g.globalAlpha = 0.95; g.fill(p); g.restore();
+    } else { g.fillStyle = bright; g.beginPath(); g.arc(cx, cy, w * 0.36, 0, 7); g.fill(); }
+    // What goes with it, round the edges, turned a little.
+    const [first, ...rest] = s.icons || [], spots = [[0.12, 0.2], [0.88, 0.21], [0.1, 0.6], [0.9, 0.59]];
+    rest.length && spots.forEach(([x, y], i) => { const a = (rnd() - 0.5) * 0.5, z = w * (0.15 + 0.03 * rnd()); g.save(); g.translate(x * w, y * h); g.rotate(a); const it = kit.icons?.[rest[i % rest.length]]; icon(g, it, -z / 2, -z / 2, z, deep, 4.2); icon(g, it, -z / 2, -z / 2, z, CREAM, 1.8); g.restore(); });
+    // The thing itself: its colour a little out of register behind its line.
+    const put = (dx, dy, colour, wide) => icon(g, kit.icons?.[first], cx - big / 2 + dx, cy - big / 2 + dy, big, colour, wide);
+    put(w * 0.018, w * 0.018, deep, 3.4); put(0, 0, CREAM, 2.9); put(0, 0, '#16130F', 1.25);
+    // The grain of paper, so that it is print and not a screen.
+    const n = document.createElement('canvas'); n.width = n.height = 220; const q = n.getContext('2d'), d = q.createImageData(220, 220);
+    for (let i = 0; i < d.data.length; i += 4) { const v = rnd() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 22; } q.putImageData(d, 0, 0);
+    g.globalCompositeOperation = 'overlay'; g.fillStyle = g.createPattern(n, 'repeat'); g.fillRect(0, 0, w, h); g.restore();
+  };
   window.SCENE_KINDS = Object.keys(DRAW);
 })();

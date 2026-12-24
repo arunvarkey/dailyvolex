@@ -17,6 +17,25 @@ import { storyText } from './ours.mjs';
 import { NO_MAP } from './explain.mjs';
 
 export const KINDS = ['years', 'number', 'people', 'bars', 'list', 'map'], MOST_SCENES = 4;
+/* A Reel drawn from end to end (2026-12-24). Eight stories of one day were told in words alone because no honest photograph
+   of them was to be had. Such a story has a `plate` — the poster it opens on (automation/scene-draw.js, drawPlate) — and a
+   drawing for each of its sentences; it has no photograph at all, so nothing in it can be somebody else's, or of another
+   day. For what is not about one person, nor about an event that somebody photographed. */
+export const MOST_DRAWN = 8, PLATE_TONES = ['teal', 'indigo', 'plum', 'clay', 'forest', 'ochre'];
+export function whyNotPlate(plate, story, { maps = null, icons = null } = {}) {
+  const why = [], of = plate?.icons || [], told = story?.told || [], scenes = story?.scenes || [];
+  if (!(of.length >= 2 && of.length <= 4)) why.push('the poster: two to four icons, the thing itself first');
+  if (new Set(of).size !== of.length) why.push('the poster: an icon twice');
+  for (const x of of) if (icons && !icons[x]) why.push(`the poster: there is no icon “${x}”`);
+  if (!PLATE_TONES.includes(plate?.tone)) why.push(`the poster: its colour is one of ${PLATE_TONES.join(', ')}`);
+  if (plate?.map) {
+    if (NO_MAP.has(`${plate.map}:${plate.id}`)) why.push(`the poster: ${plate.id} is not drawn: its borders are disputed`);
+    if (maps && !maps[plate.map]?.regions?.[plate.id]) why.push(`the poster: the ${plate.map} map has no ${plate.id}`);
+  }
+  const bare = told.map((_, i) => i + 1).filter(n => !scenes.some(s => s.say === n));
+  if (bare.length) why.push(`a Reel with no photograph has a drawing for every sentence: none for ${bare.join(', ')}`);
+  return why;
+}
 const figuresIn = s => (String(s || '').match(/\d[\d,]*(?:\.\d+)?/g) || []).map(x => x.replace(/,/g, ''));
 const WORDS = 'zero one two three four five six seven eight nine ten eleven twelve'.split(' ');
 export const wordsOf = s => [s.title, s.big, s.small, s.unit, ...(s.items || []).flatMap(i => [i.y, i.t, i.label, i.n]), ...(s.parts || []).flatMap(p => [p.n, p.label]), ...(s.marks || []).map(m => m.label), s.total].filter(x => x != null).map(String);
@@ -24,15 +43,17 @@ export const wordsOf = s => [s.title, s.big, s.small, s.unit, ...(s.items || [])
 export function whyNotScenes(scenes, story, { maps = null, icons = null } = {}) {
   const why = [], told = [story?.hook, ...(story?.told || [])].filter(Boolean);
   if (!Array.isArray(scenes) || !scenes.length) return ['there is no scene'];
-  if (scenes.length > MOST_SCENES) why.push(`${scenes.length} scenes; ${MOST_SCENES} at most — the news's own photographs come first`);
+  const most = story?.plate ? MOST_DRAWN : MOST_SCENES;
+  if (scenes.length > most) why.push(`${scenes.length} scenes; ${most} at most${story?.plate ? '' : ' — the news\'s own photographs come first'}`);
   const pool = [storyText(story), ...told, ...(story?.looked || []).map(l => l.say), ...(story?.read || [])].join(' '), have = new Set([...figuresIn(pool), String(new Date(Date.parse(story?.published) || Date.now()).getUTCFullYear())]), low = pool.toLowerCase();
-  const seen = new Set();
+  const seen = new Map();
   scenes.forEach((s, i) => {
     const at = `scene ${i + 1}`;
     if (!KINDS.includes(s?.kind)) { why.push(`${at}: there is no kind “${s?.kind}” (${KINDS.join(', ')})`); return; }
     if (!Number.isInteger(s.say) || s.say < 1 || s.say >= told.length) why.push(`${at}: it is shown with sentence ${s.say}; 1 to ${told.length - 1}`);
     else if (s.word && !new RegExp(`(?:^|[^\\p{L}\\p{N}])${s.word.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}`, 'iu').test(told[s.say])) why.push(`${at}: “${s.word}” is not said in sentence ${s.say}`);
-    if (seen.has(s.say)) why.push(`${at}: sentence ${s.say} has a scene already`); seen.add(s.say);
+    // (A long sentence of a drawn Reel may have a second drawing, on a word of its own.)
+    if (story?.plate ? seen.get(s.say) > 1 || (seen.has(s.say) && !s.word) : seen.has(s.say)) why.push(`${at}: sentence ${s.say} has a scene already${story?.plate ? '; a second one comes in on a word of its own, and there is no third' : ''}`); seen.set(s.say, (seen.get(s.say) || 0) + 1);
     for (const f of figuresIn(wordsOf(s).join(' '))) if (!have.has(f) && !(WORDS[Number(f)] && new RegExp(`\\b${WORDS[Number(f)]}\\b`).test(low))) why.push(`${at}: ${f} is not in the story`);
     for (const w of wordsOf(s)) if (w.length > 34) why.push(`${at}: “${w}” is ${w.length} characters; 34 at most, to be read on a telephone`);
     if (s.kind === 'years' && !(s.items?.length >= 2 && s.items.length <= 5)) why.push(`${at}: two to five years`);

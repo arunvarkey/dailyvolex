@@ -385,9 +385,27 @@ async function ownClips(story, key, dir) {
   if (out.length) say(`  film: ${out.length} moments of the owner's own`);
   return out;
 }
+/* The one picture of a Reel drawn from end to end: the poster it opens on (lib/scenes.mjs, whyNotPlate). */
+export const PLATE_SIZE = [1440, 1560];
+async function plateFor(plate, into) {
+  const { server, port } = await serve(ROOT), chrome = await launchChrome({ port: 9367 });
+  try {
+    const page = await openPage(chrome.port, `http://127.0.0.1:${port}/automation/motion-frame.html`);
+    for (let i = 0; i < 100; i++) { try { if (await page.evaluate("typeof window.dvPlate === 'function'")) break; } catch {} await new Promise(r => setTimeout(r, 200)); }
+    const url = await page.evaluate(`window.dvPlate(${JSON.stringify(plate)}, ${PLATE_SIZE.join(', ')})`, true);
+    if (!String(url).startsWith('data:image/jpeg')) throw new Error('the poster did not draw');
+    await writeFile(into, Buffer.from(url.split(',')[1], 'base64')); page.close();
+  } finally { await closeChrome(chrome); server.close(); }
+  return into;
+}
 async function picturesFor(edition, story, post, key, { told = [], desk = '' } = {}) {
   const dir = join(WORK, 'pics');
   await mkdir(dir, { recursive: true });
+  if (story.plate) {
+    const path = await plateFor(story.plate, join(dir, `${key}-plate.jpg`));
+    say('  pictures: drawn from end to end; no photograph is looked for');
+    return [{ path, url: `drawn:${story.plate.icons.join('+')}`, pageUrl: null, ...sizeOf(path), hash: hashOf(path), middle: hashOf(path, true), plate: true }];
+  }
   const found = [];
   // Only these, where somebody has looked at them and said so (scenes.mjs --only).
   const only = story.onlyPictures || [];
@@ -919,7 +937,7 @@ async function makeAll(jobs, outDir) {
           ...(TOLD ? { rests: arcOf(r.told).map(a => a.rest) } : {}),
           pictures: [...r.pics.map((p, i) => { const face = i && !p.who && !p.file && !p.own ? faceIn(p.url, people) : null, cue = (r.story.pictureAt || []).find(x => String(p.url).includes(x.match));
             return { name: p.who?.name || (p.file ? p.name : face), once: cue ? !cue.again : !!(p.who || p.own || p.person || face), ...(cue ? { cue: { say: cue.say, word: cue.word } } : {}),
-              ...(p.who ? { whole: true } : {}), ...(i === opening ? { open: true } : {}) }; }), ...(r.story.scenes || []).map(scene => ({ scene }))],
+              ...(p.who ? { whole: true } : {}), ...(i === opening ? { open: true } : {}) }; }), ...(r.story.scenes || []).map(scene => ({ scene: r.story.plate ? { ...scene, stay: true } : scene }))],
           parts: r.told.map((text, i) => ({ text, ...said.parts[i] })) });
         const mood = moodOf(r.story, r.section.id);
         const variant = variantFor(mood, { breaking: r.edition.kind === 'breaking' });
@@ -927,10 +945,11 @@ async function makeAll(jobs, outDir) {
         if (!r.kept) await mix({ open: r.open, parts: r.parts, close, tl, variant, into: audio, key: r.key });
         const web = r.pics.map(p => `/${p.path.slice(ROOT.length + 1)}`);
         const desk = r.edition.kind === 'breaking' ? 'BREAKING NEWS' : r.story.category || r.section.label;
-        look = nextLook(look);
+        // (A drawn Reel is a card on its own colour, whatever the turn: its colours are what differ from one to the next.)
+        const turn = nextLook(look); if (!r.story.plate) look = turn;
         const ours = r.story.scenes || [], where = r.story.where || r.pics.find(p => p.place)?.name || r.pics.where || null, checked = newsroomsOf(r.story);
         const s = specOf(r.view, { desk, open: opening, photo: web[0], photos: [...web, ...ours.map(() => null)], scenes: [...web.map(() => null), ...ours.map((sc, i) => beating(tl, sc, r.pics.length + i))], files: r.pics.map(p => !!p.file || oldPicture(r.story, p.url)),
-          straps: r.pics.map(p => p.who || (p.file && (p.role || p.person) ? { name: p.name, role: p.role || '' } : null)), timeline: tl, look,
+          straps: r.pics.map(p => p.who || (p.file && (p.role || p.person) ? { name: p.name, role: p.role || '' } : null)), timeline: tl, look: r.story.plate ? 'frame' : look,
           holds: r.pics.map(p => (r.story.pictureHold || []).find(x => String(p.url || '').includes(x.match))?.at ?? null),
           clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by, fps: p.fps || 30, own: !!p.own } : null)),
           where, ask: endingOf(r.story), checked, calm: variant === 'sombre', marks: markedAt(wholeOf(r.story), r.told, tl.voice.partsAt) });
@@ -942,7 +961,7 @@ async function makeAll(jobs, outDir) {
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
-                    voice: VOICE, pace: PACE, cut: CUT, form: FORM, asked: askedOf(r.story), better: betterOf('news', FORM), measured: { ...measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story), where, checked, ours: [...r.pics.map((p, i) => (p.own ? i : -1)), ...ours.map((_, i) => r.pics.length + i)].filter(i => i >= 0) }), stir: stirOf(dir.film), quiet: variant === 'sombre' }, hook: r.story.hook || null, heard: r.heard ?? null, look, mood, music: `news bed, ${variant}`, shown: (tl.cuts || []).map(c => [Math.round(c.at * 10) / 10, c.pic]), narration: r.told.join(' '), ...(ours.length ? { scenes: ours } : {}),
+                    voice: VOICE, pace: PACE, cut: CUT, form: FORM, asked: askedOf(r.story), better: betterOf('news', FORM), measured: { ...measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story), where, checked, ours: [...r.pics.map((p, i) => (p.own || p.plate ? i : -1)), ...ours.map((_, i) => r.pics.length + i)].filter(i => i >= 0) }), stir: stirOf(dir.film), quiet: variant === 'sombre' }, hook: r.story.hook || null, heard: r.heard ?? null, look: r.story.plate ? 'frame' : look, mood, music: `news bed, ${variant}`, shown: (tl.cuts || []).map(c => [Math.round(c.at * 10) / 10, c.pic]), narration: r.told.join(' '), ...(ours.length ? { scenes: ours } : {}), ...(r.story.plate ? { plate: r.story.plate } : {}),
                     pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file || oldPicture(r.story, p.url) ? { file: true, name: p.name } : {}), ...(p.who ? { who: p.who.name, whoAt: p.who.at } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}, the ${look} look`);

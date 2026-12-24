@@ -104,6 +104,7 @@ function subjectAt(img) {
   return best && best[1] - best[0] <= SUBJECT_MOST * w ? (best[0] + best[1]) / 2 / w : null;
 }
 const KIT = {};
+let BACK = null;    // a drawn Reel's own ground, where a photograph's would be blurred (automation/scene-draw.js, plateGround)
 let GROUNDS = [];   // the story's photographs, soft, for its drawings to stand on: the one it opens on, then the others
 let PERSON = [];
 let FACE = false;   // whether a face was found in the picture it opens on
@@ -142,7 +143,7 @@ function framing(cut, p, t = 0) {
   // Cut on itself, it goes on being drawn from where it began (cut.from), with another of the story's photographs behind it.
   if (sc) {
     const g = img.getContext('2d'), k = cut.ground ? 0.05 * (1 - easeOut((t - cut.at) / 0.26)) : 0;
-    window.drawScene(g, img.width, img.height, sc, Math.max(0, t - (cut.from ?? cut.at)), { ...KIT, photo: GROUNDS[(cut.ground || 0) % Math.max(1, GROUNDS.length)] || null });
+    window.drawScene(g, img.width, img.height, sc, Math.max(0, t - (cut.from ?? cut.at)), { ...KIT, plate: !!S.plate, photo: GROUNDS[((S.plate ? pic : 0) + (cut.ground || 0)) % Math.max(1, GROUNDS.length)] || null });
     return { img, pic, zoom: 1 + k, fx: 0.5, fy: 0.5 };
   }
   const fr = CLIPS[pic];
@@ -158,6 +159,8 @@ function still(cut, img, pic, e, f) {
   const long = img.width / img.height > 1.45;
   // A near shot keeps to the upper part of the picture, where heads are: the soldier's son stood without his (2026-12-22).
   const head = Math.min(f, 0.14);
+  // The poster of a drawn Reel is one thing in the middle of a page: nearer to it, and never past it.
+  if (S.plate && !(S.scenes || [])[pic]) { const l = /L$|across/.test(cut.move), r = /R$|back/.test(cut.move); return { img, pic, zoom: (l || r ? 1.14 : 1.02) + 0.07 * e, fx: 0.5 + (l ? -1 : r ? 1 : 0) * (0.28 - 0.2 * e), fy: 0.4, still: true }; }
   switch (cut.move) {
     case 'across': return { img, pic, zoom: 1.16, fx: 0.15 + 0.7 * e, fy: f };
     case 'out': return { img, pic, zoom: 1.22 - 0.18 * e, fx: 0.5, fy: 0.3 + (f - 0.3) * e };
@@ -204,14 +207,14 @@ function drawPhoto(t) {
   if (S.look === 'frame') {
     // The whole frame a dark blur of the picture; the picture a card on it.
     ctx.save(); ctx.filter = 'blur(44px) brightness(0.42) saturate(1.1)';
-    cover(base.img, -120, -120, W + 240, H + 240, 1.15, 0.5, 0.5);
+    if (BACK) { ctx.filter = 'none'; ctx.drawImage(BACK, 0, 0); } else cover(base.img, -120, -120, W + 240, H + 240, 1.15, 0.5, 0.5);
     ctx.restore();
     ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 60; ctx.shadowOffsetY = 18;
     ctx.fillStyle = '#000'; round(x0, PHOTO_Y, w0, PHOTO_H, card.r); ctx.fill(); ctx.restore();
   } else if (S.look === 'paper') {
     ctx.save(); ctx.beginPath(); ctx.rect(0, PHOTO_Y + PHOTO_H, W, H); ctx.clip();
     ctx.filter = 'blur(36px) brightness(0.48)';
-    cover(base.img, -80, PHOTO_Y + PHOTO_H - 80, W + 160, H - PHOTO_Y - PHOTO_H + 160, 1.2, 0.5, 0.5);
+    if (BACK) { ctx.filter = 'none'; ctx.drawImage(BACK, 0, 0); } else cover(base.img, -80, PHOTO_Y + PHOTO_H - 80, W + 160, H - PHOTO_Y - PHOTO_H + 160, 1.2, 0.5, 0.5);
     ctx.restore();
   }
   ctx.save(); ctx.beginPath();
@@ -590,7 +593,7 @@ function drawHook(t) {
   const along = clamp(t / (h.until + LIFT)), home0 = hold(OPEN, f.img, W, PH, z, known ? 0.3 + 0.4 * along : 0.46 + 0.08 * along), side = home0 > 0.5 ? -1 : 1;
   const fx = clamp(home0 + side * 0.34 * soft * rush), fy = (S.focusY ?? 0.42) * (near && FACE ? 0.75 : 1);   // higher only for a face: a turtle low on the beach went under the words
   ctx.save(); ctx.filter = 'blur(38px) saturate(1.25) brightness(0.9)';
-  cover(f.img, -90, PH - 560, W + 180, H - PH + 650, 1.05, fx, 1); ctx.restore();
+  if (BACK) { ctx.filter = 'none'; ctx.drawImage(BACK, 0, 0); } else cover(f.img, -90, PH - 560, W + 180, H - PH + 650, 1.05, fx, 1); ctx.restore();
   if (!SOFT_EDGE) { SOFT_EDGE = document.createElement('canvas'); SOFT_EDGE.width = W; SOFT_EDGE.height = PH; }
   const o = SOFT_EDGE.getContext('2d'); o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, W, PH);
   const r = Math.max(W / f.img.width, PH / f.img.height) * z, dw0 = f.img.width * r, dh0 = f.img.height * r;
@@ -599,7 +602,8 @@ function drawHook(t) {
   o.globalCompositeOperation = 'destination-in'; o.fillStyle = fade; o.fillRect(0, 0, W, PH);
   ctx.drawImage(SOFT_EDGE, 0, 0);
   let g = ctx.createLinearGradient(0, 520, 0, H);
-  g.addColorStop(0, 'rgba(20,17,13,0)'); g.addColorStop(0.28, 'rgba(20,17,13,0.66)'); g.addColorStop(0.7, 'rgba(20,17,13,0.74)'); g.addColorStop(1, 'rgba(20,17,13,0.6)');
+  // (A drawn Reel's own colour is dark already: a photograph's shade over it was mud.)
+  const k = BACK ? 0.62 : 1; g.addColorStop(0, 'rgba(20,17,13,0)'); g.addColorStop(0.28, `rgba(20,17,13,${0.66 * k})`); g.addColorStop(0.7, `rgba(20,17,13,${(BACK ? 0.5 : 0.74) * k})`); g.addColorStop(1, `rgba(20,17,13,${0.6 * k})`);
   ctx.fillStyle = g; ctx.fillRect(0, 520, W, H - 520);
   /* Dark enough behind the name to read it on any picture: on white paper, a pale sky, half of it was lost
      (gallium's periodic table, 2026-12-23). */
@@ -677,6 +681,11 @@ window.dvScene = async (s, w, h, t) => {
   await kitFor([s]); await Promise.all(['700 40px Newsreader', '700 40px Inter', '800 40px Inter'].map(f => document.fonts.load(f)));
   const c = document.createElement('canvas'); c.width = w; c.height = h; window.drawScene(c.getContext('2d'), w, h, s, t, KIT); return c.toDataURL('image/jpeg', 0.9);
 };
+// The picture a drawn Reel opens on (automation/scene-draw.js, drawPlate), once, before its Reel is made.
+window.dvPlate = async (s, w, h) => {
+  await kitFor([s.map ? { kind: 'map' } : {}]);
+  const c = document.createElement('canvas'); c.width = w; c.height = h; window.drawPlate(c.getContext('2d'), w, h, s, KIT); return c.toDataURL('image/jpeg', 0.95);
+};
 window.dvLoad = async (spec) => {
   S = spec; TL = spec.timeline; FIGS = new Set((spec.numbers || []).map(n => String(n.n)));
   if (!LOOKS[S.look]) S.look = 'paper';
@@ -697,11 +706,16 @@ window.dvLoad = async (spec) => {
     const soft = i => { const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = KIT.photo.width; c.height = KIT.photo.height; const r = Math.max(c.width / i.width, c.height / i.height) * 1.12; g.filter = 'blur(14px) saturate(1.2)'; g.drawImage(i, (c.width - i.width * r) / 2, (c.height - i.height * r) * 0.42, i.width * r, i.height * r); return c; };
     GROUNDS = [KIT.photo, ...IMGS.filter((_, k) => k !== OPEN && !(spec.scenes || [])[k] && !CLIPS[k]).slice(0, 1).map(soft)];
   } else { KIT.photo = null; GROUNDS = []; }
+  BACK = null;
+  if (S.plate) {
+    const of = (w, h, kind) => { const c = document.createElement('canvas'); c.width = w; c.height = h; window.plateGround(c.getContext('2d'), w, h, S.plate.tone, kind); return c; };
+    BACK = of(W, H, 'deep'); GROUNDS = [0, 1, 2].map(k => of(L.card ? L.card.w : W, PHOTO_H, k));
+  }
   /* What was said by hand comes first, for a file picture too; and a wide file picture is held on its person as any other
      is: only the narrow ones are shown whole, and need no holding. A stranger stood at a dead man's shoulder for four
      seconds, twice, because a FILE picture was not held at all (Mahmood Habibi, 2026-12-23). */
   const whole = (img, i) => (S.files || [])[i] && (img.height > img.width * 0.9 || img.width < 900);
-  PERSON = IMGS.map((img, i) => (CLIPS[i] || (S.scenes || [])[i] ? null : (S.holds || [])[i] ?? (whole(img, i) ? null : personAt(img) ?? subjectAt(img))));
+  PERSON = IMGS.map((img, i) => (S.plate || CLIPS[i] || (S.scenes || [])[i] ? null : (S.holds || [])[i] ?? (whole(img, i) ? null : personAt(img) ?? subjectAt(img))));
   FACE = !!IMGS[OPEN] && !CLIPS[OPEN] && !(S.scenes || [])[OPEN] && personAt(IMGS[OPEN]) != null;
   HEAD = fit(S.headline, 700, SERIF, [66, 62, 58, 54, 50, 46, 42], W - 2 * PAD, 146, 1.06);
   LAST = fit(S.ask || S.headline, 700, SERIF, [96, 90, 84, 78, 72, 66], W - 2 * PAD, 330, 1.08);

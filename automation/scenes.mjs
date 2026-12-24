@@ -12,6 +12,7 @@
  *   node automation/scenes.mjs --edition <id> --post india-3 --hold "part of the picture's address|0.25;;…"   where across it (0 to 1) what it is of stands, when the page's own guess lets the shot drift off it
  *   node automation/scenes.mjs --edition <id> --post india-3 --old "part,part"   a picture older than the news though its page is of the news: shown as FILE; "all" for a forecast, whose pictures are all of another time
  *   node automation/scenes.mjs --edition <id> --post india-3 --where "Kuwait City · Wednesday"   where and when it happened, on the first picture after the opening line
+ *   node automation/scenes.mjs --edition <id> --post india-3 --plate "shield,indian-rupee,smartphone|teal"   a Reel drawn from end to end, for a story no honest photograph is to be had of: the poster it opens on (the thing itself, then what goes with it; a colour; and "|india:br" for a place behind it). Every sentence has its drawing first (--set). "" takes it off
  *   node automation/scenes.mjs --edition <id> --post india-3 --clear
  *   node automation/scenes.mjs --edition <id> --post india-3 --look work/scene   draws each, to be looked at first
  *
@@ -23,7 +24,7 @@ import { dirname, join } from 'node:path';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { load, saveInPlace, validate } from './lib/edition.mjs';
 import { find } from './lib/revise.mjs';
-import { whyNotScenes, pinned } from './lib/scenes.mjs';
+import { whyNotScenes, whyNotPlate, pinned } from './lib/scenes.mjs';
 import { reportFor } from './reports.mjs';
 import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
@@ -59,16 +60,23 @@ async function look(scenes, into, size = [1080, 860]) {
 }
 
 export async function main() {
-  const id = arg('edition'), post = arg('post'), set = arg('set'), pages = arg('pages'), into = arg('look'), who = arg('who'), open = arg('open'), only = arg('only'), cues = arg('at'), files = arg('file'), holds = arg('hold'), old = arg('old'), where = arg('where'), clear = process.argv.includes('--clear');
-  if (!id || !post || (!set && !pages && !who && !open && !only && cues == null && files == null && holds == null && old == null && where == null && !clear && into == null)) throw new Error('usage: scenes.mjs --edition <id> --post <id> (--set \'[…]\' | --pages "url,url" | --at "part|sentence|word;;…" | --open part | --file "Name" | --look <folder> | --clear)');
+  const id = arg('edition'), post = arg('post'), set = arg('set'), pages = arg('pages'), into = arg('look'), who = arg('who'), open = arg('open'), only = arg('only'), cues = arg('at'), files = arg('file'), holds = arg('hold'), old = arg('old'), where = arg('where'), plate = arg('plate'), clear = process.argv.includes('--clear');
+  if (!id || !post || (!set && !pages && !who && !open && !only && cues == null && files == null && holds == null && old == null && where == null && plate == null && !clear && into == null)) throw new Error('usage: scenes.mjs --edition <id> --post <id> (--set \'[…]\' | --pages "url,url" | --at "part|sentence|word;;…" | --open part | --file "Name" | --look <folder> | --clear)');
   const edition = await load(ROOT, id), at = find(edition, post), story = at?.story;
   if (!story) throw new Error(`there is no ${post} in ${id}`);
+  // The poster is set before the drawings are read: a Reel with no photograph may have more of them.
+  const kit = async () => ({ maps: await json('automation/explain/maps.json'), icons: (await json('automation/explain/icons.json')).icons });
+  if (plate != null) {
+    const [icons, tone, place] = plate.split('|').map(x => x.trim()), [map, region] = String(place || '').split(':');
+    if (plate.trim()) { story.plate = { icons: icons.split(',').map(x => x.trim()).filter(Boolean), tone, ...(region ? { map, id: region } : {}) }; delete story.noReel; } else delete story.plate;
+  }
   if (set) {
     const scenes = JSON.parse(set), read = (await reportFor(id, post))?.paragraphs || [];
     const why = whyNotScenes(scenes, { ...story, read }, { maps: await json('automation/explain/maps.json'), icons: (await json('automation/explain/icons.json')).icons });
     if (why.length) throw new Error(`not set on ${post}: ${why.join('; ')}`);
     story.scenes = scenes;
   }
+  if (plate?.trim()) { const why = whyNotPlate(story.plate, story, await kit()); if (why.length) throw new Error(`not set on ${post}: ${why.join('; ')}`); }
   if (pages != null) {
     const urls = pages.split(',').map(x => x.trim()).filter(Boolean);
     for (const u of urls) if (!/^(?:now:)?https:\/\//.test(u)) throw new Error(`${u} is not an address`);
@@ -109,8 +117,8 @@ export async function main() {
   }
   if (open) { if (open.length < 6) throw new Error('--open: more of its address than that'); story.openWith = open; }
   if (only) { const parts = only.split(',').map(x => x.trim()).filter(Boolean); if (parts.some(x => x.length < 6)) throw new Error('--only: more of each address than that'); story.onlyPictures = parts; }
-  if (clear) { delete story.scenes; delete story.picturePages; delete story.pictureWho; delete story.openWith; delete story.onlyPictures; delete story.pictureAt; delete story.filesAlso; delete story.pictureHold; delete story.pictureOld; delete story.where; }
-  if (set || pages != null || who || open || only || cues != null || files != null || holds != null || old != null || where != null || clear) {
+  if (clear) { delete story.scenes; delete story.picturePages; delete story.pictureWho; delete story.openWith; delete story.onlyPictures; delete story.pictureAt; delete story.filesAlso; delete story.pictureHold; delete story.pictureOld; delete story.where; delete story.plate; }
+  if (set || pages != null || who || open || only || cues != null || files != null || holds != null || old != null || where != null || plate != null || clear) {
     delete story.movingTried;   // looked for once in twelve hours — but not when what it is made of has just been put right
     await saveInPlace(ROOT, edition);
     const wrong = validate(await load(ROOT, id));

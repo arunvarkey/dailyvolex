@@ -3741,6 +3741,16 @@ is built, tested when it is, and written up here when it lands.
      went over the evening's list, which was put back from what was committed: `shortlist.mjs --fixtures` refuses that
      folder now, unless told `--over`.
 
+165. **A Reel drawn from end to end (2026-12-24).** Eight stories of one day were left as cards because no honest photograph
+     of them was to be had: an exam's dates, prices, a study of office jobs, sirens off ministers' cars, a leopard whose
+     pictures were of another. They were among the most useful of the day. A story may have a `plate` (`scenes.mjs --plate
+     "shield,indian-rupee,smartphone|teal"`, or `plate` in a hand-written one): the poster its Reel opens on, drawn by
+     `drawPlate` in scene-draw.js — the thing itself, what goes with it, its state or country behind — and a drawing for
+     every sentence, two for a long one. No photograph is looked for (`picturesFor`), so nothing in it can be somebody
+     else's, a stranger's, or of another day, and all of it is our own work. It stands on its own colours
+     (`plateGround`), always as a card. It is not for one person's story, nor for what somebody photographed. Being a new
+     kind of post, it waits for the owner's tap until they say otherwise (`DRAWN_ALONE`, lib/auto.mjs).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

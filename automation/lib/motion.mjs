@@ -792,13 +792,14 @@ export function candidates(edition, { room = MOST_PER_DAY, voice = null, told = 
       if (post.kind !== 'carousel') continue;
       const story = (sec.stories || []).find(st => (st.display || st.headline) === post.story);
       if (!story || story.withdrawn || story.moving || story.noReel) continue;
-      if (bareOf(story) && (!others || now - Date.parse(story.movingTried || 0) < TRIED_HOURS * 3600000)) continue;
+      // (One drawn from end to end needs nobody's photograph: lib/scenes.mjs, whyNotPlate.)
+      if (bareOf(story) && !story.plate && (!others || now - Date.parse(story.movingTried || 0) < TRIED_HOURS * 3600000)) continue;
       if (!breaking && !BIG.includes(story.tier)) continue;
       if (!scriptOf(story) || (voice && !String(story.ours || '').trim())) continue;
       // Told, and with a hook to open on: every Reel has one (2026-12-22).
       if (told && !(Array.isArray(story.told) && story.told.length && story.hook)) continue;
       if ((sec.posts || []).some(p => isMoving(p) && p.of === post.id)) continue;
-      out.push({ section: sec.id, post: post.id, story, rank: (breaking ? -1 : tier[story.tier]) + (bareOf(story) ? 10 : 0) });
+      out.push({ section: sec.id, post: post.id, story, rank: (breaking ? -1 : tier[story.tier]) + (bareOf(story) && !story.plate ? 10 : 0) });
     }
   }
   return out.sort((a, b) => a.rank - b.rank).slice(0, Math.max(0, Math.min(most, room)));
@@ -840,6 +841,7 @@ export function stale(edition, { held = [], posted = [], voice = null, sound = n
         || (form && !p.checked && p.motion.voice && (p.motion.form || 1) !== form && !(p.motion.form === 9 && !story.hook))
         || (badlySaid(p.motion) && (p.motion.tries || 1) < HEARD_TRIES)
         || (p.motion.narration != null && JSON.stringify(p.motion.scenes || []) !== JSON.stringify(story.scenes || []))
+        || (p.motion.narration != null && JSON.stringify(p.motion.plate || null) !== JSON.stringify(story.plate || null))
         // Where its pictures go, set by hand since — and not of one looked at and passed.
         || (p.motion.narration != null && !p.checked && askedOf(story) !== (p.motion.asked ?? askedOf({})))
         // Somebody in a picture named since: shown only as they are spoken of.
@@ -1079,7 +1081,7 @@ export function spec(story, { scenes = null, desk, photo, photos = null, files =
     // Where it happened, as television puts it on the first shot (motion-frame.html, drawWhere).
     where: where ? String(where).toUpperCase() : null, marks: marks || [], checked: checked >= 2 ? checked : 0,
     look: LOOKS.includes(look) ? look : 'paper',
-    calm: !!calm, ask: ask || null, open: Number.isInteger(open) && open >= 0 ? open : null,
+    ...(story.plate ? { plate: story.plate } : {}), calm: !!calm, ask: ask || null, open: Number.isInteger(open) && open >= 0 ? open : null,
     clips: clips || [], scenes: scenes || [],
     desk: String(desk || '').toUpperCase(),
     headline: story.display || story.headline,

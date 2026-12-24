@@ -177,6 +177,9 @@ The rules below win over them, and nothing is ever made up.
   Facebook's own page, 2026-12-24: "Creators receive the greatest distribution when
   they primarily post content that is created by them … avoid reposting videos from
   other platforms"; ours was a quarter). The owner's own film is worth most.
+- **No honest photograph, but useful to people** (a rule about money, an exam, prices):
+  the Reel is drawn from end to end by us (`scenes.mjs --plate`, 2026-12-24). Never for one
+  person's story. It waits for the owner's tap until they say that the kind may go by itself.
 - **The voice is the one with the most views on our own account** ("the voice should
   be the one with the highest view on instagram … our account", 2026-12-22): Chatterbox
   after the presenter, with feeling (`presenter-whole-feel`), which read the Gurugram

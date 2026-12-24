@@ -10953,7 +10953,7 @@ ok('and the word above the headline follows the desk',
     const page = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), draw = readFileSync(join(TEST_ROOT, 'automation/scene-draw.js'), 'utf8'), maker = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8');
     return at === 2 && O(pics, 'file') === 1 && O([p('a', 10, { own: true }), p('b', 200)]) === 0 && O([p('a', 10), p('b', 40)]) === 1 && O([]) === 0 && O([p('f', 90, { file: true })]) === 0
       && cuts[0] === 2 && new Set(cuts.slice(0, 4)).size === 4 && /i === opening \? \{ open: true \}/.test(maker) && /open: opening, photo/.test(maker)
-      && /AHEAD = 0\.6/.test(page) && /KIT\.photo = c/.test(page) && /ground\(g, w, h, t, kit\.photo\)/.test(draw) && /toLocaleString\('en-US'\)/.test(draw);
+      && /AHEAD = 0\.6/.test(page) && /KIT\.photo = c/.test(page) && /ground\(g, w, h, t, kit\.photo, !!kit\.plate\)/.test(draw) && /toLocaleString\('en-US'\)/.test(draw);
   })());
   /* 2026-12-24, form 17. "Check in the internet what we need to do in each reel to get more reach": those who leave, leave
      in the first three seconds, and the first second of ours stood almost still. */
@@ -12109,6 +12109,27 @@ ok('and the word above the headline follows the desk',
   const got = MO.underTheBlamed(voice, [[0, 0], [2.3, 1], [4.8, 2], [6.4, 3]], 4), drawn = MO.underTheBlamed(voice, [[0, 0], [2.3, 5], [6.4, 1]], 4);
   ok('whoever is on screen as the words name whoever did it is pointed out to be looked at, and a drawing there is not', got.length === 1 && JSON.stringify(got[0].pictures) === '[1,2]' && /^Taliban, who/.test(got[0].words) && !drawn.length
     && !MO.underTheBlamed(null).length && !MO.underTheBlamed({ told: ['Nine overs, no runs.'], parts: [{ seconds: 3, times: [0, 1, 2, 2.5] }] }, [[0, 0]], 2).length && /underTheBlamed\(await/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')), JSON.stringify(got));
+}
+
+/* Eight stories of 2026-12-24 had no honest photograph, and no Reel: one may be drawn from end to end. */
+{
+  const SC = await import('./lib/scenes.mjs'), MO = await import('./lib/motion.mjs'), AU = await import('./lib/auto.mjs'), src = f => readFileSync(join(TEST_ROOT, 'automation', f), 'utf8');
+  const kit = { maps: { india: { regions: { br: {} } } }, icons: { shield: 1, clock: 1, smartphone: 1 } };
+  const st = { headline: 'Rule pays back 85 of 100', ours: 'x', hook: 'Your bank may soon pay.', told: ['From January 1 a customer who loses up to 500 can ask for it back.', 'You have 5 days to report it.'], plate: { icons: ['shield', 'smartphone'], tone: 'teal' } };
+  const scenes = [{ say: 1, kind: 'number', big: 'January 1', small: 'it begins' }, { say: 1, word: '500', kind: 'number', big: '500', small: 'at most' }, { say: 2, word: '5', kind: 'number', big: '5 days', small: 'to report it' }], full = { ...st, scenes };
+  const bad = (plate, over = {}) => SC.whyNotPlate({ ...st.plate, ...plate }, { ...full, ...over }, kit).join(' | ');
+  ok('a Reel drawn from end to end has its poster, and a drawing for every sentence of it', !bad({}) && !bad({ map: 'india', id: 'br' }) && /none for 2/.test(bad({}, { scenes: scenes.slice(0, 2) })) && /two to four icons/.test(bad({ icons: ['shield'] })) && /no icon “turtle”/.test(bad({ icons: ['shield', 'turtle'] }))
+    && /colour is one of/.test(bad({ tone: 'black' })) && /has no zz/.test(bad({ map: 'india', id: 'zz' })) && /borders are disputed/.test(bad({ map: [...(await import('./lib/explain.mjs')).NO_MAP][0].split(':')[0], id: [...(await import('./lib/explain.mjs')).NO_MAP][0].split(':')[1] })));
+  ok('…a long sentence of it two, the second on a word of its own; one with photographs has one and no more than four', !SC.whyNotScenes(scenes, full).length && /has a scene already/.test(SC.whyNotScenes(scenes, { ...full, plate: null }).join(' '))
+    && /has a scene already; a second/.test(SC.whyNotScenes([scenes[0], { ...scenes[1], word: undefined }], full).join(' ')) && /has a scene already; a second/.test(SC.whyNotScenes([scenes[0], scenes[1], { ...scenes[1], word: 'back' }], full).join(' ')));
+  const tl = MO.voicedTimeline({ ...full }, { open: 0, close: 1.5, pictures: [{ open: true }, ...scenes.map(scene => ({ scene: { ...scene, stay: true } }))], parts: MO.narrationOf(full).map(text => ({ text, seconds: text.split(' ').length / 2.8 })) });
+  ok('…and nothing else is on between its opening line and its last page', tl.cuts.filter(c => c.at >= tl.hookEnd - 0.01 && c.at < tl.endAt).every(c => c.pic > 0) && new Set(tl.cuts.map(c => c.pic)).size === 4, JSON.stringify(tl.cuts));
+  const post = { id: 'india-1', kind: 'carousel', story: st.headline }, of = s => ({ id: 'e', sections: [{ id: 'india', stories: [{ ...s, tier: 'lead' }], posts: [post] }] });
+  ok('it is made though its story has no picture, and made again when its poster is changed', MO.candidates(of(full), { told: true }).length === 1 && MO.candidates(of({ ...full, plate: null }), { told: true }).length === 0
+    && MO.spec(full, { photo: 'x' }).plate === st.plate && /motion\.plate \|\| null/.test(src('lib/motion.mjs')) && /if \(story\.plate\) \{\n    const path = await plateFor/.test(src('motion.mjs')));
+  ok('the owner lets the kind go by itself, nobody else', AU.waitsFor(full, { motion: { narration: 'A bank pays.', plate: st.plate } }).some(w => /drawn from end to end/.test(w.what)) && !AU.waitsFor({ ...full, headline: 'A bank pays', ours: 'x' }, { motion: { narration: 'A bank pays.' } }).some(w => /drawn/.test(w.what)));
+  const tones = [...src('scene-draw.js').match(/const PLATE = \{(.*?)\};/s)[1].matchAll(/(\w+): \[/g)].map(m => m[1]);
+  ok('every colour that may be asked for is one the page can draw', tones.join() === SC.PLATE_TONES.join(), tones.join());
 }
 
 /* "By Gao Yuan Singapore is bringing criminal charges…" was a line on a card (2026-12-24). */

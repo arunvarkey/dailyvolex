@@ -125,9 +125,13 @@ export const toMind = (story, post = null) => [...new Set((wordsOf(story, post).
 export const wordsOf = (story, post = null) => [story?.headline, story?.display, story?.coverLine, story?.hook, story?.ours, story?.ask, post?.motion?.narration, post?.motion?.headline, post?.motion?.hook,
   ...(Array.isArray(story?.told) ? story.told : [])].filter(x => typeof x === 'string' && x).join(' . ');
 /* Why it waits for a tap, each with the word that says so; empty when it may go by itself. */
+/* A Reel drawn from end to end (lib/scenes.mjs, whyNotPlate) is a new kind of post on the owner's page: each waits for their tap until
+   they have seen the kind and said that it may go by itself. Changed only on their word. */
+export const DRAWN_ALONE = false;
 export function waitsFor(story, post = null) {
   const text = wordsOf(story, post);
   if (!text.trim()) return [{ what: 'a story with no words', word: '' }];
+  if (!DRAWN_ALONE && (post?.motion?.plate || (post?.motion ? null : story?.plate))) return [{ what: 'a Reel drawn from end to end, a kind the owner has not yet let go by itself', word: '' }];
   return WAITS.map(([what, any, exact]) => ({ what, word: (any.exec(text) || (exact && exact.exec(text)) || [])[0] || '' })).filter(x => x.word);
 }
 
