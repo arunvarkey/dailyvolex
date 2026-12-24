@@ -47,7 +47,7 @@ import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
 import { candidates, stale, bareOf, openingOf, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  distinctPictures, samePhoto, passedOver, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, splitOf, isSplit } from './lib/motion.mjs';
+  distinctPictures, samePhoto, passedOver, hadPictures, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, splitOf, isSplit } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
 import { MOST_FILE, titlesFor, wikiQuery, filePictures, galleryQuery, galleryPick } from './lib/filepics.mjs';
@@ -411,6 +411,9 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   for (const sec of edition.sections || []) for (const st of sec.stories || [])
     if (st !== story && st.photo?.url) others.add(st.photo.url);
   const groups = [];
+  // What its last Reel showed, first: a remake never has fewer (lib/motion.mjs, hadPictures).
+  const reelBefore = edition.sections?.flatMap(x => x.posts || []).find(p => p.id === movingIdOf(post.id));
+  for (const p of hadPictures(story, reelBefore)) groups.push({ tries: [p.url], pageUrl: p.page, who: `had before, ${p.page ? new URL(p.page).hostname : 'its page not known'}`, file: !!p.file });
   /* Each newsroom's article opened — through the aggregator's address too
      (lib/newspics.mjs says why) — and then the other newsrooms reporting the
      same event. */
@@ -1034,6 +1037,7 @@ async function takeOff(now, { only = null } = {}) {
     if (!offs.length) continue;
     for (const s of offs) {
       const p = (edition.sections.find(x => x.id === s.section).posts || []).find(x => x.id === s.id);
+      const its = p?.motion && find(edition, s.of)?.story; if (its) { const had = hadPictures(its, p); if (had.length) its.hadPictures = had; }
       if (s.again && !badlySaid(p?.motion) && basename(String(p?.files?.[0] || '')) === 'moving.mp4') keepSound(join(ROOT, p.files[0]));
       for (const f of [...(p?.files || []), p?.cover, p?.small, p?.caption].filter(Boolean)) await rm(join(ROOT, f), { force: true });
       takeOffReel(edition, s.id); n++;
@@ -1120,6 +1124,7 @@ async function attach(now) {
       motion: { made: new Date(now).toISOString(), ...m.motion, tries: triesOf(at.section, id, m.motion) },
     });
     story.moving = { at: new Date(now).toISOString(), made: id };
+    { const had = hadPictures(story, { motion: m.motion }); if (had.length) story.hadPictures = had; }
     changed.set(m.edition, edition);
     n++;
     say(`  ${m.edition} ${id}: put in (${m.mood}, ${m.pictures} picture(s))`);

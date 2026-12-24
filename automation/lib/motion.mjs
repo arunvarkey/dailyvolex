@@ -583,6 +583,17 @@ export function isVideoPage(url) {
   return /(?:^|\.)(?:youtube\.com|youtu\.be)$/i.test(host) || /\/(?:videos?|watch|tv|live-?tv|clips?)(?:\/|$)/i.test(path);
 }
 
+/* The pictures a story's Reel had, kept with the story, so that one made again starts from them. The newsrooms are found
+   through an aggregator, which refuses once it has been asked enough: on 2026-12-24 Hasina's was made again with better
+   cutting and came back with three photographs of the six it had. The newest first; none passed over since, no portrait,
+   place or film (those are looked for again), one marked FILE still marked, and at most twelve. */
+export const HAD_MOST = 12;
+export function hadPictures(story, post = null) {
+  const mine = (post?.motion?.pictures || []).filter(p => /^https?:/.test(String(p?.url || '')) && !p.who && !p.name && !p.clip && !p.own).map(p => ({ url: p.url, page: p.pageUrl || null, ...(p.file ? { file: true } : {}) }));
+  const seen = new Set();
+  return [...mine, ...(story?.hadPictures || [])].filter(p => p?.url && !seen.has(p.url) && seen.add(p.url) && !passedOver(story, p.url, p.page)).slice(0, HAD_MOST);
+}
+
 /* Has this picture been passed over for the story — by its address, the page
    it came from, or the name its newsroom gives the file whatever is asked of
    it (2026-12-20: the Renfe logo passed over as "…/<id>?t=og" came back as

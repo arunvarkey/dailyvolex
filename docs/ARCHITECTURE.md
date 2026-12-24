@@ -3663,6 +3663,10 @@ is built, tested when it is, and written up here when it lands.
      “WHAT'S NEW” and “WHY IT MATTERS” beside the desk's name as those sentences are said (`markedAt`). (d) A dark picture
      is lifted (`liftFor`), its light only. (e) The last page says how many newsrooms it was checked against
      (`newsroomsOf`), a number and none of their names. (b) is set by hand for every Reel, or it counts against it.
+152. **A Reel made again starts from the pictures it had** (`lib/motion.mjs`, `hadPictures`; kept as `story.hadPictures`,
+     2026-12-24). The other newsrooms are found through an aggregator, which refuses once it has been asked enough, and a
+     morning of remakes asks a great deal: Hasina's came back better cut and with three photographs of the six it had. The
+     finding is done once now; what is looked for again is only what is new.
 
 ## What still grows
 
