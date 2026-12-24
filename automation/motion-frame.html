@@ -132,10 +132,12 @@ function shot3(t) {
    in a tenth of a second and lands with a snap (SNAP); the last half second
    goes back to the first frame, so the loop is seamless. */
 const XF = 0.1;
+// How far down a picture it is held: said by hand where a head would be cut off (scenes.mjs --hold "part|0.42|0"; Jaiswal's, in the opening's near shot, 2026-12-24).
+const topOf = pic => (S.tops || [])[pic] ?? S.focusY ?? 0.42;
 // Each cut lands a little close and settles in a quarter of a second, as a cut made by hand does.
 const SNAP = at => (at > 0 ? 0.09 : 0);
 function framing(cut, p, t = 0) {
-  const f = S.focusY ?? 0.42, e = easeIO(p), img = IMGS[cut.pic % IMGS.length], pic = cut.pic % IMGS.length;
+  const pic = cut.pic % IMGS.length, img = IMGS[pic], f = topOf(pic), e = easeIO(p);
   /* A clip plays: its own frames, thirty a second from the cut, held on the
      last if the shot outlasts it — and barely moved, as film is not panned. */
   // A picture of ours is drawn as its shot runs (automation/scene-draw.js).
@@ -496,7 +498,7 @@ function drawLast(e, out) {
   if (k > 0 && IMGS[OPEN]) {
     ctx.save(); ctx.globalAlpha = out * k; ctx.translate(0, (1 - k) * 60);
     ctx.beginPath(); round(PAD, cy, cw, ch, 24); ctx.clip();
-    cover(IMGS[OPEN], PAD, cy, cw, ch, 1.04 + 0.03 * clamp(e / 3), 0.5, S.focusY ?? 0.42);
+    cover(IMGS[OPEN], PAD, cy, cw, ch, 1.04 + 0.03 * clamp(e / 3), 0.5, topOf(OPEN));
     ctx.restore();
   }
   const { font, size, lines, lh } = LAST;
@@ -594,7 +596,7 @@ function drawHook(t) {
   const cover0 = Math.max(W / f.img.width, PH / f.img.height), known = PERSON[OPEN] != null, punch = near ? Math.max(1.12, Math.min(known ? 1.34 : 1.16, 2.7 / cover0)) : 1;
   const z = (1.04 + 0.018 * h.words.slice(0, 11).reduce((a, x) => a + easeOut((t - x.at) / 0.3), 0) + 0.2 * soft * rush) * punch + snap;
   const along = clamp(t / (h.until + LIFT)), home0 = hold(OPEN, f.img, W, PH, z, known ? 0.3 + 0.4 * along : 0.46 + 0.08 * along), side = home0 > 0.5 ? -1 : 1;
-  const fx = clamp(home0 + side * 0.34 * soft * rush), fy = (S.focusY ?? 0.42) * (near && FACE ? 0.75 : 1);   // higher only for a face: a turtle low on the beach went under the words
+  const fx = clamp(home0 + side * 0.34 * soft * rush), fy = (S.tops || [])[OPEN] ?? (S.focusY ?? 0.42) * (near && FACE ? 0.75 : 1);   // higher only for a face: a turtle low on the beach went under the words
   ctx.save(); ctx.filter = 'blur(38px) saturate(1.25) brightness(0.9)';
   if (BACK) { ctx.filter = 'none'; ctx.drawImage(BACK, 0, 0); } else cover(f.img, -90, PH - 560, W + 180, H - PH + 650, 1.05, fx, 1); ctx.restore();
   if (!SOFT_EDGE) { SOFT_EDGE = document.createElement('canvas'); SOFT_EDGE.width = W; SOFT_EDGE.height = PH; }

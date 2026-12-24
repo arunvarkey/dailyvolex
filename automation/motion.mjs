@@ -953,7 +953,7 @@ async function makeAll(jobs, outDir) {
         const ours = r.story.scenes || [], where = r.story.where || r.pics.find(p => p.place)?.name || r.pics.where || null, checked = newsroomsOf(r.story);
         const s = specOf(r.view, { desk, open: opening, photo: web[0], photos: [...web, ...ours.map(() => null)], scenes: [...web.map(() => null), ...ours.map((sc, i) => beating(tl, sc, r.pics.length + i))], files: r.pics.map(p => !!p.file || oldPicture(r.story, p.url)),
           straps: r.pics.map(p => p.who || (p.file && (p.role || p.person) ? { name: p.name, role: p.role || '' } : null)), timeline: tl, look: r.story.plate ? 'frame' : look,
-          holds: r.pics.map(p => (r.story.pictureHold || []).find(x => String(p.url || '').includes(x.match))?.at ?? null),
+          holds: r.pics.map(p => (r.story.pictureHold || []).find(x => String(p.url || '').includes(x.match))?.at ?? null), tops: r.pics.map(p => (r.story.pictureHold || []).find(x => String(p.url || '').includes(x.match))?.top ?? null),
           clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by, fps: p.fps || 30, own: !!p.own } : null)),
           where, ask: endingOf(r.story), checked, calm: variant === 'sombre', marks: markedAt(wholeOf(r.story), r.told, tl.voice.partsAt) });
         const dir = outDir(r);

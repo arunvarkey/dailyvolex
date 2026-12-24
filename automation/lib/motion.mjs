@@ -1093,7 +1093,7 @@ export function nextLook(last) {
 }
 
 /* What the page is told to draw. */
-export function spec(story, { scenes = null, desk, photo, photos = null, files = null, straps = null, holds = null, timeline: tl = null, look = 'paper', clips = null, where = null, ask = null, open = null, marks = null, checked = 0, calm = false }) {
+export function spec(story, { scenes = null, desk, photo, photos = null, files = null, straps = null, holds = null, tops = null, timeline: tl = null, look = 'paper', clips = null, where = null, ask = null, open = null, marks = null, checked = 0, calm = false }) {
   const nums = hookOf(story);
   return {
     // Where it happened, as television puts it on the first shot (motion-frame.html, drawWhere).
@@ -1103,7 +1103,7 @@ export function spec(story, { scenes = null, desk, photo, photos = null, files =
     clips: clips || [], scenes: scenes || [],
     desk: String(desk || '').toUpperCase(),
     headline: story.display || story.headline,
-    numbers: nums, stack: stacked(nums), photo, photos: photos || [photo], files: files || [], straps: straps || [], holds: holds || [], focusY: 0.42,
+    numbers: nums, stack: stacked(nums), photo, photos: photos || [photo], files: files || [], straps: straps || [], holds: holds || [], tops: tops || [], focusY: 0.42,
     timeline: tl || timeline(story),
   };
 }

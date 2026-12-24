@@ -9,7 +9,7 @@
  *   node automation/scenes.mjs --edition <id> --post india-3 --who "part of the picture's address|Leopoldo Luque|Maradona's doctor|0.5"   shown only as the name is said, held on them (0.5: how far across the picture they stand), the name under it
  *   node automation/scenes.mjs --edition <id> --post india-3 --open "part of the picture's address"   the one it opens on, the hook over it
  *   node automation/scenes.mjs --edition <id> --post india-3 --only "part,part,…"   these and no others: each has been looked at
- *   node automation/scenes.mjs --edition <id> --post india-3 --hold "part of the picture's address|0.25;;…"   where across it (0 to 1) what it is of stands, when the page's own guess lets the shot drift off it
+ *   node automation/scenes.mjs --edition <id> --post india-3 --hold "part of the picture's address|0.25;;…"   where across it (0 to 1) what it is of stands, when the page's own guess lets the shot drift off it; a third number, "…|0.42|0", is how far down it is held (0: the top of it), for a head a near shot cuts off
  *   node automation/scenes.mjs --edition <id> --post india-3 --old "part,part"   a picture older than the news though its page is of the news: shown as FILE; "all" for a forecast, whose pictures are all of another time
  *   node automation/scenes.mjs --edition <id> --post india-3 --where "Kuwait City · Wednesday"   where and when it happened, on the first picture after the opening line
  *   node automation/scenes.mjs --edition <id> --post india-3 --plate "shield,indian-rupee,smartphone|teal"   a Reel drawn from end to end, for a story no honest photograph is to be had of: the poster it opens on (the thing itself, then what goes with it; a colour; and "|india:br" for a place behind it). Every sentence has its drawing first (--set). "" takes it off
@@ -103,9 +103,9 @@ export async function main() {
   }
   if (holds != null) {
     story.pictureHold = holds.split(';;').map(x => x.trim()).filter(Boolean).map(x => {
-      const [match, across] = x.split('|').map(y => y.trim()), at = Number(across);
-      if (!match || match.length < 6 || across === '' || across == null || !(at >= 0 && at <= 1)) throw new Error(`--hold "part of its address|0 to 1": ${x}`);
-      return { match, at };
+      const [match, across, down] = x.split('|').map(y => y.trim()), at = Number(across), top = down == null ? null : Number(down);
+      if (!match || match.length < 6 || across === '' || across == null || !(at >= 0 && at <= 1) || (top != null && !(down !== '' && top >= 0 && top <= 1))) throw new Error(`--hold "part of its address|0 to 1", or "…|0 to 1|0 to 1": ${x}`);
+      return { match, at, ...(top != null ? { top } : {}) };
     });
     if (!story.pictureHold.length) delete story.pictureHold;
   }
