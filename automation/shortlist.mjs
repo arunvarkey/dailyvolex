@@ -26,6 +26,7 @@
  */
 
 import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, basename } from 'node:path';
 import { fetchAll, parseFeed } from './lib/rss.mjs';
@@ -211,6 +212,9 @@ async function lately(now = Date.now()) {
 }
 
 async function main() {
+  /* The sample list is written where the day's own is. Built in the real folder it went over the evening's (2026-12-24, put
+     back from what was committed): GitHub's machine may, a copy may, this folder only when told to. */
+  if (FLAG('fixtures') && !process.env.CI && !FLAG('over') && existsSync(join(ROOT, '.git'))) throw new Error('the sample would be written over the day\'s own list: build it in a copy (git worktree), or say --over');
   const quiet = FLAG('quiet');
   const log = (...a) => { if (!quiet) console.log(...a); };
   const breaking = FLAG('breaking');

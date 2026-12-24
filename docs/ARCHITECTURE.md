@@ -3734,6 +3734,13 @@ is built, tested when it is, and written up here when it lands.
      somebody there is no picture of. A day's Reels may be forty (`MOST_PER_DAY`), and `--plan` says in red when one told is
      left waiting: the US jobs order waited an evening for a Reel that was never to come.
 
+164. **Chrome froze half way through a card, and nothing was waiting on it (2026-12-24).** The test run stood for fourteen
+     minutes and was stopped by the machine's own limit; an hour's news would have stood as long. A call unanswered for a
+     minute (`PATIENCE`, lib/cdp.mjs; two for a film's pictures), or a page that closes, now fails every call on that page
+     at once, and the card is drawn again in a new Chrome (`renderUrl`). Looked into in the working copy, the sample build
+     went over the evening's list, which was put back from what was committed: `shortlist.mjs --fixtures` refuses that
+     folder now, unless told `--over`.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

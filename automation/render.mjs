@@ -83,7 +83,15 @@ export function serve(root) {
 export const cardUrl = (port, spec) =>
   `http://127.0.0.1:${port}/index.html?${toQuery(spec.params)}`;
 
-export async function renderUrl(url, index, { quality = JPEG_QUALITY, small = false } = {}) {
+/* Drawn again, once, in a new Chrome, where the first stopped answering or never came up (lib/cdp.mjs, PATIENCE). */
+export async function renderUrl(url, index, opts = {}, once = renderOnce) {
+  try { return await once(url, index, opts); } catch (e) {
+    if (!e?.gone && !/never became ready/.test(e?.message || '')) throw e;
+    console.error(`${e.message}: drawn again in a new Chrome`);
+    return once(url, index, opts);
+  }
+}
+async function renderOnce(url, index, { quality = JPEG_QUALITY, small = false } = {}) {
   const chrome = await launchChrome({ port: 9333 + index });
   try {
     const page = await openPage(chrome.port, url);
@@ -92,7 +100,7 @@ export async function renderUrl(url, index, { quality = JPEG_QUALITY, small = fa
     // capture before that or the headline renders in a fallback face.
     let ready = false;
     for (let i = 0; i < 150; i++) {
-      try { if (await page.evaluate('window.dvReady === true')) { ready = true; break; } } catch {}
+      try { if (await page.evaluate('window.dvReady === true')) { ready = true; break; } } catch (e) { if (e?.gone) throw e; }
       await new Promise(r => setTimeout(r, 200));
     }
     if (!ready) throw new Error('the page never became ready to capture');

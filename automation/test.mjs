@@ -11711,6 +11711,20 @@ ok('and the word above the headline follows the desk',
       return got.port === 1 && n === 3 && CHROME_TRIES === 3 && /3 times over/.test(never);
     } finally { console.error = quiet; }
   })());
+  /* 2026-12-24: Chrome froze half way through a card and the test run stood for fourteen minutes. */
+  ok('a page that stops answering is given up, every call on it with it, and the card is drawn again in a new Chrome', await (async () => {
+    const { openPage } = await import('./lib/cdp.mjs'), { renderUrl } = await import('./render.mjs');
+    const was = { WebSocket: globalThis.WebSocket, fetch: globalThis.fetch, error: console.error }; console.error = () => {};
+    class Quiet { constructor() { setTimeout(() => this.onopen?.(), 1); } send(x) { const m = JSON.parse(x); if (m.method !== 'Runtime.evaluate') setTimeout(() => this.onmessage?.({ data: JSON.stringify({ id: m.id, result: {} }) }), 1); } close() { this.onclose?.(); } }
+    try {
+      globalThis.WebSocket = Quiet; globalThis.fetch = async () => ({ json: async () => [{ type: 'page', webSocketDebuggerUrl: 'ws://x' }] });
+      const page = await openPage(1, 'http://x', { patience: 60 }), t0 = Date.now(), fail = p => p.then(() => null, e => e);
+      const [a, b] = await Promise.all([fail(page.evaluate('1')), fail(page.evaluate('2'))]), after = await fail(page.evaluate('3'));
+      let n = 0; const drawn = await renderUrl('u', 0, {}, async () => { if (++n === 1) throw a; return 'card'; });
+      const other = await renderUrl('u', 0, {}, async () => { n = 99; throw new Error('no image came back'); }).then(() => '', e => e.message);
+      return a?.gone && b?.gone && after?.gone && /stopped answering/.test(a.message) && Date.now() - t0 < 3000 && drawn === 'card' && other === 'no image came back';
+    } finally { globalThis.WebSocket = was.WebSocket; globalThis.fetch = was.fetch; console.error = was.error; }
+  })());
   ok('every drawing job has a Chrome of its own, and a card is taken only from the page asked for',
     /--remote-debugging-port=0/.test(readFileSync(join(TEST_ROOT, 'automation/lib/cdp.mjs'), 'utf8')) && /DevToolsActivePort/.test(readFileSync(join(TEST_ROOT, 'automation/lib/cdp.mjs'), 'utf8'))
     && /if \(at !== new URL\(url\)\.href\) throw/.test(readFileSync(join(TEST_ROOT, 'automation/render.mjs'), 'utf8')));

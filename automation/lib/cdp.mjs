@@ -99,7 +99,12 @@ export async function closeChrome(chrome) {
   }
 }
 
-export async function openPage(port, url) {
+/* A page that stops answering is given up, and said so. One froze half way through a card on 2026-12-24, with nothing
+   waiting on it but the machine's own limit: the whole test run stood for fourteen minutes and was stopped, and an
+   hour's news would have stood as long. A call unanswered for `patience`, or a page that closes, fails every call on it,
+   at once, now and after (`gone`); whoever asked starts another (render.mjs, renderUrl). */
+export const PATIENCE = 60000;
+export async function openPage(port, url, { patience = PATIENCE } = {}) {
   const list = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
   const target = list.find(t => t.type === 'page');
   if (!target) throw new Error('no page target');
@@ -107,22 +112,26 @@ export async function openPage(port, url) {
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   let id = 0;
   const pending = new Map();
+  let gone = null;
+  const giveUp = why => { if (gone) return; gone = Object.assign(new Error(why), { gone: true }); for (const p of pending.values()) p.no(gone); pending.clear(); try { ws.close(); } catch {} };
   const errors = [];
 
   ws.onmessage = e => {
     const m = JSON.parse(e.data);
     if (m.method === 'Runtime.exceptionThrown')
       errors.push((m.params.exceptionDetails.exception?.description || '').split('\n')[0]);
-    if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); }
+    if (m.id && pending.has(m.id)) { pending.get(m.id).yes(m); pending.delete(m.id); }
   };
   await new Promise((resolve, reject) => {
     ws.onopen = resolve;
     ws.onerror = () => reject(new Error('could not attach to the page'));
   });
 
-  const send = (method, params = {}) => new Promise(resolve => {
-    const i = ++id;
-    pending.set(i, resolve);
+  ws.onclose = () => giveUp('Chrome closed the page');
+  const send = (method, params = {}) => new Promise((resolve, reject) => {
+    if (gone) { reject(gone); return; }
+    const i = ++id, late = setTimeout(() => giveUp(`Chrome stopped answering (${method}, ${Math.round(patience / 1000)} s)`), patience);
+    pending.set(i, { yes: m => { clearTimeout(late); resolve(m); }, no: e => { clearTimeout(late); reject(e); }, drop: () => clearTimeout(late) });
     ws.send(JSON.stringify({ id: i, method, params }));
   });
 
@@ -138,5 +147,5 @@ export async function openPage(port, url) {
 
   await send('Page.navigate', { url });
 
-  return { send, evaluate, errors, close: () => ws.close() };
+  return { send, evaluate, errors, close: () => { gone ||= Object.assign(new Error('the page was closed'), { gone: true }); for (const p of pending.values()) p.drop(); pending.clear(); ws.close(); } };
 }

@@ -756,7 +756,7 @@ export async function draw(chrome, port, s, outFile, coverFile, { audio = null, 
   });
   proc.stdin.on('error', () => {});
   // The 5 Ws are drawn by a page of their own (automation/explain-frame.html).
-  const page = await openPage(chrome.port, `http://127.0.0.1:${port}/automation/${pageName}`);
+  const page = await openPage(chrome.port, `http://127.0.0.1:${port}/automation/${pageName}`, { patience: 120000 });
   try {
     let ready = false;
     for (let i = 0; i < 150 && !ready; i++) {
