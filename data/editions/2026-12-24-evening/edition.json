@@ -18504,7 +18504,7 @@
           "stat": null,
           "backdrop": "editorial",
           "moving": {
-            "at": "2026-12-24T19:27:15.622Z",
+            "at": "2026-12-24T19:53:37.736Z",
             "made": "business-4-moving"
           },
           "revised": 1,
@@ -18582,11 +18582,11 @@
           "caption": "data/editions/2026-12-24-evening/caption-business-4-moving.txt",
           "alts": "",
           "coverKey": "1|Money back after an online fraud",
-          "drawn": "2026-12-24T19:27:15.622Z",
-          "seconds": 41,
+          "drawn": "2026-12-24T19:53:37.736Z",
+          "seconds": 40,
           "checked": null,
           "motion": {
-            "made": "2026-12-24T19:27:15.622Z",
+            "made": "2026-12-24T19:53:37.736Z",
             "script": "New Reserve Bank rules let a customer who loses up to Rs 50,000 to online fraud get up to Rs 25,000 back, if it is reported within five days.",
             "headline": "Reserve Bank rule pays back part of small online frauds from January 1",
             "figures": [
@@ -18597,7 +18597,7 @@
             "pace": 1,
             "cut": 3,
             "form": 17,
-            "asked": "[null,null,null]",
+            "asked": "[null,null,null,{\"where\":\"India · January 1\"}]",
             "better": [
               "It moves from the very first moment, where the first second stood almost still",
               "The opening line has two shots, the second one closer",
@@ -18607,20 +18607,20 @@
             ],
             "measured": {
               "shot": 3.4,
-              "wpm": 188,
+              "wpm": 190,
               "sharp": 1440,
               "asks": 2,
               "mine": 1,
               "twoshot": 1,
-              "dated": 0,
+              "dated": 1,
               "vouched": 1,
-              "again": 0,
+              "again": 1,
               "blank": 0,
               "stir": 5.35,
               "quiet": false
             },
             "hook": "If you are cheated online, your bank may soon pay.",
-            "heard": 0.9290517961570594,
+            "heard": 0.9286616161616162,
             "look": "frame",
             "mood": "justice",
             "music": "news bed, standard",
@@ -18630,63 +18630,67 @@
                 0
               ],
               [
-                3.8,
+                3.4,
                 1
               ],
               [
-                5.6,
+                5.2,
                 1
               ],
               [
-                7.5,
+                7.2,
                 2
               ],
               [
-                10.4,
+                9.9,
                 2
               ],
               [
-                13.1,
+                12,
                 3
               ],
               [
-                16.5,
+                13.9,
                 3
               ],
               [
-                19.9,
+                17.3,
+                3
+              ],
+              [
+                19.3,
                 4
               ],
               [
-                22.4,
+                21.8,
                 4
               ],
               [
-                24.9,
+                24.6,
                 5
               ],
               [
-                28,
+                26.8,
                 5
               ],
               [
-                30.8,
+                28.8,
                 6
               ],
               [
-                32.9,
+                31,
                 6
               ],
               [
-                35,
+                33,
                 7
               ],
               [
-                36.9,
+                35.3,
                 7
               ]
             ],
-            "narration": "If you are cheated online, your bank may soon pay. From January 1, a bank customer in India who loses up to Rs 50,000 to an online fraud can ask the bank for part of it back. The Reserve Bank's rule is 85 paise for every rupee lost, up to Rs 25,000, once in a lifetime. But you have five days to report it, to your bank and to the cybercrime helpline, 1930. The old rules were for payments you never made, and the new ones also cover those you were tricked into. If the bank says it was your own fault, it is the bank that has to prove it. Money lost before January 1 is not covered.",
+            "narration": "If you are cheated online, your bank may soon pay. From January 1, a customer in India who loses up to Rs 50,000 to an online fraud can ask for part of it back. The Reserve Bank's new rule returns 85 paise of every rupee lost, up to Rs 25,000, though only once in a lifetime. It even covers payments you were tricked into making, where the old rules were for those you never made. And if your bank says it was your own fault, that is for them to prove. But there is a clock on it, because you have five days to report the fraud to them and to the cybercrime helpline, 1930.",
             "scenes": [
               {
                 "say": 1,
@@ -18705,12 +18709,12 @@
               },
               {
                 "say": 2,
-                "word": "85",
+                "word": "returns",
                 "kind": "list",
                 "title": "What you can get back",
                 "items": [
                   {
-                    "label": "85 paise for every rupee",
+                    "label": "85 paise of every rupee",
                     "icon": "indian-rupee"
                   },
                   {
@@ -18725,30 +18729,22 @@
               },
               {
                 "say": 3,
-                "word": "five",
-                "kind": "number",
-                "big": "5 days",
-                "small": "to tell your bank, and 1930",
-                "icon": "clock"
-              },
-              {
-                "say": 4,
-                "word": "old",
+                "word": "covers",
                 "kind": "list",
                 "title": "What is covered",
                 "items": [
                   {
-                    "label": "Payments you never made",
-                    "icon": "ban"
-                  },
-                  {
                     "label": "Ones you were tricked into",
                     "icon": "triangle-alert"
+                  },
+                  {
+                    "label": "Ones you never made",
+                    "icon": "ban"
                   }
                 ]
               },
               {
-                "say": 5,
+                "say": 4,
                 "word": "bank",
                 "kind": "number",
                 "big": "The bank",
@@ -18756,12 +18752,20 @@
                 "icon": "scale"
               },
               {
-                "say": 6,
-                "word": "Money",
+                "say": 5,
+                "word": "clock",
                 "kind": "number",
-                "big": "Not covered",
-                "small": "money lost before January 1",
-                "icon": "ban"
+                "big": "5 days",
+                "small": "to report the fraud",
+                "icon": "clock"
+              },
+              {
+                "say": 5,
+                "word": "helpline",
+                "kind": "number",
+                "big": "1930",
+                "small": "the cybercrime helpline",
+                "icon": "smartphone"
               }
             ],
             "plate": {
@@ -18781,7 +18785,7 @@
               }
             ],
             "ear": {
-              "heard": 0.991,
+              "heard": 1,
               "bad": []
             },
             "tries": 1
@@ -18820,6 +18824,6 @@
     "15 of 41 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-24T19:05:52.050Z",
-  "revisedAt": "2026-12-24T19:49:05.342Z",
+  "revisedAt": "2026-12-24T19:53:37.736Z",
   "checkedAt": "2026-12-24T19:05:52.050Z"
 }
