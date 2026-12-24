@@ -91,8 +91,11 @@ const atOf = (day, h) => day + (Number(h.slice(0, 2)) * 60 + Number(h.slice(3)))
 /* Every hour of the switch near `now`: yesterday's last to tomorrow's first. */
 const hoursNear = (state, now) => [-1, 0, 1].flatMap(d => (state?.hours || []).map(h => atOf(midnight(now) + d * DAY, h))).sort((a, b) => a - b);
 
-/* The next hour anything goes at, for the screen. */
-export const nextHour = (state, now = Date.now()) => state?.on ? hoursNear(state, now).find(t => t > ms(now) - 60000) ?? null : null;
+/* The next hour anything goes at, for the screen; `open`, the next one nothing has been chosen for yet. */
+export const nextHour = (state, now = Date.now(), { open = false } = {}) => {
+  const took = new Set(open ? (state?.slots || []).map(s => ms(s.at)) : []);
+  return state?.on ? hoursNear(state, now).find(t => t > ms(now) - 60000 && !took.has(t)) ?? null : null;
+};
 
 /* The hour to take up now: at most AHEAD_MINUTES off, or LATE_MINUTES gone, and not taken up before. */
 export function hourDue(state, now = Date.now()) {

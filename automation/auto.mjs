@@ -104,8 +104,10 @@ const COMMANDS = {
 };
 
 async function nextUp() {
-  const now = Date.now(), s = await state(), { ready, lined } = await shelf(now), h = nextHour(s, now);
-  console.log(s.stopped ? `🔴 auto-post stopped itself ${sayTime(s.stopped.at)}: ${s.stopped.why}` : s.on ? `on: ${s.each} at ${sayHours(s.hours)} India; the next hour is ${sayTime(h)}` : 'off (only the owner turns it on)');
+  const now = Date.now(), s = await state(), { ready, lined } = await shelf(now), first = nextHour(s, now), h = nextHour(s, now, { open: true });
+  const chosen = first !== h ? (s.slots || []).find(x => Date.parse(x.at) === first) : null;
+  console.log(s.stopped ? `🔴 auto-post stopped itself ${sayTime(s.stopped.at)}: ${s.stopped.why}` : s.on ? `on: ${s.each} at ${sayHours(s.hours)} India; the next hour ${chosen ? 'to choose for ' : ''}is ${sayTime(h)}` : 'off (only the owner turns it on)');
+  if (chosen) console.log(`chosen already for ${sayTime(first)}: ${chosen.picks.map(p => `${p.edition} ${p.post}`).join(', ') || 'nothing'}`);
   const picks = choose({ ready, at: h ?? now, each: s.on ? s.each : 3, lined, state: s });
   console.log(picks.length ? `next: look each up again before it goes —` : 'next: nothing is ready to go by itself');
   for (const r of picks) console.log(`  ${r.edition} ${r.id} — ${r.head}`);

@@ -11866,7 +11866,8 @@ ok('and the word above the headline follows the desk',
   const on = A.setTo(null, asked, { issue: 9, now: day + '00:00:00Z' });
   ok('an hour is taken up from half an hour before it, at the tick before', A.hourDue(on, day + '01:00:20Z') === day + '01:30:00.000Z' && A.hourDue(on, day + '00:30:00Z') === null
     && A.hourDue(on, day + '01:58:00Z') === day + '01:30:00.000Z' && A.hourDue(on, day + '02:30:00Z') === null && A.hourDue(on, day + '13:01:00Z') === day + '13:30:00.000Z'
-    && A.hourDue(A.setTo(on, { on: false }), day + '01:00:20Z') === null && A.nextHour(on, day + '02:00:00Z') === Date.parse(day + '13:30:00Z'));
+    && A.hourDue(A.setTo(on, { on: false }), day + '01:00:20Z') === null && A.nextHour(on, day + '02:00:00Z') === Date.parse(day + '13:30:00Z')
+    && A.nextHour({ ...on, slots: [{ at: day + '13:30:00.000Z', picks: [] }] }, day + '13:05:00Z') === Date.parse(day + '13:30:00Z') && A.nextHour({ ...on, slots: [{ at: day + '13:30:00.000Z', picks: [] }] }, day + '13:05:00Z', { open: true }) > Date.parse(day + '13:30:00Z'));
   const reel = (id, section, o = {}) => ({ id, section, edition: '2026-12-24', kind: 'reel', alone: 'x', made: day + '00:00:00Z', head: id, ...o });
   const go = (ready, o = {}) => A.choose({ ready, at: day + '01:30:00Z', each: 2, ...o }).map(r => r.id).join();
   ok('by itself goes only a Reel marked free to go, that is today\'s, and not one kept for a tap', go([reel('a', 'india'), reel('b', 'world', { alone: '' }), reel('c', 'world', { waits: true }), reel('d', 'world', { again: true }),
