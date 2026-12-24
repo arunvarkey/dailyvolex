@@ -42,8 +42,10 @@
     g.save(); g.translate(x, y); g.scale(size / 24, size / 24); g.strokeStyle = colour; g.lineWidth = wide; g.lineCap = g.lineJoin = 'round';
     for (const p of [].concat(d)) g.stroke(new Path2D(p)); g.restore();
   }
-  function ground(g, w, h, t) {
+  function ground(g, w, h, t, photo = null) {
     g.fillStyle = SAND; g.fillRect(0, 0, w, h);
+    // On the story's own photograph, soft and pale, so that what is drawn belongs to it (2026-12-24).
+    if (photo) { g.save(); g.globalAlpha = 0.3; g.drawImage(photo, 0, 0, w, h); g.restore(); }
     // A slow drift of paper lines, so it is never a still.
     g.strokeStyle = 'rgba(22,19,15,0.055)'; g.lineWidth = 2;
     for (let y = -80 + ((t * 10) % 64); y < h; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
@@ -110,7 +112,7 @@
         text(g, it.label, 80, y + 44, { size: 48, weight: 800, colour: INK, most: room });
         const bh = Math.min(150, step - 110); g.fillStyle = DEEP; g.beginPath(); g.roundRect(80, y + 70, room, bh, 14); g.fill();
         const bw = Math.max(40, room * (it.n / most) * k); g.fillStyle = last ? RUST : INK; g.beginPath(); g.roundRect(80, y + 70, bw, bh, 14); g.fill();
-        const v = `${it.n}${s.unit ? ' ' + s.unit : ''}`;
+        const v = `${it.n >= 1000 ? it.n.toLocaleString('en-US') : it.n}${s.unit ? ' ' + s.unit : ''}`;   // "400,000", not "400000"
         g.font = `800 ${Math.round(bh * 0.5)}px ${SANS}`; // A short bar has no room for its figure: beside it, not cut off by it (mistletoe's "3", 2026-12-23).
         const fits = bw > g.measureText(v).width + 56; g.fillStyle = fits ? SAND : INK; g.textAlign = fits ? 'right' : 'left'; g.fillText(v, 80 + bw + (fits ? -28 : 22), y + 70 + bh * 0.68); g.textAlign = 'left';
       });
@@ -154,7 +156,7 @@
       });
     },
   };
-  window.drawScene = (g, w, h, s, t, kit = {}) => { g.save(); ground(g, w, h, t);
+  window.drawScene = (g, w, h, s, t, kit = {}) => { g.save(); ground(g, w, h, t, kit.photo);
     // It moves closer while it is read, as a photograph does: a drawing stood still.
     const z = 1 + CLOSER * clamp(t / 5); g.translate(w / 2, h / 2); g.scale(z, z); g.translate(-w / 2, -h / 2);
     if (s.title) { text(g, s.title, w / 2, 76, { size: 46, weight: 800, align: 'center', most: w - 100 }); g.translate(0, 90); h -= 90; } DRAW[s.kind]?.(g, w, h, s, t, kit); g.restore(); };

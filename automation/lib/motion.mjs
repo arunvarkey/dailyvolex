@@ -292,7 +292,20 @@ export const LEAD = 0.25, GAP = 0.35, TAIL = 0.6, END_SECONDS = 2.4, VOICE_AT = 
 export const OPENER = 'Breaking news.';
 export const SIGN_OFF = 'Follow us for more.';   // shorter since 2026-12-22: three seconds of goodbye is three seconds people leave in; and with no name in it a model says oddly — the name is on the screen
 export const HOOK_AT = 0.35, HOOK_REST = 0.2, HOOK_PAUSE = 0.55, HOOK_LIFT = 0.35;             // a Reel with a hook speaks at once — after the opening hit, not under it
-export const FORM = 14;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. 14: figures true from the first, drawings on the words, the line that fills, a last page that says what happened. Another form is made again
+/* The picture a Reel opens on: the owner's own film, however dark the night; then the one asked for by whoever looked at
+   them (scenes.mjs --open); then the first light enough to see behind the words, and never a file picture. The page chose
+   it by itself, and the cuts were laid as though it were the first: Rajasthan's and El Niño's opened on a picture and
+   went straight to it again (2026-12-24). `light` is a picture's brightness, 0 to 255. Pure. */
+export const LIGHT_ENOUGH = 62;
+export function openingOf(pics, asked = null) {
+  const list = pics || [], light = list.map(p => (p?.file ? -1 : p?.light ?? 0));
+  if (list[0]?.own) return 0;
+  const by = asked ? list.findIndex(p => String(p?.url || '').includes(asked)) : -1;
+  if (by >= 0) return by;
+  const ok = light.findIndex(x => x >= LIGHT_ENOUGH);
+  return ok >= 0 ? ok : Math.max(0, light.indexOf(Math.max(...light, -1)));
+}
+export const FORM = 15;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. 14: figures true from the first, drawings on the words, the line that fills, a last page that says what happened; 15: no picture again before all are seen, an opening that comes closer with each word, drawings on the story's photograph, the words to come lighter, times said. Another form is made again
 /* No line in a rush: a voice left to itself said one line of a Reel at 150 words a minute and the next at 210, and
    the last, where the story lands, at 200. How much a line is slowed, 1 for as it is. Counted as it is said:
    "1963" is two words. Pure. */

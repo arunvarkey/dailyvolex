@@ -359,7 +359,7 @@ function drawNumber(t) {
 }
 
 /* Captions: a piece at a time, each word lighting up as it comes. */
-const CAP = 98;
+const CAP = 98, AHEAD = 0.62;             // how light the words not yet said are: for reading on with the sound off (it was 0.4)
 /* A caption with a number in it: the number half as big again as the words
    round it, for the ones who read and do not listen — "Another 122 Indians"
    was three words the same size (2026-12-22). Two lines at most. */
@@ -388,7 +388,7 @@ function drawFigureCaption(c, t, pop) {
     for (const it of l) {
       ctx.font = font(it.s);
       ctx.fillStyle = isFigure(it.w) || (c.key || []).includes(it.i) ? (dark ? LIT : RUST) : dark ? '#FFFFFF' : INK;
-      ctx.globalAlpha = t >= c.at + it.i * c.step ? 1 : 0.4;
+      ctx.globalAlpha = t >= c.at + it.i * c.step ? 1 : AHEAD;
       ctx.fillText(it.w, x, base); x += it.wide + p.gap;
     }
     y += tall[k];
@@ -432,7 +432,7 @@ function drawCaption(t) {
       const lit = t >= c.at + wi * c.step;           // has this word come yet?
       const key = (c.key || []).includes(wi);
       ctx.fillStyle = key ? (dark ? LIT : RUST) : dark ? '#FFFFFF' : INK;
-      ctx.globalAlpha = lit ? 1 : 0.4;
+      ctx.globalAlpha = lit ? 1 : AHEAD;
       ctx.fillText(w, x, by + 23 + size * 0.9 + li * lh);
       x += ctx.measureText(w + ' ').width; wi++;
     });
@@ -535,7 +535,8 @@ function drawHook(t) {
   /* The picture is the whole screen: its lower part carries on under the
      words, soft, in its own colours. That was black, and with the words above
      Instagram's own caption, a quarter of the first thing seen was nothing. */
-  const z = 1.2 - 0.14 * easeOut(t / Math.max(1.5, h.until)), fx = hold(OPEN, f.img, W, PH, z, 0.5), fy = S.focusY ?? 0.42;
+  // It comes a step closer with every word (2026-12-24): it drew slowly back, whatever was said.
+  const z = 1.04 + 0.018 * h.words.slice(0, 11).reduce((a, x) => a + easeOut((t - x.at) / 0.3), 0), fx = hold(OPEN, f.img, W, PH, z, 0.5), fy = S.focusY ?? 0.42;
   ctx.save(); ctx.filter = 'blur(38px) saturate(1.25) brightness(0.9)';
   cover(f.img, -90, PH - 560, W + 180, H - PH + 650, 1.05, fx, 1); ctx.restore();
   if (!SOFT_EDGE) { SOFT_EDGE = document.createElement('canvas'); SOFT_EDGE.width = W; SOFT_EDGE.height = PH; }
@@ -582,7 +583,8 @@ function drawHook(t) {
 }
 let HOOKED = null, LAST = null, OPEN = 0, SOFT_EDGE = null;
 const LIFT = 0.35;                      // the hook lifting away: lib/motion.mjs, HOOK_LIFT
-/* The picture the Reel opens on: the first that is light enough to see behind
+/* The picture the Reel opens on is chosen where its cuts are laid (lib/motion.mjs, openingOf) and given as S.open; this
+   is for a page drawn without one. The first that is light enough to see behind
    the words — the mine families' opened on a crowd at night, nearly black, with
    two bright pictures waiting (2026-12-22). A file picture never opens it. */
 function openingPicture() {
@@ -627,6 +629,12 @@ window.dvLoad = async (spec) => {
   const faces = ['700 40px Newsreader', '500 40px Newsreader', '700 40px Inter', '800 40px Inter', '600 40px "JetBrains Mono"'];
   await Promise.all(faces.map(f => document.fonts.load(f))); await document.fonts.ready;
   OPEN = openingPicture();
+  /* The story's own photograph, soft, for its drawings to stand on (automation/scene-draw.js): they stood on blank paper. */
+  if ((spec.scenes || []).some(Boolean) && IMGS[OPEN] && !(spec.scenes || [])[OPEN]) {
+    const c = document.createElement('canvas'), g = c.getContext('2d'), i = IMGS[OPEN]; c.width = L.card ? L.card.w : W; c.height = PHOTO_H;
+    const r = Math.max(c.width / i.width, c.height / i.height) * 1.12; g.filter = 'blur(14px) saturate(1.2)';
+    g.drawImage(i, (c.width - i.width * r) / 2, (c.height - i.height * r) * 0.42, i.width * r, i.height * r); KIT.photo = c;
+  } else KIT.photo = null;
   /* What was said by hand comes first, for a file picture too; and a wide file picture is held on its person as any other
      is: only the narrow ones are shown whole, and need no holding. A stranger stood at a dead man's shoulder for four
      seconds, twice, because a FILE picture was not held at all (Mahmood Habibi, 2026-12-23). */

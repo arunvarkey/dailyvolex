@@ -3608,6 +3608,14 @@ is built, tested when it is, and written up here when it lands.
      already, all of them or none. A figure two reports give differently is left out of the telling (three coffins in
      one, two in another: “great stone coffins”), and so is what is only known and not in a report.
 
+141. **What opens a Reel is chosen where its cuts are laid** (form 15, 2026-12-24). The page chose the first picture that
+     was light enough; the cuts were laid as though it were the first of the list. So the picture under the hook came
+     straight back after it. `openingOf` (lib/motion.mjs) chooses once and the page is told. With it: the opening comes
+     a step closer with every word, drawings stand on the story's own photograph, the words to come are light enough to
+     read ahead, and “5:16” is said “five sixteen”. The lowest fifth is still left clear: Instagram's own words lie there.
+142. **A red mark on the automatic tests is read the same hour.** They had failed since 23:47 the night before, over a
+     button the app's test did not know (`/auto off`, there only while auto-post is on), and nobody looked.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

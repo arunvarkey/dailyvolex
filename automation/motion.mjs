@@ -46,7 +46,7 @@ import { tmpdir } from 'node:os';
 import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
-import { candidates, stale, bareOf, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
+import { candidates, stale, bareOf, openingOf, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
   distinctPictures, samePhoto, passedOver, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, splitOf, isSplit } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
@@ -301,6 +301,11 @@ function hashOf(file, middle = false) {
   const vf = `${middle ? "crop='min(iw,ih)':'min(iw,ih)'," : ''}scale=9:8,format=gray`;
   const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', vf, '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 20 });
   return r.status === 0 && r.stdout.length >= 72 ? dhash(r.stdout) : null;
+}
+/* How light it is, 0 to 255: a crowd at night, nearly black, does not open a Reel (lib/motion.mjs, openingOf). */
+function lightOf(file) {
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', 'scale=32:20,format=gray', '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 20 });
+  return r.status === 0 && r.stdout.length ? r.stdout.reduce((a, b) => a + b, 0) / r.stdout.length : 0;
 }
 /* Whether a picture is two set side by side, or one over the other (lib/motion.mjs, splitOf, stackOf). */
 const SEAM_W = 160, SEAM_H = 120;
@@ -856,12 +861,12 @@ async function makeAll(jobs, outDir) {
         const said = r.kept ? { open: r.kept.open, close: r.kept.close, parts: r.kept.parts }
           : { open: r.open ? secs[r.open] || 0 : 0, close: secs[close] || 0, parts: r.told.map((text, i) => ({ seconds: secs[r.parts[i]] || 0,
             ...(heard?.[r.parts[i]] ? { times: alignWords(pieces(text).flat(), heard[r.parts[i]], secs[r.parts[i]]).times } : {}) })) };
-        const people = titlesFor(r.told, { desk: r.section?.id });
+        const people = titlesFor(r.told, { desk: r.section?.id }), opening = openingOf(r.pics.map(p => ({ own: p.own, file: p.file, url: p.url, light: lightOf(p.path) })), r.story.openWith);
         const tl = voicedTimeline(r.view, { open: said.open, close: said.close,
           ...(TOLD ? { rests: arcOf(r.told).map(a => a.rest) } : {}),
           pictures: [...r.pics.map((p, i) => { const face = i && !p.who && !p.file && !p.own ? faceIn(p.url, people) : null, cue = (r.story.pictureAt || []).find(x => String(p.url).includes(x.match));
             return { name: p.who?.name || (p.file ? p.name : face), once: cue ? !cue.again : !!(p.who || p.own || p.person || face), ...(cue ? { cue: { say: cue.say, word: cue.word } } : {}),
-              ...(p.who ? { whole: true } : {}), ...(r.story.openWith && String(p.url || '').includes(r.story.openWith) ? { open: true } : {}) }; }), ...(r.story.scenes || []).map(scene => ({ scene }))],
+              ...(p.who ? { whole: true } : {}), ...(i === opening ? { open: true } : {}) }; }), ...(r.story.scenes || []).map(scene => ({ scene }))],
           parts: r.told.map((text, i) => ({ text, ...said.parts[i] })) });
         const mood = moodOf(r.story, r.section.id);
         const variant = variantFor(mood, { breaking: r.edition.kind === 'breaking' });
@@ -871,7 +876,7 @@ async function makeAll(jobs, outDir) {
         const desk = r.edition.kind === 'breaking' ? 'BREAKING NEWS' : r.story.category || r.section.label;
         look = nextLook(look);
         const ours = r.story.scenes || [];
-        const s = specOf(r.view, { desk, open: r.story.openWith ? r.pics.findIndex(p => String(p.url || '').includes(r.story.openWith)) : null, photo: web[0], photos: [...web, ...ours.map(() => null)], scenes: [...web.map(() => null), ...ours.map((sc, i) => beating(tl, sc, r.pics.length + i))], files: r.pics.map(p => !!p.file),
+        const s = specOf(r.view, { desk, open: opening, photo: web[0], photos: [...web, ...ours.map(() => null)], scenes: [...web.map(() => null), ...ours.map((sc, i) => beating(tl, sc, r.pics.length + i))], files: r.pics.map(p => !!p.file),
           straps: r.pics.map(p => p.who || (p.file && (p.role || p.person) ? { name: p.name, role: p.role || '' } : null)), timeline: tl, look,
           holds: r.pics.map(p => (r.story.pictureHold || []).find(x => String(p.url || '').includes(x.match))?.at ?? null),
           clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by, fps: p.fps || 30, own: !!p.own } : null)),

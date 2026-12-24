@@ -34,6 +34,13 @@ export const BETTER = {
       'A drawing moves closer while you read it, where it stood still',
       'The last page has a bigger picture, and what happened or a question under it',
     ] },
+    15: { on: '2026-12-24', what: [
+      'Every picture is seen once before any of them comes back',
+      'The opening picture comes a step closer with every word',
+      'Drawings stand on the story\'s own photograph, where they stood on blank paper',
+      'The words still to come are lighter, so you can read on with the sound off',
+      'A time of day is said as people say it: five sixteen',
+    ] },
   },
   five: {
     4: { on: '2026-12-22', what: [
@@ -120,6 +127,12 @@ export const POINTS = [
   { key: 'line', say: 'A line that shows how little is left', step: 1, best: { news: 1 } },
   { key: 'closer', say: 'Drawings that move', step: 1, best: { news: 1 } },
   { key: 'last', say: 'A last page that says what happened', step: 1, best: { news: 1 } },
+  // And five the day after (form 15).
+  { key: 'once', say: 'Every picture seen before one comes back', step: 1, best: { news: 1 } },
+  { key: 'nearer', say: 'An opening that comes closer with each word', step: 1, best: { news: 1 } },
+  { key: 'ground', say: 'Drawings on the story\'s own photograph', step: 1, best: { news: 1 } },
+  { key: 'ahead', say: 'Words you can read ahead of the voice', step: 1, best: { news: 1 } },
+  { key: 'clock', say: 'Times said as people say them', step: 1, best: { news: 1 } },
 ];
 /* What a script is like to listen to, from its words alone: how long its
    sentences run, how many of its words are long ones, how much of the opening
@@ -146,7 +159,8 @@ export const NEWSREADER = 171;          // words a minute with its rests; 148 un
 const count = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 const SIZES = { news: f => ({ ...(f >= 12 ? { size: 850, type: 98 } : { size: 620, type: 78 }),
   ...(f >= 13 ? { open: 1920, figure: 147, person: 1, blank: 0 } : { open: 1180, figure: f >= 12 ? 98 : 78, person: 0, blank: 0.35 }),
-  ...Object.fromEntries(['exact', 'cued', 'line', 'closer', 'last'].map(k => [k, f >= 14 ? 1 : 0])) }), five: f => (f >= 5 ? { size: 590, type: 88 } : { size: 500, type: 64 }) };
+  ...Object.fromEntries(['exact', 'cued', 'line', 'closer', 'last'].map(k => [k, f >= 14 ? 1 : 0])),
+  ...Object.fromEntries(['once', 'nearer', 'ground', 'ahead', 'clock'].map(k => [k, f >= 15 ? 1 : 0])) }), five: f => (f >= 5 ? { size: 590, type: 88 } : { size: 500, type: 64 }) };
 
 /* What only the making knows, kept with the Reel (motion.measured). `asks`:
    2 a question written for it, or none allowed (people were hurt); 1 the general one. */

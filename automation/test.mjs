@@ -10693,7 +10693,7 @@ ok('and the word above the headline follows the desk',
     })());
     /* And then: "every reel should be better than the old reel in 5 points until you run out of points". */
     ok('a Reel is offered only if it is better than the last one posted in five points, or has none left to better', (() => {
-      const reel = (o, m) => ({ seconds: 29, coverKey: '1|Six words on the cover here', ...o, motion: { form: 14, whole: true, hook: 'He needed only 32 balls.', heard: 0.96, pictures: [{}, {}, {}, {}],
+      const reel = (o, m) => ({ seconds: 29, coverKey: '1|Six words on the cover here', ...o, motion: { form: MO.FORM, whole: true, hook: 'He needed only 32 balls.', heard: 0.96, pictures: [{}, {}, {}, {}],
         measured: { shot: 2.9, wpm: 165, sharp: 1200, asks: 2 }, ...m } });
       const old = { seconds: 40, coverKey: '1|A cover of nine words is more than wanted', motion: { form: 11, heard: 0.9, pictures: [{}] } };
       const first = BET.against(reel(), old), top = BET.against(reel(), reel()), poor = BET.against(reel({}, { pictures: [{}], measured: { shot: 6, wpm: 165, sharp: 500, asks: 2 } }), reel());
@@ -10885,6 +10885,7 @@ ok('and the word above the headline follows the desk',
       && !/function fmt\(|counting\(/.test(m + d) && !/Math\.round\(it\.n \* k\)/.test(d) && /big\(String\(n\.n\)/.test(m);
   })());
   /* 2026-12-23, form 14: "2004" stood on the screen while the voice was in 1992, and the last page was mostly empty. */
+  const MO15 = await import('./lib/motion.mjs');
   ok('each thing in a drawing comes in as the voice says it; one not said comes in its turn, the first at once, and the last with time to read it', (() => {
     const cap = (at, ...words) => ({ at, words, step: 0.3 });
     const tl = { endAt: 20, captions: [cap(1, 'He', 'was', 'born'), cap(2, 'in', '1930,'), cap(4, 'became', 'mayor', 'in'), cap(5, '1986'), cap(8, 'and', 'won', 'again')] };
@@ -10896,6 +10897,17 @@ ok('and the word above the headline follows the desk',
   ok('the line by the picture fills as the story is told, a drawing moves, and the last page says what happened where nothing may be asked', (() => {
     const m = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), d = readFileSync(join(TEST_ROOT, 'automation/scene-draw.js'), 'utf8');
     return /W \* told\(t\)/.test(m) && /CLOSER \* clamp\(t \/ 5\)/.test(d) && /LAST = fit\(S\.ask \|\| S\.headline/.test(m) && /drawLast\(e, out\)/.test(m) && !/ASKED/.test(m);
+  })());
+  /* 2026-12-24, form 15: the first picture was chosen by the page, by its light, and the cuts were laid for another. */
+  ok('the picture a Reel opens on is chosen once, light enough to see, never a file one unless it was asked for, and is not shown again before the rest', (() => {
+    const p = (url, light, x = {}) => ({ url, light, ...x }), O = MO15.openingOf;
+    const pics = [p('night', 20), p('file', 200, { file: true }), p('day', 120), p('noon', 180)], at = O(pics);
+    const parts = Array.from({ length: 6 }, (_, i) => ({ text: `This is sentence number ${'abcdef'[i]} of the story as it is told to you here.`, seconds: 5 }));
+    const cuts = MO15.voicedTimeline({ hook: 'Who did it?', told: parts.map(x => x.text), ours: 'x', headline: 'x' }, { parts: [{ text: 'Who did it?', seconds: 2 }, ...parts], close: 1.2, pictures: pics.map((_, i) => (i === at ? { open: true } : {})) }).cuts.map(c => c.pic);
+    const page = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), draw = readFileSync(join(TEST_ROOT, 'automation/scene-draw.js'), 'utf8'), maker = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8');
+    return at === 2 && O(pics, 'file') === 1 && O([p('a', 10, { own: true }), p('b', 200)]) === 0 && O([p('a', 10), p('b', 40)]) === 1 && O([]) === 0 && O([p('f', 90, { file: true })]) === 0
+      && cuts[0] === 2 && new Set(cuts.slice(0, 4)).size === 4 && /i === opening \? \{ open: true \}/.test(maker) && /open: opening, photo/.test(maker)
+      && /AHEAD = 0\.6/.test(page) && /KIT\.photo = c/.test(page) && /ground\(g, w, h, t, kit\.photo\)/.test(draw) && /toLocaleString\('en-US'\)/.test(draw);
   })());
   ok('a Reel looked at and passed is not made again for a new form alone', (() => {
     const st = { headline: 'A', display: 'A', ours: 'L.', hook: 'H?', told: ['One.', 'Two.'], photo: { url: 'u' } }, p = { id: 'india-1-moving', of: 'india-1', kind: 'video', story: 'A' };
