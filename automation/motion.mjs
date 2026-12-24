@@ -268,8 +268,10 @@ const FIVE_PER_RUN = 3;
 /* The run's Reels are shared between builders working at once: one had made
    them all, one after another, and six took 77 minutes (2026-12-22). A share
    is every nth of the plan, so each has a breaking or lead story first. */
-export const BUILDERS = 4;
-export const buildersFor = n => Math.min(BUILDERS, Math.max(1, Math.ceil(n / 2)));
+// One for each Reel, up to eight: two on one builder took 33 minutes on 2026-12-23, one alone 14, with three hours to a
+// deadline. GitHub lends twenty at a time, and two and a half minutes of each go on fetching the voice.
+export const BUILDERS = 8;
+export const buildersFor = n => Math.min(BUILDERS, Math.max(1, n));
 export const shareOf = (make, k, n) => make.filter((_, i) => i % n === k);
 
 /* ---- the pictures ---- */

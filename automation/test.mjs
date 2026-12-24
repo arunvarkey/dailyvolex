@@ -10358,7 +10358,7 @@ ok('and the word above the headline follows the desk',
   })());
   ok('a run is shared between builders working at once, each Reel made by one of them, and a lone Reel by a lone builder', (() => {
     const all = [...'abcdefghi'], parts = Array.from({ length: MB.buildersFor(9) }, (_, k) => MB.shareOf(all, k, MB.buildersFor(9)));
-    return parts.length === 4 && parts.flat().sort().join('') === 'abcdefghi' && parts.every(p => p.length <= 3) && MB.buildersFor(1) === 1 && MB.buildersFor(0) === 1;
+    return parts.length === 8 && parts.flat().sort().join('') === 'abcdefghi' && parts.every(p => p.length <= 2) && MB.buildersFor(1) === 1 && MB.buildersFor(0) === 1 && MB.buildersFor(5) === 5;
   })());
   ok('a moving Reel whose story was taken off is taken off; one whose story lost its picture keeps its Reel unless the Reel holds that picture — then it is taken off and made again from others; one whose line changed is made again; one gone out is left',
     MO.stale(one({ ...story, display: 'A', withdrawn: 'x' }))[0]?.off === true

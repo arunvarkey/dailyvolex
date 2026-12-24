@@ -82,8 +82,8 @@ jobs:
           echo "could not push" >&2
           exit 1
 
-  # Up to four builders at once (automation/motion.mjs, BUILDERS): one alone took
-  # 77 minutes over six Reels (2026-12-22). Each makes its share of the one plan
+  # A builder for each Reel, up to eight at once (automation/motion.mjs, BUILDERS): one
+  # alone took 77 minutes over six Reels (2026-12-22), two on one builder 33 (2026-12-23). Each makes its share of the one plan
   # and puts it in as soon as it is made.
   motion:
     needs: plan
