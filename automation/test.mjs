@@ -12031,5 +12031,12 @@ ok('and the word above the headline follows the desk',
     && !MO.underTheBlamed(null).length && !MO.underTheBlamed({ told: ['Nine overs, no runs.'], parts: [{ seconds: 3, times: [0, 1, 2, 2.5] }] }, [[0, 0]], 2).length && /underTheBlamed\(await/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')), JSON.stringify(got));
 }
 
+/* "By Gao Yuan Singapore is bringing criminal charges…" was a line on a card (2026-12-24). */
+{
+  const { withoutDateline: w } = await import('./lib/detail.mjs');
+  ok('the name of whoever wrote it is not part of a line', w('By Gao Yuan Singapore is bringing criminal charges against Megaspeed.') === 'Singapore is bringing criminal charges against Megaspeed.'
+    && ['By Monday Singapore was under water.', 'By New Year Singapore will have charged two people.', 'By Christmas Eve Singapore had charged them.', 'By order of the court Singapore is to pay.', 'By Gao Yuan and others.'].every(x => w(x) === x));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

@@ -56,7 +56,10 @@ export function withoutDateline(text) {
   // And the date by itself, where the place has been taken off already or
   // was never there: "Dec 5 - ", "Dec 5 (Reuters) - ".
   const dated = new RegExp(`^(?:[A-Z][a-z]{2,8}\\.?\\s+\\d{1,2}|\\d{1,2}\\s+[A-Z][a-z]{2,8}\\.?)(?:,?\\s+\\d{4})?${agency}?\\s+[-–—]\\s+(?=["“'‘(]?[A-Z0-9])`);
-  return t.replace(dashed, '').replace(coloned, '').replace(dated, '');
+  // And who wrote it, run into the sentence: "By Gao Yuan Singapore is bringing criminal charges…" was a line on a card
+  // (2026-12-24). Two names, then a subject of its own and its verb; "By Monday…", "By New Year…" are when, not who.
+  const by = /^By (?!(?:New|Christmas|Easter|Good|Boxing|Independence|Republic|Eid|Early|Late|Mid|Next|Last|January|February|March|April|May|June|July|August|September|October|November|December|(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day)\b)[A-Z][\p{L}'’.-]+ [A-Z][\p{L}'’.-]+ (?=(?:[A-Z][\p{L}'’.-]+ ){1,4}(?:is|are|was|were|has|have|had|will|would|said|says)\b)/u;
+  return t.replace(dashed, '').replace(coloned, '').replace(dated, '').replace(by, '');
 }
 
 /* Every whole sentence of a summary, each one fit to stand by itself: long
