@@ -142,7 +142,7 @@ export const isPng = u => /\.png(?:$|[?&#])/i.test(String(u || ''));
 export const pngsLast = groups => [...groups.filter(g => !isPng(g.tries?.at(-1))), ...groups.filter(g => isPng(g.tries?.at(-1)))];
 // Several pictures made into one is no photograph of anything: "…/MixCollage-21-Dec-2026-…" in the Gurugram fire's Reel.
 // (Not "mosaic": one was the news itself, found at Alexander's school, 24 December.)
-const MADE_UP = /collage|fotojet|montage|composite|split-?screen|side-?by-?side/i;   // fotojet: a maker of collages, two moments of Lakshadweep's protest in one (24 December)
+const MADE_UP = /collage|fotojet|\/interactive[-_]|montage|composite|split-?screen|side-?by-?side/i;   // fotojet: a maker of collages, two moments of Lakshadweep's protest in one (24 December)
 /* What a newsroom shows where it has no picture: its own name. "abc_news_default_2000x2000_…" opened the Reel of a novelist in
    Mexico, came back twice and ended it (24 December, seen before it was sent). */
 /* …and a card its page is shared with, or a graphic made for the day's weather, by the folder it is kept in. */
