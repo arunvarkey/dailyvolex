@@ -336,7 +336,7 @@ export const madeUp = url => {
   let plain = String(url); try { plain = decodeURIComponent(plain); } catch {}
   return [url, plain, ...inside].some(x => MADE_UP.test(x));
 };
-const MARKED = /watermark|l_text:|overlay-|\/og-cache\/|etvbharat\/prod-images\/[^?]*thumbnail|untitled[-_]design|\/\/(?:[^/]*\.)?(?:imagecodex|startupfortune)\.com\//i;
+const MARKED = /watermark|l_text:|overlay-|\/og-cache\/|etvbharat\/prod-images\/[^?]*thumbnail|untitled[-_]design|\/\/(?:[^/]*\.)?(?:imagecodex|startupfortune)\.com\/|\/\/img\.khan\.co\.kr\//i;
 
 /* Up to four different photographs of the story: its own first, then each
    newsroom's — the picture its feed named, and every one its article
