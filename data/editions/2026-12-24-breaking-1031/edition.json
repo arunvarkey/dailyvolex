@@ -1,0 +1,448 @@
+{
+  "id": "2026-12-24-breaking-1031",
+  "kind": "breaking",
+  "builtAt": "2026-12-24T10:31:59.257Z",
+  "pool": 1979,
+  "feedErrors": [
+    "dawn: HTTP 429"
+  ],
+  "refusals": {
+    "read": 1979,
+    "published": 1,
+    "refused": 1751,
+    "consideredNotChosen": 227,
+    "byRule": {
+      "older than the window": {
+        "count": 1651,
+        "samples": [
+          {
+            "title": "US and China agree to extend trade truce by six months",
+            "source": "BBC News"
+          },
+          {
+            "title": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
+            "source": "BBC News"
+          },
+          {
+            "title": "Severe weather sweeps across US on busiest travel day before Christmas",
+            "source": "BBC News"
+          },
+          {
+            "title": "'Mass urinal': The backpacker Christmas parties leaving Sydney beaches with a trashy hangover",
+            "source": "BBC News"
+          },
+          {
+            "title": "South Korea's 'divorce of the century' closes as court confirms $700m settlement",
+            "source": "BBC News"
+          },
+          {
+            "title": "Hezbollah supporters disrupt Beirut airport access as protests intensify",
+            "source": "BBC News"
+          },
+          {
+            "title": "Peru landslide death toll jumps as rescue efforts continue",
+            "source": "BBC News"
+          },
+          {
+            "title": "Hollywood remembers 'extraordinary' Clint Eastwood after death aged 96",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 67,
+        "samples": [
+          {
+            "title": "Two-day Christmas ceasefire between Ukraine and Russia in force after heavy bombardment",
+            "source": "BBC News"
+          },
+          {
+            "title": "Labour MP hopes ‘justice will descend’ on thieves who stole his military service medals",
+            "source": "The Guardian"
+          },
+          {
+            "title": "‘Collective independence’: how one UK department store has bucked the trend to thrive",
+            "source": "The Guardian"
+          },
+          {
+            "title": "'Will you marry me?' AI agents' proposal, wedding, kisses, jealousy in OpenAI's experiment that went off track",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "2026 from inside the newsroom with editor-in-chief Katharine Viner",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Bethlehem: Christians fear for their future amid regional tensions",
+            "source": "France 24"
+          },
+          {
+            "title": "Christmas charity street fair blends fundraising with community placemaking",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "‘Uriyadi’ Vijay Kumar on choosing angry young man stories: ‘I am biologically wired this way’",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "not news": {
+        "count": 17,
+        "samples": [
+          {
+            "title": "Ukraine-Russia Christmas ceasefire takes effect as Kyiv calls for extended truce – Europe live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "It should be easier for women to have more babies, says minister – UK politics live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "World News in Brief: Deadly attacks in Ukraine, civilians killed in Afghanistan airstrike, Haiti appeal, record West Bank settler attacks",
+            "source": "The European Sting"
+          },
+          {
+            "title": "Critical News & Insights on European Politics, Economy, Foreign Affairs, Business & Technology - europeansting.com World News in Brief: Deadly attacks in Ukraine",
+            "source": "The European Sting"
+          },
+          {
+            "title": "Winter Session of Parliament Day 4 LIVE updates: Lok Sabha passes three GST (Amendment) Bills",
+            "source": "The Hindu"
+          },
+          {
+            "title": "‘Thagappan’ movie review: Jiiva takes the sentimental route in this old-school family drama",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Kerala Lottery Result Today Live: Karunya Plus KN-655 Winning Numbers (24/12/2026) – Full List",
+            "source": "News18"
+          },
+          {
+            "title": "Settlement offer on lawyer’s letterhead can amount to acknowledgement of debt under IBC: NCLAT",
+            "source": "Bar and Bench"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "NBA Scores & Daily News",
+            "source": "AP News"
+          },
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "India’s legal chronicle",
+            "source": "Law.asia"
+          },
+          {
+            "title": "Yuva Shakti in 2026",
+            "source": "Press Information Bureau"
+          },
+          {
+            "title": "Turning technology into impact!",
+            "source": "Business Today"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Opinion: Opinion | How The Ramayana Became Part Of The Muslim World",
+            "source": "NDTV"
+          },
+          {
+            "title": "Analysis: Does helium need a new business model?",
+            "source": "gasworld"
+          },
+          {
+            "title": "Firms that want to do business in India should use paranoia to guide their business practices—here's why",
+            "source": "Livemint"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "International Conference on Innovations in Technology for Humanity (IIHTC 2026) Held at KIIT",
+            "source": "KIIT"
+          },
+          {
+            "title": "ICC U19 WOMEN’S T20 WORLD CUP LAUNCHED IN STYLE",
+            "source": "ICC"
+          },
+          {
+            "title": "ICC Under-19 Women’s T20 World Cup 2027 launched",
+            "source": "ICC"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "NSDC Partners with Blue Ocean Academy to Advance Industry Relevant Skill Development in India",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "NSDC Partners with Blue Ocean Academy to Advance Industry Relevant Skill Development in India",
+            "source": "TheWire.in"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "A California woman closed her photography business at her husband's request; in their divorce his expert",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "PM Modi highlights opportunities from India’s growing integration with global markets",
+            "source": "DD India"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 29,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 3,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 0,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 14,
+    "newslaundry": 2,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 15,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 22,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 25,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Suicide bomber kills 14, wounds 32 at funeral in northwestern Pakistan",
+          "display": "Suicide bomber kills 14, wounds 32 at funeral in northwestern Pakistan",
+          "original": "Suicide bomber kills 14, wounds 32 at funeral in northwestern Pakistan",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "South China Morning Post",
+                "title": "Suicide bomber kills 14, wounds 32 at funeral in northwestern Pakistan",
+                "link": "https://www.scmp.com/news/asia/south-asia/article/3379268/suicide-bomber-kills-14-wounds-32-funeral-northwestern-pakistan",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NDTV",
+                "title": "14 Killed, 34 Injured In Suicide Bomb Blast During Funeral In Pakistan",
+                "link": "https://www.ndtv.com/world-news/10-killed-in-bomb-blast-during-funeral-in-pakistan-qambar-khel-khyber-pakhtunkhwa-12507594#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "Suicide attack kills several at funeral in Pakistan",
+                "link": "https://www.aljazeera.com/video/newsfeed/2026/12/24/suicide-attack-kills-several-at-funeral-in-pakistan?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline says 32 injured; NDTV says 34. Figures like this move — check which is latest."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Al Jazeera · South China Morning Post · NDTV",
+          "sourceNames": [
+            "Al Jazeera",
+            "South China Morning Post",
+            "NDTV"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "Alibaba Group",
+            "Adani Group"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "QA",
+            "HK",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.scmp.com/news/asia/south-asia/article/3379268/suicide-bomber-kills-14-wounds-32-funeral-northwestern-pakistan",
+          "summary": "At least 12 people have been killed in a suicide attack during a funeral ceremony near Peshawar, Pakistan.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "At least 12 people have been killed in a suicide attack during a funeral ceremony near Peshawar, Pakistan.",
+            "The bombing took place in the village of Qambar Khel in Khyber Pakhtunkhwa province, which borders Afghanistan, said Bilal Faizi, a spokesman for Pakistan’s emergency services."
+          ],
+          "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/24/614cad0a-d7a7-40df-bfbb-54278b052f5d_7e40cb54.jpg?itok=9SW37Ohm&v=1798105821",
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/24/suicide-attack-kills-several-at-funeral-in-pakistan?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.scmp.com/news/asia/south-asia/article/3379268/suicide-bomber-kills-14-wounds-32-funeral-northwestern-pakistan",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/24/614cad0a-d7a7-40df-bfbb-54278b052f5d_7e40cb54.jpg?itok=9SW37Ohm&v=1798105821"
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/10-killed-in-bomb-blast-during-funeral-in-pakistan-qambar-khel-khyber-pakhtunkhwa-12507594#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/kyml3bfj8_suicide-bomb-blast-during-funeral-in-pakistan_625x300_24_December_26.jpeg"
+            }
+          ],
+          "published": "2026-12-24T09:50:30.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 16.9,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/news/asia/south-asia/article/3379268/suicide-bomber-kills-14-wounds-32-funeral-northwestern-pakistan",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/24/614cad0a-d7a7-40df-bfbb-54278b052f5d_7e40cb54.jpg?itok=9SW37Ohm&v=1798105821",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Suicide bomber kills 14, wounds 32 at funeral in northwestern Pakistan”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Suicide bomber kills 14, wounds 32 at funeral in northwestern Pakistan",
+          "files": [
+            "data/editions/2026-12-24-breaking-1031/world/1/slide-1.jpg",
+            "data/editions/2026-12-24-breaking-1031/world/1/slide-2.jpg",
+            "data/editions/2026-12-24-breaking-1031/world/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-24-breaking-1031/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-24-breaking-1031/world/1/small.jpg",
+          "drawn": "2026-12-24T10:32:05.105Z",
+          "alts": "data/editions/2026-12-24-breaking-1031/world/1/alt.json",
+          "caption": "data/editions/2026-12-24-breaking-1031/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Suicide bomber kills 14, wounds 32 at funera…\" — The headline says 32 injured; NDTV says 34. Figures like this move — check which is latest.",
+    "Feeds that failed: dawn: HTTP 429",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
