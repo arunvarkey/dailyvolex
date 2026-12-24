@@ -3308,7 +3308,8 @@
             },
             {
               "url": "https://www.millenniumpost.in/h-upload/2026/12/22/1073670-photo-5.jpg",
-              "page": "https://www.millenniumpost.in/big-stories/why-lakshadweep-is-up-in-arms-against-the-centre-over-cargo-curbs-and-food-shortages-687905"
+              "page": "https://www.millenniumpost.in/big-stories/why-lakshadweep-is-up-in-arms-against-the-centre-over-cargo-curbs-and-food-shortages-687905",
+              "file": true
             }
           ],
           "photoPassed": [
@@ -3359,7 +3360,11 @@
           "pictureOld": [
             "1073670-photo-5",
             "nativeplanet"
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-24T10:36:04.206Z",
+            "made": "india-16-moving"
+          }
         }
       ],
       "posts": [
@@ -4767,6 +4772,217 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-16-moving",
+          "of": "india-16",
+          "story": "Court frees Lakshadweep protesters as island shuts down over cargo curbs",
+          "files": [
+            "data/editions/2026-12-24-midday/india/16/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-24-midday/india/16/moving-cover.jpg",
+          "poster": "data/editions/2026-12-24-midday/india/16/moving-cover.jpg",
+          "small": "data/editions/2026-12-24-midday/india/16/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-24-midday/caption-india-16-moving.txt",
+          "alts": "",
+          "coverKey": "1|No food boats for two weeks, islanders say",
+          "drawn": "2026-12-24T10:36:04.206Z",
+          "seconds": 42,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-24T10:36:04.206Z",
+            "script": "People in Lakshadweep say curbs on cargo boats cut off their food; the government says there is no blockade and that food is reaching the islands.",
+            "headline": "Court frees Lakshadweep protesters as island shuts down over cargo curbs",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 16,
+            "asked": "[null,null,null,{\"old\":[\"1073670-photo-5\",\"nativeplanet\"]},{\"where\":\"Lakshadweep · Thursday\"},{\"only\":[\"m.thewire.in\",\"thewire.in\",\"lakshadweep-prohibition\",\"1598113-998\",\"1073670-photo-5\",\"madhyamam.com\",\"matrixnews\",\"maritimegateway\",\"nativeplanet\"]}]",
+            "better": [
+              "No shot waits: none is on for more than three and a half seconds",
+              "Where and when it happened is on the first picture",
+              "“What’s new” and “Why it matters” are marked as they are told",
+              "A dark picture is lifted, so that it can be seen on a phone in daylight",
+              "The last page says how many newsrooms it was checked against"
+            ],
+            "measured": {
+              "shot": 3.44,
+              "wpm": 185,
+              "sharp": 800,
+              "asks": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "On these islands off Kerala, people say the food boats stopped.",
+            "heard": 0.9648962148962149,
+            "look": "paper",
+            "mood": "justice",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                9.7,
+                2
+              ],
+              [
+                12.8,
+                3
+              ],
+              [
+                15.1,
+                0
+              ],
+              [
+                16.9,
+                0
+              ],
+              [
+                18.8,
+                5
+              ],
+              [
+                21.4,
+                1
+              ],
+              [
+                24,
+                6
+              ],
+              [
+                27.5,
+                2
+              ],
+              [
+                29.9,
+                3
+              ],
+              [
+                32.7,
+                7
+              ],
+              [
+                35.5,
+                0
+              ],
+              [
+                37.9,
+                1
+              ]
+            ],
+            "narration": "On these islands off Kerala, people say the food boats stopped. On Thursday the island of Kadmat, in Lakshadweep, called a 12-hour shutdown over the arrest of more than 20 protesters, and a court let them go. Rice, milk and vegetables reach these islands by sea, and on Andrott people say no cargo boat came for two weeks. The same boats carry material to mend their homes, which the administration has restricted since late November. Police had not followed the rules of arrest, the court said, and officials have now allowed ration rice ashore on Kadmat. The government says there is no ban and food is arriving, but boat owners have stopped sailing, and the islanders want the curbs lifted.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Kadmat",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "ld",
+                    "label": "Kadmat, Lakshadweep",
+                    "ll": [
+                      11.22,
+                      72.78
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "two",
+                "kind": "number",
+                "big": "2 weeks",
+                "small": "with no cargo boat, people say",
+                "icon": "ship"
+              },
+              {
+                "say": 3,
+                "word": "November",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "November",
+                    "t": "Curbs on building material begin"
+                  },
+                  {
+                    "y": "18 December",
+                    "t": "22 arrested on Andrott"
+                  },
+                  {
+                    "y": "23 December",
+                    "t": "More than 20 arrested on Kadmat"
+                  },
+                  {
+                    "y": "24 December",
+                    "t": "A court lets them go"
+                  }
+                ]
+              },
+              {
+                "say": 5,
+                "word": "government",
+                "kind": "list",
+                "title": "Two sides",
+                "items": [
+                  {
+                    "label": "The government: there is no ban",
+                    "icon": "landmark"
+                  },
+                  {
+                    "label": "The islanders: lift the curbs",
+                    "icon": "megaphone"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://m.thewire.in/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhld2lyZS1pbi1wcm9kLXNvcnRkL21lZGlhNzlhYTg5MTAtZmY3Mi0xMWYxLTkyMTAtZDk0MjlkZTgxZGY2LmpwZw==",
+                "pageUrl": "https://m.thewire.in/article/rights/khoda-patel-go-back-slogan-echoes-in-lakshadweep-streets-police-arrest-several-islanders",
+                "look": "8719997165ed6c2c",
+                "middle": "07181961e4eced2d"
+              },
+              {
+                "url": "https://img.onmanorama.com/content/dam/mm/en/archive/kerala/top-news/images/2026/12/18/lakshadweep-prohibition.jpg",
+                "pageUrl": "https://www.onmanorama.com/news/kerala/2026/12/18/prohibitory-orders-imposed-on-androth-island-after-protest-turns-violent-amid-lakshadweep-cargo-crisis.html",
+                "look": "303018543c357430",
+                "middle": "70787c67e7f6e370"
+              },
+              {
+                "url": "https://www.mediaoneonline.com/h-upload/2026/12/24/1598113-998.jpg",
+                "pageUrl": "https://www.mediaoneonline.com/kerala/court-grants-bail-to-all-29-arrested-in-kadmat-island-protest-lakshadweep-348701",
+                "look": "e6e6e6d7939b9b93",
+                "middle": "c7e3632b38b93431"
+              },
+              {
+                "url": "https://www.millenniumpost.in/h-upload/2026/12/22/1073670-photo-5.jpg",
+                "pageUrl": "https://www.millenniumpost.in/big-stories/why-lakshadweep-is-up-in-arms-against-the-centre-over-cargo-curbs-and-food-shortages-687905",
+                "look": "0e0c1b7dd1c3eb8f",
+                "middle": "0e0e2cfd3596861b",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -10751,6 +10967,6 @@
     "9 of 25 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-24T09:52:38.723Z",
-  "revisedAt": "2026-12-24T10:29:06.830Z",
+  "revisedAt": "2026-12-24T10:36:04.206Z",
   "checkedAt": "2026-12-24T09:52:38.723Z"
 }
