@@ -12062,6 +12062,11 @@ ok('and the word above the headline follows the desk',
   const { mkdirSync, rmSync, existsSync } = await import('node:fs'), { spawnSync } = await import('node:child_process'); mkdirSync(dir, { recursive: true });
   const has = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=red:s=1200x675', '-frames:v', '1', join(dir, 'a.jpg')]).status === 0, made = has && await wholeSheet([join(dir, 'a.jpg'), join(dir, 'a.jpg')], join(dir, 'sheet.jpg'));
   ok('every photograph of a Reel is kept whole on one sheet, to be looked at along its edges', (!has || (made && existsSync(join(dir, 'sheet.jpg')))) && await wholeSheet([], join(dir, 'none.jpg')) === false && /wholeSheet\(r\.pics\.map/.test(src) && /copyFile\(m\.sheet/.test(src) && /look along the edges/.test(src));
+  // A JPEG, a PNG and a black-and-white one: each of the three has its own place on the sheet, none left black.
+  const lav = (c, f, fmt) => spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'lavfi', '-i', `color=${c}:s=900x600`, '-frames:v', '1', '-pix_fmt', fmt, join(dir, f)]).status === 0;
+  const kinds = has && lav('red', 'k0.jpg', 'yuvj444p') && lav('blue', 'k1.png', 'rgb24') && lav('white', 'k2.jpg', 'gray') && await wholeSheet(['k0.jpg', 'k1.png', 'k2.jpg'].map(f => join(dir, f)), join(dir, 'kinds.jpg'));
+  const px = kinds ? spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-i', join(dir, 'kinds.jpg'), '-vf', 'scale=3:1:flags=area,format=rgb24', '-f', 'rawvideo', '-']).stdout : null;
+  ok('photographs of different kinds each keep their place on the sheet', !has || (px?.length === 9 && px[0] > 150 && px[1] < 90 && px[5] > 150 && px[3] < 90 && px[6] > 180 && px[7] > 180 && px[8] > 180), px && [...px].join(','));
   rmSync(dir, { recursive: true, force: true });
 }
 

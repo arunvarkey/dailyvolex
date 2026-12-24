@@ -867,12 +867,14 @@ export const VOICE_FILE = 'moving-voice.json';
 export const SOUND_FILE = 'moving-sound.m4a';
 /* The Reel's photographs, each of them whole, on one sheet beside the film for whoever looks at it. A film shows the middle of a
    picture: a news channel's own mark stood at the edge of the one Jaiswal's Reel opened on, and it was seen in the ninth
-   making, on the last page (2026-12-24). Numbered as they are in the Reel. False where it could not be drawn. */
+   making, on the last page (2026-12-24). Numbered as they are in the Reel. False where it could not be drawn. Each is put into
+   the same kind of colour first: a page with a PNG or a black-and-white picture among its JPEGs came out with only the last
+   one on it, the sheet being begun again wherever the kind changed (2026-12-24). */
 export const WHOLE_FILE = 'moving-pictures.jpg';
 export async function wholeSheet(paths, into) {
   const dir = join(WORK, `whole-${process.pid}-${Date.now()}`); await mkdir(dir, { recursive: true });
   try {
-    for (const [i, p] of paths.entries()) ffOk(['-i', p, '-vf', `scale=560:372:force_original_aspect_ratio=decrease,pad=568:380:(ow-iw)/2:(oh-ih)/2:color=0xF4F1EA,drawbox=x=0:y=0:w=${24 + 14 * String(i).length}:h=30:color=yellow:t=fill,drawtext=text='${i}':x=10:y=5:fontsize=22:fontcolor=black`, '-frames:v', '1', join(dir, `${String(i).padStart(2, '0')}.jpg`)]);
+    for (const [i, p] of paths.entries()) ffOk(['-i', p, '-vf', `scale=560:372:force_original_aspect_ratio=decrease,pad=568:380:(ow-iw)/2:(oh-ih)/2:color=0xF4F1EA,drawbox=x=0:y=0:w=${24 + 14 * String(i).length}:h=30:color=yellow:t=fill,drawtext=text='${i}':x=10:y=5:fontsize=22:fontcolor=black,setsar=1,format=yuvj420p`, '-frames:v', '1', join(dir, `${String(i).padStart(2, '0')}.jpg`)]);
     if (!paths.length) return false;
     ffOk(['-framerate', '1', '-i', join(dir, '%02d.jpg'), '-vf', `tile=${Math.min(4, paths.length)}x${Math.ceil(paths.length / 4)}`, '-frames:v', '1', '-q:v', '5', into]); return existsSync(into);
   } finally { await rm(dir, { recursive: true, force: true }); }
