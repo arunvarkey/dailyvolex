@@ -624,6 +624,8 @@ async function cmdWithdraw() {
   for (const e of back) await writeFile(join(ROOT, HELD_DIR, `${e.run}.json`), JSON.stringify(e, null, 2) + '\n', 'utf8');
   await writeHeldIndex();
   console.log(`${post} (“${named?.story || '?'}”) is withdrawn from ${id}: ${why}${back.length ? ' — it was lined up, and its place is free again' : ''}`);
+  // Lakshadweep, 2026-12-22: the party's protest was taken back, and nobody asked what it was about (lib/select.mjs, takenAsTalk).
+  if ((await import('./lib/select.mjs')).takenAsTalk(why)) console.log('  talk is taken back: now look up WHAT IT WAS ABOUT. If something is happening to people there, tell that (from-story.mjs)');
 }
 /* The list of what is lined up, written again from the files and the record. */
 async function cmdHeldIndex() {

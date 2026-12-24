@@ -159,6 +159,10 @@ The rules below win over them, and nothing is ever made up.
   protesters", 2026-12-23): what they went through first, what they ask for last. What they
   say happened is still said as theirs, and the police's or the government's answer is given,
   or that none has been reported: true in every word, so nobody can call it false.
+- **When politicians are talking about a place, the news is what is happening to the people there** (the owner
+  had to ask "whats happening in" Lakshadweep, 2026-12-24; the party's protest had been taken off the list two days before
+  and nobody looked behind it). Taking talk off a list is half the job: look up what it was about, the same hour, and tell
+  that, from the people's side, with the other side's answer.
 - An Indian story is looked up in Hindi as well ("check everywhere for more information",
   the same night: the lights and the toilets were in the Hindi reports only).
 - The owner's own film of a news event becomes a Reel: `automation/from-video.mjs`.

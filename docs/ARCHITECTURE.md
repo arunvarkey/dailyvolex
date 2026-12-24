@@ -3668,6 +3668,11 @@ is built, tested when it is, and written up here when it lands.
      2026-12-24). The other newsrooms are found through an aggregator, which refuses once it has been asked enough, and a
      morning of remakes asks a great deal: Hasina's came back better cut and with three photographs of the six it had. The
      finding is done once now; what is looked for again is only what is new.
+153. **Politicians talking about a thing is not the thing told** (`lib/select.mjs`, `takenAsTalk`, `talkMarked`, 2026-12-24).
+     The owner had to ask for Lakshadweep. The list had had it on the 22nd, as Congress MPs protesting in Parliament; it was
+     rightly taken back as party talk, nobody asked what they were protesting about, and for a day and a half that headline
+     stood as told, so the islanders' own story was a repeat of it, for the lists and for the breaking watch both. Now what is
+     taken back as talk stops only its own headline coming back, and `dv.mjs withdraw` says: look up what it was about.
 
 ## What still grows
 

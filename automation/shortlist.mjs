@@ -36,7 +36,7 @@ import { makeHeadline, categoryFor, sourceLine } from './lib/headline.mjs';
 import { readJson, writeJson, loadHistory, recordPosted } from './lib/store.mjs';
 import { create, save, load, idFor, dirFor, slotFor, regularId, due, idsIn, topUp, SLOT_NAMES } from './lib/edition.mjs';
 import { passedOn } from './lib/share.mjs';
-import { documentFrequency, sharesSubject, oneStoryToldTwice, isRepeat, keyWords, promisesAnAnswer, aboutWhatMayHappen, sameWarned } from './lib/select.mjs';
+import { talkMarked, documentFrequency, sharesSubject, oneStoryToldTwice, isRepeat, keyWords, promisesAnAnswer, aboutWhatMayHappen, sameWarned } from './lib/select.mjs';
 import { whoToRead, secondCardFor, nothingUnder } from './lib/secondcard.mjs';
 import { readStories, readingReport, pagesFromFixtures, clipsOfTheOthers } from './lib/reading.mjs';
 import { finder } from './lib/roundabout.mjs';
@@ -186,7 +186,7 @@ export function offeredTitles(stories) {
 export function alreadyTold(title, history, dayTitles = [], now = Date.now()) {
   const recent = (history || []).filter(h => {
     const at = Date.parse(h.posted || h.offeredAt || '');
-    return h.title && (!Number.isFinite(at) || now - at < 24 * 3600000);
+    return h.title && !h.talk && (!Number.isFinite(at) || now - at < 24 * 3600000);   // politicians' talk of it, taken back, is not it (lib/select.mjs, talkMarked)
   }).map(h => h.title);
   const df = documentFrequency([...dayTitles, ...recent, title]);
   /* Looser than the rule that keeps one story per subject in an edition, on
@@ -200,6 +200,14 @@ export function alreadyTold(title, history, dayTitles = [], now = Date.now()) {
   const mine = new Set([...keyWords(title)].filter(w => !/^\d+$/.test(w) && (df.get(w) || 0) <= ceiling));
   return recent.find(t => sharesSubject(title, t, df)
     || [...keyWords(t)].filter(w => mine.has(w)).length >= 3) || null;
+}
+
+/* The lists of the last three days, with what was taken back from them and why. */
+async function lately(now = Date.now()) {
+  const { readdir } = await import('node:fs/promises');
+  const since = new Date(now - 3 * 86400000).toISOString().slice(0, 10);
+  const ids = (await readdir(join(ROOT, 'data', 'editions')).catch(() => [])).filter(d => d.slice(0, 10) >= since);
+  return (await Promise.all(ids.map(id => load(ROOT, id).catch(() => null)))).filter(Boolean);
 }
 
 async function main() {
@@ -334,7 +342,7 @@ async function main() {
      still counts. */
   const offered = finding ? [] : (await loadHistory(OFFERED))
     .filter(o => !o.offeredAt || Date.parse(o.offeredAt) >= cutoff);
-  const history = [...await loadHistory(HISTORY), ...offered,
+  const history = talkMarked([...await loadHistory(HISTORY), ...offered,
     // And everything already in the edition being added to — whatever the
     // record of what was offered says, a story is not put in it twice.
     ...(adding ? adding.sections.flatMap(s => s.stories || [])
@@ -344,7 +352,7 @@ async function main() {
            another headline. Measured on the record: five headlines were
            told already by another story's first line, all five the same
            story. */
-        .flatMap(st => [st.original, st.headline, st.display, st.summary].filter(Boolean).map(title => ({ title }))) : [])];
+        .flatMap(st => [st.original, st.headline, st.display, st.summary].filter(Boolean).map(title => ({ title }))) : [])], FLAG('fixtures') ? [] : await lately());
 
   // Sections are the default shape now: Top stories, then India, World,
   // Business, Technology. Watch mode stays a single story — a breaking alert

@@ -11998,5 +11998,17 @@ ok('and the word above the headline follows the desk',
     && MO.hadPictures({ hadPictures: Array.from({ length: 30 }, (_, i) => ({ url: `https://a.com/${i}.jpg` })) }).length === MO.HAD_MOST, JSON.stringify(had));
 }
 
+/* Lakshadweep's own story was "told already" by a card of MPs protesting about it, taken back as party talk (2026-12-24). */
+{
+  const S = await import('./lib/select.mjs'), SH = readFileSync(join(TEST_ROOT, 'automation/shortlist.mjs'), 'utf8');
+  const talk = "Congress MPs protest against Lakshadweep cargo restrictions, Priyanka says govt 'suppressing people's voices'", its = 'Why Are People Protesting In Lakshadweep? Cargo Restrictions, Food Shortages And Opposition To Centre';
+  const list = why => [{ sections: [{ stories: [{ headline: talk, withdrawn: why }] }] }], rows = [{ title: talk }, { title: 'Two die in a fire in Surat' }];
+  const marked = S.talkMarked(rows, list("party talk: one party's protest"));
+  ok('politicians\' talk of a thing, taken back, does not stop the thing itself being told', S.toldAlready(its, rows) && !S.toldAlready(its, marked) && marked[0].talk && !marked[1].talk
+    && S.toldAlready(talk, marked) && !S.talkMarked(rows, list('the same story as india-3, told already'))[0].talk && !S.talkMarked(rows, list(null))[0].talk
+    && S.takenAsTalk('Party talk') && S.takenAsTalk("a politician's accusation") && !S.takenAsTalk('a duplicate of the party story') && !S.takenAsTalk('stock pictures only')
+    && /talkMarked\(\[/.test(SH) && /!h\.talk/.test(SH));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

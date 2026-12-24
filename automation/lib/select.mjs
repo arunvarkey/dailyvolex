@@ -1342,8 +1342,18 @@ export function isRepeat(title, history, threshold = 0.6) {
 export function toldAlready(title, history) {
   return (history || []).some(h => {
     const sim = similarity(title, h.title);
-    return sim >= 0.6 || (sim >= 0.4 && sharedWords(title, h.title).length >= 3);
+    return sim >= 0.6 || (!h.talk && sim >= 0.4 && sharedWords(title, h.title).length >= 3);
   });
+}
+/* Politicians talking about a thing is not the thing told. On 2026-12-22 Lakshadweep was offered only as "Congress MPs
+   protest against Lakshadweep cargo restrictions" and rightly taken back as party talk; for a day and a half that headline
+   stood in the record as told, and the islanders' own story — no food boats, arrests, an island shut down — was a repeat of
+   it. The owner had to ask (2026-12-24). So what was taken back as talk stops only its own headline coming back. Pure. */
+const TALK = /\b(?:part(?:y|ies)|politic\w*|opposition|ministers?|one side|rally|leaders?)\b/i, TOLD = /\b(?:told|repeat|duplicate|same (?:story|news)|already|twice|older|posted)\b/i;
+export const takenAsTalk = why => typeof why === 'string' && TALK.test(why) && !TOLD.test(why);
+export function talkMarked(history, editions = []) {
+  const talk = new Set(editions.flatMap(e => e?.sections || []).flatMap(s => s.stories || []).filter(x => takenAsTalk(x.withdrawn)).flatMap(x => [x.headline, x.original, x.display, x.summary]).filter(Boolean));
+  return talk.size ? (history || []).map(h => (talk.has(h?.title) ? { ...h, talk: true } : h)) : history || [];
 }
 
 /* Enough alike for the app to tell the owner "You already posted this story": two of the story's own words, not
