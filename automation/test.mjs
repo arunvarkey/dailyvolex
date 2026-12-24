@@ -11861,5 +11861,16 @@ ok('and the word above the headline follows the desk',
     && MO.nothingToSee(pic(x => x < 10), { width: 1200, height: 675, across: W }) === null && MO.nothingToSee(pic((x, y) => x < 40 && y < 90), { width: 1200, height: 675, across: W }) === null);
 }
 
+/* Aditya Mittal, named in the first words after the hook, was seen six seconds later (2026-12-24). */
+{
+  const MO = await import('./lib/motion.mjs');
+  const cap = (at, text) => ({ at, end: at + 0.9, words: text.split(' ') });
+  const tl = { hookEnd: 3, endAt: 20, voice: { partsAt: [0, 3.2, 12] }, captions: [cap(0.1, 'Who owns it?'), cap(3.2, 'Aditya Mittal does,'), cap(4.3, 'the son of'), cap(5.6, 'the steel billionaire'), cap(7, 'after the family'), cap(8.4, 'bought the team.'), cap(10, 'It was close.'), cap(12, 'Now he says'), cap(14, 'it will win,'), cap(16, 'as it did once.')] };
+  const cuts = MO.shotPlan(tl, [{ open: true }, {}, { cue: { say: 1, word: 'Aditya' } }, {}]);
+  ok('a picture tied to the first words after the hook comes in with them', cuts[0].pic === 0 && cuts.find(c => c.at >= 3 - 1e-6)?.pic === 2 && cuts.find(c => c.at >= 3 - 1e-6).at < 3.3, JSON.stringify(cuts));
+  const later = MO.shotPlan(tl, [{ open: true }, {}, { cue: { say: 2, word: 'he' } }, {}]);
+  ok('and one tied to later words waits for them', later.filter(c => c.pic === 2).every(c => c.at >= 11.9) && later.some(c => c.pic === 2), JSON.stringify(later));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

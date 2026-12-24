@@ -460,8 +460,8 @@ export function shotPlan(tl, pictures = 1) {
     return k < 0 ? [...seen].sort((x, y) => lastAt(x) - lastAt(y))[0] : seen.length > 1 ? seen[(k + 1) % seen.length] : now;
   };
   const cuts = [{ at: 0, pic: first, move: 'in' }];
-  const push = at => {
-    const pic = pick(at, cuts[cuts.length - 1].pic), before = cuts.filter(c => c.pic === pic).length;
+  const push = (at, early = 0) => {
+    const pic = pick(at + early, cuts[cuts.length - 1].pic), before = cuts.filter(c => c.pic === pic).length;
     shown.add(pic);
     // One that comes back comes back nearer, on one side and then the other (motion-frame.html, still).
     const moves = n > 1 ? MOVES : ONE_MOVES;
@@ -469,7 +469,9 @@ export function shotPlan(tl, pictures = 1) {
   };
   // The cuts on a name are kept first; an ordinary cut gives way to one that is near.
   const fixed = [...new Set(said.filter(at => at != null && at >= tl.hookEnd + SHOT_LEAST && tl.endAt - at >= SHOT_LEAST))].sort((x, y) => x - y);
-  if (tl.endAt - tl.hookEnd >= SHOT_LEAST) push(tl.hookEnd);
+  // One named in the first words after the hook comes in with them: too near for a cut of its own, it had waited six seconds, for the
+  // next (Aditya Mittal under "Who now owns the team …? Aditya Mittal does", 2026-12-24).
+  if (tl.endAt - tl.hookEnd >= SHOT_LEAST) push(tl.hookEnd, SHOT_LEAST);
   for (const c of tl.captions || []) {
     const last = cuts[cuts.length - 1].at;
     if (tl.endAt - c.at < SHOT_LEAST || c.at - last < SHOT_LEAST - 1e-9) continue;

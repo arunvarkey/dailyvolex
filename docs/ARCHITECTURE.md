@@ -3590,6 +3590,10 @@ is built, tested when it is, and written up here when it lands.
      And an old picture is known when its address has the month in letters ("/2026/apr/", "23_September_26") or an agency's
      stamp in small ones (`fileByAddress`): April's Royals stood in the Reel of their sale. Of 297 pictures kept, it finds four,
      all of them old.
+138. **A picture on the first words comes in with them** (2026-12-24). "Who now owns the team …? Aditya Mittal does": his picture
+     was too near the cut after the hook to have its own, and waited six seconds for the next. That cut takes it now
+     (`shotPlan`). And a headline that reads like a Reel already out says so in red when it is set (`headline.mjs`): the
+     mine's ten arrests, shortened, read as its families' jobs of two days before, and for fifty minutes nobody made it.
 
 ## What still grows
 
