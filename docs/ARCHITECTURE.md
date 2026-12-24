@@ -3705,6 +3705,13 @@ is built, tested when it is, and written up here when it lands.
      settles it (`story.noReel`): the Reel comes off, the words stay, and nothing tries again. An order, a rule or a
      court paper seldom has a photograph of its own: ask what there would be to photograph before telling one.
 
+160. **The evening round-up was seven stories of the dead, and none of what we had posted (2026-12-24).** It looked for the
+     posts of the day by the cards' own number or link; everything goes out as a Reel now, so of fourteen posted it counted
+     none. `wentOut` counts a Reel as its story. Five posted at most (`POSTED_MOST`), then the day's biggest that did not go
+     out, with a place kept for the world; four hard ones at most, two a desk (`HARD_MOST`, `HARD_DESK`). A count that goes on
+     is left out after eight hours (`countOld`) unless it has been looked up: `roundup.mjs --since "…" --line "…" --edition
+     --post --from` says what it is now, for the round-up only, and `--pick` shows what would be in it.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -12006,6 +12006,19 @@ ok('and the word above the headline follows the desk',
     ok('a newsroom that prints its mark over its photographs is used only where the picture has been looked at, and a collage by its maker\'s name not at all', re.test('https://img.onmanorama.com/content/dam/mm/a.jpg') && re.test('https://images.insideflyer.com/img/0c/66/a-1200.webp') && !re.test('https://m.thewire.in/a.jpg') && /g\.had \|\|/.test(mk)
       && (await import('./lib/newspics.mjs')).isStockish('https://cdn.dnaindia.com/sites/default/files/2026/12/22/2763863-fotojet-2026-12-22t151715.210.jpg')
       && (await import('./lib/newspics.mjs')).isStockish('https://www.aljazeera.com/wp-content/uploads/2026/08/Interactive_Nepal_Glacial_collapse_Aug27_2026-01-1787826191.jpg')); }
+  { const RU = await import('./lib/roundup.mjs'), day = '2026-12-24', at = Date.parse('2026-12-24T14:00:00Z');
+    const mk = (headline, desk, score, more = {}) => ({ headline, display: headline, desk, score, ours: 'Our line on it.', published: '2026-12-24T08:00:00Z', ...more });
+    const ed = (stories, id = 'e') => ({ id, sections: [...new Set(stories.map(s => s.desk))].map(d => ({ id: d, stories: stories.filter(s => s.desk === d), posts: stories.filter(s => s.desk === d).map((s, i) => ({ id: `${d}-${i + 1}`, kind: 'carousel', story: s.headline })) })) });
+    const hard = ['Five killed as a bus falls off a bridge in Assam', 'Two die in a fire at a Surat mill', 'Four drown in a lake near Pune', 'Man killed by a falling tree in Kochi'].map((h, i) => mk(h, 'india', 90 - i));
+    const light = ['A rare bird is seen in Goa', 'New library opens in Mysuru', 'Farmers in Punjab grow a blue wheat', 'Chennai gets electric ferries', 'Students in Pune build a small satellite'].map((h, i) => mk(h, 'india', 20 - i));
+    const world = [mk('At least 27 killed as bomber attacks a funeral in Peshawar', 'world', 95), mk('Peru landslide deaths rise to 54, with 60 still missing', 'world', 99, { published: '2026-12-23T19:00:00Z' })];
+    const got = RU.pick({ editions: [ed([...hard, ...light, ...world])], ledgerRows: [], day, at }), names = got.stories.map(s => s.headline);
+    ok('the round-up is not all of the dead, keeps a place for the world, and leaves out a count that has gone old', got.stories.length === 8 && got.stories.filter(RU.isHard).length <= RU.HARD_MOST && names.includes(world[0].headline) && !names.includes(world[1].headline));
+    const said = RU.pick({ editions: [ed([...hard, ...light, world[0], { ...world[1], since: { say: 'Peru landslide: at least 61 dead', line: 'It is the second in a week.' } }])], ledgerRows: [], day, at });
+    ok('…and one looked up again is told at what it is now', said.stories.some(s => s.headline === 'Peru landslide: at least 61 dead' && s.line === 'It is the second in a week.'));
+    const reel = h => ({ kind: 'video', section: 'x', edition: 'another', post: 'india-9-moving', of: 'india-9', title: `${h} (reel)` });
+    const out = RU.pick({ editions: [ed([...hard, ...light, ...world])], ledgerRows: light.map(s => reel(s.headline)), day, at });
+    ok('a Reel that went out is the story gone out: five of those at most, and the day\'s biggest beside them', out.posted === 5 && out.stories.length === 8 && out.stories.some(s => s.headline === hard[0].headline) && out.stories.some(s => s.headline === world[0].headline)); }
   { const st = { headline: 'A', display: 'A', tier: 'lead', photo: {}, ours: 'A.', told: ['B.'], hook: 'C?' }, post = { id: 'india-1', kind: 'carousel', story: 'A' }, reel = { id: 'india-1-moving', kind: 'video', of: 'india-1', motion: { pictures: [] } };
     const of = (story, posts) => ({ id: 'e', sections: [{ id: 'india', stories: [story], posts }] });
     ok('a story with no picture fit to show keeps its words, and no Reel of it is tried again', MO.candidates(of(st, [post]), { told: true }).length === 1 && MO.candidates(of({ ...st, noReel: 'none' }, [post]), { told: true }).length === 0

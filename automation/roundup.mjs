@@ -14,6 +14,9 @@
  *   node automation/roundup.mjs [--only-if-due <listing of data/editions>]
  *                               [--day 2026-12-05]   another day's (for looking)
  *                               [--no-video]         the frames only
+ *                               [--pick]             say what would be in it, and make nothing
+ *   node automation/roundup.mjs --since "Peru landslide: at least 61 dead, 60 missing" --line "…" --edition <id> --post world-7 --from "url,url"
+ *                               what a story says by now, where its count has moved on since it was told: for the round-up only
  *
  * The video is never required: a machine with no ffmpeg, or a frame that
  * will not draw, costs the round-up its video and not the round-up. The
@@ -27,7 +30,9 @@ import { dirname, join, basename } from 'node:path';
 import { serve, cardUrl, renderUrl } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { readJson } from './lib/store.mjs';
-import { EDITIONS, dirFor, validate, saveSpecial, idsIn } from './lib/edition.mjs';
+import { EDITIONS, dirFor, validate, saveSpecial, idsIn, load, saveInPlace } from './lib/edition.mjs';
+import { find } from './lib/revise.mjs';
+import { whyNotLooked } from './lib/ours.mjs';
 import { ROUNDUP, SECTION, FRAMES, VIDEO, SURFACE, indiaDay, roundupId, roundupDue, dateWords,
          pick, cardSpecs, videoSpec, captions, titles } from './lib/roundup.mjs';
 
@@ -173,7 +178,19 @@ async function makeVideo(port, spec, outFile, posterFile) {
   return { seconds: made.seconds, bytes: (await stat(outFile)).size };
 }
 
+/* A story posted this morning is not changed; what the round-up says of it is. */
+async function sinceThen() {
+  const edition = await load(ROOT, arg('edition')), at = find(edition, arg('post')), say = arg('since'), line = arg('line'), from = String(arg('from') || '').split(',').map(x => x.trim()).filter(Boolean);
+  if (!at?.story || !say || !line) throw new Error('--since "…" --line "…" --edition <id> --post <id> --from "url,url"');
+  const why = [...whyNotLooked(say, from), ...(say.length > 78 ? ['78 characters at most'] : []), ...(line.length > 160 ? ['its line: 160 characters at most'] : [])];
+  if (why.length) throw new Error(`not said: ${why.join('; ')}`);
+  at.story.since = { say, line, from, at: new Date().toISOString() };
+  await saveInPlace(ROOT, edition);
+  console.log(`${edition.id} ${arg('post')}: the round-up will say “${say}”`);
+}
+
 async function main() {
+  if (arg('since')) return sinceThen();
   const now = new Date();
   let day = arg('day', null) || indiaDay(now).day;
 
@@ -194,7 +211,7 @@ async function main() {
   const id = roundupId(day);
   const editions = await editionsOf(day);
   const ledger = await readJson(join(ROOT, 'data/ledger.json'), { posted: [] });
-  const got = pick({ editions, ledgerRows: ledger.posted || [], day });
+  const got = pick({ editions, ledgerRows: ledger.posted || [], day, at: now.getTime() });
   if (!got.stories.length) {
     console.log(`not enough for a round-up of ${dateWords(day)}: ${got.pool} stor${got.pool === 1 ? 'y' : 'ies'}`
       + ` in ${editions.length} edition(s), and it takes ${ROUNDUP.least}`);
@@ -206,6 +223,7 @@ async function main() {
     + ` ${got.posted} of them posted today`);
   for (const [i, s] of stories.entries())
     console.log(`  ${i + 1}. ${s.posted ? '✓' : ' '} ${s.category.padEnd(14)} ${s.headline}`);
+  if (FLAG('pick')) return;
 
   const dir = dirFor(id);                       // data/editions/<day>-roundup
   const out = join(ROOT, dir, SECTION);

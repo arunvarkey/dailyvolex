@@ -39,6 +39,7 @@
 
 import { secondLineOf } from './compose.mjs';
 import { toldAlready } from './select.mjs';
+import { waitsFor } from './auto.mjs';
 
 const IST_MINUTES = 330;
 const pad = n => String(n).padStart(2, '0');
@@ -130,10 +131,12 @@ const norm = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim
 /* Every story the day's editions hold, once each, with whether it went out. */
 function poolOf(editions, ledgerRows) {
   const rows = ledgerRows || [];
-  const wentOut = (ed, post, st, headline) => rows.some(r =>
-    (r.edition && post && r.edition === ed.id && r.post === post.id)
+  // A Reel is the story gone out as much as its cards are: of the fourteen posted on 2026-12-24 none was counted, every one a Reel, and "the day" had none of them in it.
+  const called = r => norm(String(r.title || '').replace(/\s*\(reel\)$/i, ''));
+  const wentOut = (ed, post, st, headline) => rows.some(r => r.section !== SECTION && (
+    (r.edition && post && r.edition === ed.id && (r.post === post.id || r.of === post.id))
     || (st.link && r.link === st.link)
-    || (r.title && (r.title === st.original || r.title === headline)));
+    || (r.title && [st.original, headline].filter(Boolean).some(h => norm(h) === called(r)))));
 
   const seen = new Set(), links = new Set(), pool = [];
   // A story in two of the day's lists is taken from the one where it was read, with our headline and our line on it.
@@ -152,8 +155,10 @@ function poolOf(editions, ledgerRows) {
         seen.add(key);
         if (st.link) links.add(st.link);
         const post = (sec.posts || []).find(p => p.kind === 'carousel' && p.story === headline) || null;
+        // Its count has moved on since it was told: what it says now, for the round-up only (roundup.mjs --since).
+        const said = st.since?.say || headline;
         pool.push({
-          headline, display: headline,
+          headline: said, display: said, since: !!st.since,
           original: st.original || headline,
           category: String(st.category || sec.label || 'NEWS').toUpperCase(),
           desk: st.desk || sec.id || 'news',
@@ -166,7 +171,7 @@ function poolOf(editions, ledgerRows) {
           followsUp: st.followsUp || null,
           // Ours; or the line an outlet published about it, already checked: it
           // does not name an outlet and does not only say the headline again.
-          line: String(st.ours || '').trim() || secondLineOf(st) || '', read: only,
+          line: String(st.since?.line || st.ours || '').trim() || secondLineOf(st) || '', read: only,
           posted: wentOut(ed, post, st, headline),
           from: { edition: ed.id, post: post ? post.id : null },
         });
@@ -194,15 +199,27 @@ const byWeight = (a, b) => (b.score - a.score)
  * the owner had posted. Fewer than ROUNDUP.least and `stories` is empty:
  * there is no round-up of a day with nothing in it.
  */
+/* Half the day's stories, at most, are of the dead: seven of the eight on 2026-12-24 were, on a day that had a record seventeen
+   sixes, the first woman in a cricket job and a town's lottery in it. More only where there is nothing else to show. */
+export const HARD_MOST = 4, HARD_DESK = 2;
+/* Of what went out already, five: the other three are the day's biggest that did not, or nobody who follows the channel learns anything from it. */
+export const POSTED_MOST = 5;
+export const isHard = s => waitsFor({ headline: s?.headline }).some(w => w.what === 'a death or somebody hurt');
+/* A count that goes on: Peru's dead were "54" in the evening's round-up when they had been 61 since the morning. Left out once the news is
+   this old, unless somebody has looked it up and said what it is now. */
+export const COUNT_STANDS_HOURS = 8;
+export const countOld = (s, at) => !s?.since && /\d/.test(s?.headline || '') && /\b(?:at least|rises?|rose|climbs?|toll|so far|still missing|missing|feared)\b/i.test(s?.headline || '') && isHard(s)
+  && Number.isFinite(Date.parse(s?.published || '')) && at - Date.parse(s.published) > COUNT_STANDS_HOURS * 3600000;
 export const OLDEST_HOURS = 30;          // before the day begins: yesterday's news read this morning is in
-export function pick({ editions = [], ledgerRows = [], max = ROUNDUP.stories, least = ROUNDUP.least, day = null } = {}) {
+export const POSTED_HOURS = 72;          // and what we posted, three days': a lottery drawn on Tuesday, told on Thursday
+export function pick({ editions = [], ledgerRows = [], max = ROUNDUP.stories, least = ROUNDUP.least, day = null, at = null } = {}) {
   /* Of the day: “Today in 8 stories” had one of a week before in it, a Reel the
      owner made of it and posted that morning (2026-12-22, the Chhattisgarh Assembly). */
-  const from = day ? Date.parse(`${day}T00:00:00Z`) - OLDEST_HOURS * 3600000 : -Infinity;
-  const all = poolOf(editions, ledgerRows).filter(s => !s.published || !(Date.parse(s.published) < from));
+  const from = s => (day ? Date.parse(`${day}T00:00:00Z`) - (s.posted ? POSTED_HOURS : OLDEST_HOURS) * 3600000 : -Infinity);
+  const all = poolOf(editions, ledgerRows).filter(s => !s.published || !(Date.parse(s.published) < from(s)));
   /* Read, or posted: of the eight on 2026-12-23 one was one side's count of another country's dead, under a newsroom's
      headline in capitals, from a morning list nobody had got to. Unread ones only where there is no round-up without. */
-  const known = all.filter(s => s.read || s.posted), pool = known.length >= least ? known : all;
+  const known = all.filter(s => (s.read || s.posted) && !(at && countOld(s, at))), pool = known.length >= least ? known : all;
   const ranked = [
     ...pool.filter(s => s.posted).sort(byWeight),
     ...pool.filter(s => !s.posted).sort(byWeight),
@@ -214,10 +231,11 @@ export function pick({ editions = [], ledgerRows = [], max = ROUNDUP.stories, le
      firing squad" — because two headlines are two stories to a list that
      only knows identical ones. Asked the way the desks are asked. */
   const again = s => toldAlready(s.headline, chosen.flatMap(c => [{ title: c.headline }, { title: c.original }]));
-  const take = (from, capped = true) => {
+  const take = (from, capped = true, gently = true, upTo = max) => {
     for (const s of from) {
-      if (chosen.length >= max) break;
+      if (chosen.length >= Math.min(max, upTo)) break;
       if (chosen.includes(s) || again(s)) continue;
+      if (gently && isHard(s) && (chosen.filter(isHard).length >= HARD_MOST || chosen.filter(c => c.desk === s.desk && isHard(c)).length >= HARD_DESK)) continue;
       const most = DESK_MOST[s.desk] ?? OTHER_DESK_MOST;
       if (capped && (perDesk[s.desk] || 0) >= most) continue;
       chosen.push(s);
@@ -228,16 +246,18 @@ export function pick({ editions = [], ledgerRows = [], max = ROUNDUP.stories, le
      the channel's day. Then India's places, then the world's — the channel
      is for India first, and the first unattended round-up opened on three
      stories from abroad — and then a place for any other desk. */
-  take(ranked.filter(s => s.posted));
-  for (const desk of DESK_ORDER) take(ranked.filter(s => s.desk === desk));
+  take(ranked.filter(s => s.posted), true, true, POSTED_MOST);
+  // (One place kept for the world's biggest: a bomb at a funeral that killed 27 had none.)
+  for (const desk of DESK_ORDER) take(ranked.filter(s => s.desk === desk && !s.posted), true, true, desk === 'india' ? max - 1 : max);
   take(ranked);
   // The day was all one desk's: better eight of those than five of anything.
   take(ranked, false);
+  take(ranked, false, false);
   if (chosen.length < least) return { stories: [], pool: pool.length, posted: 0 };
   // Shown India first, then the world, then the rest — each most important
   // first, whichever way it got in.
   const place = s => { const at = DESK_ORDER.indexOf(s.desk); return at < 0 ? DESK_ORDER.length : at; };
-  const stories = chosen.sort((a, b) => place(a) - place(b) || byWeight(a, b)).map(({ followsUp, read, ...s }) => s);
+  const stories = chosen.sort((a, b) => place(a) - place(b) || byWeight(a, b)).map(({ followsUp, read, since, ...s }) => s);
   return { stories, pool: pool.length, posted: stories.filter(s => s.posted).length };
 }
 
