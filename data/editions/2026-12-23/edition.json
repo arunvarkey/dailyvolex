@@ -4683,7 +4683,7 @@
           ],
           "toldAt": "2026-12-23T23:09:58.155Z",
           "moving": {
-            "at": "2026-12-23T23:08:20.712Z",
+            "at": "2026-12-24T00:20:45.168Z",
             "made": "world-7-moving"
           },
           "photoPassed": [
@@ -6393,11 +6393,11 @@
           "caption": "data/editions/2026-12-23/caption-world-7-moving.txt",
           "alts": "",
           "coverKey": "1|Two days without war, for Christmas",
-          "drawn": "2026-12-23T23:08:20.712Z",
+          "drawn": "2026-12-24T00:20:45.168Z",
           "seconds": 37,
           "checked": null,
           "motion": {
-            "made": "2026-12-23T23:08:20.712Z",
+            "made": "2026-12-24T00:20:45.168Z",
             "script": "Russia and Ukraine have begun a 48-hour ceasefire for Christmas, and both say they will answer if the other side breaks it.",
             "headline": "Russia and Ukraine begin a 48-hour ceasefire for Christmas",
             "figures": [],
@@ -6405,7 +6405,7 @@
             "pace": 1,
             "cut": 3,
             "form": 14,
-            "asked": "[null,null,null]",
+            "asked": "[null,[{\"match\":\"images/864533\",\"say\":4,\"word\":\"both\"}],null]",
             "better": [
               "A number is right from the moment it shows, where it counted up through wrong ones",
               "What is drawn comes in as the voice says it: a year, a name, a place",
@@ -6414,16 +6414,16 @@
               "The last page has a bigger picture, and what happened or a question under it"
             ],
             "measured": {
-              "shot": 4.12,
-              "wpm": 194,
+              "shot": 5.02,
+              "wpm": 195,
               "sharp": 1024,
               "asks": 2,
               "again": 0,
               "blank": 0
             },
             "hook": "Can a war stop for 48 hours for Christmas?",
-            "heard": 0.9925925925925926,
-            "look": "paper",
+            "heard": 0.9928571428571429,
+            "look": "top",
             "mood": "conflict",
             "music": "news bed, urgent",
             "shown": [
@@ -6432,47 +6432,43 @@
                 0
               ],
               [
-                3.1,
+                3.4,
                 1
               ],
               [
-                5.9,
+                6.4,
                 6
               ],
               [
-                9.4,
+                10.2,
                 2
-              ],
-              [
-                12.2,
-                3
               ],
               [
                 14,
                 7
               ],
               [
-                18.1,
+                17.6,
+                3
+              ],
+              [
+                20.3,
                 4
               ],
               [
-                20.8,
-                5
-              ],
-              [
-                24.9,
+                25.3,
                 8
               ],
               [
-                28.3,
-                0
+                27.2,
+                5
               ],
               [
-                31.4,
-                1
+                30.3,
+                0
               ]
             ],
-            "narration": "Can a war stop for 48 hours for Christmas? Russia and Ukraine have said theirs will, from the start of 24 December, in the first Christmas ceasefire of a war that has lasted nearly five years. It was agreed with help from the US, and two more pauses are planned, over New Year and over the Orthodox Christmas in January. But in the hours before it began, Russian missiles and drones hit cities across Ukraine, and at least 16 people were killed. So both sides say they will answer if the other breaks it, and people there have two days to find out if the sky stays quiet.",
+            "narration": "Can a war stop for 48 hours for Christmas? Russia and Ukraine have said theirs will, from the start of 24 December, in the first Christmas ceasefire both have agreed to in nearly five years of war. It was agreed with help from the US, and two more pauses are planned, over New Year and over the Orthodox Christmas in January. But in the hours before it began, Russian missiles and drones hit cities across Ukraine, and at least 16 people were killed. So both sides say they will answer if the other breaks it, and people there have two days to find out if the sky stays quiet.",
             "scenes": [
               {
                 "say": 1,
@@ -6533,7 +6529,7 @@
               {
                 "url": "https://www.local10.com/resizer/v2/JDKJIPI4XWCTV7YKHPMVU7LUVA.jpg?auth=fa8b3dcffbc5450eca101d0a9b4673bfbc7135737b55909ba8bfbfe5073f7e68&width=1200",
                 "pageUrl": "https://www.local10.com/business/2026/12/23/death-toll-in-hourslong-russian-barrage-on-ukraine-reaches-16/",
-                "look": "989082c8c9e9990f",
+                "look": "989082c8c9e9990b",
                 "middle": "0c1215c8c8ccb42d"
               },
               {
@@ -6550,7 +6546,7 @@
               }
             ],
             "ear": {
-              "heard": 1,
+              "heard": 0.991,
               "bad": []
             },
             "tries": 1
@@ -8048,7 +8044,11 @@
               "small": "without a team in Seattle",
               "icon": "clock"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-24T00:20:45.168Z",
+            "made": "sports-3-moving"
+          }
         }
       ],
       "posts": [
@@ -8090,6 +8090,214 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "sports-3-moving",
+          "of": "sports-3",
+          "story": "Las Vegas is getting an NBA team, and Seattle could be next",
+          "files": [
+            "data/editions/2026-12-23/sports/3/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-23/sports/3/moving-cover.jpg",
+          "poster": "data/editions/2026-12-23/sports/3/moving-cover.jpg",
+          "small": "data/editions/2026-12-23/sports/3/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-23/caption-sports-3-moving.txt",
+          "alts": "",
+          "coverKey": "1|Las Vegas is getting an NBA team",
+          "drawn": "2026-12-24T00:20:45.168Z",
+          "seconds": 41,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-24T00:20:45.168Z",
+            "script": "Las Vegas is to get an NBA team from the 2029-30 season, and one for Seattle is expected to follow.",
+            "headline": "Las Vegas is getting an NBA team, and Seattle could be next",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 14,
+            "asked": "[null,null,null]",
+            "better": [
+              "A number is right from the moment it shows, where it counted up through wrong ones",
+              "What is drawn comes in as the voice says it: a year, a name, a place",
+              "A line by the picture fills as the story is told, so you see how little is left",
+              "A drawing moves closer while you read it, where it stood still",
+              "The last page has a bigger picture, and what happened or a question under it"
+            ],
+            "measured": {
+              "shot": 4.61,
+              "wpm": 176,
+              "sharp": 700,
+              "asks": 1,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "Las Vegas is getting an NBA team, for 13 billion dollars.",
+            "heard": 0.9549216300940438,
+            "look": "paper",
+            "mood": "sport",
+            "music": "news bed, light",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.7,
+                1
+              ],
+              [
+                7.2,
+                2
+              ],
+              [
+                10.2,
+                3
+              ],
+              [
+                13.2,
+                4
+              ],
+              [
+                17.1,
+                10
+              ],
+              [
+                21.7,
+                5
+              ],
+              [
+                24.1,
+                6
+              ],
+              [
+                27.1,
+                11
+              ],
+              [
+                30.6,
+                7
+              ],
+              [
+                32.9,
+                12
+              ],
+              [
+                36.6,
+                8
+              ]
+            ],
+            "narration": "Las Vegas is getting an NBA team, for 13 billion dollars. The owners of the league's 30 teams have voted for it, and the new team is expected to play its first season from 2029. It goes to a group led by Nancy and Bill Laurie, who are reported to be paying 10.5 billion dollars to join, and about 2.5 billion more for an arena. That makes it the first new team in the NBA since Charlotte's, which began playing in 2004. Seattle could be next, a city that has had no team since its own moved to Oklahoma in 2008, and the vote on that is expected early in 2027.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "10.5",
+                "kind": "list",
+                "title": "What it is reported to cost",
+                "items": [
+                  {
+                    "label": "10.5 billion dollars to join",
+                    "icon": "circle-dollar-sign"
+                  },
+                  {
+                    "label": "2.5 billion for an arena",
+                    "icon": "construction"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "2004",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "2004",
+                    "t": "Charlotte begins playing"
+                  },
+                  {
+                    "y": "2029",
+                    "t": "Las Vegas is to begin"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "2008",
+                "kind": "number",
+                "big": "18 years",
+                "small": "without a team in Seattle",
+                "icon": "clock"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/c96a/live/6437cc90-fe60-11f1-8b9c-51a845b9d6e0.jpg",
+                "pageUrl": "https://www.bbc.co.uk/sport/basketball/articles/cm9qqvpyd8ydo?at_medium=RSS&at_campaign=rss",
+                "look": "0c0e1208004c3731",
+                "middle": "060f3308004b7372"
+              },
+              {
+                "url": "https://e0.365dm.com/26/12/1600x900/skysports-las-vegas-nba_7440183.jpg?20261222234617&outputformat&#x3D;webp",
+                "pageUrl": "https://www.skysports.com/nba/news/13626934/nba-las-vegas-awarded-an-nba-franchise-with-new-team-joining-from-2029-30-season",
+                "look": "1f939b8b23420703",
+                "middle": "3e32190c91810509"
+              },
+              {
+                "url": "https://www.geo.tv/assets/uploads/updates/2026-12-23/696235_032248_updates.jpg",
+                "pageUrl": "https://www.geo.tv/latest/696235-nba-greenlights-las-vegas-expansion-team-in-unanimous-vote",
+                "look": "89813333e5a52d39",
+                "middle": "0c2570f0c2d3de7c"
+              },
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/2a3b9054fb30a60266288ea8639bd97e7c84287f8b809c88984522068728252e/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fusa_today_sports_articles_558%2Fc3e5bdee35983069b50eaa750c21104c.jpg",
+                "pageUrl": "https://sports.yahoo.com/nba/articles/nba-approves-las-vegas-expansion-221256581.html",
+                "look": "73634303392f0f0f",
+                "middle": "f19180447da71f5e"
+              },
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/7592b5ac5f37226d827d084565aaad44fde87c26a12a5a8152538c2868d1def3/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fusa_today_slideshows_242%2Fe669590df60a18b8ea9763d481a433b1",
+                "pageUrl": "https://sports.yahoo.com/nba/articles/nba-approves-las-vegas-expansion-221256581.html",
+                "look": "179697074b584ace",
+                "middle": "131b3b0a8c9cd99f"
+              },
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/89696869334a23e553081b6539d4cc4526b1b06b7f9549da650e2b05cee8c5a8/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fusa_today_slideshows_242%2F39c4f577e24891959d583a0084375709",
+                "pageUrl": "https://sports.yahoo.com/nba/articles/nba-approves-las-vegas-expansion-221256581.html",
+                "look": "9f0f7763e3ee53f9",
+                "middle": "8f376763e3e7e653"
+              },
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/b0c126c43093c182632043f5619b699d7e77299895cdc6cb87fe76ccc6404243/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fusa_today_slideshows_242%2F5dbddbdb567e53048897ce57178ba33b",
+                "pageUrl": "https://sports.yahoo.com/nba/articles/nba-approves-las-vegas-expansion-221256581.html",
+                "look": "b73735b5e0e5f762",
+                "middle": "2767767662ca62d1"
+              },
+              {
+                "url": "https://www.casino.org/news/wp-content/uploads/2026/12/nba-1.jpg",
+                "pageUrl": "https://www.casino.org/news/nba-awards-las-vegas-expansion-franchise-in-13-billion-deal/",
+                "look": "26240e7958694d49",
+                "middle": "66464ff89a4adccd"
+              },
+              {
+                "url": "https://www.casino.org/news/wp-content/uploads/2026/12/nba-1-1200x675.jpg",
+                "pageUrl": "https://www.casino.org/news/nba-awards-las-vegas-expansion-franchise-in-13-billion-deal/",
+                "look": "240e6a795862694d",
+                "middle": "a78664d859899d96"
+              },
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/427ac43c215472e39387b3c762664ccc993ffc54487f4b20134b7ab43b4646fb/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthegrio_yahoo_articles_946%2F4afaab0374fcd1b18a1e00f9b81c2658.jpg",
+                "pageUrl": "https://sports.yahoo.com/nba/articles/las-vegas-lands-nba-expansion-202538843.html",
+                "look": "0f0b193c6dd93165",
+                "middle": "0f0d1d6e662ef0c6"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -8893,5 +9101,5 @@
     "41 of 52 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-23T06:33:29.557Z",
-  "revisedAt": "2026-12-23T23:44:40.914Z"
+  "revisedAt": "2026-12-24T00:20:45.168Z"
 }
