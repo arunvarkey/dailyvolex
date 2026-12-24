@@ -75,8 +75,8 @@ function round(x, y, w, h, r) {
    a few together. null for a crowd, a street, a building. A shot that travels
    used to leave the one speaking half out of the frame (2026-12-22: the
    foreign ministry's spokesman, cut in two at the edge). */
-const PERSON_LEAST = 0.02, PERSON_MOST = 0.35, PERSON_SPREAD = 0.15;
-function personAt(img) {
+const PERSON_LEAST = 0.02, PERSON_MOST = 0.35, PERSON_SPREAD = 0.15, PERSON_SURE = 0.11, APART = 0.18, PLAINER = 0.45;
+function personAt(img, spread = PERSON_SPREAD) {
   const w = 72, h = Math.max(12, Math.round(72 * img.height / img.width)), c = document.createElement('canvas'); c.width = w; c.height = h;
   const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, w, h);
   const d = g.getImageData(0, 0, w, h).data; let n = 0, sx = 0, sxx = 0;
@@ -87,21 +87,35 @@ function personAt(img) {
     const at = (x + 0.5) / w; n++; sx += at; sxx += at * at;
   }
   const share = n / (w * h * 0.8); if (share < PERSON_LEAST || share > PERSON_MOST) return null;
-  const m = sx / n; return Math.sqrt(Math.max(0, sxx / n - m * m)) <= PERSON_SPREAD ? m : null;
+  const m = sx / n; return Math.sqrt(Math.max(0, sxx / n - m * m)) <= spread ? m : null;
 }
 /* What a picture with nobody in it is of: where its detail is. An alarm clock on the left of a blurred room was panned
    off, to four seconds of blank wall (Austria, 2026-12-23). The narrowest upright band that holds most of the picture's
    edges; none, when they are spread over it — a crowd, a street, a skyline — and the shot is free to travel. */
 const SUBJECT_SHARE = 0.62, SUBJECT_MOST = 0.46;
-function subjectAt(img) {
+function detailOf(img) {
   const w = 96, h = Math.max(16, Math.round(96 * img.height / img.width)), c = document.createElement('canvas'); c.width = w; c.height = h;
   const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, w, h);
   const d = g.getImageData(0, 0, w, h).data, l = (x, y) => { const i = (y * w + x) * 4; return 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]; }, col = new Array(w).fill(0);
   for (let y = 0; y < h - 1; y++) for (let x = 0; x < w - 1; x++) { const e = Math.abs(l(x + 1, y) - l(x, y)) + Math.abs(l(x, y + 1) - l(x, y)); if (e > 14) col[x] += e; }
+  return col;
+}
+function subjectAt(img) {
+  const col = detailOf(img), w = col.length;
   const all = col.reduce((a, b) => a + b, 0); if (!all) return null;
   let best = null;
   for (let a = 0, b = 0, sum = 0; a < w; sum -= col[a++]) { while (b < w && sum < SUBJECT_SHARE * all) sum += col[b++]; if (sum < SUBJECT_SHARE * all) break; if (!best || b - a < best[1] - best[0]) best = [a, b]; }
   return best && best[1] - best[0] <= SUBJECT_MOST * w ? (best[0] + best[1]) / 2 / w : null;
+}
+/* Which of the two a shot is held on. Brown earth out of focus is the colour of skin as well, and lies wide: Jaiswal, batting
+   in blue and red behind a helmet's bars, was pushed off the edge of his own Reel by the ground beside him (2026-12-24). A
+   face is close together, and is no plainer than the rest. So where the colour is loose, and there is much less to see where
+   it lies than somewhere else, the shot is held on what there is to see. */
+function heldAt(img) {
+  const who = personAt(img), what = subjectAt(img); if (who == null || what == null) return who ?? what;
+  if (Math.abs(who - what) <= APART || personAt(img, PERSON_SURE) != null) return who;
+  const col = detailOf(img), near = m => col.reduce((n, e, x) => n + (Math.abs((x + 0.5) / col.length - m) < 0.13 ? e : 0), 0);
+  return near(who) < PLAINER * near(what) ? what : who;
 }
 const KIT = {};
 let BACK = null;    // a drawn Reel's own ground, where a photograph's would be blurred (automation/scene-draw.js, plateGround)
@@ -720,8 +734,8 @@ window.dvLoad = async (spec) => {
      is: only the narrow ones are shown whole, and need no holding. A stranger stood at a dead man's shoulder for four
      seconds, twice, because a FILE picture was not held at all (Mahmood Habibi, 2026-12-23). */
   const whole = (img, i) => (S.files || [])[i] && (img.height > img.width * 0.9 || img.width < 900);
-  PERSON = IMGS.map((img, i) => (S.plate || CLIPS[i] || (S.scenes || [])[i] ? null : (S.holds || [])[i] ?? (whole(img, i) ? null : personAt(img) ?? subjectAt(img))));
-  FACE = !!IMGS[OPEN] && !CLIPS[OPEN] && !(S.scenes || [])[OPEN] && personAt(IMGS[OPEN]) != null;
+  PERSON = IMGS.map((img, i) => (S.plate || CLIPS[i] || (S.scenes || [])[i] ? null : (S.holds || [])[i] ?? (whole(img, i) ? null : heldAt(img))));
+  FACE = !!IMGS[OPEN] && !CLIPS[OPEN] && !(S.scenes || [])[OPEN] && personAt(IMGS[OPEN]) != null && heldAt(IMGS[OPEN]) === personAt(IMGS[OPEN]);
   HEAD = fit(S.headline, 700, SERIF, [66, 62, 58, 54, 50, 46, 42], W - 2 * PAD, 146, 1.06);
   LAST = fit(S.ask || S.headline, 700, SERIF, [96, 90, 84, 78, 72, 66], W - 2 * PAD, 330, 1.08);
   HOOKED = TL.hook ? fit(TL.hook.words.map(x => x.w).join(' '), 700, SERIF, [150, 140, 130, 120, 110, 100, 92, 84], W - 2 * PAD, 620, 1.04) : null;

@@ -3765,6 +3765,15 @@ is built, tested when it is, and written up here when it lands.
      said by hand (`--hold "part|0.42|0"`), for a head a near shot cuts off. And a picture that is not among those to be shown
      (`--only`) is not fetched: when one of those turned out to be two in one, the last good picture had been thrown away for it.
 
+168. **Ground the colour of skin is not a person, and a sheet keeps every photograph** (2026-12-24). The page looks for skin to
+   know where to hold a shot. Beside Jaiswal, batting in blue and red, lay brown earth out of focus: the opening was held on it and
+   he went off the edge of his own Reel. A face lies close together and is no plainer than the rest of the picture; so where the
+   colour is loose and there is less than 0.45 of the detail there that there is elsewhere, the shot is held on the detail
+   (`heldAt` in `automation/motion-frame.html`; he measured 0.3, another batsman 0.6). The first guess, that blurred ground has no
+   detail at all, was tried on 44 photographs and was wrong: measure before mending. The sheet of whole photographs (item 167)
+   showed only the last one on the runner: FFmpeg begins a page again when the kind of colour changes, so each is put into the same
+   kind first. And a test that returns a sentence instead of false can never fail: `ok` is given true or false.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

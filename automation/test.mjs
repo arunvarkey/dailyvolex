@@ -10787,15 +10787,22 @@ ok('and the word above the headline follows the desk',
       const on = word => whyNotScenes([{ say: 1, word, kind: 'number', big: 'Rs 13,000', small: 'a month' }], st).join(' ');
       return !/not said/.test(on('13,000')) && !/not said/.test(on('Mr.')) && /not said/.test(on('14,000')); })());
     ok('a shot of a picture with nobody in it stays with what it is of, and travels freely where there is no one thing', (() => {
-      const src = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), code = src.slice(src.indexOf('const SUBJECT_SHARE'), src.indexOf('const KIT = {}'));
+      const src = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), code = src.slice(src.indexOf('const SUBJECT_SHARE'), src.indexOf('/* Which of the two a shot is held on'));
       // A picture stood in for by what is at each place in it: a bright thing with detail, or plain.
       const at = busy => new Function('document', code + ';return subjectAt({ width: 960, height: 640 })')({ createElement: () => ({ getContext: () => ({ drawImage() {}, getImageData: (x0, y0, w, h) => {
         const data = new Uint8ClampedArray(w * h * 4); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = busy(x / w) ? ((x + y) % 2 ? 230 : 20) : 90; data.set([v, v, v, 255], (y * w + x) * 4); } return { data }; } }) }) });
       const clock = at(x => x < 0.35), crowd = at(() => true);
-      return clock > 0.1 && clock < 0.25 && crowd === null && at(() => false) === null && /personAt\(img\) \?\? subjectAt\(img\)/.test(src); })());
+      return clock > 0.1 && clock < 0.25 && crowd === null && at(() => false) === null && /whole\(img, i\) \? null : heldAt\(img\)/.test(src); })());
+    ok('ground the colour of skin, beside a batsman, is not taken for the person; a face is', (() => {
+      const src = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), code = src.slice(src.indexOf('const PERSON_LEAST'), src.indexOf('const KIT = {}'));
+      // A blue batsman, all folds and edges, at the left; and to the right skin's own colour, wide and plain, or close and full of detail.
+      const at = skin => new Function('document', code + ';return heldAt({ width: 960, height: 640 })')({ createElement: () => ({ getContext: () => ({ drawImage() {}, getImageData: (x0, y0, w, h) => {
+        const data = new Uint8ClampedArray(w * h * 4); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const u = x / w, v = y / h, odd = (x + y) % 2; data.set([...(skin(u, v, odd) || (u > 0.2 && u < 0.45 ? (odd ? [20, 40, 200] : [90, 130, 250]) : [30, 50, 35])), 255], (y * w + x) * 4); } return { data }; } }) }) });
+      const ground = at((u, v) => u > 0.52 && u < 0.98 && v > 0.3 && v < 0.6 ? [170, 125, 100] : null), face = at((u, v, odd) => u > 0.62 && u < 0.82 && v > 0.2 && v < 0.6 ? (odd ? [200, 145, 115] : [120, 80, 62]) : null);
+      return ground > 0.2 && ground < 0.45 && face > 0.65 && face < 0.8; })());
     ok('where a picture\'s subject stands can be said by hand, comes before the page\'s own guess, and has the Reel made again', (() => {
       const src = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), h = { pictureHold: [{ match: 'abcdef', at: 0.25 }] };
-      return /\? null : \(S\.holds \|\| \[\]\)\[i\] \?\? \(whole\(img, i\) \? null : personAt\(img\)/.test(src) && !/files \|\| \[\]\)\[i\] \|\| CLIPS/.test(src) && MO.askedOf(h) !== MO.askedOf({}) && MO.askedOf({}) === '[null,null,null]'
+      return /\? null : \(S\.holds \|\| \[\]\)\[i\] \?\? \(whole\(img, i\) \? null : heldAt\(img\)/.test(src) && !/files \|\| \[\]\)\[i\] \|\| CLIPS/.test(src) && MO.askedOf(h) !== MO.askedOf({}) && MO.askedOf({}) === '[null,null,null]'
         && MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', holds: [0.25], tops: [0] }).holds[0] === 0.25 && MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', tops: [0] }).tops[0] === 0
         && /const topOf = pic => \(S\.tops \|\| \[\]\)\[pic\] \?\? S\.focusY/.test(src) && /fy = \(S\.tops \|\| \[\]\)\[OPEN\] \?\?/.test(src); })());
     ok('a photograph set on words of the story is shown as they are said and not again; the one it opens on need not be the first, and the first is still seen', (() => {
