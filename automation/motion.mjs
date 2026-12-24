@@ -237,6 +237,8 @@ export async function plan(now = Date.now()) {
     list.sort((a, b) => a.rank - b.rank);
     // A breaking story does not wait for its desk's turn.
     const now1 = list.filter(c => c.rank < 0), rest = list.filter(c => c.rank >= 0);
+    // Said, not kept quiet: a story told for the evening had waited for a Reel that was never to come.
+    if (list.length > Math.max(0, room)) console.error(`🔴 ${day}: ${sum(made)} Reels made of the ${MOST_PER_DAY} a day; ${list.length - Math.max(0, room)} told and left waiting: ${list.slice(-3).map(c => `${c.edition} ${c.post}`).join(', ')}`);
     for (const c of now1) made[groupOf(c.section)]++;
     for (const c of [...now1, ...inTurn(rest, made)].slice(0, Math.max(0, room))) {
       if (make.length >= MOST_PER_RUN) break;
