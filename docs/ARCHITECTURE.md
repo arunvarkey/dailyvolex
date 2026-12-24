@@ -3758,6 +3758,13 @@ is built, tested when it is, and written up here when it lands.
      "Space station · Thursday" laid across a name. The cover is the picture a Reel was said to open on (`coverPick`), a
      helpline is said a figure at a time ("one nine three zero", `numbersSaid`), and a map is one colour under its title.
 
+167. **A photograph is judged whole (2026-12-24).** The frame sheet shows the middle of each picture, as the film does: a news
+     channel's mark at the edge of the one Jaiswal's Reel opened on was seen only in its ninth making. The maker keeps every
+     photograph of a Reel, whole and numbered, in `moving-pictures.jpg` beside the film (`wholeSheet`), and `--review` says where.
+     A mark is never cut off to use the picture; a border printed round one is (`borderOf`). How far down a picture is held can be
+     said by hand (`--hold "part|0.42|0"`), for a head a near shot cuts off. And a picture that is not among those to be shown
+     (`--only`) is not fetched: when one of those turned out to be two in one, the last good picture had been thrown away for it.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

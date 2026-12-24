@@ -365,7 +365,7 @@ const MARKED = /watermark|(?:play|video)[-_](?:icon|button)|l_text:|overlay-|\/o
 // (2026-12-24, seen before it was sent). Used only when somebody has looked at the picture: named (scenes.mjs --only), or in the last Reel and left there.
 // (New India Abroad's bucket: its podcast's thumbnail, lettered in red with its presenter beside it, opened the Christmas Eve spacewalk, 2026-12-24.)
 // The same for blogs that draw their own: a poster with the blog's name on it, an engraving of an airport, planes nobody flew (Air India's fourteen cities, 2026-12-24).
-const OFTEN_MARKED = /\/\/(?:[^/]*\.)?(?:onmanorama|manoramaonline|onlinekhabar|livefromalounge|insideflyer|lapaasvoice|ommcomnews|newindiaabroad)\.com\/|\/\/nia-media[^/]*\.amazonaws\.com\//i;
+const OFTEN_MARKED = /\/\/(?:[^/]*\.)?(?:onmanorama|manoramaonline|onlinekhabar|livefromalounge|insideflyer|lapaasvoice|ommcomnews|newindiaabroad|news24online)\.com\/|\/\/nia-media[^/]*\.amazonaws\.com\//i;
 
 /* Up to four different photographs of the story: its own first, then each
    newsroom's — the picture its feed named, and every one its article
@@ -865,6 +865,18 @@ export const VOICE_FILE = 'moving-voice.json';
 /* One taken off for its picture goes with its film, and it was said all over again: thirteen minutes of the sixteen it took
    the sewer workers' to come back without one photograph (2026-12-24). Its sound is put by, and used when it is made again. */
 export const SOUND_FILE = 'moving-sound.m4a';
+/* The Reel's photographs, each of them whole, on one sheet beside the film for whoever looks at it. A film shows the middle of a
+   picture: a news channel's own mark stood at the edge of the one Jaiswal's Reel opened on, and it was seen in the ninth
+   making, on the last page (2026-12-24). Numbered as they are in the Reel. False where it could not be drawn. */
+export const WHOLE_FILE = 'moving-pictures.jpg';
+export async function wholeSheet(paths, into) {
+  const dir = join(WORK, `whole-${process.pid}-${Date.now()}`); await mkdir(dir, { recursive: true });
+  try {
+    for (const [i, p] of paths.entries()) ffOk(['-i', p, '-vf', `scale=560:372:force_original_aspect_ratio=decrease,pad=568:380:(ow-iw)/2:(oh-ih)/2:color=0xF4F1EA,drawbox=x=0:y=0:w=${24 + 14 * String(i).length}:h=30:color=yellow:t=fill,drawtext=text='${i}':x=10:y=5:fontsize=22:fontcolor=black`, '-frames:v', '1', join(dir, `${String(i).padStart(2, '0')}.jpg`)]);
+    if (!paths.length) return false;
+    ffOk(['-framerate', '1', '-i', join(dir, '%02d.jpg'), '-vf', `tile=${Math.min(4, paths.length)}x${Math.ceil(paths.length / 4)}`, '-frames:v', '1', '-q:v', '5', into]); return existsSync(into);
+  } finally { await rm(dir, { recursive: true, force: true }); }
+}
 export function keepSound(film, { run = spawnSync } = {}) {
   const dir = dirname(film), sound = join(dir, SOUND_FILE);
   if (!existsSync(film) || !existsSync(join(dir, VOICE_FILE))) return false;
@@ -968,7 +980,8 @@ async function makeAll(jobs, outDir) {
         await mkdir(dir.root, { recursive: true });
         const face = await coverFor(chrome, port, { story: r.story, desk, pics: r.pics });
         const seconds = await draw(chrome, port, s, dir.film, dir.cover, { audio, first: face.bytes });
-        made.push({ coverKey: face.key, said: { voice: VOICE, pace: PACE, cut: CUT, told: r.told, variant, heard: r.heard ?? null, ...said },
+        const sheet = dir.film.replace(/moving\.mp4$/, WHOLE_FILE), sheeted = r.story.plate ? false : await wholeSheet(r.pics.map(p => p.path), sheet).catch(() => false);
+        made.push({ ...(sheeted ? { sheet } : {}), coverKey: face.key, said: { voice: VOICE, pace: PACE, cut: CUT, told: r.told, variant, heard: r.heard ?? null, ...said },
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
@@ -1164,6 +1177,7 @@ async function attach(now) {
     await copyFile(m.film, join(ROOT, film));
     if (m.said) await writeFile(join(ROOT, dir, VOICE_FILE), JSON.stringify(m.said) + '\n', 'utf8');
     await rm(join(ROOT, dir, SOUND_FILE), { force: true });
+    if (m.sheet && existsSync(m.sheet)) await copyFile(m.sheet, join(ROOT, dir, WHOLE_FILE)); else await rm(join(ROOT, dir, WHOLE_FILE), { force: true });
     await copyFile(m.cover, join(ROOT, cover));
     let words = '';
     try { words = await readFile(join(ROOT, at.post.caption), 'utf8'); } catch {}
@@ -1395,6 +1409,7 @@ async function review() {
     (m.pictures || []).forEach((x, i) => say(`   picture ${i}${x.who ? ` [${x.who}]` : x.file ? ' [FILE]' : ''}${when(i)}: ${x.url}  (${x.pageUrl || '-'})`));
     if (p.motion) for (const b of underTheBlamed(await readJson(join(ROOT, dirname(p.files[0]), VOICE_FILE), null), m.shown || [], (m.pictures || []).length)) say(`   🟠 as it says “${b.words}”: picture ${b.pictures.join(', ')}. Nobody in ${b.pictures.length > 1 ? 'them' : 'it'} may be taken for them (scenes.mjs --set a drawing there, or --at another)`);
     say(`   frames: ${sheet}`);
+    const whole1 = join(ROOT, dirname(p.files[0]), WHOLE_FILE); if (p.motion && existsSync(whole1)) say(`   🟡 its pictures, each whole — look along the edges for a mark: ${whole1}`);
   }
   // What was heard is kept with those still ours to change: one badly said is made again after the push.
   if (posts.some(p => !out(p.id))) {

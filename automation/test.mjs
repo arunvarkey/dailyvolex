@@ -12056,6 +12056,15 @@ ok('and the word above the headline follows the desk',
     && ['told.mjs', 'from-story.mjs'].every(f => /saidShort\(scriptShort\(/.test(readFileSync(join(TEST_ROOT, 'automation', f), 'utf8'))), JSON.stringify([short, fine]));
 }
 
+/* A news channel's mark at the edge of the picture a Reel opened on, seen in its ninth making (2026-12-24). */
+{
+  const src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'), { wholeSheet } = await import('./motion.mjs'), dir = join(TEST_ROOT, 'work', `whole-test-${process.pid}`);
+  const { mkdirSync, rmSync, existsSync } = await import('node:fs'), { spawnSync } = await import('node:child_process'); mkdirSync(dir, { recursive: true });
+  const has = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=red:s=1200x675', '-frames:v', '1', join(dir, 'a.jpg')]).status === 0, made = has && await wholeSheet([join(dir, 'a.jpg'), join(dir, 'a.jpg')], join(dir, 'sheet.jpg'));
+  ok('every photograph of a Reel is kept whole on one sheet, to be looked at along its edges', (!has || (made && existsSync(join(dir, 'sheet.jpg')))) && await wholeSheet([], join(dir, 'none.jpg')) === false && /wholeSheet\(r\.pics\.map/.test(src) && /copyFile\(m\.sheet/.test(src) && /look along the edges/.test(src));
+  rmSync(dir, { recursive: true, force: true });
+}
+
 /* A gold line printed over Jaiswal's head, in the first frame of his Reel (2026-12-24). */
 {
   const MO = await import('./lib/motion.mjs'), w = MO.BORDER_W, h = MO.BORDER_H, of = f => { const a = new Uint8Array(w * h * 3); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) a.set(f(x, y), (y * w + x) * 3); return a; };

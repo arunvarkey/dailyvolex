@@ -97,7 +97,7 @@ sentence that begins with a word the last one ended on.
 - Every one of **this** news. Not AI, stock, staged, logo, sign, screenshot,
   newscast frame, watermark, advert, rally, collage, mugshot, landmark, map of
   somewhere, too dark to see, a thin strip, or an old file picture. Four at least; none twice in two posts.
-- Judge them on the frame sheet **and** by the page each came from.
+- Judge them on the frame sheet, **whole** on `moving-pictures.jpg` beside the film (a mark hides along an edge), **and** by the page each came from.
 - A story told whole needs eight or more shots. Not enough photographs: name
   pages of the news, or older ones of the same people (shown as FILE):
   `scenes.mjs --edition E --post P --pages "now:https://…,https://…"`.
