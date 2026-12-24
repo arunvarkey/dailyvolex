@@ -852,7 +852,10 @@ async function makeAll(jobs, outDir) {
      voice garbled or cut short a line is said again (sayWell). */
   const { secs, heard } = fresh.length ? await sayWell(fresh.map(r => ({ r, texts: r.told, outs: r.parts })), lines) : { secs: {}, heard: null };
   const made = [];
+  /* Eight builders, a Reel each, all took the look after the last one made: seven in a row alike (2026-12-24). Each begins
+     as many looks on as its place among them. */
   let look = await lastLook();
+  for (let i = Number(String(process.env.DV_SHARE || '0').split('/')[0]) || 0; i > 0; i--) look = nextLook(look);
   const { server, port } = await serve(ROOT);
   const chrome = await launchChrome({ port: 9361 });
   try {

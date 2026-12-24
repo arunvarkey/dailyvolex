@@ -145,8 +145,10 @@ export const pngsLast = groups => [...groups.filter(g => !isPng(g.tries?.at(-1))
 const MADE_UP = /collage|montage|composite|split-?screen|side-?by-?side/i;
 /* What a newsroom shows where it has no picture: its own name. "abc_news_default_2000x2000_…" opened the Reel of a novelist in
    Mexico, came back twice and ended it (24 December, seen before it was sent). */
+/* …and a card its page is shared with, or a graphic made for the day's weather, by the folder it is kept in. */
+const MADE_FOLDER = /\/(?:template\/images?|og(?:-images?)?|opengraph(?:-image)?|social-cards?|share-cards?)\//i;
 const STAND_IN = /news[-_]?default|(?:^|[-_])default[-_](?:image|img|thumb|og|share|social|logo|\d{3,4}x\d{3,4})|place-?holder|fall-?back|no[-_]?image|(?:^|[-_])(?:site|share|social|og)[-_](?:logo|image|default)/i;
-export const isStockish = url => STOCKISH.test(String(url || '')) || isGenericName(url) || [MADE_UP, STAND_IN].some(x => x.test(String(url || '').split('?')[0].split('/').pop() || ''));
+export const isStockish = url => STOCKISH.test(String(url || '')) || isGenericName(url) || MADE_FOLDER.test(String(url || '').split('?')[0]) || [MADE_UP, STAND_IN].some(x => x.test(String(url || '').split('?')[0].split('/').pop() || ''));
 
 /* A picture its newsroom put up a week or more before the story: a file
    picture, whatever it shows. Many addresses say when ("…/uploads/2026/11/

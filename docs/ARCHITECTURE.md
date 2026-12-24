@@ -3623,6 +3623,13 @@ is built, tested when it is, and written up here when it lands.
      So the pages asked for (`scenes.mjs --pages`) are those of the place itself, in its own language: Peru's papers
      for Peru, not a site in Antigua.
 
+144. **Read what a picture says** (2026-12-24). In the lottery's Reel the voice said “the number was 11076” over people
+     holding 06703, a prize of another year, and “each of these has won 400,000 euros” over the shop that sold the
+     second prize. A picture with a number, a name or a date in it is read against the sentence over it, on the frame
+     sheet, close up where it is small. The winners' own ticket opens it now.
+145. **Eight builders began from the same look**, so seven Reels came out alike. Each starts as many looks on as its place
+     among them (`DV_SHARE`).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

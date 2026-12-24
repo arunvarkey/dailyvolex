@@ -10970,7 +10970,10 @@ ok('and the word above the headline follows the desk',
       const { isStockish } = await import('./lib/newspics.mjs');
       return isStockish('https://s.abcnews.com/images/US/abc_news_default_2000x2000_update_16x9_992.jpg') && isStockish('https://x.example/img/og-default.jpg?x=1') && isStockish('https://x.example/a/placeholder-1200.png') && isStockish('https://x.example/default-image.jpg')
         && !isStockish('https://www.heritagedaily.com/wp-content/uploads/2026/12/mieza-mosaic-1.jpg') && !isStockish('https://s.abcnews.com/images/International/greece-mosaic-ap-jef-251221_1766_hpMain_16x9_992.jpg')
-        && !isStockish('https://x.example/2026/12/court-defaulters-bank.jpg');
+        && isStockish('https://images.thedailyjagran.com/images/2026/12/23/template/image/SNOWFALL-1797998587907.webp') && isStockish('https://marsprogress.com/og/news/curiosity-longest-mars-surface-mission.jpg')
+        && MO.photoName('https://x.es/a/europapress-8046400-segundo-premio_23_1200x630.webp') === MO.photoName('https://x.es/b/europapress-8046400-segundo-premio_25_1200x1200.webp')
+        && !isStockish('https://x.example/2026/12/court-defaulters-bank.jpg')
+        && /DV_SHARE[^;]*; i > 0; i--\) look = nextLook\(look\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'));
     })());
     ok('"10 to 12" is one figure, "415 to 5" a vote of two, and a label does not end on "were"',
       fig('Around 10 to 12 fire tenders were rushed') === '[{"n":"10–12","pre":"Around","label":"fire tenders"}]'

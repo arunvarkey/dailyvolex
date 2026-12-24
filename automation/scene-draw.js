@@ -113,7 +113,10 @@
         const bh = Math.min(150, step - 110); g.fillStyle = DEEP; g.beginPath(); g.roundRect(80, y + 70, room, bh, 14); g.fill();
         const bw = Math.max(40, room * (it.n / most) * k); g.fillStyle = last ? RUST : INK; g.beginPath(); g.roundRect(80, y + 70, bw, bh, 14); g.fill();
         const v = `${it.n >= 1000 ? it.n.toLocaleString('en-US') : it.n}${s.unit ? ' ' + s.unit : ''}`;   // "400,000", not "400000"
-        g.font = `800 ${Math.round(bh * 0.5)}px ${SANS}`; // A short bar has no room for its figure: beside it, not cut off by it (mistletoe's "3", 2026-12-23).
+        g.font = `800 ${Math.round(bh * 0.5)}px ${SANS}`;
+        // …and never off the edge: "50 square metres" beside a third of a bar touched it (2026-12-24).
+        { let z = Math.round(bh * 0.5); while (z > 26 && g.measureText(v).width > Math.max(bw - 56, room - bw - 34)) { z -= 2; g.font = `800 ${z}px ${SANS}`; } }
+        // A short bar has no room for its figure: beside it, not cut off by it (mistletoe's "3", 2026-12-23).
         const fits = bw > g.measureText(v).width + 56; g.fillStyle = fits ? SAND : INK; g.textAlign = fits ? 'right' : 'left'; g.fillText(v, 80 + bw + (fits ? -28 : 22), y + 70 + bh * 0.68); g.textAlign = 'left';
       });
     },
