@@ -3673,6 +3673,10 @@ is built, tested when it is, and written up here when it lands.
      rightly taken back as party talk, nobody asked what they were protesting about, and for a day and a half that headline
      stood as told, so the islanders' own story was a repeat of it, for the lists and for the breaking watch both. Now what is
      taken back as talk stops only its own headline coming back, and `dv.mjs withdraw` says: look up what it was about.
+154. **A count of the dead goes on while a Reel waits** (`lib/feedback.mjs`, `countGrows`, 2026-12-24). Peru's landslide was told
+     at 54 in the morning and 61 were known to have died by the time the owner tapped it. The hourly check now lists every
+     Reel still waiting that counts the dead, the missing or the trapped and was looked at more than three hours ago: look it
+     up, tell it again if it has moved, and pass it again either way.
 
 ## What still grows
 

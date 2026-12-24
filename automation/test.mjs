@@ -12013,5 +12013,14 @@ ok('and the word above the headline follows the desk',
     && /talkMarked\(\[/.test(SH) && /!h\.talk/.test(SH));
 }
 
+/* Peru's landslide went out at 54 dead when it was 61: it had waited for its tap since the morning (2026-12-24). */
+{
+  const FB = await import('./lib/feedback.mjs'), now = Date.parse('2026-12-24T10:00:00Z'), reel = (narration, checked) => ({ id: 'world-1-moving', kind: 'video', checked, motion: { narration } });
+  const peru = 'At least 54 people are now known to have died. Another 60 are missing.', list = p => [{ id: 'E', kind: 'daily', sections: [{ id: 'world', stories: [], posts: [p] }] }];
+  ok('a Reel that counts the dead and has waited three hours is to be looked up again', FB.countGrows(reel(peru, '2026-12-24T05:00:00Z'), now) && !FB.countGrows(reel(peru, '2026-12-24T09:00:00Z'), now) && !FB.countGrows(reel(peru, '2026-12-22T05:00:00Z'), now)
+    && !FB.countGrows(reel('Clint Eastwood has died, two years after his last film.', '2026-12-24T05:00:00Z'), now) && !FB.countGrows(reel('Nine overs, three wickets, and not a single run.', '2026-12-24T05:00:00Z'), now)
+    && FB.owed(list(reel(peru, '2026-12-24T05:00:00Z')), { now }).some(l => /look each up again/.test(l)) && !FB.owed(list(reel(peru, '2026-12-24T05:00:00Z')), { now, posted: [{ edition: 'E', post: 'world-1-moving' }] }).some(l => /look each up again/.test(l)));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

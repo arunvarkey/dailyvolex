@@ -189,26 +189,36 @@ export function receipt(entry) {
     + ' Nothing was posted or changed by this.';
 }
 
+/* A Reel that counts the dead, waiting for the owner's tap: the count goes on without it. Peru's landslide was told at 54 in the
+   morning, was 61 by the afternoon, and went out at 54 (2026-12-24). For a day and a half; after that it is no news to send. Pure. */
+export const COUNT_HOURS = 3;
+export function countGrows(p, now = Date.now()) {
+  const at = Date.parse(p?.checked || ''), t = String(p?.motion?.narration || '');
+  if (!Number.isFinite(at) || now - at < COUNT_HOURS * 3600000 || now - at > 36 * 3600000) return false;
+  return /\b(?:at least|another|about|more than|now)\b[^.]{0,60}\b(?:dead|died|killed|missing|injured|hurt|wounded|trapped|underground)\b|\b\d[\d,]*\b[^.]{0,30}\b(?:dead|killed|missing|injured|wounded|trapped|underground)\b/i.test(t) && /\b(?:missing|underground|trapped|searching|search|at least|toll|known to have died)\b/i.test(t);
+}
+
 /* What the reading still owes the lists the app shows, one line each — printed
    with what is waiting, because that is asked every hour: cards under a
    newsroom's headline, posts without our line, Reels nobody has looked at,
    and the shares of the day's six (lib/timing.mjs). Pure. */
-export function owed(editions = [], { posted = [] } = {}) {
+export function owed(editions = [], { posted = [], now = Date.now() } = {}) {
   const out = [], gone = (e, id) => (posted || []).some(r => r.edition === e.id && r.post === id);
   for (const e of editions) {
     if (!e || ['correction', 'roundup'].includes(e.kind) || e.own) continue;
-    const bare = [], unsaid = [], unseen = [], hookless = [], part = [], ready = { india: 0, world: 0, other: 0 };
+    const bare = [], unsaid = [], unseen = [], hookless = [], part = [], counts = [], ready = { india: 0, world: 0, other: 0 };
     for (const s of e.sections || []) for (const p of s.posts || []) {
       if (gone(e, p.id)) continue;   // out already: nothing is owed on it, and it is not ready to post again
       const st = (s.stories || []).find(x => (x.display || x.headline) === p.story);
       if (p.kind === 'carousel' && st && !st.withdrawn) { if (!st.ownHeadline) bare.push(p.id); if (!st.ours) unsaid.push(p.id); if ((st.told || []).length && !st.hook) hookless.push(p.id); if ((st.told || []).length && !wholeOf(st) && !(s.posts || []).some(v => v.of === p.id && v.checked)) part.push(p.id); }
-      if (p.kind === 'video' && (p.motion || p.explain)) { if (p.checked) ready[s.id === 'india' || s.id === 'world' ? s.id : 'other']++; else unseen.push(p.id); }
+      if (p.kind === 'video' && (p.motion || p.explain)) { if (p.checked && countGrows(p, now)) counts.push(p.id); if (p.checked) ready[s.id === 'india' || s.id === 'world' ? s.id : 'other']++; else unseen.push(p.id); }
     }
     if (bare.length) out.push(`${e.id}: under a newsroom’s headline (headline.mjs --say): ${bare.join(', ')}`);
     if (unsaid.length) out.push(`${e.id}: without our line (ours.mjs --line; then told.mjs --say … --cover …): ${unsaid.join(', ')}`);
     if (hookless.length) out.push(`${e.id}: told, but without a hook, so no Reel is made (told.mjs --hook): ${hookless.join(', ')}`);
     if (part.length) out.push(`${e.id}: told, but not whole: which sentence is the news, and which says why it matters (told.mjs --news N --matters N, or tell it again): ${part.join(', ')}`);
     if (unseen.length) out.push(`${e.id}: Reels not looked at, one frame a second (motion.mjs --checked --reels …, or --drop): ${unseen.join(', ')}`);
+    if (counts.length) out.push(`${e.id}: the dead, the missing or the hurt were counted more than ${COUNT_HOURS} hours ago; look each up again, tell it again if it has moved, and pass it again either way (motion.mjs --checked): ${counts.join(', ')}`);
     if (e.kind === 'daily' || !e.kind) out.push(`${e.id}: Reels ready to post: India ${ready.india}, world ${ready.world}, other ${ready.other}`);
   }
   return out;
