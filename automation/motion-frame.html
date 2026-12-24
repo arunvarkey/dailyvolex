@@ -539,7 +539,9 @@ function drawWhere(t) {
   const from = TL.hook ? TL.hook.until + LIFT * 0.5 : 0.35, to = from + 3.05;
   if (!S.where || t < from || t > to) return;
   const on = (TL.cuts || []).filter(c => c.at <= t).pop();
-  if (on && (S.scenes || [])[on.pic]) return;   // never over a drawing's own words
+  const sc = on && (S.scenes || [])[on.pic];
+  // Never over a drawing's own words; a figure's page has room above it, and in a drawn Reel there is no photograph to stand on.
+  if (sc && !(S.plate && sc.kind === 'number' && !sc.title)) return;
   const k = easeOut((t - from) / 0.4) * clamp((to - t) / 0.3);
   if (k <= 0) return;
   // Clear of the figure's card and of Instagram's own row at the top of the screen.

@@ -992,6 +992,8 @@ const pairs = d => d.length === 3 ? `${ONES[+d[0]]} ${+d.slice(1) ? (d[1] === '0
 const MONTH_NAMES = 'January|February|March|April|May|June|July|August|September|October|November|December';
 export function numbersSaid(text) {
   return String(text || '')
+    // a number to be rung, a figure at a time: the cybercrime helpline, 1930, was "nineteen thirty", which nobody could dial (2026-12-24)
+    .replace(/\b(helplines?(?: numbers?)?(?: is| on)?[,:]?|(?:[Cc]all|[Dd]ial|[Rr]ing)(?: on)?) (\d{3,5})\b(?=\s*(?:[.,;!?)]|$|(?:or|and|if|when|to|at|free)\b))/g, (_, w, n) => `${w} ${n.split('').map(d => (d === '0' ? 'zero' : ONES[+d])).join(' ')}`)
     // times: "6:28 am", "6.15pm"
     .replace(/\b(\d{1,2})[:.](\d{2})\s*(a\.?m\.?|p\.?m\.?)(?=\W|$)/gi, (_, h, m, ap) =>
       `${numberWords(h)}${+m ? ' ' + (m[0] === '0' ? 'oh ' + ONES[+m[1]] : under100(+m)) : ''} ${/^a/i.test(ap) ? 'a m' : 'p m'}`)

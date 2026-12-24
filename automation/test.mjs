@@ -10524,6 +10524,7 @@ ok('and the word above the headline follows the desk',
     MO.forSpeech('Cybercriminals took Rs 92.5 crore, Rs 3.5 cr from the BCCI.') === 'Cybercriminals took ninety-two point five crore rupees, three point five crore rupees from the B C C I.'
     && MO.forSpeech('The US said the WHO and the UN met in the U.S. on Dec 21-22.') === 'The U S said the W H O and the U N met in the U S on December twenty-first to twenty-second.'
     && MO.forSpeech('Mr. Rao won 4-0 at No. 3, up 7.5% over 12 km, a US$ 5 million deal.') === 'Mister Rao won four-nil at Number three, up seven point five percent over twelve kilometres, a five million dollars deal.'
+    && MO.forSpeech('Tell the cybercrime helpline, 1930. Call 112 if hurt; they call 500 people born in 1930.') === 'Tell the cybercrime helpline, one nine three zero. Call one one two if hurt; they call five hundred people born in nineteen thirty.'
     && MO.forSpeech('The SIR drive and the ED case.') === 'The S I R drive and the E D case.'
     // Said as letters, or as the word they are said as.
     && MO.forSpeech('BCCI and NASA and AIADMK and CRPF and NATO.') === 'B C C I and NASA and A I A D M K and C R P F and NATO.'

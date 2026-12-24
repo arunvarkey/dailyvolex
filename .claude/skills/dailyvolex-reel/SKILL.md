@@ -106,7 +106,7 @@ sentence that begins with a word the last one ended on.
 - **Before telling a story for a Reel, ask what a camera could have seen of it.** A software accident, talks, a ruling
   about nobody known: the papers have logos and stock art. If it is useful to whoever hears it — money, a rule, an exam,
   prices, the weather to come — it is **drawn from end to end**: `scenes.mjs --plate "shield,indian-rupee,smartphone|teal"`
-  and a drawing for every sentence (docs/ARCHITECTURE.md, 165; `work/drawn.mjs <story.json> frame` shows it before it has a
+  and a drawing for every sentence (docs/ARCHITECTURE.md, 165; `node automation/by-hand/drawn.mjs <story.json> frame` shows it before it has a
   voice). Otherwise it is cards, no Reel. A 5 Ws needs a picture of the news
   as well. Two were told, made and thrown away on 2026-12-24 (an AI's virtual wedding; a school bus whose only
   photograph was of hurt children).

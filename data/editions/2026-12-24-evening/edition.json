@@ -17707,18 +17707,17 @@
           "coverLine": "Money back after an online fraud",
           "hook": "If you are cheated online, your bank may soon pay.",
           "told": [
-            "From January 1, a bank customer in India who loses up to Rs 50,000 to an online fraud can ask the bank for part of it back.",
-            "The Reserve Bank's rule is 85 paise for every rupee lost, up to Rs 25,000, once in a lifetime.",
-            "But you have five days to report it, to your bank and to the cybercrime helpline, 1930.",
-            "The old rules were for payments you never made, and the new ones also cover those you were tricked into.",
-            "If the bank says it was your own fault, it is the bank that has to prove it.",
-            "Money lost before January 1 is not covered."
+            "From January 1, a customer in India who loses up to Rs 50,000 to an online fraud can ask for part of it back.",
+            "The Reserve Bank's new rule returns 85 paise of every rupee lost, up to Rs 25,000, though only once in a lifetime.",
+            "It even covers payments you were tricked into making, where the old rules were for those you never made.",
+            "And if your bank says it was your own fault, that is for them to prove.",
+            "But there is a clock on it, because you have five days to report the fraud to them and to the cybercrime helpline, 1930."
           ],
           "whole": {
-            "news": "From January 1, a bank customer in India who loses up to Rs 50,000 to an online fraud can ask the bank for part of it back.",
-            "matters": "The old rules were for payments you never made, and the new ones also cover those you were tricked into."
+            "news": "From January 1, a customer in India who loses up to Rs 50,000 to an online fraud can ask for part of it back.",
+            "matters": "It even covers payments you were tricked into making, where the old rules were for those you never made."
           },
-          "toldAt": "2026-12-24T19:04:11.756Z",
+          "toldAt": "2026-12-24T19:28:57.816Z",
           "looked": [
             {
               "say": "From January 1, 2027, bank customers in India who lose up to Rs 50,000 to a fraudulent electronic transaction can get 85% of the net loss or Rs 25,000, whichever is lower, once in a lifetime.",
@@ -17775,12 +17774,12 @@
             },
             {
               "say": 2,
-              "word": "85",
+              "word": "returns",
               "kind": "list",
               "title": "What you can get back",
               "items": [
                 {
-                  "label": "85 paise for every rupee",
+                  "label": "85 paise of every rupee",
                   "icon": "indian-rupee"
                 },
                 {
@@ -17795,30 +17794,22 @@
             },
             {
               "say": 3,
-              "word": "five",
-              "kind": "number",
-              "big": "5 days",
-              "small": "to tell your bank, and 1930",
-              "icon": "clock"
-            },
-            {
-              "say": 4,
-              "word": "old",
+              "word": "covers",
               "kind": "list",
               "title": "What is covered",
               "items": [
                 {
-                  "label": "Payments you never made",
-                  "icon": "ban"
-                },
-                {
                   "label": "Ones you were tricked into",
                   "icon": "triangle-alert"
+                },
+                {
+                  "label": "Ones you never made",
+                  "icon": "ban"
                 }
               ]
             },
             {
-              "say": 5,
+              "say": 4,
               "word": "bank",
               "kind": "number",
               "big": "The bank",
@@ -17826,12 +17817,20 @@
               "icon": "scale"
             },
             {
-              "say": 6,
-              "word": "Money",
+              "say": 5,
+              "word": "clock",
               "kind": "number",
-              "big": "Not covered",
-              "small": "money lost before January 1",
-              "icon": "ban"
+              "big": "5 days",
+              "small": "to report the fraud",
+              "icon": "clock"
+            },
+            {
+              "say": 5,
+              "word": "helpline",
+              "kind": "number",
+              "big": "1930",
+              "small": "the cybercrime helpline",
+              "icon": "smartphone"
             }
           ],
           "plate": {
@@ -17848,7 +17847,9 @@
           "moving": {
             "at": "2026-12-24T19:27:15.622Z",
             "made": "business-4-moving"
-          }
+          },
+          "revised": 1,
+          "where": "India · January 1"
         }
       ],
       "posts": [
@@ -18160,6 +18161,6 @@
     "15 of 41 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-24T19:05:52.050Z",
-  "revisedAt": "2026-12-24T19:27:15.622Z",
+  "revisedAt": "2026-12-24T19:28:57.816Z",
   "checkedAt": "2026-12-24T19:05:52.050Z"
 }

@@ -1,0 +1,15 @@
+// A drawn Reel looked at before it has a voice: node automation/by-hand/drawn.mjs <story.json> frame   (work/drawn.jpg)
+import {readFileSync,writeFileSync,mkdirSync} from 'fs'; import {execFileSync} from 'child_process'; import * as M from '../lib/motion.mjs'; import {storyOf} from '../lib/handmade.mjs'; import {serve} from '../render.mjs'; import {launchChrome,closeChrome,openPage} from '../lib/cdp.mjs'; import {pinned,sceneBeats} from '../lib/scenes.mjs'; import {mineOf} from '../lib/better.mjs';
+const [file,look='paper']=process.argv.slice(2),raw=JSON.parse(readFileSync(file)),st=Array.isArray(raw)?storyOf(raw[0]):raw,told=[st.hook,...st.told],W=t=>t.split(/\s+/).length;
+const {server,port}=await serve(process.cwd()),chrome=await launchChrome({port:9383});
+try{const pg=await openPage(chrome.port,`http://127.0.0.1:${port}/automation/motion-frame.html`);for(let i=0;i<60;i++){try{if(await pg.evaluate("typeof window.dvLoad==='function'"))break}catch{}await new Promise(r=>setTimeout(r,200))}
+const u=await pg.evaluate(`window.dvPlate(${JSON.stringify(st.plate)},1440,1560)`,true);writeFileSync('work/drawn-plate.jpg',Buffer.from(u.split(',')[1],'base64'));
+const sc=st.scenes.map(s=>({...s,stay:true})),tl=M.voicedTimeline({...st,ours:told.join(' ')},{open:0,close:1.6,rests:M.arcOf(told).map(a=>a.rest),pictures:[{open:true},...sc.map(scene=>({scene}))],parts:told.map(t=>({text:t,seconds:W(t)/2.9}))});
+const beat=(s,pic)=>{const sn=pinned(s),i=tl.cuts.findIndex(c=>c.pic===pic);if(i<0)return sn;const nx=tl.cuts.slice(i+1).find(c=>c.pic!==pic||c.move!=='behind');const b=sceneBeats(tl,sn,tl.cuts[i].at,nx?.at??tl.endAt);return b?{...sn,beats:b}:sn};
+const ph=['/work/drawn-plate.jpg'],spec=M.spec({...st,ours:told.join(' ')},{desk:st.category,photo:ph[0],photos:[...ph,...sc.map(()=>null)],scenes:[null,...sc.map((s,i)=>beat(s,1+i))],timeline:tl,look,open:0,where:st.where||null,checked:M.newsroomsOf(st),marks:M.markedAt(st.whole,told,tl.voice.partsAt),ask:st.ask||null});
+console.log(JSON.stringify(await pg.evaluate(`window.dvLoad(${JSON.stringify(spec)})`,true)),'total',tl.total,'own',mineOf(tl,tl.cuts.map(c=>c.pic)),'drawn',mineOf(tl,sc.map((_,i)=>i+1)));
+tl.cuts.forEach((c,i)=>console.log(c.at.toFixed(1),((tl.cuts[i+1]?.at??tl.endAt)-c.at).toFixed(1),c.pic?sc[c.pic-1].kind+' '+(sc[c.pic-1].big||sc[c.pic-1].title||''):'POSTER',c.move,'|',tl.captions.filter(x=>x.at>=c.at-0.05&&x.at<(tl.cuts[i+1]?.at??tl.endAt)-0.05).flatMap(x=>x.words).join(' ')));
+mkdirSync('work/drawn',{recursive:true});execFileSync('bash',['-c','rm -f work/drawn/*']);
+const at=[0,0.4,1.2,2.4,...tl.cuts.slice(1).map((c,i)=>Math.min(c.at+2.2,(tl.cuts[i+2]?.at??tl.endAt)-0.15)),tl.endAt+1.6];
+for(const[i,t]of at.entries()){const v=await pg.evaluate(`window.dvFrame(${t.toFixed(3)},0.88)`);writeFileSync(`work/drawn/${String(i).padStart(2,'0')}.jpg`,Buffer.from(v.split(',')[1],'base64'))}
+execFileSync('montage',[...at.map((_,i)=>`work/drawn/${String(i).padStart(2,'0')}.jpg`),'-tile','7x','-geometry','270x480+4+4','work/drawn.jpg']);if(pg.errors.length)console.log(pg.errors);pg.close()}finally{await closeChrome(chrome);server.close()}process.exit(0)
