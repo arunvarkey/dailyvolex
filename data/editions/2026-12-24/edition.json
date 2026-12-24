@@ -3568,7 +3568,11 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-24T03:12:01.921Z",
+            "made": "world-9-moving"
+          }
         }
       ],
       "posts": [
@@ -4045,6 +4049,205 @@
                 "pageUrl": "https://www.iefimerida.gr/english/vast-mosaic-found-where-aristotle-taught-alexander-great-reveals-royal-first-university",
                 "look": "30125dae5b768545",
                 "middle": "62b992ce19d99383"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
+        },
+        {
+          "kind": "video",
+          "id": "world-9-moving",
+          "of": "world-9",
+          "story": "One town in Spain wins 808 million euros in the Christmas lottery",
+          "files": [
+            "data/editions/2026-12-24/world/9/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-24/world/9/moving-cover.jpg",
+          "poster": "data/editions/2026-12-24/world/9/moving-cover.jpg",
+          "small": "data/editions/2026-12-24/world/9/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-24/caption-world-9-moving.txt",
+          "alts": "",
+          "coverKey": "1|One town, one winning number",
+          "drawn": "2026-12-24T03:12:01.921Z",
+          "seconds": 42,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-24T03:12:01.921Z",
+            "script": "The top prize in Spain's Christmas lottery has gone almost entirely to one town, Aranda de Duero, worth about 808 million euros in all.",
+            "headline": "One town in Spain wins 808 million euros in the Christmas lottery",
+            "figures": [
+              "808"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 15,
+            "asked": "[null,null,null]",
+            "better": [
+              "Every picture is seen once before any of them comes back",
+              "The opening picture comes a step closer with every word",
+              "Drawings stand on the story's own photograph, where they stood on blank paper",
+              "The words still to come are lighter, so you can read on with the sound off",
+              "A time of day is said as people say it: five sixteen"
+            ],
+            "measured": {
+              "shot": 4.88,
+              "wpm": 179,
+              "sharp": 1200,
+              "asks": 1,
+              "again": 0,
+              "blank": 0
+            },
+            "hook": "What would your town do with 808 million euros?",
+            "heard": 0.9774074074074074,
+            "look": "top",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.7,
+                1
+              ],
+              [
+                6.3,
+                10
+              ],
+              [
+                9.9,
+                2
+              ],
+              [
+                14.1,
+                3
+              ],
+              [
+                17.1,
+                4
+              ],
+              [
+                21.9,
+                11
+              ],
+              [
+                26.4,
+                5
+              ],
+              [
+                30,
+                6
+              ],
+              [
+                32.7,
+                7
+              ],
+              [
+                35.1,
+                8
+              ],
+              [
+                37.8,
+                9
+              ]
+            ],
+            "narration": "What would your town do with 808 million euros? Aranda de Duero, a town in the north of Spain, has just won that in the country's Christmas lottery, nearly all of it with one number. The number was 11076, and one shop in the town had sold almost every ticket that carried it. A ticket costs 20 euros, and each of these has won 400,000 euros before tax, with more than 1,400 families said to have a share. In Spain people buy a number together, at work or in a family, and the whole country watches the draw every December. That is why a win like this does not change one life, it changes a whole town.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Spain",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "es",
+                    "label": "Aranda de Duero, Spain"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "400,000",
+                "kind": "bars",
+                "items": [
+                  {
+                    "n": 20,
+                    "label": "A ticket costs"
+                  },
+                  {
+                    "n": 400000,
+                    "label": "It won, before tax"
+                  }
+                ],
+                "unit": "euros"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://md.gsstatic.es/sfAttachPlugin/social/200289.jpg",
+                "pageUrl": "https://www.majorcadailybulletin.com/holiday/christmas/2026/12/22/148545/mallorca-misses-out-spain-million-christmas-lottery-jackpot-announced.html",
+                "look": "a5884e1f0d4ddfdd",
+                "middle": "276c9f1f4e1e3b1d"
+              },
+              {
+                "url": "https://md.gsstatic.es/sfAttachPlugin/200289.webp",
+                "pageUrl": "https://www.majorcadailybulletin.com/holiday/christmas/2026/12/22/148545/mallorca-misses-out-spain-million-christmas-lottery-jackpot-announced.html",
+                "look": "b7a54e1f0ddddde6",
+                "middle": "3325ce1e0e9fbbd3"
+              },
+              {
+                "url": "https://www.elconstitucional.es/uploads/s1/26/36/74/europapress-8039653-administracion-loteria-lotero-alberto-romero-vendido-decimo-primer-premio_23_1200x630.webp",
+                "pageUrl": "https://www.elconstitucional.es/en/qtv/more-society/christmas-lottery-2026-the-draw-will-distribute-287-billion-euros_12660_102.html",
+                "look": "849d85c1dc5edb9b",
+                "middle": "831b919a2a2b383c"
+              },
+              {
+                "url": "https://www.elconstitucional.es/uploads/s1/26/36/65/europapress-8039653-administracion-loteria-lotero-alberto-romero-vendido-decimo-primer-premio_25_1200x1200.webp",
+                "pageUrl": "https://www.elconstitucional.es/en/qtv/more-society/christmas-lottery-2026-the-draw-will-distribute-287-billion-euros_12660_102.html",
+                "look": "401612d3bf999895",
+                "middle": "401612d3bf999895"
+              },
+              {
+                "url": "https://bluewin-prod-sc-images.imgix.net/2026/12/22/051b085d-1ac2-4e50-a9e3-1a6d80d03e33.jpg?w=1200&auto=format&s=d7d917af91e147deb9dd556a7eaa2a2c",
+                "pageUrl": "https://www.bluewin.ch/en/news/spanish-provincial-town-hits-the-jackpot-in-christmas-lottery-li.3725488",
+                "look": "4d69b135a5a59d8d",
+                "middle": "2b8aa1e2a2c20b0f"
+              },
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/579ff1b27a28dbc844889bb94bf4afaf435c4199ba63f64f6170dc852e1c68fb/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fdpa_international_526%2Fc2a142ef8dfd9d883f888f0b7e946d82.jpg",
+                "pageUrl": "https://www.yahoo.com/news/world/articles/spanish-town-aranda-duero-big-161824248.html",
+                "look": "23d4d7cfe17d5959",
+                "middle": "619293cbcade9a9a"
+              },
+              {
+                "url": "https://www.thenews.com.pk/assets/uploads/2026-12-22/1428696_102952_updates.jpg",
+                "pageUrl": "https://www.thenews.com.pk/latest/1428696-fat-one-spains-famous-christmas-lottery-returns-with-29-billion-in-prizes",
+                "look": "398e4ca5d6b2b331",
+                "middle": "dc06d6d23bdaf870"
+              },
+              {
+                "url": "https://www.elconstitucional.es/uploads/s1/26/57/04/europapress-8046400-tecnico-muestra-segundo-premio-antes-introducirlo-bombo-bombo-celebracion_23_1200x630.webp",
+                "pageUrl": "https://www.elconstitucional.es/en/national/gordo-loteria-navidad-2026-ya-tiene-numero-11076-reparte-millones-en-aranda-duero-burgos-cadiz-malaga-plasencia_12738_102.html",
+                "look": "202119181c1c1a10",
+                "middle": "c6c119193c6c4818"
+              },
+              {
+                "url": "https://www.elconstitucional.es/uploads/s1/26/56/95/europapress-8046400-tecnico-muestra-segundo-premio-antes-introducirlo-bombo-bombo-celebracion_25_1200x1200.webp",
+                "pageUrl": "https://www.elconstitucional.es/en/national/gordo-loteria-navidad-2026-ya-tiene-numero-11076-reparte-millones-en-aranda-duero-burgos-cadiz-malaga-plasencia_12738_102.html",
+                "look": "e464321b3d2d1900",
+                "middle": "e464321b3d2d1900"
+              },
+              {
+                "url": "https://unn.ua/img/2026/12/23/1798043447-4364-large.webp",
+                "pageUrl": "https://unn.ua/en/news/one-number-changed-the-life-of-an-entire-city-hundreds-of-spaniards-won-808-million-euros",
+                "look": "a33331355bc35e76",
+                "middle": "e979cb7bb49abaf3"
               }
             ],
             "ear": {
@@ -5737,7 +5940,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "4 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-24T03:11:50.765Z",
+  "revisedAt": "2026-12-24T03:12:01.921Z",
   "checkedAt": "2026-12-24T02:52:44.626Z",
   "toppedAt": "2026-12-24T02:52:44.626Z"
 }
