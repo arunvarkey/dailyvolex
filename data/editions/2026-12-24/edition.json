@@ -532,7 +532,7 @@
       "stories": [
         {
           "headline": "2 tigers found dead at Bihar's Valmiki Reserve, territorial fight suspected",
-          "display": "2 tigers found dead at Bihar's Valmiki Reserve, territorial fight suspected",
+          "display": "Two tiger cubs found dead in Bihar, five tigers lost at Valmiki this year",
           "original": "2 tigers found dead at Bihar's Valmiki Reserve, territorial fight suspected",
           "truncated": false,
           "lostAttribution": false,
@@ -630,7 +630,7 @@
           "tier": "lead",
           "score": 14.9,
           "photo": {
-            "path": "work/photos/india/photo-india-2.jpg",
+            "path": "work/photos/india/own-2026-12-24-india-1.jpg",
             "credit": "Photo: India Today",
             "license": "publisher",
             "pageUrl": "https://www.indiatoday.in/india/story/valmiki-tiger-reserve-two-juvenile-tigers-found-dead-bihar-3067788-2026-12-23?utm_source=rss",
@@ -643,7 +643,80 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “2 tigers found dead at Bihar's Valmiki Reserve, territorial fight suspected”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Two tiger cubs found dead in Bihar, five tigers lost at Valmiki this year”. The card carries the photograph published with the report.",
+          "theirHeadline": "2 tigers found dead at Bihar's Valmiki Reserve, territorial fight suspected",
+          "ownHeadline": true,
+          "revised": 5,
+          "ours": "Two seven-month-old tiger cubs have been found dead near Bihar's Valmiki Tiger Reserve, taking its tiger deaths this year to five.",
+          "looked": [
+            {
+              "say": "The two cubs were found in a mustard field about 10 kilometres from the forest range, and officers do not know how they came to be there.",
+              "from": [
+                "https://www.etvbharat.com/en/state/two-tiger-cubs-found-dead-at-valmiki-tiger-reserve-in-bihar-enn26122304021",
+                "https://menafn.com/1112157814/Bihar-Two-Tiger-Cubs-Found-Dead-In-Mustard-Field-Near-Valmiki-Tiger-Reserve"
+              ]
+            },
+            {
+              "say": "Officers think the cubs were killed in a fight over territory, perhaps by an adult male, which will sometimes kill cubs that are not its own.",
+              "from": [
+                "https://www.etvbharat.com/en/state/two-tiger-cubs-found-dead-at-valmiki-tiger-reserve-in-bihar-enn26122304021",
+                "https://theprint.in/india/two-tiger-cubs-found-dead-near-valmiki-reserve-in-bihar/3134918/"
+              ]
+            }
+          ],
+          "coverLine": "Two tiger cubs, dead in a field",
+          "hook": "Two tiger cubs were found dead in a mustard field.",
+          "told": [
+            "They were seven months old, a male and a female, found on Wednesday near Valmiki Tiger Reserve in Bihar, and forest officers think a fight over territory may have killed them.",
+            "An adult male tiger will sometimes kill cubs that are not its own, but nobody can be certain until the examination of their bodies is finished.",
+            "What puzzles the officers is the place, a farm field about 10 kilometres from the forest where the cubs belonged.",
+            "Valmiki has now lost five tigers this year, and one of the others died on an illegal electric fence put up by farmers."
+          ],
+          "toldAt": "2026-12-24T02:37:51.037Z",
+          "whole": {
+            "news": "They were seven months old, a male and a female, found on Wednesday near Valmiki Tiger Reserve in Bihar, and forest officers think a fight over territory may have killed them.",
+            "matters": "Valmiki has now lost five tigers this year, and one of the others died on an illegal electric fence put up by farmers."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "Valmiki",
+              "kind": "map",
+              "map": "india",
+              "marks": [
+                {
+                  "id": "br",
+                  "label": "Valmiki, Bihar",
+                  "ll": [
+                    27.33,
+                    84.12
+                  ]
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "10",
+              "kind": "number",
+              "big": "10 km",
+              "small": "from the forest they belonged in",
+              "icon": "tree-pine"
+            },
+            {
+              "say": 4,
+              "word": "five",
+              "kind": "number",
+              "big": "5 tigers",
+              "small": "lost at Valmiki this year",
+              "icon": "paw-print"
+            }
+          ],
+          "picturePages": [
+            "now:https://www.etvbharat.com/en/state/two-tiger-cubs-found-dead-at-valmiki-tiger-reserve-in-bihar-enn26122304021",
+            "now:https://theprint.in/india/two-tiger-cubs-found-dead-near-valmiki-reserve-in-bihar/3134918/",
+            "now:https://menafn.com/1112157814/Bihar-Two-Tiger-Cubs-Found-Dead-In-Mustard-Field-Near-Valmiki-Tiger-Reserve",
+            "now:https://english.punjabkesari.com/india/two-tiger-cubs-were-found-dead-in-a-mustard-field-near-valmiki-tiger-reserve-in-bihars-west-champaran-district"
+          ]
         },
         {
           "headline": "PM Modi meets Smit Machchhar, flydubai captain stabbed in cockpit attack: ‘He shows courage with remarkable ease’",
@@ -831,7 +904,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “PM Modi meets Smit Machchhar, flydubai captain stabbed in cockpit attack: ‘He shows courage with remarkable ease’”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “PM Modi meets Smit Machchhar, flydubai captain stabbed in cockpit attack: ‘He shows courage with remarkable ease’”. The card carries the photograph published with the report.",
+          "withdrawn": "A politician meeting somebody is publicity; the attack itself was told"
         },
         {
           "headline": "India calls UNSC deadlock over Secretary-General selection very unfortunate",
@@ -971,11 +1045,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India calls UNSC deadlock over Secretary-General selection very unfortunate”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India calls UNSC deadlock over Secretary-General selection very unfortunate”. The card carries the photograph published with the report.",
+          "withdrawn": "A government's opinion of a vote that has not happened"
         },
         {
           "headline": "Coal mine tragedy: NHRC issues notices to Coal Ministry, West Bengal government, ECL CMD, DG Mines Safety",
-          "display": "Coal mine tragedy: NHRC issues notices to Coal Ministry, West Bengal government, ECL CMD, DG Mines Safety",
+          "display": "Rights commission wants answers on the Chinakuri mine within a week",
           "original": "Coal mine tragedy: NHRC issues notices to Coal Ministry, West Bengal government, ECL CMD, DG Mines Safety",
           "truncated": false,
           "lostAttribution": false,
@@ -1077,25 +1152,25 @@
           "section": "india",
           "tier": "notable",
           "score": 9.1,
-          "photo": {
-            "path": "work/photos/india/photo-india-5.jpg",
-            "credit": "Photo: The Hindu",
-            "license": "publisher",
-            "pageUrl": "https://www.thehindu.com/news/national/coal-mine-tragedy-nhrc-issues-notices-to-coal-ministry-west-bengal-government-ecl-cmd-dg-mines-safety/article71850259.ece",
-            "query": "(the feed)",
-            "url": "https://th-i.thgim.com/public/incoming/ypp756/article71850264.ece/alternates/LANDSCAPE_1200/09_lead_Chinakuri%20coal%20lead_2.jpg",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Coal mine tragedy: NHRC issues notices to Coal Ministry, West Bengal government, ECL CMD, DG Mines Safety”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Rights commission wants answers on the Chinakuri mine within a week”.",
+          "theirHeadline": "Coal mine tragedy: NHRC issues notices to Coal Ministry, West Bengal government, ECL CMD, DG Mines Safety",
+          "ownHeadline": true,
+          "revised": 4,
+          "ours": "The National Human Rights Commission has given the coal ministry, West Bengal and others one week to report on the Chinakuri mine blast.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.thehindu.com/news/national/coal-mine-tragedy-nhrc-issues-notices-to-coal-ministry-west-bengal-government-ecl-cmd-dg-mines-safety/article71850259.ece",
+            "https://th-i.thgim.com/public/incoming/ypp756/article71850264.ece/alternates/LANDSCAPE_1200/09_lead_Chinakuri%20coal%20lead_2.jpg"
+          ],
+          "photoError": "no picture — the owner’s choice"
         },
         {
           "headline": "2 Students Arrested After Firing During Clash At Gurugram University: Cops",
-          "display": "2 Students Arrested After Firing During Clash At Gurugram University: Cops",
+          "display": "Two students arrested after shots are fired at Gurugram University",
           "original": "2 Students Arrested After Firing During Clash At Gurugram University: Cops",
           "truncated": false,
           "lostAttribution": false,
@@ -1196,7 +1271,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “2 Students Arrested After Firing During Clash At Gurugram University: Cops”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Two students arrested after shots are fired at Gurugram University”.",
+          "theirHeadline": "2 Students Arrested After Firing During Clash At Gurugram University: Cops",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "Police have arrested two students after shots were fired during a clash at Gurugram University."
         },
         {
           "headline": "'Ties Were Based On Ideology': Bihar Congress Chief Says Alliance With RJD Is Over",
@@ -1334,7 +1413,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Ties Were Based On Ideology': Bihar Congress Chief Says Alliance With RJD Is Over”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Ties Were Based On Ideology': Bihar Congress Chief Says Alliance With RJD Is Over”. The card carries the photograph published with the report.",
+          "withdrawn": "Party talk"
         },
         {
           "headline": "Mekedatu dam to be built on Karnataka land, will honour Tamil Nadu's water share: Shivakumar",
@@ -1433,7 +1513,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Mekedatu dam to be built on Karnataka land, will honour Tamil Nadu's water share: Shivakumar”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Mekedatu dam to be built on Karnataka land, will honour Tamil Nadu's water share: Shivakumar”.",
+          "withdrawn": "One side's promise in a water dispute, with no answer from the other"
         },
         {
           "headline": "‘Unprecedented rush’: Kerala CM defends Sabarimala arrangements; pitches Tirupati-like entry",
@@ -1543,7 +1624,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘Unprecedented rush’: Kerala CM defends Sabarimala arrangements; pitches Tirupati-like entry”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘Unprecedented rush’: Kerala CM defends Sabarimala arrangements; pitches Tirupati-like entry”.",
+          "withdrawn": "A politician defending himself"
         },
         {
           "headline": "BJP Workers Perform 'Shuddhikaran' Of Asansol Road After Rahul Gandhi's Convoy Crosses Area",
@@ -1673,14 +1755,15 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “BJP Workers Perform 'Shuddhikaran' Of Asansol Road After Rahul Gandhi's Convoy Crosses Area”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “BJP Workers Perform 'Shuddhikaran' Of Asansol Road After Rahul Gandhi's Convoy Crosses Area”. The card carries the photograph published with the report.",
+          "withdrawn": "Party workers' stunt"
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "india-1",
-          "story": "2 tigers found dead at Bihar's Valmiki Reserve, territorial fight suspected",
+          "story": "Two tiger cubs found dead in Bihar, five tigers lost at Valmiki this year",
           "files": [
             "data/editions/2026-12-24/india/1/slide-1.jpg",
             "data/editions/2026-12-24/india/1/slide-2.jpg",
@@ -1689,7 +1772,7 @@
           ],
           "cover": "data/editions/2026-12-24/india/1/slide-1.jpg",
           "small": "data/editions/2026-12-24/india/1/small.jpg",
-          "drawn": "2026-12-24T02:33:39.450Z",
+          "drawn": "2026-12-24T02:37:45.820Z",
           "alts": "data/editions/2026-12-24/india/1/alt.json",
           "caption": "data/editions/2026-12-24/caption-india-1.txt",
           "commentOn": "",
@@ -1698,48 +1781,8 @@
         },
         {
           "kind": "carousel",
-          "id": "india-2",
-          "story": "PM Modi meets Smit Machchhar, flydubai captain stabbed in cockpit attack: ‘He shows courage with remarkable ease’",
-          "files": [
-            "data/editions/2026-12-24/india/2/slide-1.jpg",
-            "data/editions/2026-12-24/india/2/slide-2.jpg",
-            "data/editions/2026-12-24/india/2/slide-3.jpg",
-            "data/editions/2026-12-24/india/2/slide-4.jpg",
-            "data/editions/2026-12-24/india/2/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-24/india/2/slide-1.jpg",
-          "small": "data/editions/2026-12-24/india/2/small.jpg",
-          "drawn": "2026-12-24T02:33:45.133Z",
-          "alts": "data/editions/2026-12-24/india/2/alt.json",
-          "caption": "data/editions/2026-12-24/caption-india-2.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-3",
-          "story": "India calls UNSC deadlock over Secretary-General selection very unfortunate",
-          "files": [
-            "data/editions/2026-12-24/india/3/slide-1.jpg",
-            "data/editions/2026-12-24/india/3/slide-2.jpg",
-            "data/editions/2026-12-24/india/3/slide-3.jpg",
-            "data/editions/2026-12-24/india/3/slide-4.jpg",
-            "data/editions/2026-12-24/india/3/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-24/india/3/slide-1.jpg",
-          "small": "data/editions/2026-12-24/india/3/small.jpg",
-          "drawn": "2026-12-24T02:33:50.263Z",
-          "alts": "data/editions/2026-12-24/india/3/alt.json",
-          "caption": "data/editions/2026-12-24/caption-india-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-4",
-          "story": "Coal mine tragedy: NHRC issues notices to Coal Ministry, West Bengal government, ECL CMD, DG Mines Safety",
+          "story": "Rights commission wants answers on the Chinakuri mine within a week",
           "files": [
             "data/editions/2026-12-24/india/4/slide-1.jpg",
             "data/editions/2026-12-24/india/4/slide-2.jpg",
@@ -1749,7 +1792,7 @@
           ],
           "cover": "data/editions/2026-12-24/india/4/slide-1.jpg",
           "small": "data/editions/2026-12-24/india/4/small.jpg",
-          "drawn": "2026-12-24T02:33:55.566Z",
+          "drawn": "2026-12-24T02:42:30.778Z",
           "alts": "data/editions/2026-12-24/india/4/alt.json",
           "caption": "data/editions/2026-12-24/caption-india-4.txt",
           "commentOn": "",
@@ -1759,7 +1802,7 @@
         {
           "kind": "carousel",
           "id": "india-5",
-          "story": "2 Students Arrested After Firing During Clash At Gurugram University: Cops",
+          "story": "Two students arrested after shots are fired at Gurugram University",
           "files": [
             "data/editions/2026-12-24/india/5/slide-1.jpg",
             "data/editions/2026-12-24/india/5/slide-2.jpg",
@@ -1767,87 +1810,9 @@
           ],
           "cover": "data/editions/2026-12-24/india/5/slide-1.jpg",
           "small": "data/editions/2026-12-24/india/5/small.jpg",
-          "drawn": "2026-12-24T02:33:58.502Z",
+          "drawn": "2026-12-24T02:38:13.313Z",
           "alts": "data/editions/2026-12-24/india/5/alt.json",
           "caption": "data/editions/2026-12-24/caption-india-5.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-6",
-          "story": "'Ties Were Based On Ideology': Bihar Congress Chief Says Alliance With RJD Is Over",
-          "files": [
-            "data/editions/2026-12-24/india/6/slide-1.jpg",
-            "data/editions/2026-12-24/india/6/slide-2.jpg",
-            "data/editions/2026-12-24/india/6/slide-3.jpg",
-            "data/editions/2026-12-24/india/6/slide-4.jpg",
-            "data/editions/2026-12-24/india/6/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-24/india/6/slide-1.jpg",
-          "small": "data/editions/2026-12-24/india/6/small.jpg",
-          "drawn": "2026-12-24T02:34:03.947Z",
-          "alts": "data/editions/2026-12-24/india/6/alt.json",
-          "caption": "data/editions/2026-12-24/caption-india-6.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-7",
-          "story": "Mekedatu dam to be built on Karnataka land, will honour Tamil Nadu's water share: Shivakumar",
-          "files": [
-            "data/editions/2026-12-24/india/7/slide-1.jpg",
-            "data/editions/2026-12-24/india/7/slide-2.jpg",
-            "data/editions/2026-12-24/india/7/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-24/india/7/slide-1.jpg",
-          "small": "data/editions/2026-12-24/india/7/small.jpg",
-          "drawn": "2026-12-24T02:34:07.546Z",
-          "alts": "data/editions/2026-12-24/india/7/alt.json",
-          "caption": "data/editions/2026-12-24/caption-india-7.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-8",
-          "story": "‘Unprecedented rush’: Kerala CM defends Sabarimala arrangements; pitches Tirupati-like entry",
-          "files": [
-            "data/editions/2026-12-24/india/8/slide-1.jpg",
-            "data/editions/2026-12-24/india/8/slide-2.jpg",
-            "data/editions/2026-12-24/india/8/slide-3.jpg",
-            "data/editions/2026-12-24/india/8/slide-4.jpg",
-            "data/editions/2026-12-24/india/8/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-24/india/8/slide-1.jpg",
-          "small": "data/editions/2026-12-24/india/8/small.jpg",
-          "drawn": "2026-12-24T02:34:12.756Z",
-          "alts": "data/editions/2026-12-24/india/8/alt.json",
-          "caption": "data/editions/2026-12-24/caption-india-8.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-9",
-          "story": "BJP Workers Perform 'Shuddhikaran' Of Asansol Road After Rahul Gandhi's Convoy Crosses Area",
-          "files": [
-            "data/editions/2026-12-24/india/9/slide-1.jpg",
-            "data/editions/2026-12-24/india/9/slide-2.jpg",
-            "data/editions/2026-12-24/india/9/slide-3.jpg",
-            "data/editions/2026-12-24/india/9/slide-4.jpg",
-            "data/editions/2026-12-24/india/9/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-24/india/9/slide-1.jpg",
-          "small": "data/editions/2026-12-24/india/9/small.jpg",
-          "drawn": "2026-12-24T02:34:18.571Z",
-          "alts": "data/editions/2026-12-24/india/9/alt.json",
-          "caption": "data/editions/2026-12-24/caption-india-9.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -1860,7 +1825,7 @@
       "stories": [
         {
           "headline": "Dozens dead in second landslide to hit Peru in a week",
-          "display": "Dozens dead in second landslide to hit Peru in a week",
+          "display": "Peru landslide deaths rise to 54, with 60 still missing",
           "original": "Dozens dead in second landslide to hit Peru in a week",
           "truncated": false,
           "lostAttribution": false,
@@ -1925,7 +1890,9 @@
           "summaryFrom": "standfirst",
           "details": [
             "At least 34 people were killed and more than 100 others were injured after a landslide struck southern Peru’s San Gaban.",
-            "The mudslides come during increased rain and flooding linked to this year's strongest-ever El Niño phenomenon."
+            "The mudslides come during increased rain and flooding linked to this year's strongest-ever El Niño phenomenon.",
+            "At least 54 people have been confirmed dead and another 60 are missing.",
+            "The slide came down on a highway late on Monday night and destroyed 19 homes."
           ],
           "feedImage": null,
           "sources": [
@@ -1946,7 +1913,7 @@
           "tier": "lead",
           "score": 15.1,
           "photo": {
-            "path": "work/photos/world/photo-world-2.jpg",
+            "path": "work/photos/world/own-2026-12-24-world-1.jpg",
             "credit": "Photo: BBC News",
             "license": "publisher",
             "pageUrl": "https://www.bbc.co.uk/news/articles/c8755641ylxeo?at_medium=RSS&at_campaign=rss",
@@ -1959,11 +1926,87 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Dozens dead in second landslide to hit Peru in a week”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Peru landslide deaths rise to 54, with 60 still missing”. The card carries the photograph published with the report.",
+          "looked": [
+            {
+              "say": "At least 54 people have been confirmed dead and another 60 are missing.",
+              "from": [
+                "https://bnonews.com/index.php/2026/12/death-toll-from-peru-landslide-rises-to-54-60-still-missing/",
+                "https://thebostonreport.com/2026/12/23/peru-landslide-puno-san-gaban-death-toll/"
+              ]
+            },
+            {
+              "say": "The slide came down on a highway late on Monday night and destroyed 19 homes.",
+              "from": [
+                "https://bnonews.com/index.php/2026/12/death-toll-from-peru-landslide-rises-to-54-60-still-missing/",
+                "https://world-today-news.com/mudslide-buries-vehicles-interoceanica-sur-road-puno-peru-killing"
+              ]
+            },
+            {
+              "say": "It cut the road that links the mountains of Puno to the Amazon region of Madre de Dios.",
+              "from": [
+                "https://thebostonreport.com/2026/12/23/peru-landslide-puno-san-gaban-death-toll/",
+                "https://world-today-news.com/mudslide-buries-vehicles-interoceanica-sur-road-puno-peru-killing"
+              ]
+            },
+            {
+              "say": "The UN's weather agency says El Niño will be at its strongest in January.",
+              "from": [
+                "https://www.aljazeera.com/news/2026/12/23/un-says-exceptional-el-nino-will-peak-in-january-then-remain-strong",
+                "https://www.france24.com/en/environment/20261222-el-nino-to-peak-in-january-then-stay-strong-for-three-months"
+              ]
+            }
+          ],
+          "revised": 9,
+          "theirHeadline": "Dozens dead in second landslide to hit Peru in a week",
+          "ownHeadline": true,
+          "ours": "At least 54 people are dead and 60 missing after a landslide in southern Peru, the second to hit the country in a week.",
+          "picturePages": [
+            "now:https://bnonews.com/index.php/2026/12/death-toll-from-peru-landslide-rises-to-54-60-still-missing/",
+            "now:https://thebostonreport.com/2026/12/23/peru-landslide-puno-san-gaban-death-toll/",
+            "now:https://antigua.news/2026/12/22/peru-puno-san-gaban-landslide-search",
+            "now:https://www.newsy-today.com/peru-san-gaban-mudslide-kills-31-second-five-days/",
+            "now:https://www.aljazeera.com/news/2026/12/23/dozens-dead-in-second-landslide-to-hit-peru-in-a-week"
+          ],
+          "coverLine": "54 dead, 60 missing in Peru",
+          "hook": "It was late at night when the hillside came down.",
+          "told": [
+            "Mud and rock buried a highway near San Gaban, in the south of Peru, on Monday, and at least 54 people are now known to have died.",
+            "Another 60 are missing, 19 homes are gone, and the road that links the mountains to the Amazon is cut.",
+            "It is the second deadly landslide to hit Peru in a week, with rain and floods linked to this year's El Niño, the strongest there has been.",
+            "More could follow, because the UN's weather agency says El Niño will only be at its strongest in January."
+          ],
+          "toldAt": "2026-12-24T02:42:02.163Z",
+          "whole": {
+            "news": "Mud and rock buried a highway near San Gaban, in the south of Peru, on Monday, and at least 54 people are now known to have died.",
+            "matters": "More could follow, because the UN's weather agency says El Niño will only be at its strongest in January."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "Peru",
+              "kind": "map",
+              "map": "world",
+              "marks": [
+                {
+                  "id": "pe",
+                  "label": "San Gaban, Peru"
+                }
+              ]
+            },
+            {
+              "say": 2,
+              "word": "60",
+              "kind": "number",
+              "big": "60 missing",
+              "small": "and 19 homes destroyed",
+              "icon": "house"
+            }
+          ]
         },
         {
           "headline": "\"Reprehensible\": Canada Summons Russian Ambassador Over Drone Strike In Kyiv",
-          "display": "\"Reprehensible\": Canada Summons Russian Ambassador Over Drone Strike In Kyiv",
+          "display": "Russian drone strike damages Canadian diplomats' housing in Kyiv",
           "original": "\"Reprehensible\": Canada Summons Russian Ambassador Over Drone Strike In Kyiv",
           "truncated": false,
           "lostAttribution": false,
@@ -2104,11 +2147,15 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “\"Reprehensible\": Canada Summons Russian Ambassador Over Drone Strike In Kyiv”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Russian drone strike damages Canadian diplomats' housing in Kyiv”.",
+          "theirHeadline": "\"Reprehensible\": Canada Summons Russian Ambassador Over Drone Strike In Kyiv",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "A Russian drone strike has damaged a building in Kyiv with Canadian diplomats' housing in it, and Canada is summoning Russia's ambassador."
         },
         {
           "headline": "US judge halts Trump administration’s bid to expel Somali refugees",
-          "display": "US judge halts Trump administration’s bid to expel Somali refugees",
+          "display": "US judge stops the expulsion of Somali refugees for now",
           "original": "US judge halts Trump administration’s bid to expel Somali refugees",
           "truncated": false,
           "lostAttribution": false,
@@ -2237,7 +2284,7 @@
           "score": 10.05,
           "articlePhotoError": "Reuters: the article declares no picture; AP News: the article declares no picture",
           "photo": {
-            "path": "work/photos/world/photo-world-4.jpg",
+            "path": "work/photos/world/own-2026-12-24-world-3.jpg",
             "credit": "Photo: Al Jazeera",
             "license": "publisher",
             "pageUrl": "https://www.aljazeera.com/news/2026/12/24/us-judge-halts-trump-administrations-bid-to-expel-somali-refugees?traffic_source=rss",
@@ -2250,7 +2297,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US judge halts Trump administration’s bid to expel Somali refugees”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US judge stops the expulsion of Somali refugees for now”. The card carries the photograph published with the report.",
+          "theirHeadline": "US judge halts Trump administration’s bid to expel Somali refugees",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "A US judge has halted the Trump administration's attempt to expel Somali refugees."
         },
         {
           "headline": "Biggest problem isn't China, it's the Fed, says Trump over rate hikes",
@@ -2391,11 +2442,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Biggest problem isn't China, it's the Fed, says Trump over rate hikes”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Biggest problem isn't China, it's the Fed, says Trump over rate hikes”. The card carries the photograph published with the report.",
+          "withdrawn": "A politician's attack on an institution"
         },
         {
           "headline": "Court closes case against Mexican vampire author accused of inciting real-life murder",
-          "display": "Court closes case against Mexican vampire author accused of inciting real-life murder",
+          "display": "Mexico drops its case against a novelist accused over a real murder",
           "original": "Court closes case against Mexican vampire author accused of inciting real-life murder",
           "truncated": false,
           "lostAttribution": false,
@@ -2510,7 +2562,79 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Court closes case against Mexican vampire author accused of inciting real-life murder”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Mexico drops its case against a novelist accused over a real murder”.",
+          "theirHeadline": "Court closes case against Mexican vampire author accused of inciting real-life murder",
+          "ownHeadline": true,
+          "revised": 7,
+          "ours": "A court in Mexico has closed the case against a novelist whose vampire book prosecutors had blamed for a real murder.",
+          "looked": [
+            {
+              "say": "A court has closed the case, and more than 1,000 seized copies of the novel have been returned.",
+              "from": [
+                "https://abcnews.com/Entertainment/wireStory/court-closes-case-mexican-vampire-author-accused-inciting-139157745",
+                "https://www.sfgate.com/entertainment/article/court-closes-case-against-mexican-vampire-author-22595995.php"
+              ]
+            },
+            {
+              "say": "The novel came out in 2013, and he was never accused of any part in the killing in 2025.",
+              "from": [
+                "https://www.newser.com/story/402145/vampire-novelist-charged-with-inspiring-copycat-killing.html",
+                "https://abcnews.com/Entertainment/wireStory/court-closes-case-mexican-vampire-author-accused-inciting-139157745"
+              ]
+            },
+            {
+              "say": "President Claudia Sheinbaum said freedom of expression must take precedence, and the state's governor said nobody can be prosecuted for writing a novel.",
+              "from": [
+                "https://abcnews.com/Entertainment/wireStory/court-closes-case-mexican-vampire-author-accused-inciting-139157745",
+                "https://www.yahoo.com/news/world/articles/court-closes-case-against-mexican-000334772.html"
+              ]
+            }
+          ],
+          "picturePages": [
+            "now:https://abcnews.com/Entertainment/wireStory/court-closes-case-mexican-vampire-author-accused-inciting-139157745",
+            "now:https://www.yahoo.com/news/world/articles/court-closes-case-against-mexican-000334772.html",
+            "now:https://www.newser.com/story/402145/vampire-novelist-charged-with-inspiring-copycat-killing.html",
+            "now:https://www.sfgate.com/entertainment/article/court-closes-case-against-mexican-vampire-author-22595995.php"
+          ],
+          "coverLine": "Arrested over his own novel",
+          "hook": "He wrote a vampire novel, and police arrested him for it.",
+          "told": [
+            "Sergio Jesús Rodríguez, who is 59, was held in Mexico on Friday, because prosecutors said his book had led a reader to kill a young woman last year.",
+            "He was never accused of any part in the killing itself, and the book came out in 2013, twelve years before it.",
+            "Many in Mexico were angry, and even the president said that freedom of expression has to come first.",
+            "Now a court has closed the case, and more than 1,000 copies of the novel have been given back.",
+            "It matters to anyone who writes, as the state's governor now says nobody can be prosecuted for a novel."
+          ],
+          "toldAt": "2026-12-24T02:42:02.416Z",
+          "whole": {
+            "news": "Now a court has closed the case, and more than 1,000 copies of the novel have been given back.",
+            "matters": "It matters to anyone who writes, as the state's governor now says nobody can be prosecuted for a novel."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "2013",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "2013",
+                  "t": "The novel comes out"
+                },
+                {
+                  "y": "2025",
+                  "t": "The killing"
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "1,000",
+              "kind": "number",
+              "big": "1,000 copies",
+              "small": "of the novel given back, and more",
+              "icon": "book-open"
+            }
+          ]
         },
         {
           "headline": "Venezuelan shipping tycoon Ruperti says his detention followed bid to recoup $610 million from PDVSA",
@@ -2626,14 +2750,15 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Venezuelan shipping tycoon Ruperti says his detention followed bid to recoup $610 million from PDVSA”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Venezuelan shipping tycoon Ruperti says his detention followed bid to recoup $610 million from PDVSA”. The card carries the photograph published with the report.",
+          "withdrawn": "One man's account of his own case"
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "Dozens dead in second landslide to hit Peru in a week",
+          "story": "Peru landslide deaths rise to 54, with 60 still missing",
           "files": [
             "data/editions/2026-12-24/world/1/slide-1.jpg",
             "data/editions/2026-12-24/world/1/slide-2.jpg",
@@ -2641,7 +2766,7 @@
           ],
           "cover": "data/editions/2026-12-24/world/1/slide-1.jpg",
           "small": "data/editions/2026-12-24/world/1/small.jpg",
-          "drawn": "2026-12-24T02:34:23.810Z",
+          "drawn": "2026-12-24T02:40:39.710Z",
           "alts": "data/editions/2026-12-24/world/1/alt.json",
           "caption": "data/editions/2026-12-24/caption-world-1.txt",
           "commentOn": "",
@@ -2651,7 +2776,7 @@
         {
           "kind": "carousel",
           "id": "world-2",
-          "story": "\"Reprehensible\": Canada Summons Russian Ambassador Over Drone Strike In Kyiv",
+          "story": "Russian drone strike damages Canadian diplomats' housing in Kyiv",
           "files": [
             "data/editions/2026-12-24/world/2/slide-1.jpg",
             "data/editions/2026-12-24/world/2/slide-2.jpg",
@@ -2660,7 +2785,7 @@
           ],
           "cover": "data/editions/2026-12-24/world/2/slide-1.jpg",
           "small": "data/editions/2026-12-24/world/2/small.jpg",
-          "drawn": "2026-12-24T02:34:27.825Z",
+          "drawn": "2026-12-24T02:39:49.702Z",
           "alts": "data/editions/2026-12-24/world/2/alt.json",
           "caption": "data/editions/2026-12-24/caption-world-2.txt",
           "commentOn": "",
@@ -2670,7 +2795,7 @@
         {
           "kind": "carousel",
           "id": "world-3",
-          "story": "US judge halts Trump administration’s bid to expel Somali refugees",
+          "story": "US judge stops the expulsion of Somali refugees for now",
           "files": [
             "data/editions/2026-12-24/world/3/slide-1.jpg",
             "data/editions/2026-12-24/world/3/slide-2.jpg",
@@ -2678,7 +2803,7 @@
           ],
           "cover": "data/editions/2026-12-24/world/3/slide-1.jpg",
           "small": "data/editions/2026-12-24/world/3/small.jpg",
-          "drawn": "2026-12-24T02:34:31.490Z",
+          "drawn": "2026-12-24T02:40:05.892Z",
           "alts": "data/editions/2026-12-24/world/3/alt.json",
           "caption": "data/editions/2026-12-24/caption-world-3.txt",
           "commentOn": "",
@@ -2687,28 +2812,8 @@
         },
         {
           "kind": "carousel",
-          "id": "world-4",
-          "story": "Biggest problem isn't China, it's the Fed, says Trump over rate hikes",
-          "files": [
-            "data/editions/2026-12-24/world/4/slide-1.jpg",
-            "data/editions/2026-12-24/world/4/slide-2.jpg",
-            "data/editions/2026-12-24/world/4/slide-3.jpg",
-            "data/editions/2026-12-24/world/4/slide-4.jpg",
-            "data/editions/2026-12-24/world/4/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-24/world/4/slide-1.jpg",
-          "small": "data/editions/2026-12-24/world/4/small.jpg",
-          "drawn": "2026-12-24T02:34:36.404Z",
-          "alts": "data/editions/2026-12-24/world/4/alt.json",
-          "caption": "data/editions/2026-12-24/caption-world-4.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "world-5",
-          "story": "Court closes case against Mexican vampire author accused of inciting real-life murder",
+          "story": "Mexico drops its case against a novelist accused over a real murder",
           "files": [
             "data/editions/2026-12-24/world/5/slide-1.jpg",
             "data/editions/2026-12-24/world/5/slide-2.jpg",
@@ -2718,29 +2823,9 @@
           ],
           "cover": "data/editions/2026-12-24/world/5/slide-1.jpg",
           "small": "data/editions/2026-12-24/world/5/small.jpg",
-          "drawn": "2026-12-24T02:34:41.438Z",
+          "drawn": "2026-12-24T02:41:00.689Z",
           "alts": "data/editions/2026-12-24/world/5/alt.json",
           "caption": "data/editions/2026-12-24/caption-world-5.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-6",
-          "story": "Venezuelan shipping tycoon Ruperti says his detention followed bid to recoup $610 million from PDVSA",
-          "files": [
-            "data/editions/2026-12-24/world/6/slide-1.jpg",
-            "data/editions/2026-12-24/world/6/slide-2.jpg",
-            "data/editions/2026-12-24/world/6/slide-3.jpg",
-            "data/editions/2026-12-24/world/6/slide-4.jpg",
-            "data/editions/2026-12-24/world/6/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-24/world/6/slide-1.jpg",
-          "small": "data/editions/2026-12-24/world/6/small.jpg",
-          "drawn": "2026-12-24T02:34:46.623Z",
-          "alts": "data/editions/2026-12-24/world/6/alt.json",
-          "caption": "data/editions/2026-12-24/caption-world-6.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -2873,11 +2958,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Trump’s presidential library foundation signs deal to purchase Red Cross HQ for $25 mn, Democrats vow to block sale”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Trump’s presidential library foundation signs deal to purchase Red Cross HQ for $25 mn, Democrats vow to block sale”. The card carries the photograph published with the report.",
+          "withdrawn": "Party dispute over a sale"
         },
         {
           "headline": "Govt eases FDI norms for investors linked to land-border countries",
-          "display": "Govt eases FDI norms for investors linked to land-border countries",
+          "display": "India asks fewer questions of funds with links to its neighbours",
           "original": "Govt eases FDI norms for investors linked to land-border countries",
           "truncated": false,
           "lostAttribution": false,
@@ -2974,48 +3060,28 @@
           "section": "business",
           "tier": "notable",
           "score": 7.2,
-          "photo": {
-            "path": "work/photos/business/photo-business-3.jpg",
-            "credit": "Photo: The Hindu",
-            "license": "publisher",
-            "pageUrl": "https://www.thehindu.com/business/government-eases-fdi-disclosure-norms-for-investors-linked-to-land-border-countries/article71850178.ece",
-            "query": "(the feed)",
-            "url": "https://th-i.thgim.com/public/elections/6khtx1/article70900744.ece/alternates/LANDSCAPE_1200/FDI.jpg",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Govt eases FDI norms for investors linked to land-border countries”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “India asks fewer questions of funds with links to its neighbours”.",
+          "theirHeadline": "Govt eases FDI norms for investors linked to land-border countries",
+          "ownHeadline": true,
+          "revised": 3,
+          "ours": "India has cut what it asks of foreign investors with links to countries on its land border, from 25 items to 17.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.thehindu.com/business/government-eases-fdi-disclosure-norms-for-investors-linked-to-land-border-countries/article71850178.ece",
+            "https://th-i.thgim.com/public/elections/6khtx1/article70900744.ece/alternates/LANDSCAPE_1200/FDI.jpg"
+          ],
+          "photoError": "no picture — the owner’s choice"
         }
       ],
       "posts": [
         {
           "kind": "carousel",
-          "id": "business-1",
-          "story": "Trump’s presidential library foundation signs deal to purchase Red Cross HQ for $25 mn, Democrats vow to block sale",
-          "files": [
-            "data/editions/2026-12-24/business/1/slide-1.jpg",
-            "data/editions/2026-12-24/business/1/slide-2.jpg",
-            "data/editions/2026-12-24/business/1/slide-3.jpg",
-            "data/editions/2026-12-24/business/1/slide-4.jpg",
-            "data/editions/2026-12-24/business/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-24/business/1/slide-1.jpg",
-          "small": "data/editions/2026-12-24/business/1/small.jpg",
-          "drawn": "2026-12-24T02:34:52.730Z",
-          "alts": "data/editions/2026-12-24/business/1/alt.json",
-          "caption": "data/editions/2026-12-24/caption-business-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "business-2",
-          "story": "Govt eases FDI norms for investors linked to land-border countries",
+          "story": "India asks fewer questions of funds with links to its neighbours",
           "files": [
             "data/editions/2026-12-24/business/2/slide-1.jpg",
             "data/editions/2026-12-24/business/2/slide-2.jpg",
@@ -3025,7 +3091,7 @@
           ],
           "cover": "data/editions/2026-12-24/business/2/slide-1.jpg",
           "small": "data/editions/2026-12-24/business/2/small.jpg",
-          "drawn": "2026-12-24T02:34:57.913Z",
+          "drawn": "2026-12-24T02:42:15.445Z",
           "alts": "data/editions/2026-12-24/business/2/alt.json",
           "caption": "data/editions/2026-12-24/caption-business-2.txt",
           "commentOn": "",
@@ -3040,7 +3106,7 @@
       "stories": [
         {
           "headline": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
-          "display": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
+          "display": "SpaceX says it slowed Starlink in Ukraine over drones",
           "original": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
           "truncated": false,
           "lostAttribution": false,
@@ -3231,28 +3297,85 @@
           "section": "tech",
           "tier": "notable",
           "score": 13.35,
-          "photo": {
-            "path": "work/photos/tech/photo-tech-2.jpg",
-            "credit": "Photo: BBC News",
-            "license": "publisher",
-            "pageUrl": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
-            "query": "(the feed)",
-            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/e206/live/38cbdfb0-ff14-11f1-83aa-1be806eb3ef7.jpg",
-            "size": "1024×576",
-            "edge": 1024,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Musk's SpaceX says it restricted Starlink in Ukraine over drone use”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “SpaceX says it slowed Starlink in Ukraine over drones”.",
+          "theirHeadline": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
+          "ownHeadline": true,
+          "revised": 8,
+          "ours": "SpaceX says it has limited Starlink in Ukraine since October over drone use it had not allowed, and Ukrainian officials say that hurt their operations.",
+          "looked": [
+            {
+              "say": "The limit was set at 128 kilometres an hour, the highest speed allowed on Ukraine's roads.",
+              "from": [
+                "https://www.seattletimes.com/nation-world/spacex-says-it-throttled-starlink-in-ukraine-over-unauthorized-drone-use/",
+                "https://www.defensenews.com/industry/techwatch/2026/12/23/spacex-says-it-slowed-starlink-in-ukraine-claims-unauthorized-drone-use/"
+              ]
+            },
+            {
+              "say": "Ukraine says it was never warned before the limit was brought in.",
+              "from": [
+                "https://www.seattletimes.com/nation-world/spacex-says-it-throttled-starlink-in-ukraine-over-unauthorized-drone-use/",
+                "https://thehill.com/policy/defense/6300219-spacex-admits-starlink-ukraine-restrictions/"
+              ]
+            }
+          ],
+          "picturePages": [
+            "now:https://www.seattletimes.com/nation-world/spacex-says-it-throttled-starlink-in-ukraine-over-unauthorized-drone-use/",
+            "now:https://www.nbcnews.com/tech/tech-news/spacex-says-slowed-starlink-ukraine-unauthorized-drone-use-rcna616184",
+            "now:https://www.defensenews.com/industry/techwatch/2026/12/23/spacex-says-it-slowed-starlink-in-ukraine-claims-unauthorized-drone-use/",
+            "now:https://thehill.com/policy/defense/6300219-spacex-admits-starlink-ukraine-restrictions/"
+          ],
+          "coverLine": "SpaceX slowed Starlink in Ukraine",
+          "hook": "Ukraine's Starlink slowed in October, and now there is an answer.",
+          "told": [
+            "SpaceX, which runs Starlink, says it put a speed limit on it in October, because Ukraine was using it for drones without permission.",
+            "The limit was 128 kilometres an hour, the most a car may do on Ukraine's roads, so that nothing flying faster could stay connected.",
+            "But Ukraine says it was never warned, and its officials say the change got in the way of their operations against Russia.",
+            "The company says the limit is still there in the parts of Ukraine that Russia holds, and it shows how far a country at war can depend on one private company."
+          ],
+          "toldAt": "2026-12-24T02:42:09.277Z",
+          "whole": {
+            "news": "SpaceX, which runs Starlink, says it put a speed limit on it in October, because Ukraine was using it for drones without permission.",
+            "matters": "The company says the limit is still there in the parts of Ukraine that Russia holds, and it shows how far a country at war can depend on one private company."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "October",
+              "kind": "map",
+              "map": "world",
+              "marks": [
+                {
+                  "id": "ua",
+                  "label": "Ukraine"
+                }
+              ]
+            },
+            {
+              "say": 2,
+              "word": "128",
+              "kind": "number",
+              "big": "128 km/h",
+              "small": "the limit put on Starlink",
+              "icon": "satellite"
+            }
+          ],
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
+            "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/e206/live/38cbdfb0-ff14-11f1-83aa-1be806eb3ef7.jpg"
+          ],
+          "photoError": "no picture — the owner’s choice"
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "tech-1",
-          "story": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use",
+          "story": "SpaceX says it slowed Starlink in Ukraine over drones",
           "files": [
             "data/editions/2026-12-24/tech/1/slide-1.jpg",
             "data/editions/2026-12-24/tech/1/slide-2.jpg",
@@ -3262,7 +3385,7 @@
           ],
           "cover": "data/editions/2026-12-24/tech/1/slide-1.jpg",
           "small": "data/editions/2026-12-24/tech/1/small.jpg",
-          "drawn": "2026-12-24T02:35:02.966Z",
+          "drawn": "2026-12-24T02:42:41.433Z",
           "alts": "data/editions/2026-12-24/tech/1/alt.json",
           "caption": "data/editions/2026-12-24/caption-tech-1.txt",
           "commentOn": "",
@@ -3277,7 +3400,7 @@
       "stories": [
         {
           "headline": "Anti-doping bill passed in Rajya Sabha; Union minister Mansukh Mandaviya says no criminal action against athletes",
-          "display": "Anti-doping bill passed in Rajya Sabha; Union minister Mansukh Mandaviya says no criminal action against athletes",
+          "display": "Rajya Sabha passes a bill to jail those who supply banned drugs in sport",
           "original": "Anti-doping bill passed in Rajya Sabha; Union minister Mansukh Mandaviya says no criminal action against athletes",
           "truncated": false,
           "lostAttribution": false,
@@ -3398,7 +3521,7 @@
           "tier": "significant",
           "score": 12,
           "photo": {
-            "path": "work/photos/sports/photo-sports-2.jpg",
+            "path": "work/photos/sports/own-2026-12-24-sports-1.jpg",
             "credit": "Photo: Deccan Herald",
             "license": "publisher",
             "pageUrl": "https://www.deccanherald.com/india/anti-doping-bill-passed-in-rajya-sabha-mandaviya-says-no-criminal-action-against-athletes-4265603",
@@ -3411,7 +3534,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Anti-doping bill passed in Rajya Sabha; Union minister Mansukh Mandaviya says no criminal action against athletes”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Rajya Sabha passes a bill to jail those who supply banned drugs in sport”. The card carries the photograph published with the report.",
+          "ours": "The Rajya Sabha has passed a bill to jail those who supply banned substances in sport, and the minister says athletes would not face criminal action.",
+          "revised": 3,
+          "theirHeadline": "Anti-doping bill passed in Rajya Sabha; Union minister Mansukh Mandaviya says no criminal action against athletes",
+          "ownHeadline": true
         },
         {
           "headline": "Nikkhil aims to build on a breakthrough year",
@@ -3503,14 +3630,15 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Nikkhil aims to build on a breakthrough year”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Nikkhil aims to build on a breakthrough year”. The card carries the photograph published with the report.",
+          "withdrawn": "A feature in one newsroom"
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "sports-1",
-          "story": "Anti-doping bill passed in Rajya Sabha; Union minister Mansukh Mandaviya says no criminal action against athletes",
+          "story": "Rajya Sabha passes a bill to jail those who supply banned drugs in sport",
           "files": [
             "data/editions/2026-12-24/sports/1/slide-1.jpg",
             "data/editions/2026-12-24/sports/1/slide-2.jpg",
@@ -3520,28 +3648,9 @@
           ],
           "cover": "data/editions/2026-12-24/sports/1/slide-1.jpg",
           "small": "data/editions/2026-12-24/sports/1/small.jpg",
-          "drawn": "2026-12-24T02:35:08.267Z",
+          "drawn": "2026-12-24T02:39:30.980Z",
           "alts": "data/editions/2026-12-24/sports/1/alt.json",
           "caption": "data/editions/2026-12-24/caption-sports-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "sports-2",
-          "story": "Nikkhil aims to build on a breakthrough year",
-          "files": [
-            "data/editions/2026-12-24/sports/2/slide-1.jpg",
-            "data/editions/2026-12-24/sports/2/slide-2.jpg",
-            "data/editions/2026-12-24/sports/2/slide-3.jpg",
-            "data/editions/2026-12-24/sports/2/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-24/sports/2/slide-1.jpg",
-          "small": "data/editions/2026-12-24/sports/2/small.jpg",
-          "drawn": "2026-12-24T02:35:12.347Z",
-          "alts": "data/editions/2026-12-24/sports/2/alt.json",
-          "caption": "data/editions/2026-12-24/caption-sports-2.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -3675,60 +3784,32 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Aneet Padda pens birthday note for Ahaan Panday amid dating buzz”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Aneet Padda pens birthday note for Ahaan Panday amid dating buzz”. The card carries the photograph published with the report.",
+          "withdrawn": "Gossip"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "entertainment-1",
-          "story": "Aneet Padda pens birthday note for Ahaan Panday amid dating buzz",
-          "files": [
-            "data/editions/2026-12-24/entertainment/1/slide-1.jpg",
-            "data/editions/2026-12-24/entertainment/1/slide-2.jpg",
-            "data/editions/2026-12-24/entertainment/1/slide-3.jpg",
-            "data/editions/2026-12-24/entertainment/1/slide-4.jpg",
-            "data/editions/2026-12-24/entertainment/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-24/entertainment/1/slide-1.jpg",
-          "small": "data/editions/2026-12-24/entertainment/1/small.jpg",
-          "drawn": "2026-12-24T02:35:17.690Z",
-          "alts": "data/editions/2026-12-24/entertainment/1/alt.json",
-          "caption": "data/editions/2026-12-24/caption-entertainment-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
-    "INDIA: \"2 tigers found dead at Bihar's Valmiki Reser…\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Two 7-month-old tiger cubs found dead in Bihar’s Valmiki Tiger Reserve”.",
-    "INDIA: \"PM Modi meets Smit Machchhar, flydubai capta…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Flydubai Captain 'HERO' Smit Machchhar meets PM Modi along with family”.",
-    "INDIA: \"India calls UNSC deadlock over Secretary-Gen…\" was shortened — it lost “pushes for urgent reform as Catherine Pollard appointed caretaker chief”.",
-    "INDIA: \"2 Students Arrested After Firing During Clas…\" — The headline keeps this as somebody’s account; Press Trust of India states it as fact: “2 students arrested after firing during clash at Sushant University in Gurugram”.",
+    "INDIA: \"Two tiger cubs found dead in Bihar, five tig…\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Two 7-month-old tiger cubs found dead in Bihar’s Valmiki Tiger Reserve”.",
+    "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: \"Two students arrested after shots are fired …\" — The headline keeps this as somebody’s account; Press Trust of India states it as fact: “2 students arrested after firing during clash at Sushant University in Gurugram”.",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: \"'Ties Were Based On Ideology': Bihar Congres…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “There should not be any confusion that alliance with RJD has ended: Bihar Congress Chief Rajesh Ram”.",
-    "INDIA: \"Mekedatu dam to be built on Karnataka land, …\" — The headline keeps this as somebody’s account; Deccan Herald states it as fact: “Tamil Nadu MPs oppose Karnataka's Mekedatu dam, pitch Hogenakkal as alternative”.",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: \"BJP Workers Perform 'Shuddhikaran' Of Asanso…\" — The second card says “face-off” — a disagreement told as a fight. It is the outlet’s word.",
-    "INDIA: \"BJP Workers Perform 'Shuddhikaran' Of Asanso…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “BJP Workers Sprinkle Gangajal On Road After Rahul Gandhi's Visit To Bengal”.",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
-    "INTERNATIONAL: \"\"Reprehensible\": Canada Summons Russian Amba…\" — The headline keeps this as somebody’s account; CBC states it as fact: “Russian drone strike hit Canadian diplomatic housing in Kyiv, Anand confirms”.",
+    "INTERNATIONAL: \"Russian drone strike damages Canadian diplom…\" — The headline keeps this as somebody’s account; CBC states it as fact: “Russian drone strike hit Canadian diplomatic housing in Kyiv, Anand confirms”.",
     "INTERNATIONAL: no photo — every candidate failed to download (only 10 KB — furniture, not a photograph)",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
-    "INTERNATIONAL: \"Biggest problem isn't China, it's the Fed, s…\" — The headline keeps this as somebody’s account; The Tribune states it as fact: “Biggest problem isnt China, its the Fed: Trump escalates clash with central bank over interest rate hikes”.",
-    "INTERNATIONAL: \"Biggest problem isn't China, it's the Fed, s…\" — Told only by Indian outlets (Business Standard, The Economic Times, The Tribune) — no outlet from any other country is among the sources.",
-    "INTERNATIONAL: \"Court closes case against Mexican vampire au…\" — The headline keeps this as somebody’s account; The Guardian states it as fact: “Outcry as Mexican vampire author charged with inciting real-life murder”.",
+    "INTERNATIONAL: \"Mexico drops its case against a novelist acc…\" — The headline keeps this as somebody’s account; The Guardian states it as fact: “Outcry as Mexican vampire author charged with inciting real-life murder”.",
     "INTERNATIONAL: no photo — every candidate failed to download (only 5 KB — furniture, not a photograph; HTTP 401)",
-    "BUSINESS: \"Trump’s presidential library foundation sign…\" — The second card says “historic” — a verdict on the event. It is the outlet’s word.",
-    "BUSINESS: \"Trump’s presidential library foundation sign…\" — The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Why are Democrats calling out Trump’s $25m Red Cross building deal?”.",
+    "BUSINESS: no photo — no picture — the owner’s choice",
     "TECHNOLOGY: also carried by The Straits Times, South China Morning Post — not counted as corroboration.",
-    "TECHNOLOGY: \"Musk's SpaceX says it restricted Starlink in…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “Ukraine Used Starlink For Drone Warfare: SpaceX On Starshield Speed Curbs”.",
-    "SPORTS: \"Anti-doping bill passed in Rajya Sabha; Unio…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “No criminal action against athletes: Anti-doping Bill passed as Mandaviya targets suppliers”.",
-    "SPORTS: \"Nikkhil aims to build on a breakthrough year…\" has only ONE newsroom behind it.",
+    "TECHNOLOGY: \"SpaceX says it slowed Starlink in Ukraine ov…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “Ukraine Used Starlink For Drone Warfare: SpaceX On Starshield Speed Curbs”.",
+    "TECHNOLOGY: no photo — no picture — the owner’s choice",
+    "SPORTS: \"Rajya Sabha passes a bill to jail those who …\" — The headline keeps this as somebody’s account; Times of India states it as fact: “No criminal action against athletes: Anti-doping Bill passed as Mandaviya targets suppliers”.",
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
-    "16 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "4 of 10 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ],
+  "revisedAt": "2026-12-24T02:42:35.846Z",
+  "checkedAt": "2026-12-24T02:33:31.131Z"
 }
