@@ -2401,7 +2401,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-24T03:22:55.525Z",
+            "at": "2026-12-24T03:36:46.828Z",
             "made": "world-1-moving"
           },
           "photoPassed": [
@@ -3099,11 +3099,7 @@
             "f03c95949e3b7cf8",
             "92929696969292b2",
             "98ba5959516278e0"
-          ],
-          "moving": {
-            "at": "2026-12-24T03:29:22.904Z",
-            "made": "world-5-moving"
-          }
+          ]
         },
         {
           "headline": "Venezuelan shipping tycoon Ruperti says his detention followed bid to recoup $610 million from PDVSA",
@@ -3851,11 +3847,11 @@
           "caption": "data/editions/2026-12-24/caption-world-1-moving.txt",
           "alts": "",
           "coverKey": "1|54 dead, 60 missing in Peru",
-          "drawn": "2026-12-24T03:22:55.525Z",
+          "drawn": "2026-12-24T03:36:46.828Z",
           "seconds": 34,
           "checked": null,
           "motion": {
-            "made": "2026-12-24T03:22:55.525Z",
+            "made": "2026-12-24T03:36:46.828Z",
             "script": "At least 54 people are dead and 60 missing after a landslide in southern Peru, the second to hit the country in a week.",
             "headline": "Peru landslide deaths rise to 54, with 60 still missing",
             "figures": [
@@ -3884,7 +3880,7 @@
             },
             "hook": "It was late at night when the hillside came down.",
             "heard": 0.9925925925925926,
-            "look": "paper",
+            "look": "top",
             "mood": "grief",
             "music": "news bed, sombre",
             "shown": [
@@ -3898,11 +3894,11 @@
               ],
               [
                 6.4,
-                5
+                4
               ],
               [
                 11.2,
-                6
+                5
               ],
               [
                 14.7,
@@ -3914,19 +3910,19 @@
               ],
               [
                 20.4,
-                4
-              ],
-              [
-                23.2,
                 0
               ],
               [
-                26.1,
+                23.2,
                 1
               ],
               [
-                29.1,
+                26.1,
                 2
+              ],
+              [
+                29.1,
+                3
               ]
             ],
             "narration": "It was late at night when the hillside came down. Mud and rock buried a highway near San Gaban, in the south of Peru, on Monday, and at least 54 people are now known to have died. Another 60 are missing, 19 homes are gone, and the road that links the mountains to the Amazon is cut. It is the second deadly landslide to hit Peru in a week, with rain and floods linked to this year's El Niño, the strongest there has been. More could follow, because the UN's weather agency says El Niño will only be at its strongest in January.",
@@ -3939,7 +3935,11 @@
                 "marks": [
                   {
                     "id": "pe",
-                    "label": "San Gaban, Peru"
+                    "label": "San Gaban, Peru",
+                    "ll": [
+                      -13.44,
+                      -70.4
+                    ]
                   }
                 ]
               },
@@ -3960,18 +3960,6 @@
                 "middle": "8d1b5b9e36a4a4a6"
               },
               {
-                "url": "https://elcomercio.pe/resizer/v2/QPIWZFD7UJCD7JMMU7WOFQN74A.jpeg?auth=d9fee4bf26e22fb71ef1f5f58d6202ed8c9b0f69627940785c4fdbd9d6cdc709&width=1200&height=528&quality=75&smart=true",
-                "pageUrl": "https://elcomercio.pe/peru/puno/puno-huaico-de-gran-magnitud-en-san-gaban-arrastra-buses-y-combis-y-deja-muertos-y-desaparecidos-ultimas-noticia/",
-                "look": "0d0c27238574240e",
-                "middle": "4347c66023664507"
-              },
-              {
-                "url": "https://f.rpp-noticias.io/2026/12/22/403540_1941926.jpg?width=1200&quality=80",
-                "pageUrl": "https://rpp.pe/peru/puno/huaico-en-puno-aumenta-cifra-de-muertos-en-san-gaban-noticia-1724007",
-                "look": "9ae1250d8fb7ff5f",
-                "middle": "686149179f77ec7f"
-              },
-              {
                 "url": "https://f.rpp-noticias.io/2026/12/22/023802_1941928.jpg?width=1200&quality=80",
                 "pageUrl": "https://rpp.pe/peru/puno/huaico-en-puno-aumenta-cifra-de-muertos-en-san-gaban-noticia-1724007",
                 "look": "9ca68aa8989a9a9a",
@@ -3982,13 +3970,19 @@
                 "pageUrl": "https://bnonews.com/index.php/2026/12/death-toll-from-peru-landslide-rises-to-54-60-still-missing/",
                 "look": "7f7f3e55c79d3d6a",
                 "middle": "feae6d339b36d99d"
+              },
+              {
+                "url": "https://diariocorreo.pe/resizer/v2/4NGROB5VRFDXHNJQSR752NSXFU.png?auth=f02f946c4908265a58b3517a5c96b1f39f4aa93667fadef28f2f30e924367e08&width=1200&height=528&quality=75&smart=true",
+                "pageUrl": "https://diariocorreo.pe/edicion/puno/huaico-en-puno-mas-de-250-efectivos-buscan-a-60-desaparecidos-en-san-gaban-noticia",
+                "look": "677375272f0f0eac",
+                "middle": "e7c6fbaba7a716a6"
               }
             ],
             "ear": {
               "heard": 1,
               "bad": []
             },
-            "tries": 2
+            "tries": 3
           }
         },
         {
@@ -4169,196 +4163,6 @@
             ],
             "ear": {
               "heard": 0.983,
-              "bad": []
-            },
-            "tries": 1
-          }
-        },
-        {
-          "kind": "video",
-          "id": "world-5-moving",
-          "of": "world-5",
-          "story": "Mexico drops its case against a novelist accused over a real murder",
-          "files": [
-            "data/editions/2026-12-24/world/5/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-24/world/5/moving-cover.jpg",
-          "poster": "data/editions/2026-12-24/world/5/moving-cover.jpg",
-          "small": "data/editions/2026-12-24/world/5/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-24/caption-world-5-moving.txt",
-          "alts": "",
-          "coverKey": "1|Arrested over his own novel",
-          "drawn": "2026-12-24T03:29:22.904Z",
-          "seconds": 42,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-24T03:29:22.904Z",
-            "script": "A court in Mexico has closed the case against a novelist whose vampire book prosecutors had blamed for a real murder.",
-            "headline": "Mexico drops its case against a novelist accused over a real murder",
-            "figures": [],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 15,
-            "asked": "[null,null,null]",
-            "better": [
-              "Every picture is seen once before any of them comes back",
-              "The opening picture comes a step closer with every word",
-              "Drawings stand on the story's own photograph, where they stood on blank paper",
-              "The words still to come are lighter, so you can read on with the sound off",
-              "A time of day is said as people say it: five sixteen"
-            ],
-            "measured": {
-              "shot": 4.3,
-              "wpm": 181,
-              "sharp": 1200,
-              "asks": 2,
-              "again": 0,
-              "blank": 0
-            },
-            "hook": "He wrote a vampire novel, and police arrested him for it.",
-            "heard": 0.9657951697425382,
-            "look": "frame",
-            "mood": "justice",
-            "music": "news bed, standard",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                4,
-                1
-              ],
-              [
-                7.8,
-                5
-              ],
-              [
-                11.4,
-                2
-              ],
-              [
-                14.1,
-                3
-              ],
-              [
-                18.4,
-                6
-              ],
-              [
-                21.8,
-                4
-              ],
-              [
-                24.2,
-                0
-              ],
-              [
-                27.3,
-                1
-              ],
-              [
-                29.7,
-                7
-              ],
-              [
-                33.1,
-                2
-              ],
-              [
-                35.8,
-                8
-              ]
-            ],
-            "narration": "He wrote a vampire novel, and police arrested him for it. Sergio Jesús Rodríguez, who is 59, was held in Mexico on Friday, because prosecutors said his book had led a reader to kill a young woman last year. He was never accused of any part in the killing itself, and the book came out in 2013, twelve years before it. Many in Mexico were angry, and even the president said that freedom of expression has to come first. Now a court has closed the case, and more than 1,000 copies of the novel have been given back. It matters to anyone who writes, as the state's governor now says nobody can be prosecuted for a novel.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "Mexico",
-                "kind": "map",
-                "map": "world",
-                "marks": [
-                  {
-                    "id": "mx",
-                    "label": "Mexico"
-                  }
-                ]
-              },
-              {
-                "say": 2,
-                "word": "2013",
-                "kind": "years",
-                "items": [
-                  {
-                    "y": "2013",
-                    "t": "The novel comes out"
-                  },
-                  {
-                    "y": "2025",
-                    "t": "The killing"
-                  }
-                ]
-              },
-              {
-                "say": 4,
-                "word": "1,000",
-                "kind": "number",
-                "big": "1,000 copies",
-                "small": "of the novel given back, and more",
-                "icon": "book-open"
-              },
-              {
-                "say": 5,
-                "word": "governor",
-                "kind": "list",
-                "title": "What Mexico says now",
-                "items": [
-                  {
-                    "label": "Free expression comes first",
-                    "icon": "megaphone"
-                  },
-                  {
-                    "label": "No trial for writing a novel",
-                    "icon": "gavel"
-                  }
-                ]
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/16cc8026724feeab5d2e04b38f2ac3cd6bb0a64de76a544077d81debf40d4c20/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fap.org%2F84c83aad3866a7f4a2df54fc3b02af3c.jpg",
-                "pageUrl": "https://www.yahoo.com/news/world/articles/court-closes-case-against-mexican-000334772.html",
-                "look": "73636cedd496d494",
-                "middle": "b1c9caca22139736"
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/027438e9c98b9281991e72528ec1cee5f0675a740a7af4d34e7db41ea7c17f94/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fap.org%2F10aa97bc9621eaa1d1d3cfcad7dbd9dd.jpg",
-                "pageUrl": "https://www.yahoo.com/news/world/articles/court-closes-case-against-mexican-000334772.html",
-                "look": "cb96666676f3f3f2",
-                "middle": "8bb5c5c3f2f3b3f3"
-              },
-              {
-                "url": "https://www.infobae.com/resizer/v2/Y7T4Z2KPVBDHTMU43L4GJTA2XI.jpg?auth=e6f27752a88e94c6a430cd057b82b670a5a16746e449efbed567580f96e9de8a&smart=true&width=1200&height=512&quality=85",
-                "pageUrl": "https://www.infobae.com/america/the-new-york-times/2026/12/22/escribio-una-novela-de-vampiros-autoridades-de-mexico-lo-acusan-de-inspirar-un-asesinato/",
-                "look": "4831554dce5ae272",
-                "middle": "04f0732f8e2c60e1"
-              },
-              {
-                "url": "https://static.eldiario.es/clip/0f80d519-27aa-43f1-95ca-e6ea2067e929_facebook-aspect-ratio-1200-675_default_0.jpg",
-                "pageUrl": "https://www.eldiario.es/cultura/fiscalia-mexicana-detiene-escritor-novela-vampiros-apologia-feminicidio_1_13752619.html",
-                "look": "71797979393929cc",
-                "middle": "f0b4a4b4bcf4c60f"
-              },
-              {
-                "url": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-12/a-b72c17.jpg",
-                "pageUrl": "https://www.telemundo.com/noticias/noticias-telemundo/internacional/sergio-rodriguez-escrito-mexico-novela-vampiros-asesinato-jalisco-rcna615960",
-                "look": "92929696969292b2",
-                "middle": "98ba5959516278e0"
-              }
-            ],
-            "ear": {
-              "heard": 1,
               "bad": []
             },
             "tries": 1
@@ -5895,7 +5699,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "4 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-24T03:29:22.904Z",
+  "revisedAt": "2026-12-24T03:36:46.828Z",
   "checkedAt": "2026-12-24T02:52:44.626Z",
   "toppedAt": "2026-12-24T02:52:44.626Z"
 }
