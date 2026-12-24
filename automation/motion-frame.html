@@ -106,6 +106,7 @@ function subjectAt(img) {
 const KIT = {};
 let GROUNDS = [];   // the story's photographs, soft, for its drawings to stand on: the one it opens on, then the others
 let PERSON = [];
+let FACE = false;   // whether a face was found in the picture it opens on
 // A shot's place across the picture, kept to where the person stays between the edges.
 function hold(pic, img, w, h, zoom, fx) {
   const m = PERSON[pic]; if (m == null) return fx;
@@ -587,7 +588,7 @@ function drawHook(t) {
   const cover0 = Math.max(W / f.img.width, PH / f.img.height), known = PERSON[OPEN] != null, punch = near ? Math.max(1.12, Math.min(known ? 1.34 : 1.16, 2.7 / cover0)) : 1;
   const z = (1.04 + 0.018 * h.words.slice(0, 11).reduce((a, x) => a + easeOut((t - x.at) / 0.3), 0) + 0.2 * soft * rush) * punch + snap;
   const along = clamp(t / (h.until + LIFT)), home0 = hold(OPEN, f.img, W, PH, z, known ? 0.3 + 0.4 * along : 0.46 + 0.08 * along), side = home0 > 0.5 ? -1 : 1;
-  const fx = clamp(home0 + side * 0.34 * soft * rush), fy = (S.focusY ?? 0.42) * (near && known ? 0.75 : 1);
+  const fx = clamp(home0 + side * 0.34 * soft * rush), fy = (S.focusY ?? 0.42) * (near && FACE ? 0.75 : 1);   // higher only for a face: a turtle low on the beach went under the words
   ctx.save(); ctx.filter = 'blur(38px) saturate(1.25) brightness(0.9)';
   cover(f.img, -90, PH - 560, W + 180, H - PH + 650, 1.05, fx, 1); ctx.restore();
   if (!SOFT_EDGE) { SOFT_EDGE = document.createElement('canvas'); SOFT_EDGE.width = W; SOFT_EDGE.height = PH; }
@@ -701,6 +702,7 @@ window.dvLoad = async (spec) => {
      seconds, twice, because a FILE picture was not held at all (Mahmood Habibi, 2026-12-23). */
   const whole = (img, i) => (S.files || [])[i] && (img.height > img.width * 0.9 || img.width < 900);
   PERSON = IMGS.map((img, i) => (CLIPS[i] || (S.scenes || [])[i] ? null : (S.holds || [])[i] ?? (whole(img, i) ? null : personAt(img) ?? subjectAt(img))));
+  FACE = !!IMGS[OPEN] && !CLIPS[OPEN] && !(S.scenes || [])[OPEN] && personAt(IMGS[OPEN]) != null;
   HEAD = fit(S.headline, 700, SERIF, [66, 62, 58, 54, 50, 46, 42], W - 2 * PAD, 146, 1.06);
   LAST = fit(S.ask || S.headline, 700, SERIF, [96, 90, 84, 78, 72, 66], W - 2 * PAD, 330, 1.08);
   HOOKED = TL.hook ? fit(TL.hook.words.map(x => x.w).join(' '), 700, SERIF, [150, 140, 130, 120, 110, 100, 92, 84], W - 2 * PAD, 620, 1.04) : null;

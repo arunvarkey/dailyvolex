@@ -10966,7 +10966,7 @@ ok('and the word above the headline follows the desk',
     return S({ until: 3, words: words(at, six) }) === 1.3 && S({ until: 3, words: words(at, turn) }) === 1.3 && S({ until: 1.4, words: words(at, six) }) === null && S({ until: 3, words: words(at, six).slice(0, 3) }) === null && S(null) === null
       && tl.hook.cut > 0.8 && tl.hook.cut < tl.hook.until - 0.69
       && B.whyStill(m(1.2)) && !B.whyStill(m(4)) && !B.whyStill(m(2.4, { quiet: true })) && B.whyStill(m(1.4, { quiet: true })) && !B.whyStill({ form: 16, measured: { stir: 0.5 } }) && !B.whyStill(m(null))
-      && B.measure('news', { tl, words: 20 }).twoshot === 1 && /rush = 1 - easeOut\(t \/ RUSH\)/.test(page) && /drawImage\(FIRST, 0, -H \* \(1 - a\)\)/.test(page) && /send it to a friend/.test(page) && /stir: stirOf\(dir\.film\)/.test(maker) && /throw new Error\(`\$\{id\}: \$\{whyStill/.test(maker);
+      && B.measure('news', { tl, words: 20 }).twoshot === 1 && /rush = 1 - easeOut\(t \/ RUSH\)/.test(page) && /near && FACE \? 0\.75 : 1/.test(page) && /FACE = [^;]*personAt\(IMGS\[OPEN\]\) != null/.test(page) && /drawImage\(FIRST, 0, -H \* \(1 - a\)\)/.test(page) && /send it to a friend/.test(page) && /stir: stirOf\(dir\.film\)/.test(maker) && /throw new Error\(`\$\{id\}: \$\{whyStill/.test(maker);
   })());
   /* The owner sent Facebook's page the same evening: "the greatest distribution when they primarily post content that is created by them". */
   ok('how much of a Reel is our own work is measured, by its time, and more of it is better', await (async () => {
