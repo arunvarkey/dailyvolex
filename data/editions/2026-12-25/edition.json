@@ -2841,10 +2841,12 @@
               "title": "Why it spread so fast",
               "items": [
                 {
-                  "label": "Gas cylinders went off"
+                  "label": "Gas cylinders went off",
+                  "icon": "flame"
                 },
                 {
-                  "label": "Boats and huts side by side"
+                  "label": "Boats and huts side by side",
+                  "icon": "ship"
                 }
               ]
             },
@@ -2854,19 +2856,21 @@
               "kind": "number",
               "big": "Not known yet",
               "small": "what started the fire",
-              "icon": "flame"
+              "icon": "search"
             },
             {
               "say": 5,
-              "word": "home",
+              "word": "living",
               "kind": "list",
               "title": "What a houseboat is",
               "items": [
                 {
-                  "label": "A home"
+                  "label": "A home",
+                  "icon": "house"
                 },
                 {
-                  "label": "A living"
+                  "label": "A living",
+                  "icon": "briefcase"
                 }
               ]
             }
@@ -2895,7 +2899,47 @@
               "url": "https://kimskashmir.com/wp-content/uploads/2026/12/44BB2844-6F8D-4470-A9E0-4233765F13DC.jpeg",
               "page": "https://kimskashmir.com/several-houseboats-huts-damaged-in-major-dal-lake-fire-no-casualties/"
             }
-          ]
+          ],
+          "pictureAt": [
+            {
+              "match": "641772",
+              "say": 1,
+              "word": "Srinagar"
+            },
+            {
+              "match": "44BB2844",
+              "say": 1,
+              "word": "houseboats"
+            },
+            {
+              "match": "dal-lake.jpg",
+              "say": 2,
+              "word": "every"
+            },
+            {
+              "match": "IMG_20261225_073525",
+              "say": 3,
+              "word": "Gas"
+            }
+          ],
+          "pictureHold": [
+            {
+              "match": "IMG_20261225_073525",
+              "at": 0.4,
+              "top": 0.05
+            },
+            {
+              "match": "44BB2844",
+              "at": 0.7,
+              "top": 0.1
+            },
+            {
+              "match": "dal-lake.jpg",
+              "at": 0.8,
+              "top": 0.2
+            }
+          ],
+          "openWith": "IMG_20261225_073525"
         },
         {
           "headline": "Driver held over Bengal school van crash is shot dead in police custody",
