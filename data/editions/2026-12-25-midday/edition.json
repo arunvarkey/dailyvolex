@@ -2814,7 +2814,11 @@
           },
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-25T08:42:20.377Z",
+            "made": "india-12-moving"
+          }
         }
       ],
       "posts": [
@@ -4235,6 +4239,232 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-12-moving",
+          "of": "india-12",
+          "story": "Mother of the Bengal driver shot dead by police rejects their account",
+          "files": [
+            "data/editions/2026-12-25-midday/india/12/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25-midday/india/12/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25-midday/india/12/moving-cover.jpg",
+          "small": "data/editions/2026-12-25-midday/india/12/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25-midday/caption-india-12-moving.txt",
+          "alts": "",
+          "coverKey": "1|Two accounts of one death",
+          "drawn": "2026-12-25T08:42:20.377Z",
+          "seconds": 41,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T08:42:20.377Z",
+            "script": "The police say he took a gun and ran; his mother and his wife say it was a conspiracy.",
+            "headline": "Mother of the Bengal driver shot dead by police rejects their account",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[null,null,null]",
+            "send": "someone who should know this",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.48,
+              "wpm": 191,
+              "sharp": 1440,
+              "asks": 2,
+              "mine": 1,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 3.88,
+              "quiet": true
+            },
+            "hook": "His mother does not believe what the police say happened.",
+            "heard": 0.9675824175824176,
+            "look": "frame",
+            "mood": "grief",
+            "music": "news bed, sombre",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.2,
+                1
+              ],
+              [
+                6.6,
+                1
+              ],
+              [
+                9.2,
+                1
+              ],
+              [
+                12.5,
+                2
+              ],
+              [
+                15.1,
+                2
+              ],
+              [
+                17.3,
+                3
+              ],
+              [
+                20.8,
+                3
+              ],
+              [
+                23.4,
+                4
+              ],
+              [
+                26.6,
+                4
+              ],
+              [
+                29.7,
+                5
+              ],
+              [
+                32.4,
+                5
+              ],
+              [
+                35.5,
+                6
+              ]
+            ],
+            "narration": "His mother does not believe what the police say happened. Rubel Sheikh was one of two truck drivers held after a crash that killed two schoolchildren and their van's driver in Nadia, in Bengal, on Wednesday. On Thursday a court gave the police ten days to question him, and by Friday morning he was shot dead. They say he asked to stop, snatched an officer's pistol, fired twice and ran. But Firoza Bibi says it was a conspiracy, and the family will ask the High Court for an independent inquiry. At least seven people have been killed in police shootings like this in Bengal since July. The families of the dead were owed a trial, and so was he.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "driver",
+                "kind": "list",
+                "title": "The crash, on Wednesday",
+                "items": [
+                  {
+                    "label": "Two schoolchildren killed",
+                    "icon": "school"
+                  },
+                  {
+                    "label": "Their van's driver killed",
+                    "icon": "car"
+                  },
+                  {
+                    "label": "Two truck drivers held",
+                    "icon": "truck"
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "court",
+                "kind": "list",
+                "title": "What came next",
+                "items": [
+                  {
+                    "label": "Thursday: 10 days of questioning",
+                    "icon": "gavel"
+                  },
+                  {
+                    "label": "Friday: shot dead",
+                    "icon": "siren"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "They",
+                "kind": "list",
+                "title": "The police say he",
+                "items": [
+                  {
+                    "label": "Asked them to stop",
+                    "icon": "car"
+                  },
+                  {
+                    "label": "Snatched a pistol",
+                    "icon": "shield-alert"
+                  },
+                  {
+                    "label": "Fired twice and ran",
+                    "icon": "route"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "Firoza",
+                "kind": "list",
+                "title": "His family says",
+                "items": [
+                  {
+                    "label": "It was a conspiracy",
+                    "icon": "message-square"
+                  },
+                  {
+                    "label": "They will go to the High Court",
+                    "icon": "gavel"
+                  },
+                  {
+                    "label": "For an independent inquiry",
+                    "icon": "search"
+                  }
+                ]
+              },
+              {
+                "say": 5,
+                "word": "seven",
+                "kind": "number",
+                "big": "At least 7",
+                "small": "killed so in Bengal since July",
+                "icon": "calendar"
+              },
+              {
+                "say": 6,
+                "word": "trial",
+                "kind": "number",
+                "big": "A trial",
+                "small": "is what all of them were owed",
+                "icon": "scale"
+              }
+            ],
+            "plate": {
+              "icons": [
+                "scale",
+                "truck",
+                "gavel"
+              ],
+              "tone": "clay"
+            },
+            "pictures": [
+              {
+                "url": "drawn:scale+truck+gavel",
+                "pageUrl": null,
+                "look": "4d0f336933974dd4",
+                "middle": "4d17336931974dd4"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -10045,6 +10275,6 @@
     "Feeds that failed: dawn: HTTP 429; pti: HTTP 429; gnews-newsminute: HTTP 429"
   ],
   "toppedAt": "2026-12-25T08:33:40.591Z",
-  "revisedAt": "2026-12-25T08:38:12.036Z",
+  "revisedAt": "2026-12-25T08:42:20.377Z",
   "checkedAt": "2026-12-25T08:33:40.591Z"
 }
