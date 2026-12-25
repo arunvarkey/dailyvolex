@@ -6541,11 +6541,24 @@
           "scenes": [
             {
               "say": 1,
-              "word": "215",
-              "kind": "number",
-              "big": "215 more",
-              "small": "on a free list, already checked",
-              "icon": "smartphone"
+              "word": "free",
+              "kind": "list",
+              "title": "The list",
+              "items": [
+                {
+                  "label": "Free to look at",
+                  "icon": "smartphone"
+                },
+                {
+                  "label": "Checked by its own team",
+                  "icon": "search"
+                },
+                {
+                  "label": "215 more now",
+                  "icon": "trending-up"
+                }
+              ],
+              "stay": true
             },
             {
               "say": 2,
@@ -6577,11 +6590,24 @@
             },
             {
               "say": 4,
-              "word": "place",
-              "kind": "number",
-              "big": "A place to start",
-              "small": "when you are looking for help",
-              "icon": "signpost"
+              "word": "help",
+              "kind": "list",
+              "title": "Looking for help on a phone",
+              "items": [
+                {
+                  "label": "A great many apps",
+                  "icon": "smartphone"
+                },
+                {
+                  "label": "Little to tell them apart",
+                  "icon": "message-square"
+                },
+                {
+                  "label": "This is a place to start",
+                  "icon": "signpost"
+                }
+              ],
+              "stay": true
             }
           ],
           "plate": {
