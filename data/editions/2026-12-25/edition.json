@@ -3157,7 +3157,11 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "revised": 1
+          "revised": 1,
+          "moving": {
+            "at": "2026-12-25T04:25:10.018Z",
+            "made": "india-18-moving"
+          }
         }
       ],
       "posts": [
@@ -3704,6 +3708,220 @@
                 "pageUrl": "https://kimskashmir.com/several-houseboats-huts-damaged-in-major-dal-lake-fire-no-casualties/",
                 "look": "020351391a1b1131",
                 "middle": "0c00b8d8191978d8"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
+        },
+        {
+          "kind": "video",
+          "id": "india-18-moving",
+          "of": "india-18",
+          "story": "Driver held over Bengal school van crash is shot dead in police custody",
+          "files": [
+            "data/editions/2026-12-25/india/18/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25/india/18/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25/india/18/moving-cover.jpg",
+          "small": "data/editions/2026-12-25/india/18/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25/caption-india-18-moving.txt",
+          "alts": "",
+          "coverKey": "1|Shot dead before any trial",
+          "drawn": "2026-12-25T04:25:10.018Z",
+          "seconds": 37,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T04:25:10.018Z",
+            "script": "The police say he took an officer's gun and ran, and so far theirs is the only account of it.",
+            "headline": "Driver held over Bengal school van crash is shot dead in police custody",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[null,null,null]",
+            "send": "someone who should know this",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.59,
+              "wpm": 206,
+              "sharp": 1440,
+              "asks": 2,
+              "mine": 1,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 3.62,
+              "quiet": true
+            },
+            "hook": "No court will ever hear this man now.",
+            "heard": 0.9681179138321996,
+            "look": "frame",
+            "mood": "grief",
+            "music": "news bed, sombre",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                2.6,
+                1
+              ],
+              [
+                5.5,
+                1
+              ],
+              [
+                8.4,
+                1
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                14.8,
+                2
+              ],
+              [
+                17.1,
+                3
+              ],
+              [
+                20.2,
+                3
+              ],
+              [
+                23.3,
+                4
+              ],
+              [
+                25.1,
+                4
+              ],
+              [
+                26.9,
+                5
+              ],
+              [
+                29.5,
+                5
+              ],
+              [
+                32.3,
+                6
+              ]
+            ],
+            "narration": "No court will ever hear this man now. He was Rubel Sheikh, the truck driver held after a crash that killed two schoolchildren and their van's driver in Nadia, in Bengal, on Wednesday. On Thursday a court gave the police ten days to question him, and by Friday morning they had shot him dead. They say he asked to stop because his stomach hurt, snatched an officer's pistol, fired twice and ran. That is the police's account, and so far it is the only one. He is the eighth person to die in a police shooting like this in Bengal in five months. The families of the dead were owed a trial, and so was he.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "driver",
+                "kind": "list",
+                "title": "The crash, on Wednesday",
+                "items": [
+                  {
+                    "label": "Two schoolchildren killed",
+                    "icon": "school"
+                  },
+                  {
+                    "label": "Their van's driver killed",
+                    "icon": "car"
+                  },
+                  {
+                    "label": "The truck driver held",
+                    "icon": "truck"
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "court",
+                "kind": "list",
+                "title": "What came next",
+                "items": [
+                  {
+                    "label": "Thursday: 10 days of questioning",
+                    "icon": "gavel"
+                  },
+                  {
+                    "label": "Friday: shot dead",
+                    "icon": "siren"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "They",
+                "kind": "list",
+                "title": "The police say he",
+                "items": [
+                  {
+                    "label": "Asked them to stop",
+                    "icon": "car"
+                  },
+                  {
+                    "label": "Snatched a pistol",
+                    "icon": "shield-alert"
+                  },
+                  {
+                    "label": "Fired twice and ran",
+                    "icon": "route"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "account",
+                "kind": "number",
+                "big": "One side",
+                "small": "is all anybody has heard",
+                "icon": "message-square"
+              },
+              {
+                "say": 5,
+                "word": "eighth",
+                "kind": "number",
+                "big": "The eighth",
+                "small": "in Bengal in five months",
+                "icon": "calendar"
+              },
+              {
+                "say": 6,
+                "word": "trial",
+                "kind": "number",
+                "big": "No trial",
+                "small": "for them, or for him",
+                "icon": "scale"
+              }
+            ],
+            "plate": {
+              "icons": [
+                "scale",
+                "truck",
+                "gavel"
+              ],
+              "tone": "clay"
+            },
+            "pictures": [
+              {
+                "url": "drawn:scale+truck+gavel",
+                "pageUrl": null,
+                "look": "4d0f336933974dd4",
+                "middle": "4d17336931974dd4"
               }
             ],
             "ear": {
@@ -8886,7 +9104,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "2 of 14 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-25T04:22:59.142Z",
+  "revisedAt": "2026-12-25T04:25:10.018Z",
   "toppedAt": "2026-12-25T04:08:04.833Z",
   "checkedAt": "2026-12-25T04:08:04.833Z"
 }
