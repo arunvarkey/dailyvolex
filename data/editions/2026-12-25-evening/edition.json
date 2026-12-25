@@ -3744,7 +3744,11 @@
           },
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-25T22:03:11.424Z",
+            "made": "india-20-moving"
+          }
         }
       ],
       "posts": [
@@ -5687,6 +5691,204 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-20-moving",
+          "of": "india-20",
+          "story": "Adding your email to Aadhaar is free only until December 31",
+          "files": [
+            "data/editions/2026-12-25-evening/india/20/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25-evening/india/20/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25-evening/india/20/moving-cover.jpg",
+          "small": "data/editions/2026-12-25-evening/india/20/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25-evening/caption-india-20-moving.txt",
+          "alts": "",
+          "coverKey": "1|Free until December 31",
+          "drawn": "2026-12-25T22:03:11.424Z",
+          "seconds": 36,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T22:03:11.424Z",
+            "script": "With an email linked, a message comes each time your Aadhaar number is used to check who you are.",
+            "headline": "Adding your email to Aadhaar is free only until December 31",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[null,null,null]",
+            "send": "someone with an Aadhaar card",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.37,
+              "wpm": 197,
+              "sharp": 1440,
+              "asks": 2,
+              "mine": 1,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 5.98,
+              "quiet": false
+            },
+            "hook": "Would you know if somebody else used your Aadhaar?",
+            "heard": 0.9547008547008546,
+            "look": "frame",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                2.9,
+                1
+              ],
+              [
+                6.2,
+                1
+              ],
+              [
+                9.5,
+                2
+              ],
+              [
+                12.3,
+                2
+              ],
+              [
+                14.9,
+                3
+              ],
+              [
+                16.8,
+                3
+              ],
+              [
+                18.6,
+                4
+              ],
+              [
+                21.4,
+                4
+              ],
+              [
+                23.5,
+                4
+              ],
+              [
+                25.8,
+                5
+              ],
+              [
+                29,
+                6
+              ],
+              [
+                31.5,
+                6
+              ]
+            ],
+            "narration": "Would you know if somebody else used your Aadhaar? You would if your email is linked to it, because a message then comes each time the number is used to check who you are. That is free to do until December 31, but only in the new Aadhaar app, and afterwards the usual 75 rupees is due to come back. Open Services there, choose Email ID, type yours in, enter the code you are sent and let the phone look at your face. Then read whatever arrives, and if one is about a time that was not you, tell the people who run Aadhaar, at the contact it gives.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "email",
+                "kind": "number",
+                "big": "An email, each time",
+                "small": "your Aadhaar number is used",
+                "icon": "message-square",
+                "stay": true
+              },
+              {
+                "say": 2,
+                "word": "free",
+                "kind": "number",
+                "big": "Free",
+                "small": "until December 31, in the app",
+                "icon": "calendar"
+              },
+              {
+                "say": 2,
+                "word": "75",
+                "kind": "number",
+                "big": "₹75",
+                "small": "the usual fee, due back after that",
+                "icon": "indian-rupee",
+                "stay": true
+              },
+              {
+                "say": 3,
+                "word": "Services",
+                "kind": "list",
+                "title": "In the new Aadhaar app",
+                "items": [
+                  {
+                    "label": "Services, then Email ID"
+                  },
+                  {
+                    "label": "Type in your address"
+                  },
+                  {
+                    "label": "Enter the code you are sent"
+                  },
+                  {
+                    "label": "Let it look at your face"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 4,
+                "word": "read",
+                "kind": "number",
+                "big": "Read each one",
+                "small": "whenever an email comes",
+                "icon": "search"
+              },
+              {
+                "say": 4,
+                "word": "not",
+                "kind": "number",
+                "big": "Not you? Tell them",
+                "small": "at the contact in the email",
+                "icon": "shield-alert",
+                "stay": true
+              }
+            ],
+            "plate": {
+              "icons": [
+                "id-card",
+                "message-square",
+                "calendar"
+              ],
+              "tone": "ochre"
+            },
+            "pictures": [
+              {
+                "url": "drawn:id-card+message-square+calendar",
+                "pageUrl": null,
+                "look": "4d0f2365218e4dd4",
+                "middle": "4d0f2165618e4dd4"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -8052,11 +8254,6 @@
               "url": "https://blog.scienceandmediamuseum.org.uk/wp-content/uploads/sites/10/2023/10/1024px-Royal_broadcast_Christmas_1934_Our_Generation_1938.jpg",
               "page": "https://blog.scienceandmediamuseum.org.uk/the-history-of-the-royal-familys-christmas-day-broadcasts/",
               "file": true
-            },
-            {
-              "url": "https://royalcentral.co.uk/wp-content/uploads/2019/07/Default-icon.png",
-              "page": "https://royalcentral.co.uk/features/looking-back-at-the-first-tv-christmas-speech-of-queen-elizabeth-ii-183893/",
-              "file": true
             }
           ],
           "photoPassed": [
@@ -8103,10 +8300,6 @@
               "word": "mother"
             }
           ],
-          "moving": {
-            "at": "2026-12-25T21:48:48.285Z",
-            "made": "world-13-moving"
-          },
           "where": "Highgrove · Friday",
           "pictureHold": [
             {
@@ -9996,212 +10189,6 @@
               "A steadier speaking pace",
               "Where and when, on the first picture"
             ]
-          }
-        },
-        {
-          "kind": "video",
-          "id": "world-13-moving",
-          "of": "world-13",
-          "story": "King Charles uses his Christmas message to warn about AI",
-          "files": [
-            "data/editions/2026-12-25-evening/world/13/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-25-evening/world/13/moving-cover.jpg",
-          "poster": "data/editions/2026-12-25-evening/world/13/moving-cover.jpg",
-          "small": "data/editions/2026-12-25-evening/world/13/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-25-evening/caption-world-13-moving.txt",
-          "alts": "",
-          "coverKey": "1|The King and the machines",
-          "drawn": "2026-12-25T21:48:48.285Z",
-          "seconds": 42,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-25T21:48:48.285Z",
-            "script": "King Charles, 78, says new machines can do tremendous good and great harm.",
-            "headline": "King Charles uses his Christmas message to warn about AI",
-            "figures": [
-              "78"
-            ],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 18,
-            "asked": "[\"261224-king-charles\",[{\"match\":\"00d95250-0076\",\"say\":1,\"word\":\"Friday\"},{\"match\":\"09955119b9bc\",\"say\":1,\"word\":\"Highgrove\"},{\"match\":\"Royal_broadcast_Christmas\",\"say\":4,\"word\":\"great-grandfather\"}],null,[{\"match\":\"09955119b9bc\",\"at\":0.33}],{\"where\":\"Highgrove · Friday\"},{\"only\":[\"00d95250-0076\",\"261224-king-charles\",\"09955119b9bc\",\"Royal_broadcast_Christmas\",\"royalcentral\",\"royal.uk\",\"graziamagazine\"]}]",
-            "pagesAt": "2026-12-25T21:25:45.787Z",
-            "send": "someone who asks AI everything",
-            "better": [
-              "More picture, up into empty space, and bigger words under it",
-              "The word that matters jumps as the voice says it",
-              "The last page says who to send it to, by the story",
-              "The opening stays on the person, not on the ground beside them",
-              "A bank or a board known by its letters is said letter by letter"
-            ],
-            "measured": {
-              "shot": 3.53,
-              "wpm": 176,
-              "sharp": 750,
-              "asks": 2,
-              "mine": 0.3,
-              "twoshot": 1,
-              "dated": 1,
-              "vouched": 1,
-              "again": 1,
-              "blank": 0,
-              "stir": 10.35,
-              "quiet": false
-            },
-            "hook": "On Christmas Day, Britain's King talked about machines.",
-            "heard": 0.9569931773879142,
-            "look": "frame",
-            "mood": "serious",
-            "music": "news bed, standard",
-            "shown": [
-              [
-                0,
-                1
-              ],
-              [
-                3.9,
-                1
-              ],
-              [
-                6.2,
-                0
-              ],
-              [
-                8,
-                2
-              ],
-              [
-                10.8,
-                4
-              ],
-              [
-                13.6,
-                5
-              ],
-              [
-                16.7,
-                4
-              ],
-              [
-                19.6,
-                4
-              ],
-              [
-                21.7,
-                6
-              ],
-              [
-                24.7,
-                3
-              ],
-              [
-                27.1,
-                4
-              ],
-              [
-                29.9,
-                4
-              ],
-              [
-                31.7,
-                7
-              ],
-              [
-                35.2,
-                4
-              ],
-              [
-                37.4,
-                8
-              ]
-            ],
-            "narration": "On Christmas Day, Britain's King talked about machines. King Charles is 78, and on Friday his yearly message came from Highgrove, his own house in the country, which had never happened before. What technology can do is almost limitless, he said, for tremendous good and also for great harm. So however bright it burns, he asked people never to let it outshine the light of humanity inside them. His great-grandfather, George the Fifth, gave the first of these talks on the radio in 1932, and his mother, Queen Elizabeth, took them to television in 1957. Each was the new wonder of its day, and now he is asking for care with the next one.",
-            "scenes": [
-              {
-                "say": 2,
-                "word": "limitless",
-                "kind": "number",
-                "big": "Good, or harm",
-                "small": "both almost limitless, he says",
-                "icon": "scale"
-              },
-              {
-                "say": 3,
-                "word": "outshine",
-                "kind": "number",
-                "big": "The light within",
-                "small": "no machine should outshine it",
-                "icon": "flame",
-                "stay": true
-              },
-              {
-                "say": 4,
-                "word": "television",
-                "kind": "list",
-                "items": [
-                  {
-                    "label": "1932: on the radio"
-                  },
-                  {
-                    "label": "1957: on television"
-                  },
-                  {
-                    "label": "Now: a warning about AI"
-                  }
-                ],
-                "stay": true
-              },
-              {
-                "say": 5,
-                "word": "care",
-                "kind": "number",
-                "big": "Care, please",
-                "small": "with the next new wonder",
-                "icon": "cpu",
-                "stay": true
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/e398/live/00d95250-0076-11f2-857b-116d6e26972c.jpg",
-                "pageUrl": "https://www.bbc.com/news/articles/c9m2201g30l7o",
-                "look": "2e2f2b2e266d2e23",
-                "middle": "6d6d646dcdd5c5c0"
-              },
-              {
-                "url": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-12/261224-king-charles-christmas-mb-1327-de4cdc.jpg",
-                "pageUrl": "https://www.nbcnews.com/world/united-kingdom/king-charles-christmas-message-private-home-highgrove-rcna616276",
-                "look": "aa4a4b6a4b4a4aca",
-                "middle": "498d8d8c4cccca4a"
-              },
-              {
-                "url": "https://live-production.wcms.abc-cdn.net.au/09955119b9bc2311559ce8d9951168ea?impolicy=wcms_crop_resize&cropH=3333&cropW=5000&xPos=0&yPos=0&width=1200&height=575",
-                "pageUrl": "https://www.abc.net.au/news/2026-12-26/king-charles-delivers-christmas-message/107536784",
-                "look": "6303b4236353c74f",
-                "middle": "8028e2c0e030338f"
-              },
-              {
-                "url": "https://blog.scienceandmediamuseum.org.uk/wp-content/uploads/sites/10/2023/10/1024px-Royal_broadcast_Christmas_1934_Our_Generation_1938.jpg",
-                "pageUrl": "https://blog.scienceandmediamuseum.org.uk/the-history-of-the-royal-familys-christmas-day-broadcasts/",
-                "look": "f3d3939919258d89",
-                "middle": "f821311c94d6161c",
-                "file": true
-              },
-              {
-                "url": "https://royalcentral.co.uk/wp-content/uploads/2019/07/Default-icon.png",
-                "pageUrl": "https://royalcentral.co.uk/features/looking-back-at-the-first-tv-christmas-speech-of-queen-elizabeth-ii-183893/",
-                "look": "0000305060200000",
-                "middle": "0000305060200000",
-                "file": true
-              }
-            ],
-            "ear": {
-              "heard": 0.983,
-              "bad": []
-            },
-            "tries": 1
           }
         }
       ]
@@ -16636,6 +16623,6 @@
     "4 of 32 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-25T21:38:45.160Z",
-  "revisedAt": "2026-12-25T21:48:48.285Z",
+  "revisedAt": "2026-12-25T22:03:11.424Z",
   "checkedAt": "2026-12-25T21:38:45.160Z"
 }
