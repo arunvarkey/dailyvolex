@@ -3719,7 +3719,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-25T03:34:09.540Z",
+            "at": "2026-12-25T03:56:42.063Z",
             "made": "world-8-moving"
           }
         },
@@ -4090,11 +4090,11 @@
           "caption": "data/editions/2026-12-25/caption-world-8-moving.txt",
           "alts": "",
           "coverKey": "1|Shut for 12 years, and open again",
-          "drawn": "2026-12-25T03:34:09.540Z",
+          "drawn": "2026-12-25T03:56:42.063Z",
           "seconds": 40,
           "checked": null,
           "motion": {
-            "made": "2026-12-25T03:34:09.540Z",
+            "made": "2026-12-25T03:56:42.063Z",
             "script": "Its first flights go only to Benghazi and back, but Libya's capital has its own front door again.",
             "headline": "Tripoli's main airport opens again, 12 years after fighting closed it",
             "figures": [
@@ -4104,7 +4104,7 @@
             "pace": 1,
             "cut": 3,
             "form": 18,
-            "asked": "[\"straitstimes/8920dfe\",[{\"match\":\"tripoli-international-airport-terminal\",\"say\":1,\"word\":\"shut\"},{\"match\":\"freemalaysiatoday\",\"say\":2,\"word\":\"capital\"},{\"match\":\"manar-bea7599cfd3c0356\",\"say\":3,\"word\":\"gates\"},{\"match\":\"56-1798108625\",\"say\":4,\"word\":\"first\"},{\"match\":\"tia-1-1798140723\",\"say\":6,\"word\":\"city\"}],null,[{\"match\":\"straitstimes/8920dfe\",\"at\":0.5,\"top\":0.2},{\"match\":\"tripoli-international-airport-terminal\",\"at\":0.55},{\"match\":\"freemalaysiatoday\",\"at\":0.45},{\"match\":\"manar-bea7599cfd3c0356\",\"at\":0.5},{\"match\":\"56-1798108625\",\"at\":0.6,\"top\":0.1},{\"match\":\"tia-1-1798140723\",\"at\":0.42}],{\"old\":[\"freemalaysiatoday\",\"tripoli-international-airport-terminal\"]},{\"where\":\"Tripoli · Thursday\"},{\"only\":[\"straitstimes/8920dfe\",\"freemalaysiatoday\",\"tripoli-international-airport-terminal\",\"56-1798108625\",\"manar-bea7599cfd3c0356\",\"tia-1-1798140723\"]}]",
+            "asked": "[\"straitstimes/8920dfe\",[{\"match\":\"tripoli-international-airport-terminal\",\"say\":1,\"word\":\"shut\"},{\"match\":\"freemalaysiatoday\",\"say\":2,\"word\":\"Since\"},{\"match\":\"manar-bea7599cfd3c0356\",\"say\":3,\"word\":\"gates\"},{\"match\":\"56-1798108625\",\"say\":4,\"word\":\"first\"},{\"match\":\"tia-1-1798140723\",\"say\":6,\"word\":\"city\"}],null,[{\"match\":\"straitstimes/8920dfe\",\"at\":0.5,\"top\":0.2},{\"match\":\"tripoli-international-airport-terminal\",\"at\":0.55},{\"match\":\"freemalaysiatoday\",\"at\":0.45},{\"match\":\"manar-bea7599cfd3c0356\",\"at\":0.5},{\"match\":\"56-1798108625\",\"at\":0.6,\"top\":0.1},{\"match\":\"tia-1-1798140723\",\"at\":0.42}],{\"old\":[\"freemalaysiatoday\",\"tripoli-international-airport-terminal\"]},{\"where\":\"Tripoli · Thursday\"},{\"only\":[\"straitstimes/8920dfe\",\"freemalaysiatoday\",\"tripoli-international-airport-terminal\",\"56-1798108625\",\"manar-bea7599cfd3c0356\",\"tia-1-1798140723\"]}]",
             "send": "someone who loves airports",
             "better": [
               "More picture, up into empty space, and bigger words under it",
@@ -4114,11 +4114,11 @@
               "A bank or a board known by its letters is said letter by letter"
             ],
             "measured": {
-              "shot": 3.86,
+              "shot": 4.07,
               "wpm": 186,
               "sharp": 1200,
               "asks": 2,
-              "mine": 0.28,
+              "mine": 0.3,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
@@ -4129,7 +4129,7 @@
             },
             "hook": "It took this airport 12 years to open again.",
             "heard": 0.9523809523809523,
-            "look": "frame",
+            "look": "top",
             "mood": "serious",
             "music": "news bed, standard",
             "shown": [
@@ -4146,16 +4146,12 @@
                 2
               ],
               [
-                9.3,
-                0
-              ],
-              [
-                11,
+                10.3,
                 1
               ],
               [
                 12.8,
-                0
+                7
               ],
               [
                 15.7,
@@ -4167,7 +4163,7 @@
               ],
               [
                 21.9,
-                7
+                3
               ],
               [
                 24,
@@ -4175,7 +4171,11 @@
               ],
               [
                 27.1,
-                3
+                0
+              ],
+              [
+                29,
+                0
               ],
               [
                 31,
@@ -4209,12 +4209,13 @@
                 ]
               },
               {
-                "say": 3,
-                "word": "opened",
+                "say": 2,
+                "word": "Mitiga",
                 "kind": "number",
-                "big": "12 years",
-                "small": "shut, and open again on Thursday",
-                "icon": "door-open"
+                "big": "Mitiga",
+                "small": "an old air base, used instead",
+                "icon": "plane-landing",
+                "stay": true
               },
               {
                 "say": 4,
@@ -4286,7 +4287,7 @@
               "heard": 0.991,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         },
         {
@@ -6553,7 +6554,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "1 of 11 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-25T03:48:43.759Z",
+  "revisedAt": "2026-12-25T03:56:42.063Z",
   "toppedAt": "2026-12-25T03:04:25.449Z",
   "checkedAt": "2026-12-25T03:04:25.449Z"
 }
