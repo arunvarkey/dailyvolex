@@ -3787,12 +3787,13 @@
               ]
             },
             {
-              "say": 3,
-              "word": "opened",
+              "say": 2,
+              "word": "Mitiga",
               "kind": "number",
-              "big": "12 years",
-              "small": "shut, and open again on Thursday",
-              "icon": "door-open"
+              "big": "Mitiga",
+              "small": "an old air base, used instead",
+              "icon": "plane-landing",
+              "stay": true
             },
             {
               "say": 4,
@@ -3897,7 +3898,7 @@
             {
               "match": "freemalaysiatoday",
               "say": 2,
-              "word": "capital"
+              "word": "Since"
             },
             {
               "match": "manar-bea7599cfd3c0356",
@@ -6513,18 +6514,17 @@
           "send": "someone who wears lac bangles",
           "picturePages": [
             "now:https://en.wikipedia.org/wiki/AM_227_fol.",
+            "now:https://commons.wikimedia.org/wiki/File:Stj%C3%B3rn_page.jpg",
+            "now:https://en.wikipedia.org/wiki/Stj%C3%B3rn",
+            "now:https://www.wikiwand.com/en/articles/AM_227_fol.",
             "now:https://arkeonews.net/700-year-old-norse-old-testament-manuscript-reveals-insect-dye-from-india/",
             "now:https://www.nature.com/articles/s40494-026-03235-7",
             "https://en.wikipedia.org/wiki/Lac_(resin)",
-            "https://india.mongabay.com/2025/02/the-semialata-plant-is-a-game-changer-for-lac-farming-in-jharkhand-amid-climate-and-migration-challenges/",
-            "https://scroll.in/article/1087136/this-yield-from-jharkhands-trees-might-hold-the-key-to-rural-livelihoods",
             "https://www.tatatrusts.org/our-stories/article/from-lac-to-lakhs",
-            "https://www.downtoearth.org.in/forests/sticky-decline",
             "https://livehistoryindia.com/story/living-culture/lac-bangles-jaipur",
-            "https://www.localsamosa.com/people-culture/maniharon-ka-rasta-10972190",
-            "https://elle.in/fashion/jaipur-lac-bangles-traditional-rajasthani-jewellery-made-by-hand-12866348",
-            "https://rotarynewsonline.org/?p=20132",
-            "https://yourstory.com/2016/12/lac-cooperative-jharkhand"
+            "https://horizons.tatatrusts.org/2022/october/tata-trusts-horizons-resin-rewards-cini.html",
+            "https://www.tata.com/newsroom/community/lac-cultivation-tata-trusts-lakhpati-kisan",
+            "https://india.mongabay.com/2025/02/the-semialata-plant-is-a-game-changer-for-lac-farming-in-jharkhand-amid-climate-and-migration-challenges/"
           ],
           "scenes": [
             {
@@ -6549,7 +6549,8 @@
               "kind": "number",
               "big": "One speck",
               "small": "of pink was enough to tell",
-              "icon": "search"
+              "icon": "search",
+              "stay": true
             },
             {
               "say": 4,
@@ -6557,21 +6558,8 @@
               "kind": "number",
               "big": "Never before",
               "small": "seen in an Icelandic manuscript",
-              "icon": "book-open"
-            },
-            {
-              "say": 5,
-              "word": "Jharkhand",
-              "kind": "list",
-              "title": "What the insect still gives",
-              "items": [
-                {
-                  "label": "Lac for bangles"
-                },
-                {
-                  "label": "Sealing wax"
-                }
-              ]
+              "icon": "book-open",
+              "stay": true
             }
           ],
           "byHand": true,
@@ -6617,10 +6605,10 @@
               "file": true
             }
           ],
-          "openWith": "Stj%C3%B3rn_page",
+          "openWith": "rn_page",
           "pictureHold": [
             {
-              "match": "Stj%C3%B3rn_page",
+              "match": "rn_page",
               "at": 0.24,
               "top": 0.27
             },
@@ -6628,6 +6616,41 @@
               "match": "Kerria-lacca",
               "at": 0.55,
               "top": 0.6
+            },
+            {
+              "match": "f0212bfa-e15f-451b",
+              "at": 0.72
+            },
+            {
+              "match": "5fb89434c7382d83",
+              "at": 0.5
+            }
+          ],
+          "photoPassed": [
+            "https://img-cdn.publive.online/fit-in/1200x675/filters:format(webp)/elle-india/media/media_files/2026/12/04/ss-49-2026-12-04-16-34-33.jpg",
+            "https://www.tatatrusts.org/images/home/hero-jamsetji-n-tata-desktop.webp"
+          ],
+          "photoPassedLooks": [
+            "3ad8616a9a5ac86a",
+            "785a64ec3c9a9acc",
+            "ff5a561636366666",
+            "ee1632b07569d1c3"
+          ],
+          "pictureAt": [
+            {
+              "match": "Kerria-lacca",
+              "say": 1,
+              "word": "tiny"
+            },
+            {
+              "match": "f0212bfa-e15f-451b",
+              "say": 5,
+              "word": "farmers"
+            },
+            {
+              "match": "5fb89434c7382d83",
+              "say": 5,
+              "word": "bangle"
             }
           ]
         }
