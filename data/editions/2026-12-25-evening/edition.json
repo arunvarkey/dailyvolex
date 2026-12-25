@@ -3107,6 +3107,10 @@
             "tone": "indigo",
             "map": "india",
             "id": "ml"
+          },
+          "moving": {
+            "at": "2026-12-25T15:17:17.167Z",
+            "made": "india-17-moving"
           }
         },
         {
@@ -4917,6 +4921,220 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-17-moving",
+          "of": "india-17",
+          "story": "Workers feared trapped after a blast in a banned kind of mine in Meghalaya",
+          "files": [
+            "data/editions/2026-12-25-evening/india/17/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25-evening/india/17/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25-evening/india/17/moving-cover.jpg",
+          "small": "data/editions/2026-12-25-evening/india/17/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25-evening/caption-india-17-moving.txt",
+          "alts": "",
+          "coverKey": "1|Trapped in a banned mine",
+          "drawn": "2026-12-25T15:17:17.167Z",
+          "seconds": 38,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T15:17:17.167Z",
+            "script": "At least 30 workers died in the same hills in February, in a mine that was illegal too.",
+            "headline": "Workers feared trapped after a blast in a banned kind of mine in Meghalaya",
+            "figures": [
+              "30"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[null,null,null]",
+            "send": "someone in Assam or Meghalaya",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.42,
+              "wpm": 194,
+              "sharp": 1440,
+              "asks": 2,
+              "mine": 1,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 3.66,
+              "quiet": true
+            },
+            "hook": "Nobody can say how many men are still in this mine.",
+            "heard": 0.9696342305037957,
+            "look": "frame",
+            "mood": "grief",
+            "music": "news bed, sombre",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.2,
+                1
+              ],
+              [
+                6.1,
+                1
+              ],
+              [
+                9.6,
+                1
+              ],
+              [
+                11.9,
+                2
+              ],
+              [
+                14.6,
+                2
+              ],
+              [
+                17.6,
+                3
+              ],
+              [
+                19.8,
+                4
+              ],
+              [
+                22.3,
+                5
+              ],
+              [
+                25.7,
+                0
+              ],
+              [
+                29,
+                6
+              ],
+              [
+                31.5,
+                7
+              ],
+              [
+                33.7,
+                7
+              ]
+            ],
+            "narration": "Nobody can say how many men are still in this mine. It blew up on Thursday, in the East Jaintia Hills of Meghalaya, at a place so remote that vehicles can hardly reach it. Many of the workers had come from Assam, and at least three of them are dead, but reports of the number differ and officials have given no count. This is rat-hole mining, where men crawl down narrow tunnels for coal, and it has been banned in Meghalaya since 2014. Yet it goes on, and in February a blast in the same hills killed at least 30. Rescue teams are to start searching on Saturday morning, while their families wait.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Hills",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "ml",
+                    "label": "East Jaintia Hills",
+                    "ll": [
+                      25.36,
+                      92.37
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "Assam",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "as",
+                    "label": "Assam, where many came from",
+                    "ll": [
+                      26.2,
+                      92.9
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "three",
+                "kind": "number",
+                "big": "At least 3 dead",
+                "small": "officials have given no count",
+                "icon": "triangle-alert",
+                "stay": true
+              },
+              {
+                "say": 3,
+                "word": "tunnels",
+                "kind": "number",
+                "big": "Rat-hole mining",
+                "small": "down narrow tunnels, for coal",
+                "icon": "hammer"
+              },
+              {
+                "say": 3,
+                "word": "banned",
+                "kind": "number",
+                "big": "Since 2014",
+                "small": "it has been banned in Meghalaya",
+                "icon": "ban",
+                "stay": true
+              },
+              {
+                "say": 4,
+                "word": "30",
+                "kind": "number",
+                "big": "30 or more",
+                "small": "killed in these hills in February",
+                "icon": "calendar",
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "searching",
+                "kind": "number",
+                "big": "Saturday morning",
+                "small": "when the search is to begin",
+                "icon": "search",
+                "stay": true
+              }
+            ],
+            "plate": {
+              "icons": [
+                "mountain",
+                "hammer",
+                "siren"
+              ],
+              "tone": "indigo",
+              "map": "india",
+              "id": "ml"
+            },
+            "pictures": [
+              {
+                "url": "drawn:mountain+hammer+siren",
+                "pageUrl": null,
+                "look": "655d536b65965195",
+                "middle": "655d336b65945395"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -13397,6 +13615,6 @@
     "4 of 27 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-25T15:03:33.442Z",
-  "revisedAt": "2026-12-25T15:11:15.171Z",
+  "revisedAt": "2026-12-25T15:17:17.167Z",
   "checkedAt": "2026-12-25T15:03:33.442Z"
 }
