@@ -9535,7 +9535,7 @@
           "addedAt": "2026-12-25T07:03:50.737Z",
           "layout": "breaking",
           "alt": "A news card from @dailyvolex, headed BOXING. It reads: “Jake Paul is knocked out in Dubai, after saying he would retire if he lost”.",
-          "ours": "The man from YouTube who took up boxing fell to Cedric Doumbe in the sixth round, and has not said whether he will keep his word.",
+          "ours": "The man from YouTube who took up boxing fell to Cedric Doumbe in the sixth round, and then backed away from his promise to retire.",
           "ownHeadline": true,
           "coverLine": "He said he'd retire if he lost",
           "hook": "He promised to retire if he lost this fight.",
@@ -9543,15 +9543,15 @@
             "He is Jake Paul, who made his name on YouTube before he took up boxing, and in Dubai on Christmas Eve he lost.",
             "In the sixth round, with one second of it left, Cedric Doumbe caught him with an overhand left and knocked him out.",
             "It was Paul's first fight in a year, since Anthony Joshua broke his jaw.",
-            "And the man who beat him came to boxing from kickboxing and mixed martial arts.",
-            "Paul went to hospital to be checked, and from his bed he asked, as a joke, whether he had won.",
-            "What he has not said is whether he will keep his promise."
+            "And the man who beat him came from kickboxing and mixed martial arts.",
+            "Paul went to hospital to be checked, and from his bed he joked about whether he had won.",
+            "But asked in the ring about his promise, he backed away from it, and now KSI wants to fight him."
           ],
           "whole": {
             "news": "He is Jake Paul, who made his name on YouTube before he took up boxing, and in Dubai on Christmas Eve he lost.",
-            "matters": "What he has not said is whether he will keep his promise."
+            "matters": "But asked in the ring about his promise, he backed away from it, and now KSI wants to fight him."
           },
-          "toldAt": "2026-12-25T02:41:14.007Z",
+          "toldAt": "2026-12-25T09:22:39.259Z",
           "looked": [
             {
               "say": "Cedric Doumbe knocked out Jake Paul with an overhand left at 2:59 of the sixth round at the Coca-Cola Arena in Dubai on December 24, 2026.",
@@ -9651,10 +9651,16 @@
               "title": "His promise",
               "items": [
                 {
-                  "label": "Lose, and retire"
+                  "label": "Before: lose, and retire",
+                  "icon": "handshake"
                 },
                 {
-                  "label": "No word from him yet"
+                  "label": "After: he backed away",
+                  "icon": "message-square"
+                },
+                {
+                  "label": "Next: KSI has called him out",
+                  "icon": "megaphone"
                 }
               ],
               "stay": true
@@ -9759,7 +9765,7 @@
             {
               "match": "1891229/jake-paul.jpg",
               "say": 6,
-              "word": "What"
+              "word": "asked"
             }
           ],
           "pictureHold": [
@@ -9799,7 +9805,7 @@
           },
           "goBy": "2026-12-25T13:30:00.000Z",
           "carriedFrom": "2026-12-25 sports-3",
-          "revised": 1
+          "revised": 3
         }
       ],
       "posts": [
@@ -9815,7 +9821,7 @@
           ],
           "cover": "data/editions/2026-12-25-midday/sports/1/slide-1.jpg",
           "small": "data/editions/2026-12-25-midday/sports/1/small.jpg",
-          "drawn": "2026-12-25T07:03:54.772Z",
+          "drawn": "2026-12-25T09:22:25.568Z",
           "alts": "data/editions/2026-12-25-midday/sports/1/alt.json",
           "caption": "data/editions/2026-12-25-midday/caption-sports-1.txt",
           "commentOn": "",
@@ -11175,6 +11181,6 @@
     "Feeds that failed: dawn: HTTP 429; pti: HTTP 429; gnews-newsminute: HTTP 429"
   ],
   "toppedAt": "2026-12-25T09:16:07.984Z",
-  "revisedAt": "2026-12-25T09:19:56.054Z",
+  "revisedAt": "2026-12-25T09:22:39.260Z",
   "checkedAt": "2026-12-25T09:16:07.984Z"
 }
