@@ -9533,7 +9533,7 @@
           "stat": null,
           "backdrop": "editorial",
           "moving": {
-            "at": "2026-12-25T13:29:14.116Z",
+            "at": "2026-12-25T14:13:46.724Z",
             "made": "science-6-moving"
           },
           "hadPictures": [
@@ -9562,16 +9562,16 @@
               "page": "https://www.npr.org/2026/12/07/nx-s1-6062505/nasa-roman-space-telescope-first-seven-images-cosmos"
             },
             {
+              "url": "https://scx2.b-cdn.net/gfx/news/2026/nancy-grace-romans-fir.jpg",
+              "page": "https://phys.org/news/2026-12-nancy-grace-roman-images-discoveries.html"
+            },
+            {
               "url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/1808x1017+0+700/resize/1200/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fd7%2F3a%2F0871b1b54bb1b8f789376d371bde%2Fmilky-way-core.jpg",
               "page": "https://www.npr.org/2026/12/07/nx-s1-6062505/nasa-roman-space-telescope-first-seven-images-cosmos"
             },
             {
               "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/science/first-images/Roman%20First%207.jpg?w=1200&h=576&fit=clip",
               "page": "https://science.nasa.gov/mission/roman-space-telescope/first-images/"
-            },
-            {
-              "url": "https://scx2.b-cdn.net/gfx/news/2026/nancy-grace-romans-fir.jpg",
-              "page": "https://phys.org/news/2026-12-nancy-grace-roman-images-discoveries.html"
             },
             {
               "url": "https://scx1.b-cdn.net/csz/news/800a/2026/nancy-grace-romans-fir-1.jpg",
@@ -10506,11 +10506,11 @@
           "caption": "data/editions/2026-12-25-evening/caption-science-6-moving.txt",
           "alts": "",
           "coverKey": "1|300 million stars",
-          "drawn": "2026-12-25T13:29:14.116Z",
-          "seconds": 39,
+          "drawn": "2026-12-25T14:13:46.724Z",
+          "seconds": 38,
           "checked": null,
           "motion": {
-            "made": "2026-12-25T13:29:14.116Z",
+            "made": "2026-12-25T14:13:46.724Z",
             "script": "The mirror inside it was made for a spy satellite, and was never used until NASA turned it to the sky.",
             "headline": "NASA's new telescope sends its first pictures, one with 300 million stars",
             "figures": [
@@ -10520,7 +10520,7 @@
             "pace": 1,
             "cut": 3,
             "form": 18,
-            "asked": "[null,null,null]",
+            "asked": "[\"afp_6b1734473101\",[{\"match\":\"reuters_6b173478\",\"say\":2,\"word\":\"middle\"},{\"match\":\"carina-nebula.jpg\",\"say\":4,\"word\":\"Carina\"}],null,{\"only\":[\"reuters_6b17385e\",\"afp_6b1734473101\",\"afp_6b173453b664\",\"reuters_6b173468\",\"reuters_6b173478\",\"carina-nebula.jpg\",\"gfx/news/2026/nancy-grace-romans-fir.jpg\"]}]",
             "send": "someone who looks up at night",
             "better": [
               "More picture, up into empty space, and bigger words under it",
@@ -10530,11 +10530,11 @@
               "A bank or a board known by its letters is said letter by letter"
             ],
             "measured": {
-              "shot": 3.3,
-              "wpm": 202,
+              "shot": 4.41,
+              "wpm": 204,
               "sharp": 770,
               "asks": 2,
-              "mine": 0.41,
+              "mine": 0.31,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
@@ -10544,8 +10544,8 @@
               "quiet": false
             },
             "hook": "Its mirror was made for spying, and now it sees stars.",
-            "heard": 0.9706060606060607,
-            "look": "paper",
+            "heard": 0.9924242424242425,
+            "look": "top",
             "mood": "science",
             "music": "news bed, standard",
             "shown": [
@@ -10554,63 +10554,55 @@
                 1
               ],
               [
-                3.8,
+                3.9,
+                7
+              ],
+              [
+                7.1,
                 0
-              ],
-              [
-                6.1,
-                10
-              ],
-              [
-                7.9,
-                10
               ],
               [
                 9.7,
                 2
               ],
               [
-                12.3,
+                12,
                 3
               ],
               [
-                15,
+                14.9,
                 4
               ],
               [
-                17.5,
-                4
-              ],
-              [
-                19.7,
-                5
-              ],
-              [
-                23,
-                11
-              ],
-              [
-                25.6,
-                11
-              ],
-              [
-                28.3,
-                12
-              ],
-              [
-                31.6,
+                19.3,
                 6
               ],
               [
-                33.9,
-                13
+                22.7,
+                8
+              ],
+              [
+                25.2,
+                5
+              ],
+              [
+                28.3,
+                9
+              ],
+              [
+                31.2,
+                1
+              ],
+              [
+                33.1,
+                10
               ]
             ],
-            "narration": "Its mirror was made for spying, and now it sees stars. America's spy agency never used the mirror and gave it to NASA, which put it in the Roman Space Telescope and launched it in August. This month it sent back its first seven pictures, and a single one, of the middle of the Milky Way, holds about 300 million stars. The older Hubble telescope has a mirror of the same size, but Roman takes in about 100 times as much sky. So the Carina Nebula, a cloud where stars are born, took it nine hours, when it once took more than a month. Its real work starts in the new year, when it goes looking for planets around other stars.",
+            "narration": "Its mirror was made for spying, and now it sees stars. America's spy agency never used it and gave it to NASA, which put it in the Roman Space Telescope and launched it in August. This month the first seven pictures came back, and a single one, of the middle of the Milky Way, holds about 300 million stars. The older Hubble has a mirror of the same size, but Roman takes in about 100 times as much sky. So the Carina Nebula, a cloud where new suns are born, took nine hours, when it once needed more than a month. Its real work starts in the new year, when it goes looking for planets that nobody has seen.",
             "scenes": [
               {
                 "say": 1,
-                "word": "mirror",
+                "word": "never",
                 "kind": "number",
                 "big": "Never used",
                 "small": "the spy agency's own mirror",
@@ -10679,28 +10671,10 @@
                 "middle": "f7b3332b0317070f"
               },
               {
-                "url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/1808x1017+0+700/resize/1200/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fd7%2F3a%2F0871b1b54bb1b8f789376d371bde%2Fmilky-way-core.jpg",
-                "pageUrl": "https://www.npr.org/2026/12/07/nx-s1-6062505/nasa-roman-space-telescope-first-seven-images-cosmos",
-                "look": "190111191c27870d",
-                "middle": "2868703a3d4d474c"
-              },
-              {
-                "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/science/first-images/Roman%20First%207.jpg?w=1200&h=576&fit=clip",
-                "pageUrl": "https://science.nasa.gov/mission/roman-space-telescope/first-images/",
-                "look": "db8fcdd8dadbd3cb",
-                "middle": "3c24a43c7818341c"
-              },
-              {
                 "url": "https://scx2.b-cdn.net/gfx/news/2026/nancy-grace-romans-fir.jpg",
                 "pageUrl": "https://phys.org/news/2026-12-nancy-grace-roman-images-discoveries.html",
                 "look": "d97b3b3f1f1f1d3c",
                 "middle": "bcfab96d2e0f1ebe"
-              },
-              {
-                "url": "https://scx1.b-cdn.net/csz/news/800a/2026/nancy-grace-romans-fir-1.jpg",
-                "pageUrl": "https://phys.org/news/2026-12-nancy-grace-roman-images-discoveries.html",
-                "look": "4f6fef6f2f9fcfdf",
-                "middle": "17c7c78f9f1f0f1f"
               }
             ],
             "ear": {
@@ -11728,6 +11702,6 @@
     "3 of 24 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-25T13:20:14.667Z",
-  "revisedAt": "2026-12-25T14:13:09.990Z",
+  "revisedAt": "2026-12-25T14:13:46.724Z",
   "checkedAt": "2026-12-25T13:20:14.667Z"
 }
