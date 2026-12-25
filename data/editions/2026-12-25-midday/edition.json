@@ -3026,6 +3026,10 @@
               "hand-coins"
             ],
             "tone": "forest"
+          },
+          "moving": {
+            "at": "2026-12-25T09:46:58.983Z",
+            "made": "india-13-moving"
           }
         }
       ],
@@ -4923,6 +4927,213 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-13-moving",
+          "of": "india-13",
+          "story": "Manali delivery rider breaks off work to carry a hurt dog to a rescue centre",
+          "files": [
+            "data/editions/2026-12-25-midday/india/13/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25-midday/india/13/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25-midday/india/13/moving-cover.jpg",
+          "small": "data/editions/2026-12-25-midday/india/13/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25-midday/caption-india-13-moving.txt",
+          "alts": "",
+          "coverKey": "1|The dog in the delivery bag",
+          "drawn": "2026-12-25T09:46:58.983Z",
+          "seconds": 30,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T09:46:58.983Z",
+            "script": "A delivery rider in Manali saw a hurt dog on the road, put it in his delivery bag and took it to be treated.",
+            "headline": "Manali delivery rider breaks off work to carry a hurt dog to a rescue centre",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[null,null,null]",
+            "send": "someone who would have stopped too",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3,
+              "wpm": 195,
+              "sharp": 1440,
+              "asks": 2,
+              "mine": 1,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 5.98,
+              "quiet": false
+            },
+            "hook": "He was out delivering orders, until he saw the dog.",
+            "heard": 0.9803921568627452,
+            "look": "frame",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.7,
+                1
+              ],
+              [
+                6.1,
+                1
+              ],
+              [
+                8.1,
+                2
+              ],
+              [
+                11.1,
+                3
+              ],
+              [
+                13.2,
+                4
+              ],
+              [
+                15,
+                4
+              ],
+              [
+                17.1,
+                5
+              ],
+              [
+                19,
+                6
+              ],
+              [
+                21.2,
+                6
+              ],
+              [
+                23.6,
+                7
+              ],
+              [
+                25.4,
+                7
+              ]
+            ],
+            "narration": "He was out delivering orders, until he saw the dog. It was hurt, on a road in Manali, in Himachal Pradesh. So the rider put it in his delivery bag, and took it to a rescue centre instead. The group that runs it, Manali Strays, shared the video, and said his kindness made a difference. They have not said who he is, and now strangers are asking how to send him money. He had a shift to finish and nobody would have known, but he stopped.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "It",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "hp",
+                    "label": "Manali",
+                    "ll": [
+                      32.24,
+                      77.19
+                    ]
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 2,
+                "word": "rider",
+                "kind": "number",
+                "big": "In his bag",
+                "small": "where the orders go",
+                "icon": "paw-print"
+              },
+              {
+                "say": 2,
+                "word": "rescue",
+                "kind": "number",
+                "big": "Rescue first",
+                "small": "the orders could wait",
+                "icon": "stethoscope",
+                "stay": true
+              },
+              {
+                "say": 3,
+                "word": "group",
+                "kind": "number",
+                "big": "The video",
+                "small": "shared by Manali Strays",
+                "icon": "smartphone"
+              },
+              {
+                "say": 3,
+                "word": "kindness",
+                "kind": "number",
+                "big": "His kindness",
+                "small": "made a difference, the group said",
+                "icon": "heart-pulse",
+                "stay": true
+              },
+              {
+                "say": 4,
+                "word": "They",
+                "kind": "list",
+                "title": "What people are asking",
+                "items": [
+                  {
+                    "label": "Who is he?",
+                    "icon": "user"
+                  },
+                  {
+                    "label": "How do we send him money?",
+                    "icon": "hand-coins"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "shift",
+                "kind": "number",
+                "big": "He stopped",
+                "small": "with a shift still to finish",
+                "icon": "clock",
+                "stay": true
+              }
+            ],
+            "plate": {
+              "icons": [
+                "paw-print",
+                "map-pin",
+                "hand-coins"
+              ],
+              "tone": "forest"
+            },
+            "pictures": [
+              {
+                "url": "drawn:paw-print+map-pin+hand-coins",
+                "pageUrl": null,
+                "look": "4d17332939974dd6",
+                "middle": "4d17336929970d54"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -11438,6 +11649,6 @@
     "Feeds that failed: dawn: HTTP 429; pti: HTTP 429; gnews-newsminute: HTTP 429"
   ],
   "toppedAt": "2026-12-25T09:36:12.929Z",
-  "revisedAt": "2026-12-25T09:43:24.612Z",
+  "revisedAt": "2026-12-25T09:46:58.983Z",
   "checkedAt": "2026-12-25T09:36:12.929Z"
 }
