@@ -1,0 +1,422 @@
+{
+  "id": "2026-12-25-breaking-1431",
+  "kind": "breaking",
+  "builtAt": "2026-12-25T14:31:52.374Z",
+  "pool": 1924,
+  "feedErrors": [
+    "ap-world: HTTP 429",
+    "newslaundry: answered, with no stories in it",
+    "gnews-newsminute: HTTP 429"
+  ],
+  "refusals": {
+    "read": 1924,
+    "published": 1,
+    "refused": 1760,
+    "consideredNotChosen": 163,
+    "byRule": {
+      "older than the window": {
+        "count": 1709,
+        "samples": [
+          {
+            "title": "'We're on constant combat alert': Uneasy Christmas near Ukraine front line as ceasefire begins",
+            "source": "BBC News"
+          },
+          {
+            "title": "Demand for cash jumps in Canada after cyber-attack warning",
+            "source": "BBC News"
+          },
+          {
+            "title": "Belgium's king uses Christmas message to call for end to political crisis",
+            "source": "BBC News"
+          },
+          {
+            "title": "At least 19 people killed in suicide bombing at Pakistan funeral",
+            "source": "BBC News"
+          },
+          {
+            "title": "As Bangladesh's ousted leader says she'll return any minute, people fear violence",
+            "source": "BBC News"
+          },
+          {
+            "title": "Christmas Eve spacewalk disrupted by 'finicky' connector on International Space Station",
+            "source": "BBC News"
+          },
+          {
+            "title": "DR Congo floods kill at least 115 in Kinshasa",
+            "source": "BBC News"
+          },
+          {
+            "title": "Sale of Meta smart glasses banned in Netherlands",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 37,
+        "samples": [
+          {
+            "title": "Ndjili River overflows banks, causing landslides",
+            "source": "France 24"
+          },
+          {
+            "title": "Russia, Ukraine swap accusations over Christmas ceasefire",
+            "source": "CBC"
+          },
+          {
+            "title": "Bharat Taxi, India’s first cooperative ride hailing app, sees 15,000 driver registrations",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Folk conference in Bagalkot on Jan. 9",
+            "source": "The Hindu"
+          },
+          {
+            "title": "A special day at Anmol Thangudhama in Belagavi",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Bhumi puja performed for redevelopment of Mrityunjayakunta temple in Kadapa",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Several feared trapped in ‘illegal rat-hole’ coal mine in Meghalaya’s East Jaintia Hills",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Father Stole, Daughter Hid: Family's Jewellery Heist Busted In Bengal",
+            "source": "NDTV"
+          }
+        ]
+      },
+      "not news": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Harry Potter TV series review: What the new Harry Potter HBO series promises that the films couldn't deliv",
+            "source": "The Economic Times"
+          },
+          {
+            "title": "Chhattisgarh tribal outfit in favour of probe, strict action over assembly vandalism: CM Vishnu Deo Sai",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Pat Cummins reacts to Ricky Ponting’s criticism of Cricket Australia’s pay model",
+            "source": "Telangana Today"
+          },
+          {
+            "title": "Year-Ender 2026 Photos: Moments That Captured Cricket's Unforgettable Year",
+            "source": "Outlook India"
+          },
+          {
+            "title": "Cricket Coverage - SA-W vs IND-W, 1st T20I Analysis",
+            "source": "Cricinfo"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Drishti Doel",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Turning technology into impact!",
+            "source": "Business Today"
+          },
+          {
+            "title": "China launches remote-sensing satellites",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Karnataka Chief Minister D.K. Shivakumar asks State Chief Secretary to issue show-cause notices to banks indulging in forced farm loan recovery",
+            "source": "The Hindu"
+          },
+          {
+            "title": "PM urges NDA MPs to strengthen engagement with youth, women and business communities; Calls for promoting sports and vision of a drug",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Andhra CM Launches Two Near-Space Technology Projects Developed By Red Balloon Aerospace",
+            "source": "ETV Bharat"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Odisha Law Commission recommends introduction of UCC",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Ajit Agarkar recommends major changes in India XI for 3rd T20I in Pune, gives vedict on Mohammed Siraj and Gurnoor Brar",
+            "source": "Yahoo Sports"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Moeen Ali and Alex Hales lose appeals against ECB after board denies NOC for T20 league; legal challenge",
+            "source": "The Times of India"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 26,
+    "reuters-world": 40,
+    "ap-world": 0,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 2,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 6,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 26,
+    "gnews-newsminute": 0,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 18,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 19,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 5,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "‘Modi ji, why are you silent?’ Rahul Gandhi targets BJP as former Uttar Pradesh MLA seeks ‘reservation-free’ India",
+          "display": "‘Modi ji, why are you silent?’ Rahul Gandhi targets BJP as former Uttar Pradesh MLA seeks ‘reservation-free’ India",
+          "original": "‘Modi ji, why are you silent?’ Rahul Gandhi targets BJP as former Uttar Pradesh MLA seeks ‘reservation-free’ India",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "‘Modi ji, why are you silent?’ Rahul Gandhi targets BJP as former Uttar Pradesh MLA seeks ‘reservation-free’ India",
+                "link": "https://www.hindustantimes.com/india-news/rahul-gandhi-targets-bjp-after-former-up-mla-seeks-reservation-free-india-101798205427470.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "News18",
+                "title": "'Why Are You Silent': Rahul Targets PM Modi After BJP Leader's 'Reservation-Free India' Call",
+                "link": "https://www.news18.com/india/rahul-targets-pm-modi-after-bjp-leaders-reservation-free-india-call-ws-l-10483425.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "NDTV",
+                "title": "UP BJP Leader Calls For 'Reservation-Free India', Gets A Rahul Gandhi Warning",
+                "link": "https://www.ndtv.com/india-news/up-bjp-leader-calls-for-reservation-free-india-gets-a-rahul-gandhi-warning-12512528#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · Hindustan Times · News18",
+          "sourceNames": [
+            "NDTV",
+            "Hindustan Times",
+            "News18"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "HT Media / KK Birla family",
+            "Reliance Industries"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [
+            "Every outlet carrying this is a IN conglomerate-owned newsroom — no wire service, trust-owned or reader-funded outlet has it."
+          ],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "RahulGandhi",
+              "url": "https://x.com/RahulGandhi/status/2136425300229849132",
+              "page": "Hindustan Times",
+              "whose": "other"
+            }
+          ],
+          "link": "https://www.hindustantimes.com/india-news/rahul-gandhi-targets-bjp-after-former-up-mla-seeks-reservation-free-india-101798205427470.html",
+          "summary": "Gandhi shared a video in which former UP MLA and BJP leader Uday Bhan Karwariya can purportedly be heard advocating the removal of reservation system.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Gandhi shared a video in which former UP MLA and BJP leader Uday Bhan Karwariya can purportedly be heard advocating the removal of reservation system.",
+            "He added that the BJP won’t take any action against Karwariya and will instead “promote him”."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "In his post, Gandhi linked Karwariya’s purported remarks to the BJP’s “400-plus” slogan ahead of the 2024 Lok Sabha elections, alleging that the party’s leaders had wanted to change the Constitution.",
+              "He accused the BJP of invoking the Constitution during the election campaign while intending to undermine it after coming to power.",
+              "Gandhi also invoked the constitutional basis of reservations, saying they were not a matter of charity but a right guaranteed by the Constitution."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/25/1600x900/logo/Rahul_Gandhi_1798206345976_9I1b_1798206346086_dB5n_f772dc16-ef9c-4ba7-8bc4-d722c0a9cc8f_VGnG.jpg",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/india-news/up-bjp-leader-calls-for-reservation-free-india-gets-a-rahul-gandhi-warning-12512528#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/2p3a438i4_udaybhan-karwariyas-comments-were-shared-and-slammed-by-rahul-gandhi-x-ndtv-file_625x300_25_December_26.png?im=FitAndFill,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMXdfenRKNXg4WWtTc3dCZ285VjlKQUgtWjZXQnNtOVlQQkgyRzRDMktNUG9qUHdURXJwZTFRUXM3RUM3eWpScFJrcVE4UXQ2WjhsQ29PVndMVWdRb2gtTnBfN2xieTNabTlxOWFVZmFOV1Y3cE5wY25GSWdHclRqWHZaTUlwX2s2aFgtWUE1bDFMZjdURXViOW5YM1lHQXpCa3lOVXFDcFZTVzZpQ1RwcFN4cDJnd9IBvgFBVV95cUxPR1NUT0RDaWY1bnpVMVk0VFVsSTJBbjZNQ295YlZORnpld3ZlM2d6QzhJOTFXTWxZZTRuVW1WNUFpQ2hlb1V1UTAxRXBKeVRhbzdxQU93ZW16YVFWN2NCWDJiLS1xRUg5czJnNWI4NVVUX0tMeGN1UHI3M1NMUTB4ckxRNWFaZlRteWVoVTVRRDV0RWpUSWhGVWRTaWVEZG8zUmVyQ21GNG5iQkhIRDhPV19DbkE0UG9pQXVEVHpB?oc=5",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/rahul-gandhi-targets-bjp-after-former-up-mla-seeks-reservation-free-india-101798205427470.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/25/1600x900/logo/Rahul_Gandhi_1798206345976_9I1b_1798206346086_dB5n_f772dc16-ef9c-4ba7-8bc4-d722c0a9cc8f_VGnG.jpg"
+            },
+            {
+              "link": "https://www.news18.com/india/rahul-targets-pm-modi-after-bjp-leaders-reservation-free-india-call-ws-l-10483425.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/d304f66c73746022780593a2658e4c3c_0_1796389302203-1200x800.jpg"
+            }
+          ],
+          "published": "2026-12-25T13:47:06.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 10.3,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/india-news/up-bjp-leader-calls-for-reservation-free-india-gets-a-rahul-gandhi-warning-12512528#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-12/2p3a438i4_udaybhan-karwariyas-comments-were-shared-and-slammed-by-rahul-gandhi-x-ndtv-file_625x300_25_December_26.png?im=FitAndFill,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘Modi ji, why are you silent?’ Rahul Gandhi targets BJP as former Uttar Pradesh MLA seeks ‘reservation-free’ India”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "‘Modi ji, why are you silent?’ Rahul Gandhi targets BJP as former Uttar Pradesh MLA seeks ‘reservation-free’ India",
+          "files": [
+            "data/editions/2026-12-25-breaking-1431/india/1/slide-1.jpg",
+            "data/editions/2026-12-25-breaking-1431/india/1/slide-2.jpg",
+            "data/editions/2026-12-25-breaking-1431/india/1/slide-3.jpg",
+            "data/editions/2026-12-25-breaking-1431/india/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-25-breaking-1431/india/1/slide-1.jpg",
+          "small": "data/editions/2026-12-25-breaking-1431/india/1/small.jpg",
+          "drawn": "2026-12-25T14:31:59.456Z",
+          "alts": "data/editions/2026-12-25-breaking-1431/india/1/alt.json",
+          "caption": "data/editions/2026-12-25-breaking-1431/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "Every outlet carrying this is a IN conglomerate-owned newsroom — no wire service, trust-owned or reader-funded outlet has it.",
+    "Feeds that failed: ap-world: HTTP 429; newslaundry: answered, with no stories in it; gnews-newsminute: HTTP 429",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
