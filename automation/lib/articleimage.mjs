@@ -419,6 +419,9 @@ export function biggerVariants(url) {
   // TownNews (hundreds of local papers): the whole photograph is kept, and ?crop= cuts a card from it — which took the
   // top off a woman's head in the pelican's Reel (2026-12-22).
   if (/^https?:\/\/bloximages\.[^/]*townnews\.com\/[^?]+\?(?:.*&)?crop=/i.test(u)) return [u.replace(/\?.*$/, '')];
+  // WordPress again: ?resize=770,433 is a card cut from the whole photograph, which is at the address without it. The first pictures of
+  // NASA's Roman telescope came at 770 across when the newsroom held them whole (2026-12-25).
+  if (/\/wp-content\/uploads\/[^?]+\.(?:jpe?g|webp)\?(?:.*&)?(?:resize|fit|crop)=/i.test(u)) out.push(u.replace(/\?.*$/, ''));
   // A width in the query: ?w=240, &width=320
   if (/[?&](w|width|size)=\d{2,4}\b/i.test(u))
     out.push(u.replace(/([?&](?:w|width|size)=)\d{2,4}\b/gi, '$11200'));

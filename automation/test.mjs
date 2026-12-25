@@ -3768,6 +3768,9 @@ ok('a width in the query is raised',
   biggerVariants('https://i.ex.com/a.jpg?w=240&q=70')[0] === 'https://i.ex.com/a.jpg?w=1200&q=70');
 ok('a generated thumbnail falls back to its original',
   biggerVariants('https://wp.ex.com/up/lead-150x150.jpg')[0] === 'https://wp.ex.com/up/lead.jpg');
+ok('a card cut from a WordPress photograph is asked for whole, and a plain width there is raised as before',
+  biggerVariants('https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b1.jpg?w=1200&resize=770%2C513&quality=80')[0] === 'https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b1.jpg'
+    && biggerVariants('https://a.com/wp-content/uploads/2026/12/a.jpg?w=640')[0] === 'https://a.com/wp-content/uploads/2026/12/a.jpg?w=1200' && biggerVariants('https://a.com/photo.jpg?resize=770,433').length === 0);
 ok('a size segment in the path is raised',
   biggerVariants('https://cdn.ex.com/thumb/320/story.jpg')[0] === 'https://cdn.ex.com/thumb/1200/story.jpg');
 ok('a plain url is left alone',
