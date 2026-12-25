@@ -5879,7 +5879,11 @@
               "say": 2,
               "word": "flights"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-25T01:27:12.153Z",
+            "made": "india-30-moving"
+          }
         }
       ],
       "posts": [
@@ -8416,6 +8420,177 @@
               "A steadier speaking pace",
               "Who to send it to, by the story"
             ]
+          }
+        },
+        {
+          "kind": "video",
+          "id": "india-30-moving",
+          "of": "india-30",
+          "story": "Fog holds up 67 trains into Delhi, some of them by nearly 11 hours",
+          "files": [
+            "data/editions/2026-12-24-evening/india/30/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-24-evening/india/30/moving-cover.jpg",
+          "poster": "data/editions/2026-12-24-evening/india/30/moving-cover.jpg",
+          "small": "data/editions/2026-12-24-evening/india/30/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-24-evening/caption-india-30-moving.txt",
+          "alts": "",
+          "coverKey": "1|When the train is 11 hours late",
+          "drawn": "2026-12-25T01:27:12.153Z",
+          "seconds": 34,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T01:27:12.153Z",
+            "script": "If your train is more than three hours late and you do not travel, the railway owes you the whole fare, if you ask before it leaves.",
+            "headline": "Fog holds up 67 trains into Delhi, some of them by nearly 11 hours",
+            "figures": [
+              "67",
+              "11"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[\"delhiflightsandtrains-94281798092853\",[{\"match\":\"image-572c9ce1-3341-4589\",\"say\":2,\"word\":\"flights\"}],null,{\"where\":\"Delhi · Thursday\"},{\"only\":[\"delhiflightsandtrains-94281798092853\",\"image-572c9ce1-3341-4589\",\"dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWU4Zj\"]}]",
+            "send": "someone travelling by train",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.4,
+              "wpm": 203,
+              "sharp": 800,
+              "asks": 2,
+              "mine": 0.36,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 6.96,
+              "quiet": false
+            },
+            "hook": "What if your train is 11 hours late?",
+            "heard": 0.9455065359477125,
+            "look": "frame",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                1
+              ],
+              [
+                2.7,
+                0
+              ],
+              [
+                4.7,
+                0
+              ],
+              [
+                6.5,
+                3
+              ],
+              [
+                9.5,
+                1
+              ],
+              [
+                12.9,
+                2
+              ],
+              [
+                16.3,
+                4
+              ],
+              [
+                19.3,
+                0
+              ],
+              [
+                21.1,
+                5
+              ],
+              [
+                24.4,
+                5
+              ],
+              [
+                26.6,
+                1
+              ],
+              [
+                29.2,
+                0
+              ]
+            ],
+            "narration": "What if your train is 11 hours late? Some were nearly that late on Thursday, when fog hid Delhi and held up 67 trains on their way in. Rajdhani, Duronto and Vande Bharat trains were caught in it too, and dozens of flights were cancelled. Here is what helps: once yours is more than three hours late, you can decide not to go and have the whole fare back. But you have to ask before it leaves your station, on the IRCTC site, in a form called TDR. More dense fog is forecast for Christmas Day, so look yours up before you leave home.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "67",
+                "kind": "number",
+                "big": "67 trains",
+                "small": "late into Delhi on Thursday",
+                "icon": "train-front"
+              },
+              {
+                "say": 3,
+                "word": "three",
+                "kind": "number",
+                "big": "3 hours",
+                "small": "late, and it can all come back",
+                "icon": "indian-rupee"
+              },
+              {
+                "say": 4,
+                "word": "ask",
+                "kind": "list",
+                "title": "How to ask for it",
+                "items": [
+                  {
+                    "label": "Before the train leaves"
+                  },
+                  {
+                    "label": "On the IRCTC site"
+                  },
+                  {
+                    "label": "The form is called TDR"
+                  }
+                ],
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWU4Zjk2OTkwLWZmNjctMTFmMS05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
+                "pageUrl": "https://www.tribuneindia.com/news/delhi/dense-fog-in-delhi-disrupts-several-flights-and-trains-visibility-drops-sharply/",
+                "look": "0f0f0f1f1f8f0317",
+                "middle": "0707173f1f150227"
+              },
+              {
+                "url": "https://imagesvs.oneindia.com/hi/img/2026/12/delhiflightsandtrains-94281798092853.jpg",
+                "pageUrl": "https://hindi.oneindia.com/news/delhi/delhi-dense-fog-35-flights-cancelled-trains-delayed-aqi-367-indigo-air-india-refund-1710985.html",
+                "look": "8e84ccc687838385",
+                "middle": "5b5b45534b494113"
+              },
+              {
+                "url": "https://static.asianetnews.com/images/w-1280,h-720,format-jpg,imgid-ani20261224051045,imgname-image-572c9ce1-3341-4589-825c-8475847dc8d3.jpg",
+                "pageUrl": "https://hindi.asianetnews.com/state/delhi/delhi-ncr-dense-fog-flight-cancellations-train-delay-imd-red-alert-ncr-air-rail-traffic-articleshow-hyv4nxg",
+                "look": "1313435302abe3cc",
+                "middle": "913000b894d4c42f"
+              }
+            ],
+            "ear": {
+              "heard": 0.99,
+              "bad": []
+            },
+            "tries": 1
           }
         }
       ]
@@ -16103,10 +16278,6 @@
           "stat": null,
           "backdrop": "editorial",
           "where": "India · Wednesday",
-          "moving": {
-            "at": "2026-12-25T01:18:21.906Z",
-            "made": "sports-7-moving"
-          },
           "hadPictures": [
             {
               "url": "https://crickettimes.com/wp-content/uploads/2026/12/India-announce-squad-for-Zimbabwe-ODIs-with-Shreyas-Iyer-as-captain.webp",
@@ -16117,24 +16288,8 @@
               "page": "https://sports.yahoo.com/cricket/articles/ind-vs-zim-shreyas-iyer-024551739.html"
             },
             {
-              "url": "https://s.yimg.com/lo/mysterio/api/1e079e57c5669e6339eb61ba3191da9e8332def5de867e29e3128d654156762c/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_cricket_news_articles_506%2F30e255805007745958341ee2a0f40615",
-              "page": "https://sports.yahoo.com/cricket/articles/ind-vs-zim-shreyas-iyer-024551739.html"
-            },
-            {
-              "url": "https://indtoday.com/wp-content/uploads/2026/12/India-Against-Zimbabwe.jpg",
-              "page": "https://indtoday.com/shreyas-iyer-to-lead-india-against-zimbabwe-kohli-rohit-picked/"
-            },
-            {
               "url": "https://i0.wp.com/english.publictv.in/wp-content/uploads/2026/12/w-shreyas-iyer.jpg",
               "page": "https://english.publictv.in/shreyas-iyer-to-lead-india-in-three-match-odi-series-against-zimbabwe-rohit-kohli-included/"
-            },
-            {
-              "url": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-188796,resizemode-75,msid-136968520/news/sports/cricket/shreyas-iyer-named-india-captain-for-zimbabwe-series-15-member-squad-includes-virat-kohli-and-rohit-sharma.jpg",
-              "page": "https://m.economictimes.com/news/sports/cricket/shreyas-iyer-named-india-captain-for-zimbabwe-series-15-member-squad-includes-virat-kohli-and-rohit-sharma/articleshow/136968520.cms"
-            },
-            {
-              "url": "https://img.republicworld.com/all_images/2026/12/shreyas-iyer-to-lead-india-in-three-natch-odi-series-against-zimbabwe-rohit-kohli-included-1798004639595-1280x720.webp",
-              "page": "https://www.republicworld.com/cricket/shreyas-iyer-to-lead-india-in-three-natch-odi-series-against-zimbabwe-rohit-kohli-included-2026-12-23-143953"
             },
             {
               "url": "https://img.mathrubhumi.com/view/acePublic/alias/contentid/1vz5rw16od1ooa1aqxk/0/virat-kohli-rohit-sharma-jpg.jpeg?$p=f162f31&f=16%3A9&w=1200&q=1",
@@ -17306,234 +17461,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "sports-7-moving",
-          "of": "sports-7",
-          "story": "Shreyas Iyer to lead India against Zimbabwe, with Kohli and Rohit under him",
-          "files": [
-            "data/editions/2026-12-24-evening/sports/7/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-24-evening/sports/7/moving-cover.jpg",
-          "poster": "data/editions/2026-12-24-evening/sports/7/moving-cover.jpg",
-          "small": "data/editions/2026-12-24-evening/sports/7/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-24-evening/caption-sports-7-moving.txt",
-          "alts": "",
-          "coverKey": "1|Demoted, then made captain",
-          "drawn": "2026-12-25T01:18:21.906Z",
-          "seconds": 38,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-25T01:18:21.906Z",
-            "script": "This month he was taken off as vice-captain, and now he leads a side with Virat Kohli and Rohit Sharma in it.",
-            "headline": "Shreyas Iyer to lead India against Zimbabwe, with Kohli and Rohit under him",
-            "figures": [],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 18,
-            "asked": "[null,null,null,{\"where\":\"India · Wednesday\"}]",
-            "send": "someone who loves cricket",
-            "better": [
-              "More picture, up into empty space, and bigger words under it",
-              "The word that matters jumps as the voice says it",
-              "The last page says who to send it to, by the story",
-              "The opening stays on the person, not on the ground beside them",
-              "A bank or a board known by its letters is said letter by letter"
-            ],
-            "measured": {
-              "shot": 3.04,
-              "wpm": 187,
-              "sharp": 800,
-              "asks": 2,
-              "mine": 0.39,
-              "twoshot": 1,
-              "dated": 1,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 8.08,
-              "quiet": false
-            },
-            "hook": "Demoted on December 4, and captain by December 23.",
-            "heard": 0.866218487394958,
-            "look": "top",
-            "mood": "sport",
-            "music": "news bed, light",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                3.9,
-                1
-              ],
-              [
-                6.6,
-                2
-              ],
-              [
-                8.7,
-                2
-              ],
-              [
-                10.6,
-                10
-              ],
-              [
-                12.6,
-                10
-              ],
-              [
-                15.7,
-                11
-              ],
-              [
-                18.7,
-                3
-              ],
-              [
-                21.5,
-                4
-              ],
-              [
-                23.8,
-                5
-              ],
-              [
-                26.3,
-                12
-              ],
-              [
-                29.2,
-                6
-              ],
-              [
-                31.1,
-                6
-              ],
-              [
-                33,
-                13
-              ]
-            ],
-            "narration": "Demoted on December 4, and captain by December 23. He is Shreyas Iyer, and on Wednesday he was picked to lead India's one-day side against Zimbabwe. Not three weeks before, the vice-captain's job had been taken from him and handed to KL Rahul. What changed is that Rahul and the usual captain, Shubman Gill, are wanted at a camp, for the Tests against Australia. So Virat Kohli and Rohit Sharma, who have both led India themselves, will play under Iyer from January 3, in Kolkata. He has been short of runs all year, and with a World Cup in October, these three games are his chance to hold his place.",
-            "scenes": [
-              {
-                "say": 2,
-                "word": "vice",
-                "kind": "list",
-                "title": "His December",
-                "items": [
-                  {
-                    "label": "The 4th: no longer vice-captain"
-                  },
-                  {
-                    "label": "The 23rd: captain"
-                  }
-                ]
-              },
-              {
-                "say": 3,
-                "word": "Rahul",
-                "kind": "list",
-                "title": "Wanted at the Test camp",
-                "items": [
-                  {
-                    "label": "Shubman Gill"
-                  },
-                  {
-                    "label": "KL Rahul"
-                  }
-                ]
-              },
-              {
-                "say": 4,
-                "word": "January",
-                "kind": "number",
-                "big": "January 3",
-                "small": "the first match, in Kolkata",
-                "icon": "calendar"
-              },
-              {
-                "say": 5,
-                "word": "three",
-                "kind": "number",
-                "big": "3 games",
-                "small": "against Zimbabwe, and his chance",
-                "icon": "trophy"
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://crickettimes.com/wp-content/uploads/2026/12/India-announce-squad-for-Zimbabwe-ODIs-with-Shreyas-Iyer-as-captain.webp",
-                "pageUrl": "https://crickettimes.com/2026/12/india-announce-squad-for-zimbabwe-odis-with-shreyas-iyer-as-captain/",
-                "look": "9a8cb4167464cc2c",
-                "middle": "7c47732623670c4d"
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/d23efb505adc5fa64f18e9b88e2ffa2ce2d1de4fc0a99b0cee6b825c4def0271/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_cricket_news_articles_506%2F292598c7a5e1542169c25391685fe80b",
-                "pageUrl": "https://sports.yahoo.com/cricket/articles/ind-vs-zim-shreyas-iyer-024551739.html",
-                "look": "34b272a7aab2b232",
-                "middle": "6b7521618ce03071"
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/1e079e57c5669e6339eb61ba3191da9e8332def5de867e29e3128d654156762c/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_cricket_news_articles_506%2F30e255805007745958341ee2a0f40615",
-                "pageUrl": "https://sports.yahoo.com/cricket/articles/ind-vs-zim-shreyas-iyer-024551739.html",
-                "look": "1f1b5b7979614543",
-                "middle": "7e3c30bebce5620c"
-              },
-              {
-                "url": "https://indtoday.com/wp-content/uploads/2026/12/India-Against-Zimbabwe.jpg",
-                "pageUrl": "https://indtoday.com/shreyas-iyer-to-lead-india-against-zimbabwe-kohli-rohit-picked/",
-                "look": "9b131ba9a5ccc494",
-                "middle": "7431b0c6474f22a2"
-              },
-              {
-                "url": "https://i0.wp.com/english.publictv.in/wp-content/uploads/2026/12/w-shreyas-iyer.jpg",
-                "pageUrl": "https://english.publictv.in/shreyas-iyer-to-lead-india-in-three-match-odi-series-against-zimbabwe-rohit-kohli-included/",
-                "look": "4c0d4d4d16179b64",
-                "middle": "1b8e870fb12b55d7"
-              },
-              {
-                "url": "https://img.etimg.com/thumb/width-1200,height-900,imgsize-188796,resizemode-75,msid-136968520/news/sports/cricket/shreyas-iyer-named-india-captain-for-zimbabwe-series-15-member-squad-includes-virat-kohli-and-rohit-sharma.jpg",
-                "pageUrl": "https://m.economictimes.com/news/sports/cricket/shreyas-iyer-named-india-captain-for-zimbabwe-series-15-member-squad-includes-virat-kohli-and-rohit-sharma/articleshow/136968520.cms",
-                "look": "531c9f53c3a1b5f7",
-                "middle": "9b3e2dd9c56236f3"
-              },
-              {
-                "url": "https://img.republicworld.com/all_images/2026/12/shreyas-iyer-to-lead-india-in-three-natch-odi-series-against-zimbabwe-rohit-kohli-included-1798004639595-1280x720.webp",
-                "pageUrl": "https://www.republicworld.com/cricket/shreyas-iyer-to-lead-india-in-three-natch-odi-series-against-zimbabwe-rohit-kohli-included-2026-12-23-143953",
-                "look": "0d4d4d16179b644c",
-                "middle": "8e8707b12b55d785"
-              },
-              {
-                "url": "https://img.mathrubhumi.com/view/acePublic/alias/contentid/1vz5rw16od1ooa1aqxk/0/virat-kohli-rohit-sharma-jpg.jpeg?$p=f162f31&f=16%3A9&w=1200&q=1",
-                "pageUrl": "https://english.mathrubhumi.com/sports/cricket/rohit-sharma-virat-kohli-reunite-against-zimbabwe-after-13-years-can-hitman-rewrite-history-elch87ry",
-                "look": "6c262f0b0624920b",
-                "middle": "46c3a709226a515d"
-              },
-              {
-                "url": "https://www.newsx.com/wp-content/uploads/2026/12/indian-skipper-shreyas-iyer-image-ani.jpg",
-                "pageUrl": "https://www.newsx.com/sports/india-squad-for-zimbabwe-odis-captaincy-surprise-for-shreyas-iyer-gill-rahul-missing-from-action-300767/",
-                "look": "c8b134d68d8d4959",
-                "middle": "983224971e24a8ba"
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/91e695e151871d1471dd87c6ad411a5434f645d355e059e7479f4fb765ad3e89/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fwillow_sports_articles_673%2F942d9bedcf45247799df147308057f78.jpg",
-                "pageUrl": "https://sports.yahoo.com/cricket/articles/shreyas-iyer-gets-captaincy-lifeline-080900117.html",
-                "look": "d13a96544391a921",
-                "middle": "316977b308544eca"
-              }
-            ],
-            "ear": {
-              "heard": 1,
-              "bad": []
-            },
-            "tries": 1
-          }
         }
       ]
     },
@@ -21483,6 +21410,6 @@
     "15 of 47 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-25T00:32:51.569Z",
-  "revisedAt": "2026-12-25T01:18:21.906Z",
+  "revisedAt": "2026-12-25T01:27:12.153Z",
   "checkedAt": "2026-12-25T00:32:51.569Z"
 }
