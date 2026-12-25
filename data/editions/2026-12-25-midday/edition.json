@@ -3204,7 +3204,29 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-25T10:15:07.972Z",
+            "made": "india-14-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://imgs.etvbharat.com/etvbharat/prod-images/24-12-2026/1200-675-28429274-705-28429274-1798119614140.jpg",
+              "page": "https://www.etvbharat.com/en/state/kerala-teacher-drives-school-bus-to-drop-students-home-after-driver-falls-ill-enn26122406083"
+            },
+            {
+              "url": "https://thelogicalindian.com/wp-content/uploads/2026/12/Copy-of-Web-Thumbnail-Image-2026-12-23T171446.388.jpg",
+              "page": "https://thelogicalindian.com/kerala-teacher-drives-school-bus-138341/"
+            },
+            {
+              "url": "https://static.asianetnews.com/images/w-1280,h-720,format-jpg,imgid-01ma7hhwb7fpgcmfv8xvfv7ee2,imgname-bvbv-1797697106279.png",
+              "page": "https://www.asianetnews.com/local-news/bus-driver-felt-unwell-after-school-hours-teacher-took-the-wheel-and-safely-dropped-the-children-off-at-their-homes-articleshow-2f2i0p8"
+            },
+            {
+              "url": "https://www.newsx.com/wp-content/uploads/2026/12/kerala_1.png",
+              "page": "https://www.newsx.com/regionals/watch-video-school-bus-driver-falls-ill-then-kerala-teachers-recently-acquired-driving-licence-turns-into-a-lifesaver-for-schoolchildren-heres-what-happened-301036/"
+            }
+          ]
         }
       ],
       "posts": [
@@ -5382,6 +5404,184 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-14-moving",
+          "of": "india-14",
+          "story": "Kerala teacher takes the wheel of the school bus and gets every child home",
+          "files": [
+            "data/editions/2026-12-25-midday/india/14/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25-midday/india/14/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25-midday/india/14/moving-cover.jpg",
+          "small": "data/editions/2026-12-25-midday/india/14/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25-midday/caption-india-14-moving.txt",
+          "alts": "",
+          "coverKey": "1|The teacher who drove the bus",
+          "drawn": "2026-12-25T10:15:07.972Z",
+          "seconds": 37,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T10:15:07.972Z",
+            "script": "The bus driver fell ill as school ended, and a teacher with a new licence drove the children home herself.",
+            "headline": "Kerala teacher takes the wheel of the school bus and gets every child home",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[null,null,null]",
+            "send": "someone who had a teacher like her",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.31,
+              "wpm": 194,
+              "sharp": 1080,
+              "asks": 1,
+              "mine": 0.29,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 8.39,
+              "quiet": false
+            },
+            "hook": "She had only just learned to drive a bus.",
+            "heard": 0.9915966386554622,
+            "look": "frame",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                2.7,
+                4
+              ],
+              [
+                5.4,
+                1
+              ],
+              [
+                8.4,
+                2
+              ],
+              [
+                11.3,
+                3
+              ],
+              [
+                13.5,
+                0
+              ],
+              [
+                16.4,
+                5
+              ],
+              [
+                19.7,
+                1
+              ],
+              [
+                22.3,
+                2
+              ],
+              [
+                25.4,
+                6
+              ],
+              [
+                27.4,
+                6
+              ],
+              [
+                29.2,
+                3
+              ],
+              [
+                31.6,
+                0
+              ]
+            ],
+            "narration": "She had only just learned to drive a bus. Baby Shaji is a teacher in Nilambur, in Kerala, and last week, as school ended, the driver of the bus fell ill. Nobody could be found quickly to take his place, and the children had to get home. So she got behind the wheel herself, with a licence for heavy vehicles that was still new. Every child got home safely, and now people all over India are sharing the video. She had trained at the driving school the state bus company runs in the town. And when the children needed a driver, one of their teachers already was one.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Nilambur",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "kl",
+                    "label": "Nilambur, Kerala",
+                    "ll": [
+                      11.28,
+                      76.23
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "licence",
+                "kind": "number",
+                "big": "New licence",
+                "small": "for heavy vehicles",
+                "icon": "id-card",
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "driving",
+                "kind": "number",
+                "big": "She trained",
+                "small": "at the state bus company's school",
+                "icon": "bus",
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://imgs.etvbharat.com/etvbharat/prod-images/24-12-2026/1200-675-28429274-705-28429274-1798119614140.jpg",
+                "pageUrl": "https://www.etvbharat.com/en/state/kerala-teacher-drives-school-bus-to-drop-students-home-after-driver-falls-ill-enn26122406083",
+                "look": "bbb7e7b3f793cb66",
+                "middle": "b4b5e6e12520daa7"
+              },
+              {
+                "url": "https://thelogicalindian.com/wp-content/uploads/2026/12/Copy-of-Web-Thumbnail-Image-2026-12-23T171446.388.jpg",
+                "pageUrl": "https://thelogicalindian.com/kerala-teacher-drives-school-bus-138341/",
+                "look": "b2b3c3cfc7374efc",
+                "middle": "b2b3c3cfc7374efc"
+              },
+              {
+                "url": "https://static.asianetnews.com/images/w-1280,h-720,format-jpg,imgid-01ma7hhwb7fpgcmfv8xvfv7ee2,imgname-bvbv-1797697106279.png",
+                "pageUrl": "https://www.asianetnews.com/local-news/bus-driver-felt-unwell-after-school-hours-teacher-took-the-wheel-and-safely-dropped-the-children-off-at-their-homes-articleshow-2f2i0p8",
+                "look": "9b99a999bd9c8a9c",
+                "middle": "645cccfc7c7d99bb"
+              },
+              {
+                "url": "https://www.newsx.com/wp-content/uploads/2026/12/kerala_1.png",
+                "pageUrl": "https://www.newsx.com/regionals/watch-video-school-bus-driver-falls-ill-then-kerala-teachers-recently-acquired-driving-licence-turns-into-a-lifesaver-for-schoolchildren-heres-what-happened-301036/",
+                "look": "56673671f2623646",
+                "middle": "97a762f0a27135a7"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -7387,10 +7587,6 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "moving": {
-            "at": "2026-12-25T10:01:30.559Z",
-            "made": "world-9-moving"
-          },
           "hadPictures": [
             {
               "url": "https://www.tanea.gr/app/uploads/2026/12/SANTA_SUP1-1200x630.jpg?v=1797770838",
@@ -7407,10 +7603,6 @@
             {
               "url": "https://www.emakedonia.gr/ogimage/271/santa-sup2.JPG",
               "page": "https://www.emakedonia.gr/thessaloniki-irthan-kai-fetos-me-sup-apo-ti-thalassa-oi"
-            },
-            {
-              "url": "https://www.theopinion.gr/wp-content/uploads/2026/12/6o-Santa-SUP-4-1.jpg",
-              "page": "https://www.theopinion.gr/thessaloniki-makedonia/thessaloniki-oi-agioi-vasilides-epiasan-koypi-ston-thermaiko-to-entyposiako-6o-santa-sup-foto/"
             },
             {
               "url": "https://www.pontosnews.gr/wp-content/uploads/2026/12/6%CE%BF-Santa-SUP-THESSALONIKI-2026.jpg",
@@ -8791,190 +8983,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "world-9-moving",
-          "of": "world-9",
-          "story": "About 40 Santas cross a bay in Greece on paddleboards, for people with no home",
-          "files": [
-            "data/editions/2026-12-25-midday/world/9/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-25-midday/world/9/moving-cover.jpg",
-          "poster": "data/editions/2026-12-25-midday/world/9/moving-cover.jpg",
-          "small": "data/editions/2026-12-25-midday/world/9/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-25-midday/caption-world-9-moving.txt",
-          "alts": "",
-          "coverKey": "1|Santa came by sea",
-          "drawn": "2026-12-25T10:01:30.559Z",
-          "seconds": 32,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-25T10:01:30.559Z",
-            "script": "In Thessaloniki the Santas come by sea, and the food people bring goes to those who have no home.",
-            "headline": "About 40 Santas cross a bay in Greece on paddleboards, for people with no home",
-            "figures": [
-              "40"
-            ],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 18,
-            "asked": "[null,null,null]",
-            "send": "someone who still loves Santa",
-            "better": [
-              "More picture, up into empty space, and bigger words under it",
-              "The word that matters jumps as the voice says it",
-              "The last page says who to send it to, by the story",
-              "The opening stays on the person, not on the ground beside them",
-              "A bank or a board known by its letters is said letter by letter"
-            ],
-            "measured": {
-              "shot": 3.6,
-              "wpm": 205,
-              "sharp": 840,
-              "asks": 1,
-              "mine": 0.48,
-              "twoshot": 1,
-              "dated": 1,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 9.42,
-              "quiet": false
-            },
-            "hook": "These Santas came by sea.",
-            "heard": 0.9604395604395605,
-            "look": "top",
-            "mood": "hope",
-            "music": "news bed, light",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                1.9,
-                1
-              ],
-              [
-                4.6,
-                2
-              ],
-              [
-                7.8,
-                3
-              ],
-              [
-                11.2,
-                6
-              ],
-              [
-                14.8,
-                6
-              ],
-              [
-                17.8,
-                7
-              ],
-              [
-                21.2,
-                8
-              ],
-              [
-                23.1,
-                8
-              ],
-              [
-                25.1,
-                4
-              ],
-              [
-                26.9,
-                4
-              ]
-            ],
-            "narration": "These Santas came by sea. About 40 of them, in red suits, crossed the bay at Thessaloniki, in Greece, standing on paddleboards. They set off from the White Tower and paddled all the way to the port. And in Rio de Janeiro another Santa is in the aquarium today, feeding the sharks. But the ones in Greece, who have done this for six years, came for more than the photographs. The food people bring goes to those in the city who have no home. By sleigh or by sea, that part of the job has not changed.",
-            "scenes": [
-              {
-                "say": 3,
-                "word": "Rio",
-                "kind": "map",
-                "map": "world",
-                "marks": [
-                  {
-                    "id": "br",
-                    "label": "Rio de Janeiro",
-                    "ll": [
-                      -22.9,
-                      -43.2
-                    ]
-                  }
-                ],
-                "stay": true
-              },
-              {
-                "say": 4,
-                "word": "six",
-                "kind": "number",
-                "big": "6 years",
-                "small": "of Santas on the water",
-                "icon": "waves"
-              },
-              {
-                "say": 5,
-                "word": "food",
-                "kind": "number",
-                "big": "Food",
-                "small": "for people who have no home",
-                "icon": "house",
-                "stay": true
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://www.tanea.gr/app/uploads/2026/12/SANTA_SUP1-1200x630.jpg?v=1797770838",
-                "pageUrl": "https://www.tanea.gr/2026/12/20/greece/6o-santa-sup-sti-thessaloniki-oi-agioi-vasilides-epiasan-koupi-ston-thermaiko/",
-                "look": "3020001858505070",
-                "middle": "e0800514a424a4a4"
-              },
-              {
-                "url": "https://www.tanea.gr/app/uploads/2026/12/SANTA_SUP2.jpg",
-                "pageUrl": "https://www.tanea.gr/2026/12/20/greece/6o-santa-sup-sti-thessaloniki-oi-agioi-vasilides-epiasan-koupi-ston-thermaiko/",
-                "look": "8000004000001060",
-                "middle": "0000a080a02030e0"
-              },
-              {
-                "url": "https://www.vradini.gr/wp-content/uploads/2026/12/5511637-scaled.jpg",
-                "pageUrl": "https://www.vradini.gr/ellada/thessaloniki-oi-agioi-vasilides-irthan-apo-ti-thalassa-gia-6i-xronia-santa-sup-ston-thermaiko-foto/1825739/",
-                "look": "0d3999cfebf65654",
-                "middle": "0c38389bcbd59396"
-              },
-              {
-                "url": "https://www.emakedonia.gr/ogimage/271/santa-sup2.JPG",
-                "pageUrl": "https://www.emakedonia.gr/thessaloniki-irthan-kai-fetos-me-sup-apo-ti-thalassa-oi",
-                "look": "3f73535b73f3f3f3",
-                "middle": "dfa5b5b8f979f1f9"
-              },
-              {
-                "url": "https://www.theopinion.gr/wp-content/uploads/2026/12/6o-Santa-SUP-4-1.jpg",
-                "pageUrl": "https://www.theopinion.gr/thessaloniki-makedonia/thessaloniki-oi-agioi-vasilides-epiasan-koypi-ston-thermaiko-to-entyposiako-6o-santa-sup-foto/",
-                "look": "42186cf3d7a5c4fe",
-                "middle": "d158def3a26286bf"
-              },
-              {
-                "url": "https://www.pontosnews.gr/wp-content/uploads/2026/12/6%CE%BF-Santa-SUP-THESSALONIKI-2026.jpg",
-                "pageUrl": "https://www.pontosnews.gr/875840/ellada/6o-santa-sup-sti-thessaloniki-agioi-vasilides-eskisan-ta-nera/",
-                "look": "0180a757698b9b0f",
-                "middle": "00002316c8891967"
-              }
-            ],
-            "ear": {
-              "heard": 1,
-              "bad": []
-            },
-            "tries": 1
-          }
         }
       ]
     },
@@ -12142,6 +12150,6 @@
     "Feeds that failed: dawn: HTTP 429; pti: HTTP 429; gnews-newsminute: HTTP 429"
   ],
   "toppedAt": "2026-12-25T09:49:23.239Z",
-  "revisedAt": "2026-12-25T10:02:32.707Z",
+  "revisedAt": "2026-12-25T10:15:07.972Z",
   "checkedAt": "2026-12-25T09:49:23.239Z"
 }
