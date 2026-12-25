@@ -2289,13 +2289,14 @@
           "stat": null,
           "backdrop": "editorial",
           "moving": {
-            "at": "2026-12-25T07:38:24.215Z",
+            "at": "2026-12-25T07:52:09.309Z",
             "made": "india-10-moving"
           },
           "hadPictures": [
             {
               "url": "https://www.millenniumpost.in/h-upload/2026/12/25/1074262-indigo.jpg",
-              "page": "https://www.millenniumpost.in/nation/all-flights-to-and-from-srinagar-airport-cancelled-as-fresh-snowfall-hits-kashmir-688307"
+              "page": "https://www.millenniumpost.in/nation/all-flights-to-and-from-srinagar-airport-cancelled-as-fresh-snowfall-hits-kashmir-688307",
+              "file": true
             },
             {
               "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTM3N2E0YjAwLTAwMjgtMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
@@ -2307,7 +2308,12 @@
             },
             {
               "url": "https://officenewz.com/wp-content/uploads/2026/12/Snowfall-.jpg",
-              "page": "https://officenewz.com/2026/12/25/snowfall-blankets-kashmir-as-chillai-kalan-tightens-grip-gulmarg-freezes-at-9-0c-srinagar-flights-cancelled-gondola-closed/"
+              "page": "https://officenewz.com/2026/12/25/snowfall-blankets-kashmir-as-chillai-kalan-tightens-grip-gulmarg-freezes-at-9-0c-srinagar-flights-cancelled-gondola-closed/",
+              "file": true
+            },
+            {
+              "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTY1YmJlMjgwLTAwMzctMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
+              "page": "https://tribuneindia.com/news/j-k/snowfall-at-srinagar-airport-disrupts-flight-operations-mumbai-srinagar-flight-diverted"
             }
           ],
           "pictureAt": [
@@ -3774,11 +3780,11 @@
           "caption": "data/editions/2026-12-25-midday/caption-india-10-moving.txt",
           "alts": "",
           "coverKey": "1|Srinagar: no flights today",
-          "drawn": "2026-12-25T07:38:24.215Z",
+          "drawn": "2026-12-25T07:52:09.309Z",
           "seconds": 35,
           "checked": null,
           "motion": {
-            "made": "2026-12-25T07:38:24.215Z",
+            "made": "2026-12-25T07:52:09.309Z",
             "script": "If you hold a ticket, ask your airline for another date or your money back before you set out.",
             "headline": "Every flight to and from Srinagar is cancelled as snow covers Kashmir",
             "figures": [],
@@ -3786,7 +3792,7 @@
             "pace": 1,
             "cut": 3,
             "form": 18,
-            "asked": "[null,null,null]",
+            "asked": "[\"1074262-indigo\",[{\"match\":\"tribuneindia.com/sortd-service\",\"say\":1,\"word\":\"snowing\"},{\"match\":\"1074262-indigo\",\"say\":1,\"word\":\"airlines\"},{\"match\":\"widespread-snowfall-in-kashmir\",\"say\":2,\"word\":\"first\"},{\"match\":\"Snowfall-.jpg\",\"say\":3,\"word\":\"Some\"}],null,{\"old\":[\"1074262-indigo\",\"Snowfall-.jpg\"]}]",
             "send": "someone flying to Srinagar",
             "better": [
               "More picture, up into empty space, and bigger words under it",
@@ -3796,11 +3802,11 @@
               "A bank or a board known by its letters is said letter by letter"
             ],
             "measured": {
-              "shot": 3.2,
+              "shot": 4.52,
               "wpm": 188,
               "sharp": 800,
               "asks": 2,
-              "mine": 0.55,
+              "mine": 0.41,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
@@ -3811,7 +3817,7 @@
             },
             "hook": "How do you get out of Kashmir today?",
             "heard": 0.9444529326882268,
-            "look": "frame",
+            "look": "top",
             "mood": "serious",
             "music": "news bed, standard",
             "shown": [
@@ -3821,51 +3827,43 @@
               ],
               [
                 2.5,
+                0
+              ],
+              [
+                4.3,
                 1
               ],
               [
-                5.4,
-                2
-              ],
-              [
                 7.8,
-                3
-              ],
-              [
-                10.6,
-                0
-              ],
-              [
-                12.7,
-                0
-              ],
-              [
-                14.5,
                 4
               ],
               [
-                17.5,
+                10.9,
+                2
+              ],
+              [
+                14.5,
                 5
               ],
               [
-                19.5,
-                5
+                17.5,
+                3
               ],
               [
                 22,
-                6
+                7
               ],
               [
                 24.5,
-                6
+                7
               ],
               [
                 27.7,
-                7
+                8
               ],
               [
                 29.9,
-                7
+                8
               ]
             ],
             "narration": "How do you get out of Kashmir today? Not by air, because it is snowing hard, and on Friday the airport in Srinagar said the airlines had called off every flight. It is the first snow of the season in Srinagar itself, and in Gulmarg it was minus 9, with the gondola shut. Some trains were hit too, though the highway down to Jammu was still open. If you hold a ticket, ask your airline for another date or your money back. And look again before you set out, because more snow is expected until early on December 28.",
@@ -3876,23 +3874,16 @@
                 "kind": "number",
                 "big": "−9°C",
                 "small": "in Gulmarg, and the gondola shut",
-                "icon": "snowflake"
+                "icon": "snowflake",
+                "stay": true
               },
               {
                 "say": 3,
-                "word": "trains",
-                "kind": "list",
-                "title": "How else to travel",
-                "items": [
-                  {
-                    "label": "Some trains hit too",
-                    "icon": "train-front"
-                  },
-                  {
-                    "label": "Highway to Jammu open",
-                    "icon": "route"
-                  }
-                ],
+                "word": "though",
+                "kind": "number",
+                "big": "Open",
+                "small": "the highway down to Jammu",
+                "icon": "route",
                 "stay": true
               },
               {
@@ -3914,11 +3905,12 @@
               },
               {
                 "say": 5,
-                "word": "more",
+                "word": "because",
                 "kind": "number",
                 "big": "December 28",
                 "small": "snow expected until early that day",
-                "icon": "cloud-rain"
+                "icon": "cloud-rain",
+                "stay": true
               }
             ],
             "pictures": [
@@ -3926,7 +3918,8 @@
                 "url": "https://www.millenniumpost.in/h-upload/2026/12/25/1074262-indigo.jpg",
                 "pageUrl": "https://www.millenniumpost.in/nation/all-flights-to-and-from-srinagar-airport-cancelled-as-fresh-snowfall-hits-kashmir-688307",
                 "look": "ec3e9f8de1d0d0f5",
-                "middle": "c7ff1acee00832f3"
+                "middle": "c7ff1acee00832f3",
+                "file": true
               },
               {
                 "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTM3N2E0YjAwLTAwMjgtMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
@@ -3944,14 +3937,21 @@
                 "url": "https://officenewz.com/wp-content/uploads/2026/12/Snowfall-.jpg",
                 "pageUrl": "https://officenewz.com/2026/12/25/snowfall-blankets-kashmir-as-chillai-kalan-tightens-grip-gulmarg-freezes-at-9-0c-srinagar-flights-cancelled-gondola-closed/",
                 "look": "de664123631c6898",
-                "middle": "1d43c1488137ce3c"
+                "middle": "1d43c1488137ce3c",
+                "file": true
+              },
+              {
+                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTY1YmJlMjgwLTAwMzctMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
+                "pageUrl": "https://tribuneindia.com/news/j-k/snowfall-at-srinagar-airport-disrupts-flight-operations-mumbai-srinagar-flight-diverted",
+                "look": "97363756cecee9d8",
+                "middle": "155bdb979b9fa09c"
               }
             ],
             "ear": {
-              "heard": 0.98,
+              "heard": 0.97,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -8973,6 +8973,6 @@
     "Feeds that failed: dawn: HTTP 429; pti: HTTP 429; gnews-newsminute: HTTP 429"
   ],
   "toppedAt": "2026-12-25T07:35:17.295Z",
-  "revisedAt": "2026-12-25T07:44:04.831Z",
+  "revisedAt": "2026-12-25T07:52:09.309Z",
   "checkedAt": "2026-12-25T07:35:17.295Z"
 }
