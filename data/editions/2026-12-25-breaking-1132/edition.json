@@ -1,0 +1,460 @@
+{
+  "id": "2026-12-25-breaking-1132",
+  "kind": "breaking",
+  "builtAt": "2026-12-25T11:32:59.834Z",
+  "pool": 1928,
+  "feedErrors": [
+    "france24: HTTP 403",
+    "india-today: HTTP 403",
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1928,
+    "published": 1,
+    "refused": 1767,
+    "consideredNotChosen": 160,
+    "byRule": {
+      "older than the window": {
+        "count": 1697,
+        "samples": [
+          {
+            "title": "'We're on constant combat alert': Uneasy Christmas near Ukraine front line as ceasefire begins",
+            "source": "BBC News"
+          },
+          {
+            "title": "Christmas Eve storms bring flight chaos and flood warnings to US",
+            "source": "BBC News"
+          },
+          {
+            "title": "At least 19 people killed in suicide bombing at Pakistan funeral",
+            "source": "BBC News"
+          },
+          {
+            "title": "Demand for cash jumps in Canada after cyber-attack warning",
+            "source": "BBC News"
+          },
+          {
+            "title": "Belgium's king uses Christmas message to call for end to political crisis",
+            "source": "BBC News"
+          },
+          {
+            "title": "Christmas Eve spacewalk disrupted by 'finicky' connector on International Space Station",
+            "source": "BBC News"
+          },
+          {
+            "title": "As Bangladesh's ousted leader says she'll return any minute, people fear violence",
+            "source": "BBC News"
+          },
+          {
+            "title": "Sale of Meta smart glasses banned in Netherlands",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 48,
+        "samples": [
+          {
+            "title": "Several UK festive swims cancelled over new water safety guidelines",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Middle East respiratory syndrome (MERS)",
+            "source": "World Health Organization (WHO)"
+          },
+          {
+            "title": "South Korea’s customs system hacked? 860,000 travellers’ data may be exposed",
+            "source": "The Financial Express"
+          },
+          {
+            "title": "From Waseem’s 5-in-a-row to Zubair’s stunning catch, UAE talent shines in DP World ILT20 Season 5",
+            "source": "Arab News"
+          },
+          {
+            "title": "Catherine Pollard to become first female UN secretary general, but only temporarily",
+            "source": "NPR"
+          },
+          {
+            "title": "Trump questions suspected Russian sabotage behind Serbia blasts",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Trump questions suspected Russian sabotage behind Serbia blasts",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "As Singapore’s Orchard Road lights up Christmas, can it remain a shopping haven?",
+            "source": "South China Morning Post"
+          }
+        ]
+      },
+      "not news": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "Israel says soldier likely killed by Israeli strikes after abducted by Hamas, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "Year in Review: What 2026 Taught Investors",
+            "source": "Value Research"
+          },
+          {
+            "title": "South Africa vs England cricket: Asa Tribe ruled out of rest of Test series after illness and eye surgery",
+            "source": "Sky Sports"
+          },
+          {
+            "title": "‘Reality’ movie review: Kiran Abbavaram’s marriage drama is well-intentioned but bloated",
+            "source": "The Hindu"
+          },
+          {
+            "title": "IFFK 2026 | ‘All of a Sudden’ movie review: Ryusuke Hamaguchi’s radical dialectic of tenderness against capitalism",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Clint Eastwood's son Scott Eastwood shares sweet throwback picture with father, thanks fans for support after Hollywood icon's death",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Naseeruddin Shah REACTS to 'Dhurandhar' row, refuses to apologise, takes dig at KJo's post",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "NBA Scores & Daily News",
+            "source": "AP News"
+          },
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "Gadi Eisenkot",
+            "source": "AP News"
+          },
+          {
+            "title": "Priya Pareek",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Turning technology into impact!",
+            "source": "Business Today"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Read works of Indian thinkers with same seriousness as western philosophers: Rajnath Singh",
+            "source": "The Hindu"
+          },
+          {
+            "title": "'Read Marx, but also study Maharshi Aurobindo': Rajnath Singh's appeal to ABVP members",
+            "source": "Times of India"
+          },
+          {
+            "title": "Manipur CM lauds Baptist church leaders for efforts in promoting peace, unity",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "Bengal CM Adhikari launches scheme for financial aid to farmers, Rs 1,610 crore to be transferred to 33 lakh",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "PM urges NDA MPs to strengthen engagement with youth, women and business communities; Calls for promoting sports and vision of a drug",
+            "source": "News On AIR"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Opinion: Can Christmas offer peace in a world at war?",
+            "source": "Deseret News"
+          },
+          {
+            "title": "India should make the Northern Sea Route part of its trade strategy",
+            "source": "Firstpost"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "'No one upset with anyone': Akhilesh on rift rumours with Rahul over 'gaddar' row",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "2,500 Offices, $100 Billion: Trump's Crackdown Could Hit 30 Lakh Indian Jobs",
+            "source": "NDTV"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Canadian billionaire Kevin O'Leary does not agree with US banning chips export to China; suggests which c",
+            "source": "The Times of India"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 26,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 0,
+    "npr-world": 10,
+    "cbc-world": 3,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 0,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 2,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 22,
+    "gnews-newsminute": 15,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 18,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 19,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 6,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Finland says object it shot down was a Russian cruise missile",
+          "display": "Finland says object it shot down was a Russian cruise missile",
+          "original": "Finland says object it shot down was a Russian cruise missile",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Finland says object it shot down was a Russian cruise missile",
+                "link": "https://www.straitstimes.com/world/europe/finland-says-object-it-shot-down-was-a-russian-cruise-missile",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Finland President says object shot down by air force was likely Russian cruise missile",
+                "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQWE9ucWVKb1I1U2tJOW9TNDNlTHYxZU9vNEpEdlJsS2tiXzdQYkdySkdFZVRuYm96RjZzT0Z6M3pWbmtIdm81dWxrRzVBRXVKUlVXWmpaYUN5bDZLN1NCOU9Dd2lPb3BEUUlDZWxQWFg5ZWM2RlBlUkRkQzhfWW01V21hQV9nOGhKTVk4YVNKMTl4MVFzT3lGX19lekUtS042RTlFM2lZT1puUldOTE1VaGJOUWRvMnMxendwNXRyYkttWGdnS2pBTTJVd1JVRDQ4QXhzYnJWalRMOFBoenhpT2lzdWtDTnZ0QkJEbWZR0gHzAUFVX3lxTE9tMXRpYnFNUHBMSTVlR1kzcFRuY1ZidnZoQ2JuRE1yWmFpQlBtZlBSUXR0dVBQZjVJU3ZoWkpURjNLakZ3bjc1RmowMFpFTnBVU3lQRzl5Qm1CSHBsTmg5bnVKNEFtRk13dWNXVmhJUVo1MnhUTTByLUZsVUwzcGxtRVdIci1oSUJUSUQyN1dTNnRoM0w2d1FOYWlaVk9NYXhsTHR1Y04zX3MwOWMzN3RYV0F4Vlo1NlBIa2tHa20ta3YxWFAwLXMzNW5MQTg2VmNwNFhMNFZjUF9TaEc4ZUF6TUZDZW42THZ1ZlduMUs3OGQ3Zw?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "Ukraine war to spillover? Russian cruise missile shot down in Finland",
+                "link": "https://timesofindia.indiatimes.com/world/europe/object-downed-by-finland-likely-a-russian-cruise-missile-president/articleshow/137039024.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Finland's president says object shot down in Finland was a Russian cruise missile",
+                "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOM283UGR1NFVMcXgzOFY5MTJJNDlWbnV6RkFDWngweDB0OXZfOUl1TlZzeURvTm5BUzczc2pYanJJVU5nM2ZrblJfWHBjTDFOTjZ5Ynk1dXNyVEtpVjRDTDV1b0hxWk1QY3JHbGVVU1R0QzBoaGpQeHh6M2lYS3Jfck5IdFZDVGhZQnZjNVJqSjVzR1EzN0hpSlRaaFZyaG1yU0VaaVViU0pkMlhpVFJhNktXVE9HdHlmTlNHVlJHdy1FcnNzQnFhNllJN21aeWM1Y3V0WQ?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Times of India states it as fact: “Ukraine war to spillover? Russian cruise missile shot down in Finland”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Hindustan Times · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "Hindustan Times",
+            "The Straits Times",
+            "Times of India"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "HT Media / KK Birla family",
+            "SPH Media Trust (government-funded)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "GB",
+            "IN",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "conglomerate",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/europe/finland-says-object-it-shot-down-was-a-russian-cruise-missile",
+          "summary": "Finland's air force said on Wednesday that one of its fighter jets shot down over a forest an object that crossed the NATO alliance member's border from Russia.",
+          "summaryFrom": "article",
+          "details": [
+            "Finland's air force said on Wednesday that one of its fighter jets shot down over a forest an object that crossed the NATO alliance member's border from Russia."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Military drones have repeatedly strayed into the airspace of countries on NATO's eastern flank during Russia's war in Ukraine, and last month several Russian missiles landed in Poland, which Warsaw denounced as a provocation by Moscow.",
+              "Aerial photographs taken shortly after Wednesday's crash showed a bright but limited fire burning in a snow-covered forest, with thick grey smoke rising from the scene."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOM283UGR1NFVMcXgzOFY5MTJJNDlWbnV6RkFDWngweDB0OXZfOUl1TlZzeURvTm5BUzczc2pYanJJVU5nM2ZrblJfWHBjTDFOTjZ5Ynk1dXNyVEtpVjRDTDV1b0hxWk1QY3JHbGVVU1R0QzBoaGpQeHh6M2lYS3Jfck5IdFZDVGhZQnZjNVJqSjVzR1EzN0hpSlRaaFZyaG1yU0VaaVViU0pkMlhpVFJhNktXVE9HdHlmTlNHVlJHdy1FcnNzQnFhNllJN21aeWM1Y3V0WQ?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQWE9ucWVKb1I1U2tJOW9TNDNlTHYxZU9vNEpEdlJsS2tiXzdQYkdySkdFZVRuYm96RjZzT0Z6M3pWbmtIdm81dWxrRzVBRXVKUlVXWmpaYUN5bDZLN1NCOU9Dd2lPb3BEUUlDZWxQWFg5ZWM2RlBlUkRkQzhfWW01V21hQV9nOGhKTVk4YVNKMTl4MVFzT3lGX19lekUtS042RTlFM2lZT1puUldOTE1VaGJOUWRvMnMxendwNXRyYkttWGdnS2pBTTJVd1JVRDQ4QXhzYnJWalRMOFBoenhpT2lzdWtDTnZ0QkJEbWZR0gHzAUFVX3lxTE9tMXRpYnFNUHBMSTVlR1kzcFRuY1ZidnZoQ2JuRE1yWmFpQlBtZlBSUXR0dVBQZjVJU3ZoWkpURjNLakZ3bjc1RmowMFpFTnBVU3lQRzl5Qm1CSHBsTmg5bnVKNEFtRk13dWNXVmhJUVo1MnhUTTByLUZsVUwzcGxtRVdIci1oSUJUSUQyN1dTNnRoM0w2d1FOYWlaVk9NYXhsTHR1Y04zX3MwOWMzN3RYV0F4Vlo1NlBIa2tHa20ta3YxWFAwLXMzNW5MQTg2VmNwNFhMNFZjUF9TaEc4ZUF6TUZDZW42THZ1ZlduMUs3OGQ3Zw?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/europe/finland-says-object-it-shot-down-was-a-russian-cruise-missile",
+              "source": "The Straits Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/world/europe/object-downed-by-finland-likely-a-russian-cruise-missile-president/articleshow/137039024.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-47529300.cms"
+            }
+          ],
+          "published": "2026-12-25T11:25:45.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 11.55,
+          "photoError": "every candidate failed to download (only 7 KB — furniture, not a photograph)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Finland says object it shot down was a Russian cruise missile”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Finland says object it shot down was a Russian cruise missile",
+          "files": [
+            "data/editions/2026-12-25-breaking-1132/world/1/slide-1.jpg",
+            "data/editions/2026-12-25-breaking-1132/world/1/slide-2.jpg",
+            "data/editions/2026-12-25-breaking-1132/world/1/slide-3.jpg",
+            "data/editions/2026-12-25-breaking-1132/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-25-breaking-1132/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-25-breaking-1132/world/1/small.jpg",
+          "drawn": "2026-12-25T11:33:18.894Z",
+          "alts": "data/editions/2026-12-25-breaking-1132/world/1/alt.json",
+          "caption": "data/editions/2026-12-25-breaking-1132/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Finland says object it shot down was a Russi…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Ukraine war to spillover? Russian cruise missile shot down in Finland”.",
+    "no photo — every candidate failed to download (only 7 KB — furniture, not a photograph)",
+    "Feeds that failed: france24: HTTP 403; india-today: HTTP 403; newslaundry: answered, with no stories in it"
+  ]
+}
