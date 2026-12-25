@@ -10359,6 +10359,9 @@ ok('and the word above the headline follows the desk',
       && MB.triesOf(reel(0.49, 2).sections[0], 'india-1-moving', { narration: undefined }) === 3 && MB.triesOf({ posts: [] }, 'x', {}) === 1
       && /badlySaid\(p\.motion \|\| p\.explain\)\) throw/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'));
   })());
+  ok('an opening line is measured as it is said: a long number is a sentence in itself', (() => { const st = { headline: 'A website is to be fixed', details: ['17,865 requests went in and 377 were dealt with, about 2 in every 100. 331 people. A 700-year-old book.'] };
+    return OW.whyNotOpening('17,865 requests went in, and only 377 were dealt with.', st).some(w => /said aloud/.test(w))
+      && ['Only about 2 in every 100 were ever dealt with.', '331 people went to clean a sewer and never came home.', 'How did an Indian insect get into this 700-year-old book?'].every(h => !OW.whyNotOpening(h, st).some(w => /said aloud/.test(w))); })());
   ok('a hook is one short true sentence: not bait, not the headline again, nothing the reports do not say', (() => {
     const st = { display: 'Ecuador floods kill 11', details: ['Floods hit the town of Manta on Dec 12, killing 11 people.'] };
     return !OW.whyNotOpening('Eleven people were killed in one town in December.'.replace('Eleven people', 'In Manta, 11 people'), st).length

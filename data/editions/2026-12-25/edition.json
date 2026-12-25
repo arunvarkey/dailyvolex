@@ -3927,11 +3927,11 @@
           "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Law student wins an order to fix Telangana's Right to Information website”.",
           "ours": "The right to ask your government is the law all over India, but it is worth little where nobody answers.",
           "ownHeadline": true,
-          "coverLine": "17,865 asked. 377 got anywhere",
-          "hook": "17,865 requests went in, and only 377 were dealt with.",
+          "coverLine": "Only 2 in every 100 got through",
+          "hook": "Only about 2 in every 100 were ever dealt with.",
           "told": [
-            "They were sent through Telangana's Right to Information website, by the count a law student from Medak, Vinay Reddy, put before the High Court.",
-            "There was no lawyer, because the student argued the case against the state in person.",
+            "They are requests sent through Telangana's Right to Information website, 17,865 in all, and 377 of them got somewhere.",
+            "That is the count a law student from Medak, Vinay Reddy, put before the High Court, with no lawyer.",
             "Of 2,502 appeals sent the same way, not one had been dealt with.",
             "Now the court has told the state to make the website work in full, and to put up the names of the officers whose job it is to answer.",
             "The right to ask your government is the law all over India, but it is worth little where nobody answers."
@@ -3940,7 +3940,7 @@
             "news": "Now the court has told the state to make the website work in full, and to put up the names of the officers whose job it is to answer.",
             "matters": "The right to ask your government is the law all over India, but it is worth little where nobody answers."
           },
-          "toldAt": "2026-12-25T05:45:13.773Z",
+          "toldAt": "2026-12-25T06:01:06.933Z",
           "looked": [
             {
               "say": "The Telangana High Court directed the state to make its RTI online portal fully operational, on a petition by a law student, Banappagari Vinay Reddy.",
@@ -3983,6 +3983,13 @@
                 "https://www.livelaw.in/high-court/telangana-high-court/telangana-high-court-rti-portal-collapse-hybrid-hearings-information-commission-542522",
                 "https://www.siasat.com/telangana-govt-ordered-to-make-rti-portal-functional-3607186/"
               ]
+            },
+            {
+              "say": "Of 17,865 requests, 377 were dealt with, which is about 2 in every 100.",
+              "from": [
+                "https://www.livelaw.in/high-court/telangana-high-court/telangana-high-court-rti-portal-collapse-hybrid-hearings-information-commission-542522",
+                "https://www.barandbench.com/news/litigation/only-21-of-rti-applications-on-state-online-portal-dealt-with-law-student-moves-telangana-high-court"
+              ]
             }
           ],
           "ask": "Have you ever sent an RTI request?",
@@ -3990,7 +3997,7 @@
           "scenes": [
             {
               "say": 1,
-              "word": "count",
+              "word": "17,865",
               "kind": "number",
               "big": "17,865",
               "small": "requests sent, 377 dealt with",
@@ -3998,7 +4005,7 @@
             },
             {
               "say": 2,
-              "word": "lawyer",
+              "word": "student",
               "kind": "list",
               "title": "Who took it to court",
               "items": [
@@ -4056,7 +4063,7 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "revised": 1,
+          "revised": 2,
           "moving": {
             "at": "2026-12-25T05:59:38.799Z",
             "made": "india-24-moving"
@@ -11413,7 +11420,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "2 of 18 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-25T05:59:38.799Z",
+  "revisedAt": "2026-12-25T06:01:06.935Z",
   "toppedAt": "2026-12-25T05:45:13.773Z",
   "checkedAt": "2026-12-25T05:45:13.773Z"
 }

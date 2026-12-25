@@ -19,6 +19,7 @@
  *   - it is not one plain sentence of a readable length.
  * Pure: what is wrong with a line, or nothing.
  */
+import { forSpeech } from './motion.mjs';
 
 export const OURS_MIN = 40;
 export const OURS_MAX = 180;
@@ -143,7 +144,7 @@ export function whyNotCover(line, story) {
    the video". One short sentence — a plain fact that surprises, or a question
    the Reel then answers — held to what they reported as every line of ours
    is, and never bait: it may not promise what the story does not tell. */
-export const HOOK_LEAST = 18, HOOK_MOST = 80, HOOK_WORDS = 14;
+export const HOOK_LEAST = 18, HOOK_MOST = 80, HOOK_WORDS = 14, HOOK_SAID = 15; // …and as it is said: “17,865” is one word printed and six aloud, and that opening held one drawing for seven seconds (2026-12-25)
 const BAIT = /\b(?:you won't believe|wait for it|wait till|watch till|till the end|what happened next|nobody is talking|no one is talking|here's why|this is why|you need to know|gone wrong|the truth about|mind-?blowing|insane|crazy|viral)\b/i;
 export function whyNotOpening(line, story) {
   const text = flat(line);
@@ -152,6 +153,8 @@ export function whyNotOpening(line, story) {
   if (text.length < HOOK_LEAST || text.length > HOOK_MOST) why.push(`a hook is ${HOOK_LEAST} to ${HOOK_MOST} characters (it is ${text.length})`);
   const n = text.split(' ').length;
   if (n > HOOK_WORDS) why.push(`it is ${n} words; ${HOOK_WORDS} at most, said in three seconds`);
+  const aloud = forSpeech(text).split(/[\s-]+/).filter(Boolean).length;
+  if (n <= HOOK_WORDS && aloud > HOOK_SAID) why.push(`it is ${aloud} words said aloud; ${HOOK_SAID} at most: a long number takes as long as a sentence, so say it round, or later`);
   if (!/[.?]$/.test(text)) why.push('it ends in a full stop or a question mark');
   const bait = text.match(BAIT);
   if (bait) why.push(`“${bait[0]}” is bait`);

@@ -3820,6 +3820,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      somebody at, a child's illness: that such a comment is there is kept, and its words are not. The owner is told,
      and reads it where it was written.
 
+177. **An opening line is measured as it is said** (2026-12-25). "17,865 requests went in, and only 377 were dealt
+     with" is ten words on the page and twenty aloud, and held one drawing on the screen for seven seconds.
+     `whyNotOpening` counts the words of `forSpeech`: 15 at most, which every opening before it kept to.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
