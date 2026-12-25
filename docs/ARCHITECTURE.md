@@ -3786,6 +3786,11 @@ is built, tested when it is, and written up here when it lands.
    of a Reel that is waiting go on moving: Jaiswal's named a side that had been changed the day before, and the spacewalk's a day
    NASA had put back. Each is looked up again before its hour, and one that is out of date cannot go: changing its telling takes its mark off.
 
+171. **A photograph set on words is seen whole, and held where it was said to be** (2026-12-25). `scenes.mjs --at` puts a picture on a word, and the planner took
+each such picture for somebody being named: half as near again and in the very middle, whatever `--hold` said. The voice said "He is Jake Paul" over the
+other boxer's face, with half of Paul's at the edge. Now a picture set on words that name nobody has a move of its own, `set`: the whole of it, coming slowly
+nearer, on where it is held. One of somebody named is still near, and goes where `--hold` says, or to whoever the page finds, before it goes to the middle.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

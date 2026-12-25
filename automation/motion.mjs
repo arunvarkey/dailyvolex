@@ -962,7 +962,7 @@ async function makeAll(jobs, outDir) {
         const tl = voicedTimeline(r.view, { open: said.open, close: said.close,
           ...(TOLD ? { rests: arcOf(r.told).map(a => a.rest) } : {}),
           pictures: [...r.pics.map((p, i) => { const face = i && !p.who && !p.file && !p.own ? faceIn(p.url, people) : null, cue = (r.story.pictureAt || []).find(x => String(p.url).includes(x.match));
-            return { name: p.who?.name || (p.file ? p.name : face), once: cue ? !cue.again : !!(p.who || p.own || p.person || face), ...(cue ? { cue: { say: cue.say, word: cue.word } } : {}),
+            return { name: p.who?.name || (p.file ? p.name : face), once: cue ? !cue.again : !!(p.who || p.own || p.person || face), ...(cue ? { cue: { say: cue.say, word: cue.word }, ...(p.who || p.own || p.person || face ? {} : { set: true }) } : {}),
               ...(p.who ? { whole: true } : {}), ...(i === opening ? { open: true } : {}) }; }), ...(r.story.scenes || []).map(scene => ({ scene: r.story.plate ? { ...scene, stay: true } : scene }))],
           parts: r.told.map((text, i) => ({ text, ...said.parts[i] })) });
         const mood = moodOf(r.story, r.section.id);

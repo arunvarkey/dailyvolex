@@ -509,7 +509,7 @@ export function shotPlan(tl, pictures = 1) {
     shown.add(pic);
     // One that comes back comes back nearer, on one side and then the other (motion-frame.html, still).
     const moves = n > 1 ? MOVES : ONE_MOVES;
-    cuts.push({ at: r3(at), pic, move: list[pic]?.once || list[pic]?.whole ? 'named' : n > 1 && before ? AGAIN[(before - 1) % AGAIN.length] : moves[cuts.length % moves.length] });
+    cuts.push({ at: r3(at), pic, move: list[pic]?.set && !list[pic]?.whole ? 'set' : list[pic]?.once || list[pic]?.whole ? 'named' : n > 1 && before ? AGAIN[(before - 1) % AGAIN.length] : moves[cuts.length % moves.length] });
   };
   // The cuts on a name are kept first; an ordinary cut gives way to one that is near.
   const fixed = [...new Set(said.filter(at => at != null && at >= tl.hookEnd + SHOT_LEAST && tl.endAt - at >= SHOT_LEAST))].sort((x, y) => x - y);
