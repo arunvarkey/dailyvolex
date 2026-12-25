@@ -7653,7 +7653,11 @@
               "say": 6,
               "word": "sleigh"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-25T10:27:08.832Z",
+            "made": "world-9-moving"
+          }
         }
       ],
       "posts": [
@@ -9012,6 +9016,180 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-9-moving",
+          "of": "world-9",
+          "story": "About 40 Santas cross a bay in Greece on paddleboards, for people with no home",
+          "files": [
+            "data/editions/2026-12-25-midday/world/9/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25-midday/world/9/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25-midday/world/9/moving-cover.jpg",
+          "small": "data/editions/2026-12-25-midday/world/9/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25-midday/caption-world-9-moving.txt",
+          "alts": "",
+          "coverKey": "1|Santa came by sea",
+          "drawn": "2026-12-25T10:27:08.832Z",
+          "seconds": 32,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T10:27:08.832Z",
+            "script": "In Thessaloniki the Santas come by sea, and the food people bring goes to those who have no home.",
+            "headline": "About 40 Santas cross a bay in Greece on paddleboards, for people with no home",
+            "figures": [
+              "40"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[null,[{\"match\":\"pontosnews\",\"say\":6,\"word\":\"sleigh\"}],null]",
+            "send": "someone who still loves Santa",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 4.15,
+              "wpm": 205,
+              "sharp": 840,
+              "asks": 2,
+              "mine": 0.48,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 9.42,
+              "quiet": false
+            },
+            "hook": "These Santas came by sea.",
+            "heard": 0.9604395604395605,
+            "look": "top",
+            "mood": "hope",
+            "music": "news bed, light",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                1.9,
+                1
+              ],
+              [
+                4.6,
+                2
+              ],
+              [
+                7.8,
+                3
+              ],
+              [
+                11.2,
+                5
+              ],
+              [
+                14.8,
+                5
+              ],
+              [
+                17.8,
+                6
+              ],
+              [
+                21.2,
+                7
+              ],
+              [
+                23.1,
+                7
+              ],
+              [
+                25.1,
+                4
+              ]
+            ],
+            "narration": "These Santas came by sea. About 40 of them, in red suits, crossed the bay at Thessaloniki, in Greece, standing on paddleboards. They set off from the White Tower and paddled all the way to the port. And in Rio de Janeiro another Santa is in the aquarium today, feeding the sharks. But the ones in Greece, who have done this for six years, came for more than the photographs. The food people bring goes to those in the city who have no home. By sleigh or by sea, that part of the job has not changed.",
+            "scenes": [
+              {
+                "say": 3,
+                "word": "Rio",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "br",
+                    "label": "Rio de Janeiro",
+                    "ll": [
+                      -22.9,
+                      -43.2
+                    ]
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 4,
+                "word": "six",
+                "kind": "number",
+                "big": "6 years",
+                "small": "of Santas on the water",
+                "icon": "waves"
+              },
+              {
+                "say": 5,
+                "word": "food",
+                "kind": "number",
+                "big": "Food",
+                "small": "for people who have no home",
+                "icon": "house",
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://www.tanea.gr/app/uploads/2026/12/SANTA_SUP1-1200x630.jpg?v=1797770838",
+                "pageUrl": "https://www.tanea.gr/2026/12/20/greece/6o-santa-sup-sti-thessaloniki-oi-agioi-vasilides-epiasan-koupi-ston-thermaiko/",
+                "look": "3020001858505070",
+                "middle": "e0800514a424a4a4"
+              },
+              {
+                "url": "https://www.tanea.gr/app/uploads/2026/12/SANTA_SUP2.jpg",
+                "pageUrl": "https://www.tanea.gr/2026/12/20/greece/6o-santa-sup-sti-thessaloniki-oi-agioi-vasilides-epiasan-koupi-ston-thermaiko/",
+                "look": "8000004000001060",
+                "middle": "0000a080a02030e0"
+              },
+              {
+                "url": "https://www.vradini.gr/wp-content/uploads/2026/12/5511637-scaled.jpg",
+                "pageUrl": "https://www.vradini.gr/ellada/thessaloniki-oi-agioi-vasilides-irthan-apo-ti-thalassa-gia-6i-xronia-santa-sup-ston-thermaiko-foto/1825739/",
+                "look": "0d3999cfebf65654",
+                "middle": "0c38389bcbd59396"
+              },
+              {
+                "url": "https://www.emakedonia.gr/ogimage/271/santa-sup2.JPG",
+                "pageUrl": "https://www.emakedonia.gr/thessaloniki-irthan-kai-fetos-me-sup-apo-ti-thalassa-oi",
+                "look": "3f73535b73f3f3f3",
+                "middle": "dfa5b5b8f979f1f9"
+              },
+              {
+                "url": "https://www.pontosnews.gr/wp-content/uploads/2026/12/6%CE%BF-Santa-SUP-THESSALONIKI-2026.jpg",
+                "pageUrl": "https://www.pontosnews.gr/875840/ellada/6o-santa-sup-sti-thessaloniki-agioi-vasilides-eskisan-ta-nera/",
+                "look": "0180a757698b9b0f",
+                "middle": "00002316c8891967"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -12160,6 +12338,6 @@
     "Feeds that failed: dawn: HTTP 429; pti: HTTP 429; gnews-newsminute: HTTP 429"
   ],
   "toppedAt": "2026-12-25T09:49:23.239Z",
-  "revisedAt": "2026-12-25T10:26:46.652Z",
+  "revisedAt": "2026-12-25T10:27:08.832Z",
   "checkedAt": "2026-12-25T09:49:23.239Z"
 }
