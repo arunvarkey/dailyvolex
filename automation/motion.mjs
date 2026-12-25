@@ -48,7 +48,7 @@ import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
 import { candidates, stale, bareOf, openingOf, namesThem, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  notFound, distinctPictures, samePhoto, passedOver, hadPictures, underTheBlamed, numbersOn, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, ruledOf, isRuled, RULED, RULED_H, borderOf, BORDER_W, BORDER_H, splitOf, isSplit } from './lib/motion.mjs';
+  notFound, isPicture, distinctPictures, samePhoto, passedOver, hadPictures, underTheBlamed, numbersOn, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, ruledOf, isRuled, RULED, RULED_H, borderOf, BORDER_W, BORDER_H, splitOf, isSplit } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { whoLeads } from './lib/tags.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
@@ -488,6 +488,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   // And the pages named for it (automation/scenes.mjs --pages): "now:" ones are of this news; the others are of the same people before it, shown as FILE.
   for (const p of story.picturePages || []) {
     const now = p.startsWith('now:'), link = p.replace(/^now:/, '');
+    if (isPicture(link)) { groups.push({ tries: [link], pageUrl: link, who: new URL(link).hostname, file: !now, had: true }); continue; }
     for (const im of (await imagesFromArticle(link, { source: null })).slice(0, 4)) groups.push({ tries: [...biggerVariants(im.url), im.url], pageUrl: link, who: new URL(link).hostname, file: !now });
   }
   const seen = new Set([story.photo?.url].filter(Boolean));
@@ -520,7 +521,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
         if (seam) say(`  pictures: ${g.who || 'a newsroom'} — its middle: ${seam.score}× · ${seam.strong} at ${seam.at}`);
         say(`  pictures: ${g.who || 'a newsroom'} — ${distinctPictures(found).length > before ? 'taken' : 'the same photograph as one taken, or too small'}`);
         break;
-      } catch { /* the next size, or the next picture */ }
+      } catch (e) { say(`  pictures: ${g.who || 'a newsroom'} — not fetched (${String(e?.message || e).slice(0, 80)}): ${String(url).slice(0, 110)}`); /* the next size, or the next picture */ }
     }
   }
   const kept = distinctPictures(found);

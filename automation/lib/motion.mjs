@@ -859,11 +859,15 @@ export function candidates(edition, { room = MOST_PER_DAY, voice = null, told = 
 /* What was asked by hand of a Reel's pictures: the one it opens on, the words one belongs to, whose portrait is wanted too, where its subject stands. */
 /* A picture asked for by hand that the Reel was made without: its page was not read that time, and another took its place unsaid — the Icelandic
    book's Reel opened on an insect, with no book in it (2026-12-25). The part of the address asked for, or null. Pure. */
+/* A picture's own address, given where a page's was asked for (scenes.mjs --pages): it is the picture. The page a museum's photograph stands on
+   was not read three times running, and the photograph itself was never in doubt (2026-12-25). Pure. */
+export const isPicture = link => { try { const u = new URL(String(link)); return /\.(?:jpe?g|png|webp|avif)$/i.test(u.pathname) && !/\/wiki\/File:/i.test(u.pathname); } catch { return false; } };
 export const notFound = (story, pictures) => { const part = story?.plate ? null : story?.openWith; return part && !(pictures || []).some(x => String(x?.url || '').includes(part)) ? part : null; };
 export const askedOf = story => JSON.stringify([story?.openWith || null, story?.pictureAt?.length ? story.pictureAt : null, story?.filesAlso?.length ? story.filesAlso : null, ...(story?.pictureHold?.length ? [story.pictureHold] : []), ...(story?.pictureOld?.length ? [{ old: story.pictureOld }] : []), ...(story?.where ? [{ where: story.where }] : []), ...(story?.onlyPictures?.length ? [{ only: story.onlyPictures }] : [])]);
 /* A picture said by hand to be older than the news, whatever its page: a forecast's own report has no picture of what has not
    fallen yet, and shows last year's (scenes.mjs --old; snow due in Himachal, 2026-12-24). Pure. */
-export const oldPicture = (story, url) => (story?.pictureOld || []).some(x => x === 'all' || String(url || '').includes(x));
+// (A drawn Reel's poster is no photograph of any day: the OCI order's was stamped FILE, 2026-12-25.)
+export const oldPicture = (story, url) => !story?.plate && (story?.pictureOld || []).some(x => x === 'all' || String(url || '').includes(x));
 export function stale(edition, { held = [], posted = [], voice = null, sound = null, form = null, cut = null } = {}) {
   const out = [];
   const gone = id => (posted || []).some(r => r.edition === edition.id && r.post === id)

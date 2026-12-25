@@ -10805,6 +10805,11 @@ ok('and the word above the headline follows the desk',
       return /\? null : \(S\.holds \|\| \[\]\)\[i\] \?\? \(whole\(img, i\) \? null : heldAt\(img\)/.test(src) && !/files \|\| \[\]\)\[i\] \|\| CLIPS/.test(src) && MO.askedOf(h) !== MO.askedOf({}) && MO.askedOf({}) === '[null,null,null]'
         && MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', holds: [0.25], tops: [0] }).holds[0] === 0.25 && MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', tops: [0] }).tops[0] === 0
         && /const topOf = pic => \(S\.tops \|\| \[\]\)\[pic\] \?\? S\.focusY/.test(src) && /fy = \(S\.tops \|\| \[\]\)\[OPEN\] \?\?/.test(src); })());
+    ok('a picture may be given by its own address, one that is not fetched is said, and a drawn poster is never marked FILE', (() => {
+      const src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8');
+      return MO.isPicture('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Stj%C3%B3rn_page.jpg/960px-Stj%C3%B3rn_page.jpg') && MO.isPicture('https://x.org/a.webp?w=9') && !MO.isPicture('https://commons.wikimedia.org/wiki/File:Stj%C3%B3rn_page.jpg') && !MO.isPicture('https://x.org/news/a-story') && !MO.isPicture('')
+        && /if \(isPicture\(link\)\) \{ groups\.push\(\{ tries: \[link\]/.test(src) && /not fetched \(\$\{/.test(src)
+        && MO.oldPicture({ pictureOld: ['all'] }, 'https://x.org/a.jpg') === true && MO.oldPicture({ pictureOld: ['all'], plate: { icons: ['plane'] } }, 'drawn:plane') === false; })());
     ok('a Reel made without the picture it was asked to open on says so when it is looked at', (() => {
       const st = { openWith: 'rn_page' }, pics = [{ url: 'https://x.org/Kerria-lacca.jpg' }], src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8');
       return MO.notFound(st, pics) === 'rn_page' && MO.notFound(st, [...pics, { url: 'https://x.org/Stj%C3%B3rn_page.jpg' }]) === null && MO.notFound({}, pics) === null && MO.notFound({ ...st, plate: {} }, []) === null
