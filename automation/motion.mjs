@@ -354,7 +354,7 @@ const findArticle = () => (FINDER ||= finder({ most: 60 }));
 /* A picture a computer made, known by its address: some say so in it, and some hide the address that says so inside
    another, in base64. On 2026-12-23 two of eight in the gallium Reel were such, one of them from ".../ai_generated/…"
    wrapped that way, and only the eye that looked at the frames caught them. */
-const MADE_UP = /ai[-_ ]?generat|generated[-_ ](?:by[-_ ])?ai|gemini[-_ ]generated|chatgpt[-_ ]image|dall[-_·]?e[-_ \d]|midjourney|\baigc\b|firefly[-_ ]|\/\/(?:[^/]*\.)?(?:ua\.news|karlobag\.eu)\//i;
+const MADE_UP = /ai[-_ ]?generat|generated[-_ ](?:by[-_ ])?ai|gemini[-_ ]generated|chatgpt[-_ ]image|dall[-_·]?e[-_ \d]|midjourney|\baigc\b|firefly[-_ ]|\/\/(?:[^/]*\.)?(?:ua\.news|karlobag\.eu)\/|\/\/nation-press\.s3[^/]*\/|\/io-og\//i;
 export const madeUp = url => {
   const inside = (String(url).match(/[A-Za-z0-9_-]{24,}={0,2}/g) || []).map(x => { try { return Buffer.from(x, 'base64url').toString('latin1'); } catch { return ''; } }).filter(x => /^https?:|\/[\w-]+\//.test(x));
   let plain = String(url); try { plain = decodeURIComponent(plain); } catch {}

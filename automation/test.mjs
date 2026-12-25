@@ -12063,6 +12063,12 @@ ok('and the word above the headline follows the desk',
     && ['told.mjs', 'from-story.mjs'].every(f => /saidShort\(scriptShort\(/.test(readFileSync(join(TEST_ROOT, 'automation', f), 'utf8'))), JSON.stringify([short, fine]));
 }
 
+/* A tyre standing by itself in the snow, and a headline card, among Gulmarg's photographs (2026-12-25). */
+{
+  const { madeUp } = await import('./motion.mjs');
+  ok('sites whose pictures a machine draws, and a share card with its headline on it, are never used', madeUp('https://nation-press.s3.ap-south-1.amazonaws.com/modi_jk_cm.webp') && madeUp('https://indianopinion.org/io-og/1148606.jpg?v=t') && !madeUp('https://thekashmirimages.com/wp-content/uploads/2026/12/Gulmarg.jpg') && !madeUp('https://www.nationpress.com/photos/audio-og/1.jpg'));
+}
+
 /* A Reel passed while an older run was making it over again (the bank alerts', 2026-12-24). */
 {
   const { passedSince } = await import('./motion.mjs'), src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8');
