@@ -10674,7 +10674,7 @@ ok('and the word above the headline follows the desk',
     const looks = [...page.matchAll(/^\s+(\w+):\s+\{ photoY: (\d+), photoH: (\d+), capY: (\d+)/gm)].map(m => ({ name: m[1], y: +m[2], h: +m[3], cap: +m[4] }));
     ok('in every look the captions sit below the picture, never on it, and above the bottom fifth Instagram covers',
       looks.map(l => l.name).join() === 'paper,top,frame' && /by = L\.capY/.test(page)
-      && looks.every(l => l.cap >= l.y + l.h && l.cap + 23 + 98 * 0.9 + 110 + 20 < 1920 * 0.8), JSON.stringify(looks));
+      && looks.every(l => l.cap >= l.y + l.h && l.cap + 23 + 102 * 0.9 + 102 * 1.12 + 20 < 1920 * 0.8 && /const CAP = 102,/.test(page)), JSON.stringify(looks));
     ok('the picture is most of what is on the screen, in every look', looks.every(l => l.h >= 850 && l.y <= 400), JSON.stringify(looks));
     ok('a caption is not left hanging on “of” or “to”, and only the word that matters in it is in colour', (() => {
       const ps = MO.pieces('Last month Niger ordered members of its Mahamid Arab minority to leave by the end of the year.');
@@ -10714,7 +10714,7 @@ ok('and the word above the headline follows the desk',
     ok('a dark picture is lifted a little, and one that is light enough is left', MB.liftFor(40) > 1.3 && MB.liftFor(40) <= MB.MOST_LIFT && MB.liftFor(60) > 1.1 && MB.liftFor(60) < MB.liftFor(40) && MB.liftFor(90) === 1 && MB.liftFor(2) === 1
       && MB.liftFor(40, 90) > 1.3 && MB.liftFor(58, 179) === 1 && MB.liftFor(62, 150) === 1);
     ok('a Reel is offered only if it is better than the last one posted in five points, or has none left to better', (() => {
-      const reel = (o, m) => ({ seconds: 29, coverKey: '1|Six words on the cover here', ...o, motion: { form: MO.FORM, whole: true, hook: 'He needed only 32 balls.', heard: 0.96, pictures: [{}, {}, {}, {}],
+      const reel = (o, m) => ({ seconds: 29, coverKey: '1|Six words on the cover here', ...o, motion: { form: MO.FORM, whole: true, send: 'someone who bats', hook: 'He needed only 32 balls.', heard: 0.96, pictures: [{}, {}, {}, {}],
         measured: { shot: 2.9, wpm: 165, sharp: 1200, asks: 2, dated: 1, vouched: 1 }, ...m } });
       const old = { seconds: 40, coverKey: '1|A cover of nine words is more than wanted', motion: { form: 11, heard: 0.9, pictures: [{}] } };
       const first = BET.against(reel(), old), top = BET.against(reel(), reel()), poor = BET.against(reel({}, { pictures: [{}], measured: { shot: 6, wpm: 165, sharp: 500, asks: 2 } }), reel());
@@ -12061,6 +12061,17 @@ ok('and the word above the headline follows the desk',
   const short = B.scriptShort(hook, ['Your bank pays for an online fraud, and the bank must report the fraud.', 'The bank has to prove the fraud was yours.'], head), fine = B.scriptShort('Nobody saw it coming.', ['A village in Assam woke on Tuesday to a river where its road had been, and began to build a bridge out of bamboo.'], 'Flood cuts off a village');
   ok('a script that says a thing twice is told so as it is written, with the words', short.out.some(x => x.key === 'twice') && short.again.includes('bank') && short.again.includes('fraud') && B.saidShort(short).some(l => /said again: .*bank/.test(l)) && !fine.out.some(x => x.key === 'twice')
     && ['told.mjs', 'from-story.mjs'].every(f => /saidShort\(scriptShort\(/.test(readFileSync(join(TEST_ROOT, 'automation', f), 'utf8'))), JSON.stringify([short, fine]));
+}
+
+/* Five more, form 18 (2026-12-25): whom to send it to, and the word that jumps. */
+{
+  const OW = await import('./lib/ours.mjs'), M18 = await import('./lib/motion.mjs'), C18 = await import('./caption.mjs'), page = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8');
+  const st = { headline: 'Buses are stopped from going up to Gulmarg', display: 'Buses are stopped from going up to Gulmarg', summary: 'Kashmir has stopped buses.', details: [], sources: [] };
+  ok('the last page and the caption say whom to send it to, by the story: somebody plain, no side, no name of our own', !OW.whyNotSend('someone going to Kashmir', st).length && OW.whyNotSend('someone going to Paris', st).length && OW.whyNotSend('a friend', st).length && OW.whyNotSend('someone who voted for them', st).length && OW.whyNotSend('someone who is going up there on a bus tomorrow', st).length
+    && M18.spec({ ...st, send: 'someone going to Kashmir' }, { photo: 'a' }).send === 'someone going to Kashmir' && M18.spec(st, { photo: 'a' }).send === null
+    && /Know someone going to Kashmir\? Send it to them\./.test(C18.buildCaption({ ...st, kind: 'story', section: 'india', sourceNames: [], send: 'someone going to Kashmir' })) && /Know someone who should see this\?/.test(C18.buildCaption({ ...st, kind: 'story', section: 'india', sourceNames: [] })));
+  const js = page.slice(page.indexOf('const JUMP ='), page.indexOf('function sayWord')), jump = new Function(js + ';return jump')();
+  ok('the word that matters jumps as it is said, and is still before it and after', jump(-1) === 1 && jump(0) === 1 && jump(1.2) === 1 && jump(0.4) > 1.1 && jump(0.4) < 1.2 && Math.abs(jump(0.86) - 1) < 0.02 && (page.match(/jump\(\(t - /g) || []).length === 2 && M18.FORM >= 18);
 }
 
 /* A tyre standing by itself in the snow, and a headline card, among Gulmarg's photographs (2026-12-25). */

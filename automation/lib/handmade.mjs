@@ -6,7 +6,7 @@
  *
  * and is held to what a story read from a list is held to (lib/ours.mjs), and to two newsrooms at least. Pure.
  */
-import { whyNotOurs, whyNotHeadline, whyNotTold, whyNotWhole, whyNotOpening, whyNotCover, whyNotAsk, whyNotLooked } from './ours.mjs';
+import { whyNotOurs, whyNotHeadline, whyNotTold, whyNotWhole, whyNotOpening, whyNotCover, whyNotAsk, whyNotSend, whyNotLooked } from './ours.mjs';
 import { whyNotScenes, whyNotPlate } from './scenes.mjs';
 import { pageOf, reelOut } from './better.mjs';
 import { toldAlready } from './select.mjs';
@@ -35,7 +35,7 @@ export function storyOf(s, now = new Date()) {
     titles: s.sources.map(x => x.title), published: s.published || at, section: s.section || 'india', tier: 'lead', score: 10, addedAt: at, layout: 'breaking',
     alt: `A news card from @dailyvolex, headed ${kicker}. It reads: “${s.headline}”.`,
     ours: s.ours, ownHeadline: true, coverLine: s.cover, hook: s.hook, told: s.told, whole: { news: s.told[s.news - 1], matters: s.told[s.matters - 1] },
-    toldAt: at, looked: (s.facts || []).map(f => ({ say: f.say, from: f.from })), ...(s.ask ? { ask: s.ask } : {}), ...(s.pages?.length ? { picturePages: s.pages } : {}),
+    toldAt: at, looked: (s.facts || []).map(f => ({ say: f.say, from: f.from })), ...(s.ask ? { ask: s.ask } : {}), ...(s.send ? { send: s.send } : {}), ...(s.pages?.length ? { picturePages: s.pages } : {}),
     ...(s.scenes?.length ? { scenes: s.scenes } : {}), ...(s.plate ? { plate: s.plate } : {}), byHand: true,
   };
 }
@@ -47,7 +47,7 @@ export function whyNotFit(s, story, { maps = {}, icons = {} } = {}) {
     ...say('the headline', whyNotHeadline(s.headline, { ...story, headline: story.original, display: story.original })),
     ...say('our line', whyNotOurs(s.ours, story)), ...say('the telling', whyNotTold(s.told, story)), ...whyNotWhole(s.news, s.matters, s.told),
     ...say('the hook', whyNotOpening(s.hook, story)), ...say('the cover', whyNotCover(s.cover, story)),
-    ...(s.ask ? say('the question', whyNotAsk(s.ask, story)) : []), ...(s.scenes?.length ? whyNotScenes(s.scenes, story, { maps, icons }) : []), ...(s.plate ? whyNotPlate(s.plate, story, { maps, icons }) : []),
+    ...(s.ask ? say('the question', whyNotAsk(s.ask, story)) : []), ...(s.send ? say('whom to send it to', whyNotSend(s.send, story)) : ['whom to send it to: nobody is named (send: “someone …”)']), ...(s.scenes?.length ? whyNotScenes(s.scenes, story, { maps, icons }) : []), ...(s.plate ? whyNotPlate(s.plate, story, { maps, icons }) : []),
   ];
 }
 

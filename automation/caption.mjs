@@ -159,7 +159,8 @@ export function buildCaption(entry, { handle = '@dailyvolex' } = {}) {
    * it. It asks for something specific — send it to one person — rather than
    * "share if you agree", which is the register this channel does not use. */
   lines.push('',
-    'Know someone who should see this? Send it to them.',
+    // By the story where it says whom (told.mjs --send): "Know someone going to Kashmir?" is somebody you can think of.
+    entry.send ? `Know ${entry.send}? Send it to them.` : 'Know someone who should see this? Send it to them.',
     // Where the rest of the story is — said only once the page's address
     // really is in the bio (lib/readmore.mjs).
     ...(IN_BIO ? [IN_BIO_LINE] : []),

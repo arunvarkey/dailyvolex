@@ -122,7 +122,7 @@ const WAITS = [
 const MIND = /\b(?:governments?|parliament\w*|Lok Sabha|Rajya Sabha|assembly|ministry|bill|law|ban|union|minorit\w*|health|disease|outbreak|hospital\w*)\b/gi;
 export const toMind = (story, post = null) => [...new Set((wordsOf(story, post).match(MIND) || []).map(x => x.toLowerCase()))];
 /* Everything a viewer hears or reads of a story. */
-export const wordsOf = (story, post = null) => [story?.headline, story?.display, story?.coverLine, story?.hook, story?.ours, story?.ask, post?.motion?.narration, post?.motion?.headline, post?.motion?.hook,
+export const wordsOf = (story, post = null) => [story?.headline, story?.display, story?.coverLine, story?.hook, story?.ours, story?.ask, story?.send, post?.motion?.narration, post?.motion?.headline, post?.motion?.hook,
   ...(Array.isArray(story?.told) ? story.told : [])].filter(x => typeof x === 'string' && x).join(' . ');
 /* Why it waits for a tap, each with the word that says so; empty when it may go by itself. */
 /* A Reel drawn from end to end (lib/scenes.mjs, whyNotPlate) is a new kind of post on the owner's page: each waits for their tap until

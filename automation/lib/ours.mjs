@@ -183,6 +183,23 @@ export function whyNotAsk(line, story) {
   return why;
 }
 
+/* Whom its last page and its caption ask for it to be sent to (story.send, told.mjs --send): "someone going to Kashmir".
+   Being sent on is what brings people who do not follow us, and a person thinks of somebody sooner than of "a friend"
+   (form 18, 2026-12-25). Somebody plain, never a side or a party, and no name the newsrooms did not print. */
+export const SEND_MOST = 34;
+const SIDES = /\b(?:vot|support|suppport|party|bjp|congress|muslim|hindu|christian|caste|believ|idiot|stupid|fool|guilty)\w*/i;
+export function whyNotSend(line, story) {
+  const text = flat(line);
+  if (!text) return ['there is nobody'];
+  const why = [];
+  if (!/^someone [\p{L}\p{N}'’ -]+$/u.test(text)) why.push('it is “someone …”, in plain words with no stop: “someone going to Kashmir”');
+  if (text.length > SEND_MOST) why.push(`it is ${text.length} characters; ${SEND_MOST} at most`);
+  if (SIDES.test(text)) why.push('it picks people out by what they believe or whom they stand with');
+  const names = (text.slice(8).match(/\b\p{Lu}[\p{L}'’-]+/gu) || []), pool = JSON.stringify([story?.headline, story?.display, story?.original, story?.summary, story?.details, story?.more, story?.looked, story?.sources]);
+  for (const n of names) if (!pool.includes(n)) why.push(`${n} is not named in the story's own reports`);
+  return why;
+}
+
 /* What is wrong with our telling of a story for its Reel (story.told): two
    to six sentences, about sixty words at most (lib/motion.mjs, MOST_WORDS),
    told as a reporter tells it — what happened, then who and how, then what

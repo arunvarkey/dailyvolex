@@ -3774,6 +3774,18 @@ is built, tested when it is, and written up here when it lands.
    showed only the last one on the runner: FFmpeg begins a page again when the kind of colour changes, so each is put into the same
    kind first. And a test that returns a sentence instead of false can never fail: `ok` is given true or false.
 
+169. **Form 18** (2026-12-25), the day's five: more picture and bigger words (the picture went up into the head's room; two lines of
+   words still end above the bottom fifth, where Instagram lays its own, and a test holds them there); the word that matters hops as
+   it is said (`jump`, `sayWord` in `automation/motion-frame.html`: it grows no further than half the space beside it, or
+   "Hyderabad" runs into "by"); the last page and the caption say whom to send it to (`story.send`, `told.mjs --send "someone going
+   to Kashmir"`, `whyNotSend`), since being sent on is what brings people who do not follow us; the opening is held on the person
+   (item 168); and a name known by its letters is said by them. A story written by hand is not fit to tell without a `send`.
+170. **What a check calls wrong is looked at before it is made again** (2026-12-25). "ICICI", a second long because it is five letters,
+   was taken for a hole in the voice, and forty minutes went on saying the whole Reel twice (`ownTime` in `lib/motion.mjs`). An older
+   run then put its own take over the Reel that had been passed and sent to the owner (`passedSince` in `motion.mjs`). And the facts
+   of a Reel that is waiting go on moving: Jaiswal's named a side that had been changed the day before, and the spacewalk's a day
+   NASA had put back. Each is looked up again before its hour, and one that is out of date cannot go: changing its telling takes its mark off.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

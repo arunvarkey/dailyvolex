@@ -305,7 +305,7 @@ export function openingOf(pics, asked = null) {
   const ok = light.findIndex(x => x >= LIGHT_ENOUGH);
   return ok >= 0 ? ok : Math.max(0, light.indexOf(Math.max(...light, -1)));
 }
-export const FORM = 17;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. 14: figures true from the first, drawings on the words, the line that fills, a last page that says what happened; 15: no picture again before all are seen, an opening that comes closer with each word, drawings on the story's photograph, the words to come lighter, times said; 17: an opening that lands, a second shot inside its line, words that land, the end running into the beginning, sending it on asked for. Another form is made again
+export const FORM = 18;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. 14: figures true from the first, drawings on the words, the line that fills, a last page that says what happened; 15: no picture again before all are seen, an opening that comes closer with each word, drawings on the story's photograph, the words to come lighter, times said; 17: an opening that lands, a second shot inside its line, words that land, the end running into the beginning, sending it on asked for; 18: a taller picture and bigger words, the word that matters jumping as it is said, who to send it to, the opening held on the person, names said by their letters. Another form is made again
 /* No line in a rush: a voice left to itself said one line of a Reel at 150 words a minute and the next at 210, and
    the last, where the story lands, at 200. How much a line is slowed, 1 for as it is. Counted as it is said:
    "1963" is two words. Pure. */
@@ -1120,7 +1120,7 @@ export function spec(story, { scenes = null, desk, photo, photos = null, files =
     // Where it happened, as television puts it on the first shot (motion-frame.html, drawWhere).
     where: where ? String(where).toUpperCase() : null, marks: marks || [], checked: checked >= 2 ? checked : 0,
     look: LOOKS.includes(look) ? look : 'paper',
-    ...(story.plate ? { plate: story.plate } : {}), calm: !!calm, ask: ask || null, open: Number.isInteger(open) && open >= 0 ? open : null,
+    ...(story.plate ? { plate: story.plate } : {}), calm: !!calm, ask: ask || null, send: story.send || null, open: Number.isInteger(open) && open >= 0 ? open : null,
     clips: clips || [], scenes: scenes || [],
     desk: String(desk || '').toUpperCase(),
     headline: story.display || story.headline,

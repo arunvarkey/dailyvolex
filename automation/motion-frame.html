@@ -26,14 +26,16 @@ const SERIF = "'Newsreader'", SANS = "'Inter'", MONO = "'JetBrains Mono'";
      frame  the picture as a card over a blur of itself, the headline above
             it in white, the captions under it */
 const LOOKS = {
-  paper: { photoY: 400, photoH: 860, capY: 1286, strapY: 1110, tagY: 428, whereY: 428, rule: 'above' },
-  top:   { photoY: 0, photoH: 980, capY: 1286, strapY: 830, tagY: 240, whereY: 892, rule: 'below' },
-  frame: { photoY: 400, photoH: 850, capY: 1284, strapY: 1100, tagY: 428, whereY: 428, card: { x: 36, w: W - 72, r: 28 } },
+  // (Form 18: the picture taller, up into the head's room; the words under it are bigger, and two lines of them still end above
+  // the bottom fifth, where Instagram lays its own.)
+  paper: { photoY: 372, photoH: 890, capY: 1283, strapY: 1112, tagY: 400, whereY: 400, rule: 'above' },
+  top:   { photoY: 0, photoH: 980, capY: 1283, strapY: 830, tagY: 240, whereY: 892, rule: 'below' },
+  frame: { photoY: 372, photoH: 880, capY: 1283, strapY: 1102, tagY: 400, whereY: 400, card: { x: 36, w: W - 72, r: 28 } },
 };
 /* The picture is most of the screen since 2026-12-22 — it was a third of it,
    and the lowest quarter stood empty. The headline over it is two short lines:
    the hook has just said the story as large as the screen holds. */
-let L = LOOKS.paper, PHOTO_Y = 400, PHOTO_H = 860;
+let L = LOOKS.paper, PHOTO_Y = 372, PHOTO_H = 890;
 let S = null, TL = null, IMGS = [], CLIPS = [], HEAD = null, FIGS = new Set();
 const bareWord = w => String(w).replace(/[,.;:!?)\]”’"']+$/u, '').replace(/^[(\[“‘"']+/u, '');
 
@@ -302,7 +304,7 @@ function drawHead(t) {
   ctx.save();
   ctx.globalAlpha = p;
   const light = S.look === 'frame';
-  const deskY = S.look === 'top' ? PHOTO_Y + PHOTO_H + 70 : 182;
+  const deskY = S.look === 'top' ? PHOTO_Y + PHOTO_H + 70 : 164;
   ctx.font = `600 30px ${MONO}`; ctx.fillStyle = light ? PAPER : RUST;
   if (/^BREAKING/.test(S.desk)) {
     // A breaking story says so, as news does: a red strap, its light pulsing.
@@ -402,11 +404,20 @@ function drawNumber(t) {
 }
 
 /* Captions: a piece at a time, each word lighting up as it comes. */
-const CAP = 98, AHEAD = 0.62;             // how light the words not yet said are: for reading on with the sound off (it was 0.4)
+const CAP = 102, AHEAD = 0.62;             // how light the words not yet said are: for reading on with the sound off (it was 0.4)
 /* A caption with a number in it: the number half as big again as the words
    round it, for the ones who read and do not listen — "Another 122 Indians"
    was three words the same size (2026-12-22). Two lines at most. */
 const FIGURE = 1.5, isFigure = w => /\d/.test(w);
+/* The word that matters jumps as the voice says it (form 18): up and back in a quarter of a second, in its own colour. It
+   grows no further than half the space beside it — "Hyderabad" ran into "by" — and hops the rest. */
+const JUMP = 0.17, JUMP_FOR = 0.28;
+const jump = q => (q > 0 && q < 1 ? 1 + JUMP * Math.sin(Math.PI * Math.min(1, q * 1.15)) * (q * 1.15 < 1 ? 1 : 0) : 1);
+function sayWord(w, x, base, wide, size, k) {
+  if (k === 1) { ctx.fillText(w, x, base); return; }
+  const mx = x + wide / 2, my = base - size * 0.36, up = (k - 1) / JUMP, g = 1 + up * Math.min(JUMP, size * 0.27 / wide);
+  ctx.save(); ctx.translate(mx, my - up * size * 0.11); ctx.scale(g, g); ctx.translate(-mx, -my); ctx.fillText(w, x, base); ctx.restore();
+}
 function drawFigureCaption(c, t, pop) {
   const room = W - 2 * PAD, font = s => `800 ${s}px ${SANS}`;
   const lay = size => {
@@ -431,8 +442,9 @@ function drawFigureCaption(c, t, pop) {
     for (const it of l) {
       ctx.font = font(it.s);
       ctx.fillStyle = isFigure(it.w) || (c.key || []).includes(it.i) ? (dark ? LIT : RUST) : dark ? '#FFFFFF' : INK;
-      ctx.globalAlpha = t >= c.at + it.i * c.step ? 1 : AHEAD;
-      ctx.fillText(it.w, x, base); x += it.wide + p.gap;
+      const on = c.at + it.i * c.step, big = isFigure(it.w) || (c.key || []).includes(it.i);
+      ctx.globalAlpha = t >= on ? 1 : AHEAD;
+      sayWord(it.w, x, base, it.wide, it.s, big ? jump((t - on) / JUMP_FOR) : 1); x += it.wide + p.gap;
     }
     y += tall[k];
   });
@@ -476,7 +488,7 @@ function drawCaption(t) {
       const key = (c.key || []).includes(wi);
       ctx.fillStyle = key ? (dark ? LIT : RUST) : dark ? '#FFFFFF' : INK;
       ctx.globalAlpha = lit ? 1 : AHEAD;
-      ctx.fillText(w, x, by + 23 + size * 0.9 + li * lh);
+      sayWord(w, x, by + 23 + size * 0.9 + li * lh, ctx.measureText(w).width, size, key ? jump((t - c.at - wi * c.step) / JUMP_FOR) : 1);
       x += ctx.measureText(w + ' ').width; wi++;
     });
   });
@@ -530,7 +542,12 @@ function drawLast(e, out) {
   const y = 895 + (lines.length - 1) * size * lh, a = easeOut((e - 0.8) / 0.35);
   ctx.globalAlpha = out * a;
   // What carries a Reel to people who do not follow us is being sent on (2026-12-24): asked for on every last page.
-  ctx.font = `700 44px ${SANS}`; ctx.fillStyle = RUST; ctx.fillText(S.ask ? 'Tell us, and send it to a friend' : 'Send this to someone who should see it', PAD, y + 84);
+  // And to whom, by the story (form 18, told.mjs --send): "Send it to someone going to Kashmir" is somebody the viewer can think of.
+  const asked = S.send ? [`Tell us, and send it to ${S.send}`, `Send it to ${S.send}`].slice(S.ask ? 0 : 1) : [S.ask ? 'Tell us, and send it to a friend' : 'Send this to someone who should see it'];
+  ctx.fillStyle = RUST; let sz = 44, words = asked[0];
+  const fits = () => { ctx.font = `700 ${sz}px ${SANS}`; return ctx.measureText(words).width <= cw; };
+  if (!fits()) { words = asked[asked.length - 1]; while (!fits() && sz > 34) sz -= 2; }
+  ctx.fillText(words, PAD, y + 84);
   const n = easeOut((e - 1.1) / 0.35), by = Math.max(1330, y + 200);
   ctx.globalAlpha = out * n;
   ctx.fillStyle = 'rgba(22,19,15,0.15)'; ctx.fillRect(PAD, by - 96, cw * n, 3);

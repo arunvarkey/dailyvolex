@@ -5,6 +5,7 @@
  *   node automation/told.mjs --edition <id> --post india-3 --clear
  *   … --hook "One short sentence."   said first, alone on the screen
  *   … --ask "Would you have turned the plane around?"   the question its Reel ends on, and its caption
+ *   … --send "someone going to Kashmir"   whom its last page and its caption ask for it to be sent to
  *   … --news 5 --matters 4   which of its sentences is the news, and which says why it matters (or answers the
  *        hook): wanted with every telling (lib/ours.mjs, whyNotWhole; the owner, 2026-12-22: "we need the story to be complete")
  *   … --fact "The old record was 39 balls." --from "https://…,https://…"   a fact its reports leave out, looked up on
@@ -25,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { load, saveInPlace, validate } from './lib/edition.mjs';
 import { find, whyNot, stamp } from './lib/revise.mjs';
-import { whyNotTold, whyNotCover, whyNotOpening, whyNotAsk, whyNotWhole, whyNotLooked, lettersIn } from './lib/ours.mjs';
+import { whyNotTold, whyNotCover, whyNotOpening, whyNotAsk, whyNotSend, whyNotWhole, whyNotLooked, lettersIn } from './lib/ours.mjs';
 import { reportFor } from './reports.mjs';
 import { movingIdOf } from './lib/motion.mjs';
 import { fiveIdOf } from './lib/explain.mjs';
@@ -42,9 +43,9 @@ export const sentencesOf = text => String(text || '').replace(/\s+/g, ' ').trim(
   .split(/(?<![A-Z]\.[A-Z]\.)(?<!\b(?:Mr|Mrs|Ms|Dr|St|No|Mt|Jr|Sr)\.)(?<!(?:^|\s)[A-Z]\.)(?<=[^\s.][.])\s+(?=[A-Z0-9“"'‘])/).map(s => s.trim()).filter(Boolean);
 
 async function main() {
-  const id = arg('edition'), postId = arg('post'), say = arg('say'), cover = arg('cover'), hook = arg('hook'), ask = arg('ask'), clear = has('clear');
+  const id = arg('edition'), postId = arg('post'), say = arg('say'), cover = arg('cover'), hook = arg('hook'), ask = arg('ask'), send = arg('send'), clear = has('clear');
   const fact = arg('fact'), from = String(arg('from') || '').split(',').map(x => x.trim()).filter(Boolean), num = x => (x == null ? null : Number(x)), news = num(arg('news')), matters = num(arg('matters'));
-  if (!id || !postId || (!say && !cover && !hook && !ask && !clear && !fact && news == null)) throw new Error('usage: told.mjs --edition <id> --post <id> (--say "…" --news 3 --matters 4 --hook "…" --cover "…" --ask "…" | --clear)');
+  if (!id || !postId || (!say && !cover && !hook && !ask && !send && !clear && !fact && news == null)) throw new Error('usage: told.mjs --edition <id> --post <id> (--say "…" --news 3 --matters 4 --hook "…" --cover "…" --ask "…" | --clear)');
   const edition = await load(ROOT, id);
   const held = (await readJson(join(ROOT, 'data/held.json'), { held: [] })).held || [];
   const posted = (await readJson(join(ROOT, 'data/ledger.json'), { posted: [] })).posted || [];
@@ -82,7 +83,12 @@ async function main() {
     if (why.length) throw new Error(`the question is not set on ${postId}: ${why.join('; ')}`);
     story.ask = ask.replace(/\s+/g, ' ').trim();
   }
-  if (clear) { delete story.told; delete story.coverLine; delete story.hook; delete story.ask; delete story.whole; }
+  if (send) {
+    const why = whyNotSend(send, known);
+    if (why.length) throw new Error(`whom to send it to is not set on ${postId}: ${why.join('; ')}`);
+    story.send = send.replace(/\s+/g, ' ').trim();
+  }
+  if (clear) { delete story.send; delete story.told; delete story.coverLine; delete story.hook; delete story.ask; delete story.whole; }
   else if (say) {
     const told = sentencesOf(say);
     const why = [...whyNotTold(told, known), ...whyNotWhole(news, matters, told)];
@@ -100,6 +106,8 @@ async function main() {
   if (cover) console.log(`${postId}: on its cover, “${story.coverLine}”`);
   if (hook) console.log(`${postId}: opens on “${story.hook}”`);
   if (ask) console.log(`${postId}: ends on “${story.ask}”`);
+  if (send) console.log(`${postId}: asks for it to be sent to ${story.send}`);
+  if (story.told && !story.send) console.log(`${postId}: 🟠 it asks to be sent to “a friend”: say to whom, with --send "someone …"`);
   // One newsroom's "never returned" was not so (Wang Qi, 2026-12-22): the word that cannot bend is looked up.
   const flat = [hook, say, cover].filter(Boolean).join(' ').match(/\b(?:never|nobody|no one|first(?: ever| time)?|only|last|always|oldest|youngest|biggest|largest|fastest)\b/gi);
   if (flat) console.log(`${postId}: CHECK outside its reports — ${[...new Set(flat.map(x => x.toLowerCase()))].join(', ')}`);

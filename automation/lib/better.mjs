@@ -56,6 +56,13 @@ export const BETTER = {
       'The end runs back into the beginning, so that it plays round again',
       'Every last page asks people to send it on, which is what brings new people',
     ] },
+    18: { on: '2026-12-25', what: [
+      'More picture, up into empty space, and bigger words under it',
+      'The word that matters jumps as the voice says it',
+      'The last page says who to send it to, by the story',
+      'The opening stays on the person, not on the ground beside them',
+      'A bank or a board known by its letters is said letter by letter',
+    ] },
   },
   five: {
     4: { on: '2026-12-22', what: [
@@ -113,10 +120,10 @@ export const POINTS = [
   { key: 'seconds', say: 'Shorter', lower: true, step: 1, best: { news: 48, five: 48 } },
   { key: 'hook', say: 'A quicker opening line', lower: true, step: 1, best: { news: 11, five: 11 } },
   { key: 'pictures', say: 'More pictures', step: 1, best: { news: 4, five: 4 } },
-  { key: 'size', say: 'Bigger pictures', step: 20, best: { news: 850, five: 590 } },
+  { key: 'size', say: 'Bigger pictures', step: 20, best: { news: 880, five: 590 } },
   { key: 'sharp', say: 'Sharper pictures', step: 50, best: { news: 1000, five: 1000 } },
   { key: 'shot', say: 'Quicker cuts', lower: true, step: 0.2, best: { news: 3.4, five: 5 } },
-  { key: 'type', say: 'Bigger words', step: 4, best: { news: 98, five: 88 } },
+  { key: 'type', say: 'Bigger words', step: 4, best: { news: 102, five: 88 } },
   { key: 'heard', say: 'A clearer voice', step: 0.01, best: { news: 0.95, five: 0.95 } },
   { key: 'pace', say: 'A steadier speaking pace', lower: true, step: 3, best: { news: 14, five: 14 } },
   { key: 'cover', say: 'Fewer words on the cover', lower: true, step: 1, best: { news: 8, five: 9 } },
@@ -161,6 +168,10 @@ export const POINTS = [
   { key: 'landing', say: 'Opening words that land as they are said', step: 1, best: { news: 1 } },
   { key: 'round', say: 'An end that runs into the beginning', step: 1, best: { news: 1 } },
   { key: 'sent', say: 'Asked for to be sent on', step: 1, best: { news: 1 } },
+  // And three of the five of 25 December (form 18); the other two are the bigger picture and the bigger words, above.
+  { key: 'jump', say: 'The word that matters jumps as it is said', step: 1, best: { news: 1 } },
+  { key: 'whom', say: 'Who to send it to, by the story', step: 1, best: { news: 1 } },
+  { key: 'steady', say: 'An opening held on the person', step: 1, best: { news: 1 } },
   /* How much of its time is of our own making: drawn by us, or the owner's film. The owner sent Facebook's own page the same
      evening: "Creators receive the greatest distribution when they primarily post content that is created by them." Of
      the 24 Reels out in two days it was a quarter; four drawings make it two fifths. */
@@ -208,10 +219,10 @@ export function scriptShort(hook, told, headline) {
 export const saidShort = ({ out, again }) => out.map(x => `🟠 the script: not at its best in “${x.say}” (${x.is}; ${x.best})${x.key === 'twice' ? ` — said again: ${again.join(', ')}` : ''}`);
 export const NEWSREADER = 171;          // words a minute with its rests; 148 until the owner's "a bit faster" (2026-12-22)
 const count = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
-const SIZES = { news: f => ({ ...(f >= 12 ? { size: 850, type: 98 } : { size: 620, type: 78 }),
+const SIZES = { news: f => ({ ...(f >= 18 ? { size: 880, type: 102 } : f >= 12 ? { size: 850, type: 98 } : { size: 620, type: 78 }),
   ...(f >= 13 ? { open: 1920, figure: 147, person: 1, blank: 0 } : { open: 1180, figure: f >= 12 ? 98 : 78, person: 0, blank: 0.35 }),
   ...Object.fromEntries(['exact', 'cued', 'line', 'closer', 'last'].map(k => [k, f >= 14 ? 1 : 0])),
-  ...Object.fromEntries(['once', 'nearer', 'ground', 'ahead', 'clock'].map(k => [k, f >= 15 ? 1 : 0])), ...Object.fromEntries(['marked', 'lifted'].map(k => [k, f >= 16 ? 1 : 0])), ...Object.fromEntries(['landing', 'round', 'sent'].map(k => [k, f >= 17 ? 1 : 0])) }), five: f => (f >= 5 ? { size: 590, type: 88 } : { size: 500, type: 64 }) };
+  ...Object.fromEntries(['once', 'nearer', 'ground', 'ahead', 'clock'].map(k => [k, f >= 15 ? 1 : 0])), ...Object.fromEntries(['marked', 'lifted'].map(k => [k, f >= 16 ? 1 : 0])), ...Object.fromEntries(['jump', 'steady'].map(k => [k, f >= 18 ? 1 : 0])), ...Object.fromEntries(['landing', 'round', 'sent'].map(k => [k, f >= 17 ? 1 : 0])) }), five: f => (f >= 5 ? { size: 590, type: 88 } : { size: 500, type: 64 }) };
 
 /* What only the making knows, kept with the Reel (motion.measured). `asks`:
    2 a question written for it, or none allowed (people were hurt); 1 the general one. */
@@ -242,7 +253,7 @@ export function mineOf(tl, ours) {
 export function marksOf(post) {
   const kind = post?.explain ? 'five' : 'news', m = post?.motion || post?.explain || {}, x = m.measured || {};
   return { kind, seconds: post?.seconds ?? null, hook: m.hook ? count(m.hook) : 99, pictures: (m.pictures || []).length + (m.scenes || []).length,
-    ...SIZES[kind](m.form || 1), ...(kind === 'news' ? { dated: x.dated ?? 0, vouched: x.vouched ?? 0, swift: x.shot == null ? null : +((m.form || 1) >= 16 && x.shot <= SWIFT), alive: x.stir == null ? ((m.form || 1) >= 17 ? null : 0) : +!whyStill(m), twoshot: (m.form || 1) >= 17 ? x.twoshot ?? null : 0 } : {}), ...(kind === 'news' && x.blank != null ? { blank: x.blank } : {}), again: kind === 'news' ? x.again ?? null : null, whole: kind === 'news' ? (m.whole ? 1 : 0) : null, mine: kind === 'news' ? x.mine ?? null : null, sharp: x.sharp ?? null, shot: x.shot ?? null, heard: m.ear?.heard ?? m.heard ?? null,
+    ...SIZES[kind](m.form || 1), ...(kind === 'news' ? { dated: x.dated ?? 0, vouched: x.vouched ?? 0, whom: m.send ? 1 : 0, swift: x.shot == null ? null : +((m.form || 1) >= 16 && x.shot <= SWIFT), alive: x.stir == null ? ((m.form || 1) >= 17 ? null : 0) : +!whyStill(m), twoshot: (m.form || 1) >= 17 ? x.twoshot ?? null : 0 } : {}), ...(kind === 'news' && x.blank != null ? { blank: x.blank } : {}), again: kind === 'news' ? x.again ?? null : null, whole: kind === 'news' ? (m.whole ? 1 : 0) : null, mine: kind === 'news' ? x.mine ?? null : null, sharp: x.sharp ?? null, shot: x.shot ?? null, heard: m.ear?.heard ?? m.heard ?? null,
     pace: x.wpm != null ? Math.abs(x.wpm - NEWSREADER) : null,
     ...scriptMarks(m.hook, m.narration, m.headline || post?.story, kind),
     cover: post?.coverKey ? count(String(post.coverKey).split('|').slice(1).join(' ')) : null, ask: x.asks ?? 0 };

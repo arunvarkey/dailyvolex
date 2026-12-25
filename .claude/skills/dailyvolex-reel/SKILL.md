@@ -74,7 +74,7 @@ Before writing, load where the session has them: `short-form-video-script`,
 8. Said aloud once. Ask "so what?". Then set it:
 
 ```
-node automation/told.mjs --edition E --post P --hook "…" --say "…" --news N --matters N --cover "…" --ask "…"
+node automation/told.mjs --edition E --post P --hook "…" --say "…" --news N --matters N --cover "…" --ask "…" --send "someone …"
 ```
 
 Easy on the voice: short common words; a name that is hard to say goes once; no
