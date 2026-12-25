@@ -2139,19 +2139,38 @@
           ],
           "scenes": [
             {
+              "say": 1,
+              "word": "passport",
+              "kind": "list",
+              "title": "Whom it covers",
+              "items": [
+                {
+                  "label": "A foreign passport",
+                  "icon": "globe"
+                },
+                {
+                  "label": "An OCI card",
+                  "icon": "id-card"
+                }
+              ]
+            },
+            {
               "say": 2,
               "word": "marches",
               "kind": "list",
               "title": "Barred to them since December 21",
               "items": [
                 {
-                  "label": "Marches and protests"
+                  "label": "Marches and protests",
+                  "icon": "megaphone"
                 },
                 {
-                  "label": "Strikes"
+                  "label": "Strikes",
+                  "icon": "hammer"
                 },
                 {
-                  "label": "Speeches against the State"
+                  "label": "Speeches against the State",
+                  "icon": "message-square"
                 }
               ]
             },
@@ -2167,16 +2186,19 @@
               "say": 4,
               "word": "October",
               "kind": "list",
-              "title": "Imran Khan's case",
+              "title": "Imran Khan, the actor",
               "items": [
                 {
-                  "label": "October: told to leave"
+                  "label": "October: told to leave",
+                  "icon": "signpost"
                 },
                 {
-                  "label": "Now: on hold"
+                  "label": "Now: on hold",
+                  "icon": "clock"
                 },
                 {
-                  "label": "January 4: back in court"
+                  "label": "January 4: back in court",
+                  "icon": "gavel"
                 }
               ],
               "stay": true
@@ -2188,10 +2210,12 @@
               "title": "The same march",
               "items": [
                 {
-                  "label": "Indian citizen: free to join"
+                  "label": "Indian citizen: free to join",
+                  "icon": "users"
                 },
                 {
-                  "label": "OCI card: can be sent home"
+                  "label": "OCI card: can be sent home",
+                  "icon": "plane"
                 }
               ],
               "stay": true
@@ -2218,13 +2242,16 @@
           ],
           "photoPassed": [
             "https://images.filmibeat.com/img/2026/12/imrankhanleaveindiacased-96231796660875.jpg",
-            "https://bsmedia.business-standard.com/_media/bs/img/article/2026-12/22/thumb/fitandfill/1200X628/1797939591-626.jpg"
+            "https://bsmedia.business-standard.com/_media/bs/img/article/2026-12/22/thumb/fitandfill/1200X628/1797939591-626.jpg",
+            "https://thursdaytimes.com/wp-content/uploads/tt-share-photos/42729-b291f547e1.jpg"
           ],
           "photoPassedLooks": [
             "cd81a7ced8a50111",
             "9d49c1471c471061",
             "00286d0bc8f2b2fb",
-            "00448a9c9cd9d9d4"
+            "00448a9c9cd9d9d4",
+            "98c8c8cace96969e",
+            "1c1c1c9c16337176"
           ],
           "openWith": "41dff18e-39dd-4599",
           "pictureOld": [
@@ -2253,6 +2280,14 @@
           "moving": {
             "at": "2026-12-25T03:32:55.355Z",
             "made": "india-13-moving"
+          },
+          "plate": {
+            "icons": [
+              "megaphone",
+              "id-card",
+              "plane"
+            ],
+            "tone": "plum"
           }
         }
       ],
