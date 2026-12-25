@@ -7852,13 +7852,22 @@
               "marks": [
                 {
                   "id": "ng",
-                  "label": "Calabar",
+                  "label": "Calabar, Nigeria",
                   "ll": [
                     4.96,
                     8.33
                   ]
                 }
               ]
+            },
+            {
+              "say": 1,
+              "word": "rice",
+              "kind": "number",
+              "big": "Free rice",
+              "small": "was what they had heard",
+              "icon": "wheat",
+              "stay": true
             },
             {
               "say": 2,
@@ -7875,7 +7884,17 @@
               "kind": "number",
               "big": "No rice",
               "small": "was being given out, police say",
-              "icon": "ban"
+              "icon": "ban",
+              "stay": true
+            },
+            {
+              "say": 4,
+              "word": "nobody",
+              "kind": "number",
+              "big": "Not known",
+              "small": "what set the crush off",
+              "icon": "search",
+              "stay": true
             },
             {
               "say": 5,
@@ -7891,7 +7910,16 @@
           "stat": null,
           "backdrop": "editorial",
           "revised": 1,
-          "movingTried": "2026-12-25T16:13:24.517Z"
+          "plate": {
+            "icons": [
+              "wheat",
+              "users",
+              "siren"
+            ],
+            "tone": "forest",
+            "map": "world",
+            "id": "ng"
+          }
         }
       ],
       "posts": [
