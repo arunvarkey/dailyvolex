@@ -3874,6 +3874,13 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      library, are passed over by name now. The Reel was deleted and the story stays a written post: a story nobody has honest
      pictures of, and which is about how something looks, is not drawn either.
 
+186. **A gallery is read, and a photograph is asked for whole** (`lib/articleimage.mjs`). The world's biggest ice park came back with
+     two photographs, one of them shown six times, though three agencies' galleries had been named for it: their pictures stand in
+     plain paragraphs, and only a page's own picture and its captioned figures were read. A page named by hand (`scenes.mjs --pages`)
+     is read through now, since every picture it gives is looked at; any other page is read as before. And NASA's first pictures from
+     the Roman telescope came at 770 across, cards cut by WordPress (`?resize=`) from photographs kept whole at the same address:
+     that is asked for first, in a Reel made again too.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

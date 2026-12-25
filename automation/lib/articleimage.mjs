@@ -278,7 +278,7 @@ export function leadsAway(fig, before, pageUrl) {
     if (elsewhere(m[1]) && (/<img\b/i.test(m[2]) || (caption && words(m[2]).length >= caption.length * 0.8))) return true;
   return false;
 }
-export function imagesFrom(html, pageUrl, { most = 12 } = {}) {
+export function imagesFrom(html, pageUrl, { most = 12, gallery = false } = {}) {
   const text = String(html || '');
   const out = [];
   const add = raw => {
@@ -303,19 +303,30 @@ export function imagesFrom(html, pageUrl, { most = 12 } = {}) {
     const at = widest(attr('srcset') || attr('data-srcset')) || attr('data-src') || attr('data-lazy-src') || attr('src');
     if (!STRIP.test(String(at || '').replace(/&amp;/g, '&'))) add(at);
   }
+  /* A gallery (`gallery`: a page named by hand, whose every picture is looked at before it is shown): its photographs stand in plain
+     paragraphs, the words under each in another, and no <figure> says which is which. The world's biggest ice park had two
+     photographs in its Reel and one of them six times, with three agencies' galleries named for it (2026-12-25). A picture that is the
+     way to another page is still another story's, and a small one is a button. Only where the page has said of fewer than three. Pure. */
+  if (gallery && out.length < 3) for (const m of text.matchAll(/<img\b[^>]*>/gi)) {
+    const attr = name => m[0].match(new RegExp(`\\s${name}=["']([^"']+)["']`, 'i'))?.[1], wide = parseInt(attr('width'), 10);
+    if (wide && wide < 300) continue;
+    if (leadsAway('', text.slice(Math.max(0, m.index - 1500), m.index), pageUrl)) continue;
+    const at = widest(attr('srcset') || attr('data-srcset')) || attr('data-src') || attr('data-lazy-src') || attr('src');
+    if (/\.(?:jpe?g|webp)(?:[?!]|$)/i.test(String(at || '')) && !STRIP.test(String(at).replace(/&amp;/g, '&'))) add(at);
+  }
   return out;
 }
 
 /* The same, for an article by its address: fetched as imageFromArticle
    fetches (or read from the copy already kept), all its pictures, with the
    credit and the page each came from. Never throws. */
-export async function imagesFromArticle(link, { source = '', fetchImpl = fetch, timeoutMs = 8000, cacheDir = null } = {}) {
+export async function imagesFromArticle(link, { source = '', fetchImpl = fetch, timeoutMs = 8000, cacheDir = null, gallery = false } = {}) {
   if (!link || !/^https?:/i.test(link)) return [];
   try {
     const page = await fetchPage(link, { fetchImpl, timeoutMs, ...(cacheDir ? { cacheDir } : {}) });
     if (!page.ok) return [];
     const credit = creditFor(source, link);
-    return imagesFrom(page.html.slice(0, 400_000), page.url || link)
+    return imagesFrom(page.html.slice(0, 400_000), page.url || link, { gallery })
       .map(url => ({ url, credit, licence: 'publisher', pageUrl: link }));
   } catch { return []; }
 }

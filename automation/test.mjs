@@ -11341,6 +11341,14 @@ ok('and the word above the headline follows the desk',
   ok('a picture that is the way to another story is not one of this story: a film star stood over a school bus in a gorge (2026-12-24)',
     JSON.stringify(AI.imagesFrom(foot, 'https://www.n.com/world/story-1')) === JSON.stringify(['https://n.com/uploads/bus.jpg', 'https://n.com/uploads/road.jpg', 'https://n.com/uploads/ward.jpg']),
     JSON.stringify(AI.imagesFrom(foot, 'https://www.n.com/world/story-1')));
+  const wall = `<meta property="og:image" content="/logo.png"><p><img src="/NMediaFile/1.jpg" width="900"></p><p>People walk in the park.</p><p><img src="2.jpg"></p>
+    <a href="/world/another-story"><img src="/uploads/other.jpg"></a><img src="/btn.jpg" width="120"><img src="/uploads/small.jpg?w=150"><p><img src="/NMediaFile/3.jpeg"></p>`;
+  ok('a gallery named by hand gives the photographs in its paragraphs, and not a button, a thumbnail or another story\'s; any other page gives none of them',
+    JSON.stringify(AI.imagesFrom(wall, 'https://p.cn/n3/c1.html', { gallery: true })) === JSON.stringify(['https://p.cn/NMediaFile/1.jpg', 'https://p.cn/n3/2.jpg', 'https://p.cn/NMediaFile/3.jpeg'])
+      && AI.imagesFrom(wall, 'https://p.cn/n3/c1.html').length === 0
+      && /imagesFromArticle\(link, \{ source: null, gallery: true \}\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')) && (readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8').match(/gallery: true/g) || []).length === 1,
+    JSON.stringify(AI.imagesFrom(wall, 'https://p.cn/n3/c1.html', { gallery: true })));
+  ok('a photograph shown before is asked for at its full size too when its Reel is made again', /hadPictures\(story, reelBefore\)\) groups\.push\(\{ tries: \[\.\.\.biggerVariants\(p\.url\), p\.url\]/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
 }
 
 /* 2026-12-20: the 04:33 top-up's copy of the list took off the Manipur Reel

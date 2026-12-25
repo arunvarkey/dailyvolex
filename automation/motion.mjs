@@ -462,7 +462,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   const groups = [];
   // What its last Reel showed, first: a remake never has fewer (lib/motion.mjs, hadPictures).
   const reelBefore = edition.sections?.flatMap(x => x.posts || []).find(p => p.id === movingIdOf(post.id));
-  for (const p of hadPictures(story, reelBefore)) groups.push({ tries: [p.url], pageUrl: p.page, who: `had before, ${p.page ? new URL(p.page).hostname : 'its page not known'}`, file: !!p.file, had: true });
+  for (const p of hadPictures(story, reelBefore)) groups.push({ tries: [...biggerVariants(p.url), p.url], pageUrl: p.page, who: `had before, ${p.page ? new URL(p.page).hostname : 'its page not known'}`, file: !!p.file, had: true });
   /* Each newsroom's article opened — through the aggregator's address too
      (lib/newspics.mjs says why) — and then the other newsrooms reporting the
      same event. */
@@ -500,7 +500,9 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   for (const p of story.picturePages || []) {
     const now = p.startsWith('now:'), link = p.replace(/^now:/, '');
     if (isPicture(link)) { groups.push({ tries: [link], pageUrl: link, who: new URL(link).hostname, file: !now, had: true }); continue; }
-    for (const im of (await imagesFromArticle(link, { source: null })).slice(0, 4)) groups.push({ tries: [...biggerVariants(im.url), im.url], pageUrl: link, who: new URL(link).hostname, file: !now });
+    const shown = await imagesFromArticle(link, { source: null, gallery: true });
+    if (!shown.length) say(`  pictures: ${new URL(link).hostname} — the page named for it gave none`);
+    for (const im of shown.slice(0, 5)) groups.push({ tries: [...biggerVariants(im.url), im.url], pageUrl: link, who: new URL(link).hostname, file: !now });
   }
   const seen = new Set([story.photo?.url].filter(Boolean));
   let n = 0;
