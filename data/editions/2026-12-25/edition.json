@@ -2879,7 +2879,7 @@
           "stat": null,
           "backdrop": "editorial",
           "moving": {
-            "at": "2026-12-25T04:42:21.265Z",
+            "at": "2026-12-25T04:57:09.962Z",
             "made": "india-17-moving"
           },
           "hadPictures": [
@@ -3755,11 +3755,11 @@
           "caption": "data/editions/2026-12-25/caption-india-17-moving.txt",
           "alts": "",
           "coverKey": "1|Fire on Dal Lake",
-          "drawn": "2026-12-25T04:42:21.265Z",
+          "drawn": "2026-12-25T04:57:09.962Z",
           "seconds": 37,
           "checked": null,
           "motion": {
-            "made": "2026-12-25T04:42:21.265Z",
+            "made": "2026-12-25T04:57:09.962Z",
             "script": "Every tourist on board was brought out safely, and how the fire began is not known yet.",
             "headline": "Houseboats burn on Srinagar's Dal Lake, and firefighters come by boat",
             "figures": [],
@@ -3767,7 +3767,7 @@
             "pace": 1,
             "cut": 3,
             "form": 18,
-            "asked": "[\"IMG_20261225_073525\",[{\"match\":\"641772\",\"say\":1,\"word\":\"Srinagar\"},{\"match\":\"44BB2844\",\"say\":4,\"word\":\"fire\"},{\"match\":\"dal-lake.jpg\",\"say\":2,\"word\":\"every\"},{\"match\":\"IMG_20261225_073525\",\"say\":3,\"word\":\"Gas\"}],null,[{\"match\":\"IMG_20261225_073525\",\"at\":0.4,\"top\":0.05},{\"match\":\"44BB2844\",\"at\":0.7,\"top\":0.1},{\"match\":\"dal-lake.jpg\",\"at\":0.8,\"top\":0.2}]]",
+            "asked": "[\"IMG_20261225_073525\",[{\"match\":\"641772\",\"say\":1,\"word\":\"Srinagar\"},{\"match\":\"44BB2844\",\"say\":1,\"word\":\"huts\"},{\"match\":\"dal-lake.jpg\",\"say\":4,\"word\":\"fire\"},{\"match\":\"IMG_20261225_073525\",\"say\":3,\"word\":\"Gas\"}],null,[{\"match\":\"IMG_20261225_073525\",\"at\":0.4,\"top\":0.05},{\"match\":\"44BB2844\",\"at\":0.7,\"top\":0.1},{\"match\":\"dal-lake.jpg\",\"at\":0.8,\"top\":0.2}]]",
             "send": "someone who has stayed on Dal Lake",
             "better": [
               "More picture, up into empty space, and bigger words under it",
@@ -3777,15 +3777,15 @@
               "A bank or a board known by its letters is said letter by letter"
             ],
             "measured": {
-              "shot": 3.6,
+              "shot": 3.79,
               "wpm": 205,
               "sharp": 720,
               "asks": 2,
-              "mine": 0.28,
+              "mine": 0.33,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
-              "again": 4,
+              "again": 3,
               "blank": 0,
               "stir": 8.38,
               "quiet": false
@@ -3805,20 +3805,20 @@
                 0
               ],
               [
-                5.5,
-                0
-              ],
-              [
-                8.3,
-                0
-              ],
-              [
-                11.5,
+                6.5,
                 4
               ],
               [
+                8.3,
+                3
+              ],
+              [
+                11.5,
+                5
+              ],
+              [
                 14.7,
-                1
+                0
               ],
               [
                 17.3,
@@ -3826,27 +3826,35 @@
               ],
               [
                 20.9,
-                5
-              ],
-              [
-                24.4,
-                3
-              ],
-              [
-                27.1,
-                0
-              ],
-              [
-                29,
                 6
               ],
               [
-                32,
+                24.4,
                 1
+              ],
+              [
+                27.1,
+                3
+              ],
+              [
+                29,
+                7
+              ],
+              [
+                32,
+                0
               ]
             ],
             "narration": "How do you fight a fire in the middle of a lake? In Srinagar, before dawn on Friday, they put the fire engines on boats, because houseboats and huts were burning on Dal Lake. The call came at 3:28 in the morning, with tourists on board, and every one of them was brought out safely. Gas cylinders went off one after another, and the boats and huts stand so close that the flames ran from one to the next. The fire is out now, and what started it is not known yet. But a houseboat is a home as well as a living, so for the families who run them this one morning took both.",
             "scenes": [
+              {
+                "say": 1,
+                "word": "boats",
+                "kind": "number",
+                "big": "By boat",
+                "small": "is how the fire engines got there",
+                "icon": "ship"
+              },
               {
                 "say": 2,
                 "word": "3:28",
@@ -3918,7 +3926,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 3
+            "tries": 4
           }
         },
         {
@@ -9454,7 +9462,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "2 of 14 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-25T04:49:42.024Z",
+  "revisedAt": "2026-12-25T04:57:09.962Z",
   "toppedAt": "2026-12-25T04:27:13.741Z",
   "checkedAt": "2026-12-25T04:27:13.741Z"
 }
