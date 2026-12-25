@@ -3814,6 +3814,12 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      months", the wire "the seventh since July" — eight shootings, seven dead. A count of how often something has
      happened is looked up outside the story's first reports, and told as "at least" the lower one.
 
+176. **Somebody's private details are not copied from a comment** (2026-12-25). A mother in a refugee camp wrote her
+     son's name and health under a Reel about the UN, asking for help, and `data/comments.json`, which anybody can
+     read, kept the words. `personal` (lib/comments.mjs) knows a form filled in, a number or an address to reach
+     somebody at, a child's illness: that such a comment is there is kept, and its words are not. The owner is told,
+     and reads it where it was written.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

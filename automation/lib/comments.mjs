@@ -273,6 +273,17 @@ export function ownIds(file) {
   return ids;
 }
 
+/* A comment that gives somebody's private details: a form filled in, a telephone or an email address, a child's illness. On 2026-12-25 a mother in a
+   refugee camp put her son's name and his health under a post about the UN, asking for help, and the words were copied into this file, which anybody can
+   read. They are not copied now: that there is such a comment is said, and it is read where it was written. Pure. */
+export const PRIVATE = 'Private details, so not copied here (a name, a number or somebody’s health). It may be a cry for help: read it where it was written.';
+export function personal(text = '') {
+  const t = flat(text);
+  return /\b(?:beneficiary|(?:referral|application|registration|medical) form|case (?:no|number|id)|ration card|aadhaar|passport (?:no|number)|date of birth|(?:father|mother|husband)['’]?s name)\b|\b(?:name|age|dob)\s*:/i.test(t)
+    || /[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(t) || /(?:\+|\b)\d(?:[\s().-]?\d){8,}/.test(t)
+    || (/\b(?:son|daughter|child|baby|infant|niece|nephew)\b/i.test(t) && /\b(?:disab|epilep|autis|mental health|intellectual|hiv|cancer|tumou?r|diagnos|surgery|operation|dialysis|transplant)/i.test(t));
+}
+
 /* What was read from the platforms, put in the file.
  *
  *   got   [{ platform, commentId, parent, mediaId, edition, post, title, text, at, ours }]
@@ -295,7 +306,7 @@ export function hear(fileIn, got = [], { trouble = {}, now = Date.now() } = {}) 
     file.heard.push({
       id, platform: g.platform, commentId: String(g.commentId), ...(g.parent ? { parent: String(g.parent) } : {}),
       edition: g.edition || null, post: g.post || null, title: flat(g.title).slice(0, 200),
-      text, at: g.at || new Date(now).toISOString(), heardAt: new Date(now).toISOString(),
+      ...(personal(g.text) ? { text: PRIVATE, private: true } : { text }), at: g.at || new Date(now).toISOString(), heardAt: new Date(now).toISOString(),
     });
   }
   file.heard.sort((a, b) => (ms(a.at) || 0) - (ms(b.at) || 0));

@@ -11450,6 +11450,11 @@ ok('and the word above the headline follows the desk',
   const t2 = C.claim(t1.file, 'c-20261221-1', { now });
   const settled = C.settle(t1.file, 'c-20261221-1', { instagram: { id: 'ig-c1' }, facebook: { error: 'no leave' }, threads: { id: 'th-c1' } }, { now });
   const nothing = C.settle(t1.file, 'c-20261221-1', { instagram: { error: 'x' } }, { now });
+  { const say = text => C.hear(C.empty(), [{ platform: 'instagram', commentId: '1', edition: row.edition, post: row.post, text }], { now }).heard[0];
+    ok('a comment that gives somebody’s private details is noted, and its words are not copied into a file anybody can read', [
+      'Referral Form from Camp 12, submitted by a beneficiary regarding her 10-year-old son', 'Please help, my daughter needs surgery', 'Call me on +91 98765 43210', 'write to a.person@mail.example', 'Name: A Person, Age: 31',
+    ].every(t => say(t).private && say(t).text === C.PRIVATE)
+      && ['When does it open again?', 'In 2026 there were 1,250,000 people here', 'My son loved this!', 'My father had cancer, and this helped'].every(t => !say(t).private && say(t).text === t)); }
   const heardAgain = C.hear(settled, [{ platform: 'instagram', commentId: 'ig-c1', edition: row.edition, post: row.post, text: 'What do you expect…' }], { now });
   ok('the owner\'s /comment is read strictly, taken once, and what went out is never heard as somebody else\'s',
     asked?.id === 'c-20261221-1' && asked.send === true && no?.send === false && bad === null
