@@ -257,7 +257,7 @@
       "stories": [
         {
           "headline": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
-          "display": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
+          "display": "Ukraine’s Christmas truce is over, after two days with no big strikes reported",
           "original": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
           "truncated": false,
           "lostAttribution": false,
@@ -342,17 +342,6 @@
             "Kyiv and its allies had called for a \"full and continuous\" truce between the Christmases, but Moscow refused an extension."
           ],
           "readFrom": "BBC News",
-          "more": [
-            [
-              "Russia launched a full-scale invasion of Ukraine in February 2022 and currently controls about 20% of Ukrainian territory.",
-              "Shortly before the truce expired, the Finnish defence ministry said a Russian military aircraft was suspected of violating the country's airspace.",
-              "The aircraft was detected above the Gulf of Finland, off the coast of Porvoo, it said on X."
-            ],
-            [
-              "Earlier on Friday, Finnish President Alexander Stubb said an unmanned flying object that was most likely a Russian missile had been shot down after violating his country's airspace on 23 December.",
-              "Russia's defence ministry said on Friday morning that Ukraine had broken the ceasefire 3,210 times in the past 24 hours."
-            ]
-          ],
           "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/61da/live/15756a50-008a-11f2-bc93-6998beb19a10.jpg",
           "sources": [
             {
@@ -377,7 +366,7 @@
           "tier": "notable",
           "score": 10.35,
           "photo": {
-            "path": "work/photos/world/photo-world-2.jpg",
+            "path": "work/photos/world/own-2026-12-25-breaking-2231-world-1.jpg",
             "credit": "Photo: BBC News",
             "license": "publisher",
             "pageUrl": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
@@ -390,24 +379,26 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Christmas truce between Russia and Ukraine ends with no reports of major strikes”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Ukraine’s Christmas truce is over, after two days with no big strikes reported”. The card carries the photograph published with the report.",
+          "theirHeadline": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
+          "ownHeadline": true,
+          "revised": 3,
+          "ours": "Kyiv and its allies asked for the truce to go on between the two Christmases, and Moscow refused."
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
+          "story": "Ukraine’s Christmas truce is over, after two days with no big strikes reported",
           "files": [
             "data/editions/2026-12-25-breaking-2231/world/1/slide-1.jpg",
             "data/editions/2026-12-25-breaking-2231/world/1/slide-2.jpg",
-            "data/editions/2026-12-25-breaking-2231/world/1/slide-3.jpg",
-            "data/editions/2026-12-25-breaking-2231/world/1/slide-4.jpg",
-            "data/editions/2026-12-25-breaking-2231/world/1/slide-5.jpg"
+            "data/editions/2026-12-25-breaking-2231/world/1/slide-3.jpg"
           ],
           "cover": "data/editions/2026-12-25-breaking-2231/world/1/slide-1.jpg",
           "small": "data/editions/2026-12-25-breaking-2231/world/1/small.jpg",
-          "drawn": "2026-12-25T22:31:58.554Z",
+          "drawn": "2026-12-25T22:33:15.182Z",
           "alts": "data/editions/2026-12-25-breaking-2231/world/1/alt.json",
           "caption": "data/editions/2026-12-25-breaking-2231/caption-world-1.txt",
           "commentOn": "",
@@ -418,9 +409,11 @@
     }
   ],
   "warnings": [
-    "\"Christmas truce between Russia and Ukraine e…\" — The headline states this as fact; NHKニュース reports it as somebody’s claim: “'Christmas truce' between Russia and Ukraine ends”.",
-    "\"Christmas truce between Russia and Ukraine e…\" — Told only by British outlets (BBC News, The Guardian) — no outlet from any other country is among the sources.",
+    "\"Ukraine’s Christmas truce is over, after two…\" — The headline states this as fact; NHKニュース reports it as somebody’s claim: “'Christmas truce' between Russia and Ukraine ends”.",
+    "\"Ukraine’s Christmas truce is over, after two…\" — Told only by British outlets (BBC News, The Guardian) — no outlet from any other country is among the sources.",
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+  ],
+  "revisedAt": "2026-12-25T22:33:13.012Z",
+  "checkedAt": "2026-12-25T22:31:49.724Z"
 }
