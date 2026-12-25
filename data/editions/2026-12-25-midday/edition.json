@@ -6595,7 +6595,11 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "revised": 1
+          "revised": 1,
+          "moving": {
+            "at": "2026-12-25T07:44:04.831Z",
+            "made": "science-4-moving"
+          }
         },
         {
           "headline": "A fanged frog, a gecko and a park spider: three animals new to science in 2026",
@@ -7059,6 +7063,174 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "science-4-moving",
+          "of": "science-4",
+          "story": "NIMHANS adds 215 apps to its free list of mental health apps it has checked",
+          "files": [
+            "data/editions/2026-12-25-midday/science/4/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25-midday/science/4/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25-midday/science/4/moving-cover.jpg",
+          "small": "data/editions/2026-12-25-midday/science/4/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25-midday/caption-science-4-moving.txt",
+          "alts": "",
+          "coverKey": "1|215 more apps, checked",
+          "drawn": "2026-12-25T07:44:04.831Z",
+          "seconds": 31,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T07:44:04.831Z",
+            "script": "It is free to look at, and a place to start when you need help and do not know which app to trust.",
+            "headline": "NIMHANS adds 215 apps to its free list of mental health apps it has checked",
+            "figures": [
+              "215"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[null,null,null]",
+            "send": "someone who would find it useful",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.44,
+              "wpm": 204,
+              "sharp": 1440,
+              "asks": 2,
+              "mine": 1,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 1,
+              "blank": 0,
+              "stir": 6.12,
+              "quiet": false
+            },
+            "hook": "Which mental health app can you trust?",
+            "heard": 1,
+            "look": "frame",
+            "mood": "science",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                2.4,
+                0
+              ],
+              [
+                5.3,
+                0
+              ],
+              [
+                8.7,
+                1
+              ],
+              [
+                11,
+                2
+              ],
+              [
+                14.3,
+                2
+              ],
+              [
+                17.4,
+                3
+              ],
+              [
+                20.9,
+                0
+              ],
+              [
+                23.3,
+                0
+              ],
+              [
+                26,
+                0
+              ]
+            ],
+            "narration": "Which mental health app can you trust? NIMHANS, the institute in Bengaluru, keeps a free list of the ones its own team has checked, and it has just added 215. They searched both of the big app stores, scored what they found, and let in only those that met a set standard. It is not proof that an app works as treatment, the researchers say. But anybody looking for help on a phone finds a great many of them, with little to tell one from another, and this is a place to start.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "215",
+                "kind": "number",
+                "big": "215 more",
+                "small": "on a free list, already checked",
+                "icon": "smartphone"
+              },
+              {
+                "say": 2,
+                "word": "searched",
+                "kind": "list",
+                "title": "How an app gets in",
+                "items": [
+                  {
+                    "label": "Found in the app stores",
+                    "icon": "search"
+                  },
+                  {
+                    "label": "Scored by the team",
+                    "icon": "chart-column"
+                  },
+                  {
+                    "label": "Meets a set standard",
+                    "icon": "shield"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "proof",
+                "kind": "number",
+                "big": "Not proof",
+                "small": "that it works as treatment",
+                "icon": "triangle-alert"
+              },
+              {
+                "say": 4,
+                "word": "place",
+                "kind": "number",
+                "big": "A place to start",
+                "small": "when you are looking for help",
+                "icon": "signpost"
+              }
+            ],
+            "plate": {
+              "icons": [
+                "smartphone",
+                "heart-pulse",
+                "search"
+              ],
+              "tone": "indigo"
+            },
+            "pictures": [
+              {
+                "url": "drawn:smartphone+heart-pulse+search",
+                "pageUrl": null,
+                "look": "4c0f2b2b2b1ecfb5",
+                "middle": "4d172b2b2b164eb1"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -8775,6 +8947,6 @@
     "Feeds that failed: dawn: HTTP 429; pti: HTTP 429; gnews-newsminute: HTTP 429"
   ],
   "toppedAt": "2026-12-25T07:35:17.295Z",
-  "revisedAt": "2026-12-25T07:38:24.215Z",
+  "revisedAt": "2026-12-25T07:44:04.831Z",
   "checkedAt": "2026-12-25T07:35:17.295Z"
 }
