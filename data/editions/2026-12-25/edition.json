@@ -2828,7 +2828,7 @@
           "scenes": [
             {
               "say": 1,
-              "word": "boats",
+              "word": "fire",
               "kind": "number",
               "big": "By boat",
               "small": "is how the fire engines got there",
@@ -2837,10 +2837,19 @@
             {
               "say": 2,
               "word": "3:28",
-              "kind": "number",
-              "big": "3:28 am",
-              "small": "when the call came",
-              "icon": "clock"
+              "kind": "list",
+              "title": "The call, at 3:28 am",
+              "items": [
+                {
+                  "label": "Tourists on board",
+                  "icon": "users"
+                },
+                {
+                  "label": "Every one out safely",
+                  "icon": "door-open"
+                }
+              ],
+              "stay": true
             },
             {
               "say": 3,
@@ -2860,7 +2869,7 @@
             },
             {
               "say": 5,
-              "word": "home",
+              "word": "houseboat",
               "kind": "list",
               "title": "What a houseboat is",
               "items": [
@@ -2909,7 +2918,7 @@
             {
               "match": "44BB2844",
               "say": 1,
-              "word": "huts"
+              "word": "Dal"
             },
             {
               "match": "dal-lake.jpg",
