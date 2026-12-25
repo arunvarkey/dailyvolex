@@ -4248,7 +4248,25 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-25T06:00:58.431Z",
+            "made": "india-25-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2a7e61a73f-1797946977.jpg?resize=1920%2C1440",
+              "page": "https://www.aljazeera.com/news/2026/12/22/indias-deadly-coal-mine-disaster-families-clash-with-police-over-delays"
+            },
+            {
+              "url": "https://bsmedia.business-standard.com/_media/bs/img/article/2026-12/25/thumb/fitandfill/1200X628/1798137659-9059.jpg",
+              "page": "https://www.business-standard.com/amp/india-news/all-10-accused-arrested-in-wb-mine-blast-hc-tells-govt-to-retain-records-126122500009_1.html"
+            },
+            {
+              "url": "https://thecsrjournal.in/wp-content/uploads/2026/12/154368346.webp",
+              "page": "https://thecsrjournal.in/calcutta-hc-orders-preservation-evidence-chinakuri-mine-disaster-case"
+            }
+          ]
         }
       ],
       "posts": [
@@ -5361,6 +5379,201 @@
             ],
             "ear": {
               "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
+        },
+        {
+          "kind": "video",
+          "id": "india-25-moving",
+          "of": "india-25",
+          "story": "Families of 42 dead miners in Bengal were promised ₹99 lakh each, with no date",
+          "files": [
+            "data/editions/2026-12-25/india/25/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25/india/25/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25/india/25/moving-cover.jpg",
+          "small": "data/editions/2026-12-25/india/25/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25/caption-india-25-moving.txt",
+          "alts": "",
+          "coverKey": "1|₹99 lakh, and no date",
+          "drawn": "2026-12-25T06:00:58.431Z",
+          "seconds": 41,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T06:00:58.431Z",
+            "script": "The High Court now wants it in writing: who pays which part, and when.",
+            "headline": "Families of 42 dead miners in Bengal were promised ₹99 lakh each, with no date",
+            "figures": [
+              "42",
+              "₹99"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[null,null,null]",
+            "send": "someone who works in a mine",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.16,
+              "wpm": 182,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.32,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 8.84,
+              "quiet": false
+            },
+            "hook": "These families were given a promise, and no date.",
+            "heard": 0.9568627450980393,
+            "look": "paper",
+            "mood": "justice",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.6,
+                1
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                8.4,
+                0
+              ],
+              [
+                10.2,
+                3
+              ],
+              [
+                12.6,
+                3
+              ],
+              [
+                15.7,
+                1
+              ],
+              [
+                17.8,
+                2
+              ],
+              [
+                20.3,
+                0
+              ],
+              [
+                23.3,
+                4
+              ],
+              [
+                26.4,
+                1
+              ],
+              [
+                28.4,
+                1
+              ],
+              [
+                30.5,
+                5
+              ],
+              [
+                32.6,
+                5
+              ],
+              [
+                34.4,
+                2
+              ],
+              [
+                36.4,
+                2
+              ]
+            ],
+            "narration": "These families were given a promise, and no date. They lost 42 miners in the Chinakuri coal mine, in Bengal, after the blast of December 13. Each family was to get ₹99 lakh, and a permanent job for one of them. But who pays what, and by when, was never made clear, so the High Court has told the central government, the state and Coal India to put it in writing. It has also ordered every record of the mine kept safe, from the gas readings on. Six of the dead are still there under water, and about 20 miners have not been found. Until there is a date, ₹99 lakh is only a promise.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "family",
+                "kind": "list",
+                "title": "Promised to each family",
+                "items": [
+                  {
+                    "label": "₹99 lakh",
+                    "icon": "indian-rupee"
+                  },
+                  {
+                    "label": "A permanent job for one",
+                    "icon": "briefcase"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 3,
+                "word": "writing",
+                "kind": "number",
+                "big": "By when?",
+                "small": "the court wants it in writing",
+                "icon": "gavel"
+              },
+              {
+                "say": 5,
+                "word": "water",
+                "kind": "list",
+                "title": "Still in the mine",
+                "items": [
+                  {
+                    "label": "Six of the dead, under water",
+                    "icon": "droplets"
+                  },
+                  {
+                    "label": "About 20 not found",
+                    "icon": "search"
+                  }
+                ],
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2a7e61a73f-1797946977.jpg?resize=1920%2C1440",
+                "pageUrl": "https://www.aljazeera.com/news/2026/12/22/indias-deadly-coal-mine-disaster-families-clash-with-police-over-delays",
+                "look": "c4ce9b0e0e898d8d",
+                "middle": "969f1d5b1f8c0c25"
+              },
+              {
+                "url": "https://bsmedia.business-standard.com/_media/bs/img/article/2026-12/25/thumb/fitandfill/1200X628/1798137659-9059.jpg",
+                "pageUrl": "https://www.business-standard.com/amp/india-news/all-10-accused-arrested-in-wb-mine-blast-hc-tells-govt-to-retain-records-126122500009_1.html",
+                "look": "2736b193939393b3",
+                "middle": "c3d27a78252961b9"
+              },
+              {
+                "url": "https://thecsrjournal.in/wp-content/uploads/2026/12/154368346.webp",
+                "pageUrl": "https://thecsrjournal.in/calcutta-hc-orders-preservation-evidence-chinakuri-mine-disaster-case",
+                "look": "04141032b7eece50",
+                "middle": "13133233a3cb0fb0"
+              }
+            ],
+            "ear": {
+              "heard": 0.991,
               "bad": []
             },
             "tries": 1
@@ -11601,7 +11814,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "2 of 18 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-25T06:00:51.069Z",
+  "revisedAt": "2026-12-25T06:00:58.431Z",
   "toppedAt": "2026-12-25T05:45:13.773Z",
   "checkedAt": "2026-12-25T05:45:13.773Z"
 }
