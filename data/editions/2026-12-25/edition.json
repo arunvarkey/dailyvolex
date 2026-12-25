@@ -3589,7 +3589,7 @@
           "where": "New York · Thursday",
           "revised": 3,
           "moving": {
-            "at": "2026-12-25T03:23:15.456Z",
+            "at": "2026-12-25T03:33:41.146Z",
             "made": "world-7-moving"
           }
         },
@@ -4262,11 +4262,11 @@
           "caption": "data/editions/2026-12-25/caption-world-7-moving.txt",
           "alts": "",
           "coverKey": "1|Rain, not snow, for Christmas",
-          "drawn": "2026-12-25T03:23:15.456Z",
+          "drawn": "2026-12-25T03:33:41.146Z",
           "seconds": 40,
           "checked": null,
           "motion": {
-            "made": "2026-12-25T03:23:15.456Z",
+            "made": "2026-12-25T03:33:41.146Z",
             "script": "The rain broke the old record by more than an inch, in a storm that left more than 250,000 homes without power across the country.",
             "headline": "New York's wettest Christmas Eve on record grounds hundreds of flights",
             "figures": [
@@ -4276,7 +4276,7 @@
             "pace": 1,
             "cut": 3,
             "form": 18,
-            "asked": "[\"e396f5e0-ffde\",[{\"match\":\"46d5d470-ffdd\",\"say\":1,\"word\":\"New\"},{\"match\":\"images/363075\",\"say\":1,\"word\":\"wettest\"},{\"match\":\"chrisrtmas-eve-weather\",\"say\":2,\"word\":\"2003\"},{\"match\":\"afp_6b2d6cfa99fa\",\"say\":3,\"word\":\"same\"},{\"match\":\"1798164455-2251\",\"say\":4,\"word\":\"Boston\"}],null,[{\"match\":\"e396f5e0-ffde\",\"at\":0.42},{\"match\":\"46d5d470-ffdd\",\"at\":0.55},{\"match\":\"images/363075\",\"at\":0.45},{\"match\":\"afp_6b2d6cfa99fa\",\"at\":0.45},{\"match\":\"1798164455-2251\",\"at\":0.52},{\"match\":\"chrisrtmas-eve-weather\",\"at\":0.55}],{\"where\":\"New York · Thursday\"},{\"only\":[\"e396f5e0-ffde\",\"46d5d470-ffdd\",\"images/363075\",\"afp_6b2d6cfa99fa\",\"1798164455-2251\",\"chrisrtmas-eve-weather\"]}]",
+            "asked": "[\"e396f5e0-ffde\",[{\"match\":\"46d5d470-ffdd\",\"say\":1,\"word\":\"New\"},{\"match\":\"images/363075\",\"say\":1,\"word\":\"wettest\"},{\"match\":\"afp_6b2d6cfa99fa\",\"say\":2,\"word\":\"2003\"},{\"match\":\"1798164455-2251\",\"say\":4,\"word\":\"Hundreds\"},{\"match\":\"chrisrtmas-eve-weather\",\"say\":5,\"word\":\"lights\"}],null,[{\"match\":\"e396f5e0-ffde\",\"at\":0.42},{\"match\":\"46d5d470-ffdd\",\"at\":0.55},{\"match\":\"images/363075\",\"at\":0.45},{\"match\":\"afp_6b2d6cfa99fa\",\"at\":0.45},{\"match\":\"1798164455-2251\",\"at\":0.52},{\"match\":\"chrisrtmas-eve-weather\",\"at\":0.55}],{\"where\":\"New York · Thursday\"},{\"only\":[\"e396f5e0-ffde\",\"46d5d470-ffdd\",\"images/363075\",\"afp_6b2d6cfa99fa\",\"1798164455-2251\",\"chrisrtmas-eve-weather\"]}]",
             "send": "someone flying home this week",
             "better": [
               "More picture, up into empty space, and bigger words under it",
@@ -4286,22 +4286,22 @@
               "A bank or a board known by its letters is said letter by letter"
             ],
             "measured": {
-              "shot": 4.23,
+              "shot": 4.3,
               "wpm": 194,
               "sharp": 1024,
               "asks": 2,
-              "mine": 0.34,
+              "mine": 0.37,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
-              "again": 0,
+              "again": 1,
               "blank": 0,
               "stir": 9.67,
               "quiet": false
             },
             "hook": "What if you flew home for Christmas through this?",
             "heard": 0.9920634920634921,
-            "look": "top",
+            "look": "paper",
             "mood": "alarm",
             "music": "news bed, urgent",
             "shown": [
@@ -4323,35 +4323,39 @@
               ],
               [
                 11.9,
-                5
-              ],
-              [
-                15.4,
                 3
               ],
               [
-                18.6,
+                15.4,
                 7
               ],
               [
-                21.7,
-                0
+                18.4,
+                7
+              ],
+              [
+                20.8,
+                7
               ],
               [
                 23.5,
-                8
-              ],
-              [
-                26.5,
                 4
               ],
               [
-                30.8,
-                9
+                26,
+                0
               ],
               [
-                34,
+                28.5,
                 0
+              ],
+              [
+                30.8,
+                8
+              ],
+              [
+                33,
+                5
               ]
             ],
             "narration": "What if you flew home for Christmas through this? This is New York on Thursday, on the wettest Christmas Eve the city has ever measured. Two and a half inches of rain fell on Central Park, and the old record, from 2003, was not even an inch and a half. The same storm killed people in Texas and Minnesota, and more than 250,000 homes across the United States lost their power. Hundreds of flights were called off, most of them in New York and Boston, while at LaGuardia nothing could leave for a time. So for a lot of families this was a Christmas spent waiting, for the lights, for a flight, or for somebody to come home.",
@@ -4372,19 +4376,18 @@
               },
               {
                 "say": 3,
-                "word": "250,000",
-                "kind": "number",
-                "big": "250,000",
-                "small": "homes and more without power",
-                "icon": "zap-off"
-              },
-              {
-                "say": 4,
-                "word": "flights",
-                "kind": "number",
-                "big": "Hundreds",
-                "small": "of flights called off",
-                "icon": "plane"
+                "word": "same",
+                "kind": "list",
+                "title": "The same storm",
+                "items": [
+                  {
+                    "label": "Lives lost in Texas and Minnesota"
+                  },
+                  {
+                    "label": "Over 250,000 homes without power"
+                  }
+                ],
+                "stay": true
               },
               {
                 "say": 5,
@@ -4437,7 +4440,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -6515,7 +6518,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "1 of 11 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-25T03:33:27.674Z",
+  "revisedAt": "2026-12-25T03:33:41.146Z",
   "toppedAt": "2026-12-25T03:04:25.449Z",
   "checkedAt": "2026-12-25T03:04:25.449Z"
 }
