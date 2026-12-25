@@ -2834,7 +2834,7 @@
           "stat": null,
           "backdrop": "editorial",
           "moving": {
-            "at": "2026-12-25T09:26:38.914Z",
+            "at": "2026-12-25T09:43:06.005Z",
             "made": "india-12-moving"
           },
           "revised": 2
@@ -4462,11 +4462,11 @@
           "caption": "data/editions/2026-12-25-midday/caption-india-12-moving.txt",
           "alts": "",
           "coverKey": "1|Two accounts of one death",
-          "drawn": "2026-12-25T09:26:38.914Z",
+          "drawn": "2026-12-25T09:43:06.005Z",
           "seconds": 37,
           "checked": null,
           "motion": {
-            "made": "2026-12-25T09:26:38.914Z",
+            "made": "2026-12-25T09:43:06.005Z",
             "script": "The police say he took a gun and ran; his mother and his wife say it was a conspiracy.",
             "headline": "Police and family differ on how a driver held in Bengal was shot dead",
             "figures": [],
@@ -4494,7 +4494,7 @@
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 3.51,
+              "stir": 3.52,
               "quiet": true
             },
             "hook": "His mother does not believe the police.",
@@ -4517,50 +4517,66 @@
               ],
               [
                 8.4,
-                1
+                2
               ],
               [
                 11.4,
-                2
+                3
               ],
               [
                 13.8,
-                2
+                4
               ],
               [
                 16,
-                3
+                5
               ],
               [
                 19.4,
-                3
+                5
               ],
               [
                 21.8,
-                4
+                6
               ],
               [
                 25.3,
-                4
+                6
               ],
               [
                 28.8,
-                5
+                7
               ],
               [
                 30.6,
-                5
+                7
               ],
               [
                 32.5,
-                6
+                8
               ]
             ],
             "narration": "His mother does not believe the police. Rubel Sheikh was one of two truck drivers held after a crash in Nadia, in Bengal, killed two schoolchildren and their van's driver. On Thursday a court gave the police ten days to question him, and by Friday morning he was shot dead. They say he asked to stop, snatched an officer's pistol, fired twice and ran. But Firoza Bibi says it was a conspiracy, and the family will ask the High Court for an inquiry. Police shootings in Bengal have killed at least seven people since July. The families of the dead were owed a trial, and so was he.",
             "scenes": [
               {
                 "say": 1,
-                "word": "drivers",
+                "word": "Rubel",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "wb",
+                    "label": "Nadia, West Bengal",
+                    "ll": [
+                      23.47,
+                      88.56
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 1,
+                "word": "schoolchildren",
                 "kind": "list",
                 "title": "The crash, on Wednesday",
                 "items": [
@@ -4571,28 +4587,26 @@
                   {
                     "label": "Their van's driver killed",
                     "icon": "car"
-                  },
-                  {
-                    "label": "Two truck drivers held",
-                    "icon": "truck"
                   }
-                ]
+                ],
+                "stay": true
               },
               {
                 "say": 2,
                 "word": "court",
-                "kind": "list",
-                "title": "What came next",
-                "items": [
-                  {
-                    "label": "Thursday: 10 days of questioning",
-                    "icon": "gavel"
-                  },
-                  {
-                    "label": "Friday: shot dead",
-                    "icon": "siren"
-                  }
-                ]
+                "kind": "number",
+                "big": "10 days",
+                "small": "to question him, a court said",
+                "icon": "gavel"
+              },
+              {
+                "say": 2,
+                "word": "Friday",
+                "kind": "number",
+                "big": "Next morning",
+                "small": "he was shot dead",
+                "icon": "siren",
+                "stay": true
               },
               {
                 "say": 3,
@@ -4671,7 +4685,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 2
+            "tries": 3
           }
         },
         {
@@ -11422,6 +11436,6 @@
     "Feeds that failed: dawn: HTTP 429; pti: HTTP 429; gnews-newsminute: HTTP 429"
   ],
   "toppedAt": "2026-12-25T09:36:12.929Z",
-  "revisedAt": "2026-12-25T09:36:08.087Z",
+  "revisedAt": "2026-12-25T09:43:06.005Z",
   "checkedAt": "2026-12-25T09:36:12.929Z"
 }
