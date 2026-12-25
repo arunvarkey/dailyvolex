@@ -5,7 +5,7 @@
  *
  *   node automation/scenes.mjs --edition <id> --post india-3 --set '[{"say":2,"word":"prison","kind":"number","big":"6 years","small":"in prison","icon":"landmark"}]'
  *        "stay": true in one keeps it up until its sentence is over: where the voice names somebody no picture is of
- *   node automation/scenes.mjs --edition <id> --post india-3 --pages "url,url"   pages whose own photographs may be used: of the same people before this news, shown as FILE; "now:https://…" for a page of this news; a picture's own address may be given too
+ *   node automation/scenes.mjs --edition <id> --post india-3 --pages "url,url"   pages whose own photographs may be used: of the same people before this news, shown as FILE; "now:https://…" for a page of this news, "gallery:https://…" for one that is nothing but its photographs, read all through (never a page with other stories on it); a picture's own address may be given too
  *   node automation/scenes.mjs --edition <id> --post india-3 --who "part of the picture's address|Leopoldo Luque|Maradona's doctor|0.5"   shown only as the name is said, held on them (0.5: how far across the picture they stand), the name under it
  *   node automation/scenes.mjs --edition <id> --post india-3 --open "part of the picture's address"   the one it opens on, the hook over it
  *   node automation/scenes.mjs --edition <id> --post india-3 --only "part,part,…"   these and no others: each has been looked at
@@ -79,7 +79,7 @@ export async function main() {
   if (plate?.trim()) { const why = whyNotPlate(story.plate, story, await kit()); if (why.length) throw new Error(`not set on ${post}: ${why.join('; ')}`); }
   if (pages != null) {
     const urls = pages.split(',').map(x => x.trim()).filter(Boolean);
-    for (const u of urls) if (!/^(?:now:)?https:\/\//.test(u)) throw new Error(`${u} is not an address`);
+    for (const u of urls) if (!/^(?:(?:now|gallery):)?https:\/\//.test(u)) throw new Error(`${u} is not an address`);
     if (JSON.stringify(urls) !== JSON.stringify(story.picturePages || [])) story.pagesAt = new Date().toISOString(); // and the Reel is made again with what stands there
     if (urls.length) story.picturePages = urls; else delete story.picturePages;
   }

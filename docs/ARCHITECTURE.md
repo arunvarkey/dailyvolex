@@ -3876,8 +3876,9 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 
 186. **A gallery is read, and a photograph is asked for whole** (`lib/articleimage.mjs`). The world's biggest ice park came back with
      two photographs, one of them shown six times, though three agencies' galleries had been named for it: their pictures stand in
-     plain paragraphs, and only a page's own picture and its captioned figures were read. A page named by hand (`scenes.mjs --pages`)
-     is read through now, since every picture it gives is looked at; any other page is read as before. And NASA's first pictures from
+     plain paragraphs, and only a page's own picture and its captioned figures were read. A page named by hand as `gallery:https://…`
+     (`scenes.mjs --pages`) is read through now, since every picture it gives is looked at; any other is read as before (a video's
+     page, read through, gave a red panda and a polar bear). And NASA's first pictures from
      the Roman telescope came at 770 across, cards cut by WordPress (`?resize=`) from photographs kept whole at the same address:
      that is asked for first, in a Reel made again too. The galleries' eight photographs all had the agency's name in the corner, which
      the shots cut off and the sheet of whole photographs showed: a mark is not cropped away, so that agency's pages are passed over

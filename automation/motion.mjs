@@ -371,9 +371,9 @@ export const madeUp = url => {
   let plain = String(url); try { plain = decodeURIComponent(plain); } catch {}
   return [url, plain, ...inside].some(x => MADE_UP.test(x));
 };
-const MARKED = /watermark|(?:play|video)[-_](?:icon|button)|l_text:|overlay-|\/og-cache\/|etvbharat\/prod-images\/[^?]*thumbnail|untitled[-_]design|(?:web|copy[-_]of)[-_\w]*thumbnail|\/\/(?:[^/]*\.)?(?:imagecodex|startupfortune|thecooldown)\.com\/|\/\/img\.khan\.co\.kr\/|\/\/(?:[^/]*\.)?(?:news|people(?:\.com)?|xinhuanet\.com)\.cn\/|\/\/(?:[^/]*\.)?xinhuanet\.com\/|vajiram|drishtiias|visionias|insightsonindia|iasbaba|nextias|forumias|byjus|adda247|testbook|jagranjosh|gktoday|affairscloud/i;
+const MARKED = /watermark|(?:play|video)[-_](?:icon|button)|l_text:|overlay-|\/og-cache\/|etvbharat\/prod-images\/[^?]*thumbnail|untitled[-_]design|(?:web|copy[-_]of)[-_\w]*thumbnail|\/\/(?:[^/]*\.)?(?:imagecodex|startupfortune|thecooldown)\.com\/|\/\/img\.khan\.co\.kr\/|\/\/(?:[^/]*\.)?(?:news|people(?:\.com)?|chinanews(?:\.com)?)\.cn\/|\/\/(?:[^/]*\.)?(?:xinhuanet|chinanews)\.com\/|vajiram|drishtiias|visionias|insightsonindia|iasbaba|nextias|forumias|byjus|adda247|testbook|jagranjosh|gktoday|affairscloud/i;
 // The last ones: a coaching class's page on the day's news is a poster with its name on it, and The Cool Down's animals come out of a picture library (two dragonflies of Kerala, 2026-12-25). And China's agency puts its name in the corner of every photograph
-// it gives out, on its own pages and the party paper's: eight of the ice park's ten, the same evening.
+// it gives out, on its own pages and the party paper's: eight of the ice park's ten, the same evening; its other agency does the same.
 // A newsroom that prints its mark over the photographs it took, faint and four times over: Manorama's, across the boats at Beypore that opened Lakshadweep's Reel
 // (2026-12-24, seen before it was sent). Used only when somebody has looked at the picture: named (scenes.mjs --only), or in the last Reel and left there.
 // (New India Abroad's bucket: its podcast's thumbnail, lettered in red with its presenter beside it, opened the Christmas Eve spacewalk, 2026-12-24.)
@@ -499,9 +499,9 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   }
   // And the pages named for it (automation/scenes.mjs --pages): "now:" ones are of this news; the others are of the same people before it, shown as FILE.
   for (const p of story.picturePages || []) {
-    const now = p.startsWith('now:'), link = p.replace(/^now:/, '');
+    const now = /^(?:now|gallery):/.test(p), link = p.replace(/^(?:now|gallery):/, '');
     if (isPicture(link)) { groups.push({ tries: [link], pageUrl: link, who: new URL(link).hostname, file: !now, had: true }); continue; }
-    const shown = await imagesFromArticle(link, { source: null, gallery: true });
+    const shown = await imagesFromArticle(link, { source: null, gallery: p.startsWith('gallery:') });
     if (!shown.length) say(`  pictures: ${new URL(link).hostname} — the page named for it gave none`);
     for (const im of shown.slice(0, 5)) groups.push({ tries: [...biggerVariants(im.url), im.url], pageUrl: link, who: new URL(link).hostname, file: !now });
   }

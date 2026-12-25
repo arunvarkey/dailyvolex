@@ -306,7 +306,8 @@ export function imagesFrom(html, pageUrl, { most = 12, gallery = false } = {}) {
   /* A gallery (`gallery`: a page named by hand, whose every picture is looked at before it is shown): its photographs stand in plain
      paragraphs, the words under each in another, and no <figure> says which is which. The world's biggest ice park had two
      photographs in its Reel and one of them six times, with three agencies' galleries named for it (2026-12-25). A picture that is the
-     way to another page is still another story's, and a small one is a button. Only where the page has said of fewer than three. Pure. */
+     way to another page is still another story's, and a small one is a button. Only where the page has said of fewer than three, and only
+     a page called a gallery by hand ("gallery:https://…"): a video's page gave a red panda and a polar bear, the same hour. Pure. */
   if (gallery && out.length < 3) for (const m of text.matchAll(/<img\b[^>]*>/gi)) {
     const attr = name => m[0].match(new RegExp(`\\s${name}=["']([^"']+)["']`, 'i'))?.[1], wide = parseInt(attr('width'), 10);
     if (wide && wide < 300) continue;
