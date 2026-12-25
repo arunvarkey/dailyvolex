@@ -3898,6 +3898,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      name along the foot of. `MARKED` (motion.mjs) now passes over a file whose own name ends in *poster*, and that site; of every
      picture met so far it takes only those. The drawn-together ones are still for whoever looks: nothing in an address tells them.
 
+190. **A default icon is no photograph** (2026-12-25). A page on the Queen's first television message had no picture of its own, and its
+     site's grey crown, `Default-icon.png`, was shown six times in King Charles's Reel, marked FILE. `FURNITURE` (articleimage.mjs) knew
+     *default-image* and *default-thumb*; it knows an icon, a photo and a featured one now. Of all pictures met so far it takes that one.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

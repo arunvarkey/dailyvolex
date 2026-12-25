@@ -3667,7 +3667,7 @@ ok('and a page with only broken structured data yields nothing',
 ok('a masthead is not a photograph',
   ['https://x.com/logo.png', 'https://x.com/favicon.ico', 'https://x.com/1x1.gif',
    'https://x.com/default-image.jpg', 'https://x.com/share-icon.png',
-   'https://x.com/placeholder.jpg'].every(isFurniture));
+   'https://x.com/placeholder.jpg', 'https://royalcentral.co.uk/wp-content/uploads/2019/07/Default-icon.png'].every(isFurniture));
 ok('a real photograph is not furniture',
   !isFurniture('https://th.com/2026/10/21/Chandigarh-court-verdict.jpg')
   && !isFurniture('https://i.ex.com/incoming/abc123.jpg?w=1200'));

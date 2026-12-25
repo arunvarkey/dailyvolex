@@ -39,7 +39,7 @@ const META = [
    button or a tracking pixel is declared as og:image often enough to matter,
    and a card illustrated with a newspaper's own logo looks like a mistake
    because it is one. */
-const FURNITURE = /(logo|favicon|sprite|placeholder|substitut|default[-_]?(image|thumb)|share[-_]?(icon|image)|1x1|pixel|blank|avatar|gravatar|_amp|facebook-?default)/i;
+const FURNITURE = /(logo|favicon|sprite|placeholder|substitut|default[-_]?(image|thumb|icon|img|pic|photo|featured)|share[-_]?(icon|image)|1x1|pixel|blank|avatar|gravatar|_amp|facebook-?default)/i;
 /* …and the picture a site gives for a story that has none: its own name.
    On 2026-12-06 four cards on offer had one as their photograph —
    "/theme/images/og-image.png" from a newspaper, and "/2025/07/PTI.jpg",
