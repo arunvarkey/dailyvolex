@@ -6474,7 +6474,11 @@
           "onlyPictures": [
             "c1945e0284ca36c0",
             "15fd0b7d-46ae"
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-25T09:19:56.054Z",
+            "made": "world-7-moving"
+          }
         },
         {
           "headline": "Santa has turned up on a mountain, at sea and in an aquarium this Christmas",
@@ -7825,6 +7829,200 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-7-moving",
+          "of": "world-7",
+          "story": "Cubans spend Christmas in blackouts, and wait to hear if they will be attacked",
+          "files": [
+            "data/editions/2026-12-25-midday/world/7/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25-midday/world/7/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25-midday/world/7/moving-cover.jpg",
+          "small": "data/editions/2026-12-25-midday/world/7/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25-midday/caption-world-7-moving.txt",
+          "alts": "",
+          "coverKey": "1|Christmas in the dark",
+          "drawn": "2026-12-25T09:19:56.054Z",
+          "seconds": 35,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T09:19:56.054Z",
+            "script": "For families in Havana this holiday means long queues for food, hours without power, and a wait.",
+            "headline": "Cubans spend Christmas in blackouts, and wait to hear if they will be attacked",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[\"15fd0b7d-46ae\",[{\"match\":\"c1945e0284ca36c0\",\"say\":1,\"word\":\"There\"}],null,[{\"match\":\"15fd0b7d-46ae\",\"at\":0.4,\"top\":0},{\"match\":\"c1945e0284ca36c0\",\"at\":0.35,\"top\":0}],{\"only\":[\"c1945e0284ca36c0\",\"15fd0b7d-46ae\"]}]",
+            "send": "someone who follows world news",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.24,
+              "wpm": 198,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.5,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 1,
+              "blank": 0,
+              "stir": 8.67,
+              "quiet": false
+            },
+            "hook": "This is what Christmas looks like in Cuba.",
+            "heard": 0.9912280701754387,
+            "look": "paper",
+            "mood": "conflict",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                1
+              ],
+              [
+                2.6,
+                0
+              ],
+              [
+                4.7,
+                2
+              ],
+              [
+                7.2,
+                2
+              ],
+              [
+                9.2,
+                3
+              ],
+              [
+                12.4,
+                1
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                17.6,
+                4
+              ],
+              [
+                20.8,
+                5
+              ],
+              [
+                23.5,
+                5
+              ],
+              [
+                25.9,
+                1
+              ],
+              [
+                28.8,
+                1
+              ],
+              [
+                30.6,
+                1
+              ]
+            ],
+            "narration": "This is what Christmas looks like in Cuba. There are long queues for food, the power goes again and again, and water, medicine and petrol are short. The island's power stations are old, and since the start of the year the United States has blocked the oil that would run them. Now Donald Trump says he will decide in the next couple of weeks whether to attack Cuba. China has asked the United States to stop the threats, and to lift the blockade. But for families in Havana it means going into the new year with little light, and not knowing what comes next.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "power",
+                "kind": "list",
+                "title": "This Christmas",
+                "items": [
+                  {
+                    "label": "The power goes again and again",
+                    "icon": "zap-off"
+                  },
+                  {
+                    "label": "Water and medicine are short",
+                    "icon": "droplets"
+                  },
+                  {
+                    "label": "So is petrol",
+                    "icon": "fuel"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 2,
+                "word": "power",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "cu",
+                    "label": "Havana, Cuba",
+                    "ll": [
+                      23.13,
+                      -82.38
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "decide",
+                "kind": "number",
+                "big": "In weeks",
+                "small": "he says he will decide",
+                "icon": "clock"
+              },
+              {
+                "say": 4,
+                "word": "China",
+                "kind": "list",
+                "title": "What China asks",
+                "items": [
+                  {
+                    "label": "Stop the threats",
+                    "icon": "shield-alert"
+                  },
+                  {
+                    "label": "Lift the blockade",
+                    "icon": "ship"
+                  }
+                ],
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/c1945e0284ca36c02ddd801b15c70b3a8064d485dcc877de1045165eecd5f2e7?t=og",
+                "pageUrl": "https://www.straitstimes.com/world/united-states/china-says-us-should-cease-threats-of-force-against-cuba",
+                "look": "e3a6a6c4c4e44547",
+                "middle": "d484a33733a39743"
+              },
+              {
+                "url": "https://bloximages.chicago2.vip.townnews.com/journalgazette.net/content/tncms/assets/v3/editorial/1/5f/15fd0b7d-46ae-5e0c-aef0-1a2e49c830b6/6b2d9a7a24dba.image.jpg",
+                "pageUrl": "https://www.journalgazette.net/news/world/cubans-find-little-to-celebrate-this-holiday-season-as-hardships-mount-with-sanctions-and-blockade/article_62bb905d-a7e0-594d-899b-e1b71816f85f.html",
+                "look": "b4b46c4d7b2f0f0f",
+                "middle": "7a72ce9cd95b0f0f"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -10971,6 +11169,6 @@
     "Feeds that failed: dawn: HTTP 429; pti: HTTP 429; gnews-newsminute: HTTP 429"
   ],
   "toppedAt": "2026-12-25T09:16:07.984Z",
-  "revisedAt": "2026-12-25T09:14:07.410Z",
+  "revisedAt": "2026-12-25T09:19:56.054Z",
   "checkedAt": "2026-12-25T09:16:07.984Z"
 }
