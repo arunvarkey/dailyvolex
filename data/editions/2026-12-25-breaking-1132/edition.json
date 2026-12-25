@@ -287,7 +287,7 @@
       "stories": [
         {
           "headline": "Finland says object it shot down was a Russian cruise missile",
-          "display": "Finland says object it shot down was a Russian cruise missile",
+          "display": "Finland’s president says the object it shot down was likely a Russian missile",
           "original": "Finland says object it shot down was a Russian cruise missile",
           "truncated": false,
           "lostAttribution": false,
@@ -426,14 +426,125 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Finland says object it shot down was a Russian cruise missile”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Finland’s president says the object it shot down was likely a Russian missile”.",
+          "theirHeadline": "Finland says object it shot down was a Russian cruise missile",
+          "ownHeadline": true,
+          "revised": 7,
+          "ours": "Finland's president says it was probably carrying explosives, but that there is no reason to believe Finland was the target.",
+          "looked": [
+            {
+              "say": "Finland's president, Alexander Stubb, said on 25 December that the object was most likely a Russian cruise missile, highly likely to be carrying explosives, launched from an aircraft.",
+              "from": [
+                "https://www.usnews.com/news/world/articles/2026-12-25/finlands-president-says-object-shot-down-in-finland-was-a-russian-cruise-missile",
+                "https://www.wsls.com/news/world/2026/12/25/finnish-president-says-downed-object-was-likely-a-russian-cruise-missile/"
+              ]
+            },
+            {
+              "say": "It was shot down by a Finnish fighter jet on Wednesday 23 December after crossing the border from Russia.",
+              "from": [
+                "https://www.usnews.com/news/world/articles/2026-12-25/finlands-president-says-object-shot-down-in-finland-was-a-russian-cruise-missile",
+                "https://www.wsls.com/news/world/2026/12/25/finnish-president-says-downed-object-was-likely-a-russian-cruise-missile/"
+              ]
+            },
+            {
+              "say": "Stubb said there was no reason to believe it was a deliberate act aimed at Finland.",
+              "from": [
+                "https://www.usnews.com/news/world/articles/2026-12-25/finlands-president-says-object-shot-down-in-finland-was-a-russian-cruise-missile",
+                "https://thehill.com/homenews/ap/ap-international/ap-finnish-president-says-downed-object-was-likely-a-russian-cruise-missile/"
+              ]
+            },
+            {
+              "say": "It is believed to be the first time Finland has opened fire on a hostile target within its borders since World War Two, a Finnish air force commander said.",
+              "from": [
+                "https://www.wsls.com/news/world/2026/12/25/finnish-president-says-downed-object-was-likely-a-russian-cruise-missile/",
+                "https://www.usnews.com/news/world/articles/2026-12-25/finlands-president-says-object-shot-down-in-finland-was-a-russian-cruise-missile"
+              ]
+            }
+          ],
+          "pagesAt": "2026-12-25T11:37:53.421Z",
+          "picturePages": [
+            "now:https://www.usnews.com/news/world/articles/2026-12-25/finlands-president-says-object-shot-down-in-finland-was-a-russian-cruise-missile",
+            "now:https://www.wsls.com/news/world/2026/12/25/finnish-president-says-downed-object-was-likely-a-russian-cruise-missile/",
+            "now:https://www.clickondetroit.com/news/world/2026/12/25/finnish-president-says-downed-object-was-likely-a-russian-cruise-missile/",
+            "now:https://yle.fi/a/74-20263911/64-3-316473",
+            "now:https://www.verkkouutiset.fi/a/suomessa-alas-ammuttu-kohde-saattoi-olla-ohjus/",
+            "now:https://www.maaseuduntulevaisuus.fi/uutiset/ca842530-e066-4658-ab86-2a96e57b276e"
+          ],
+          "coverLine": "What Finland shot down",
+          "hook": "Finland had not opened fire like this since World War Two.",
+          "send": "someone who follows world news",
+          "told": [
+            "On Wednesday something crossed the border from Russia, and a Finnish fighter jet shot it down over a snowy forest.",
+            "Now the president, Alexander Stubb, says it was most likely a Russian cruise missile, and was probably carrying explosives.",
+            "He says it was launched from an aircraft, and there is no reason to believe that Finland was the target.",
+            "But Finland is in NATO, and last month several Russian missiles came down in Poland, another NATO country.",
+            "So a war fought in Ukraine is now falling on forests and fields outside it."
+          ],
+          "toldAt": "2026-12-25T11:38:03.412Z",
+          "whole": {
+            "news": "Now the president, Alexander Stubb, says it was most likely a Russian cruise missile, and was probably carrying explosives.",
+            "matters": "So a war fought in Ukraine is now falling on forests and fields outside it."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "Russia",
+              "kind": "map",
+              "map": "world",
+              "marks": [
+                {
+                  "id": "fi",
+                  "label": "Finland",
+                  "ll": [
+                    63.7,
+                    25.9
+                  ]
+                }
+              ]
+            },
+            {
+              "say": 2,
+              "word": "cruise",
+              "kind": "list",
+              "title": "What he says it was",
+              "items": [
+                {
+                  "label": "A Russian missile, most likely",
+                  "icon": "rocket"
+                },
+                {
+                  "label": "Probably carrying explosives",
+                  "icon": "bomb"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 3,
+              "word": "no",
+              "kind": "number",
+              "big": "Not the target",
+              "small": "or so the president believes",
+              "icon": "crosshair",
+              "stay": true
+            },
+            {
+              "say": 4,
+              "word": "Poland",
+              "kind": "number",
+              "big": "Poland too",
+              "small": "missiles came down last month",
+              "icon": "flag",
+              "stay": true
+            }
+          ]
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "Finland says object it shot down was a Russian cruise missile",
+          "story": "Finland’s president says the object it shot down was likely a Russian missile",
           "files": [
             "data/editions/2026-12-25-breaking-1132/world/1/slide-1.jpg",
             "data/editions/2026-12-25-breaking-1132/world/1/slide-2.jpg",
@@ -442,7 +553,7 @@
           ],
           "cover": "data/editions/2026-12-25-breaking-1132/world/1/slide-1.jpg",
           "small": "data/editions/2026-12-25-breaking-1132/world/1/small.jpg",
-          "drawn": "2026-12-25T11:33:18.894Z",
+          "drawn": "2026-12-25T11:37:36.834Z",
           "alts": "data/editions/2026-12-25-breaking-1132/world/1/alt.json",
           "caption": "data/editions/2026-12-25-breaking-1132/caption-world-1.txt",
           "commentOn": "",
@@ -453,8 +564,10 @@
     }
   ],
   "warnings": [
-    "\"Finland says object it shot down was a Russi…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Ukraine war to spillover? Russian cruise missile shot down in Finland”.",
+    "\"Finland’s president says the object it shot …\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Ukraine war to spillover? Russian cruise missile shot down in Finland”.",
     "no photo — every candidate failed to download (only 7 KB — furniture, not a photograph)",
     "Feeds that failed: france24: HTTP 403; india-today: HTTP 403; newslaundry: answered, with no stories in it"
-  ]
+  ],
+  "revisedAt": "2026-12-25T11:38:03.412Z",
+  "checkedAt": "2026-12-25T11:32:59.834Z"
 }
