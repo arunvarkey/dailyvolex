@@ -3619,7 +3619,11 @@
             }
           ],
           "where": "New York · Thursday",
-          "revised": 3
+          "revised": 3,
+          "moving": {
+            "at": "2026-12-25T03:58:04.322Z",
+            "made": "world-7-moving"
+          }
         },
         {
           "headline": "Tripoli's main airport opens again, 12 years after fighting closed it",
@@ -4796,6 +4800,195 @@
             ]
           },
           "alone": "2026-12-25T03:49:15.546Z"
+        },
+        {
+          "kind": "video",
+          "id": "world-7-moving",
+          "of": "world-7",
+          "story": "New York's wettest Christmas Eve on record grounds hundreds of flights",
+          "files": [
+            "data/editions/2026-12-25/world/7/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25/world/7/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25/world/7/moving-cover.jpg",
+          "small": "data/editions/2026-12-25/world/7/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25/caption-world-7-moving.txt",
+          "alts": "",
+          "coverKey": "1|Rain, not snow, for Christmas",
+          "drawn": "2026-12-25T03:58:04.322Z",
+          "seconds": 40,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T03:58:04.322Z",
+            "script": "The rain broke the old record by more than an inch, in a storm that left more than 250,000 homes without power across the country.",
+            "headline": "New York's wettest Christmas Eve on record grounds hundreds of flights",
+            "figures": [
+              "250,000"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[\"46d5d470-ffdd\",[{\"match\":\"images/363075\",\"say\":1,\"word\":\"New\"},{\"match\":\"chrisrtmas-eve-weather\",\"say\":1,\"word\":\"wettest\"},{\"match\":\"afp_6b2d6cfa99fa\",\"say\":2,\"word\":\"2003\"},{\"match\":\"1798164455-2251\",\"say\":4,\"word\":\"Hundreds\"}],null,[{\"match\":\"46d5d470-ffdd\",\"at\":0.6,\"top\":0.4},{\"match\":\"images/363075\",\"at\":0.45},{\"match\":\"afp_6b2d6cfa99fa\",\"at\":0.45},{\"match\":\"1798164455-2251\",\"at\":0.52},{\"match\":\"chrisrtmas-eve-weather\",\"at\":0.55}],{\"where\":\"New York · Thursday\"},{\"only\":[\"46d5d470-ffdd\",\"images/363075\",\"afp_6b2d6cfa99fa\",\"1798164455-2251\",\"chrisrtmas-eve-weather\"]}]",
+            "send": "someone flying home this week",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.5,
+              "wpm": 194,
+              "sharp": 1024,
+              "asks": 2,
+              "mine": 0.4,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 1,
+              "blank": 0,
+              "stir": 8.24,
+              "quiet": false
+            },
+            "hook": "What if you flew home for Christmas through this?",
+            "heard": 0.9920634920634921,
+            "look": "frame",
+            "mood": "alarm",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                2.8,
+                1
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                8.4,
+                5
+              ],
+              [
+                11.9,
+                2
+              ],
+              [
+                15.4,
+                6
+              ],
+              [
+                18.4,
+                6
+              ],
+              [
+                20.8,
+                6
+              ],
+              [
+                23.5,
+                3
+              ],
+              [
+                26,
+                0
+              ],
+              [
+                28.5,
+                0
+              ],
+              [
+                30.8,
+                7
+              ],
+              [
+                34,
+                0
+              ]
+            ],
+            "narration": "What if you flew home for Christmas through this? This is New York on Thursday, on the wettest Christmas Eve the city has ever measured. Two and a half inches of rain fell on Central Park, and the old record, from 2003, was not even an inch and a half. The same storm killed people in Texas and Minnesota, and more than 250,000 homes across the United States lost their power. Hundreds of flights were called off, most of them in New York and Boston, while at LaGuardia nothing could leave for a time. So for a lot of families this was a Christmas spent waiting, for the lights, for a flight, or for somebody to come home.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "inches",
+                "kind": "list",
+                "title": "Christmas Eve in Central Park",
+                "items": [
+                  {
+                    "label": "2003, the old record: 1.42 inches"
+                  },
+                  {
+                    "label": "2026: about 2.5 inches"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "same",
+                "kind": "list",
+                "title": "The same storm",
+                "items": [
+                  {
+                    "label": "Lives lost in Texas and Minnesota"
+                  },
+                  {
+                    "label": "Over 250,000 homes without power"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "families",
+                "kind": "number",
+                "big": "Still waiting",
+                "small": "for somebody to come home",
+                "icon": "clock"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/8c5f/live/46d5d470-ffdd-11f1-8be5-5f5c379dfdb9.jpg",
+                "pageUrl": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o",
+                "look": "3ca38b2ffe891b9d",
+                "middle": "3ee0056de52c3c36"
+              },
+              {
+                "url": "https://api-prod.gothamist.com/images/363075/fill-1200x650|format-webp|webpquality-85/",
+                "pageUrl": "https://gothamist.com/news/wettest-christmas-eve-ever-nyc-shatters-rainfall-record",
+                "look": "8bdbcaa9c5c5a121",
+                "middle": "2d3c2c64269696d0"
+              },
+              {
+                "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2d6cfa99fa-1798139130.jpg?resize=1920%2C1440",
+                "pageUrl": "https://www.aljazeera.com/news/2026/12/24/raging-storm-leaves-more-than-250000-us-homes-powerless-before-christmas",
+                "look": "17373227a7273727",
+                "middle": "3737732327673723"
+              },
+              {
+                "url": "https://bsmedia.business-standard.com/_media/bs/img/article/2026-12/25/thumb/fitandfill/1200X628/1798164455-2251.JPG",
+                "pageUrl": "https://business-standard.com/amp/world-news/christmas-eve-travel-in-us-hit-by-storms-flight-delays-and-floods-126122500037_1.html",
+                "look": "1c3dab87dfdbd333",
+                "middle": "1b5bc91635393d29"
+              },
+              {
+                "url": "https://s.w-x.co/wxnext/img/chrisrtmas-eve-weather-122426.jpg",
+                "pageUrl": "https://weather.com/2026/12/24/storms/winter/liveblogs/winter-storm-updates-flooding-arabella",
+                "look": "9b9d73a39b8f9f9e",
+                "middle": "142ef0481c0f0f5e"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -6954,7 +7147,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "1 of 11 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-25T03:57:01.399Z",
+  "revisedAt": "2026-12-25T03:58:04.322Z",
   "toppedAt": "2026-12-25T03:04:25.449Z",
   "checkedAt": "2026-12-25T03:04:25.449Z"
 }
