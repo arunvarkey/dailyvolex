@@ -3824,6 +3824,12 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      with" is ten words on the page and twenty aloud, and held one drawing on the screen for seven seconds.
      `whyNotOpening` counts the words of `forSpeech`: 15 at most, which every opening before it kept to.
 
+178. **A namesake is never shown** (2026-12-25). A film story named the actor Imran Khan, and its Reel showed the
+     former prime minister of Pakistan: Wikipedia's plain title belongs to the best known of that name. Now a film
+     story's people have to be of film or music by Wikipedia's own line for them, and a sports story's of sport; in
+     any other, a name that several people are known by (its "(disambiguation)" page is asked for too) is shown only
+     where the story calls them what Wikipedia calls them (`filePictures`). Seen on the frame sheet, before it went out.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

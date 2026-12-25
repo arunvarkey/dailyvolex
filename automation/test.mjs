@@ -11205,6 +11205,16 @@ ok('and the word above the headline follows the desk',
       for (let i = 0; i < n; i++) { if (i % 160 > 70 && i % 160 < 84 && i > 7000 && i < 12000) mark[i] = 255; sky[i] = i % 160 > 40 && i % 160 < 90 && i > 6000 && i < 11000 ? 90 : 205 + Math.round(i / n * 24); }
       return /plain ground/.test(MO.nothingToSee(mark, { width: 1200, height: 630 }) || '') && MO.nothingToSee(sky, { width: 1200, height: 630 }) === null
         && AI.isFurniture('https://static.internazionale.it/assets/img/home-summary-img-substitute.png') && !AI.isFurniture('https://a.com/2026/12/jet.jpg'); })());
+    ok('a namesake is never shown: the film star is not the prime minister, and one known by a shared name is shown only when the story calls them what they are', (() => {
+      const who = (title, description) => ({ title, description, pageimage: `${title}.jpg`, thumbnail: { source: `https://upload.wikimedia.org/a/${title.length}.jpg`, width: 1200, height: 1600 } });
+      const ask = [{ title: 'Imran Khan', name: 'Imran Khan' }], page = { query: { pages: [who('Imran Khan', 'Prime Minister of Pakistan from 2018 to 2022'), { title: 'Imran Khan (disambiguation)', pageprops: { disambiguation: '' } }] } };
+      const n = (opts, back = page) => FP.filePictures(ask, back, opts).length;
+      return n({ desk: 'entertainment', text: 'Imran Khan and Genelia share a scene.' }) === 0 && n({ desk: 'india', text: 'The actor Imran Khan was told to leave.' }) === 0
+        && n({ desk: 'world', text: 'Imran Khan, the former prime minister of Pakistan, is in jail.' }) === 1
+        && n({ desk: 'india', text: 'Imran Khan spoke.' }, { query: { pages: [who('Imran Khan', 'Prime Minister of Pakistan'), { title: 'Imran Khan (disambiguation)', missing: true }] } }) === 1
+        && n({ desk: 'entertainment', text: 'x' }, { query: { pages: [who('Imran Khan', 'Indian actor (born 1983)')] } }) === 1
+        && FP.withNamesakes(['Imran Khan', 'Kyiv', 'Imran Khan (actor)']).join('|') === 'Imran Khan|Kyiv|Imran Khan (actor)|Imran Khan (disambiguation)'
+        && /withNamesakes\(asked/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')); })());
     ok('a portrait asked for by name has room beyond the three', (() => {
       const four = ['A One', 'B Two', 'C Three', 'D Four'].map(t => ({ title: t, name: t }));
       const back = { query: { pages: four.map((x, i) => ({ title: x.title, description: 'Chess player', pageimage: `${i}.jpg`, thumbnail: { source: `https://upload.wikimedia.org/a/${i}.jpg`, width: 1200, height: 1600 } })) } };

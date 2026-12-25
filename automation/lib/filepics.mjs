@@ -64,6 +64,18 @@ export function titlesFor(sentences, { desk = '' } = {}) {
   return out;
 }
 
+/* Whether others are known by the same name is asked with it. The film star Imran Khan was named and the prime minister of Pakistan shown (2026-12-25):
+   an article's exact title belongs to the best known of that name, not to the one the story is about. */
+const NAMESAKES = ' (disambiguation)';
+export const withNamesakes = titles => [...titles, ...titles.filter(t => /\s/.test(t) && !/\(/.test(t)).map(t => t + NAMESAKES)];
+/* What the people of a film story and a sports story do for a living, by Wikipedia's own line for them: anybody else of that name is somebody else. */
+const TRADE = {
+  entertainment: /\b(?:act(?:or|ress|ing)|sing(?:er|ing)|music(?:ian)?|compos|songwriter|rapper|danc|choreograph|comedian|film|television|director|producer|screenwriter|writer|author|novelist|model|presenter|host|artist|celebrity|influencer|youtuber|personality|band|voice)/i,
+  sports: /\b(?:cricket|football|soccer|play(?:er|s)|athlet|runner|sprinter|swimmer|wrestl|box(?:er|ing)|shooter|archer|coach|umpire|referee|captain|golf|tennis|badminton|hockey|chess|racing|driver|cyclist|gymnast|weightlift|fighter|martial|sport|kabaddi|javelin|jump|skat|ski|skier|rower|sailor|youtuber)/i,
+};
+const said = (text, description) => String(description || '').toLowerCase().replace(/\([^)]*\)/g, ' ').split(/[^a-z]+/).filter(w => w.length > 4 && !/^(?:indian|american|british|pakistani|australian|english|canadian|chinese|japanese|french|german|russian|former|since|south|north)$/.test(w))
+  .some(w => new RegExp(`\\b${w.slice(0, 6)}`, 'i').test(text));
+
 /* The address to ask Wikipedia for the lead pictures of these titles. */
 export function wikiQuery(titles) {
   const q = new URLSearchParams({
@@ -94,7 +106,7 @@ const WHERE = /\b(?:city|town|village|country|district|river|island|region|capit
    photograph, and that photograph is big enough to fill the frame. Returns [{title, name, url, file, width}]. */
 const ACCUSES = /\b(?:criminal|terrorist|gangster|mobster|crime|drug|fugitive|convict(?:ed)?|murder(?:er)?|killer|rapist|offender|fraudster|smuggler|militant|extremist|warlord|dictator)/i;
 export const LEAST_FILE = 400;     // a portrait is shown framed, not stretched (motion-frame.html), so smaller will do
-export function filePictures(asked, answer, { least = LEAST_FILE, most = MOST_FILE, why = null, gallery = null } = {}) {
+export function filePictures(asked, answer, { least = LEAST_FILE, most = MOST_FILE, why = null, gallery = null, desk = '', text = null } = {}) {
   const pages = answer?.query?.pages || [];
   const redirect = new Map((answer?.query?.redirects || []).map(r => [r.from, r.to]));
   const normal = new Map((answer?.query?.normalized || []).map(r => [r.from, r.to]));
@@ -122,6 +134,12 @@ export function filePictures(asked, answer, { least = LEAST_FILE, most = MOST_FI
        leads with its skyline, and a skyline under a story is a stock
        picture. Not a company: its picture is its product or its sign. */
     if (!a.body && !isPlace && (!WHO.test(p.description || '') || WHERE.test(p.description || ''))) { no(`not a person or a body (${p.description || 'no description'})`); continue; }
+    // Of a story's own trade, and, where others are known by that name, called in the story what Wikipedia calls them.
+    if (!a.body && !isPlace && TRADE[desk] && !TRADE[desk].test(p.description || '')) { no(`somebody else of that name, most likely (${p.description})`); continue; }
+    if (!a.body && !isPlace && !TRADE[desk] && text != null) {
+      const n0 = a.title + NAMESAKES, n = redirect.get(normal.get(n0) || n0) || normal.get(n0) || n0, others = n !== t && pages.find(x => x.title === n && !x.missing && !x.invalid);
+      if (others && !said(text, p.description)) { no(`others are known by that name, and the story does not call them “${p.description}”`); continue; }
+    }
     if (out.some(o => o.url === thumb.source)) continue;
     /* Who they are, for the strap under them: Wikipedia's own line for a
        person ("Prime Minister of Japan since 2025") or a place ("Capital of

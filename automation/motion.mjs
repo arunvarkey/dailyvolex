@@ -52,7 +52,7 @@ import { candidates, stale, bareOf, openingOf, namesThem, spec as specOf, moving
 import { moodOf } from './lib/mood.mjs';
 import { whoLeads } from './lib/tags.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
-import { MOST_FILE, titlesFor, wikiQuery, filePictures, galleryQuery, galleryPick } from './lib/filepics.mjs';
+import { MOST_FILE, titlesFor, wikiQuery, filePictures, withNamesakes, galleryQuery, galleryPick } from './lib/filepics.mjs';
 import { BOT_AGENT } from './lib/agent.mjs';
 import { score, wav } from './lib/score.mjs';
 import { imagesFromArticle, isFurniture, biggerVariants } from './lib/articleimage.mjs';
@@ -575,12 +575,12 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   if (!asked.length) return kept;
   let answer = null;
   try {
-    const r = await fetch(wikiQuery(asked.slice(0, 20).map(a => a.title)), { headers: { 'user-agent': BOT_AGENT }, signal: AbortSignal.timeout(20000) });
+    const r = await fetch(wikiQuery(withNamesakes(asked.slice(0, 20).map(a => a.title))), { headers: { 'user-agent': BOT_AGENT }, signal: AbortSignal.timeout(20000) });
     if (r.ok) answer = await r.json(); else say(`  file pictures: Wikipedia answered ${r.status}`);
   } catch (e) { say(`  file pictures: Wikipedia did not answer (${e.message})`); }
   const why = [], gallery = [];
   // Somebody asked for by name is over and above the three: a city and two champions had left no room for Carlsen (2026-12-23).
-  const files = filePictures(asked, answer, { why, gallery, most: MOST_FILE + (story.filesAlso || []).length });
+  const files = filePictures(asked, answer, { why, gallery, most: MOST_FILE + (story.filesAlso || []).length, desk, text: [story.headline, story.display, ...(story.details || []), ...(story.more || []).flat(), ...told].filter(Boolean).join(' ') });
   why.forEach(w => say(`  file picture, none for ${w}`));
   for (const g of gallery) {
     try {
