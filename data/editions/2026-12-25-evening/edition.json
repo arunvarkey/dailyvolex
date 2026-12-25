@@ -10657,7 +10657,7 @@
           "stat": null,
           "backdrop": "editorial",
           "moving": {
-            "at": "2026-12-25T13:00:26.490Z",
+            "at": "2026-12-25T13:23:32.502Z",
             "made": "business-2-moving"
           }
         }
@@ -10976,11 +10976,11 @@
           "caption": "data/editions/2026-12-25-evening/caption-business-2-moving.txt",
           "alts": "",
           "coverKey": "1|No text under Rs 500",
-          "drawn": "2026-12-25T13:00:26.490Z",
+          "drawn": "2026-12-25T13:23:32.502Z",
           "seconds": 38,
           "checked": null,
           "motion": {
-            "made": "2026-12-25T13:00:26.490Z",
+            "made": "2026-12-25T13:23:32.502Z",
             "script": "The text that tells you a small UPI payment has gone is about to stop at HDFC, ICICI and Axis.",
             "headline": "Three big banks will stop texts for payments up to Rs 500 from January",
             "figures": [
@@ -11011,7 +11011,7 @@
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 6.2,
+              "stir": 6.36,
               "quiet": false
             },
             "hook": "The message that says your money has gone may stop.",
@@ -11122,8 +11122,8 @@
                 "say": 4,
                 "word": "small",
                 "kind": "number",
-                "big": "No text",
-                "small": "if a payment was not yours",
+                "big": "Maybe no text",
+                "small": "for a small payment not yours",
                 "icon": "ban",
                 "stay": true
               },
@@ -11151,21 +11151,21 @@
                 "indian-rupee",
                 "landmark"
               ],
-              "tone": "teal"
+              "tone": "plum"
             },
             "pictures": [
               {
                 "url": "drawn:smartphone+indian-rupee+landmark",
                 "pageUrl": null,
-                "look": "4d0f2b2b2b9e4dd4",
-                "middle": "4d172b2b2b964dd4"
+                "look": "4c1f2b2b2b1ecfb5",
+                "middle": "4d172b2b2b164eb5"
               }
             ],
             "ear": {
               "heard": 0.991,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -11178,6 +11178,6 @@
     "3 of 24 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-25T13:20:14.667Z",
-  "revisedAt": "2026-12-25T13:17:54.669Z",
+  "revisedAt": "2026-12-25T13:23:32.502Z",
   "checkedAt": "2026-12-25T13:20:14.667Z"
 }
