@@ -3893,6 +3893,11 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      Their Constituencies" was a breaking story on 25 December, three hours after one party's attack on another. What a list sets
      off — somebody quits, somebody on it is charged — is news as before. It takes that one headline out of all offered so far.
 
+189. **A picture that says poster is one** (2026-12-25). Shah Rukh Khan's *King* came back with two film posters and two joined pictures
+     among six, one of them called `SRK-King-poster.jpg`, and King Charles's Christmas message with a photograph that a site prints its own
+     name along the foot of. `MARKED` (motion.mjs) now passes over a file whose own name ends in *poster*, and that site; of every
+     picture met so far it takes only those. The drawn-together ones are still for whoever looks: nothing in an address tells them.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
