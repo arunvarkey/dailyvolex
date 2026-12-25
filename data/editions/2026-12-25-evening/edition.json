@@ -3036,6 +3036,22 @@
             },
             {
               "say": 2,
+              "word": "Assam",
+              "kind": "map",
+              "map": "india",
+              "marks": [
+                {
+                  "id": "as",
+                  "label": "Assam, where many came from",
+                  "ll": [
+                    26.2,
+                    92.9
+                  ]
+                }
+              ]
+            },
+            {
+              "say": 2,
               "word": "three",
               "kind": "number",
               "big": "At least 3 dead",
@@ -3045,11 +3061,20 @@
             },
             {
               "say": 3,
+              "word": "tunnels",
+              "kind": "number",
+              "big": "Rat-hole mining",
+              "small": "down narrow tunnels, for coal",
+              "icon": "hammer"
+            },
+            {
+              "say": 3,
               "word": "banned",
               "kind": "number",
               "big": "Since 2014",
-              "small": "rat-hole mining has been banned",
-              "icon": "ban"
+              "small": "it has been banned in Meghalaya",
+              "icon": "ban",
+              "stay": true
             },
             {
               "say": 4,
@@ -3057,13 +3082,32 @@
               "kind": "number",
               "big": "30 or more",
               "small": "killed in these hills in February",
-              "icon": "calendar"
+              "icon": "calendar",
+              "stay": true
+            },
+            {
+              "say": 5,
+              "word": "searching",
+              "kind": "number",
+              "big": "Saturday morning",
+              "small": "when the search is to begin",
+              "icon": "search",
+              "stay": true
             }
           ],
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "movingTried": "2026-12-25T14:47:29.165Z"
+          "plate": {
+            "icons": [
+              "mountain",
+              "hammer",
+              "siren"
+            ],
+            "tone": "indigo",
+            "map": "india",
+            "id": "ml"
+          }
         },
         {
           "headline": "Karnataka's anganwadi workers stay out in the cold, asking for better pay",
