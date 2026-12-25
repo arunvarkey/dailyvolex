@@ -5834,7 +5834,21 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "where": "Delhi · Thursday"
+          "where": "Delhi · Thursday",
+          "moving": {
+            "at": "2026-12-25T00:40:24.843Z",
+            "made": "india-30-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWU4Zjk2OTkwLWZmNjctMTFmMS05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
+              "page": "https://www.tribuneindia.com/news/delhi/dense-fog-in-delhi-disrupts-several-flights-and-trains-visibility-drops-sharply/"
+            },
+            {
+              "url": "https://cms.patrika.com/wp-content/uploads/2026/12/trains-delayed-in-Delhi.webp",
+              "page": "https://www.patrika.com/national-news/delhi-ncr-dense-fog-flights-cancelled-trains-delayed-21292573"
+            }
+          ]
         }
       ],
       "posts": [
@@ -8138,6 +8152,174 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-30-moving",
+          "of": "india-30",
+          "story": "Fog holds up 67 trains into Delhi, some of them by nearly 11 hours",
+          "files": [
+            "data/editions/2026-12-24-evening/india/30/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-24-evening/india/30/moving-cover.jpg",
+          "poster": "data/editions/2026-12-24-evening/india/30/moving-cover.jpg",
+          "small": "data/editions/2026-12-24-evening/india/30/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-24-evening/caption-india-30-moving.txt",
+          "alts": "",
+          "coverKey": "1|When the train is 11 hours late",
+          "drawn": "2026-12-25T00:40:24.843Z",
+          "seconds": 34,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T00:40:24.843Z",
+            "script": "If your train is more than three hours late and you do not travel, the railway owes you the whole fare, if you ask before it leaves.",
+            "headline": "Fog holds up 67 trains into Delhi, some of them by nearly 11 hours",
+            "figures": [
+              "67",
+              "11"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 17,
+            "asked": "[null,null,null,{\"where\":\"Delhi · Thursday\"}]",
+            "better": [
+              "It moves from the very first moment, where the first second stood almost still",
+              "The opening line has two shots, the second one closer",
+              "Each word of the opening line lands as it is said",
+              "The end runs back into the beginning, so that it plays round again",
+              "Every last page asks people to send it on, which is what brings new people"
+            ],
+            "measured": {
+              "shot": 3.24,
+              "wpm": 203,
+              "sharp": 800,
+              "asks": 2,
+              "mine": 0.36,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 0.91,
+              "quiet": false
+            },
+            "hook": "What if your train is 11 hours late?",
+            "heard": 0.9455065359477125,
+            "look": "top",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                2.7,
+                1
+              ],
+              [
+                4.7,
+                1
+              ],
+              [
+                6.5,
+                2
+              ],
+              [
+                9.5,
+                0
+              ],
+              [
+                12.5,
+                1
+              ],
+              [
+                14.5,
+                1
+              ],
+              [
+                16.3,
+                3
+              ],
+              [
+                19.3,
+                0
+              ],
+              [
+                21.1,
+                4
+              ],
+              [
+                24.4,
+                4
+              ],
+              [
+                26.6,
+                1
+              ],
+              [
+                29.2,
+                0
+              ]
+            ],
+            "narration": "What if your train is 11 hours late? Some were nearly that late on Thursday, when fog hid Delhi and held up 67 trains on their way in. Rajdhani, Duronto and Vande Bharat trains were caught in it too, and dozens of flights were cancelled. Here is what helps: once yours is more than three hours late, you can decide not to go and have the whole fare back. But you have to ask before it leaves your station, on the IRCTC site, in a form called TDR. More dense fog is forecast for Christmas Day, so look yours up before you leave home.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "67",
+                "kind": "number",
+                "big": "67 trains",
+                "small": "late into Delhi on Thursday",
+                "icon": "train-front"
+              },
+              {
+                "say": 3,
+                "word": "three",
+                "kind": "number",
+                "big": "3 hours",
+                "small": "late, and it can all come back",
+                "icon": "indian-rupee"
+              },
+              {
+                "say": 4,
+                "word": "ask",
+                "kind": "list",
+                "title": "How to ask for it",
+                "items": [
+                  {
+                    "label": "Before the train leaves"
+                  },
+                  {
+                    "label": "On the IRCTC site"
+                  },
+                  {
+                    "label": "The form is called TDR"
+                  }
+                ],
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWU4Zjk2OTkwLWZmNjctMTFmMS05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
+                "pageUrl": "https://www.tribuneindia.com/news/delhi/dense-fog-in-delhi-disrupts-several-flights-and-trains-visibility-drops-sharply/",
+                "look": "0f0f0f1f1f8f0317",
+                "middle": "0707173f1f150227"
+              },
+              {
+                "url": "https://cms.patrika.com/wp-content/uploads/2026/12/trains-delayed-in-Delhi.webp",
+                "pageUrl": "https://www.patrika.com/national-news/delhi-ncr-dense-fog-flights-cancelled-trains-delayed-21292573",
+                "look": "01010c0c0d1c3c38",
+                "middle": "0801070e0c9eded8"
+              }
+            ],
+            "ear": {
+              "heard": 0.99,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -21045,6 +21227,6 @@
     "15 of 47 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-25T00:32:51.569Z",
-  "revisedAt": "2026-12-25T00:40:13.796Z",
+  "revisedAt": "2026-12-25T00:40:24.843Z",
   "checkedAt": "2026-12-25T00:32:51.569Z"
 }
