@@ -11657,7 +11657,33 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-25T01:58:42.930Z",
+            "made": "world-14-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://www.railadvent.co.uk/wp-content/uploads/2026/12/Christmas-Eve-meal-being-served-at-Birmingham-New-Street-2024.jpeg",
+              "page": "https://www.railadvent.co.uk/2026/12/birmingham-new-street-spreads-christmas-cheer-to-those-most-in-need.html"
+            },
+            {
+              "url": "https://www.railadvent.co.uk/wp-content/uploads/2026/12/Guests-enjoying-the-Christmas-Eve-meal-at-Birmingham-New-Street-2024.jpeg",
+              "page": "https://www.railadvent.co.uk/2026/12/birmingham-new-street-spreads-christmas-cheer-to-those-most-in-need.html"
+            },
+            {
+              "url": "https://www.railadvent.co.uk/wp-content/uploads/2026/12/Christmas-Eve-meal-at-Birmingham-New-Street-station_cropped.jpeg",
+              "page": "https://www.railadvent.co.uk/2026/12/birmingham-new-street-spreads-christmas-cheer-to-those-most-in-need.html"
+            },
+            {
+              "url": "https://wqnovwjiqwsmmfbpgeoh.supabase.co/storage/v1/object/public/673c0879-db28-43de-8123-dd776ef80c68/2026/12/24/1798135904576-5ce9667d9bc7.jpg",
+              "page": "https://www.theukpulse.co.uk/news/uk/sharon-osbournes-10k-gift-enables-christmas-meal-for-350-homeless-in-birmingham"
+            },
+            {
+              "url": "https://wqnovwjiqwsmmfbpgeoh.supabase.co/storage/v1/object/public/673c0879-db28-43de-8123-dd776ef80c68/2026/12/24/1798135905260-4deac6b53e76.jpg",
+              "page": "https://www.theukpulse.co.uk/news/uk/sharon-osbournes-10k-gift-enables-christmas-meal-for-350-homeless-in-birmingham"
+            }
+          ]
         }
       ],
       "posts": [
@@ -14336,6 +14362,204 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-14-moving",
+          "of": "world-14",
+          "story": "Sikh charity serves Christmas dinner to 300 people in a Birmingham station",
+          "files": [
+            "data/editions/2026-12-24-evening/world/14/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-24-evening/world/14/moving-cover.jpg",
+          "poster": "data/editions/2026-12-24-evening/world/14/moving-cover.jpg",
+          "small": "data/editions/2026-12-24-evening/world/14/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-24-evening/caption-world-14-moving.txt",
+          "alts": "",
+          "coverKey": "1|Langar, for Christmas dinner",
+          "drawn": "2026-12-25T01:58:42.930Z",
+          "seconds": 40,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T01:58:42.930Z",
+            "script": "Langar asks nobody who they are, and on Christmas Eve that meant a railway station, and a dinner for anyone with nowhere to go.",
+            "headline": "Sikh charity serves Christmas dinner to 300 people in a Birmingham station",
+            "figures": [
+              "300"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[null,null,null]",
+            "send": "someone who has eaten in a langar",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.45,
+              "wpm": 193,
+              "sharp": 976,
+              "asks": 2,
+              "mine": 0.32,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 11.69,
+              "quiet": false
+            },
+            "hook": "Who cooks Christmas dinner for 300 strangers in a train station?",
+            "heard": 0.9625850340136054,
+            "look": "paper",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.8,
+                1
+              ],
+              [
+                7.1,
+                5
+              ],
+              [
+                9.8,
+                6
+              ],
+              [
+                12.9,
+                2
+              ],
+              [
+                15.2,
+                2
+              ],
+              [
+                17,
+                7
+              ],
+              [
+                20.5,
+                3
+              ],
+              [
+                23.1,
+                4
+              ],
+              [
+                25.8,
+                0
+              ],
+              [
+                27.9,
+                8
+              ],
+              [
+                30.9,
+                1
+              ],
+              [
+                33.3,
+                2
+              ],
+              [
+                35.9,
+                3
+              ]
+            ],
+            "narration": "Who cooks Christmas dinner for 300 strangers in a train station? A Sikh charity does, in Birmingham, England, and on Thursday more than 300 guests sat down to it. No trains run there for five days, so the tables stood where passengers walk. Many have no home, or nobody to spend the day with, and they had presents, carols and a visit from Santa too. It is called Midland Langar Seva Society, and langar is the free meal a gurdwara gives to anyone who walks in. Sharon Osbourne gave 10,000 pounds, because her late husband, the rock star Ozzy Osbourne, was from the city. This is its ninth year, and on other nights it feeds people living on the streets.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "300",
+                "kind": "number",
+                "big": "300+",
+                "small": "people at one Christmas dinner",
+                "icon": "users"
+              },
+              {
+                "say": 2,
+                "word": "trains",
+                "kind": "number",
+                "big": "5 days",
+                "small": "with no trains at the station",
+                "icon": "train-front"
+              },
+              {
+                "say": 3,
+                "word": "presents",
+                "kind": "list",
+                "title": "All of it free",
+                "items": [
+                  {
+                    "label": "A three-course dinner"
+                  },
+                  {
+                    "label": "Presents and carols"
+                  },
+                  {
+                    "label": "A visit from Santa"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "10,000",
+                "kind": "number",
+                "big": "£10,000",
+                "small": "from Sharon Osbourne",
+                "icon": "hand-coins"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://www.railadvent.co.uk/wp-content/uploads/2026/12/Christmas-Eve-meal-being-served-at-Birmingham-New-Street-2024.jpeg",
+                "pageUrl": "https://www.railadvent.co.uk/2026/12/birmingham-new-street-spreads-christmas-cheer-to-those-most-in-need.html",
+                "look": "27270307c7971d39",
+                "middle": "23674501cb133b3c"
+              },
+              {
+                "url": "https://www.railadvent.co.uk/wp-content/uploads/2026/12/Guests-enjoying-the-Christmas-Eve-meal-at-Birmingham-New-Street-2024.jpeg",
+                "pageUrl": "https://www.railadvent.co.uk/2026/12/birmingham-new-street-spreads-christmas-cheer-to-those-most-in-need.html",
+                "look": "e7c0e47373a2a368",
+                "middle": "d683e7d5d3e525aa"
+              },
+              {
+                "url": "https://www.railadvent.co.uk/wp-content/uploads/2026/12/Christmas-Eve-meal-at-Birmingham-New-Street-station_cropped.jpeg",
+                "pageUrl": "https://www.railadvent.co.uk/2026/12/birmingham-new-street-spreads-christmas-cheer-to-those-most-in-need.html",
+                "look": "be6ccd4cc4c1a971",
+                "middle": "db46264c2b524ad1"
+              },
+              {
+                "url": "https://wqnovwjiqwsmmfbpgeoh.supabase.co/storage/v1/object/public/673c0879-db28-43de-8123-dd776ef80c68/2026/12/24/1798135904576-5ce9667d9bc7.jpg",
+                "pageUrl": "https://www.theukpulse.co.uk/news/uk/sharon-osbournes-10k-gift-enables-christmas-meal-for-350-homeless-in-birmingham",
+                "look": "66264ed79ba3ed65",
+                "middle": "866397135858cb83"
+              },
+              {
+                "url": "https://wqnovwjiqwsmmfbpgeoh.supabase.co/storage/v1/object/public/673c0879-db28-43de-8123-dd776ef80c68/2026/12/24/1798135905260-4deac6b53e76.jpg",
+                "pageUrl": "https://www.theukpulse.co.uk/news/uk/sharon-osbournes-10k-gift-enables-christmas-meal-for-350-homeless-in-birmingham",
+                "look": "32f12b356b696454",
+                "middle": "7169e972dcdcb3b3"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -22601,6 +22825,6 @@
     "15 of 48 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-25T01:41:03.571Z",
-  "revisedAt": "2026-12-25T01:53:47.307Z",
+  "revisedAt": "2026-12-25T01:58:42.930Z",
   "checkedAt": "2026-12-25T01:41:03.571Z"
 }
