@@ -74,18 +74,20 @@ export function owedForSeven(s, { now = Date.now(), least = 2 } = {}) {
 
 /* Every Reel, by what can be done with it: `ready` to post, `waiting` for its
    time, `posted`, and `checking` — made and not yet looked at. */
-export const READY_HOURS = 48;
-/* A clean app every morning ("please clear everything everyday and bring the new ones", the owner, 2026-12-25: ten of the
-   22 Reels waiting were the day before's). At half past nine in India, once last night's have had their turn at seven and
-   nine, what is left of yesterday leaves the app. What the owner has given a time stays until it has gone (`waiting`), and
-   so does one that is to go by itself at an hour still to come (`until`: story.goBy). Nothing is deleted; it is not offered. */
-export const CLEARED_AT = '04:00';
-/* …and a day's news begins with its morning list, about eight in India: what was told through the night was last night's,
-   made for seven and nine. A breaking story is of the day it broke. */
-export const DAY_FROM = '02:00';
-export function cleared(from, { until = '', breaking = false, now = Date.now() } = {}) {
-  const day = indiaDay(now), kept = ms(now) >= ms(`${day}T${CLEARED_AT}:00Z`) ? day : indiaDay(ms(now) - DAY);
-  return !(until && ms(until) + 10 * 60000 > ms(now)) && ms(from || 0) < ms(`${kept}T00:00:00Z`) + (breaking ? -IST : ms(`1970-01-01T${DAY_FROM}:00Z`));
+/* A Reel is in the app for a day from when it came in — passed, and with its buttons — and is then deleted, and a new one made
+   ("the reels should show the time its posted in our app and the newer ones should come in the front, if the reel is not
+   posted by me in 24 hrs just delete it and make the next one", the owner, 2026-12-25; that morning's clear-out at half past
+   nine gave way to it). One given a time stays until it has gone (`waiting`). The owner's own video has its two days. */
+export const OFFERED_HOURS = 24, OWN_HOURS = 48;
+export const cameIn = (p, e = {}) => p?.checked || (e.own ? e.builtAt : p?.clip?.made) || '';
+export const goesAt = (came, own = false) => ms(came || 0) + (own ? OWN_HOURS : OFFERED_HOURS) * 3600000;
+/* The Reels of a list whose day is over: not posted, not given a time. automation/motion.mjs deletes them. Pure. */
+export function expired(edition, { held = [], posted = [], now = Date.now() } = {}) {
+  if (!edition || edition.own) return [];
+  const has = (rows, id) => rows.some(id), taken = id => has(posted || [], r => r.edition === edition.id && r.post === id)
+    || has(held || [], e => e?.edition === edition.id && (e.posts || []).some(p => p.id === id && p.state !== 'withdrawn' && p.state !== 'moved'));
+  return (edition.sections || []).flatMap(s => (s.posts || []).filter(p => p.kind === 'video' && p.of && !p.digest && cameIn(p, edition) && ms(now) >= goesAt(cameIn(p, edition)) && !taken(p.id))
+    .map(p => ({ section: s.id, id: p.id, of: p.of, off: true, day: true })));
 }
 export function reelsOf({ editions = [], ledger = [], waiting = [], now = Date.now() }) {
   const out = new Set((ledger || []).filter(r => r.edition && r.post).map(r => r.edition + '|' + r.post));
@@ -97,21 +99,21 @@ export function reelsOf({ editions = [], ledger = [], waiting = [], now = Date.n
     const st = (s.stories || []).find(x => (x.display || x.headline) === p.story) || null, key = e.id + '|' + p.id;
     const item = { key, edition: e.id, id: p.id, of: p.of || '', group: e.kind === 'breaking' ? 'breaking' : s.id, section: s.id, breaking: e.kind === 'breaking', own: !!e.own,
       kind: p.explain ? 'five' : p.clip ? 'clip' : 'reel', head: (p.explain ? st?.fivew?.hook : st?.coverLine) || p.story || '', story: p.story || '',
-      kicker: st?.category || s.label || '', file: p.files[0], cover: p.small || p.cover || '', v: p.drawn || e.revisedAt || e.builtAt || '', seconds: p.seconds || null, alone: p.alone || '', by: st?.goBy || '',
+      kicker: st?.category || s.label || '', file: p.files[0], cover: p.small || p.cover || '', v: p.drawn || e.revisedAt || e.builtAt || '', seconds: p.seconds || null, alone: p.alone || '', by: st?.goBy || '', came: cameIn(p, e), goes: cameIn(p, e) ? new Date(goesAt(cameIn(p, e), !!e.own)).toISOString() : '',
       // A picture in it was passed over since: it is on its way to being made again.
       again: ((p.motion || p.explain || {}).pictures || []).some(x => (st?.photoPassed || []).some(u => u && (u === x.url || u === x.pageUrl))),
       made: p.motion?.made || p.explain?.made || p.clip?.made || p.drawn || e.builtAt || '' };
     known.set(key, item);
     if (out.has(key) || due.has(key) || !st && !e.own || st?.withdrawn) continue;
-    if (ms(now) - ms(e.builtAt || 0) > READY_HOURS * 3600000) continue;
-    // By the day its story came in: one added this morning to last night's list is this morning's. Not the owner's own video, which has two days.
-    if (!e.own && cleared(Math.max(ms(e.builtAt || 0), ms(st?.addedAt || 0) || 0), { until: st?.goBy, breaking: e.kind === 'breaking', now })) continue;
+    // Its day is over: twenty-four hours from when it came in. One still being looked at has its list's own hours (below).
+    if (item.came && ms(now) >= goesAt(item.came, !!e.own)) continue;
     if (p.motion && [st?.link, st?.original, st?.display, st?.headline].some(x => x && told.has(/^http/.test(x) ? x : clean(x).toLowerCase()))) continue;
     // One of yesterday's never passed is not "being checked": nobody will.
     if (p.checked || e.own || p.clip) ready.push(item); else if (ms(now) - ms(e.toppedAt || e.builtAt || 0) < 14 * 3600000) checking.push(item);
   }
   const rank = x => (x.breaking ? 0 : 1);
-  ready.sort((a, b) => rank(a) - rank(b) || ms(b.made || 0) - ms(a.made || 0));
+  // The newest in front, by when it came into the app; of two that came together, the breaking one.
+  ready.sort((a, b) => ms(b.came || b.made || 0) - ms(a.came || a.made || 0) || rank(a) - rank(b) || ms(b.made || 0) - ms(a.made || 0));
   return { ready, checking,
     waiting: waiting.filter(w => w.kind !== 'cards').map(w => ({ ...(known.get(w.key) || { head: w.label, story: w.label, cover: '', kind: w.kind }), ...{ key: w.key, edition: w.edition, id: w.id, due: w.due, runUrl: w.runUrl, late: w.late } })),
     posted: (ledger || []).filter(r => r.kind === 'video' && r.as !== 'story').sort((a, b) => ms(b.posted) - ms(a.posted))

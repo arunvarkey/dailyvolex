@@ -129,7 +129,8 @@ The rules below win over them, and nothing is ever made up.
   looked at and marked free to go (`--alone`); deaths, crimes, arrests, politics and anyone
   accused wait for their tap; a message before each one, which stops it when closed; one
   that fails turns it all off. The words that make a story wait are never loosened to let
-  one through.
+  one through. (2026-12-25: "Also i want you to start posting by yourself": drawn Reels go by themselves too
+  since then, and every Reel that may go alone is marked so when it is passed.)
 - Never ask for a key or token, and never put one in code, a commit or a log.
 - Nothing that costs money.
 - No newsroom's name on anything published, and nothing about how the channel
@@ -147,6 +148,11 @@ The rules below win over them, and nothing is ever made up.
   day. (Six a day at India's hours lasted a day and a half: it put Tuesday's news
   in Friday's.) So the reading comes first and fast: a story read and passed the
   hour it breaks is worth more than one made perfect by the evening.
+- **A Reel has 24 hours in the app** (2026-12-25: "The reels should show the time its posted in our app and the newer ones
+  should come in the front if the reel is not posted by me in 24 hrs just delete it and make the next one"; that morning:
+  "please clear everything everyday and bring the new ones"). Each shows when it came in, the newest is first, and one not
+  posted a day later is deleted (`lib/board.mjs`, `expired`; `motion.mjs --expired`). New ones are always being made: a
+  place left empty is filled with today's news, never with yesterday's.
 - **Post now, Schedule, Delete** on every post in the app (the same day). A delete
   carries its reason: `feedback.mjs --waiting` prints it. Answer each one with what
   was changed so it does not happen again — a rule and a test, not only that post —
@@ -179,7 +185,8 @@ The rules below win over them, and nothing is ever made up.
   other platforms"; ours was a quarter). The owner's own film is worth most.
 - **No honest photograph, but useful to people** (a rule about money, an exam, prices):
   the Reel is drawn from end to end by us (`scenes.mjs --plate`, 2026-12-24). Never for one
-  person's story. It waits for the owner's tap until they say that the kind may go by itself.
+  person's story. The kind may go by itself since 2026-12-25 ("Also i want you to start posting
+  by yourself"); what it says can still make it wait.
 - **The voice is the one with the most views on our own account** ("the voice should
   be the one with the highest view on instagram … our account", 2026-12-22): Chatterbox
   after the presenter, with feeling (`presenter-whole-feel`), which read the Gurugram

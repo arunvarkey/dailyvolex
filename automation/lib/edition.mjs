@@ -39,7 +39,8 @@ export const LATEST   = join('data', 'latest.json');
    and beside it — never instead of it — the breaking stories of the last
    few hours. */
 export const TODAY    = join('data', 'today.json');
-export const BREAKING_SHOWN_HOURS = 12;
+// (36: its Reel has a day of its own from when it came in, hours after the story — lib/board.mjs, OFFERED_HOURS.)
+export const BREAKING_SHOWN_HOURS = 36;
 /* A carousel is a post. A reel is the moving version of ONE story's post and
    goes out with it, never alone. A video is a post in its own right — the
    round-up's — approved, timed and recorded by itself. */
@@ -564,7 +565,7 @@ export function pointTo(today, edition, now = Date.now()) {
     out.breaking = [ptr, ...out.breaking.filter(b => b.id !== ptr.id)];
   // A correction is neither: it has its own issue and is not offered here.
   out.breaking = out.breaking
-    .filter(b => now - Date.parse(b.builtAt) < (b.own ? 48 : BREAKING_SHOWN_HOURS) * 3600000).slice(0, 5);
+    .filter(b => now - Date.parse(b.builtAt) < (b.own ? 48 : BREAKING_SHOWN_HOURS) * 3600000).slice(0, 10);
   return out;
 }
 

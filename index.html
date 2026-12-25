@@ -707,6 +707,10 @@ body.in-editor #installHint{display:none!important}
 .dv-auto h3 .is-on{color:#2E6B4F;font-weight:700}
 .dv-auto .dv-stopped{color:#A3341A}
 .rs-tap{margin:0;font-size:.8rem;color:var(--ui-muted)}
+.dv-came{margin:0;font-size:.78rem;line-height:1.35;color:var(--ui-muted)}
+.today-reelcard .dv-came{font-size:.76rem;color:var(--ui-muted)}
+.dv-came b{color:var(--ui-strong)}
+.dv-came b.is-late{color:#B3261E}
 .dv-asked button{border:0;background:transparent;color:var(--tp);font:inherit;font-weight:700;padding:.3rem 0;cursor:pointer;text-decoration:underline}
 .dv-sheet{position:fixed;inset:0;z-index:400;background:rgba(22,19,15,.5);display:flex;align-items:flex-end;justify-content:center}
 .dv-sheet-in{width:100%;max-width:520px;max-height:88vh;overflow:auto;box-sizing:border-box;background:var(--ui-card);color:var(--ui-text);border-radius:20px 20px 0 0;padding:1.2rem 1.1rem calc(1.2rem + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:.8rem}
@@ -1867,7 +1871,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-25-a'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-25-c'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6249,6 +6253,15 @@ const dvAskedAll = () => { try { const now = Date.now(); return Object.fromEntri
 const dvAskedSet = (key, x) => { try { const m = dvAskedAll(); if (x) m[key] = { ...x, t: Date.now() }; else delete m[key]; localStorage.setItem('dv-asked', JSON.stringify(m)); } catch (e) { /* private browsing: it is not remembered */ } };
 const DV_DOING = { delete: 'Deleting it.', schedule: 'Scheduling it.', now: 'Posting it.' };
 /* `now` is what the red button approves; null for no such button. `seven`: also offered at 7 pm India. `row`: in a list. */
+/* When a Reel came into the app, and how long it has left: a day, and it is deleted (lib/board.mjs, OFFERED_HOURS).
+   "the reels should show the time its posted in our app" (the owner, 2026-12-25). India's time first. */
+function dvCame(x, B, T, now = Date.now()) {
+  if (!x.came || !B || !T) return '';
+  const here = iso => new Date(Math.round(new Date(iso) / 60000) * 60000).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }).toLowerCase().replace(/\s+/g, ' ');
+  const left = (Date.parse(x.goes) - now) / 3600000, abroad = here(now) !== T.indiaClock(now), day = B.dayWords(x.came, now), fresh = now - Date.parse(x.came) < 2 * 3600000;
+  return `<p class="dv-came">${fresh ? '<b>New</b> · ' : ''}Came in ${day === 'Today' ? 'today' : day === 'Yesterday' ? 'yesterday' : day}, ${dvPlain(T.indiaClock(x.came))} India${abroad ? ` (${dvPlain(here(x.came))} ${dvZone})` : ''}<br>${
+    left < 1 ? '<b class="is-late">Deleted within the hour</b>' : `${left < 4 ? '<b class="is-late">' : ''}Deleted in ${Math.floor(left)} hour${Math.floor(left) === 1 ? '' : 's'} if not posted${left < 4 ? '</b>' : ''}`}</p>`;
+}
 function dvActs({ edition, id, head = '', now = id + ' now', say = 'Post now', mark = '', seven = false, row = false, schedule = true }) {
   const key = edition + '|' + id, was = dvAskedAll()[key], data = `data-key="${dvEsc(key)}" data-edition="${dvEsc(edition)}" data-id="${dvEsc(id)}" data-head="${dvEsc(head)}"`;
   if (was) return `<div class="dv-acts" ${data}><p class="today-sent dv-asked"><b>${DV_DOING[was.what] || 'Sent.'}</b> Press the green <b>Create</b> on GitHub.
@@ -6459,9 +6472,9 @@ async function loadToday({ quiet = false, saved = false } = {}) {
       if (t.ok) {
         const today = await t.json();
         latest = today.regular || null;
-        // The owner's own video stays two days; a breaking story six hours, and its Reel, made after it, a day.
+        // The owner's own video stays two days; a breaking story six hours, and its Reel a day from when it came in (lib/board.mjs).
         breakingNow = (today.breaking || []).filter(b => b && b.dir
-          && Date.now() - Date.parse(b.builtAt) < (b.own ? 48 : 24) * 3600000);
+          && Date.now() - Date.parse(b.builtAt) < (b.own ? 48 : 36) * 3600000);
         for (const b of breakingNow) get(b.dir + '/edition.json');
       }
     } catch (e) { /* the old pointer, then */ }
@@ -7282,6 +7295,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
     return `<div class="today-reelcard" data-reel="${esc(x.key)}">
           <video src="${esc(x.file)}${v}" controls playsinline preload="none" poster="${esc(x.cover)}${v}"></video>
           <p>${x.breaking ? '<b class="is-breaking">Breaking</b> · ' : x.kind === 'five' ? '<b>The 5 Ws</b> · ' : ''}${esc(String(x.head).slice(0, 90))}${x.seconds ? ` · ${esc(String(x.seconds))}s` : ''}</p>
+          ${dvCame(x, B, T)}
           ${dvActs({ edition: x.edition, id: x.id, head: x.head, mark, seven: sevenToCome && x.kind !== 'clip' })}
         </div>`;
   };
@@ -7988,7 +8002,7 @@ async function loadReels() {
   const bust = '?t=' + Date.now();
   const esc = v => String(v==null?'':v)
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  const here = iso => new Date(iso).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }).toLowerCase().replace(/\s+/g, ' ');
+  const here = iso => new Date(Math.round(new Date(iso) / 60000) * 60000).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }).toLowerCase().replace(/\s+/g, ' ');
   const getJson = async path => { try { const r = await fetch(path + bust, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
 
   // What is on offer, in the editions the Today page shows, and the Reels made.
@@ -8109,7 +8123,7 @@ async function loadReels() {
       return `<article class="rs-card" data-key="${esc(x.key)}">
         <video controls preload="none" poster="${esc(x.cover)}${v}" src="${esc(x.file)}${v}"></video>
         <div class="rs-side"><p class="rs-kick">${x.breaking ? '<b class="is-breaking">Breaking</b> · ' : ''}${esc(KIND[x.kind] || 'Reel')}${x.seconds ? ` · ${esc(String(Math.round(x.seconds)))}s` : ''}</p>
-          <h4>${esc(x.head)}</h4>${auto?.on && !x.alone ? '<p class="rs-tap">Waits for your tap</p>' : ''}
+          <h4>${esc(x.head)}</h4>${dvCame(x, B, T)}${auto?.on && !x.alone ? '<p class="rs-tap">Waits for your tap</p>' : ''}
           ${dvActs({ edition: x.edition, id: x.id, head: x.head, seven: !!T && !!T.beforeSeven && T.beforeSeven() && x.kind !== 'clip' })}
         </div></article>`; };
     const line = (x, meta, acts) => `<li><img src="${esc(x.cover || B.coverOf(x.edition || '', x.id || ''))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
@@ -8118,7 +8132,7 @@ async function loadReels() {
     return `
       <section class="rs-part" id="rsReady"><h3 class="today-part">Ready to post<span>${shelf.ready.filter(x => x.kind !== 'clip').length || 'none'}</span></h3>
         ${shelf.ready.filter(x => x.kind !== 'clip').map(readyCard).join('') || `<p class="today-whennote">${shelf.waiting.length ? 'You have approved every one that is made. More are on the way.' : 'New ones are being made.'}</p>`}
-        <p class="today-whennote">Only today’s. What is left of a day is cleared the next morning, at 9:30 in India${abroad ? ` (${dvPlain(here(new Date().toISOString().slice(0, 11) + B.CLEARED_AT + ':00Z'))} ${dvZone})` : ''}.</p></section>
+        <p class="today-whennote">The newest is first. A Reel you have not posted within 24 hours of its coming in is deleted, and new ones take its place.</p></section>
       ${shelf.checking.length ? `<section class="rs-part" id="rsChecking"><h3 class="today-part">Not ready yet<span>${shelf.checking.length}</span></h3>
         <ul class="rs-list">${shelf.checking.map(x => line(x, x.again ? 'Being made again: a picture in it was wrong' : 'Being checked, picture by picture', '')).join('')}</ul>
         <p class="today-whennote">Each comes up under Ready to post when it passes, usually within half an hour.</p></section>` : ''}

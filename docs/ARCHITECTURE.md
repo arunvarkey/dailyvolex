@@ -3749,7 +3749,8 @@ is built, tested when it is, and written up here when it lands.
      every sentence, two for a long one. No photograph is looked for (`picturesFor`), so nothing in it can be somebody
      else's, a stranger's, or of another day, and all of it is our own work. It stands on its own colours
      (`plateGround`), always as a card. It is not for one person's story, nor for what somebody photographed. Being a new
-     kind of post, it waits for the owner's tap until they say otherwise (`DRAWN_ALONE`, lib/auto.mjs).
+     kind of post, it waited for the owner's tap until they said otherwise, on 25 December: "i want you to start posting by
+     yourself" (`DRAWN_ALONE`, lib/auto.mjs).
 
 166. **What the eye caught in six Reels, made into checks (2026-12-24).** Six were made for the next morning and five sent back.
      Each reason is now looked for before a Reel is made: a video's thumbnail with its play button (`MARKED`); a podcast's
@@ -3835,13 +3836,15 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      then never looked at again when the same pages came up as file pictures (`seen`). And a place is left out when
      those who guard something ask for it: the gecko is taken for the pet trade, and its hills are not named.
 
-180. **The app is cleared every morning** (`cleared`, `automation/lib/board.mjs`). The owner, 25 December: "Where are the
-     good news please clear everything everyday and bring the new ones." 22 Reels waited on the Reels page and ten were the
-     day before's. At 9:30 in India, once the night's Reels have had seven and nine o'clock, what is left of the day before
-     leaves the app and auto-post with it. A day's news begins with its morning list (about eight in India), so what was told
-     through the night is the night's; a breaking story is of the day it broke. Kept: what the owner gave a time, a Reel to
-     go by itself at an hour still to come (`--by`), the owner's own video for two days. Nothing is deleted. On Today, a
-     story whose Reel is out moves under Posted, and answered notes and comments heard go after a day.
+180. **A Reel has twenty-four hours in the app** (`OFFERED_HOURS`, `cameIn`, `expired`, `automation/lib/board.mjs`). The owner,
+     25 December, in the morning: "please clear everything everyday and bring the new ones" (22 Reels waited and ten were the
+     day before's), and at noon: "The reels should show the time its posted in our app and the newer ones should come in the
+     front, if the reel is not posted by me in 24 hrs just delete it and make the next one." So each says when it came in (when
+     it was passed: `checked`) and how long it has left, the newest is in front, and at twenty-four hours it leaves the app and
+     auto-post to the minute. The next run of the Reels' workflow deletes it and its files (`motion.mjs --expired` does it at once;
+     `--delete --edition … --reels …` deletes one at the owner's word; the history keeps them). Never deleted: one posted, one
+     given a time, the owner's own video, which has two days. Its story's words stay with its list, and it is not made again. On
+     Today, a story whose Reel is out moves under Posted, and answered notes and comments heard go after a day.
 
 181. **A place on a picture is where the picture is** (`placeSaid`, `automation/lib/filepics.mjs`). A Reel of Santas in Rio,
      Seoul and Thessaloniki said SEOUL over a photograph of Thessaloniki: the first place found anywhere in the telling was

@@ -47,6 +47,7 @@ import { tmpdir } from 'node:os';
 import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
+import { expired } from './lib/board.mjs';
 import { candidates, stale, bareOf, openingOf, namesThem, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
   notFound, isPicture, distinctPictures, samePhoto, passedOver, hadPictures, underTheBlamed, numbersOn, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, ruledOf, isRuled, RULED, RULED_H, borderOf, BORDER_W, BORDER_H, splitOf, isSplit } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
@@ -146,6 +147,14 @@ async function lists(now) {
   return names.filter(x => days.some(d => x.startsWith(d)) && existsSync(join(ROOT, 'data/editions', x, 'edition.json'))).sort();
 }
 
+/* The Reels whose day in the app is over (lib/board.mjs, expired), in the lists of the last four days. */
+async function dayOver(now, only = null) {
+  const { held, posted } = await records(), out = [];
+  let names = only ? [only] : await readdir(join(ROOT, 'data/editions')).catch(() => []);
+  if (!only) names = names.filter(x => now - Date.parse(x.slice(0, 10) + 'T00:00:00Z') < 5 * 86400000).sort();
+  for (const id of names) { const e = await load(ROOT, id).catch(() => null); if (e) out.push(...expired(e, { held, posted, now }).map(x => ({ ...x, edition: id }))); }
+  return out;
+}
 /* The look of the Reel made last, in the lists of today and yesterday, so
    the next takes the one after it (lib/motion.mjs, nextLook). */
 async function lastLook(now = Date.now()) {
@@ -219,6 +228,7 @@ export async function plan(now = Date.now()) {
       if ((!s.off || s.again) && !isOut(s) && (remakeWanted(edition, now, shown) || late(id, s.story || find(edition, s.of)?.story))) again.push({ edition: id, post: s.of, again: true, shown: shown.has(id) });
     }
   }
+  for (const x of await dayOver(now)) if (!off.some(o => o.edition === x.edition && o.id === x.id)) off.push({ edition: x.edition, id: x.id });
   // The list the app shows first.
   again.sort((a, b) => Number(!!b.shown) - Number(!!a.shown));
   for (const m of again) delete m.shown;
@@ -1095,13 +1105,18 @@ async function mixAt({ files, at, total, variant, into, key, endAt }) {
 
 /* Take off, in the lists as they are now, the Reels of stories taken off or
    that lost their picture. */
-async function takeOff(now, { only = null } = {}) {
+async function takeOff(now, { only = null, these = null } = {}) {
   const { held, posted } = await records();
   let n = 0;
-  for (const id of only ? [only] : await lists(now)) {
+  // `these`: deleted at the owner's word (--delete); never one that is out, or has been given a time.
+  const over = these ? (await load(ROOT, only)).sections.flatMap(x => (x.posts || []).filter(p => these.includes(p.id) && p.kind === 'video' && p.of
+    && ![...posted, ...held.flatMap(e => (e.posts || []).filter(h => !['withdrawn', 'moved'].includes(h.state)).map(h => ({ edition: e.edition, post: h.id })))].some(r => r.edition === only && r.post === p.id))
+    .map(p => ({ section: x.id, id: p.id, of: p.of, edition: only, word: true }))) : await dayOver(now, only);
+  for (const id of only ? [only] : [...new Set([...await lists(now), ...over.map(x => x.edition)])]) {
     const edition = await load(ROOT, id).catch(() => null);
     if (!edition) continue;
-    const offs = [...stale(edition, { held, posted }), ...fiveStale(edition, { held, posted })].filter(s => s.off);
+    const wrong = [...stale(edition, { held, posted }), ...fiveStale(edition, { held, posted })].filter(s => s.off);
+    const offs = [...wrong, ...over.filter(x => x.edition === id && !wrong.some(w => w.id === x.id))];
     if (!offs.length) continue;
     for (const s of offs) {
       const p = (edition.sections.find(x => x.id === s.section).posts || []).find(x => x.id === s.id);
@@ -1116,7 +1131,7 @@ async function takeOff(now, { only = null } = {}) {
         const story = carousel && (sec.stories || []).find(st => (st.display || st.headline) === carousel.story);
         if (story) delete story.moving;
       }
-      say(`  ${id} ${s.id}: taken off — its story was taken off or lost its picture`);
+      say(`  ${id} ${s.id}: ${s.word ? 'deleted' : s.day ? 'deleted — a day in the app and not posted' : 'taken off — its story was taken off or lost its picture'}`);
     }
     edition.revisedAt = new Date(now).toISOString();
     await saveInPlace(ROOT, edition);
@@ -1546,6 +1561,13 @@ export async function main() {
     const lines = made.map(m => { const x = m.motion || m.explain; return `- ${basename(m.film)} — ${m.explain ? 'THE 5 Ws of ' : ''}“${m.story}”: voice ${VOICE}, mood ${m.mood}, music: our ${m.music}, told in ${x.narration.split(/(?<=[.!?]["”’']?)\s+/).length} sentences, ${m.pictures} picture(s), ${m.seconds.toFixed(1)} s${x.ear ? `, ${Math.round(100 * x.ear.heard)}% heard${x.ear.bad.map(b => `; ${b}`).join('')}` : ''}${x.pictures.map((p, i) => `\n  - picture ${i}${p.file ? ` (FILE: ${p.name})` : ''}: ${p.url}`).join('')}`; });
     await writeFile(join(out, 'NOTE.md'), `# A trial — not on offer, cannot be posted\n\n${lines.join('\n')}\n`);
     lines.forEach(l => say(l));
+    return;
+  }
+  // --delete --edition <id> --reels a,b: at the owner's word. --expired: those whose day is over, now rather than at the next push.
+  if (flag('delete') || flag('expired')) {
+    const ids = String(arg('reels') || '').split(',').map(x => x.trim()).filter(Boolean);
+    if (flag('delete') && (!arg('edition') || !ids.length)) throw new Error('which Reels? --delete --edition <id> --reels world-11-moving,sports-2-moving');
+    say(`${await takeOff(now, flag('delete') ? { only: arg('edition'), these: ids } : {})} Reel(s) deleted`);
     return;
   }
   if (flag('again')) {

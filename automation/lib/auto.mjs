@@ -126,12 +126,13 @@ export const wordsOf = (story, post = null) => [story?.headline, story?.display,
   ...(Array.isArray(story?.told) ? story.told : [])].filter(x => typeof x === 'string' && x).join(' . ');
 /* Why it waits for a tap, each with the word that says so; empty when it may go by itself. */
 /* A Reel drawn from end to end (lib/scenes.mjs, whyNotPlate) is a new kind of post on the owner's page: each waits for their tap until
-   they have seen the kind and said that it may go by itself. Changed only on their word. */
-export const DRAWN_ALONE = false;
-export function waitsFor(story, post = null) {
+   they have seen the kind and said that it may go by itself. Changed only on their word: "Also i want you to start posting by yourself"
+   (the owner, 2026-12-25, with four of the kind out by their own taps). The words below still make one wait, drawn or not. */
+export const DRAWN_ALONE = true;
+export function waitsFor(story, post = null, drawnAlone = DRAWN_ALONE) {
   const text = wordsOf(story, post);
   if (!text.trim()) return [{ what: 'a story with no words', word: '' }];
-  if (!DRAWN_ALONE && (post?.motion?.plate || (post?.motion ? null : story?.plate))) return [{ what: 'a Reel drawn from end to end, a kind the owner has not yet let go by itself', word: '' }];
+  if (!drawnAlone && (post?.motion?.plate || (post?.motion ? null : story?.plate))) return [{ what: 'a Reel drawn from end to end, a kind the owner has not yet let go by itself', word: '' }];
   return WAITS.map(([what, any, exact]) => ({ what, word: (any.exec(text) || (exact && exact.exec(text)) || [])[0] || '' })).filter(x => x.word);
 }
 
