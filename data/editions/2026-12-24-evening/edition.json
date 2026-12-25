@@ -11683,7 +11683,62 @@
               "url": "https://wqnovwjiqwsmmfbpgeoh.supabase.co/storage/v1/object/public/673c0879-db28-43de-8123-dd776ef80c68/2026/12/24/1798135905260-4deac6b53e76.jpg",
               "page": "https://www.theukpulse.co.uk/news/uk/sharon-osbournes-10k-gift-enables-christmas-meal-for-350-homeless-in-birmingham"
             }
-          ]
+          ],
+          "onlyPictures": [
+            "Christmas-Eve-meal-being-served",
+            "Guests-enjoying-the-Christmas-Eve-meal",
+            "station_cropped",
+            "5ce9667d9bc7",
+            "4deac6b53e76"
+          ],
+          "openWith": "Christmas-Eve-meal-being-served",
+          "pictureOld": [
+            "Christmas-Eve-meal-being-served",
+            "Guests-enjoying-the-Christmas-Eve-meal",
+            "station_cropped"
+          ],
+          "pictureAt": [
+            {
+              "match": "5ce9667d9bc7",
+              "say": 1,
+              "word": "Sikh"
+            },
+            {
+              "match": "station_cropped",
+              "say": 3,
+              "word": "Many"
+            },
+            {
+              "match": "4deac6b53e76",
+              "say": 4,
+              "word": "called"
+            },
+            {
+              "match": "Guests-enjoying-the-Christmas-Eve-meal",
+              "say": 4,
+              "word": "anyone"
+            }
+          ],
+          "pictureHold": [
+            {
+              "match": "4deac6b53e76",
+              "at": 0.5,
+              "top": 0
+            },
+            {
+              "match": "5ce9667d9bc7",
+              "at": 0.6
+            },
+            {
+              "match": "Guests-enjoying-the-Christmas-Eve-meal",
+              "at": 0.45
+            },
+            {
+              "match": "Christmas-Eve-meal-being-served",
+              "at": 0.62
+            }
+          ],
+          "where": "Birmingham · Thursday"
         }
       ],
       "posts": [
