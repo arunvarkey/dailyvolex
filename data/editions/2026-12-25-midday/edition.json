@@ -6554,7 +6554,7 @@
             "15fd0b7d-46ae"
           ],
           "moving": {
-            "at": "2026-12-25T09:19:56.054Z",
+            "at": "2026-12-25T09:43:24.612Z",
             "made": "world-7-moving"
           }
         },
@@ -8086,11 +8086,11 @@
           "caption": "data/editions/2026-12-25-midday/caption-world-7-moving.txt",
           "alts": "",
           "coverKey": "1|Christmas in the dark",
-          "drawn": "2026-12-25T09:19:56.054Z",
+          "drawn": "2026-12-25T09:43:24.612Z",
           "seconds": 35,
           "checked": null,
           "motion": {
-            "made": "2026-12-25T09:19:56.054Z",
+            "made": "2026-12-25T09:43:24.612Z",
             "script": "For families in Havana this holiday means long queues for food, hours without power, and a wait.",
             "headline": "Cubans spend Christmas in blackouts, and wait to hear if they will be attacked",
             "figures": [],
@@ -8098,7 +8098,7 @@
             "pace": 1,
             "cut": 3,
             "form": 18,
-            "asked": "[\"15fd0b7d-46ae\",[{\"match\":\"c1945e0284ca36c0\",\"say\":1,\"word\":\"There\"}],null,[{\"match\":\"15fd0b7d-46ae\",\"at\":0.4,\"top\":0},{\"match\":\"c1945e0284ca36c0\",\"at\":0.35,\"top\":0}],{\"only\":[\"c1945e0284ca36c0\",\"15fd0b7d-46ae\"]}]",
+            "asked": "[\"15fd0b7d-46ae\",[{\"match\":\"sphdigital\",\"say\":5,\"word\":\"families\"}],null,[{\"match\":\"15fd0b7d-46ae\",\"at\":0.4,\"top\":0},{\"match\":\"c1945e0284ca36c0\",\"at\":0.35,\"top\":0}],{\"only\":[\"c1945e0284ca36c0\",\"15fd0b7d-46ae\"]}]",
             "send": "someone who follows world news",
             "better": [
               "More picture, up into empty space, and bigger words under it",
@@ -8108,22 +8108,22 @@
               "A bank or a board known by its letters is said letter by letter"
             ],
             "measured": {
-              "shot": 3.24,
+              "shot": 3.44,
               "wpm": 198,
               "sharp": 1200,
               "asks": 2,
-              "mine": 0.5,
+              "mine": 0.72,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
-              "again": 1,
+              "again": 0,
               "blank": 0,
               "stir": 8.67,
               "quiet": false
             },
             "hook": "This is what Christmas looks like in Cuba.",
             "heard": 0.9912280701754387,
-            "look": "paper",
+            "look": "frame",
             "mood": "conflict",
             "music": "news bed, urgent",
             "shown": [
@@ -8133,14 +8133,10 @@
               ],
               [
                 2.6,
-                0
-              ],
-              [
-                4.7,
                 2
               ],
               [
-                7.2,
+                6,
                 2
               ],
               [
@@ -8148,15 +8144,15 @@
                 3
               ],
               [
-                12.4,
-                1
+                12.6,
+                3
               ],
               [
-                15,
-                1
+                16.1,
+                4
               ],
               [
-                17.6,
+                18.7,
                 4
               ],
               [
@@ -8169,7 +8165,7 @@
               ],
               [
                 25.9,
-                1
+                0
               ],
               [
                 28.8,
@@ -8184,10 +8180,14 @@
             "scenes": [
               {
                 "say": 1,
-                "word": "power",
+                "word": "queues",
                 "kind": "list",
                 "title": "This Christmas",
                 "items": [
+                  {
+                    "label": "Long queues for food",
+                    "icon": "users"
+                  },
                   {
                     "label": "The power goes again and again",
                     "icon": "zap-off"
@@ -8205,7 +8205,7 @@
               },
               {
                 "say": 2,
-                "word": "power",
+                "word": "island",
                 "kind": "map",
                 "map": "world",
                 "marks": [
@@ -8217,15 +8217,17 @@
                       -82.38
                     ]
                   }
-                ]
+                ],
+                "stay": true
               },
               {
                 "say": 3,
-                "word": "decide",
+                "word": "Trump",
                 "kind": "number",
                 "big": "In weeks",
                 "small": "he says he will decide",
-                "icon": "clock"
+                "icon": "clock",
+                "stay": true
               },
               {
                 "say": 4,
@@ -8263,7 +8265,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         },
         {
@@ -11436,6 +11438,6 @@
     "Feeds that failed: dawn: HTTP 429; pti: HTTP 429; gnews-newsminute: HTTP 429"
   ],
   "toppedAt": "2026-12-25T09:36:12.929Z",
-  "revisedAt": "2026-12-25T09:43:06.005Z",
+  "revisedAt": "2026-12-25T09:43:24.612Z",
   "checkedAt": "2026-12-25T09:36:12.929Z"
 }
