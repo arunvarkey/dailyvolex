@@ -3612,7 +3612,9 @@
             "https://deeparrival.com/wp-content/uploads/2026/12/da-news-95572ece67e654555cbc1f86bd99d3baf244a5257d256e854b77be3ea4787305-0c560560ef4c01a1.jpg",
             "https://www.riotimesonline.com/wp-content/uploads/2026/12/benghazi-waterfront-jpg-w-14ff38b076-scaled.jpg",
             "https://ct.libyaherald.com/storage/2026/12/post/featured-image/22452/conversions/j64zKo378IwVTgJeSU8txsZRLgL6kLXNQMskpjv2-featured-large.jpg",
-            "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2db8f87ee8-1798158584.jpg?resize=1920%2C1080"
+            "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2db8f87ee8-1798158584.jpg?resize=1920%2C1080",
+            "https://madar.mr/api/karna/media?key=0955bf88-8e4e-4094-aefc-d5f15909b541.jpg",
+            "https://i1.hespress.com/wp-content/overlay/2026/12/Abdul-Hamid-Dbeibeh-tripoli-airport.jpeg"
           ],
           "photoPassedLooks": [
             "0313131293bbaca8",
@@ -3622,7 +3624,11 @@
             "b3e7b12f7ce03111",
             "7167b0e7fec53535",
             "c8b0d94b5b5fe4f7",
-            "1831383d299b5753"
+            "1831383d299b5753",
+            "2347070f4f0f4517",
+            "5183030b0b078163",
+            "f45031e7eeccc8a9",
+            "a292b25acaad6444"
           ],
           "revised": 3,
           "openWith": "straitstimes/8920dfe",
@@ -3634,7 +3640,70 @@
           "moving": {
             "at": "2026-12-25T03:22:13.238Z",
             "made": "world-8-moving"
-          }
+          },
+          "onlyPictures": [
+            "straitstimes/8920dfe",
+            "freemalaysiatoday",
+            "tripoli-international-airport-terminal",
+            "56-1798108625",
+            "manar-bea7599cfd3c0356",
+            "tia-1-1798140723"
+          ],
+          "pictureAt": [
+            {
+              "match": "tripoli-international-airport-terminal",
+              "say": 1,
+              "word": "shut"
+            },
+            {
+              "match": "freemalaysiatoday",
+              "say": 2,
+              "word": "capital"
+            },
+            {
+              "match": "manar-bea7599cfd3c0356",
+              "say": 3,
+              "word": "gates"
+            },
+            {
+              "match": "56-1798108625",
+              "say": 4,
+              "word": "first"
+            },
+            {
+              "match": "tia-1-1798140723",
+              "say": 6,
+              "word": "city"
+            }
+          ],
+          "pictureHold": [
+            {
+              "match": "straitstimes/8920dfe",
+              "at": 0.5,
+              "top": 0.2
+            },
+            {
+              "match": "tripoli-international-airport-terminal",
+              "at": 0.55
+            },
+            {
+              "match": "freemalaysiatoday",
+              "at": 0.45
+            },
+            {
+              "match": "manar-bea7599cfd3c0356",
+              "at": 0.5
+            },
+            {
+              "match": "56-1798108625",
+              "at": 0.6,
+              "top": 0.1
+            },
+            {
+              "match": "tia-1-1798140723",
+              "at": 0.42
+            }
+          ]
         },
         {
           "headline": "Why Japan eats fried chicken for Christmas dinner, and books it weeks ahead",
