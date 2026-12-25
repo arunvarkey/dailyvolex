@@ -10528,16 +10528,16 @@
           "hook": "The message that says your money has gone may stop.",
           "told": [
             "Every time you pay by UPI your bank texts you, but three big banks are about to stop for anything up to 500 rupees.",
-            "HDFC Bank stops it on January 1, ICICI on January 7 and Axis on January 15.",
-            "A new Reserve Bank rule says they have to text you for any payment above 500 rupees, but for less than that they can choose.",
-            "If a small payment goes out that you did not make, there may be no text to tell you.",
-            "So switch on email alerts, which are staying, and open your bank app every few days to look."
+            "HDFC Bank stops on January 1, ICICI on January 7 and Axis on January 15.",
+            "A new Reserve Bank rule makes them do it above 500 rupees, but for less than that they can choose.",
+            "If a small payment goes out that you did not make, you may hear nothing.",
+            "So switch on email alerts, which are staying, and look in your bank app every few days."
           ],
           "whole": {
-            "news": "HDFC Bank stops it on January 1, ICICI on January 7 and Axis on January 15.",
-            "matters": "If a small payment goes out that you did not make, there may be no text to tell you."
+            "news": "HDFC Bank stops on January 1, ICICI on January 7 and Axis on January 15.",
+            "matters": "If a small payment goes out that you did not make, you may hear nothing."
           },
-          "toldAt": "2026-12-25T12:24:52.994Z",
+          "toldAt": "2026-12-25T13:24:25.759Z",
           "looked": [
             {
               "say": "HDFC Bank will stop SMS alerts for UPI payments of Rs 500 or less from January 1, 2027, and email alerts stay for payments of all amounts.",
@@ -10573,7 +10573,15 @@
           "scenes": [
             {
               "say": 1,
-              "word": "text",
+              "word": "UPI",
+              "kind": "number",
+              "big": "A text, each time",
+              "small": "when you pay by UPI",
+              "icon": "message-square"
+            },
+            {
+              "say": 1,
+              "word": "three",
               "kind": "number",
               "big": "Up to ₹500",
               "small": "the texts that are about to stop",
@@ -10630,18 +10638,18 @@
             {
               "say": 5,
               "word": "email",
-              "kind": "list",
-              "title": "Do this before January",
-              "items": [
-                {
-                  "label": "Switch on email alerts",
-                  "icon": "message-square"
-                },
-                {
-                  "label": "Open your bank app and look",
-                  "icon": "search"
-                }
-              ],
+              "kind": "number",
+              "big": "Email alerts",
+              "small": "they stay, for every amount",
+              "icon": "message-square"
+            },
+            {
+              "say": 5,
+              "word": "look",
+              "kind": "number",
+              "big": "Look in the app",
+              "small": "every few days",
+              "icon": "search",
               "stay": true
             }
           ],
@@ -10659,7 +10667,8 @@
           "moving": {
             "at": "2026-12-25T13:23:32.502Z",
             "made": "business-2-moving"
-          }
+          },
+          "revised": 1
         }
       ],
       "posts": [
@@ -11178,6 +11187,6 @@
     "3 of 24 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-25T13:20:14.667Z",
-  "revisedAt": "2026-12-25T13:23:32.502Z",
+  "revisedAt": "2026-12-25T13:24:25.759Z",
   "checkedAt": "2026-12-25T13:20:14.667Z"
 }
