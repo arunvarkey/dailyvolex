@@ -2203,7 +2203,13 @@
           "hadPictures": [
             {
               "url": "https://static.asianetnews.com/images/w-1280,h-720,format-jpg,imgid-external,imgname-image-41dff18e-39dd-4599-85fe-5a556d6a5fa8.jpg",
-              "page": "https://newsable.asianetnews.com/world/canada-updates-travel-advisory-warning-against-protests-in-india-articleshow-glzm2ck"
+              "page": "https://newsable.asianetnews.com/world/canada-updates-travel-advisory-warning-against-protests-in-india-articleshow-glzm2ck",
+              "file": true
+            },
+            {
+              "url": "https://thursdaytimes.com/wp-content/uploads/tt-share-photos/42729-b291f547e1.jpg",
+              "page": "https://thursdaytimes.com/2026/12/22/news/international/india-bars-foreigners-and-oci-cardholders-from-joining-protests/",
+              "file": true
             },
             {
               "url": "https://www.indiaweekly.biz/media-library/bollywood-actor-imran-khan.jpg?id=68855228&width=1200&height=1200&coordinates=0%2C333%2C0%2C334",
@@ -2243,7 +2249,11 @@
               "match": "41dff18e-39dd-4599",
               "at": 0.45
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-25T03:32:55.355Z",
+            "made": "india-13-moving"
+          }
         }
       ],
       "posts": [
@@ -2305,6 +2315,215 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-13-moving",
+          "of": "india-13",
+          "story": "Join a protest in India on a foreign passport, and you can be sent home",
+          "files": [
+            "data/editions/2026-12-25/india/13/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25/india/13/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25/india/13/moving-cover.jpg",
+          "small": "data/editions/2026-12-25/india/13/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25/caption-india-13-moving.txt",
+          "alts": "",
+          "coverKey": "1|March, and be sent home",
+          "drawn": "2026-12-25T03:32:55.355Z",
+          "seconds": 41,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T03:32:55.355Z",
+            "script": "An order of December 21 bars foreigners from protesting against the State, and it covers people of Indian origin with an OCI card.",
+            "headline": "Join a protest in India on a foreign passport, and you can be sent home",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[\"41dff18e-39dd-4599\",null,null,[{\"match\":\"bollywood-actor-imran-khan\",\"at\":0.45,\"top\":0.1},{\"match\":\"41dff18e-39dd-4599\",\"at\":0.45}],{\"old\":[\"all\"]},{\"where\":\"India · December 21\"}]",
+            "send": "someone with an OCI card",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.27,
+              "wpm": 183,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.49,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 10.74,
+              "quiet": false
+            },
+            "hook": "Can a protest get you sent out of India?",
+            "heard": 0.9895833333333334,
+            "look": "top",
+            "mood": "alarm",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                2.6,
+                2
+              ],
+              [
+                5.3,
+                0
+              ],
+              [
+                7.7,
+                2
+              ],
+              [
+                9.9,
+                0
+              ],
+              [
+                11.8,
+                3
+              ],
+              [
+                14.4,
+                3
+              ],
+              [
+                16.5,
+                4
+              ],
+              [
+                19.7,
+                2
+              ],
+              [
+                22.6,
+                1
+              ],
+              [
+                25.4,
+                0
+              ],
+              [
+                27.7,
+                5
+              ],
+              [
+                30.1,
+                5
+              ],
+              [
+                32.3,
+                6
+              ],
+              [
+                35.6,
+                6
+              ]
+            ],
+            "narration": "Can a protest get you sent out of India? If you hold a foreign passport it can, and that takes in people of Indian origin who live here on an OCI card. An order of December 21 keeps them out of marches, strikes and speeches against the State or its building projects. Now Canada has changed its travel advice, and warns that joining in could end in deportation. The actor Imran Khan, a US citizen, was told to leave after a protest in Mumbai in October, and the High Court has put that on hold until January. An Indian citizen may still march, but the cousin from Toronto walking alongside can be put on a plane.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "marches",
+                "kind": "list",
+                "title": "Barred to them since December 21",
+                "items": [
+                  {
+                    "label": "Marches and protests"
+                  },
+                  {
+                    "label": "Strikes"
+                  },
+                  {
+                    "label": "Speeches against the State"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "Canada",
+                "kind": "number",
+                "big": "Deportation",
+                "small": "what Canada now warns of",
+                "icon": "plane"
+              },
+              {
+                "say": 4,
+                "word": "October",
+                "kind": "list",
+                "title": "Imran Khan's case",
+                "items": [
+                  {
+                    "label": "October: told to leave"
+                  },
+                  {
+                    "label": "Now: on hold"
+                  },
+                  {
+                    "label": "January 4: back in court"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "citizen",
+                "kind": "list",
+                "title": "The same march",
+                "items": [
+                  {
+                    "label": "Indian citizen: free to join"
+                  },
+                  {
+                    "label": "OCI card: can be sent home"
+                  }
+                ],
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://static.asianetnews.com/images/w-1280,h-720,format-jpg,imgid-external,imgname-image-41dff18e-39dd-4599-85fe-5a556d6a5fa8.jpg",
+                "pageUrl": "https://newsable.asianetnews.com/world/canada-updates-travel-advisory-warning-against-protests-in-india-articleshow-glzm2ck",
+                "look": "0f0e86861bb13b6f",
+                "middle": "262665655979dcd6",
+                "file": true
+              },
+              {
+                "url": "https://www.indiaweekly.biz/media-library/bollywood-actor-imran-khan.jpg?id=68855228&width=1200&height=1200&coordinates=0%2C333%2C0%2C334",
+                "pageUrl": "https://www.indiaweekly.biz/imran-khan-leave-india-notice-bombay-high-court/",
+                "look": "0fcda7ce81033b39",
+                "middle": "0fcda7ce81033b39",
+                "file": true,
+                "who": "Imran Khan",
+                "whoAt": 0.45
+              },
+              {
+                "url": "https://thursdaytimes.com/wp-content/uploads/tt-share-photos/42729-b291f547e1.jpg",
+                "pageUrl": "https://thursdaytimes.com/2026/12/22/news/international/india-bars-foreigners-and-oci-cardholders-from-joining-protests/",
+                "look": "98c8c8cace96969e",
+                "middle": "1c1c1c9c16337176",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -3881,10 +4100,6 @@
           "pictureOld": [
             "all"
           ],
-          "moving": {
-            "at": "2026-12-25T03:25:02.168Z",
-            "made": "world-9-moving"
-          },
           "hadPictures": [
             {
               "url": "https://media.cnn.com/api/v1/images/stellar/prod/201224142254-03-getty-kfc-japan.jpg?q=x_0,y_0,h_900,w_1599,c_fill/w_800",
@@ -3897,18 +4112,8 @@
               "file": true
             },
             {
-              "url": "https://s.yimg.com/lo/mysterio/api/c8afec23fa05730b62743615eb29f163586dc6f88254134505a0137e8b041463/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fnewsweek_sports_200%2Fd35d448adcd3fced398ec554f24434d7.jpg",
-              "page": "https://www.yahoo.com/news/world/articles/why-millions-japan-eat-kfc-100000332.html",
-              "file": true
-            },
-            {
               "url": "https://graziamagazine.com/us/wp-content/uploads/sites/15/2026/12/Hiroshi-Mori-Stock.jpg",
               "page": "https://graziamagazine.com/us/articles/in-1974-kfc-japan-launched-kentucky-for-christmas-today-families-reserve-their-christmas-chicken-in-advance-25497/",
-              "file": true
-            },
-            {
-              "url": "https://japaneserituals.com/guides/kfc-christmas-japan/feature_hu_15be85654c9bb12a.jpg",
-              "page": "https://japaneserituals.com/guides/kfc-christmas-japan/",
               "file": true
             },
             {
@@ -3917,17 +4122,7 @@
               "file": true
             },
             {
-              "url": "https://japanactivity.com/images/kfc-christmas-in-japan.webp",
-              "page": "https://japanactivity.com/kfc-christmas-in-japan",
-              "file": true
-            },
-            {
               "url": "https://japanactivity.com/images/kfc-christmas-in-japan-inline-1.webp",
-              "page": "https://japanactivity.com/kfc-christmas-in-japan",
-              "file": true
-            },
-            {
-              "url": "https://japanactivity.com/images/kfc-christmas-in-japan-christmas-as-couples.webp",
               "page": "https://japanactivity.com/kfc-christmas-in-japan",
               "file": true
             }
@@ -4236,239 +4431,6 @@
                 "pageUrl": "https://weather.com/2026/12/24/storms/winter/liveblogs/winter-storm-updates-flooding-arabella",
                 "look": "9b9d73a39b8f9f9e",
                 "middle": "142ef0481c0f0f5e"
-              }
-            ],
-            "ear": {
-              "heard": 1,
-              "bad": []
-            },
-            "tries": 1
-          }
-        },
-        {
-          "kind": "video",
-          "id": "world-9-moving",
-          "of": "world-9",
-          "story": "Why Japan eats fried chicken for Christmas dinner, and books it weeks ahead",
-          "files": [
-            "data/editions/2026-12-25/world/9/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-25/world/9/moving-cover.jpg",
-          "poster": "data/editions/2026-12-25/world/9/moving-cover.jpg",
-          "small": "data/editions/2026-12-25/world/9/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-25/caption-world-9-moving.txt",
-          "alts": "",
-          "coverKey": "1|Japan's Christmas dinner is a bucket",
-          "drawn": "2026-12-25T03:25:02.168Z",
-          "seconds": 43,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-25T03:25:02.168Z",
-            "script": "It began with an advertisement in 1974, and half a century later families still order their bucket weeks before the day.",
-            "headline": "Why Japan eats fried chicken for Christmas dinner, and books it weeks ahead",
-            "figures": [],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 18,
-            "asked": "[null,null,null,{\"old\":[\"all\"]}]",
-            "send": "someone who loves fried chicken",
-            "better": [
-              "More picture, up into empty space, and bigger words under it",
-              "The word that matters jumps as the voice says it",
-              "The last page says who to send it to, by the story",
-              "The opening stays on the person, not on the ground beside them",
-              "A bank or a board known by its letters is said letter by letter"
-            ],
-            "measured": {
-              "shot": 3.38,
-              "wpm": 179,
-              "sharp": 800,
-              "asks": 2,
-              "mine": 0.33,
-              "twoshot": 1,
-              "dated": 1,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 10.27,
-              "quiet": false
-            },
-            "hook": "Who books a chicken dinner two months ahead?",
-            "heard": 0.9780219780219781,
-            "look": "paper",
-            "mood": "serious",
-            "music": "news bed, standard",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                2.9,
-                1
-              ],
-              [
-                4.9,
-                1
-              ],
-              [
-                6.8,
-                9
-              ],
-              [
-                8.7,
-                9
-              ],
-              [
-                10.7,
-                2
-              ],
-              [
-                13.6,
-                3
-              ],
-              [
-                17,
-                4
-              ],
-              [
-                18.9,
-                5
-              ],
-              [
-                21.3,
-                10
-              ],
-              [
-                24.3,
-                6
-              ],
-              [
-                26.2,
-                6
-              ],
-              [
-                28,
-                11
-              ],
-              [
-                31.1,
-                7
-              ],
-              [
-                33.9,
-                12
-              ],
-              [
-                37.1,
-                8
-              ]
-            ],
-            "narration": "Who books a chicken dinner two months ahead? Families in Japan do, for Christmas, and it goes back to an advertisement from 1974, when KFC told the whole country to have Kentucky for Christmas. The story the company tells is that a foreigner in Tokyo couldn't find a turkey, and somebody behind the counter was listening. Christmas isn't a public holiday there, and it had no meal of its own, so the bucket had the table to itself. Now anybody who forgets to order may have to stand in a long queue. In 2018 the days around Christmas brought in more than 60 million dollars. So a slogan has become a tradition, and it took about fifty years.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "1974",
-                "kind": "number",
-                "big": "1974",
-                "small": "the year of the advertisement",
-                "icon": "megaphone"
-              },
-              {
-                "say": 3,
-                "word": "holiday",
-                "kind": "list",
-                "title": "Christmas in Japan",
-                "items": [
-                  {
-                    "label": "Not a public holiday"
-                  },
-                  {
-                    "label": "No meal of its own, until 1974"
-                  }
-                ]
-              },
-              {
-                "say": 4,
-                "word": "order",
-                "kind": "number",
-                "big": "2 months",
-                "small": "ahead, orders can begin",
-                "icon": "calendar"
-              },
-              {
-                "say": 5,
-                "word": "60",
-                "kind": "number",
-                "big": "$60 million",
-                "small": "and more, in one Christmas",
-                "icon": "banknote"
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://media.cnn.com/api/v1/images/stellar/prod/201224142254-03-getty-kfc-japan.jpg?q=x_0,y_0,h_900,w_1599,c_fill/w_800",
-                "pageUrl": "https://www.cnn.com/travel/article/kfc-christmas-tradition-japan/",
-                "look": "a52b2928a82d6c1c",
-                "middle": "d3cd4c4c4de6de1e",
-                "file": true
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/ca94b2caba7d4bd66cb5e1fa0ca882bb219e3de594f9a8f3cd68c008147e53a4/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fnewsweek_sports_200%2F709980e3c1981d86c8230b4104d0f527.jpg",
-                "pageUrl": "https://www.yahoo.com/news/world/articles/why-millions-japan-eat-kfc-100000332.html",
-                "look": "9c9693833b132d6d",
-                "middle": "1a1b3b092931ecca",
-                "file": true
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/c8afec23fa05730b62743615eb29f163586dc6f88254134505a0137e8b041463/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fnewsweek_sports_200%2Fd35d448adcd3fced398ec554f24434d7.jpg",
-                "pageUrl": "https://www.yahoo.com/news/world/articles/why-millions-japan-eat-kfc-100000332.html",
-                "look": "6161d9d9d9d9d93b",
-                "middle": "d0c0bcb8b8a83c7c",
-                "file": true
-              },
-              {
-                "url": "https://graziamagazine.com/us/wp-content/uploads/sites/15/2026/12/Hiroshi-Mori-Stock.jpg",
-                "pageUrl": "https://graziamagazine.com/us/articles/in-1974-kfc-japan-launched-kentucky-for-christmas-today-families-reserve-their-christmas-chicken-in-advance-25497/",
-                "look": "1c9c8dccdef4cc0e",
-                "middle": "1c1e260c57b3961f",
-                "file": true
-              },
-              {
-                "url": "https://japaneserituals.com/guides/kfc-christmas-japan/feature_hu_15be85654c9bb12a.jpg",
-                "pageUrl": "https://japaneserituals.com/guides/kfc-christmas-japan/",
-                "look": "9393929296be0d45",
-                "middle": "91b1b9b1b3789b93",
-                "file": true
-              },
-              {
-                "url": "https://colombiaone.com/wp-content/uploads/2026/12/chicken-frie-credit-powerplantop-CC-BY-NC-ND-2.0-flickr.jpg",
-                "pageUrl": "https://colombiaone.com/2026/12/12/japan-kfc-christmas-fried-chicken-tradition/",
-                "look": "606068f04ce97566",
-                "middle": "e0d0c8a2ace8f2c7",
-                "file": true
-              },
-              {
-                "url": "https://japanactivity.com/images/kfc-christmas-in-japan.webp",
-                "pageUrl": "https://japanactivity.com/kfc-christmas-in-japan",
-                "look": "ebeaebc7cd3a6ca9",
-                "middle": "d5d5d5930efcc4ce",
-                "file": true
-              },
-              {
-                "url": "https://japanactivity.com/images/kfc-christmas-in-japan-inline-1.webp",
-                "pageUrl": "https://japanactivity.com/kfc-christmas-in-japan",
-                "look": "ee0437931303130e",
-                "middle": "6d5633131b09090e",
-                "file": true
-              },
-              {
-                "url": "https://japanactivity.com/images/kfc-christmas-in-japan-christmas-as-couples.webp",
-                "pageUrl": "https://japanactivity.com/kfc-christmas-in-japan",
-                "look": "630d29c99e14a75b",
-                "middle": "e3a46c0c0b1a43ba",
-                "file": true
               }
             ],
             "ear": {
@@ -6553,7 +6515,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "1 of 11 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-25T03:25:02.168Z",
+  "revisedAt": "2026-12-25T03:32:55.355Z",
   "toppedAt": "2026-12-25T03:04:25.449Z",
   "checkedAt": "2026-12-25T03:04:25.449Z"
 }
