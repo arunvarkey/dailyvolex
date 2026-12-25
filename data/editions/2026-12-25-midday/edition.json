@@ -7033,7 +7033,7 @@
           "backdrop": "editorial",
           "revised": 1,
           "moving": {
-            "at": "2026-12-25T07:44:04.831Z",
+            "at": "2026-12-25T08:03:56.417Z",
             "made": "science-4-moving"
           }
         },
@@ -7539,11 +7539,11 @@
           "caption": "data/editions/2026-12-25-midday/caption-science-4-moving.txt",
           "alts": "",
           "coverKey": "1|215 more apps, checked",
-          "drawn": "2026-12-25T07:44:04.831Z",
+          "drawn": "2026-12-25T08:03:56.417Z",
           "seconds": 31,
           "checked": null,
           "motion": {
-            "made": "2026-12-25T07:44:04.831Z",
+            "made": "2026-12-25T08:03:56.417Z",
             "script": "It is free to look at, and a place to start when you need help and do not know which app to trust.",
             "headline": "NIMHANS adds 215 apps to its free list of mental health apps it has checked",
             "figures": [
@@ -7563,7 +7563,7 @@
               "A bank or a board known by its letters is said letter by letter"
             ],
             "measured": {
-              "shot": 3.44,
+              "shot": 3.38,
               "wpm": 204,
               "sharp": 1440,
               "asks": 2,
@@ -7571,7 +7571,7 @@
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
-              "again": 1,
+              "again": 0,
               "blank": 0,
               "stir": 6.12,
               "quiet": false
@@ -7592,10 +7592,10 @@
               ],
               [
                 5.3,
-                0
+                1
               ],
               [
-                8.7,
+                8.3,
                 1
               ],
               [
@@ -7611,27 +7611,40 @@
                 3
               ],
               [
-                20.9,
-                0
+                19.4,
+                3
               ],
               [
-                23.3,
-                0
+                21.6,
+                4
               ],
               [
-                26,
-                0
+                24.9,
+                4
               ]
             ],
             "narration": "Which mental health app can you trust? NIMHANS, the institute in Bengaluru, keeps a free list of the ones its own team has checked, and it has just added 215. They searched both of the big app stores, scored what they found, and let in only those that met a set standard. It is not proof that an app works as treatment, the researchers say. But anybody looking for help on a phone finds a great many of them, with little to tell one from another, and this is a place to start.",
             "scenes": [
               {
                 "say": 1,
-                "word": "215",
-                "kind": "number",
-                "big": "215 more",
-                "small": "on a free list, already checked",
-                "icon": "smartphone"
+                "word": "free",
+                "kind": "list",
+                "title": "The list",
+                "items": [
+                  {
+                    "label": "Free to look at",
+                    "icon": "smartphone"
+                  },
+                  {
+                    "label": "Checked by its own team",
+                    "icon": "search"
+                  },
+                  {
+                    "label": "215 more now",
+                    "icon": "trending-up"
+                  }
+                ],
+                "stay": true
               },
               {
                 "say": 2,
@@ -7663,11 +7676,24 @@
               },
               {
                 "say": 4,
-                "word": "place",
-                "kind": "number",
-                "big": "A place to start",
-                "small": "when you are looking for help",
-                "icon": "signpost"
+                "word": "help",
+                "kind": "list",
+                "title": "Looking for help on a phone",
+                "items": [
+                  {
+                    "label": "A great many apps",
+                    "icon": "smartphone"
+                  },
+                  {
+                    "label": "Little to tell them apart",
+                    "icon": "message-square"
+                  },
+                  {
+                    "label": "This is a place to start",
+                    "icon": "signpost"
+                  }
+                ],
+                "stay": true
               }
             ],
             "plate": {
@@ -7690,7 +7716,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -9408,6 +9434,6 @@
     "Feeds that failed: dawn: HTTP 429; pti: HTTP 429; gnews-newsminute: HTTP 429"
   ],
   "toppedAt": "2026-12-25T07:59:50.589Z",
-  "revisedAt": "2026-12-25T07:58:16.154Z",
+  "revisedAt": "2026-12-25T08:03:56.417Z",
   "checkedAt": "2026-12-25T07:59:50.589Z"
 }
