@@ -2827,6 +2827,14 @@
           ],
           "scenes": [
             {
+              "say": 1,
+              "word": "boats",
+              "kind": "number",
+              "big": "By boat",
+              "small": "is how the fire engines got there",
+              "icon": "ship"
+            },
+            {
               "say": 2,
               "word": "3:28",
               "kind": "number",
@@ -2900,13 +2908,13 @@
             },
             {
               "match": "44BB2844",
-              "say": 4,
-              "word": "fire"
+              "say": 1,
+              "word": "huts"
             },
             {
               "match": "dal-lake.jpg",
-              "say": 2,
-              "word": "every"
+              "say": 4,
+              "word": "fire"
             },
             {
               "match": "IMG_20261225_073525",
