@@ -3547,7 +3547,8 @@
             "https://s.w-x.co/wxnext/img/minnesotaI90-d6294d.jpg?format=auto&optimize=medium&width=1200&quality=60",
             "https://s.w-x.co/wxnext/img/louisiana-truck-tree-122426.jpg?format=auto&optimize=medium&width=1200&quality=60",
             "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1024-512,f_auto,q_auto:best/rockcms/2026-12/261223-Ames-Iowa-Snowstorm-vsb-1841-134ce7.jpg",
-            "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2d776f0a8d-1798141807.jpg?w=1200&resize=770%2C513&quality=80"
+            "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2d776f0a8d-1798141807.jpg?w=1200&resize=770%2C513&quality=80",
+            "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/9ace/live/e396f5e0-ffde-11f1-8be5-5f5c379dfdb9.jpg"
           ],
           "photoPassedLooks": [
             "ef8d8984bc8dd87c",
@@ -3557,25 +3558,23 @@
             "d8dd65784c6474fc",
             "9c4f49780f81f37e",
             "131a0e8bc7b08a8f",
-            "090b1f2d2570290d"
+            "090b1f2d2570290d",
+            "1b0b9b3736160707",
+            "7455755573132707"
           ],
           "onlyPictures": [
-            "e396f5e0-ffde",
             "46d5d470-ffdd",
             "images/363075",
             "afp_6b2d6cfa99fa",
             "1798164455-2251",
             "chrisrtmas-eve-weather"
           ],
-          "openWith": "e396f5e0-ffde",
+          "openWith": "46d5d470-ffdd",
           "pictureHold": [
             {
-              "match": "e396f5e0-ffde",
-              "at": 0.42
-            },
-            {
               "match": "46d5d470-ffdd",
-              "at": 0.55
+              "at": 0.6,
+              "top": 0.4
             },
             {
               "match": "images/363075",
@@ -3596,12 +3595,12 @@
           ],
           "pictureAt": [
             {
-              "match": "46d5d470-ffdd",
+              "match": "images/363075",
               "say": 1,
               "word": "New"
             },
             {
-              "match": "images/363075",
+              "match": "chrisrtmas-eve-weather",
               "say": 1,
               "word": "wettest"
             },
@@ -3614,11 +3613,6 @@
               "match": "1798164455-2251",
               "say": 4,
               "word": "Hundreds"
-            },
-            {
-              "match": "chrisrtmas-eve-weather",
-              "say": 5,
-              "word": "lights"
             }
           ],
           "where": "New York · Thursday",
@@ -5479,7 +5473,8 @@
           "moving": {
             "at": "2026-12-25T03:33:27.674Z",
             "made": "sports-3-moving"
-          }
+          },
+          "goBy": "2026-12-25T13:30:00.000Z"
         }
       ],
       "posts": [
@@ -5518,7 +5513,7 @@
           "coverKey": "1|He said he'd retire if he lost",
           "drawn": "2026-12-25T03:33:27.674Z",
           "seconds": 35,
-          "checked": null,
+          "checked": "2026-12-25T03:35:02.231Z",
           "motion": {
             "made": "2026-12-25T03:33:27.674Z",
             "script": "The man from YouTube who took up boxing fell to Cedric Doumbe in the sixth round, and has not said whether he will keep his word.",
@@ -5725,8 +5720,64 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 2
-          }
+            "tries": 2,
+            "whole": true
+          },
+          "against": {
+            "better": [
+              "Shorter",
+              "A quicker opening line",
+              "More pictures",
+              "Bigger pictures",
+              "Sharper pictures",
+              "Bigger words",
+              "A clearer voice",
+              "Nothing too long for one breath",
+              "The word that matters jumps as it is said",
+              "Who to send it to, by the story",
+              "An opening held on the person"
+            ],
+            "best": [
+              "Fewer words on the cover",
+              "A better ending",
+              "Told as a story, one thing running into the next",
+              "Plainer words",
+              "Nothing said twice",
+              "An opening that fills the screen",
+              "No empty moment after the opening line",
+              "Numbers that stand out",
+              "The person stays in the picture",
+              "A whole story: what is new, and why it matters",
+              "Numbers right from the moment they show",
+              "Drawings that come in as they are said",
+              "A line that shows how little is left",
+              "Drawings that move",
+              "A last page that says what happened",
+              "Every picture seen before one comes back",
+              "An opening that comes closer with each word",
+              "Drawings on the story's own photograph",
+              "Words you can read ahead of the voice",
+              "Times said as people say them",
+              "Where and when, on the first picture",
+              "What is new and why it matters, marked",
+              "No picture too dark to see",
+              "How many newsrooms it was checked against",
+              "A first second that moves",
+              "A second, closer shot in the opening",
+              "Opening words that land as they are said",
+              "An end that runs into the beginning",
+              "Asked for to be sent on"
+            ],
+            "behind": [
+              "Quicker cuts",
+              "A steadier speaking pace",
+              "An opening line that is not the headline again",
+              "No shot seen twice",
+              "No shot that waits",
+              "More of it our own work"
+            ]
+          },
+          "alone": "2026-12-25T03:35:02.231Z"
         }
       ]
     },
