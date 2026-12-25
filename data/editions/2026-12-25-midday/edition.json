@@ -6147,6 +6147,27 @@
           ],
           "scenes": [
             {
+              "say": 1,
+              "word": "power",
+              "kind": "list",
+              "title": "This Christmas",
+              "items": [
+                {
+                  "label": "The power goes again and again",
+                  "icon": "zap-off"
+                },
+                {
+                  "label": "Water and medicine are short",
+                  "icon": "droplets"
+                },
+                {
+                  "label": "So is petrol",
+                  "icon": "fuel"
+                }
+              ],
+              "stay": true
+            },
+            {
               "say": 2,
               "word": "power",
               "kind": "map",
@@ -6186,49 +6207,54 @@
                 }
               ],
               "stay": true
-            },
-            {
-              "say": 5,
-              "word": "light",
-              "kind": "list",
-              "title": "Into the new year",
-              "items": [
-                {
-                  "label": "Little light",
-                  "icon": "zap-off"
-                },
-                {
-                  "label": "No word of what comes next",
-                  "icon": "message-square"
-                }
-              ],
-              "stay": true
             }
           ],
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "moving": {
-            "at": "2026-12-25T08:56:06.544Z",
-            "made": "world-7-moving"
-          },
           "hadPictures": [
             {
               "url": "https://cassette.sphdigital.com.sg/image/straitstimes/c1945e0284ca36c02ddd801b15c70b3a8064d485dcc877de1045165eecd5f2e7?t=og",
               "page": "https://www.straitstimes.com/world/united-states/china-says-us-should-cease-threats-of-force-against-cuba"
             },
             {
-              "url": "https://images.wral.com/e2eaeead-be40-51fc-9f86-245f87631b4c?w=1200&#x26;h=630&#x26;height=630",
-              "page": "https://wral.com/news/state/fact-check-marco-rubio-cuba-energy-united-states-december-2026"
-            },
-            {
-              "url": "https://images.wral.com/9d65643f-a8d7-536f-a2c5-68abd0200318",
-              "page": "https://wral.com/news/state/fact-check-marco-rubio-cuba-energy-united-states-december-2026"
-            },
-            {
               "url": "https://bloximages.chicago2.vip.townnews.com/journalgazette.net/content/tncms/assets/v3/editorial/1/5f/15fd0b7d-46ae-5e0c-aef0-1a2e49c830b6/6b2d9a7a24dba.image.jpg",
               "page": "https://www.journalgazette.net/news/world/cubans-find-little-to-celebrate-this-holiday-season-as-hardships-mount-with-sanctions-and-blockade/article_62bb905d-a7e0-594d-899b-e1b71816f85f.html"
             }
+          ],
+          "photoPassed": [
+            "https://images.wral.com/9d65643f-a8d7-536f-a2c5-68abd0200318",
+            "https://images.wral.com/e2eaeead-be40-51fc-9f86-245f87631b4c?w=1200&#x26;h=630&#x26;height=630"
+          ],
+          "photoPassedLooks": [
+            "7464654d250d8d4f",
+            "e26534a4644c0e8d",
+            "252e0e8ece496ddd",
+            "63534fcdccceefbd"
+          ],
+          "pictureAt": [
+            {
+              "match": "c1945e0284ca36c0",
+              "say": 1,
+              "word": "There"
+            }
+          ],
+          "pictureHold": [
+            {
+              "match": "15fd0b7d-46ae",
+              "at": 0.4,
+              "top": 0
+            },
+            {
+              "match": "c1945e0284ca36c0",
+              "at": 0.35,
+              "top": 0
+            }
+          ],
+          "openWith": "15fd0b7d-46ae",
+          "onlyPictures": [
+            "c1945e0284ca36c0",
+            "15fd0b7d-46ae"
           ]
         }
       ],
@@ -7372,204 +7398,6 @@
               "A steadier speaking pace",
               "Nothing said twice"
             ]
-          }
-        },
-        {
-          "kind": "video",
-          "id": "world-7-moving",
-          "of": "world-7",
-          "story": "Cubans spend Christmas in blackouts, and wait to hear if they will be attacked",
-          "files": [
-            "data/editions/2026-12-25-midday/world/7/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-25-midday/world/7/moving-cover.jpg",
-          "poster": "data/editions/2026-12-25-midday/world/7/moving-cover.jpg",
-          "small": "data/editions/2026-12-25-midday/world/7/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-25-midday/caption-world-7-moving.txt",
-          "alts": "",
-          "coverKey": "1|Christmas in the dark",
-          "drawn": "2026-12-25T08:56:06.544Z",
-          "seconds": 35,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-25T08:56:06.544Z",
-            "script": "For families in Havana this holiday means long queues for food, hours without power, and a wait.",
-            "headline": "Cubans spend Christmas in blackouts, and wait to hear if they will be attacked",
-            "figures": [],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 18,
-            "asked": "[null,null,null]",
-            "send": "someone who follows world news",
-            "better": [
-              "More picture, up into empty space, and bigger words under it",
-              "The word that matters jumps as the voice says it",
-              "The last page says who to send it to, by the story",
-              "The opening stays on the person, not on the ground beside them",
-              "A bank or a board known by its letters is said letter by letter"
-            ],
-            "measured": {
-              "shot": 3.59,
-              "wpm": 198,
-              "sharp": 1200,
-              "asks": 2,
-              "mine": 0.47,
-              "twoshot": 1,
-              "dated": 1,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 11.67,
-              "quiet": false
-            },
-            "hook": "This is what Christmas looks like in Cuba.",
-            "heard": 0.9912280701754387,
-            "look": "top",
-            "mood": "conflict",
-            "music": "news bed, urgent",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                2.6,
-                1
-              ],
-              [
-                5.2,
-                2
-              ],
-              [
-                7.2,
-                2
-              ],
-              [
-                9.2,
-                4
-              ],
-              [
-                12.4,
-                3
-              ],
-              [
-                15,
-                0
-              ],
-              [
-                17.6,
-                5
-              ],
-              [
-                20.8,
-                6
-              ],
-              [
-                23.5,
-                6
-              ],
-              [
-                25.9,
-                1
-              ],
-              [
-                28.8,
-                7
-              ]
-            ],
-            "narration": "This is what Christmas looks like in Cuba. There are long queues for food, the power goes again and again, and water, medicine and petrol are short. The island's power stations are old, and since the start of the year the United States has blocked the oil that would run them. Now Donald Trump says he will decide in the next couple of weeks whether to attack Cuba. China has asked the United States to stop the threats, and to lift the blockade. But for families in Havana it means going into the new year with little light, and not knowing what comes next.",
-            "scenes": [
-              {
-                "say": 2,
-                "word": "power",
-                "kind": "map",
-                "map": "world",
-                "marks": [
-                  {
-                    "id": "cu",
-                    "label": "Havana, Cuba",
-                    "ll": [
-                      23.13,
-                      -82.38
-                    ]
-                  }
-                ]
-              },
-              {
-                "say": 3,
-                "word": "decide",
-                "kind": "number",
-                "big": "In weeks",
-                "small": "he says he will decide",
-                "icon": "clock"
-              },
-              {
-                "say": 4,
-                "word": "China",
-                "kind": "list",
-                "title": "What China asks",
-                "items": [
-                  {
-                    "label": "Stop the threats",
-                    "icon": "shield-alert"
-                  },
-                  {
-                    "label": "Lift the blockade",
-                    "icon": "ship"
-                  }
-                ],
-                "stay": true
-              },
-              {
-                "say": 5,
-                "word": "light",
-                "kind": "list",
-                "title": "Into the new year",
-                "items": [
-                  {
-                    "label": "Little light",
-                    "icon": "zap-off"
-                  },
-                  {
-                    "label": "No word of what comes next",
-                    "icon": "message-square"
-                  }
-                ],
-                "stay": true
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/c1945e0284ca36c02ddd801b15c70b3a8064d485dcc877de1045165eecd5f2e7?t=og",
-                "pageUrl": "https://www.straitstimes.com/world/united-states/china-says-us-should-cease-threats-of-force-against-cuba",
-                "look": "e3a6a6c4c4e44547",
-                "middle": "d484a33733a39743"
-              },
-              {
-                "url": "https://images.wral.com/e2eaeead-be40-51fc-9f86-245f87631b4c?w=1200&#x26;h=630&#x26;height=630",
-                "pageUrl": "https://wral.com/news/state/fact-check-marco-rubio-cuba-energy-united-states-december-2026",
-                "look": "252e0e8ece496ddd",
-                "middle": "63534fcdccceefbd"
-              },
-              {
-                "url": "https://images.wral.com/9d65643f-a8d7-536f-a2c5-68abd0200318",
-                "pageUrl": "https://wral.com/news/state/fact-check-marco-rubio-cuba-energy-united-states-december-2026",
-                "look": "7464654d250d8d4f",
-                "middle": "e26534a4644c0e8d"
-              },
-              {
-                "url": "https://bloximages.chicago2.vip.townnews.com/journalgazette.net/content/tncms/assets/v3/editorial/1/5f/15fd0b7d-46ae-5e0c-aef0-1a2e49c830b6/6b2d9a7a24dba.image.jpg",
-                "pageUrl": "https://www.journalgazette.net/news/world/cubans-find-little-to-celebrate-this-holiday-season-as-hardships-mount-with-sanctions-and-blockade/article_62bb905d-a7e0-594d-899b-e1b71816f85f.html",
-                "look": "b4b46c4d7b2f0f0f",
-                "middle": "7a72ce9cd95b0f0f"
-              }
-            ],
-            "ear": {
-              "heard": 1,
-              "bad": []
-            },
-            "tries": 1
           }
         }
       ]
@@ -10717,6 +10545,6 @@
     "Feeds that failed: dawn: HTTP 429; pti: HTTP 429; gnews-newsminute: HTTP 429"
   ],
   "toppedAt": "2026-12-25T08:33:40.591Z",
-  "revisedAt": "2026-12-25T08:56:06.544Z",
+  "revisedAt": "2026-12-25T08:56:54.693Z",
   "checkedAt": "2026-12-25T08:33:40.591Z"
 }
