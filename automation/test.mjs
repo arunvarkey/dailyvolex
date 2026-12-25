@@ -12207,6 +12207,11 @@ ok('and the word above the headline follows the desk',
   { const n = MO.numbersOn([[0, 0], [3.2, 7], [6, 2]], 5, 9);
     ok('the review writes on each frame which picture it is, so that the one meant is the one moved', n.length === 3 && /text='picture 0'.*between\(t,0\.00,3\.20\)/.test(n[0]) && /text='drawn'/.test(n[1]) && /text='picture 2'.*between\(t,6\.00,9\.00\)/.test(n[2]) && MO.numbersOn().length === 0); }
   ok('a Reel is made again when only some of its pictures are to be shown, as when one is named (scenes.mjs --only)', MO.askedOf({}) !== MO.askedOf({ onlyPictures: ['a.jpg'] }) && MO.askedOf({ onlyPictures: [] }) === MO.askedOf({}));
+  { const st = { headline: 'A', display: 'A', tier: 'lead', photo: {}, ours: 'A.', told: ['B.'], hook: 'C?', picturePages: ['https://a.org/book.jpg'] }, post = { id: 'x-1', kind: 'carousel', story: 'A' };
+    const reel = (motion, more = {}) => ({ id: 'x-1-moving', kind: 'video', of: 'x-1', motion: { script: MO.scriptOf(st), headline: 'A', hook: 'C?', pictures: [{ url: 'https://a.org/insect.jpg' }], narration: MO.narrationOf(st).join(' '), asked: MO.askedOf(st), ...motion }, ...more });
+    const n = (story, r) => MO.stale({ id: 'e', sections: [{ id: 'x', stories: [story], posts: [post, r] }] }).length;
+    ok('a Reel is made again when better pages are given for its pictures, once, and never one looked at and passed (scenes.mjs --pages)', n(st, reel({})) === 0 && n({ ...st, pagesAt: '2' }, reel({})) === 1
+      && n({ ...st, pagesAt: '2' }, reel({ pagesAt: '2' })) === 0 && n({ ...st, pagesAt: '2' }, reel({}, { checked: 'now' })) === 0); }
   ok('a Reel made again starts from the pictures it had, but for a portrait, a place, a film and one passed over', JSON.stringify(had.map(x => x.url)) === JSON.stringify(['https://a.com/1.jpg', 'https://b.com/2.jpg', 'https://d.com/3.jpg'])
     && had[0].file === true && had[0].page === 'https://a.com/n' && !had[1].file && MO.hadPictures({}, null).length === 0
     && MO.hadPictures({ hadPictures: Array.from({ length: 30 }, (_, i) => ({ url: `https://a.com/${i}.jpg` })) }).length === MO.HAD_MOST, JSON.stringify(had));

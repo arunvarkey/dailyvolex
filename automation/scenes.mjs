@@ -80,6 +80,7 @@ export async function main() {
   if (pages != null) {
     const urls = pages.split(',').map(x => x.trim()).filter(Boolean);
     for (const u of urls) if (!/^(?:now:)?https:\/\//.test(u)) throw new Error(`${u} is not an address`);
+    if (JSON.stringify(urls) !== JSON.stringify(story.picturePages || [])) story.pagesAt = new Date().toISOString(); // and the Reel is made again with what stands there
     if (urls.length) story.picturePages = urls; else delete story.picturePages;
   }
   if (who) {

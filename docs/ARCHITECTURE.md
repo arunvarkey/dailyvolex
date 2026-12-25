@@ -3801,6 +3801,12 @@ the page will not be read. A photograph that could not be fetched was passed ove
 never marked FILE. And a story written here by hand, whose first line said the headline over again, lost all its lines on the cards: a cover, and "Follow". Only
 that line goes now, and `from-story.mjs` refuses one that would be drawn with no line at all.
 
+174. **A Reel waited for a picture nobody had been sent to fetch.** The Icelandic book's own address was
+     written in (`scenes.mjs --pages`) after its Reel had been made without it, and nothing made it again:
+     what was asked of its pictures was compared, where to look for them was not. The story now keeps when
+     its pages were last given (`pagesAt`), the Reel which of them it was made from, and one not looked at
+     is made again, once (`stale`).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

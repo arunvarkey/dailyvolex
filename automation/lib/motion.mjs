@@ -896,6 +896,8 @@ export function stale(edition, { held = [], posted = [], voice = null, sound = n
         || (p.motion.narration != null && JSON.stringify(p.motion.plate || null) !== JSON.stringify(story.plate || null))
         // Where its pictures go, set by hand since — and not of one looked at and passed.
         || (p.motion.narration != null && !p.checked && askedOf(story) !== (p.motion.asked ?? askedOf({})))
+        // Better places to look for its pictures, given since: the Icelandic book's own address was written in and the Reel stood waiting without it (2026-12-25).
+        || (p.motion.narration != null && !p.checked && (story.pagesAt || null) !== (p.motion.pagesAt || null))
         // Somebody in a picture named since: shown only as they are spoken of.
         || (p.motion.narration != null && (story.pictureWho || []).some(w => (p.motion.pictures || []).some(x => String(x.url).includes(w.match) && (x.who !== w.name || (x.whoAt ?? null) !== (w.at ?? null)))))
         || (p.motion.narration != null && p.motion.narration !== narrationOf(story).join(' ')))
