@@ -17980,26 +17980,59 @@
             }
           ],
           "photoPassed": [
-            "https://static.india.com/wp-content/uploads/2026/12/1000028323.jpg"
+            "https://static.india.com/wp-content/uploads/2026/12/1000028323.jpg",
+            "https://nasindiav2.103.108.220.126.sslip.io/website-cards/english/73889.jpg?v=179801305802",
+            "https://s3.ap-south-1.amazonaws.com/static.dynamitenews.com/wp-content/uploads/2026/12/King-Box-Office.jpg"
           ],
           "photoPassedLooks": [
             "ce4e7e7e766c6c4c",
-            "0f2fef67e7e7ce96"
+            "0f2fef67e7e7ce96",
+            "8000ccd89e9e9a61",
+            "00001f9e9a9b9d62",
+            "efefe7afefcdcc94",
+            "afcd6b4fce9eae26"
           ],
           "revised": 6,
           "send": "someone who loves Shah Rukh Khan",
           "pictureAt": [
             {
-              "match": "KING-To-Screen",
-              "say": 4,
-              "word": "new"
+              "match": "g7-signs",
+              "say": 1,
+              "word": "Gaiety"
             }
           ],
           "openWith": "1739169-celebrate",
           "moving": {
             "at": "2026-12-25T01:30:20.801Z",
             "made": "entertainment-3-moving"
-          }
+          },
+          "onlyPictures": [
+            "1739169-celebrate",
+            "Shah-Rukh-Khans-KING-To-Screen",
+            "1zb3J0ZC9tZWRpYTA5MDgyZWUwLWZmNmYtMTFmMS05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc",
+            "g7-signs"
+          ],
+          "pictureOld": [
+            "g7-signs"
+          ],
+          "pictureHold": [
+            {
+              "match": "1739169-celebrate",
+              "at": 0.49
+            },
+            {
+              "match": "1zb3J0ZC9tZWRpYTA5MDgyZWUwLWZmNmYtMTFmMS05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc",
+              "at": 0.62
+            },
+            {
+              "match": "Shah-Rukh-Khans-KING-To-Screen",
+              "at": 0.5
+            },
+            {
+              "match": "g7-signs",
+              "at": 0.55
+            }
+          ]
         },
         {
           "headline": "Avengers: Doomsday passes a billion dollars before its first week is over",
@@ -18154,7 +18187,7 @@
                   "label": "Doomsday: $365 million"
                 },
                 {
-                  "label": "Spider-Man, this year, before it"
+                  "label": "The record before: Spider-Man"
                 }
               ]
             },
@@ -18165,6 +18198,14 @@
               "big": "$41.6 million",
               "small": "in India, over its opening",
               "icon": "video"
+            },
+            {
+              "say": 5,
+              "word": "five",
+              "kind": "number",
+              "big": "5 of 5",
+              "small": "Avengers films past a billion",
+              "icon": "trophy"
             }
           ],
           "byHand": true,
@@ -18208,6 +18249,47 @@
             {
               "url": "https://www.superherohype.com/wp-content/uploads/sites/4/2026/12/Avengers_-Doomsday.jpg?resize=1200,630",
               "page": "https://www.superherohype.com/movies/717926-avengers-doomsday-global-box-office-feat-major-blockbusters"
+            }
+          ],
+          "photoPassed": [
+            "https://www.indiaweekly.biz/media-library/avengers-doomsday.jpg?id=68989617&width=1200&height=600&coordinates=0%2C7%2C0%2C673",
+            "https://i.abcnewsfe.com/a/7e5a80d7-29e2-4ca9-9360-91884ab5f2ce/Avengers-gty-sn-261220_1797805148804_hpMain.jpg",
+            "https://i.tribune.com.pk/media/images/avdngers1797985301-0/avdngers1797985301-0.webp"
+          ],
+          "photoPassedLooks": [
+            "4fc7e77371717272",
+            "8d0343a1d0d8f8c0",
+            "2f0e0f0f0b2b6300",
+            "2a2b1f1714d1c900",
+            "73bf1f35616ebebc",
+            "637f35a565cf7f7e"
+          ],
+          "onlyPictures": [
+            "MCDAVDO_WD057_f40f84",
+            "Avengers-gty-sn-261220_1797805148804_hpMain_16x9",
+            "FNY1140_comp_SPI_v0107",
+            "20182874_AP26341708807276-1",
+            "Avengers_-Doomsday.jpg"
+          ],
+          "openWith": "Avengers_-Doomsday.jpg",
+          "pictureHold": [
+            {
+              "match": "Avengers_-Doomsday.jpg",
+              "at": 0.49,
+              "top": 0.1
+            },
+            {
+              "match": "MCDAVDO_WD057_f40f84",
+              "at": 0.62
+            },
+            {
+              "match": "20182874_AP26341708807276-1",
+              "at": 0.48,
+              "top": 0
+            },
+            {
+              "match": "Avengers-gty-sn-261220_1797805148804_hpMain_16x9",
+              "at": 0.5
             }
           ]
         }
