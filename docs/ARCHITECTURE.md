@@ -3868,6 +3868,12 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      now, and then one more try. Only the workflow that makes Reels: those that post are left as they are, and
      start half an hour before their time.
 
+185. **A coaching class's poster is no photograph** (`motion.mjs`, `MARKED`). Two dragonflies found again in Kerala had one
+     picture between them in the newsrooms; looked for further off, the job took an exam class's poster, its name across the top
+     and the insects' in yellow underneath, and opened the Reel on it. Those pages, and one whose animals come out of a picture
+     library, are passed over by name now. The Reel was deleted and the story stays a written post: a story nobody has honest
+     pictures of, and which is about how something looks, is not drawn either.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
