@@ -419,7 +419,7 @@
       "stories": [
         {
           "headline": "42-year-old Punjab anti-drug activist killed in Sangrur village, 7 arrested",
-          "display": "42-year-old Punjab anti-drug activist killed in Sangrur village, 7 arrested",
+          "display": "Seven arrested after killing of man who led a Punjab village’s fight on drugs",
           "original": "42-year-old Punjab anti-drug activist killed in Sangrur village, 7 arrested",
           "truncated": false,
           "lostAttribution": false,
@@ -525,9 +525,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “42-year-old Punjab anti-drug activist killed in Sangrur village, 7 arrested”.",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Seven arrested after killing of man who led a Punjab village’s fight on drugs”.",
           "ours": "Satnam Singh, 42, looked after the campaign against drugs in Palasaur, in Sangrur district.",
-          "revised": 1
+          "revised": 2,
+          "theirHeadline": "42-year-old Punjab anti-drug activist killed in Sangrur village, 7 arrested",
+          "ownHeadline": true
         },
         {
           "headline": "17-year-old beaten, spine broken, shot dead in East Delhi on Christmas Eve",
@@ -2517,7 +2519,7 @@
         {
           "kind": "carousel",
           "id": "india-1",
-          "story": "42-year-old Punjab anti-drug activist killed in Sangrur village, 7 arrested",
+          "story": "Seven arrested after killing of man who led a Punjab village’s fight on drugs",
           "files": [
             "data/editions/2026-12-25-evening/india/1/slide-1.jpg",
             "data/editions/2026-12-25-evening/india/1/slide-2.jpg",
@@ -2526,7 +2528,7 @@
           ],
           "cover": "data/editions/2026-12-25-evening/india/1/slide-1.jpg",
           "small": "data/editions/2026-12-25-evening/india/1/small.jpg",
-          "drawn": "2026-12-25T12:08:05.894Z",
+          "drawn": "2026-12-25T12:10:24.057Z",
           "alts": "data/editions/2026-12-25-evening/india/1/alt.json",
           "caption": "data/editions/2026-12-25-evening/caption-india-1.txt",
           "commentOn": "",
@@ -8217,6 +8219,191 @@
           "noReel": "neither picture shows any of the three animals",
           "carriedFrom": "2026-12-25-midday science-5",
           "revised": 1
+        },
+        {
+          "headline": "Scientists build a cell from lifeless parts that can feed, grow and divide",
+          "display": "Scientists build a cell from lifeless parts that can feed, grow and divide",
+          "original": "In 2026, scientists came the closest yet to creating artificial life",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SCIENCE",
+          "desk": "science",
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Deccan Herald · CNN · Science News · Star Tribune",
+          "sourceNames": [
+            "Deccan Herald",
+            "CNN",
+            "Science News",
+            "Star Tribune"
+          ],
+          "corroboration": 4,
+          "link": "https://www.deccanherald.com/science/in-2026-scientists-came-the-closest-yet-to-creating-artificial-life-2-4266531",
+          "summary": "A team at the University of Minnesota has built a cell, called SpudCell, from parts that were never living.",
+          "summaryFrom": "article",
+          "details": [
+            "A team at the University of Minnesota has built a cell, called SpudCell, from parts that were never living.",
+            "When it is fed it grows, copies its genes and splits into two, and those two can do the same.",
+            "Its makers say it is not alive, but it is described as the closest anybody has come to making life."
+          ],
+          "more": [
+            [
+              "After about five generations, most of the copies have lost some of their genes.",
+              "The work was first made public in July, and has not yet been through a full review by other scientists."
+            ]
+          ],
+          "sources": [
+            {
+              "source": "Deccan Herald",
+              "title": "In 2026, scientists came the closest yet to creating artificial life",
+              "link": "https://www.deccanherald.com/science/in-2026-scientists-came-the-closest-yet-to-creating-artificial-life-2-4266531"
+            },
+            {
+              "source": "CNN",
+              "title": "Scientists say they have made a cell from scratch for first time",
+              "link": "https://www.cnn.com/2026/07/01/science/synthetic-cell-research"
+            },
+            {
+              "source": "Science News",
+              "title": "No, the first synthetic life isn't alive",
+              "link": "https://www.sciencenews.org/article/spudcells-synthetic-life-lab-made-cell"
+            },
+            {
+              "source": "Star Tribune",
+              "title": "U of M researcher creates synthetic cell that could change the world",
+              "link": "https://www.startribune.com/u-of-m-researcher-creates-synthetic-cell-that-could-change-the-world/601863812"
+            }
+          ],
+          "titles": [
+            "In 2026, scientists came the closest yet to creating artificial life",
+            "Scientists say they have made a cell from scratch for first time",
+            "No, the first synthetic life isn't alive",
+            "U of M researcher creates synthetic cell that could change the world"
+          ],
+          "published": "2026-12-25T06:00:00Z",
+          "section": "science",
+          "tier": "lead",
+          "score": 10,
+          "addedAt": "2026-12-25T12:10:37.749Z",
+          "layout": "breaking",
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “Scientists build a cell from lifeless parts that can feed, grow and divide”.",
+          "ours": "It is called SpudCell, it was put together in a laboratory in Minnesota, and its makers say it is not alive.",
+          "ownHeadline": true,
+          "coverLine": "Built, not born",
+          "hook": "It eats, grows and divides, but it is not alive.",
+          "told": [
+            "It is called SpudCell, and a team at the University of Minnesota put it together from parts that were never living.",
+            "When it is fed it grows, copies its genes and splits into two, and then those two do the same.",
+            "Nobody had built a cell from scratch that could do all of that, and it is called the closest anybody has come to making life.",
+            "But it is weak, and after about five generations most of the copies have lost some of their genes.",
+            "Its maker, Kate Adamala, says it shows that growing and dividing need no magic spark, and hopes such cells will one day make medicines."
+          ],
+          "whole": {
+            "news": "Nobody had built a cell from scratch that could do all of that, and it is called the closest anybody has come to making life.",
+            "matters": "Its maker, Kate Adamala, says it shows that growing and dividing need no magic spark, and hopes such cells will one day make medicines."
+          },
+          "toldAt": "2026-12-25T12:10:37.749Z",
+          "looked": [
+            {
+              "say": "SpudCell was built by Kate Adamala's team at the University of Minnesota from non-living components, and takes in nutrients, grows, copies its genome and divides.",
+              "from": [
+                "https://www.deccanherald.com/science/in-2026-scientists-came-the-closest-yet-to-creating-artificial-life-2-4266531",
+                "https://www.startribune.com/u-of-m-researcher-creates-synthetic-cell-that-could-change-the-world/601863812"
+              ]
+            },
+            {
+              "say": "Its makers describe it as the first synthetic cell built from non-living parts to complete a full cell cycle.",
+              "from": [
+                "https://www.cnn.com/2026/07/01/science/synthetic-cell-research",
+                "https://www.science.org/content/article/lab-created-spudcell-marks-major-step-toward-building-life-scratch"
+              ]
+            },
+            {
+              "say": "It is described as the closest scientists have come to creating artificial life, and its makers and other scientists say that it is not alive.",
+              "from": [
+                "https://www.scientificamerican.com/article/in-2026-scientists-came-the-closest-yet-to-creating-artificial-life/",
+                "https://www.sciencenews.org/article/spudcells-synthetic-life-lab-made-cell"
+              ]
+            },
+            {
+              "say": "It divides for about five generations, after which only about 30 percent of the daughter cells still have a complete set of genes.",
+              "from": [
+                "https://www.deccanherald.com/science/in-2026-scientists-came-the-closest-yet-to-creating-artificial-life-2-4266531",
+                "https://www.scientificamerican.com/article/in-2026-scientists-came-the-closest-yet-to-creating-artificial-life/"
+              ]
+            },
+            {
+              "say": "Adamala said engineered cells could one day make medicines, and fuel without petrochemicals; and that growth and replication need no mysterious magical spark.",
+              "from": [
+                "https://www.startribune.com/u-of-m-researcher-creates-synthetic-cell-that-could-change-the-world/601863812",
+                "https://www.yahoo.com/news/science/articles/worlds-first-synthetic-cell-grow-205121428.html"
+              ]
+            }
+          ],
+          "ask": "Would you call it alive?",
+          "send": "someone who loves science",
+          "picturePages": [
+            "now:https://www.startribune.com/u-of-m-researcher-creates-synthetic-cell-that-could-change-the-world/601863812",
+            "now:https://www.cnn.com/2026/07/01/science/synthetic-cell-research",
+            "now:https://www.science.org/content/article/lab-created-spudcell-marks-major-step-toward-building-life-scratch",
+            "now:https://www.yahoo.com/news/science/articles/worlds-first-synthetic-cell-grow-205121428.html",
+            "now:https://www.scientificamerican.com/article/in-2026-scientists-came-the-closest-yet-to-creating-artificial-life/",
+            "now:https://www.sciencenews.org/article/spudcells-synthetic-life-lab-made-cell",
+            "now:https://www.deccanherald.com/science/in-2026-scientists-came-the-closest-yet-to-creating-artificial-life-2-4266531"
+          ],
+          "scenes": [
+            {
+              "say": 2,
+              "word": "fed",
+              "kind": "list",
+              "title": "What it can do",
+              "items": [
+                {
+                  "label": "Feed, and grow",
+                  "icon": "droplets"
+                },
+                {
+                  "label": "Copy its genes",
+                  "icon": "file-text"
+                },
+                {
+                  "label": "Split into two",
+                  "icon": "users"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 4,
+              "word": "five",
+              "kind": "number",
+              "big": "5 generations",
+              "small": "then most have lost some genes",
+              "icon": "trending-down",
+              "stay": true
+            },
+            {
+              "say": 5,
+              "word": "medicines",
+              "kind": "list",
+              "title": "What such cells may make",
+              "items": [
+                {
+                  "label": "Medicines",
+                  "icon": "pill"
+                },
+                {
+                  "label": "Fuel, without oil",
+                  "icon": "fuel"
+                }
+              ],
+              "stay": true
+            }
+          ],
+          "byHand": true,
+          "stat": null,
+          "backdrop": "editorial"
         }
       ],
       "posts": [
@@ -8707,6 +8894,25 @@
           "drawn": "2026-12-25T12:05:00.721Z",
           "alts": "data/editions/2026-12-25-evening/science/3/alt.json",
           "caption": "data/editions/2026-12-25-evening/caption-science-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "science-4",
+          "story": "Scientists build a cell from lifeless parts that can feed, grow and divide",
+          "files": [
+            "data/editions/2026-12-25-evening/science/4/slide-1.jpg",
+            "data/editions/2026-12-25-evening/science/4/slide-2.jpg",
+            "data/editions/2026-12-25-evening/science/4/slide-3.jpg",
+            "data/editions/2026-12-25-evening/science/4/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-25-evening/science/4/slide-1.jpg",
+          "small": "data/editions/2026-12-25-evening/science/4/small.jpg",
+          "drawn": "2026-12-25T12:10:42.469Z",
+          "alts": "data/editions/2026-12-25-evening/science/4/alt.json",
+          "caption": "data/editions/2026-12-25-evening/caption-science-4.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -9218,9 +9424,9 @@
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: \"Goa’s tribal people are a step nearer to sea…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Goa Assembly polls 2027: Centre notifies 1.33 lakh ST population under new reservation law”.",
     "Feeds that failed: newslaundry: answered, with no stories in it; gnews-business: HTTP 429",
-    "3 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "3 of 20 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "toppedAt": "2026-12-25T12:08:56.124Z",
-  "revisedAt": "2026-12-25T12:09:23.102Z",
-  "checkedAt": "2026-12-25T12:08:56.124Z"
+  "toppedAt": "2026-12-25T12:10:37.749Z",
+  "revisedAt": "2026-12-25T12:10:19.148Z",
+  "checkedAt": "2026-12-25T12:10:37.749Z"
 }
