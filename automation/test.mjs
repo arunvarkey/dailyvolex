@@ -11870,6 +11870,8 @@ ok('and the word above the headline follows the desk',
     && HM.whyNotNew(made, { posted: [{ kind: 'video', title: 'A huge mosaic turns up at Alexander’s school (reel)' }] }).length === 1
     && HM.whyNotNew(made, { near: [{ headline: 'Something else', link: 'https://www.one.example/a' }] }).length === 1
     && !HM.whyNotNew(made, { posted: [{ kind: 'video', title: 'Trains stop over fog (reel)' }], near: [{ headline: 'Trains stop over fog', link: 'https://n.example/1' }] }).length);
+  ok('one told again is not given the headline of the one taken off, whose lines its cards would be drawn from', HM.whyNotNew(made, { off: [{ headline: made.display || made.headline, withdrawn: 'wrong' }] }).length === 1
+    && !HM.whyNotNew(made, { off: [{ headline: 'Another altogether', withdrawn: 'wrong' }] }).length);
   const tool = readFileSync(join(TEST_ROOT, 'automation/from-story.mjs'), 'utf8');
   ok('all of them go into the list shown, or none, and nothing marks a Reel of theirs as looked at or free to go', tool.indexOf('if (wrong.length) throw') < tool.indexOf('await saveInPlace(') && !/\.checked\b|\.alone\b/.test(tool));
 }

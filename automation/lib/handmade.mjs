@@ -54,9 +54,12 @@ export function whyNotFit(s, story, { maps = {}, icons = {} } = {}) {
 }
 
 /* Told already: a Reel of it is out ("dont remake old posted reels"), or it is on offer in a list the app shows, whose own story is told instead. */
-export function whyNotNew(story, { posted = [], near = [] } = {}) {
+/* …and never under the very headline of one taken off: a post finds its story by its headline, and the cards of a custody death told again with its count
+   put right were drawn from the wrong one (2026-12-25). `off`: the stories taken off. */
+export function whyNotNew(story, { posted = [], near = [], off = [] } = {}) {
+  const same = off.find(x => [x.display, x.headline].some(h => h && h === (story.display || story.headline)));
   const out = reelOut(story, posted, toldAlready), pages = new Set(story.sources.map(x => pageOf(x.link)));
   const twin = near.find(x => [x.link, ...(x.sources || []).map(y => y.link)].some(u => u && pages.has(pageOf(u)))
     || [story.headline, story.original].some(h => toldAlready(h, [x.headline, x.original, x.display].filter(Boolean).map(title => ({ title })))));
-  return [...(out ? [`a Reel of it went out already: “${String(out.title).replace(/\s*\(reel\)$/, '')}”`] : []), ...(twin ? [`it is on offer already: “${twin.display || twin.headline}”`] : [])];
+  return [...(out ? [`a Reel of it went out already: “${String(out.title).replace(/\s*\(reel\)$/, '')}”`] : []), ...(twin ? [`it is on offer already: “${twin.display || twin.headline}”`] : []), ...(same ? ['one taken off has this very headline, and its cards would be drawn from that one: word it another way'] : [])];
 }

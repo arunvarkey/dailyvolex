@@ -3807,6 +3807,13 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      its pages were last given (`pagesAt`), the Reel which of them it was made from, and one not looked at
      is made again, once (`stale`).
 
+175. **One told again does not keep the headline of the one taken off** (2026-12-25). A death in police custody was
+     put right and put in again under the same headline, and its cards were drawn from the wrong version: a post finds
+     its story by its headline, and the one taken off stands first. `from-story.mjs` now refuses such a headline
+     (`whyNotNew`, `off`). What was wrong in it is a lesson too: two local newsrooms had "the eighth death in five
+     months", the wire "the seventh since July" — eight shootings, seven dead. A count of how often something has
+     happened is looked up outside the story's first reports, and told as "at least" the lower one.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

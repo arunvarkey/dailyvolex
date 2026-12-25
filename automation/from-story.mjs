@@ -38,13 +38,14 @@ async function main() {
   if (!id) throw new Error('there is no list on the app to put it in');
   const kit = { maps: json('automation/explain/maps.json'), icons: json('automation/explain/icons.json').icons };
   const posted = json('data/ledger.json', { posted: [] }).posted || [];
-  const near = (await Promise.all([today.regular, ...(today.breaking || []), ...(today.earlier || [])].map(m => load(ROOT, m.id).catch(() => null)))).filter(Boolean)
-    .flatMap(e => e.sections.flatMap(s => (s.stories || []).filter(x => !x.withdrawn)));
+  const all = (await Promise.all([today.regular, ...(today.breaking || []), ...(today.earlier || [])].map(m => load(ROOT, m.id).catch(() => null)))).filter(Boolean)
+    .flatMap(e => e.sections.flatMap(s => s.stories || []));
+  const near = all.filter(x => !x.withdrawn), off = all.filter(x => x.withdrawn);
   const now = new Date(), wrong = [], ready = [];
   for (const s of given) {
     const desk = DESKS.find(d => d.id === s.section), why = whyNotComplete(s);
     if (!desk) why.push(`“${s.section}” is not a desk: ${DESKS.map(d => d.id).join(', ')}`);
-    if (!why.length) { const story = storyOf(s, now); why.push(...whyNotFit(s, story, kit), ...whyNotNew(story, { posted, near: [...near, ...ready.map(r => r.story)] })); if (!why.length) ready.push({ desk, story }); }
+    if (!why.length) { const story = storyOf(s, now); why.push(...whyNotFit(s, story, kit), ...whyNotNew(story, { posted, near: [...near, ...ready.map(r => r.story)], off })); if (!why.length) ready.push({ desk, story }); }
     if (why.length) wrong.push(`${s.headline || '(no headline)'}\n    ${why.join('\n    ')}`);
   }
   for (const { story } of ready) {
