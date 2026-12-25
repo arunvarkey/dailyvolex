@@ -3775,6 +3775,10 @@ ok('a card cut from a WordPress photograph is asked for whole, and a plain width
   ok('one party\'s attack on another is talk, whichever side makes it, and what happened to people is not',
     ['‘Modi ji, why are you silent?’ Rahul Gandhi targets BJP as former Uttar Pradesh MLA seeks ‘reservation-free’ India', 'BJP slams Congress over remark on Sanatan', 'Akhilesh Yadav takes a dig at BJP over potholes'].every(h => PB.isPublicity(h))
       && !['‘Human life cheap under BJP’: Rahul Gandhi, Kharge, Opposition leaders attack Odisha govt over 42 hooch deaths', 'Rahul Gandhi moves Supreme Court, accuses EC of bias', 'Two TMC workers killed as BJP, TMC clash in Bengal', 'Rahul Gandhi detained during march on Parliament', 'Congress MPs protest against Lakshadweep cargo restrictions'].some(h => PB.isPublicity(h))); }
+{ const PB = await import('./lib/publicity.mjs');
+  ok('a party\'s list of its candidates is its own business, and what came of the list is news',
+    ['Punjab Election 2027: Full List Of Congress Candidates And Their Constituencies', 'BJP releases first list of 71 candidates', 'AAP names 20 candidates for Punjab polls'].every(h => PB.isPublicity(h))
+      && !['Congress leader quits after being left off first list of candidates', 'Protest outside BJP office over second list', 'One in three on Congress first list faces criminal cases', 'NTA publishes full list of candidates who cleared JEE Main'].some(h => PB.isPublicity(h))); }
 ok('a size segment in the path is raised',
   biggerVariants('https://cdn.ex.com/thumb/320/story.jpg')[0] === 'https://cdn.ex.com/thumb/1200/story.jpg');
 ok('a plain url is left alone',

@@ -3889,6 +3889,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      The owner's rule is for both sides. A death, an arrest, a clash, a court asked or a complaint made is that thing's news still.
      Measured on every story offered and posted up to that day: it takes that one headline and no other.
 
+188. **A party's list of its candidates is its own business** (`lib/publicity.mjs`, `isPartyList`): "Full List Of Congress Candidates And
+     Their Constituencies" was a breaking story on 25 December, three hours after one party's attack on another. What a list sets
+     off — somebody quits, somebody on it is charged — is news as before. It takes that one headline out of all offered so far.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

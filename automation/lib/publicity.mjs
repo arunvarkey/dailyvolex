@@ -169,6 +169,15 @@ export function isPartyAttack(title) {
   return [t, t.replace(OPENING, ''), t.replace(QUOTED_FIRST, '')].some(o => PARTY_ATTACKS.test(o)) && !SOMETHING_HAPPENED.test(t.replace(/\battack(?:s|ed)?\b/gi, '')) && !COURT_OR_COMPLAINT.test(t);
 }
 
+/* A party's list of who stands for it: its own business, and a notice for it when printed whole. "Punjab Election 2027: Full List Of
+   Congress Candidates And Their Constituencies" was a breaking story on 2026-12-25. What such a list set off — a leader who quits over
+   it, a protest, somebody on it charged with a crime — is that thing's news. Measured on every story offered and posted to that day:
+   that one, and no other. Pure. */
+const PARTY_NAMED = /\b(?:Congress|BJP|TMC|AAP|SP|BSP|RJD|JD\(U\)|JDU|DMK|AIADMK|CPI\(M\)|CPM|Shiv Sena|NCP|AIMIM|BRS|TDP|YSRCP|JMM|SAD|Akali Dal|TVK|Jan Suraaj)\b/;
+const LIST_OF_THEIRS = /\b(?:first|second|third|fourth|fifth|final|full|complete|\d+(?:st|nd|rd|th))\s+list\b|\blist of (?:\d+ )?(?:its )?(?:candidates|nominees|star campaigners)|\bcandidates?[’']? list\b|\bnames? \d+ candidates|\bstar campaigners\b/i;
+const CAME_OF_THE_LIST = /\b(?:denied|quits?|resign\w*|protest\w*|criminal|murder|rape|accused|booked|arrest\w*|dead|dies|killed|court|HC|SC|riot|ticket row|suicide)\b/i;
+export const isPartyList = title => PARTY_NAMED.test(String(title || '')) && LIST_OF_THEIRS.test(String(title || '')) && !CAME_OF_THE_LIST.test(String(title || ''));
+
 // Another country's government is not this rule's: lib/sections.mjs knows
 // what names abroad and what names home, and is handed in so that this file
 // imports nothing. A headline that names both is India's.
@@ -201,7 +210,7 @@ const CAME_OF_IT = /\b(?:sign(?:s|ed)?|ink(?:s|ed)?|seal(?:s|ed)?|clinch(?:es|ed
 const REMEMBRANCE = new RegExp(`^${WHO}\\b[^;:]{0,90}?\\b(?:pays?|paid|offers?|offered|lays?|laid)\\s+(?:a\\s+)?(?:floral\\s+)?(?:tributes?|homage|wreaths?|respects)\\b`, 'i');
 export function isPublicity(title, { abroad = () => false, home = () => false } = {}) {
   const t = String(title || '').trim();
-  if (isPartyAttack(t)) return true;
+  if (isPartyAttack(t) || isPartyList(t)) return true;
   if (t && !(abroad(t) && !home(t)) && [t, t.replace(OPENING, '')].some(o => REMEMBRANCE.test(o)) && !QUESTIONED.test(t)) return true;
   if (t && abroad(t) && [t, t.replace(OPENING, '')].some(o => UNION_ABROAD.test(o)))
     return !CAME_OF_IT.test(t) && !AFFECTS_PEOPLE.test(t) && !QUESTIONED.test(t) && !SOMETHING_HAPPENED.test(t);
