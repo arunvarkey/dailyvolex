@@ -2717,7 +2717,23 @@
           "scenes": [
             {
               "say": 1,
-              "word": "drivers",
+              "word": "Rubel",
+              "kind": "map",
+              "map": "india",
+              "marks": [
+                {
+                  "id": "wb",
+                  "label": "Nadia, West Bengal",
+                  "ll": [
+                    23.47,
+                    88.56
+                  ]
+                }
+              ]
+            },
+            {
+              "say": 1,
+              "word": "schoolchildren",
               "kind": "list",
               "title": "The crash, on Wednesday",
               "items": [
@@ -2728,28 +2744,26 @@
                 {
                   "label": "Their van's driver killed",
                   "icon": "car"
-                },
-                {
-                  "label": "Two truck drivers held",
-                  "icon": "truck"
                 }
-              ]
+              ],
+              "stay": true
             },
             {
               "say": 2,
               "word": "court",
-              "kind": "list",
-              "title": "What came next",
-              "items": [
-                {
-                  "label": "Thursday: 10 days of questioning",
-                  "icon": "gavel"
-                },
-                {
-                  "label": "Friday: shot dead",
-                  "icon": "siren"
-                }
-              ]
+              "kind": "number",
+              "big": "10 days",
+              "small": "to question him, a court said",
+              "icon": "gavel"
+            },
+            {
+              "say": 2,
+              "word": "Friday",
+              "kind": "number",
+              "big": "Next morning",
+              "small": "he was shot dead",
+              "icon": "siren",
+              "stay": true
             },
             {
               "say": 3,
