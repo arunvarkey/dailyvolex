@@ -6730,7 +6730,25 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-25T09:34:29.940Z",
+            "made": "world-8-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://www.tanea.gr/app/uploads/2026/12/SANTA_SUP1-1200x630.jpg?v=1797770838",
+              "page": "https://www.tanea.gr/2026/12/20/greece/6o-santa-sup-sti-thessaloniki-oi-agioi-vasilides-epiasan-koupi-ston-thermaiko/"
+            },
+            {
+              "url": "https://www.tanea.gr/app/uploads/2026/12/SANTA_SUP2.jpg",
+              "page": "https://www.tanea.gr/2026/12/20/greece/6o-santa-sup-sti-thessaloniki-oi-agioi-vasilides-epiasan-koupi-ston-thermaiko/"
+            },
+            {
+              "url": "https://static.asianetnews.com/images/w-1280,h-720,format-jpg,imgid-01maknpc7ane8v97v9b82nxwd8,imgname-1-1798104101098.avif",
+              "page": "https://newsable.asianetnews.com/gallery/world/christmas-2026-santa-claus-spotted-in-unusual-places-around-the-world-see-stunning-photos-nlunl22"
+            }
+          ]
         }
       ],
       "posts": [
@@ -8079,6 +8097,186 @@
                 "pageUrl": "https://www.journalgazette.net/news/world/cubans-find-little-to-celebrate-this-holiday-season-as-hardships-mount-with-sanctions-and-blockade/article_62bb905d-a7e0-594d-899b-e1b71816f85f.html",
                 "look": "b4b46c4d7b2f0f0f",
                 "middle": "7a72ce9cd95b0f0f"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
+        },
+        {
+          "kind": "video",
+          "id": "world-8-moving",
+          "of": "world-8",
+          "story": "Santa has turned up on a mountain, at sea and in an aquarium this Christmas",
+          "files": [
+            "data/editions/2026-12-25-midday/world/8/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25-midday/world/8/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25-midday/world/8/moving-cover.jpg",
+          "small": "data/editions/2026-12-25-midday/world/8/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25-midday/caption-world-8-moving.txt",
+          "alts": "",
+          "coverKey": "1|Santa, among the sharks",
+          "drawn": "2026-12-25T09:34:29.940Z",
+          "seconds": 31,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T09:34:29.940Z",
+            "script": "Santa has been seen in some odd places this Christmas, and in one of them he brought food for people with no home.",
+            "headline": "Santa has turned up on a mountain, at sea and in an aquarium this Christmas",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[null,null,null]",
+            "send": "someone who still loves Santa",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.34,
+              "wpm": 198,
+              "sharp": 1200,
+              "asks": 1,
+              "mine": 0.39,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 9.25,
+              "quiet": false
+            },
+            "hook": "This Santa has sharks to feed.",
+            "heard": 0.9365079365079364,
+            "look": "frame",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                2.2,
+                1
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                7.4,
+                0
+              ],
+              [
+                10.5,
+                1
+              ],
+              [
+                13.2,
+                2
+              ],
+              [
+                15.2,
+                3
+              ],
+              [
+                18.6,
+                0
+              ],
+              [
+                20.6,
+                4
+              ],
+              [
+                23.3,
+                5
+              ],
+              [
+                25.9,
+                5
+              ]
+            ],
+            "narration": "This Santa has sharks to feed. He is Felippe Luna, a diver at the aquarium in Rio de Janeiro, and Santa is in the tank again today. In Seoul, a group of Santas went up a mountain, to wish climbers a safe new year. And in Thessaloniki, in Greece, about 40 of them crossed the bay standing on paddleboards. They did it for more than the photographs: the food collected goes to people who have no home. Sharks, mountains or the sea, that part of the job has not changed.",
+            "scenes": [
+              {
+                "say": 3,
+                "word": "40",
+                "kind": "number",
+                "big": "About 40",
+                "small": "Santas, standing on paddleboards",
+                "icon": "waves"
+              },
+              {
+                "say": 4,
+                "word": "food",
+                "kind": "number",
+                "big": "Food",
+                "small": "for people who have no home",
+                "icon": "house",
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "Sharks",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "br",
+                    "label": "Rio de Janeiro",
+                    "ll": [
+                      -22.9,
+                      -43.2
+                    ]
+                  },
+                  {
+                    "id": "gr",
+                    "label": "Thessaloniki",
+                    "ll": [
+                      40.63,
+                      22.94
+                    ]
+                  },
+                  {
+                    "id": "kr",
+                    "label": "Seoul",
+                    "ll": [
+                      37.65,
+                      126.98
+                    ]
+                  }
+                ],
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://www.tanea.gr/app/uploads/2026/12/SANTA_SUP1-1200x630.jpg?v=1797770838",
+                "pageUrl": "https://www.tanea.gr/2026/12/20/greece/6o-santa-sup-sti-thessaloniki-oi-agioi-vasilides-epiasan-koupi-ston-thermaiko/",
+                "look": "3020001858505070",
+                "middle": "e0800514a424a4a4"
+              },
+              {
+                "url": "https://www.tanea.gr/app/uploads/2026/12/SANTA_SUP2.jpg",
+                "pageUrl": "https://www.tanea.gr/2026/12/20/greece/6o-santa-sup-sti-thessaloniki-oi-agioi-vasilides-epiasan-koupi-ston-thermaiko/",
+                "look": "8000004000001060",
+                "middle": "0000a080a02030e0"
+              },
+              {
+                "url": "https://static.asianetnews.com/images/w-1280,h-720,format-jpg,imgid-01maknpc7ane8v97v9b82nxwd8,imgname-1-1798104101098.avif",
+                "pageUrl": "https://newsable.asianetnews.com/gallery/world/christmas-2026-santa-claus-spotted-in-unusual-places-around-the-world-see-stunning-photos-nlunl22",
+                "look": "80cc4c4c61f171b0",
+                "middle": "284c9686e66aec59"
               }
             ],
             "ear": {
@@ -11239,6 +11437,6 @@
     "Feeds that failed: dawn: HTTP 429; pti: HTTP 429; gnews-newsminute: HTTP 429"
   ],
   "toppedAt": "2026-12-25T09:16:07.984Z",
-  "revisedAt": "2026-12-25T09:26:38.914Z",
+  "revisedAt": "2026-12-25T09:34:29.940Z",
   "checkedAt": "2026-12-25T09:16:07.984Z"
 }
