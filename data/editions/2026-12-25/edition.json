@@ -2279,6 +2279,10 @@
               "plane"
             ],
             "tone": "plum"
+          },
+          "moving": {
+            "at": "2026-12-25T03:56:55.250Z",
+            "made": "india-13-moving"
           }
         }
       ],
@@ -2341,6 +2345,227 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-13-moving",
+          "of": "india-13",
+          "story": "Join a protest in India on a foreign passport, and you can be sent home",
+          "files": [
+            "data/editions/2026-12-25/india/13/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25/india/13/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25/india/13/moving-cover.jpg",
+          "small": "data/editions/2026-12-25/india/13/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25/caption-india-13-moving.txt",
+          "alts": "",
+          "coverKey": "1|March, and be sent home",
+          "drawn": "2026-12-25T03:56:55.250Z",
+          "seconds": 41,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T03:56:55.250Z",
+            "script": "An order of December 21 bars foreigners from protesting against the State, and it covers people of Indian origin with an OCI card.",
+            "headline": "Join a protest in India on a foreign passport, and you can be sent home",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[\"41dff18e-39dd-4599\",null,null,[{\"match\":\"bollywood-actor-imran-khan\",\"at\":0.45,\"top\":0.1},{\"match\":\"41dff18e-39dd-4599\",\"at\":0.45}],{\"old\":[\"all\"]},{\"where\":\"India · December 21\"}]",
+            "send": "someone with an OCI card",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.53,
+              "wpm": 183,
+              "sharp": 1440,
+              "asks": 2,
+              "mine": 1,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 5.18,
+              "quiet": false
+            },
+            "hook": "Can a protest get you sent out of India?",
+            "heard": 0.9895833333333334,
+            "look": "frame",
+            "mood": "alarm",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                2.6,
+                1
+              ],
+              [
+                6.1,
+                1
+              ],
+              [
+                9.5,
+                0
+              ],
+              [
+                11.8,
+                2
+              ],
+              [
+                14.4,
+                2
+              ],
+              [
+                16.5,
+                3
+              ],
+              [
+                19.7,
+                3
+              ],
+              [
+                22.6,
+                0
+              ],
+              [
+                25.4,
+                0
+              ],
+              [
+                27.7,
+                4
+              ],
+              [
+                30.1,
+                4
+              ],
+              [
+                32.3,
+                5
+              ],
+              [
+                35.6,
+                5
+              ]
+            ],
+            "narration": "Can a protest get you sent out of India? If you hold a foreign passport it can, and that takes in people of Indian origin who live here on an OCI card. An order of December 21 keeps them out of marches, strikes and speeches against the State or its building projects. Now Canada has changed its travel advice, and warns that joining in could end in deportation. The actor Imran Khan, a US citizen, was told to leave after a protest in Mumbai in October, and the High Court has put that on hold until January. An Indian citizen may still march, but the cousin from Toronto walking alongside can be put on a plane.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "passport",
+                "kind": "list",
+                "title": "Whom it covers",
+                "items": [
+                  {
+                    "label": "A foreign passport",
+                    "icon": "globe"
+                  },
+                  {
+                    "label": "An OCI card",
+                    "icon": "id-card"
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "marches",
+                "kind": "list",
+                "title": "Barred to them since December 21",
+                "items": [
+                  {
+                    "label": "Marches and protests",
+                    "icon": "megaphone"
+                  },
+                  {
+                    "label": "Strikes",
+                    "icon": "hammer"
+                  },
+                  {
+                    "label": "Speeches against the State",
+                    "icon": "message-square"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "Canada",
+                "kind": "number",
+                "big": "Deportation",
+                "small": "what Canada now warns of",
+                "icon": "plane"
+              },
+              {
+                "say": 4,
+                "word": "October",
+                "kind": "list",
+                "title": "Imran Khan, the actor",
+                "items": [
+                  {
+                    "label": "October: told to leave",
+                    "icon": "signpost"
+                  },
+                  {
+                    "label": "Now: on hold",
+                    "icon": "clock"
+                  },
+                  {
+                    "label": "January 4: back in court",
+                    "icon": "gavel"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "citizen",
+                "kind": "list",
+                "title": "The same march",
+                "items": [
+                  {
+                    "label": "Indian citizen: free to join",
+                    "icon": "users"
+                  },
+                  {
+                    "label": "OCI card: can be sent home",
+                    "icon": "plane"
+                  }
+                ],
+                "stay": true
+              }
+            ],
+            "plate": {
+              "icons": [
+                "megaphone",
+                "id-card",
+                "plane"
+              ],
+              "tone": "plum"
+            },
+            "pictures": [
+              {
+                "url": "drawn:megaphone+id-card+plane",
+                "pageUrl": null,
+                "look": "4c0f3b25310ecfb5",
+                "middle": "4c0f3b2531174eb5",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -6554,7 +6779,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "1 of 11 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-25T03:56:42.063Z",
+  "revisedAt": "2026-12-25T03:56:55.250Z",
   "toppedAt": "2026-12-25T03:04:25.449Z",
   "checkedAt": "2026-12-25T03:04:25.449Z"
 }
