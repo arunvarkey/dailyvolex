@@ -589,6 +589,13 @@ export const SAME_PHOTO = 12;           // of 64 bits: the same photograph
    the sizes written into it. Two addresses with one name are one picture
    (2026-12-19: Ecuador's floods came as three "different" pictures — one
    agency frame at three crops). Too short a name says nothing. Pure. */
+/* One file at one address, whatever size is asked of it: "/1891229/jake-paul.jpg", and the same with ?w=1600&h=900 and ?w=1600&h=1200,
+   were three pictures, "jake-paul" being too short a name to go by, and Jake Paul's last sentence had all three and never its
+   drawing (2026-12-25). Only where the address itself ends in a picture's name: "/image?id=7" and "?id=8" are two. Pure. */
+export function sameFile(a, b) {
+  const at = u => { try { const x = new URL(String(u)); return /\/[^/]*[a-z][^/]*\.(?:jpe?g|png|webp|avif)$/i.test(x.pathname) && !/\/(?:image|photo|picture|img|resize|thumb|get)[-_]?\.\w+$/i.test(x.pathname) ? x.host + x.pathname : ''; } catch { return ''; } };
+  return !!at(a) && at(a) === at(b);
+}
 export function photoName(url) {
   let path = '';
   try { path = new URL(String(url)).pathname; } catch { return ''; }
@@ -663,7 +670,7 @@ export function hadPictures(story, post = null) {
 export function passedOver(story, url, pageUrl = null) {
   const passed = (story?.photoPassed || []).filter(Boolean);
   if (!passed.length) return false;
-  if (passed.includes(url) || (pageUrl && passed.includes(pageUrl))) return true;
+  if (passed.includes(url) || (pageUrl && passed.includes(pageUrl)) || passed.some(x => sameFile(x, url))) return true;
   const name = photoName(url);
   return !!name && passed.some(x => photoName(x) === name);
 }
@@ -688,6 +695,7 @@ export function passedLook(story, pic) {
 }
 export function samePhoto(a, b) {
   if (a.url === b.url) return true;
+  if (sameFile(a.url, b.url)) return true;
   const na = photoName(a.url), nb = photoName(b.url);
   if (na && na === nb) return true;
   const pairs = [[a.hash, b.hash], [a.middle, b.middle], [a.hash, b.middle], [a.middle, b.hash]].filter(([x, y]) => x && y);

@@ -10184,7 +10184,7 @@
       "stories": [
         {
           "headline": "Jake Paul is knocked out in Dubai, after saying he would retire if he lost",
-          "display": "Jake Paul is knocked out in Dubai, after saying he would retire if he lost",
+          "display": "Jake Paul is knocked out by Cedric Doumbe with one second of the round left",
           "original": "Fight results: Doumbe stops Paul, Cameron retains titles against Mayer",
           "truncated": false,
           "lostAttribution": false,
@@ -10202,10 +10202,9 @@
           ],
           "corroboration": 4,
           "link": "https://www.espn.co.uk/boxing/story/_/id/50861824/jake-paul-cedric-doumbe-live-updates-results-analysis",
-          "summary": "Cedric Doumbe knocked out Jake Paul in the sixth round in Dubai on Christmas Eve, with one second of the round left.",
+          "summary": "Paul had said before the fight that he would retire if he lost.",
           "summaryFrom": "article",
           "details": [
-            "Cedric Doumbe knocked out Jake Paul in the sixth round in Dubai on Christmas Eve, with one second of the round left.",
             "Paul had said before the fight that he would retire if he lost.",
             "He went to hospital to be checked and posted a joking video from his bed."
           ],
@@ -10250,24 +10249,24 @@
           "score": 10,
           "addedAt": "2026-12-25T07:03:50.737Z",
           "layout": "breaking",
-          "alt": "A news card from @dailyvolex, headed BOXING. It reads: “Jake Paul is knocked out in Dubai, after saying he would retire if he lost”.",
+          "alt": "A news card from @dailyvolex, headed BOXING. It reads: “Jake Paul is knocked out by Cedric Doumbe with one second of the round left”.",
           "ours": "The man from YouTube who took up boxing fell to Cedric Doumbe in the sixth round, and then backed away from his promise to retire.",
           "ownHeadline": true,
           "coverLine": "He said he'd retire if he lost",
-          "hook": "He promised to retire if he lost this fight.",
+          "hook": "He vowed to retire if he lost.",
           "told": [
             "He is Jake Paul, who made his name on YouTube before he took up boxing, and in Dubai on Christmas Eve he lost.",
             "In the sixth round, with one second of it left, Cedric Doumbe caught him with an overhand left and knocked him out.",
             "It was Paul's first fight in a year, since Anthony Joshua broke his jaw.",
             "And the man who beat him came from kickboxing and mixed martial arts.",
-            "Paul went to hospital to be checked, and from his bed he joked about whether he had won.",
-            "But asked in the ring about his promise, he backed away from it, and now KSI wants to fight him."
+            "Paul went to hospital, and from his bed he joked about whether he had won.",
+            "But asked in the ring about his promise, he backed away from it, and now KSI, another YouTuber, wants to fight him."
           ],
           "whole": {
             "news": "He is Jake Paul, who made his name on YouTube before he took up boxing, and in Dubai on Christmas Eve he lost.",
-            "matters": "But asked in the ring about his promise, he backed away from it, and now KSI wants to fight him."
+            "matters": "But asked in the ring about his promise, he backed away from it, and now KSI, another YouTuber, wants to fight him."
           },
-          "toldAt": "2026-12-25T09:22:39.259Z",
+          "toldAt": "2026-12-25T09:51:40.518Z",
           "looked": [
             {
               "say": "Cedric Doumbe knocked out Jake Paul with an overhand left at 2:59 of the sixth round at the Coca-Cola Arena in Dubai on December 24, 2026.",
@@ -10303,9 +10302,16 @@
                 "https://sports.yahoo.com/boxing/breaking-news/article/jake-paul-hospitalized-after-brutal-cedric-doumbe-ko-loss-pauls-co-promoter-addresses-stars-boxing-future-001230296.html",
                 "https://brobible.com/sports/article/jake-paul-posts-video-from-his-hospital-bed-after-getting-brutally-knocked-out/"
               ]
+            },
+            {
+              "say": "KSI, another YouTuber who boxes, challenged Jake Paul in the ring after the fight.",
+              "from": [
+                "https://www.yardbarker.com/boxing/articles/ksi_challenge_puts_jake_pauls_retirement_pledge_in_doubt/s1_17059_44758185",
+                "https://www.martincid.com/sports-en/jake-paul-doumbe-loss-retirement-vow-ksi-fight/"
+              ]
             }
           ],
-          "ask": "Will he keep his word, do you think?",
+          "ask": "Would you have kept your word?",
           "send": "someone who loves a big fight",
           "picturePages": [
             "now:https://sports.yahoo.com/boxing/articles/c-dric-doumb-knocks-jake-001533209.html",
@@ -10333,36 +10339,41 @@
             },
             {
               "say": 3,
-              "word": "year",
+              "word": "first",
               "kind": "list",
               "title": "His last two fights",
               "items": [
                 {
-                  "label": "2025: Anthony Joshua, lost"
+                  "label": "2025: Anthony Joshua, lost",
+                  "icon": "calendar"
                 },
                 {
-                  "label": "2026: Cedric Doumbe, lost"
+                  "label": "2026: Cedric Doumbe, lost",
+                  "icon": "calendar"
                 }
-              ]
+              ],
+              "stay": true
             },
             {
               "say": 4,
-              "word": "kickboxing",
+              "word": "man",
               "kind": "list",
               "title": "Where the winner came from",
               "items": [
                 {
-                  "label": "Kickboxing"
+                  "label": "Kickboxing",
+                  "icon": "dumbbell"
                 },
                 {
-                  "label": "Mixed martial arts"
+                  "label": "Mixed martial arts",
+                  "icon": "medal"
                 }
               ],
               "stay": true
             },
             {
               "say": 6,
-              "word": "promise",
+              "word": "asked",
               "kind": "list",
               "title": "His promise",
               "items": [
@@ -10464,24 +10475,19 @@
               "word": "boxing"
             },
             {
-              "match": "75b1a909a93718eb336856e880cba3b8",
+              "match": "65c731e177fed3049dd2b9c480f7aa8f",
               "say": 2,
-              "word": "caught"
+              "word": "Cedric"
             },
             {
-              "match": "65c731e177fed3049dd2b9c480f7aa8f",
-              "say": 4,
-              "word": "man"
+              "match": "75b1a909a93718eb336856e880cba3b8",
+              "say": 2,
+              "word": "overhand"
             },
             {
               "match": "emirates-boxing",
               "say": 5,
               "word": "hospital"
-            },
-            {
-              "match": "1891229/jake-paul.jpg",
-              "say": 6,
-              "word": "asked"
             }
           ],
           "pictureHold": [
@@ -10521,14 +10527,14 @@
           },
           "goBy": "2026-12-25T13:30:00.000Z",
           "carriedFrom": "2026-12-25 sports-3",
-          "revised": 3
+          "revised": 6
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "sports-1",
-          "story": "Jake Paul is knocked out in Dubai, after saying he would retire if he lost",
+          "story": "Jake Paul is knocked out by Cedric Doumbe with one second of the round left",
           "files": [
             "data/editions/2026-12-25-midday/sports/1/slide-1.jpg",
             "data/editions/2026-12-25-midday/sports/1/slide-2.jpg",
@@ -10537,7 +10543,7 @@
           ],
           "cover": "data/editions/2026-12-25-midday/sports/1/slide-1.jpg",
           "small": "data/editions/2026-12-25-midday/sports/1/small.jpg",
-          "drawn": "2026-12-25T09:22:25.568Z",
+          "drawn": "2026-12-25T09:51:20.741Z",
           "alts": "data/editions/2026-12-25-midday/sports/1/alt.json",
           "caption": "data/editions/2026-12-25-midday/caption-sports-1.txt",
           "commentOn": "",
@@ -10548,7 +10554,7 @@
           "kind": "video",
           "id": "sports-1-moving",
           "of": "sports-1",
-          "story": "Jake Paul is knocked out in Dubai, after saying he would retire if he lost",
+          "story": "Jake Paul is knocked out by Cedric Doumbe with one second of the round left",
           "files": [
             "data/editions/2026-12-25-midday/sports/1/moving.mp4"
           ],
@@ -11906,6 +11912,6 @@
     "Feeds that failed: dawn: HTTP 429; pti: HTTP 429; gnews-newsminute: HTTP 429"
   ],
   "toppedAt": "2026-12-25T09:49:23.239Z",
-  "revisedAt": "2026-12-25T09:49:28.614Z",
+  "revisedAt": "2026-12-25T09:51:40.518Z",
   "checkedAt": "2026-12-25T09:49:23.239Z"
 }

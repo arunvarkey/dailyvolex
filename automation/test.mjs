@@ -11255,6 +11255,13 @@ ok('and the word above the headline follows the desk',
     ok('a file picture says FILE on it', /S\.files \|\| \[\]\)\[top\.pic\]/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'))
       && JSON.stringify(MO.spec({ display: 'x' }, { photo: 'a', photos: ['a', 'b'], files: [false, true] }).files) === '[false,true]');
   }
+  {
+    const J = 'https://d.ibtimes.com.au/en/full/1891229/jake-paul.jpg';
+    ok('one file asked for at three sizes is one photograph, however short its name; two pictures told apart only by what follows the question mark are two',
+      MO.samePhoto({ url: J }, { url: J + '?w=1600&h=900&l=43' }) && MO.sameFile(J + '?w=1600&h=1200', J + '?w=1600&h=900') && MO.passedOver({ photoPassed: [J] }, J + '?w=1600&h=900')
+        && !MO.samePhoto({ url: 'https://a.com/image.jpg?id=7' }, { url: 'https://a.com/image.jpg?id=8' }) && !MO.sameFile('https://a.com/image?id=7', 'https://a.com/image?id=8')
+        && !MO.sameFile(J, 'https://d.ibtimes.com.au/en/full/1891230/jake-paul.jpg') && !MO.sameFile('', ''));
+  }
   ok('a picture passed over is passed over at any size or crop its newsroom serves',
     MO.passedOver({ photoPassed: ['https://cassette.sphdigital.com.sg/image/straitstimes/bab5b17fa05e0371681e226262333edefddf0afba915e64f517680501c51b9ec?t=og'] },
       'https://cassette.sphdigital.com.sg/image/straitstimes/bab5b17fa05e0371681e226262333edefddf0afba915e64f517680501c51b9ec')

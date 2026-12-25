@@ -3849,6 +3849,11 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      `scenes.mjs --where` still says it by hand. A story of several places is written around the one its photographs are of,
      and the others are drawn. Happy stories (charity, volunteers, a rescue centre, Santas) have the lighter bed (`moodOf`).
 
+182. **One file at three sizes is one photograph** (`sameFile`, `automation/lib/motion.mjs`). "jake-paul.jpg" and the same with
+     two sizes asked of it went into one Reel as three pictures, all of them due at the last sentence, and the drawing made
+     for that sentence never had its turn. Its name was too short to go by. The same address ending in a picture's name is the
+     same picture, whatever follows the question mark; also when it is passed over.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
