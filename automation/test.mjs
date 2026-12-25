@@ -11215,6 +11215,7 @@ ok('and the word above the headline follows the desk',
         && n({ desk: 'entertainment', text: 'x' }, { query: { pages: [who('Imran Khan', 'Indian actor (born 1983)')] } }) === 1
         && FP.withNamesakes(['Imran Khan', 'Kyiv', 'Imran Khan (actor)']).join('|') === 'Imran Khan|Kyiv|Imran Khan (actor)|Imran Khan (disambiguation)'
         && /withNamesakes\(asked/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')); })());
+    ok('an old picture passed over as today’s may still be had as a file picture, from the page named for it', /fileByAddress\(u, story\.published\)\)\) \{ tries\.forEach\(u => seen\.delete\(u\)\);/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
     ok('a portrait asked for by name has room beyond the three', (() => {
       const four = ['A One', 'B Two', 'C Three', 'D Four'].map(t => ({ title: t, name: t }));
       const back = { query: { pages: four.map((x, i) => ({ title: x.title, description: 'Chess player', pageimage: `${i}.jpg`, thumbnail: { source: `https://upload.wikimedia.org/a/${i}.jpg`, width: 1200, height: 1600 } })) } };

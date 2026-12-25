@@ -3830,6 +3830,11 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      any other, a name that several people are known by (its "(disambiguation)" page is asked for too) is shown only
      where the story calls them what Wikipedia calls them (`filePictures`). Seen on the frame sheet, before it went out.
 
+179. **An old picture is offered once more, as a file one** (2026-12-25). A look back at the year's new animals was
+     told on December 25 with reports of April: their photographs were passed over as too old to be the day's, and
+     then never looked at again when the same pages came up as file pictures (`seen`). And a place is left out when
+     those who guard something ask for it: the gecko is taken for the pet trade, and its hills are not named.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
