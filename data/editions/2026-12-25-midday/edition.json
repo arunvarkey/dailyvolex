@@ -5484,7 +5484,7 @@
             },
             {
               "say": 3,
-              "word": "One",
+              "word": "other",
               "kind": "list",
               "title": "How it came up",
               "items": [
@@ -5496,15 +5496,17 @@
                   "label": "The other lifted it out",
                   "icon": "hand-coins"
                 }
-              ]
+              ],
+              "stay": true
             },
             {
               "say": 4,
-              "word": "back",
+              "word": "not",
               "kind": "number",
               "big": "Not hurt",
               "small": "and back with its mother",
-              "icon": "paw-print"
+              "icon": "paw-print",
+              "stay": true
             },
             {
               "say": 5,
@@ -5531,18 +5533,10 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "moving": {
-            "at": "2026-12-25T08:16:03.889Z",
-            "made": "world-6-moving"
-          },
           "hadPictures": [
             {
               "url": "https://gray-wsmv-prod.gtv-cdn.com/resizer/v2/UYTHWGWG75AVTARXV6ZNYIIMSA.jpg?auth=423599728d4313ed61a9ad339a1a2dc4ab93d46c089dfeea6ee727efed6e85a4&width=1200&height=600&smart=false&focal=392%2C696",
               "page": "https://www.wsmv.com/2026/12/22/rescue-crews-uncover-underground-cavern-while-rescuing-calf-sinkhole-middle-tennessee/"
-            },
-            {
-              "url": "https://s.yimg.com/lo/mysterio/api/550734795b0ce3b551093def9be1a7ab178a53ac1c7fe7905f9821ddb6f141c5/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fparade_250%2F2e1bb9fa467767bf3e1616c45fb33daa.jpg",
-              "page": "https://www.yahoo.com/news/science/articles/rescuers-save-calf-sinkhole-discover-164857639.html"
             },
             {
               "url": "https://s.yimg.com/lo/mysterio/api/844bfddeeab86fcdaf8c4452a776aadde3f3941af4b28ce468afd96f20db97fa/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fwkrn_articles_723%2F0ed59014f0ca02745f4b7a9bbc53a19a.jpg",
@@ -5556,7 +5550,44 @@
               "url": "https://s.yimg.com/lo/mysterio/api/31fb80d0a879521add90711e5d67d5ed853419032b7dd449c9aef4817a392793/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fwkrn_articles_723%2F552b6eae7a2625fd080c1f8550035037.jpg",
               "page": "https://www.yahoo.com/news/articles/calf-rescued-dickson-county-cavern-133405512.html"
             }
-          ]
+          ],
+          "photoPassed": [
+            "https://s.yimg.com/lo/mysterio/api/550734795b0ce3b551093def9be1a7ab178a53ac1c7fe7905f9821ddb6f141c5/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fparade_250%2F2e1bb9fa467767bf3e1616c45fb33daa.jpg"
+          ],
+          "photoPassedLooks": [
+            "0c0747071f262713",
+            "874b471f1f3f262f"
+          ],
+          "pictureAt": [
+            {
+              "match": "844bfddeeab86fcdaf8c4452a776aadde3f3941af4b28ce468afd96f20db97fa",
+              "say": 2,
+              "word": "rescuers"
+            },
+            {
+              "match": "0a7a3dd19983cb4216735bb438e5cbf9848815aa0458b95521ed8e63b1a52745",
+              "say": 1,
+              "word": "owner"
+            },
+            {
+              "match": "UYTHWGWG75AVTARXV6ZNYIIMSA",
+              "say": 2,
+              "word": "looking"
+            },
+            {
+              "match": "31fb80d0a879521add90711e5d67d5ed853419032b7dd449c9aef4817a392793",
+              "say": 3,
+              "word": "One"
+            }
+          ],
+          "pictureHold": [
+            {
+              "match": "UYTHWGWG75AVTARXV6ZNYIIMSA",
+              "at": 0.92,
+              "top": 0
+            }
+          ],
+          "openWith": "UYTHWGWG75AVTARXV6ZNYIIMSA"
         }
       ],
       "posts": [
@@ -6431,209 +6462,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "world-6-moving",
-          "of": "world-6",
-          "story": "Rescuers go into a sinkhole in Tennessee for a calf, and see a cavern",
-          "files": [
-            "data/editions/2026-12-25-midday/world/6/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-25-midday/world/6/moving-cover.jpg",
-          "poster": "data/editions/2026-12-25-midday/world/6/moving-cover.jpg",
-          "small": "data/editions/2026-12-25-midday/world/6/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-25-midday/caption-world-6-moving.txt",
-          "alts": "",
-          "coverKey": "1|The calf that found a cave",
-          "drawn": "2026-12-25T08:16:03.889Z",
-          "seconds": 32,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-25T08:16:03.889Z",
-            "script": "The calf was not hurt, and it is back with its mother.",
-            "headline": "Rescuers go into a sinkhole in Tennessee for a calf, and see a cavern",
-            "figures": [],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 18,
-            "asked": "[null,null,null]",
-            "send": "someone who grew up on a farm",
-            "better": [
-              "More picture, up into empty space, and bigger words under it",
-              "The word that matters jumps as the voice says it",
-              "The last page says who to send it to, by the story",
-              "The opening stays on the person, not on the ground beside them",
-              "A bank or a board known by its letters is said letter by letter"
-            ],
-            "measured": {
-              "shot": 3.49,
-              "wpm": 210,
-              "sharp": 1200,
-              "asks": 2,
-              "mine": 0.55,
-              "twoshot": 1,
-              "dated": 1,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 5.94,
-              "quiet": false
-            },
-            "hook": "A calf fell down a hole and found a cave.",
-            "heard": 0.9920634920634921,
-            "look": "paper",
-            "mood": "serious",
-            "music": "news bed, standard",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                3.1,
-                5
-              ],
-              [
-                6.6,
-                1
-              ],
-              [
-                9.2,
-                2
-              ],
-              [
-                11.8,
-                3
-              ],
-              [
-                14.9,
-                4
-              ],
-              [
-                16.7,
-                6
-              ],
-              [
-                18.6,
-                6
-              ],
-              [
-                21.4,
-                7
-              ],
-              [
-                23.4,
-                8
-              ],
-              [
-                26.3,
-                8
-              ]
-            ],
-            "narration": "A calf fell down a hole and found a cave. It was on Monday, in Dickson County, in Tennessee, and the owner had tried to get it out and could not. So two rescuers climbed down, and there was the calf, in a small room of rock, looking out over a much larger cavern. One of them carried it up to the other, who lifted it out. It was not hurt, and it is back with its mother. Tennessee sits on rock that water eats away, so a field can open without warning, and there may be a cave underneath.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "Dickson",
-                "kind": "map",
-                "map": "world",
-                "marks": [
-                  {
-                    "id": "us",
-                    "label": "Tennessee, United States",
-                    "ll": [
-                      36.07,
-                      -87.39
-                    ]
-                  }
-                ]
-              },
-              {
-                "say": 3,
-                "word": "One",
-                "kind": "list",
-                "title": "How it came up",
-                "items": [
-                  {
-                    "label": "One carried it",
-                    "icon": "user"
-                  },
-                  {
-                    "label": "The other lifted it out",
-                    "icon": "hand-coins"
-                  }
-                ]
-              },
-              {
-                "say": 4,
-                "word": "back",
-                "kind": "number",
-                "big": "Not hurt",
-                "small": "and back with its mother",
-                "icon": "paw-print"
-              },
-              {
-                "say": 5,
-                "word": "rock",
-                "kind": "list",
-                "title": "Why the ground opened",
-                "items": [
-                  {
-                    "label": "Water eats the rock away",
-                    "icon": "droplets"
-                  },
-                  {
-                    "label": "A cave forms below",
-                    "icon": "mountain"
-                  },
-                  {
-                    "label": "The field gives way",
-                    "icon": "tractor"
-                  }
-                ],
-                "stay": true
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://gray-wsmv-prod.gtv-cdn.com/resizer/v2/UYTHWGWG75AVTARXV6ZNYIIMSA.jpg?auth=423599728d4313ed61a9ad339a1a2dc4ab93d46c089dfeea6ee727efed6e85a4&width=1200&height=600&smart=false&focal=392%2C696",
-                "pageUrl": "https://www.wsmv.com/2026/12/22/rescue-crews-uncover-underground-cavern-while-rescuing-calf-sinkhole-middle-tennessee/",
-                "look": "f3c0ec6cb8bebf9f",
-                "middle": "6410a4ececf97b5d"
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/550734795b0ce3b551093def9be1a7ab178a53ac1c7fe7905f9821ddb6f141c5/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fparade_250%2F2e1bb9fa467767bf3e1616c45fb33daa.jpg",
-                "pageUrl": "https://www.yahoo.com/news/science/articles/rescuers-save-calf-sinkhole-discover-164857639.html",
-                "look": "0c0747071f262713",
-                "middle": "874b471f1f3f262f"
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/844bfddeeab86fcdaf8c4452a776aadde3f3941af4b28ce468afd96f20db97fa/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fwkrn_articles_723%2F0ed59014f0ca02745f4b7a9bbc53a19a.jpg",
-                "pageUrl": "https://www.yahoo.com/news/articles/calf-rescued-dickson-county-cavern-133405512.html",
-                "look": "398cc898f8900cc7",
-                "middle": "8dccd898f8f00c8c"
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/0a7a3dd19983cb4216735bb438e5cbf9848815aa0458b95521ed8e63b1a52745/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fwkrn_articles_723%2Faf0c186f725a320539736a753dc602bc.jpg",
-                "pageUrl": "https://www.yahoo.com/news/articles/calf-rescued-dickson-county-cavern-133405512.html",
-                "look": "44b0f8d8d494f8e3",
-                "middle": "b2e87cd8d4d498f8"
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/31fb80d0a879521add90711e5d67d5ed853419032b7dd449c9aef4817a392793/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fwkrn_articles_723%2F552b6eae7a2625fd080c1f8550035037.jpg",
-                "pageUrl": "https://www.yahoo.com/news/articles/calf-rescued-dickson-county-cavern-133405512.html",
-                "look": "d01890b8e8d0c861",
-                "middle": "1890b0a8a8d04cc8"
-              }
-            ],
-            "ear": {
-              "heard": 1,
-              "bad": []
-            },
-            "tries": 1
-          }
         }
       ]
     },
@@ -9780,6 +9608,6 @@
     "Feeds that failed: dawn: HTTP 429; pti: HTTP 429; gnews-newsminute: HTTP 429"
   ],
   "toppedAt": "2026-12-25T07:59:50.589Z",
-  "revisedAt": "2026-12-25T08:16:03.889Z",
+  "revisedAt": "2026-12-25T08:17:11.383Z",
   "checkedAt": "2026-12-25T07:59:50.589Z"
 }
