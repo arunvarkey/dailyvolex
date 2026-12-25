@@ -3835,6 +3835,14 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      then never looked at again when the same pages came up as file pictures (`seen`). And a place is left out when
      those who guard something ask for it: the gecko is taken for the pet trade, and its hills are not named.
 
+180. **The app is cleared every morning** (`cleared`, `automation/lib/board.mjs`). The owner, 25 December: "Where are the
+     good news please clear everything everyday and bring the new ones." 22 Reels waited on the Reels page and ten were the
+     day before's. At 9:30 in India, once the night's Reels have had seven and nine o'clock, what is left of the day before
+     leaves the app and auto-post with it. A day's news begins with its morning list (about eight in India), so what was told
+     through the night is the night's; a breaking story is of the day it broke. Kept: what the owner gave a time, a Reel to
+     go by itself at an hour still to come (`--by`), the owner's own video for two days. Nothing is deleted. On Today, a
+     story whose Reel is out moves under Posted, and answered notes and comments heard go after a day.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

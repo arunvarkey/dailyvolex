@@ -75,6 +75,18 @@ export function owedForSeven(s, { now = Date.now(), least = 2 } = {}) {
 /* Every Reel, by what can be done with it: `ready` to post, `waiting` for its
    time, `posted`, and `checking` — made and not yet looked at. */
 export const READY_HOURS = 48;
+/* A clean app every morning ("please clear everything everyday and bring the new ones", the owner, 2026-12-25: ten of the
+   22 Reels waiting were the day before's). At half past nine in India, once last night's have had their turn at seven and
+   nine, what is left of yesterday leaves the app. What the owner has given a time stays until it has gone (`waiting`), and
+   so does one that is to go by itself at an hour still to come (`until`: story.goBy). Nothing is deleted; it is not offered. */
+export const CLEARED_AT = '04:00';
+/* …and a day's news begins with its morning list, about eight in India: what was told through the night was last night's,
+   made for seven and nine. A breaking story is of the day it broke. */
+export const DAY_FROM = '02:00';
+export function cleared(from, { until = '', breaking = false, now = Date.now() } = {}) {
+  const day = indiaDay(now), kept = ms(now) >= ms(`${day}T${CLEARED_AT}:00Z`) ? day : indiaDay(ms(now) - DAY);
+  return !(until && ms(until) + 10 * 60000 > ms(now)) && ms(from || 0) < ms(`${kept}T00:00:00Z`) + (breaking ? -IST : ms(`1970-01-01T${DAY_FROM}:00Z`));
+}
 export function reelsOf({ editions = [], ledger = [], waiting = [], now = Date.now() }) {
   const out = new Set((ledger || []).filter(r => r.edition && r.post).map(r => r.edition + '|' + r.post));
   // A story with a Reel out has had its turn, whichever list it was in ("dont remake old posted reels").
@@ -92,6 +104,8 @@ export function reelsOf({ editions = [], ledger = [], waiting = [], now = Date.n
     known.set(key, item);
     if (out.has(key) || due.has(key) || !st && !e.own || st?.withdrawn) continue;
     if (ms(now) - ms(e.builtAt || 0) > READY_HOURS * 3600000) continue;
+    // By the day its story came in: one added this morning to last night's list is this morning's. Not the owner's own video, which has two days.
+    if (!e.own && cleared(Math.max(ms(e.builtAt || 0), ms(st?.addedAt || 0) || 0), { until: st?.goBy, breaking: e.kind === 'breaking', now })) continue;
     if (p.motion && [st?.link, st?.original, st?.display, st?.headline].some(x => x && told.has(/^http/.test(x) ? x : clean(x).toLowerCase()))) continue;
     // One of yesterday's never passed is not "being checked": nobody will.
     if (p.checked || e.own || p.clip) ready.push(item); else if (ms(now) - ms(e.toppedAt || e.builtAt || 0) < 14 * 3600000) checking.push(item);

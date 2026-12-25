@@ -11927,6 +11927,22 @@ ok('and the word above the headline follows the desk',
   ok('a time always has its day: today, tomorrow, then the day by name, by India\'s calendar',
     [B.dayWords('2026-12-23T02:30:00Z', now), B.dayWords('2026-12-24T02:30:00Z', now), B.dayWords('2026-12-25T02:30:00Z', now), B.dayWords('2026-12-23T19:00:00Z', now)].join('|') === 'Today|Tomorrow|Fri 25 Dec|Tomorrow',
     [B.dayWords('2026-12-25T02:30:00Z', now), B.dayWords('2026-12-23T19:00:00Z', now)].join('|'));
+  /* "please clear everything everyday and bring the new ones" (the owner, 2026-12-25). */
+  {
+    const D = '2026-12-25T', at = t => Date.parse(D + t + ':00Z'), pg = readFileSync(join(TEST_ROOT, 'index.html'), 'utf8');
+    const mk = (id, kind, builtAt, x = {}) => ({ id, kind, builtAt, sections: [{ id: 'world', label: 'WORLD', stories: [story('world-1', { link: 'https://n.example/' + id, headline: id, display: id, ...x })], posts: [video('world-1', { story: id })] }] });
+    const eds = [mk('last-evening', 'daily', '2026-12-24T12:02:00Z'), mk('told-at-night', 'daily', '2026-12-24T12:02:00Z', { addedAt: '2026-12-24T19:30:00Z' }), mk('kept-for-seven', 'daily', '2026-12-24T12:02:00Z', { goBy: D + '13:30:00Z' }),
+      mk('morning', 'daily', D + '02:34:00Z'), mk('added-today', 'daily', '2026-12-24T12:02:00Z', { addedAt: D + '05:00:00Z' }), mk('broke-at-five', 'breaking', '2026-12-24T23:30:00Z')];
+    const left = t => B.reelsOf({ editions: eds, ledger: [], waiting: [], now: at(t) }).ready.map(x => x.edition).sort().join();
+    ok('last night\'s Reels are there for seven and nine, and at half past nine in India what is left of them leaves the app; one with an hour still to come stays until it has passed',
+      left('03:55') === 'added-today,broke-at-five,kept-for-seven,last-evening,morning,told-at-night' && left('04:05') === 'added-today,broke-at-five,kept-for-seven,morning' && left('13:35').includes('kept-for-seven') && left('14:00') === 'added-today,broke-at-five,morning', [left('03:55'), left('04:05'), left('14:00')].join(' | '));
+    const own = { ...mk('own', 'breaking', '2026-12-24T09:00:00Z'), own: true }, set = [{ key: 'last-evening|world-1-moving', edition: 'last-evening', id: 'world-1-moving', kind: 'reel', due: D + '15:30:00Z' }];
+    const both = B.reelsOf({ editions: [...eds, own], ledger: [], waiting: set, now: at('05:00') });
+    ok('what the owner gave a time stays until it has gone, and their own video has its two days', both.waiting.length === 1 && both.ready.some(x => x.edition === 'own') && !both.ready.some(x => x.edition === 'last-evening'));
+    ok('a story whose Reel is out is under Posted, not still to post; the Reels page lists what went out today, and says when a day is cleared; old answers and comments go after a day',
+      /const wentOut = post => \{[^}]*postedHere\.get\(c\.id\)/.test(pg) && /shelf\.posted\.filter\(x => B\.dayWords\(x\.at\) === 'Today'\)/.test(pg) && /What is left of a day is cleared the next morning/.test(pg)
+        && !/in the last three days/.test(pg) && /learned\.push/.test(pg) && /e\.answered\.at \|\| e\.at[^;]*86400e3\) learned\.push/.test(pg));
+  }
   const days = B.dayPlan({ waiting: w, ledger, now });
   ok('what is going out is laid out by its day, with what is out today, and no place is held open for anything',
     days[0].name === 'Today' && days[0].out.length === 1 && days.every(d => d.rows.every(x => x.state === 'waiting')) && days[1].key === '2026-12-25' && days[1].rows.some(x => x.state === 'waiting' && x.id === 'world-2-moving'), JSON.stringify(days.map(d => [d.key, d.out.length, d.rows.map(x => x.state)])));

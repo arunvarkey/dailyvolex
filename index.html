@@ -1867,7 +1867,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-23-p'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-25-a'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6646,7 +6646,8 @@ async function loadToday({ quiet = false, saved = false } = {}) {
   const saidHere = new Map(), learned = [];
   try {
     const r = await get('data/feedback.json');
-    if (r.ok) for (const e of ((await r.json()).said || []).slice().reverse()) if (e && e.answered && e.answered.say) learned.push(e);
+    if (r.ok) for (const e of ((await r.json()).said || []).slice().reverse())
+      if (e && e.answered && e.answered.say && Date.now() - (Date.parse(e.answered.at || e.at || '') || 0) < 86400e3) learned.push(e);
     if (r.ok) for (const e of ((await r.json()).said || []).slice().reverse())
       if (e && e.edition === data.id && e.post) saidHere.set(e.post, [...(saidHere.get(e.post) || []), e]);
   } catch (e) { /* nothing said yet is where this starts */ }
@@ -6672,7 +6673,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
     const now = Date.now();
     const drafts = (comments.drafts || []).filter(d => d && d.status === 'waiting'
       && now - (Date.parse(d.proposedAt || '') || 0) < COMMENT_WAIT);
-    const heard = (comments.heard || []).filter(h => h && now - (Date.parse(h.at || '') || 0) < 3 * 86400e3).slice(-8).reverse();
+    const heard = (comments.heard || []).filter(h => h && now - (Date.parse(h.at || '') || 0) < 86400e3).slice(-8).reverse();
     const trouble = Object.values(comments.trouble || {}).filter(Boolean);
     if (!drafts.length && !heard.length && !trouble.length) return '';
     const where = d => Object.keys(d.targets || {}).map(k => ({ instagram: 'Instagram', facebook: 'Facebook', threads: 'Threads' })[k] || k).join(', ');
@@ -6689,7 +6690,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
           </div>
         </div>`).join('')}` : ''}
       ${trouble.length ? `<p class="tc-trouble">Comments on ${Object.keys(comments.trouble || {}).map(k => ({ instagram: 'Instagram', facebook: 'Facebook', threads: 'Threads' })[k] || k).join(' and ')} can’t be read here yet: Meta has not been asked for that permission.</p>` : ''}
-      ${heard.length ? `<details class="tc-heard"><summary>What people said<span>${heard.length} in the last three days</span></summary>
+      ${heard.length ? `<details class="tc-heard"><summary>What people said<span>${heard.length} since yesterday</span></summary>
         <ul>${heard.map(h => `<li><b>${esc(({ instagram: 'Instagram', facebook: 'Facebook', threads: 'Threads' })[h.platform] || h.platform)}</b>
           · ${esc(String(h.title || h.post || '').slice(0, 60))}<br>“${esc(h.text)}”${h.answer ? ' <i>— answer drafted</i>' : ''}</li>`).join('')}</ul>
         <p>Answers are drafted where the reports answer what was asked, and wait here for you.</p></details>` : ''}
@@ -6722,9 +6723,10 @@ async function loadToday({ quiet = false, saved = false } = {}) {
       if (row.edition && row.post) postedAs.add(row.edition + '|' + row.post);
     }
   } catch (e) { /* nothing posted yet is where this starts */ }
+  // …its cards, or its Reel: a story that is out is not still to post ("clear everything", 2026-12-25).
   const wentOut = post => {
-    const st = (post.stories || [])[0];
-    return st ? (posted.get(st.link) || posted.get(st.original) || null) : null;
+    const st = (post.stories || [])[0], reel = (post.clips || []).map(c => postedHere.get(c.id)).find(Boolean);
+    return st ? (posted.get(st.link) || posted.get(st.original) || reel || null) : null;
   };
 
   /* Breaking stories, beside the day's edition and never instead of it. Each
@@ -8112,18 +8114,18 @@ async function loadReels() {
         </div></article>`; };
     const line = (x, meta, acts) => `<li><img src="${esc(x.cover || B.coverOf(x.edition || '', x.id || ''))}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
         <div><span class="six-head">${esc(x.head)}</span><span class="six-what">${meta}</span></div>${acts}</li>`;
-    const list = shelf.posted.filter(x => Date.now() - Date.parse(x.at) < 7 * 86400000).slice(0, 12);
+    const list = shelf.posted.filter(x => B.dayWords(x.at) === 'Today');   // the days before are on the Posted page
     return `
       <section class="rs-part" id="rsReady"><h3 class="today-part">Ready to post<span>${shelf.ready.filter(x => x.kind !== 'clip').length || 'none'}</span></h3>
         ${shelf.ready.filter(x => x.kind !== 'clip').map(readyCard).join('') || `<p class="today-whennote">${shelf.waiting.length ? 'You have approved every one that is made. More are on the way.' : 'New ones are being made.'}</p>`}
-</section>
+        <p class="today-whennote">Only today’s. What is left of a day is cleared the next morning, at 9:30 in India${abroad ? ` (${dvPlain(here(new Date().toISOString().slice(0, 11) + B.CLEARED_AT + ':00Z'))} ${dvZone})` : ''}.</p></section>
       ${shelf.checking.length ? `<section class="rs-part" id="rsChecking"><h3 class="today-part">Not ready yet<span>${shelf.checking.length}</span></h3>
         <ul class="rs-list">${shelf.checking.map(x => line(x, x.again ? 'Being made again: a picture in it was wrong' : 'Being checked, picture by picture', '')).join('')}</ul>
         <p class="today-whennote">Each comes up under Ready to post when it passes, usually within half an hour.</p></section>` : ''}
       <section class="rs-part" id="rsWaiting"><h3 class="today-part">Approved, about to go out<span>${shelf.waiting.length || 'none'}</span></h3>
         ${shelf.waiting.length ? `<ul class="rs-list">${shelf.waiting.map(x => line(x, x.late ? '<b class="is-late">Did not go out</b>' : `Goes out <b>${esc(whenSay(x.due))}</b>`,
           dvActs({ edition: x.edition, id: x.id, head: x.head, row: true }))).join('')}</ul>` : ''}</section>
-      <section class="rs-part" id="rsPosted"><h3 class="today-part">Posted this week<span>${list.length || 'none'}</span></h3>
+      <section class="rs-part" id="rsPosted"><h3 class="today-part">Posted today<span>${list.length || 'none'}</span></h3>
         ${list.length ? `<ul class="rs-list">${list.map(x => line(x, `${esc(whenSay(x.at))}${x.views ? ` · ${Number(x.views).toLocaleString('en-IN')} views` : ''}`,
           x.link ? `<span class="rs-acts"><a target="_blank" rel="noopener" href="${esc(x.link)}">See it</a></span>` : '')).join('')}</ul>` : ''}</section>`;
   };
