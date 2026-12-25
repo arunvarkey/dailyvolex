@@ -1459,7 +1459,7 @@ async function markAlone(yes) {
   for (const id of ids) {
     const p = edition.sections.flatMap(s => s.posts || []).find(x => x.id === id && x.kind === 'video' && x.checked);
     if (!p) throw new Error(`there is no Reel ${id} in ${edition.id} that was looked at`);
-    if (yes) { aloneOrNot(edition, p, true, new Date().toISOString()); goBy(edition, p); } else { delete p.alone; say(`${id}: waits for the owner's tap`); }
+    if (yes) { aloneOrNot(edition, p, true, new Date().toISOString()); goBy(edition, p); } else { delete p.alone; const st = find(edition, p.of)?.story; if (st) delete st.goBy; say(`${id}: waits for the owner's tap`); }
   }
   await saveInPlace(ROOT, edition);
 }
