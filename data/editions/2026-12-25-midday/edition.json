@@ -6367,10 +6367,14 @@
           "scenes": [
             {
               "say": 1,
-              "word": "power",
+              "word": "queues",
               "kind": "list",
               "title": "This Christmas",
               "items": [
+                {
+                  "label": "Long queues for food",
+                  "icon": "users"
+                },
                 {
                   "label": "The power goes again and again",
                   "icon": "zap-off"
@@ -6388,7 +6392,7 @@
             },
             {
               "say": 2,
-              "word": "power",
+              "word": "island",
               "kind": "map",
               "map": "world",
               "marks": [
@@ -6400,15 +6404,17 @@
                     -82.38
                   ]
                 }
-              ]
+              ],
+              "stay": true
             },
             {
               "say": 3,
-              "word": "decide",
+              "word": "Trump",
               "kind": "number",
               "big": "In weeks",
               "small": "he says he will decide",
-              "icon": "clock"
+              "icon": "clock",
+              "stay": true
             },
             {
               "say": 4,
@@ -6453,9 +6459,9 @@
           ],
           "pictureAt": [
             {
-              "match": "c1945e0284ca36c0",
-              "say": 1,
-              "word": "There"
+              "match": "sphdigital",
+              "say": 5,
+              "word": "families"
             }
           ],
           "pictureHold": [
