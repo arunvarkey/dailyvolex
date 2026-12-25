@@ -8360,7 +8360,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-25T22:10:41.852Z",
+            "at": "2026-12-25T22:20:05.628Z",
             "made": "world-13-moving"
           }
         },
@@ -10261,11 +10261,11 @@
           "caption": "data/editions/2026-12-25-evening/caption-world-13-moving.txt",
           "alts": "",
           "coverKey": "1|The King and the machines",
-          "drawn": "2026-12-25T22:10:41.852Z",
+          "drawn": "2026-12-25T22:20:05.628Z",
           "seconds": 42,
           "checked": null,
           "motion": {
-            "made": "2026-12-25T22:10:41.852Z",
+            "made": "2026-12-25T22:20:05.628Z",
             "script": "King Charles, 78, says new machines can do tremendous good and great harm.",
             "headline": "King Charles uses his Christmas message to warn about AI",
             "figures": [
@@ -10286,11 +10286,11 @@
               "A bank or a board known by its letters is said letter by letter"
             ],
             "measured": {
-              "shot": 3.53,
+              "shot": 3.34,
               "wpm": 176,
               "sharp": 1024,
               "asks": 2,
-              "mine": 0.43,
+              "mine": 0.42,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
@@ -10301,7 +10301,7 @@
             },
             "hook": "On Christmas Day, Britain's King talked about machines.",
             "heard": 0.9569931773879142,
-            "look": "paper",
+            "look": "top",
             "mood": "serious",
             "music": "news bed, standard",
             "shown": [
@@ -10346,8 +10346,8 @@
                 3
               ],
               [
-                27.1,
-                0
+                26.5,
+                7
               ],
               [
                 29.9,
@@ -10355,10 +10355,10 @@
               ],
               [
                 31.7,
-                7
+                0
               ],
               [
-                35.2,
+                34.1,
                 2
               ],
               [
@@ -10388,20 +10388,11 @@
               },
               {
                 "say": 4,
-                "word": "television",
-                "kind": "list",
-                "items": [
-                  {
-                    "label": "1932: on the radio"
-                  },
-                  {
-                    "label": "1957: on television"
-                  },
-                  {
-                    "label": "Now: a warning about AI"
-                  }
-                ],
-                "stay": true
+                "word": "first",
+                "kind": "number",
+                "big": "1932",
+                "small": "the first one, on the radio",
+                "icon": "megaphone"
               },
               {
                 "say": 5,
@@ -10451,7 +10442,7 @@
               "heard": 0.983,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -16886,6 +16877,6 @@
     "4 of 32 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-25T21:38:45.160Z",
-  "revisedAt": "2026-12-25T22:10:41.852Z",
+  "revisedAt": "2026-12-25T22:20:05.628Z",
   "checkedAt": "2026-12-25T21:38:45.160Z"
 }
