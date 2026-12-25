@@ -1,0 +1,426 @@
+{
+  "id": "2026-12-25-breaking-2231",
+  "kind": "breaking",
+  "builtAt": "2026-12-25T22:31:49.724Z",
+  "pool": 1947,
+  "feedErrors": [
+    "barandbench: answered, with no stories in it",
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1947,
+    "published": 1,
+    "refused": 1879,
+    "consideredNotChosen": 67,
+    "byRule": {
+      "older than the window": {
+        "count": 1849,
+        "samples": [
+          {
+            "title": "China warns of global economic chaos over US chip law",
+            "source": "BBC News"
+          },
+          {
+            "title": "Pope Leo prays for children in Ukraine, Gaza and Sudan in Christmas blessing",
+            "source": "BBC News"
+          },
+          {
+            "title": "South African influencer Sbahle Mpisane, 33, found dead in Johannesburg",
+            "source": "BBC News"
+          },
+          {
+            "title": "Demand for cash jumps in Canada after cyber-attack warning",
+            "source": "BBC News"
+          },
+          {
+            "title": "As Bangladesh's ousted leader says she'll return any minute, people fear violence",
+            "source": "BBC News"
+          },
+          {
+            "title": "DR Congo floods kill at least 115 in Kinshasa",
+            "source": "BBC News"
+          },
+          {
+            "title": "Christmas Eve spacewalk disrupted by 'finicky' connector on International Space Station",
+            "source": "BBC News"
+          },
+          {
+            "title": "Sale of Meta smart glasses banned in Netherlands",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 14,
+        "samples": [
+          {
+            "title": "Ukraine truce lets Davyd, 6, marvel at his first big Christmas tree",
+            "source": "Reuters"
+          },
+          {
+            "title": "US artist puts Mary in keffiyeh on Bethlehem barrier for Christmas",
+            "source": "Reuters"
+          },
+          {
+            "title": "College football | Latest News & Updates",
+            "source": "AP News"
+          },
+          {
+            "title": "Christmas gifts bring cheer to children with Ebola in DR Congo",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Russian ​military aircraft suspected ‌of violating ​Finnish airspace",
+            "source": "Howl.link"
+          },
+          {
+            "title": "Russia, Ukraine swap accusations over Christmas ceasefire",
+            "source": "CBC"
+          },
+          {
+            "title": "Thailand’s dinosaur kingdom: How prehistoric giants could revive the fortunes of the forgotten northeast",
+            "source": "CNA"
+          },
+          {
+            "title": "Akhilesh pitches for ‘Ahir PM’, day after Rahul’s ‘I don’t care’ remark",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "Business",
+            "source": "AP News"
+          },
+          {
+            "title": "Pakistan",
+            "source": "AP News"
+          },
+          {
+            "title": "Champion Benefactor",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Institutions that touch you",
+            "source": "Magzter"
+          },
+          {
+            "title": "Coal has a witness",
+            "source": "Magzter"
+          },
+          {
+            "title": "Turning technology into impact!",
+            "source": "Business Today"
+          }
+        ]
+      },
+      "not news": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "An Iran-backed militia in Iraq claims it targeted a US base in Kuwait, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "An Iran-backed militia in Iraq claims it targeted a US base in Kuwait, and other Mideast news",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "LIVE BLOG: MCG set for crunch Boxing Day clash",
+            "source": "cricket.com.au"
+          },
+          {
+            "title": "Shah Rukh Khan's King Day 2 Sees Strong Christmas Occupancy Surge Across Key Cities",
+            "source": "IMDb"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Analyst criticises closure of Al Jazeera in Pakistan",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Finland’s Airspace Violated After It Says Dec. 23 Missile Was Russian",
+            "source": "Mint"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Conservation research in northern Western Ghats uneven, key threats like fires and infra-driven habitat l",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "India, Nepal committed to taking ties to new heights: Modi",
+            "source": "The Hindu"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 23,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 4,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 0,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 7,
+    "gnews-newsminute": 6,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 19,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 22,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 5,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
+          "display": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
+          "original": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "BBC News",
+                "title": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
+                "link": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Guardian",
+                "title": "Russia and Ukraine ceasefire ends with accusations of breaches but no major strikes",
+                "link": "https://www.theguardian.com/world/2026/dec/25/russian-attacks-ukraine-christmas-truce-violations",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NHKニュース",
+                "title": "'Christmas truce' between Russia and Ukraine ends",
+                "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA4Znd5c0JzM2lCbHlkU1NfbFlZQlRHdlpIazFIRjMzdVhYb213QWV3UHU2c0ZhLVFrRGp0dkk3by0zUlZxQTZLZFYzSWRUaHczWEp2RGZya2ZLN183NFpUdnRmWQ?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; NHKニュース reports it as somebody’s claim: “'Christmas truce' between Russia and Ukraine ends”.",
+              "Told only by British outlets (BBC News, The Guardian) — no outlet from any other country is among the sources."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC News · The Guardian · NHKニュース",
+          "sourceNames": [
+            "BBC News",
+            "The Guardian",
+            "NHKニュース"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+          "summary": "The short ceasefire was the first of three brokered by the US earlier this month covering Christmas, the New Year and the Orthodox Christmas.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The short ceasefire was the first of three brokered by the US earlier this month covering Christmas, the New Year and the Orthodox Christmas.",
+            "The temporary pause in hostilities officially ended at 21:01 GMT on Friday.",
+            "Kyiv and its allies had called for a \"full and continuous\" truce between the Christmases, but Moscow refused an extension."
+          ],
+          "readFrom": "BBC News",
+          "more": [
+            [
+              "Russia launched a full-scale invasion of Ukraine in February 2022 and currently controls about 20% of Ukrainian territory.",
+              "Shortly before the truce expired, the Finnish defence ministry said a Russian military aircraft was suspected of violating the country's airspace.",
+              "The aircraft was detected above the Gulf of Finland, off the coast of Porvoo, it said on X."
+            ],
+            [
+              "Earlier on Friday, Finnish President Alexander Stubb said an unmanned flying object that was most likely a Russian missile had been shot down after violating his country's airspace on 23 December.",
+              "Russia's defence ministry said on Friday morning that Ukraine had broken the ceasefire 3,210 times in the past 24 hours."
+            ]
+          ],
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/61da/live/15756a50-008a-11f2-bc93-6998beb19a10.jpg",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/61da/live/15756a50-008a-11f2-bc93-6998beb19a10.jpg"
+            },
+            {
+              "link": "https://www.theguardian.com/world/2026/dec/25/russian-attacks-ukraine-christmas-truce-violations",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/85c261800d41cbc392c2a449ba348b02f0f92672/500_0_5000_4000/master/5000.jpg?width=140&quality=85&auto=format&fit=max&s=a88420fa7ebf86e66964e4354dc03739"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA4Znd5c0JzM2lCbHlkU1NfbFlZQlRHdlpIazFIRjMzdVhYb213QWV3UHU2c0ZhLVFrRGp0dkk3by0zUlZxQTZLZFYzSWRUaHczWEp2RGZya2ZLN183NFpUdnRmWQ?oc=5",
+              "source": "NHKニュース",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-25T22:23:34.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.35,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/61da/live/15756a50-008a-11f2-bc93-6998beb19a10.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Christmas truce between Russia and Ukraine ends with no reports of major strikes”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
+          "files": [
+            "data/editions/2026-12-25-breaking-2231/world/1/slide-1.jpg",
+            "data/editions/2026-12-25-breaking-2231/world/1/slide-2.jpg",
+            "data/editions/2026-12-25-breaking-2231/world/1/slide-3.jpg",
+            "data/editions/2026-12-25-breaking-2231/world/1/slide-4.jpg",
+            "data/editions/2026-12-25-breaking-2231/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-25-breaking-2231/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-25-breaking-2231/world/1/small.jpg",
+          "drawn": "2026-12-25T22:31:58.554Z",
+          "alts": "data/editions/2026-12-25-breaking-2231/world/1/alt.json",
+          "caption": "data/editions/2026-12-25-breaking-2231/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Christmas truce between Russia and Ukraine e…\" — The headline states this as fact; NHKニュース reports it as somebody’s claim: “'Christmas truce' between Russia and Ukraine ends”.",
+    "\"Christmas truce between Russia and Ukraine e…\" — Told only by British outlets (BBC News, The Guardian) — no outlet from any other country is among the sources.",
+    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
