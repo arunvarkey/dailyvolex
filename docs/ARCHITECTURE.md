@@ -3855,7 +3855,7 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      same picture, whatever follows the question mark; also when it is passed over.
 
 183. **Two frames of one video, side by side** (`isSplit`). Both halves are the same bus and the same green scarf, so the join is
-     soft: 4.7× where 12× was asked. One at the very half (0.50), at 3.5× and 0.7 of the height, is a join now. Of 510 pictures
+     soft: 4.7× where 12× was asked. One at the very half (0.50), at 2.8× and 0.65 of the height, is a join now. Of 510 pictures
      measured in the runs of 24 and 25 December four stood so, and each had been taken out by hand. In the same Reel a
      "Web-Thumbnail" had a machine's portrait of another woman in the teacher's place: an address that calls itself a
      thumbnail somebody made is passed over (`MARKED`).

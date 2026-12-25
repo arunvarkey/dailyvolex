@@ -10912,7 +10912,7 @@ ok('and the word above the headline follows the desk',
     ok('pictures laid side by side are seen by a soft join too, if it runs the whole height; a picture of the day is not', MO.isSplit({ score: 6, strong: 1 }) && MO.isSplit({ score: 13, strong: 0.95 })
       && !MO.isSplit({ score: 21.6, strong: 0.65 }) && !MO.isSplit({ score: 13.8, strong: 0.52 }) && !MO.isSplit({ score: 4.5, strong: 1 }) && !MO.isSplit(null));
     ok('two frames of one video, alike in colour, are seen by a join at the very half; the same join elsewhere, or a broken one at the half, is a photograph',
-      MO.isSplit({ at: 0.5, score: 4.7, strong: 0.71 }) && MO.isSplit({ at: 0.5, score: 3.8, strong: 0.82 }) && !MO.isSplit({ at: 0.42, score: 4.7, strong: 0.71 }) && !MO.isSplit({ at: 0.51, score: 5.7, strong: 0.63 }) && !MO.isSplit({ at: 0.5, score: 3.2, strong: 0.4 }) && !MO.isSplit({ at: 0.5, score: 2.3, strong: 0.63 }));
+      MO.isSplit({ at: 0.5, score: 4.7, strong: 0.71 }) && MO.isSplit({ at: 0.5, score: 3.8, strong: 0.82 }) && MO.isSplit({ at: 0.5, score: 2.9, strong: 0.66 }) && !MO.isSplit({ at: 0.42, score: 4.7, strong: 0.71 }) && !MO.isSplit({ at: 0.51, score: 5.7, strong: 0.63 }) && !MO.isSplit({ at: 0.5, score: 3.2, strong: 0.4 }) && !MO.isSplit({ at: 0.5, score: 2.3, strong: 0.63 }));
     ok('a Reel taken off for its picture leaves its sound behind, so that it is not said all over again', await (async () => {
       const { keepSound, SOUND_FILE, VOICE_FILE } = await import('./motion.mjs'), { mkdtempSync, rmSync, writeFileSync: put, existsSync: is } = await import('node:fs'), { tmpdir } = await import('node:os');
       const dir = mkdtempSync(join(tmpdir(), 'dv-sound-')), film = join(dir, 'moving.mp4'), asked = [];

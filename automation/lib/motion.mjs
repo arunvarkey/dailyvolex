@@ -733,8 +733,8 @@ export function splitOf(gray, w, h) {
    and the whole height (2026-12-22); no single photograph of the day did. */
 /* Or a softer one still, if it stands at the very half: two frames of one video side by side are alike in colour, and the
    Kerala teacher's (4.7× and 0.71, 4.4× and 0.87) went into a Reel (2026-12-25). Of 510 pictures measured in the runs of those two days, four
-   stood so at the half, and all four had been taken out by hand. */
-export const isSplit = s => !!s && ((s.score >= SPLIT.score && s.strong >= SPLIT.strong) || (s.score >= 5 && s.strong >= 0.98) || (s.at === 0.5 && s.score >= 3.5 && s.strong >= 0.7));
+   stood so at the half, and all four had been taken out by hand; a third of hers came at 2.9× and 0.66, and no other of the 510 is past that. */
+export const isSplit = s => !!s && ((s.score >= SPLIT.score && s.strong >= SPLIT.strong) || (s.score >= 5 && s.strong >= 0.98) || (s.at === 0.5 && s.score >= 2.8 && s.strong >= 0.65));
 /* Or one above the other: Sabarimala's crowd over Sabarimala's gate, for five
    seconds of its Reel (2026-12-22). The same question of the picture on its
    side. Of 258 cover pictures kept from three days one passed the line — a
