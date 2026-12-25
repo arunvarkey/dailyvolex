@@ -2873,7 +2873,29 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-25T04:22:59.142Z",
+            "made": "india-17-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://thefederal.com/h-upload/2026/12/25/641772-ghjf.jpg",
+              "page": "https://thefederal.com/category/states/north/jammu-and-kashmir/dal-lake-fire-several-houseboats-gutted-tourists-evacuated-safely-267371"
+            },
+            {
+              "url": "https://cdn.siasat.com/wp-content/uploads/2026/12/dal-lake.jpg",
+              "page": "https://www.siasat.com/houseboats-huts-catch-fire-on-dal-lake-tourists-evacuated-3607584/"
+            },
+            {
+              "url": "https://newsvibesofindia.com/wp-content/uploads/2026/12/IMG_20261225_073525.jpg",
+              "page": "https://newsvibesofindia.com/dal-lake-fire-several-houseboats-gutted-all-tourists-rescued/"
+            },
+            {
+              "url": "https://kimskashmir.com/wp-content/uploads/2026/12/44BB2844-6F8D-4470-A9E0-4233765F13DC.jpeg",
+              "page": "https://kimskashmir.com/several-houseboats-huts-damaged-in-major-dal-lake-fire-no-casualties/"
+            }
+          ]
         },
         {
           "headline": "Driver held over Bengal school van crash is shot dead in police custody",
@@ -3458,6 +3480,194 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-17-moving",
+          "of": "india-17",
+          "story": "Houseboats burn on Srinagar's Dal Lake, and firefighters come by boat",
+          "files": [
+            "data/editions/2026-12-25/india/17/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25/india/17/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25/india/17/moving-cover.jpg",
+          "small": "data/editions/2026-12-25/india/17/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25/caption-india-17-moving.txt",
+          "alts": "",
+          "coverKey": "1|Fire on Dal Lake",
+          "drawn": "2026-12-25T04:22:59.142Z",
+          "seconds": 37,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T04:22:59.142Z",
+            "script": "Every tourist on board was brought out safely, and how the fire began is not known yet.",
+            "headline": "Houseboats burn on Srinagar's Dal Lake, and firefighters come by boat",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[null,null,null]",
+            "send": "someone who has stayed on Dal Lake",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.23,
+              "wpm": 205,
+              "sharp": 720,
+              "asks": 2,
+              "mine": 0.42,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 3.99,
+              "quiet": false
+            },
+            "hook": "How do you fight a fire in the middle of a lake?",
+            "heard": 0.9920634920634921,
+            "look": "top",
+            "mood": "alarm",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                1
+              ],
+              [
+                2.8,
+                0
+              ],
+              [
+                5.5,
+                2
+              ],
+              [
+                8.3,
+                3
+              ],
+              [
+                11.5,
+                4
+              ],
+              [
+                14.7,
+                1
+              ],
+              [
+                17.3,
+                2
+              ],
+              [
+                19.1,
+                2
+              ],
+              [
+                20.9,
+                5
+              ],
+              [
+                23,
+                5
+              ],
+              [
+                25.8,
+                6
+              ],
+              [
+                29,
+                7
+              ],
+              [
+                32,
+                0
+              ]
+            ],
+            "narration": "How do you fight a fire in the middle of a lake? In Srinagar, before dawn on Friday, they put the fire engines on boats, because houseboats and huts were burning on Dal Lake. The call came at 3:28 in the morning, with tourists on board, and every one of them was brought out safely. Gas cylinders went off one after another, and the boats and huts stand so close that the flames ran from one to the next. The fire is out now, and what started it is not known yet. But a houseboat is a home as well as a living, so for the families who run them this one morning took both.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "3:28",
+                "kind": "number",
+                "big": "3:28 am",
+                "small": "when the call came",
+                "icon": "clock"
+              },
+              {
+                "say": 3,
+                "word": "close",
+                "kind": "list",
+                "title": "Why it spread so fast",
+                "items": [
+                  {
+                    "label": "Gas cylinders went off"
+                  },
+                  {
+                    "label": "Boats and huts side by side"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "started",
+                "kind": "number",
+                "big": "Not known yet",
+                "small": "what started the fire",
+                "icon": "flame"
+              },
+              {
+                "say": 5,
+                "word": "home",
+                "kind": "list",
+                "title": "What a houseboat is",
+                "items": [
+                  {
+                    "label": "A home"
+                  },
+                  {
+                    "label": "A living"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://thefederal.com/h-upload/2026/12/25/641772-ghjf.jpg",
+                "pageUrl": "https://thefederal.com/category/states/north/jammu-and-kashmir/dal-lake-fire-several-houseboats-gutted-tourists-evacuated-safely-267371",
+                "look": "783c1c0c0c0cb830",
+                "middle": "dcbe1e4e670e5870"
+              },
+              {
+                "url": "https://cdn.siasat.com/wp-content/uploads/2026/12/dal-lake.jpg",
+                "pageUrl": "https://www.siasat.com/houseboats-huts-catch-fire-on-dal-lake-tourists-evacuated-3607584/",
+                "look": "1f9e9edcc9491718",
+                "middle": "7f3f7f5f4c063110"
+              },
+              {
+                "url": "https://newsvibesofindia.com/wp-content/uploads/2026/12/IMG_20261225_073525.jpg",
+                "pageUrl": "https://newsvibesofindia.com/dal-lake-fire-several-houseboats-gutted-all-tourists-rescued/",
+                "look": "2c1e1f17169e161e",
+                "middle": "2e1e1f33179b131f"
+              },
+              {
+                "url": "https://kimskashmir.com/wp-content/uploads/2026/12/44BB2844-6F8D-4470-A9E0-4233765F13DC.jpeg",
+                "pageUrl": "https://kimskashmir.com/several-houseboats-huts-damaged-in-major-dal-lake-fire-no-casualties/",
+                "look": "020351391a1b1131",
+                "middle": "0c00b8d8191978d8"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -8632,7 +8842,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "2 of 14 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-25T04:09:59.965Z",
+  "revisedAt": "2026-12-25T04:22:59.142Z",
   "toppedAt": "2026-12-25T04:08:04.833Z",
   "checkedAt": "2026-12-25T04:08:04.833Z"
 }
