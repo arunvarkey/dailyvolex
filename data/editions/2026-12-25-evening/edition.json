@@ -8267,20 +8267,11 @@
             },
             {
               "say": 4,
-              "word": "television",
-              "kind": "list",
-              "items": [
-                {
-                  "label": "1932: on the radio"
-                },
-                {
-                  "label": "1957: on television"
-                },
-                {
-                  "label": "Now: a warning about AI"
-                }
-              ],
-              "stay": true
+              "word": "first",
+              "kind": "number",
+              "big": "1932",
+              "small": "the first one, on the radio",
+              "icon": "megaphone"
             },
             {
               "say": 5,
