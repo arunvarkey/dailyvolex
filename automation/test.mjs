@@ -10805,6 +10805,10 @@ ok('and the word above the headline follows the desk',
       return /\? null : \(S\.holds \|\| \[\]\)\[i\] \?\? \(whole\(img, i\) \? null : heldAt\(img\)/.test(src) && !/files \|\| \[\]\)\[i\] \|\| CLIPS/.test(src) && MO.askedOf(h) !== MO.askedOf({}) && MO.askedOf({}) === '[null,null,null]'
         && MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', holds: [0.25], tops: [0] }).holds[0] === 0.25 && MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', tops: [0] }).tops[0] === 0
         && /const topOf = pic => \(S\.tops \|\| \[\]\)\[pic\] \?\? S\.focusY/.test(src) && /fy = \(S\.tops \|\| \[\]\)\[OPEN\] \?\?/.test(src); })());
+    ok('a Reel made without the picture it was asked to open on says so when it is looked at', (() => {
+      const st = { openWith: 'rn_page' }, pics = [{ url: 'https://x.org/Kerria-lacca.jpg' }], src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8');
+      return MO.notFound(st, pics) === 'rn_page' && MO.notFound(st, [...pics, { url: 'https://x.org/Stj%C3%B3rn_page.jpg' }]) === null && MO.notFound({}, pics) === null && MO.notFound({ ...st, plate: {} }, []) === null
+        && /lost = p\.motion \? notFound\(story, m\.pictures\) : null/.test(src) && /the picture it was to open on was not found/.test(src); })());
     ok('a photograph set by hand on words that name nobody is seen whole and held where it was said to be; one of somebody named is near, and held there too', (() => {
       const st = { headline: 'x', ours: 'x', hook: 'He promised to retire if he lost this fight.', told: ['He is a boxer who made his name on the internet, and in Dubai on Christmas Eve he lost.', 'In the sixth round a kickboxer caught him with a left hand and that was the end of it.'] };
       const cuts = pics => MO.voicedTimeline(st, { parts: MO.narrationOf(st).map(text => ({ text, seconds: text.split(' ').length / 2.7 })), close: 1.5, pictures: pics }).cuts.filter(c => c.pic === 1);

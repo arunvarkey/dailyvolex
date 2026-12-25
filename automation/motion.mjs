@@ -48,7 +48,7 @@ import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
 import { candidates, stale, bareOf, openingOf, namesThem, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  distinctPictures, samePhoto, passedOver, hadPictures, underTheBlamed, numbersOn, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, ruledOf, isRuled, RULED, RULED_H, borderOf, BORDER_W, BORDER_H, splitOf, isSplit } from './lib/motion.mjs';
+  notFound, distinctPictures, samePhoto, passedOver, hadPictures, underTheBlamed, numbersOn, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, ruledOf, isRuled, RULED, RULED_H, borderOf, BORDER_W, BORDER_H, splitOf, isSplit } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { whoLeads } from './lib/tags.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
@@ -1406,7 +1406,8 @@ async function review() {
     const m = p.motion || p.explain, story = find(edition, p.of)?.story, whole = p.motion ? wholeOf(story) : null, side = await besideTheLast(p);
     const sheet = join(dir, `${edition.id}-${p.id}.jpg`);
     ffOk(['-i', join(ROOT, p.files[0]), '-vf', [...numbersOn(p.motion ? m.shown : [], (m.pictures || []).length, p.seconds), `fps=1,scale=340:-1,tile=8x${Math.ceil((p.seconds + 1) / 8)}`].join(','), '-frames:v', '1', sheet]);
-    const stands = [...(m.ear ? m.ear.bad : ['nobody has listened to it (automation/ear-setup.sh)']), ...(m.heard != null && m.heard < HEARD_ENOUGH ? [`${Math.round(100 * m.heard)}% heard as it was made`] : []),
+    const lost = p.motion ? notFound(story, m.pictures) : null;
+    const stands = [...(m.ear ? m.ear.bad : ['nobody has listened to it (automation/ear-setup.sh)']), ...(lost ? [`the picture it was to open on was not found: “${lost}” (scenes.mjs --pages another page of it, or --open another)`] : []), ...(m.heard != null && m.heard < HEARD_ENOUGH ? [`${Math.round(100 * m.heard)}% heard as it was made`] : []),
       ...(p.motion && !whole ? ['its story is not told whole'] : []), ...(p.motion && whyStill(m) ? [whyStill(m)] : []), ...(p.motion ? whyChoppy(story?.told).map(w => `it is read like a list: ${w}`) : []), ...(whole && ![whole.news, whole.matters].every(x => String(m.narration || '').includes(x)) ? ['it was told again since'] : []),
       ...(side.ok ? [] : [`better than the last one posted in ${side.better.length} points, not five: still to better ${side.behind.join(', ')}`])];
     wrong += stands.length ? 1 : 0;

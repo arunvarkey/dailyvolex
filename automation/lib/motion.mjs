@@ -857,6 +857,9 @@ export function candidates(edition, { room = MOST_PER_DAY, voice = null, told = 
    or under music that is not the channel's sound, or in an older form of
    the open and close (made again). Held and posted ones are left as they are. Pure. */
 /* What was asked by hand of a Reel's pictures: the one it opens on, the words one belongs to, whose portrait is wanted too, where its subject stands. */
+/* A picture asked for by hand that the Reel was made without: its page was not read that time, and another took its place unsaid — the Icelandic
+   book's Reel opened on an insect, with no book in it (2026-12-25). The part of the address asked for, or null. Pure. */
+export const notFound = (story, pictures) => { const part = story?.plate ? null : story?.openWith; return part && !(pictures || []).some(x => String(x?.url || '').includes(part)) ? part : null; };
 export const askedOf = story => JSON.stringify([story?.openWith || null, story?.pictureAt?.length ? story.pictureAt : null, story?.filesAlso?.length ? story.filesAlso : null, ...(story?.pictureHold?.length ? [story.pictureHold] : []), ...(story?.pictureOld?.length ? [{ old: story.pictureOld }] : []), ...(story?.where ? [{ where: story.where }] : []), ...(story?.onlyPictures?.length ? [{ only: story.onlyPictures }] : [])]);
 /* A picture said by hand to be older than the news, whatever its page: a forecast's own report has no picture of what has not
    fallen yet, and shows last year's (scenes.mjs --old; snow due in Himachal, 2026-12-24). Pure. */

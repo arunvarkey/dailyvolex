@@ -3791,6 +3791,11 @@ each such picture for somebody being named: half as near again and in the very m
 other boxer's face, with half of Paul's at the edge. Now a picture set on words that name nobody has a move of its own, `set`: the whole of it, coming slowly
 nearer, on where it is held. One of somebody named is still near, and goes where `--hold` says, or to whoever the page finds, before it goes to the middle.
 
+172. **The picture asked for and not found is said** (2026-12-25). `--open` names a picture by a part of its address. When its page could not be read that time, the
+Reel opened on the next one and nobody was told: a story about a 700-year-old book had no book in it. `--review` now puts it with the faults in red, and it is
+not passed until another page of it is given. Seen the same morning: the last page shows the whole of the opening picture, so a number plate cut off by every
+shot before it can be read there. Look at the last page at full size when there is a car in the opening picture.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
