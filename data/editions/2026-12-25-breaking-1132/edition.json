@@ -566,6 +566,10 @@
             {
               "url": "https://bc.gmg.io/image/upload/q_auto,c_lfill,w_2560,h_1709,f_webp/media/gmg/Q4T3OJWOVJEBNJ4DMVEDYEDSEY.jpg?api_key=wsls_8c3a4bc35af7684e",
               "page": "https://www.wsls.com/news/world/2026/12/25/finnish-president-says-downed-object-was-likely-a-russian-cruise-missile/"
+            },
+            {
+              "url": "https://img.img-cdn.yle.fi/crop_fill,w_1200,h_1200/f_auto/13-1-78957290-1798195866818",
+              "page": "https://yle.fi/a/74-20263911/64-3-316473"
             }
           ],
           "photoPassed": [
@@ -592,7 +596,11 @@
               "say": 2,
               "word": "president"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-25T12:16:18.014Z",
+            "made": "world-1-moving"
+          }
         }
       ],
       "posts": [
@@ -614,6 +622,230 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-1-moving",
+          "of": "world-1",
+          "story": "Finland’s president says the object it shot down was likely a Russian missile",
+          "files": [
+            "data/editions/2026-12-25-breaking-1132/world/1/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25-breaking-1132/world/1/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25-breaking-1132/world/1/moving-cover.jpg",
+          "small": "data/editions/2026-12-25-breaking-1132/world/1/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25-breaking-1132/caption-world-1-moving.txt",
+          "alts": "",
+          "coverKey": "1|What Finland shot down",
+          "drawn": "2026-12-25T12:16:18.014Z",
+          "seconds": 38,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T12:16:18.014Z",
+            "script": "Finland's president says it was probably carrying explosives, but that there is no reason to believe Finland was the target.",
+            "headline": "Finland’s president says the object it shot down was likely a Russian missile",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[null,[{\"match\":\"Q4T3OJWOVJEBNJ4DMVEDYEDSEY\",\"say\":1,\"word\":\"fighter\"},{\"match\":\"cb3721024163de48618e3973837aa441d66761332232081b82ef541c317c80c7\",\"say\":2,\"word\":\"president\"}],null]",
+            "pagesAt": "2026-12-25T11:37:53.421Z",
+            "send": "someone who follows world news",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.38,
+              "wpm": 177,
+              "sharp": 1140,
+              "asks": 2,
+              "mine": 0.38,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 4.26,
+              "quiet": false
+            },
+            "hook": "Finland had not opened fire like this since World War Two.",
+            "heard": 0.9848484848484849,
+            "look": "paper",
+            "mood": "conflict",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.7,
+                2
+              ],
+              [
+                5.8,
+                8
+              ],
+              [
+                9.2,
+                6
+              ],
+              [
+                11,
+                1
+              ],
+              [
+                14.2,
+                9
+              ],
+              [
+                16.2,
+                9
+              ],
+              [
+                18.1,
+                3
+              ],
+              [
+                20.5,
+                10
+              ],
+              [
+                23.6,
+                4
+              ],
+              [
+                26,
+                5
+              ],
+              [
+                27.7,
+                11
+              ],
+              [
+                31.1,
+                7
+              ],
+              [
+                33.4,
+                0
+              ]
+            ],
+            "narration": "Finland had not opened fire like this since World War Two. On Wednesday something crossed the border from Russia, and a Finnish fighter jet shot it down over a snowy forest. Now the president, Alexander Stubb, says it was most likely a Russian cruise missile, and was probably carrying explosives. He says it was launched from an aircraft, and there is no reason to believe that Finland was the target. But Finland is in NATO, and last month several Russian missiles came down in Poland, another NATO country. So a war fought in Ukraine is now falling on forests and fields outside it.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Russia",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "fi",
+                    "label": "Finland",
+                    "ll": [
+                      63.7,
+                      25.9
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "cruise",
+                "kind": "list",
+                "title": "What he says it was",
+                "items": [
+                  {
+                    "label": "A Russian missile, most likely",
+                    "icon": "rocket"
+                  },
+                  {
+                    "label": "Probably carrying explosives",
+                    "icon": "bomb"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 3,
+                "word": "no",
+                "kind": "number",
+                "big": "Not the target",
+                "small": "or so the president believes",
+                "icon": "crosshair",
+                "stay": true
+              },
+              {
+                "say": 4,
+                "word": "Poland",
+                "kind": "number",
+                "big": "Poland too",
+                "small": "missiles came down last month",
+                "icon": "flag",
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/ed353587b7e8ecce7bc8fd02f6529cde76ea604b943c1e71b997078ca9d57818?t=og",
+                "pageUrl": "https://www.straitstimes.com/world/europe/finland-says-object-it-shot-down-was-a-russian-cruise-missile",
+                "look": "0f0f07653d1f1c10",
+                "middle": "0f474362935f1f70"
+              },
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/cb3721024163de48618e3973837aa441d66761332232081b82ef541c317c80c7",
+                "pageUrl": "https://www.straitstimes.com/world/europe/finland-says-object-it-shot-down-was-a-russian-cruise-missile",
+                "look": "0606069e9f9ddfd9",
+                "middle": "030303163a3ebd98"
+              },
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/7bcca3adcde14514669b10c7c03d49bab40acb5fb247fd3726209b2e348624ce",
+                "pageUrl": "https://www.straitstimes.com/world/europe/finland-says-object-it-shot-down-was-a-russian-cruise-missile",
+                "look": "5a5a7a78b4dcdcd1",
+                "middle": "0919c9f4369ebe30"
+              },
+              {
+                "url": "https://img.img-cdn.yle.fi/crop_extract,w_5357,h_3013,x_9,y_0/crop_fill,w_1200,h_628/f_auto/39-17579676b2e4cef26cc6/1798196676",
+                "pageUrl": "https://yle.fi/a/74-20264001",
+                "look": "3333313363697979",
+                "middle": "61607030c8ccb8b4"
+              },
+              {
+                "url": "https://cmg-cmg-tv-10070-prod.cdn.arcpublishing.com/resizer/v2/https%3A%2F%2Fcloudfront-us-east-1.images.arcpublishing.com%2Fcmg%2FSEOMQSDDTYZTRHX4QK6WOQJEQY.jpg?auth=fb366560366bd6341c4b04217d2cab9dce03c05437cf5b6300191d4c6973f357&width=1200&height=630&smart=true",
+                "pageUrl": "https://www.wftv.com/news/world/finnish-president/FLLSJJU72M463OBSW6FOA4HAQE/",
+                "look": "0f07641d1f1c1011",
+                "middle": "474262df5f3f7010"
+              },
+              {
+                "url": "https://bc.gmg.io/image/upload/q_auto,c_lfill,w_2560,h_1709,f_webp/media/gmg/FYDZ6HANRVFFZOW6LTKR6F34P4.jpg?api_key=wsls_8c3a4bc35af7684e",
+                "pageUrl": "https://www.wsls.com/news/world/2026/12/25/finnish-president-says-downed-object-was-likely-a-russian-cruise-missile/",
+                "look": "0f030f0f0f132727",
+                "middle": "07010f0797216f6b"
+              },
+              {
+                "url": "https://bc.gmg.io/image/upload/q_auto,c_lfill,w_2560,h_1709,f_webp/media/gmg/Q4T3OJWOVJEBNJ4DMVEDYEDSEY.jpg?api_key=wsls_8c3a4bc35af7684e",
+                "pageUrl": "https://www.wsls.com/news/world/2026/12/25/finnish-president-says-downed-object-was-likely-a-russian-cruise-missile/",
+                "look": "0605072f2e321401",
+                "middle": "030a434f6b313320"
+              },
+              {
+                "url": "https://img.img-cdn.yle.fi/crop_fill,w_1200,h_1200/f_auto/13-1-78957290-1798195866818",
+                "pageUrl": "https://yle.fi/a/74-20263911/64-3-316473",
+                "look": "214171327169787c",
+                "middle": "214171327169787c"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     }
@@ -623,6 +855,6 @@
     "no photo — every candidate failed to download (only 7 KB — furniture, not a photograph)",
     "Feeds that failed: france24: HTTP 403; india-today: HTTP 403; newslaundry: answered, with no stories in it"
   ],
-  "revisedAt": "2026-12-25T12:06:02.862Z",
+  "revisedAt": "2026-12-25T12:16:18.014Z",
   "checkedAt": "2026-12-25T11:32:59.834Z"
 }
