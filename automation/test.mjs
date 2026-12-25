@@ -10772,6 +10772,7 @@ ok('and the word above the headline follows the desk',
     })());
     ok('a share card with its headline drawn on it, and a site whose pictures a machine draws, are not a Reel\'s', (() => {
       const re = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8').match(/const MARKED = \/(.+)\/i;/)?.[1], marked = u => new RegExp(re, 'i').test(u);
+      ok('a thumbnail somebody made up for their page is not a photograph', marked('https://thelogicalindian.com/wp-content/uploads/2026/12/Copy-of-Web-Thumbnail-Image-2026-12-23T171446.388.jpg') && !marked('https://a.com/wp-content/uploads/teacher-bus-thumbnail.jpg') && !marked('https://a.com/thumbnail/x.jpg'));
       return marked('https://x.cloudfront.net/cover/a_cover_with_play_icon.jpg') && !marked('https://x.com/images/players-video-call.jpg') && marked('https://cdcgaming.com/wp-content/uploads/og-cache/163419.jpg') && marked('https://img.khan.co.kr/news/2026/12/24/news-p.v1.x_P1.jpg') /* its own name across the foot of every one (2026-12-24) */ && !marked('https://newsimg.koreatimes.co.kr/2026/12/24/916f13cb.jpg') && marked('https://imagecodex.com/v1/media/1/w=1600') && marked('https://startupfortune.com/wp-content/uploads/a.jpg') && marked('https://imgs.etvbharat.com/etvbharat/prod-images/22-12-2026/1200-675-28413639-thumbnail-16x9-lko-protest2-aspera.jpg') && marked('https://www.newsx.com/wp-content/uploads/2026/12/untitled-design-9_5.png') && !marked('https://www.newsx.com/wp-content/uploads/2026/12/lucknow_2.png') && !marked('https://i.cbc.ca/ais/e8a5/full/max/0/default.jpg');
     })());
     ok('a picture from a page passed over is not taken again: its Reel was made three times and turned away at the door', /passedOver\(story, u, g\.pageUrl\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
@@ -10910,6 +10911,8 @@ ok('and the word above the headline follows the desk',
     })());
     ok('pictures laid side by side are seen by a soft join too, if it runs the whole height; a picture of the day is not', MO.isSplit({ score: 6, strong: 1 }) && MO.isSplit({ score: 13, strong: 0.95 })
       && !MO.isSplit({ score: 21.6, strong: 0.65 }) && !MO.isSplit({ score: 13.8, strong: 0.52 }) && !MO.isSplit({ score: 4.5, strong: 1 }) && !MO.isSplit(null));
+    ok('two frames of one video, alike in colour, are seen by a join at the very half; the same join elsewhere, or a broken one at the half, is a photograph',
+      MO.isSplit({ at: 0.5, score: 4.7, strong: 0.71 }) && MO.isSplit({ at: 0.5, score: 3.8, strong: 0.82 }) && !MO.isSplit({ at: 0.42, score: 4.7, strong: 0.71 }) && !MO.isSplit({ at: 0.51, score: 5.7, strong: 0.63 }) && !MO.isSplit({ at: 0.5, score: 3.2, strong: 0.4 }) && !MO.isSplit({ at: 0.5, score: 2.3, strong: 0.63 }));
     ok('a Reel taken off for its picture leaves its sound behind, so that it is not said all over again', await (async () => {
       const { keepSound, SOUND_FILE, VOICE_FILE } = await import('./motion.mjs'), { mkdtempSync, rmSync, writeFileSync: put, existsSync: is } = await import('node:fs'), { tmpdir } = await import('node:os');
       const dir = mkdtempSync(join(tmpdir(), 'dv-sound-')), film = join(dir, 'moving.mp4'), asked = [];

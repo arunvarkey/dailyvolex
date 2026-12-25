@@ -361,7 +361,7 @@ export const madeUp = url => {
   let plain = String(url); try { plain = decodeURIComponent(plain); } catch {}
   return [url, plain, ...inside].some(x => MADE_UP.test(x));
 };
-const MARKED = /watermark|(?:play|video)[-_](?:icon|button)|l_text:|overlay-|\/og-cache\/|etvbharat\/prod-images\/[^?]*thumbnail|untitled[-_]design|\/\/(?:[^/]*\.)?(?:imagecodex|startupfortune)\.com\/|\/\/img\.khan\.co\.kr\//i;
+const MARKED = /watermark|(?:play|video)[-_](?:icon|button)|l_text:|overlay-|\/og-cache\/|etvbharat\/prod-images\/[^?]*thumbnail|untitled[-_]design|(?:web|copy[-_]of)[-_\w]*thumbnail|\/\/(?:[^/]*\.)?(?:imagecodex|startupfortune)\.com\/|\/\/img\.khan\.co\.kr\//i;
 // A newsroom that prints its mark over the photographs it took, faint and four times over: Manorama's, across the boats at Beypore that opened Lakshadweep's Reel
 // (2026-12-24, seen before it was sent). Used only when somebody has looked at the picture: named (scenes.mjs --only), or in the last Reel and left there.
 // (New India Abroad's bucket: its podcast's thumbnail, lettered in red with its presenter beside it, opened the Christmas Eve spacewalk, 2026-12-24.)
