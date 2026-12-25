@@ -8415,6 +8415,31 @@
           ],
           "scenes": [
             {
+              "say": 1,
+              "word": "SpudCell",
+              "kind": "map",
+              "map": "world",
+              "marks": [
+                {
+                  "id": "us",
+                  "label": "Minnesota",
+                  "ll": [
+                    44.97,
+                    -93.23
+                  ]
+                }
+              ]
+            },
+            {
+              "say": 1,
+              "word": "parts",
+              "kind": "number",
+              "big": "SpudCell",
+              "small": "built from parts that never lived",
+              "icon": "construction",
+              "stay": true
+            },
+            {
               "say": 2,
               "word": "fed",
               "kind": "list",
@@ -8433,6 +8458,15 @@
                   "icon": "users"
                 }
               ],
+              "stay": true
+            },
+            {
+              "say": 3,
+              "word": "scratch",
+              "kind": "number",
+              "big": "From scratch",
+              "small": "nobody had done all of it before",
+              "icon": "hammer",
               "stay": true
             },
             {
@@ -8465,7 +8499,14 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "movingTried": "2026-12-25T12:23:21.705Z"
+          "plate": {
+            "icons": [
+              "droplets",
+              "search",
+              "pill"
+            ],
+            "tone": "teal"
+          }
         },
         {
           "headline": "Two dragonflies are found again in Kerala's hills, nearly a century on",
