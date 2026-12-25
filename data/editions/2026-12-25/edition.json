@@ -1,0 +1,3766 @@
+{
+  "id": "2026-12-25",
+  "kind": "daily",
+  "slot": "morning",
+  "builtAt": "2026-12-25T02:34:00.098Z",
+  "pool": 2028,
+  "feedErrors": [
+    "barandbench: answered, with no stories in it",
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2028,
+    "published": 22,
+    "refused": 987,
+    "consideredNotChosen": 1019,
+    "byRule": {
+      "older than the window": {
+        "count": 481,
+        "samples": [
+          {
+            "title": "Anthropic's internal AI agents could cheat safety controls, report says",
+            "source": "BBC News"
+          },
+          {
+            "title": "'Mass urinal': The backpacker Christmas parties leaving Sydney beaches with a trashy hangover",
+            "source": "BBC News"
+          },
+          {
+            "title": "Fried chicken, strawberry cake and a date: Christmas, Japanese style",
+            "source": "BBC News"
+          },
+          {
+            "title": "The doctor taking on India's healthcare giants to save children",
+            "source": "BBC News"
+          },
+          {
+            "title": "An uncontacted tribe has emerged from the Amazon in Brazil. What should happen now?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump administration blocked from deporting Somali immigrants admitted as refugees",
+            "source": "The Guardian"
+          },
+          {
+            "title": "A 3.7bn-year-old continental core in Botswana is rewriting plate tectonics",
+            "source": "The Guardian"
+          },
+          {
+            "title": "US homeland security orders Somali refugees to leave country or be deported",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 290,
+        "samples": [
+          {
+            "title": "Nasa shares image of 'Christmas Tree' star cluster on holiday eve",
+            "source": "BBC News"
+          },
+          {
+            "title": "'The silence frightens us': Ceasefire brings uneasy Christmas calm for Ukrainians",
+            "source": "BBC News"
+          },
+          {
+            "title": "'Absolutely dumping': Australians revel in rare Christmas snowfall",
+            "source": "BBC News"
+          },
+          {
+            "title": "Canada's budget deficit over first seven months of 2026/27 at C$10.97 billion",
+            "source": "Reuters"
+          },
+          {
+            "title": "Thousands gather for Christmas in Bethlehem with cautious hope",
+            "source": "AP News"
+          },
+          {
+            "title": "Average US 30-year mortgage rate inches up to 7.21% this week, remaining a hurdle for homebuyers",
+            "source": "AP News"
+          },
+          {
+            "title": "A Christmas message from the International Space Station",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "What’s behind the $1 trillion US holiday shopping spree?",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "not news": {
+        "count": 97,
+        "samples": [
+          {
+            "title": "Sale of Meta smart glasses banned in Netherlands",
+            "source": "BBC News"
+          },
+          {
+            "title": "Attacks hit Gaza and Saudi Arabia, Beirut's Christmas tree is replaced, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "US stocks rise to the finish of a second straight winning week",
+            "source": "AP News"
+          },
+          {
+            "title": "Iran war live: US says Iran ‘lying’ about tankers hitting mines in Hormuz",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "What might Grand Theft Auto set in Australia look like? New game Second Melbourne offers a glimpse",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Russia has violated Christmas ceasefire but most parts are ‘calm’, says Zelenskyy – as it happened",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Dutch court bans sale of Meta smart glasses over personal privacy concerns",
+            "source": "The Guardian"
+          },
+          {
+            "title": "News in Pics | December 25, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 51,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 18,
+        "samples": [
+          {
+            "title": "Severe cold, fog to grip parts of North India Christmas weekend; heavy rainfall likely in J&K, Himachal",
+            "source": "Mint"
+          },
+          {
+            "title": "North Korea’s Arms Pipeline to Russia Dries Up",
+            "source": "Mint"
+          },
+          {
+            "title": "Carnival in Brazil Faces Mpox Threat Amid Gaps in Vaccine Access",
+            "source": "Mint"
+          },
+          {
+            "title": "India moots guardrails for AI, puts human safety at the core",
+            "source": "Mint"
+          },
+          {
+            "title": "India-France Rafale deal: Hyderabad may get final assembly line for 96 Made-in-India fighter jets, report says",
+            "source": "Mint"
+          },
+          {
+            "title": "MSME registrations down for second year in FY26, reported closures jump 59%",
+            "source": "Mint"
+          },
+          {
+            "title": "FM says Centre told GST officers in October not to arrest taxpayers",
+            "source": "Mint"
+          },
+          {
+            "title": "Gauri Khan co-owned eatery reopens after ‘95% score’ in FDA re-inspection: Why was Mumbai's TORII restaurant shut down?",
+            "source": "Mint"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 16,
+        "samples": [
+          {
+            "title": "PM calls for revival of Quaid’s ideals",
+            "source": "Dawn"
+          },
+          {
+            "title": "Assam govt. launches drive to clear over 1,150 acres of land",
+            "source": "The Hindu"
+          },
+          {
+            "title": "India, Nepal committed to taking ties to new heights: Modi",
+            "source": "The Hindu"
+          },
+          {
+            "title": "India, Nepal committed to taking ties to new heights: Modi",
+            "source": "The Hindu"
+          },
+          {
+            "title": "‘Had a warm conversation’: PM Modi speaks to Nepal's Balen Shah, says both sides committed to strengthening ties",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "‘Had a warm conversation’: PM Modi speaks to Nepal's Balen Shah, says both sides committed to strengthening ties",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Rajnath Singh Praises Chaudhary Charan Singh As Mentor At Awards Ceremony",
+            "source": "NDTV"
+          },
+          {
+            "title": "Congress does ‘my way or highway’ politics: PM Modi",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "Al Jazeera reporter shares Christmas Eve in her hometown Bethlehem",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live News",
+            "source": "NDTV"
+          },
+          {
+            "title": "From The Past Pages Of Dawn: 1976: Fifty Years Ago: The Quaid’s centenary",
+            "source": "Dawn"
+          },
+          {
+            "title": "News On AIR | December 22, 2026 9:21 AM",
+            "source": "News On AIR"
+          },
+          {
+            "title": "LiveLaw High Courts Daily Highlights: December 24, 2026",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "Physics World’s podcasts: highlights of 2026 include public trust in science and sci-fi films",
+            "source": "Physics World"
+          },
+          {
+            "title": "AOAV academic citations and research impact, 2018–2026 - Action on Armed Violence",
+            "source": "AOAV"
+          },
+          {
+            "title": "Who will be football's winners and losers in 2027? BBC Sport predictions",
+            "source": "BBC Sport"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "Tobacco group Imperial Brands ‘minded to recommend’ fifth takeover offer from rivals",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Sheikh Hasina may reach Kolkata on Dec 26, return to Bangladesh by air or land route: Awami League leader",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Tobacco group Imperial Brands ‘minded to recommend’ fifth takeover offer from rivals",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Why is REalloys stock surging? China rare-earth curbs trigger rally",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Positive Breakout: These 4 stocks closed above their 200-DMAs",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Wouldn't recommend my kind of journey to friends: Koushik on switching from Amazon to cricket",
+            "source": "The New Indian Express"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "Five of Kalaburagi family among six killed in road accident near Ayodhya",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Nimhans Mental Health Repository adds 215 newly reviewed mental health apps",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Six killed after lightning strikes soccer game in South Africa",
+            "source": "Reuters"
+          },
+          {
+            "title": "Singapore healthcare group targeted in suspected AI hack, over 1 million residents' data potentially breached",
+            "source": "Reuters"
+          },
+          {
+            "title": "Technology push and gangster crackdown, but traffic woes remain",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Prominent Gaza doctor detained by Israel for 2 years as health deteriorates",
+            "source": "PBS"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "UK judge denies Kiran Kaur permission to appeal against deportation to India, saying she failed to integr",
+            "source": "The Times of India"
+          },
+          {
+            "title": "The Legend Aziz U-19 T20 Cup: GR and Bhadoria Cricket Academy post contrasting victories; Yatharth Bhardw",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Tanmay Bhat apologises to Medha Shankr after he took her name when asked about a Bollywood actor who shou",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Vishnu Vishal hopes ‘Irandu Vaanam’earns Rs. 80 crore",
+            "source": "Times of India"
+          },
+          {
+            "title": "Asim Riaz takes a dig at upcoming reality shows and their PR teams, says, ‘I already made history, I’m no",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "On economy, the case for optimism — and caution",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Opinion: Business can address its image problem",
+            "source": "The Wake Weekly"
+          },
+          {
+            "title": "What Should Be Local in AI? Global Technology, Domestic Needs",
+            "source": "ORF Middle East"
+          },
+          {
+            "title": "Exclusive | Seema Pahwa on feminism row: I have no shame in saying sorry; If my audience can love me, they have every right to be angry with me",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Cuba on edge as rumors of potential US military action rattle island",
+            "source": "Reuters"
+          },
+          {
+            "title": "Cuba on edge as rumours of potential US military action rattle island",
+            "source": "The Straits Times"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Meet Supriya Rai: The Varanasi woman turning fruits and vegetables into powders, building a ₹45 lakh business",
+            "source": "Mint"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 25,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 11,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 6,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 0,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 8,
+    "gnews-newsminute": 1,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 22,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 19,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 5,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Kuki man killed in Manipur ambush",
+          "display": "Kuki man killed in Manipur ambush",
+          "original": "Kuki man killed in Manipur ambush",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Kuki man killed in Manipur ambush",
+                "link": "https://www.thehindu.com/news/national/manipur/kuki-man-killed-in-manipur-ambush/article71853748.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Indian Express",
+                "title": "Kuki-Zo man shot dead in Manipur on Christmas Eve",
+                "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOa2J3ZjBSNFNIeUxfdXNkYk1xT0FIRUx6b1lDeExHbDljM0RWVzJDOHVVWDU0enJodFI3RzlpMXhhelpwSm1TR2xCMXBBeFRhV2ppZjFTcWVUUmw3bWVDSHZIblNKTWl1Q3NGcXZzamZ0M2xTS0R0LXV0SUpkMzhGdkVGMzNsVUtDcE01SVR2Q2N0S01LMzhjS0Z1NXo2WlJm0gGnAUFVX3lxTFB1RkJ1SGFLcmZ3eFUteGl1MHNMNnA2RndvaFhwYjFjVk5OaC1xc09ZMnpmS21MNnBtRnRZbW5vRUdJOFlBYTRLV2lmYzNSYlBTemo5U3lhWGI2dEZsaHk4cmJsSWpnUnFUUTZKWXNoOEhJQkRycS1IOUQ3aXZ1d1E0NVhOeDVJMEx6ZWFFa3FvbGtWUXRKOVBLTFBscWlER2tIcTJUdkJv?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "55-yr-old Kuki man shot dead in Manipur on Christmas eve",
+                "link": "https://www.hindustantimes.com/india-news/kuki-man-shot-dead-in-manipur-on-christmas-eve-101798116493588.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · The Indian Express · Hindustan Times",
+          "sourceNames": [
+            "The Hindu",
+            "The Indian Express",
+            "Hindustan Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Indian Express Group",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/manipur/kuki-man-killed-in-manipur-ambush/article71853748.ece",
+          "summary": "A 55-year-old man from the Kuki community was shot dead in Manipur’s Kamjong district on Thursday, officials said",
+          "summaryFrom": "standfirst",
+          "details": [
+            "A 55-year-old man from the Kuki community was shot dead in Manipur’s Kamjong district on Thursday, officials said",
+            "The incident took place at around 1.30 pm at Pihang village and the deceased has been identified as Onmang Kipgen, a resident of Kachouphung village (a Kuki village) in Kamjong district, police said.",
+            "According to preliminary reports, police said he was coming towards his village after collecting charcoal when unknown armed assailants reportedly opened fire at him."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Kipgen succumbed to bullet injuries on the spot.",
+              "Police said bullet injury marks were found on his chest, and right hand and around seven empty cases of AK-47 ammunition were also recovered from the surrounding area.",
+              "Meanwhile, Indigenous Tribal Leaders’ Forum (ITLF), a Kuki-Zo body, accused the Naga armed group National Socialist Council of Nagalan-Issac Muivah, for the killing."
+            ],
+            [
+              "A case has been registered at Chassad police station for further investigation.",
+              "On December 19, three individuals sustained bullet injuries during a firing incident at Tingpibung, Leplen Kuki village and Sinakeithei village.",
+              "Police had confirmed that the incident occurred during an exchange of gunfire between unknown armed miscreants."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/manipur/kuki-man-killed-in-manipur-ambush/article71853748.ece",
+              "source": "The Hindu",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOa2J3ZjBSNFNIeUxfdXNkYk1xT0FIRUx6b1lDeExHbDljM0RWVzJDOHVVWDU0enJodFI3RzlpMXhhelpwSm1TR2xCMXBBeFRhV2ppZjFTcWVUUmw3bWVDSHZIblNKTWl1Q3NGcXZzamZ0M2xTS0R0LXV0SUpkMzhGdkVGMzNsVUtDcE01SVR2Q2N0S01LMzhjS0Z1NXo2WlJm0gGnAUFVX3lxTFB1RkJ1SGFLcmZ3eFUteGl1MHNMNnA2RndvaFhwYjFjVk5OaC1xc09ZMnpmS21MNnBtRnRZbW5vRUdJOFlBYTRLV2lmYzNSYlBTemo5U3lhWGI2dEZsaHk4cmJsSWpnUnFUUTZKWXNoOEhJQkRycS1IOUQ3aXZ1d1E0NVhOeDVJMEx6ZWFFa3FvbGtWUXRKOVBLTFBscWlER2tIcTJUdkJv?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/kuki-man-shot-dead-in-manipur-on-christmas-eve-101798116493588.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/25/1600x900/logo/PTI04-21-2026-000231B-0_1776830719949_1776830729852_1798160817290_MT3l_5b094985-48e4-42cd-aa14-d2268cf7bd4a_pN62.jpg"
+            }
+          ],
+          "published": "2026-12-24T19:26:18.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 16.85,
+          "articlePhotoError": "The Hindu: the article declares no picture; The Indian Express: the article declares no picture; Hindustan Times: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Kuki man killed in Manipur ambush”."
+        },
+        {
+          "headline": "Bank of India suspends digital services amid cyberattack attempts; SBI Life reports incident",
+          "display": "Bank of India suspends digital services amid cyberattack attempts; SBI Life reports incident",
+          "original": "Bank of India suspends digital services amid cyberattack attempts; SBI Life reports incident",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Bank of India suspends digital services amid cyberattack attempts; SBI Life reports incident",
+                "link": "https://www.hindustantimes.com/india-news/bank-of-india-suspends-digital-services-amid-cyberattack-attempts-sbi-life-reports-incident-101798159425560.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Telegraph India",
+                "title": "Bank of India temporarily suspends digital banking services amid cyberattack threats",
+                "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNVnJTMmxoX0lLdGlOTlJySlhxZ3R4OWVQSDlkc1J6NFh5SDVjZWQ4TTdEaWFhbjFDQWY5VlE3dTFWMXczOVNjZU0weUlfT0FQUmdzUWdvaVFGQ3M2U01XbTI1dWVGY01VM1YzaGlTdlV5T2IxeFVBbU5Jd29oZ2ItNXozREFyU2FvWjFiWXg5cWprbVM1T1BKQ2NsQnJhU0pzZGpmTldjcEVtUGFfM3ZDa2lXdXlrTEw4S2RnNmJncjVndTRGSVBnZjBvN2RBV21jNEHSAdcBQVVfeXFMTi1vYnoyeUNXeWFFbndwZXJZODRUNFdyQ2Z4dUtiRzI5MGV6SGFGRkpaaGZsY1ZOQWVWaF9NYmU3RXhHSkxOU2dJdFNTd01GMU5tQXJNU2o4dFJtZENvYnc2d3U4dUdjcEtmWFcybWtTZEc1UjNGOW52NUp5OWxiQklWemg2Zi1MeU1vZDRCVW1TRU5USzdPRmJLeXhxMDVtalptakp4WnAxclFLUnlidWZHeDdxNF8zS2gwc1RDT0Uyb0ptZEFTQ3I0ZkZOMVJqcjNIQlc2MWc?oc=5",
+                "owner": "ABP Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Indian Express",
+                "title": "Bank of India suspends digital banking services amid persistent cyberattack attempts",
+                "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOR0JuTVdyOUdhdHhDbEsyc0QxNTBMTFpTekRUYzRpQ0hsY0FwVTRGWEVDSWRGRERyeGhURm9Qdm8yMUNsR2dBT2JCX29FUy1PWVBiYTZ2aEhZUGtVVGdLWHJ5X3RNQV9lLXZCRmNBalMxbEVTN3RLVTVEY3BaaFVxSjVRSkVCSXNRb2UwemJFYUhPVTdKUTJIeGJURGlFY1hvX0HSAagBQVVfeXFMUDBwVUpvX3RyVUJmWEtON2w5V1JFTi1lVTRIY2xQZ0VLNndHMHlQNEc0WUJ2UnFneTdfZEZZeWNDaTVYLVM2WnJLUVMtbWE4bEtpaG5aZTdPZmFSaHp6MUoxY2RkMEFlLWdkandqYk9ITUhwVEhfR1liZlFoRl9jMXpqZXd4dndqVHVySjB0eWZZUFZqdUZqVldMdVl6eURrbGpyY1QwcUN3?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Bank of India halts fund transfers, CSB suspends services after cyberattack",
+                "link": "https://timesofindia.indiatimes.com/business/india-business/boi-csb-latest-to-report-cyber-incidents/articleshow/137020234.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Indian Express · Times of India · Telegraph India",
+          "sourceNames": [
+            "The Indian Express",
+            "Times of India",
+            "Telegraph India",
+            "Hindustan Times"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "Indian Express Group",
+            "Bennett, Coleman & Co",
+            "ABP Group",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "trending": [
+            {
+              "name": "Bank of India",
+              "on": "X"
+            }
+          ],
+          "link": "https://www.hindustantimes.com/india-news/bank-of-india-suspends-digital-services-amid-cyberattack-attempts-sbi-life-reports-incident-101798159425560.html",
+          "summary": "Bank of India suspended its retail and corporate internet banking services until further notice, without specifying a restoration timeline.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Bank of India suspended its retail and corporate internet banking services until further notice, without specifying a restoration timeline.",
+            "Bank of India (BoI) on Thursday temporarily suspended several digital banking services after detecting a suspected cyberattack on its systems.",
+            "The public sector lender suspected that the credentials of a few customers may have been compromised."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "In a stock exchange filing, the bank said the incident was detected in the transaction flow of its Universal Application (UA).",
+              "It did not specify when these services would be restored.",
+              "Customers using the Omni Neo mobile banking application will be able to view their accounts, but transaction facilities will remain suspended."
+            ],
+            [
+              "The bank has also temporarily stopped its QR payment service.",
+              "\"The concerned technical teams are actively working to resolve the issue and restore the services at the earliest,\" the bank said.",
+              "BoI said it had taken steps to protect affected customers and was conducting a detailed investigation."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/25/1600x900/logo/Bank-of-India-logo-768x432_1798160457873_2A3J_1798160465486_NtDq_2b38e5e2-5ec5-44d5-9ca2-c6a3c01fb487_ZDCE.png",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOR0JuTVdyOUdhdHhDbEsyc0QxNTBMTFpTekRUYzRpQ0hsY0FwVTRGWEVDSWRGRERyeGhURm9Qdm8yMUNsR2dBT2JCX29FUy1PWVBiYTZ2aEhZUGtVVGdLWHJ5X3RNQV9lLXZCRmNBalMxbEVTN3RLVTVEY3BaaFVxSjVRSkVCSXNRb2UwemJFYUhPVTdKUTJIeGJURGlFY1hvX0HSAagBQVVfeXFMUDBwVUpvX3RyVUJmWEtON2w5V1JFTi1lVTRIY2xQZ0VLNndHMHlQNEc0WUJ2UnFneTdfZEZZeWNDaTVYLVM2WnJLUVMtbWE4bEtpaG5aZTdPZmFSaHp6MUoxY2RkMEFlLWdkandqYk9ITUhwVEhfR1liZlFoRl9jMXpqZXd4dndqVHVySjB0eWZZUFZqdUZqVldMdVl6eURrbGpyY1QwcUN3?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/business/india-business/boi-csb-latest-to-report-cyber-incidents/articleshow/137020234.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-137020399,imgsize-137292.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNVnJTMmxoX0lLdGlOTlJySlhxZ3R4OWVQSDlkc1J6NFh5SDVjZWQ4TTdEaWFhbjFDQWY5VlE3dTFWMXczOVNjZU0weUlfT0FQUmdzUWdvaVFGQ3M2U01XbTI1dWVGY01VM1YzaGlTdlV5T2IxeFVBbU5Jd29oZ2ItNXozREFyU2FvWjFiWXg5cWprbVM1T1BKQ2NsQnJhU0pzZGpmTldjcEVtUGFfM3ZDa2lXdXlrTEw4S2RnNmJncjVndTRGSVBnZjBvN2RBV21jNEHSAdcBQVVfeXFMTi1vYnoyeUNXeWFFbndwZXJZODRUNFdyQ2Z4dUtiRzI5MGV6SGFGRkpaaGZsY1ZOQWVWaF9NYmU3RXhHSkxOU2dJdFNTd01GMU5tQXJNU2o4dFJtZENvYnc2d3U4dUdjcEtmWFcybWtTZEc1UjNGOW52NUp5OWxiQklWemg2Zi1MeU1vZDRCVW1TRU5USzdPRmJLeXhxMDVtalptakp4WnAxclFLUnlidWZHeDdxNF8zS2gwc1RDT0Uyb0ptZEFTQ3I0ZkZOMVJqcjNIQlc2MWc?oc=5",
+              "source": "Telegraph India",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/bank-of-india-suspends-digital-services-amid-cyberattack-attempts-sbi-life-reports-incident-101798159425560.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/25/1600x900/logo/Bank-of-India-logo-768x432_1798160457873_2A3J_1798160465486_NtDq_2b38e5e2-5ec5-44d5-9ca2-c6a3c01fb487_ZDCE.png"
+            }
+          ],
+          "published": "2026-12-25T01:07:18.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "significant",
+          "score": 14.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-3.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/business/india-business/boi-csb-latest-to-report-cyber-incidents/articleshow/137020234.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-137020399,imgsize-137292.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bank of India suspends digital services amid cyberattack attempts; SBI Life reports incident”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "From Catch-Up To Chip-In: How 2026 Became The Year India Changed The Global AI Game",
+          "display": "From Catch-Up To Chip-In: How 2026 Became The Year India Changed The Global AI Game",
+          "original": "From Catch-Up To Chip-In: How 2026 Became The Year India Changed The Global AI Game",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "From Catch-Up To Chip-In: How 2026 Became The Year India Changed The Global AI Game",
+                "link": "https://www.news18.com/india/from-catch-up-to-chip-in-how-2026-became-the-year-india-changed-the-global-ai-game-ws-lrt-10482261.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hindu",
+                "title": "Why 2026 is the year India lost its temper",
+                "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOUXYxdTBERlFtUnBtdVZpSFpFOGE1aEdudHVGeTRTcmJUM1NYZ05kMGlvNmloTFVEb24yS0lobG0ycFNoTVNfa3F3d1JiX3hrZm1adDFQeFB4MHRDMFk5WlUtUWVTcDZ5Yzl1a0pKRFR1cE5wNDJHMXlDendsdWJyZXZnbl9Ha1JRVHc3TVAtNNIBlgFBVV95cUxOYVFVWEVUVFBHQkpHNWV3RThrRlZRSnUyUFE0bVVGeFZMZ0l3V0l6ZmhYbVFyODdhaXZFS1ZSVUktUUNwZDdlNWlWOFJwdGh6Zm5zQVJDSTlRZUx2UTluSXAwTTVrZ2tYbmNkWWpzNmVqaHBSSnRtSWgtVnZiOFo2eUQyYzlPU3duelVtdVlMM0ltcER6UGc?oc=5",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The Hindu states it as fact: “Why 2026 is the year India lost its temper”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · News18",
+          "sourceNames": [
+            "The Hindu",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.news18.com/india/from-catch-up-to-chip-in-how-2026-became-the-year-india-changed-the-global-ai-game-ws-lrt-10482261.html",
+          "summary": "Bahaish Kapoor critiques 2026’s absurdities, musing on AI, politics, climate, and humanity with humor and philosophical absurdism.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Bahaish Kapoor critiques 2026’s absurdities, musing on AI, politics, climate, and humanity with humor and philosophical absurdism.",
+            "At some point in 2026, the distinction became largely academic.",
+            "I am also told that every time you say “thank you” to ChatGPT, you waste an entire glass of water."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Reality finally became too ridiculous to be taken seriously.",
+              "The White House continued operating somewhere between a reality television programme and an international family dispute.",
+              "In Gaza, humanitarian organisations were still reporting restrictions on essential aid as December approached its end."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/68f579b7_b153_4c55_9ab6_5dbee272d551_0_1798121137622-1200x800.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOUXYxdTBERlFtUnBtdVZpSFpFOGE1aEdudHVGeTRTcmJUM1NYZ05kMGlvNmloTFVEb24yS0lobG0ycFNoTVNfa3F3d1JiX3hrZm1adDFQeFB4MHRDMFk5WlUtUWVTcDZ5Yzl1a0pKRFR1cE5wNDJHMXlDendsdWJyZXZnbl9Ha1JRVHc3TVAtNNIBlgFBVV95cUxOYVFVWEVUVFBHQkpHNWV3RThrRlZRSnUyUFE0bVVGeFZMZ0l3V0l6ZmhYbVFyODdhaXZFS1ZSVUktUUNwZDdlNWlWOFJwdGh6Zm5zQVJDSTlRZUx2UTluSXAwTTVrZ2tYbmNkWWpzNmVqaHBSSnRtSWgtVnZiOFo2eUQyYzlPU3duelVtdVlMM0ltcER6UGc?oc=5",
+              "source": "The Hindu",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.news18.com/india/from-catch-up-to-chip-in-how-2026-became-the-year-india-changed-the-global-ai-game-ws-lrt-10482261.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/68f579b7_b153_4c55_9ab6_5dbee272d551_0_1798121137622-1200x800.jpg"
+            },
+            {
+              "link": "https://www.thehindu.com/entertainment/art/bahaish-kapoor-2026-reality-lost-credibility-absurdism-memes/article71844827.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/life-and-style/owjytv/article71851695.ece/alternates/LANDSCAPE_1200/Bahaish%20Kapoor%20on%202026.png"
+            }
+          ],
+          "published": "2026-12-25T00:06:23.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "significant",
+          "score": 11.05,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: News18",
+            "license": "publisher",
+            "pageUrl": "https://www.news18.com/india/from-catch-up-to-chip-in-how-2026-became-the-year-india-changed-the-global-ai-game-ws-lrt-10482261.html",
+            "query": "(the feed)",
+            "url": "https://images.news18.com/ibnlive/uploads/2026/12/68f579b7_b153_4c55_9ab6_5dbee272d551_0_1798121137622-1200x800.jpg",
+            "size": "1200×800",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “From Catch-Up To Chip-In: How 2026 Became The Year India Changed The Global AI Game”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Delhi Wakes Up To Hazy Christmas Morning As Dense Fog Blankets City, IMD Issues Yellow Alert",
+          "display": "Delhi Wakes Up To Hazy Christmas Morning As Dense Fog Blankets City, IMD Issues Yellow Alert",
+          "original": "Delhi Wakes Up To Hazy Christmas Morning As Dense Fog Blankets City, IMD Issues Yellow Alert",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "Delhi Wakes Up To Hazy Christmas Morning As Dense Fog Blankets City, IMD Issues Yellow Alert",
+                "link": "https://www.news18.com/india/delhi-wakes-up-to-hazy-christmas-morning-as-dense-fog-blankets-city-imd-issues-yellow-alert-ws-lrt-10482582.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NDTV",
+                "title": "Foggy Christmas Day For Delhi, Weather Body Issues Yellow Alert",
+                "link": "https://www.ndtv.com/india-news/foggy-christmas-day-for-delhi-weather-body-issues-yellow-alert-12510412#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · News18",
+          "sourceNames": [
+            "NDTV",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it changes something for the reader",
+            "it happened where the readers are"
+          ],
+          "passOn": true,
+          "link": "https://www.news18.com/india/delhi-wakes-up-to-hazy-christmas-morning-as-dense-fog-blankets-city-imd-issues-yellow-alert-ws-lrt-10482582.html",
+          "summary": "The IMD has warned that the foggy conditions on Friday might affect road traffic and advised drivers to exercise caution.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The IMD has warned that the foggy conditions on Friday might affect road traffic and advised drivers to exercise caution.",
+            "According to the India Meteorological Department (IMD), moderate to dense fog will prevail in the national capital.",
+            "The IMD has also issued a yellow alert for Friday, December 25."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "The city woke up to a thick layer of fog on Thursday morning that affected visibility and traffic movement.",
+              "At least 25 flights were cancelled at Delhi’s Indira Gandhi International (IGI) Airport, with 67 trains experiencing delays in the Delhi division.",
+              "The air quality of Delhi also deteriorated on Thursday, with the 24-hour average Air Quality Index (AQI) dipping to 373, in the ‘very poor’ category."
+            ],
+            [
+              "On Wednesday, December 23, the city’s AQI stood at 340, according to the Central Pollution Control Board (CPCB) data.",
+              "Amid the prevailing fog conditions in the capital, the weatherman has warned that road traffic, air travel and railway routes are likely to be affected.",
+              "However, the Delhi airport has not issued an advisory yet."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/Delhi-Winter-Morning-Fog-PTI-PHOTO-2026-12-32663a09d4d6afb165a54be11077d971-1200x800.jpg",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/india-news/foggy-christmas-day-for-delhi-weather-body-issues-yellow-alert-12510412#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/msk68laut_delhi-fog-pti_625x300_25_December_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://www.news18.com/india/delhi-wakes-up-to-hazy-christmas-morning-as-dense-fog-blankets-city-imd-issues-yellow-alert-ws-lrt-10482582.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/Delhi-Winter-Morning-Fog-PTI-PHOTO-2026-12-32663a09d4d6afb165a54be11077d971-1200x800.jpg"
+            }
+          ],
+          "published": "2026-12-25T01:37:18.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.5,
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/india-news/foggy-christmas-day-for-delhi-weather-body-issues-yellow-alert-12510412#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-12/msk68laut_delhi-fog-pti_625x300_25_December_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Delhi Wakes Up To Hazy Christmas Morning As Dense Fog Blankets City, IMD Issues Yellow Alert”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "\"Can Deport\": Canada Warns Citizens Against Joining Anti-Government Protests In India",
+          "display": "\"Can Deport\": Canada Warns Citizens Against Joining Anti-Government Protests In India",
+          "original": "\"Can Deport\": Canada Warns Citizens Against Joining Anti-Government Protests In India",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "\"Can Deport\": Canada Warns Citizens Against Joining Anti-Government Protests In India",
+                "link": "https://www.ndtv.com/world-news/can-deport-canada-warns-citizens-against-joining-anti-government-protests-in-india-12510555#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Statesman",
+                "title": "Join anti-government protests in India, risk deportation: Canada warns citizens, OCI cardholders",
+                "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPVEJLLVVZbFFKZjFTVFRhamJ6XzhrY0tNZEdDdEJ0U1JXeV9nU05tQ18yUTcyN1BMalVic09rbFZXRGZZRFFZSFJnVWJsenNJQ1NTcHV3em1Rb1VQSnlCNmk0YXRPQUkxZmpWTU1NdE0xLVRUVXhlZjFvOGEtQm9veXBtRWpGQzZ5YzJFQ05pdFE0TWJRUWxLYlZiXzUtS3Jpa09FQU9KV3ZTMUFQcWFRYWFvbUthTDF6NncwemhwYmgyNjB0OTFhZl9iUlFrcVpHTzR3LdIB2gFBVV95cUxOZmVCQWVHb3NkYThJYkxfWW10ZkRXU1h0OHdqNHRiaS1WVmNtT25sMWJnNHRMaTE5NHU1OWNsN1J4MVo4WG11QW1xTVNWOGFGMXNrc291UXI0ZHhZYzNNVWN3SS1yb3hoUU1hanRNdXl5RUI5bER5a0FjR3F1R0N5TG4tRFp1WERNT2JRMHBoOU9fcEJjVnhEdWRfMTdrdFNJSEVyenh0Z3VuVFBGam5zNEFTQU1VQXZpbi1Oc2ktV241RExoMjhrQnFCSENQZVlKd3lzZ3VjLTZIZw?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · The Statesman",
+          "sourceNames": [
+            "NDTV",
+            "The Statesman"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "protest"
+          ],
+          "beatPick": true,
+          "link": "https://www.ndtv.com/world-news/can-deport-canada-warns-citizens-against-joining-anti-government-protests-in-india-12510555#publisher=newsstand",
+          "summary": "The advisory highlighted several key safety and logistical concerns for travellers.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The advisory highlighted several key safety and logistical concerns for travellers."
+          ],
+          "feedImage": "https://c.ndtvimg.com/2026-12/t2k4y6s5v_india-canada-flag_625x300_24_December_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQME1YYmUzS2hGWnRuLWdVbTgzVjF4MWpLVUVkcTY5UVpFUVBISWU2MFFzSWdHclV4RDVlb3I0VWR6UW1PS2NHd2JzbnZWXzF0QXA1MGRYcHlkeThQNXgxVjU5ajZlNE9MZU5KUEF3Q3YtV2kwY2dPYV85M3ZpbDZ3bktHUnFDTkdVNnBZeGk2SFpZWEZUXzRuRHVPYVFkMVNRa3V4V1ZhRDRjUkp0djBIVUU1TzdQMV9IelIybTZWSjnSAcgBQVVfeXFMTkRDdzYzbUloMjB5Wm5UX1dwbUtDamY0TFpxTnd2UGM3ZFhxcXJDRnZOTk9tcGRfaEtJZGFvYW9uRjJnRWNYWXVYQzhIRXBuQ2RoVGhaQkZvcC13ZlRPX015bWk4R01pZ2tqTzlkM0JGb3g4RTdET1hkQ3Y2bEozZ2JXWmVBeXNfb09Hc2dYZ2gtNk5ScXJib0RVdzZXbGtnM3lNWnUwekRoTzg1NWV2R0J0RE1pMFFpa1ZnX3NhLWpFRGhsYnN0VTU?oc=5",
+              "source": "NDTV",
+              "feedImage": null,
+              "article": "https://www.ndtv.com/world-news/can-deport-canada-warns-citizens-against-joining-anti-government-protests-in-india-12510555"
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/can-deport-canada-warns-citizens-against-joining-anti-government-protests-in-india-12510555#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/t2k4y6s5v_india-canada-flag_625x300_24_December_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPVEJLLVVZbFFKZjFTVFRhamJ6XzhrY0tNZEdDdEJ0U1JXeV9nU05tQ18yUTcyN1BMalVic09rbFZXRGZZRFFZSFJnVWJsenNJQ1NTcHV3em1Rb1VQSnlCNmk0YXRPQUkxZmpWTU1NdE0xLVRUVXhlZjFvOGEtQm9veXBtRWpGQzZ5YzJFQ05pdFE0TWJRUWxLYlZiXzUtS3Jpa09FQU9KV3ZTMUFQcWFRYWFvbUthTDF6NncwemhwYmgyNjB0OTFhZl9iUlFrcVpHTzR3LdIB2gFBVV95cUxOZmVCQWVHb3NkYThJYkxfWW10ZkRXU1h0OHdqNHRiaS1WVmNtT25sMWJnNHRMaTE5NHU1OWNsN1J4MVo4WG11QW1xTVNWOGFGMXNrc291UXI0ZHhZYzNNVWN3SS1yb3hoUU1hanRNdXl5RUI5bER5a0FjR3F1R0N5TG4tRFp1WERNT2JRMHBoOU9fcEJjVnhEdWRfMTdrdFNJSEVyenh0Z3VuVFBGam5zNEFTQU1VQXZpbi1Oc2ktV241RExoMjhrQnFCSENQZVlKd3lzZ3VjLTZIZw?oc=5",
+              "source": "The Statesman",
+              "feedImage": null,
+              "article": "https://www.thestatesman.com/world/canada-updates-india-travel-advisory-warns-oci-cardholders-of-deportation-over-protests-1503678379.html"
+            }
+          ],
+          "published": "2026-12-25T02:12:31.000Z",
+          "topic": "world",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/world-news/can-deport-canada-warns-citizens-against-joining-anti-government-protests-in-india-12510555#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-12/t2k4y6s5v_india-canada-flag_625x300_24_December_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “\"Can Deport\": Canada Warns Citizens Against Joining Anti-Government Protests In India”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "From 'Gaddar-e-Azam' To 'Gaddar Queen': Youth Congress Turns Up Heat On 'Traitor' Oppn Leaders Over Delimitation",
+          "display": "From 'Gaddar-e-Azam' To 'Gaddar Queen': Youth Congress Turns Up Heat On 'Traitor' Oppn Leaders Over Delimitation",
+          "original": "From 'Gaddar-e-Azam' To 'Gaddar Queen': Youth Congress Turns Up Heat On 'Traitor' Oppn Leaders Over Delimitation",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "From 'Gaddar-e-Azam' To 'Gaddar Queen': Youth Congress Turns Up Heat On 'Traitor' Oppn Leaders Over Delimitation",
+                "link": "https://www.news18.com/india/from-gaddar-e-azam-to-gaddar-queen-youth-congress-turns-up-heat-on-traitor-oppn-leaders-over-delimitation-10482472.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "India Today",
+                "title": "Gaddar-e-azam, gaddar queen: Youth Congress steps up attack on Owaisi, Kanimozhi",
+                "link": "https://www.indiatoday.in/india/story/congress-all-india-gaddar-campaign-owaisi-kanimozhi-rahul-gandhi-traitor-remark-3068501-2026-12-24?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; India Today states it as fact: “Gaddar-e-azam, gaddar queen: Youth Congress steps up attack on Owaisi, Kanimozhi”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "India Today · News18",
+          "sourceNames": [
+            "India Today",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Living Media",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "students",
+            "the vote"
+          ],
+          "beatPick": true,
+          "footage": [
+            {
+              "on": "x",
+              "by": "IYC",
+              "url": "https://x.com/IYC/status/2136099129411702842",
+              "page": "News18",
+              "whose": "other"
+            },
+            {
+              "on": "x",
+              "by": "IYC",
+              "url": "https://x.com/IYC/status/2136102159699833118",
+              "page": "News18",
+              "whose": "other"
+            },
+            {
+              "on": "x",
+              "by": "IYC",
+              "url": "https://x.com/IYC/status/2136118344948576497",
+              "page": "News18",
+              "whose": "other"
+            }
+          ],
+          "link": "https://www.news18.com/india/from-gaddar-e-azam-to-gaddar-queen-youth-congress-turns-up-heat-on-traitor-oppn-leaders-over-delimitation-10482472.html",
+          "summary": "The Congress's youth wing assigned sarcastic titles such as \"Gaddar Queen\" & \"Gaddar-e-Azam\" to five Oppn leaders who voted in favour of the BJP-led govt's delimitation proposal.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The Congress's youth wing assigned sarcastic titles such as \"Gaddar Queen\" & \"Gaddar-e-Azam\" to five Oppn leaders who voted in favour of the BJP-led govt's delimitation proposal.",
+            "The Indian Youth Congress (IYC) has turned Rahul Gandhi’s defence of his use of the word “gaddar\" (traitor) into a social media campaign on Thursday, launching a sarcastic group called “All India Gaddar\" (AIG).",
+            "It also urged users to join the group with the slogan: “JOIN AIG TODAY!\""
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "AIMIM chief Asaduddin Owaisi was dubbed “Gaddar-e-Azam\", or the Greatest Traitor.",
+              "DMK MP Kanimozhi Karunanidhi was called “Gaddar Queen\", while her nephew Udhayanidhi Stalin was labelled “Gaddar Anna\".",
+              "“Tamil Nadu’s identity, self-respect and rights cannot be reduced to political convenience,\" the IYC said in a post targeting Udhayanidhi."
+            ],
+            [
+              "RJD MP Misa Bharti was named “Gaddar Netri\", with the youth wing stating: “Political loyalty should never come before constitutional values.\"",
+              "Azad Samaj Party (Kanshi Ram) chief Chandrashekhar Azad was dubbed “Gaddar Azad\".",
+              "“From claiming to stand for social justice to facing questions over political choices — public accountability cannot be optional,\" the post said."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1-64-2026-12-5353670ec67f26a3ccdffc27fa261062-1200x800.png",
+          "sources": [
+            {
+              "link": "https://www.indiatoday.in/india/story/congress-all-india-gaddar-campaign-owaisi-kanimozhi-rahul-gandhi-traitor-remark-3068501-2026-12-24?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/gaddar-e-azam--gaddar-queen-congress-steps-up-attack-on-owaisi--kanimozhi-245346812-16x9_0.png?VersionId=768pETd.njFjyH6lzmaLPAdX1W8IBz3E"
+            },
+            {
+              "link": "https://www.news18.com/india/from-gaddar-e-azam-to-gaddar-queen-youth-congress-turns-up-heat-on-traitor-oppn-leaders-over-delimitation-10482472.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1-64-2026-12-5353670ec67f26a3ccdffc27fa261062-1200x800.png"
+            }
+          ],
+          "published": "2026-12-24T17:57:01.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 7.75,
+          "photo": {
+            "path": "work/photos/india/photo-india-7.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/india/story/congress-all-india-gaddar-campaign-owaisi-kanimozhi-rahul-gandhi-traitor-remark-3068501-2026-12-24?utm_source=rss",
+            "query": "(the feed)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/gaddar-e-azam--gaddar-queen-congress-steps-up-attack-on-owaisi--kanimozhi-245346812-16x9_0.png?VersionId=768pETd.njFjyH6lzmaLPAdX1W8IBz3E",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “From 'Gaddar-e-Azam' To 'Gaddar Queen': Youth Congress Turns Up Heat On 'Traitor' Oppn Leaders Over Delimitation”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Trump targets US firms moving white collar jobs overseas; India’s GCC sector could be hit",
+          "display": "Trump targets US firms moving white collar jobs overseas; India’s GCC sector could be hit",
+          "original": "Trump targets US firms moving white collar jobs overseas; India’s GCC sector could be hit",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Trump targets US firms moving white collar jobs overseas; India’s GCC sector could be hit",
+                "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQWHR5REFvYk5GLUlzWGhzcVMwZUc2VkFyeHVYTkZNV2hubHBEU2RidUw2WWRUMl9GU3cxWnFEcEZMd0ptSmRwMGxvd1FvNmdrdHpicmlmYm5XbXc4NnZRdXh1YkFsOTY5MGlacDZCblNGa0RWUVFueTNpSGptdkR2YXJQRWtaUWlyM1RFaktZNVJPcGZjaU1veUVreGxoUlpiQV9abWJVNk1jSXVHOUhIN09KWHNUNVB1V0l3SmRXczJjMTdZc0IzWERPRXg4enA1bVl0ZUdDbEk1T3NPb0hBN1Rn0gHnAUFVX3lxTFBqTmV3VzN6Mnp4dWZqX29JNWhmRWthMXZqUTZBS2dKYW80dnpmbHJJV0txa1hnRmN2MUxPR09QTlljdXZjcGVXM1prM2dDUzZqZVdXVkdoaGRGMEVtbnF2ck9sbHhmaWNLUE1ZTHZwZ2EyQVRnT3A2WGR1b0tkdGQ3M2xMR1Z0M01mZmNIQmtZbDl2em81MGxUeENXVk9HNEt1aXUtSkxlVC1Qc2tVekU0QnpVbUxVRmpFQWktUEc4UlA3ZzBMR2gzblBmR192T0dzNGc5c2tTLW1nemVEMUZUU1ZzVDVBcw?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "News18",
+                "title": "Trump Orders Review Of US White-Collar Jobs Moving Overseas: Why India Could Feel The Impact",
+                "link": "https://www.news18.com/world/trump-orders-review-of-us-white-collar-jobs-moving-overseas-ws-l-10482544.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · News18",
+          "sourceNames": [
+            "Hindustan Times",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "beat": [
+            "jobs"
+          ],
+          "beatPick": true,
+          "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQWHR5REFvYk5GLUlzWGhzcVMwZUc2VkFyeHVYTkZNV2hubHBEU2RidUw2WWRUMl9GU3cxWnFEcEZMd0ptSmRwMGxvd1FvNmdrdHpicmlmYm5XbXc4NnZRdXh1YkFsOTY5MGlacDZCblNGa0RWUVFueTNpSGptdkR2YXJQRWtaUWlyM1RFaktZNVJPcGZjaU1veUVreGxoUlpiQV9abWJVNk1jSXVHOUhIN09KWHNUNVB1V0l3SmRXczJjMTdZc0IzWERPRXg4enA1bVl0ZUdDbEk1T3NPb0hBN1Rn0gHnAUFVX3lxTFBqTmV3VzN6Mnp4dWZqX29JNWhmRWthMXZqUTZBS2dKYW80dnpmbHJJV0txa1hnRmN2MUxPR09QTlljdXZjcGVXM1prM2dDUzZqZVdXVkdoaGRGMEVtbnF2ck9sbHhmaWNLUE1ZTHZwZ2EyQVRnT3A2WGR1b0tkdGQ3M2xMR1Z0M01mZmNIQmtZbDl2em81MGxUeENXVk9HNEt1aXUtSkxlVC1Qc2tVekU0QnpVbUxVRmpFQWktUEc4UlA3ZzBMR2gzblBmR192T0dzNGc5c2tTLW1nemVEMUZUU1ZzVDVBcw?oc=5",
+          "summary": "The move puts India's IT and business services industry in focus, as the country has become a major destination for American companies.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The move puts India's IT and business services industry in focus, as the country has become a major destination for American companies.",
+            "In a presidential memorandum signed on Wednesday, Trump directed the chairman of the Council of Economic Advisers to submit an assessment within 45 days, examining the scale of job offshoring, the industries most affected and its impact on American employment and wages."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "“Corporations are increasingly seeking to transfer highly skilled and well-paying American jobs overseas to take advantage of cheap foreign labour,\" Trump said.",
+              "He also ordered a separate 90-day review to examine whether existing presidential powers could be used to discourage or prohibit federal contractors and subcontractors from moving jobs overseas.",
+              "According to the memorandum, American corporations operate nearly 1,800 such centres overseas, employing an estimated two million people."
+            ],
+            [
+              "India alone had more than 2,100 such centres employing over 23 lakh professionals as of March 2026, according to NASSCOM data.",
+              "These centres have increasingly moved beyond routine back-office work to handle advanced technology, artificial intelligence, product development and cybersecurity.",
+              "The immediate order does not ban companies from shifting jobs to India."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQWHR5REFvYk5GLUlzWGhzcVMwZUc2VkFyeHVYTkZNV2hubHBEU2RidUw2WWRUMl9GU3cxWnFEcEZMd0ptSmRwMGxvd1FvNmdrdHpicmlmYm5XbXc4NnZRdXh1YkFsOTY5MGlacDZCblNGa0RWUVFueTNpSGptdkR2YXJQRWtaUWlyM1RFaktZNVJPcGZjaU1veUVreGxoUlpiQV9abWJVNk1jSXVHOUhIN09KWHNUNVB1V0l3SmRXczJjMTdZc0IzWERPRXg4enA1bVl0ZUdDbEk1T3NPb0hBN1Rn0gHnAUFVX3lxTFBqTmV3VzN6Mnp4dWZqX29JNWhmRWthMXZqUTZBS2dKYW80dnpmbHJJV0txa1hnRmN2MUxPR09QTlljdXZjcGVXM1prM2dDUzZqZVdXVkdoaGRGMEVtbnF2ck9sbHhmaWNLUE1ZTHZwZ2EyQVRnT3A2WGR1b0tkdGQ3M2xMR1Z0M01mZmNIQmtZbDl2em81MGxUeENXVk9HNEt1aXUtSkxlVC1Qc2tVekU0QnpVbUxVRmpFQWktUEc4UlA3ZzBMR2gzblBmR192T0dzNGc5c2tTLW1nemVEMUZUU1ZzVDVBcw?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.news18.com/world/trump-orders-review-of-us-white-collar-jobs-moving-overseas-ws-l-10482544.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/trump-rubio-jd-vance-2026-12-951efa42c0e87a5d11062f49b012edfa-1200x800.png"
+            }
+          ],
+          "published": "2026-12-24T23:47:22.000Z",
+          "topic": "world",
+          "section": "india",
+          "tier": "notable",
+          "score": 7.5,
+          "photo": {
+            "path": "work/photos/india/photo-india-8.jpg",
+            "credit": "Photo: News18",
+            "license": "publisher",
+            "pageUrl": "https://www.news18.com/world/trump-orders-review-of-us-white-collar-jobs-moving-overseas-ws-l-10482544.html",
+            "query": "(the feed)",
+            "url": "https://images.news18.com/ibnlive/uploads/2026/12/trump-rubio-jd-vance-2026-12-951efa42c0e87a5d11062f49b012edfa-1200x800.png",
+            "size": "1200×800",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Trump targets US firms moving white collar jobs overseas; India’s GCC sector could be hit”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Karnataka sets up India's first consumer affairs directorate to crack down on unfair trade practices",
+          "display": "Karnataka sets up India's first consumer affairs directorate to crack down on unfair trade practices",
+          "original": "Karnataka sets up India's first consumer affairs directorate to crack down on unfair trade practices",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "Karnataka sets up India's first consumer affairs directorate to crack down on unfair trade practices",
+                "link": "https://www.deccanherald.com/india/karnataka/karnataka-sets-up-indias-first-consumer-affairs-directorate-to-crack-down-on-unfair-trade-practices-4266956",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "Karnataka sets up India’s first Directorate of Consumer Affairs",
+                "link": "https://www.thehindu.com/news/national/karnataka/karnataka-sets-up-indias-first-directorate-of-consumer-affairs/article71852318.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Deccan Herald",
+          "sourceNames": [
+            "The Hindu",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.deccanherald.com/india/karnataka/karnataka-sets-up-indias-first-consumer-affairs-directorate-to-crack-down-on-unfair-trade-practices-4266956",
+          "summary": "Food, Civil Supplies and Consumer Affairs Minister Rizwan Arshad launched the Directorate on Thursday (December 24, 2026), marking the 40th anniversary of the Consumer Protection Act.",
+          "summaryFrom": "article",
+          "details": [
+            "Food, Civil Supplies and Consumer Affairs Minister Rizwan Arshad launched the Directorate on Thursday (December 24, 2026), marking the 40th anniversary of the Consumer Protection Act.",
+            "The initiative is aimed at moving beyond addressing consumer complaints to identifying and preventing unfair practices before they cause financial losses to consumers.",
+            "Karnataka registered 76,867 complaints on the National Consumer Helpline in 2023-24, the highest among southern States and 28% more than the previous year."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The need for stronger consumer protection has grown with the expansion of online shopping and digital services, where consumers increasingly face hidden charges, misleading discounts and opaque pricing practices.",
+              "Examples include hotel and airline fares that rise at the checkout stage, festive-sale discounts based on prices inflated earlier, and differences in charges for digital services across devices, the Minister said.",
+              "More than 1.2 lakh cases have also been filed before consumer commissions in the State."
+            ],
+            [
+              "The Directorate will focus on three broad areas — mediation, consumer awareness and market monitoring.",
+              "It will work with consumer commissions to facilitate quicker settlement of disputes through mediation and conduct awareness programmes to educate citizens about their rights., he said.",
+              "Dark patterns, which are deceptive design practices used to manipulate consumers, will receive particular attention."
+            ]
+          ],
+          "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-08/9iddhb1c/file87fdanxtlk9yystwns6.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/karnataka/karnataka-sets-up-indias-first-directorate-of-consumer-affairs/article71852318.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/6sndat/article71852355.ece/alternates/LANDSCAPE_1200/Karnataka_-50-lGVNGSVDCH.3.jpg.jpg"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/karnataka/karnataka-sets-up-indias-first-consumer-affairs-directorate-to-crack-down-on-unfair-trade-practices-4266956",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-08/9iddhb1c/file87fdanxtlk9yystwns6.jpg"
+            }
+          ],
+          "published": "2026-12-24T23:49:03.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-9.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/karnataka/karnataka-sets-up-indias-first-directorate-of-consumer-affairs/article71852318.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/6sndat/article71852355.ece/alternates/LANDSCAPE_1200/Karnataka_-50-lGVNGSVDCH.3.jpg.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Karnataka sets up India's first consumer affairs directorate to crack down on unfair trade practices”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Mother's live-in partner rapes 15-year-old girl in Gurugram, accused held",
+          "display": "Mother's live-in partner rapes 15-year-old girl in Gurugram, accused held",
+          "original": "Mother's live-in partner rapes 15-year-old girl in Gurugram, accused held",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "Mother's live-in partner rapes 15-year-old girl in Gurugram, accused held",
+                "link": "https://www.deccanherald.com/india/haryana/mothers-live-in-partner-rapes-15-year-old-girl-in-gurugram-accused-held-4267025",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "Gurugram: 15-year-old girl raped by mother's live-in partner, accused held",
+                "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPRmVoY3FqQk1xdTlkTHBLdzh0dUF0cWtJNEZZakZHTHJwTDBHZmZMa3FFRlhJVlhHamJ4TXFCcnktdlZyNnZnVUNoVDRwaUNKdDFULWUyWF8tMVJ3ZkZSWEZLVU15emEtUGNlZndfSWMzTmxhdTgwRWJ4WjJSQXAtTUxiMzJEMnB4NUlmREdFTlN4dGpxMXZSd1h5Q2Q5QzZsTlhIRF9NU3l3WlY5UXlfXzd1N3Y5WWg1ZFBFQUo0dE1hdw?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Press Trust of India · Deccan Herald",
+          "sourceNames": [
+            "Press Trust of India",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "PTI (newspaper cooperative)",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "cooperative",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.deccanherald.com/india/haryana/mothers-live-in-partner-rapes-15-year-old-girl-in-gurugram-accused-held-4267025",
+          "summary": "Vehicle towing charges set to double in B'luru from Jan",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Vehicle towing charges set to double in B'luru from Jan"
+          ],
+          "feedImage": "https://cf-images.assettype.com/deccanherald/2024-08-27/dck8rnvz/rape-protest-pti-1118301-1655286706%20(1).jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPRmVoY3FqQk1xdTlkTHBLdzh0dUF0cWtJNEZZakZHTHJwTDBHZmZMa3FFRlhJVlhHamJ4TXFCcnktdlZyNnZnVUNoVDRwaUNKdDFULWUyWF8tMVJ3ZkZSWEZLVU15emEtUGNlZndfSWMzTmxhdTgwRWJ4WjJSQXAtTUxiMzJEMnB4NUlmREdFTlN4dGpxMXZSd1h5Q2Q5QzZsTlhIRF9NU3l3WlY5UXlfXzd1N3Y5WWg1ZFBFQUo0dE1hdw?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null,
+              "article": "https://www.ptinews.com/story/entertainment/gurugram-15-year-old-girl-raped-by-mother-s-live-in-partner-accused-held/4393031"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/haryana/mothers-live-in-partner-rapes-15-year-old-girl-in-gurugram-accused-held-4267025",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2024-08-27/dck8rnvz/rape-protest-pti-1118301-1655286706%20(1).jpg"
+            }
+          ],
+          "published": "2026-12-24T21:38:00.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.5,
+          "articlePhotoError": "Press Trust of India: the article declares no picture; Deccan Herald: HTTP 403",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Mother's live-in partner rapes 15-year-old girl in Gurugram, accused held”."
+        },
+        {
+          "headline": "Azadpur Chowk renamed Atal Chowk; CM unveils former PM Vajpayee’s statue",
+          "display": "Azadpur Chowk renamed Atal Chowk; CM unveils former PM Vajpayee’s statue",
+          "original": "Azadpur Chowk renamed Atal Chowk; CM unveils former PM Vajpayee’s statue",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Tribune",
+                "title": "Azadpur Chowk renamed Atal Chowk; CM unveils former PM Vajpayee’s statue",
+                "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWWxnSXllTk5tZ0RXZ0Q5X1p6QlBJeEJPSVFWV1pqcVRwa1hSSHhoTU9zOWNjUVFId2dSRVJpQWlCdnhIMlk1OGNQOFhzdlVKTjMzZUQ2YVhDdlhQZXU4N3dlMTg4U0lKZFdCNFc5R3lPaVV1Wk1HZGYtRjJ2MG43SDk2UW9DNUlISndZQnRfRXBCVTkya3FQOU9KVjJPaG03SlNZUENjZlA1VTF1UFNsedIBtAFBVV95cUxNdkFBQTc4aFd4cVNjOUowa095b0lKZ05HT2EzVFlZaVdaOHplYWhScWhaV0dKS0dCUHI1SWVkSHVxRXlTbTQwbE1sbHk5b2NLZWFOU19kRHZ2VTEySmE5SlJtWExkTS1Ndk1jdDRMMXhpVDZOTzBmajJrem1TSG0xaVBuOG1zQTEyZ2cwRUlSUkJfSUpfM3RZOUk1MlBzcEtpU19vS1NQbExpMlY5LUJrWjkxTXo?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Delhi CM unveils 15-ft statue of former PM Vajpayee, renames Azadpur roundabout to ‘Atal Chowk’",
+                "link": "https://www.hindustantimes.com/india-news/delhi-cm-unveils-15-ft-statue-of-former-pm-vajpayee-renames-azadpur-roundabout-to-atal-chowk-101798126894959.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · The Tribune",
+          "sourceNames": [
+            "Hindustan Times",
+            "The Tribune"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "The Tribune Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "ANI",
+              "url": "https://x.com/ANI/status/2136080798399037924",
+              "page": "Hindustan Times",
+              "whose": "agency"
+            }
+          ],
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWWxnSXllTk5tZ0RXZ0Q5X1p6QlBJeEJPSVFWV1pqcVRwa1hSSHhoTU9zOWNjUVFId2dSRVJpQWlCdnhIMlk1OGNQOFhzdlVKTjMzZUQ2YVhDdlhQZXU4N3dlMTg4U0lKZFdCNFc5R3lPaVV1Wk1HZGYtRjJ2MG43SDk2UW9DNUlISndZQnRfRXBCVTkya3FQOU9KVjJPaG03SlNZUENjZlA1VTF1UFNsedIBtAFBVV95cUxNdkFBQTc4aFd4cVNjOUowa095b0lKZ05HT2EzVFlZaVdaOHplYWhScWhaV0dKS0dCUHI1SWVkSHVxRXlTbTQwbE1sbHk5b2NLZWFOU19kRHZ2VTEySmE5SlJtWExkTS1Ndk1jdDRMMXhpVDZOTzBmajJrem1TSG0xaVBuOG1zQTEyZ2cwRUlSUkJfSUpfM3RZOUk1MlBzcEtpU19vS1NQbExpMlY5LUJrWjkxTXo?oc=5",
+          "summary": "The Chief Minister also highlighted the transformation of the area, recalling that she had visited it around 20 years ago when the chowk was in a dilapidated condition and residents faced considerable difficulties.",
+          "summaryFrom": "article",
+          "details": [
+            "The Chief Minister also highlighted the transformation of the area, recalling that she had visited it around 20 years ago when the chowk was in a dilapidated condition and residents faced considerable difficulties.",
+            "She said its redevelopment, including the creation of a small garden and beautification work, had given the place a new identity."
+          ],
+          "readFrom": "The Tribune",
+          "more": [
+            [
+              "Gupta credited the Public Works Department, the concerned minister, local MLAs, BJP workers and residents for the initiative.",
+              "Taking a swipe at previous governments, she said neither the Congress government’s 15-year tenure nor the subsequent 10-year rule had seen similar attention being paid to the area.",
+              "Cabinet Minister Pravesh Verma said Vajpayee had dedicated his life to the service of the nation, good governance and public welfare."
+            ],
+            [
+              "In a separate event, another statue of Vajpayee was unveiled at Atal Asha Home in Narela on Thursday.",
+              "Social Welfare Minister Ravinder Indraj Singh attended the ceremony as the chief guest."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/delhi-cm-unveils-15-ft-statue-of-former-pm-vajpayee-renames-azadpur-roundabout-to-atal-chowk-101798126894959.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/24/1600x900/logo/CM-Atal-7_1798127041409_G1eo_1798127058897_nRgT_dfb8ea3d-af1d-4a60-9b0e-c0dfc31a2861_Q8qT.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWWxnSXllTk5tZ0RXZ0Q5X1p6QlBJeEJPSVFWV1pqcVRwa1hSSHhoTU9zOWNjUVFId2dSRVJpQWlCdnhIMlk1OGNQOFhzdlVKTjMzZUQ2YVhDdlhQZXU4N3dlMTg4U0lKZFdCNFc5R3lPaVV1Wk1HZGYtRjJ2MG43SDk2UW9DNUlISndZQnRfRXBCVTkya3FQOU9KVjJPaG03SlNZUENjZlA1VTF1UFNsedIBtAFBVV95cUxNdkFBQTc4aFd4cVNjOUowa095b0lKZ05HT2EzVFlZaVdaOHplYWhScWhaV0dKS0dCUHI1SWVkSHVxRXlTbTQwbE1sbHk5b2NLZWFOU19kRHZ2VTEySmE5SlJtWExkTS1Ndk1jdDRMMXhpVDZOTzBmajJrem1TSG0xaVBuOG1zQTEyZ2cwRUlSUkJfSUpfM3RZOUk1MlBzcEtpU19vS1NQbExpMlY5LUJrWjkxTXo?oc=5",
+              "source": "The Tribune",
+              "feedImage": null,
+              "article": "https://www.tribuneindia.com/news/delhi/azadpur-chowk-renamed-atal-chowk-cm-unveils-former-pm-vajpayees-statue/"
+            }
+          ],
+          "published": "2026-12-24T23:57:09.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.35,
+          "articlePhotoError": "Hindustan Times: the article declares no picture",
+          "photo": {
+            "path": "work/photos/india/photo-india-11.jpg",
+            "credit": "Photo: The Tribune",
+            "license": "publisher",
+            "pageUrl": "https://www.tribuneindia.com/news/delhi/azadpur-chowk-renamed-atal-chowk-cm-unveils-former-pm-vajpayees-statue/",
+            "query": "(the article)",
+            "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWQyYjY1MGIwLWZmZjUtMTFmMS05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
+            "size": "800×749",
+            "edge": 800,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Azadpur Chowk renamed Atal Chowk; CM unveils former PM Vajpayee’s statue”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "‘Your time is now my friend’: Kangana Ranaut praises ‘beautiful’ Shraddha Kapoor’s performance in Eetha",
+          "display": "‘Your time is now my friend’: Kangana Ranaut praises ‘beautiful’ Shraddha Kapoor’s performance in Eetha",
+          "original": "‘Your time is now my friend’: Kangana Ranaut praises ‘beautiful’ Shraddha Kapoor’s performance in Eetha",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Indian Express",
+                "title": "‘Your time is now my friend’: Kangana Ranaut praises ‘beautiful’ Shraddha Kapoor’s performance in Eetha",
+                "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQd3NlYWo4WjdqaWVhME1GSGVqaldEdU9sS05QWXhOcGhOWmxOdnFLRWZhMzZTWWVYdmNMTDJWcFFjQ1FPWjkzN3Jid05iR2FRZlhlV2NXRU9OZU5GSmozNDJITm5zZ1lPdXdOcjV5ZVVnTGk3ZUcxYmhLUjhwTHFLME1jZjNaNHJNYlZmVVphZGJFeXRmMzZhTmJ5SGR4TEtpa2k2bEIwdUwweVJsMUl0RUJKYmhZMllkZ3ItaXZpR05uNXpKZ21HcGFQQ1dmSzZhdzNIcNIB2wFBVV95cUxNcGxzb3BWY2M5M2lNTmFVYmNJVlEtQ3RialR5TmFiMXNVQXFmMDBONjVSYnI3SU5UTkYtTVphUDU0Ti1ySGdrcUoxeVpfdG9WTHl3clpadXJQZXI2YXRvRThJXzE1X1UtemFhTnpLSDh4U25IbjRNaGdoTFBhdW15a0YyWjNIeHBNMXQ5czJGQmgzSHBJbllpWUowV3R0UXEyc2tOanlNaVZtQi1TNnQzQ3FCbTc5WE42R3hyWGprUXR1QWRZMHhfR1dtTVVJRXdTcmxiVlFXVzVDNWs?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Kangana Ranaut cheers for Shraddha Kapoor for her performance in Eetha, says the actor has developed so much ‘character and depth’ with time",
+                "link": "https://www.hindustantimes.com/entertainment/bollywood/kangana-ranaut-cheers-for-shraddha-kapoor-for-her-performance-in-eetha-says-the-actor-has-developed-so-much-character-and-depth-with-time-101798122971743.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Indian Express · Hindustan Times",
+          "sourceNames": [
+            "The Indian Express",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Indian Express Group",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQd3NlYWo4WjdqaWVhME1GSGVqaldEdU9sS05QWXhOcGhOWmxOdnFLRWZhMzZTWWVYdmNMTDJWcFFjQ1FPWjkzN3Jid05iR2FRZlhlV2NXRU9OZU5GSmozNDJITm5zZ1lPdXdOcjV5ZVVnTGk3ZUcxYmhLUjhwTHFLME1jZjNaNHJNYlZmVVphZGJFeXRmMzZhTmJ5SGR4TEtpa2k2bEIwdUwweVJsMUl0RUJKYmhZMllkZ3ItaXZpR05uNXpKZ21HcGFQQ1dmSzZhdzNIcNIB2wFBVV95cUxNcGxzb3BWY2M5M2lNTmFVYmNJVlEtQ3RialR5TmFiMXNVQXFmMDBONjVSYnI3SU5UTkYtTVphUDU0Ti1ySGdrcUoxeVpfdG9WTHl3clpadXJQZXI2YXRvRThJXzE1X1UtemFhTnpLSDh4U25IbjRNaGdoTFBhdW15a0YyWjNIeHBNMXQ5czJGQmgzSHBJbllpWUowV3R0UXEyc2tOanlNaVZtQi1TNnQzQ3FCbTc5WE42R3hyWGprUXR1QWRZMHhfR1dtTVVJRXdTcmxiVlFXVzVDNWs?oc=5",
+          "summary": "Laxman Utekar's Eetha sees Shraddha Kapoor as a tamasha and lavani artiste.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Laxman Utekar's Eetha sees Shraddha Kapoor as a tamasha and lavani artiste.",
+            "It clashed with Salman Khan's Maatrubhumi at the box office.",
+            "In Eetha, Shraddha plays Vithabai Bhau Gaonkar, a character inspired by lavani artiste Vithabai Bhau Mang Narayangaonkar."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "The film ran into trouble with Vithabai’s family, who were worried about misrepresentation.",
+              "The Bombay High Court, however, refused to stay the film’s release and asked the Centre to look into the family’s concerns over revoking the CBFC certification.",
+              "Randeep Hooda, Mohammed Zeeshan Ayyub, Siddharth Jadhav, Ishtiyak Khan and Anant Joshi also star in the film."
+            ],
+            [
+              "On playing the titular role, Shraddha has previously spoken about the opportunity to explore a character whose individuality and relationship with her art make her story worth telling.",
+              "Shraddha made her acting debut in the 2010 film Teen Patti.",
+              "Her movie, Aashiqui 2 was a turning point in her career."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQd3NlYWo4WjdqaWVhME1GSGVqaldEdU9sS05QWXhOcGhOWmxOdnFLRWZhMzZTWWVYdmNMTDJWcFFjQ1FPWjkzN3Jid05iR2FRZlhlV2NXRU9OZU5GSmozNDJITm5zZ1lPdXdOcjV5ZVVnTGk3ZUcxYmhLUjhwTHFLME1jZjNaNHJNYlZmVVphZGJFeXRmMzZhTmJ5SGR4TEtpa2k2bEIwdUwweVJsMUl0RUJKYmhZMllkZ3ItaXZpR05uNXpKZ21HcGFQQ1dmSzZhdzNIcNIB2wFBVV95cUxNcGxzb3BWY2M5M2lNTmFVYmNJVlEtQ3RialR5TmFiMXNVQXFmMDBONjVSYnI3SU5UTkYtTVphUDU0Ti1ySGdrcUoxeVpfdG9WTHl3clpadXJQZXI2YXRvRThJXzE1X1UtemFhTnpLSDh4U25IbjRNaGdoTFBhdW15a0YyWjNIeHBNMXQ5czJGQmgzSHBJbllpWUowV3R0UXEyc2tOanlNaVZtQi1TNnQzQ3FCbTc5WE42R3hyWGprUXR1QWRZMHhfR1dtTVVJRXdTcmxiVlFXVzVDNWs?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/entertainment/bollywood/kangana-ranaut-cheers-for-shraddha-kapoor-for-her-performance-in-eetha-says-the-actor-has-developed-so-much-character-and-depth-with-time-101798122971743.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/24/1600x900/logo/eetha_1798123940293_l36S_1798123940516_Z1hv_a160698b-d30b-4a22-ac12-e0a7e228afd7_5Ums.jpg"
+            }
+          ],
+          "published": "2026-12-24T16:45:05.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.05,
+          "articlePhotoError": "The Indian Express: the article declares no picture; Hindustan Times: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘Your time is now my friend’: Kangana Ranaut praises ‘beautiful’ Shraddha Kapoor’s performance in Eetha”."
+        },
+        {
+          "headline": "Govt announces RDI scheme's second cohort with 23 projects; AI, energy, biotech among focus areas",
+          "display": "Govt announces RDI scheme's second cohort with 23 projects; AI, energy, biotech among focus areas",
+          "original": "Govt announces RDI scheme's second cohort with 23 projects; AI, energy, biotech among focus areas",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Press Trust of India",
+                "title": "Govt announces RDI scheme's second cohort with 23 projects; AI, energy, biotech among focus areas",
+                "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOY0FTWFc1bVJ0cE1rWUlwblRzeXhZQXFCZDdETHA0Q25tLUIyVkgxWXFBSzRDU0t6aTN2X1JnNzJZUHpUV05Fbkd1WFlUclhpQUpMSlRSd0JNM0xPUzVpdEktb0dVMmNPVFhDQXJ6bnFNeXpvOXYxblY5UXlTS2RuZE9fY0Qwd3EyZ3hIT3lHZ0h0OXN3aDZTTExZcjJubXJjank4V0RBNHNpY0luU1FHTlNUVUpLUTNMbXpOdkZRbW51WDd4cXR0dnFZclJ6V1VsUzZOV21nUTVtVU0?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "Centre commits ₹1,214-cr. to 23 R&D projects under second RDI cohort",
+                "link": "https://www.thehindu.com/business/Industry/centre-commits-1214-cr-to-23-rd-projects-under-second-rdi-cohort/article71853217.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Press Information Bureau",
+                "title": "TDB-DST announces 23 Projects under Second Cohort of RDI Scheme, Committing ₹1,214.33 Crore in Support",
+                "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBObFY4VUhXcHlNWWZBVFE4TUcyaVZZZDEzVDhISUNXSFUwYmxuZ29qZVRyTU1KVmRWZHpQdGxzSm1uY2l3MHYyZ3RienV6bEpJajBVeVU4NGZoelhVdU5GdmNQRHhIWGdTLVRBZDloN1VtM3pIVU90Q2RB?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": true,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Press Trust of India · The Hindu",
+          "sourceNames": [
+            "Press Trust of India",
+            "The Hindu"
+          ],
+          "corroboration": 2,
+          "republishers": [
+            "Press Information Bureau"
+          ],
+          "owners": [
+            "PTI (newspaper cooperative)",
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "cooperative",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOY0FTWFc1bVJ0cE1rWUlwblRzeXhZQXFCZDdETHA0Q25tLUIyVkgxWXFBSzRDU0t6aTN2X1JnNzJZUHpUV05Fbkd1WFlUclhpQUpMSlRSd0JNM0xPUzVpdEktb0dVMmNPVFhDQXJ6bnFNeXpvOXYxblY5UXlTS2RuZE9fY0Qwd3EyZ3hIT3lHZ0h0OXN3aDZTTExZcjJubXJjank4V0RBNHNpY0luU1FHTlNUVUpLUTNMbXpOdkZRbW51WDd4cXR0dnFZclJ6V1VsUzZOV21nUTVtVU0?oc=5",
+          "summary": "Bengaluru accounts for 10 selected projects, followed by Chennai, Telangana and Delhi with three each; the projects span AI, robotics, energy storage, biotechnology and advanced manufacturing",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Bengaluru accounts for 10 selected projects, followed by Chennai, Telangana and Delhi with three each; the projects span AI, robotics, energy storage, biotechnology and advanced manufacturing",
+            "The Centre has committed ₹1,214.33 crore in financial support to 23 projects under the second cohort of its Research, Development and Innovation (RDI) Scheme, with the selected projects involving a combined investment of ₹5,699.68 crore."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Meine Electric is developing iron-air battery technology for long-duration energy storage, while Big Bang Boom Solutions focuses on defence technologies and XYMA Analytics on industrial measurement solutions.",
+              "The projects are aimed at building indigenous technological capabilities, addressing critical national requirements, reducing import dependence and accelerating the commercialisation of research-led innovations."
+            ],
+            [
+              "Speaking at the announcement in New Delhi, Rajesh Kumar Pathak, Secretary of TDB, said the board had evaluated around 160 projects and approved 45 in the 11 months since the first call under the scheme was announced.",
+              "Prof. Umesh V. Waghmare, Chairperson of TDB and Secretary of DST, said the selected projects reflected India’s ambition to develop and own critical technologies across strategic and emerging sectors."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOY0FTWFc1bVJ0cE1rWUlwblRzeXhZQXFCZDdETHA0Q25tLUIyVkgxWXFBSzRDU0t6aTN2X1JnNzJZUHpUV05Fbkd1WFlUclhpQUpMSlRSd0JNM0xPUzVpdEktb0dVMmNPVFhDQXJ6bnFNeXpvOXYxblY5UXlTS2RuZE9fY0Qwd3EyZ3hIT3lHZ0h0OXN3aDZTTExZcjJubXJjank4V0RBNHNpY0luU1FHTlNUVUpLUTNMbXpOdkZRbW51WDd4cXR0dnFZclJ6V1VsUzZOV21nUTVtVU0?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.thehindu.com/business/Industry/centre-commits-1214-cr-to-23-rd-projects-under-second-rdi-cohort/article71853217.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/business/pe56jl/article71853462.ece/alternates/LANDSCAPE_1200/TDB.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBObFY4VUhXcHlNWWZBVFE4TUcyaVZZZDEzVDhISUNXSFUwYmxuZ29qZVRyTU1KVmRWZHpQdGxzSm1uY2l3MHYyZ3RienV6bEpJajBVeVU4NGZoelhVdU5GdmNQRHhIWGdTLVRBZDloN1VtM3pIVU90Q2RB?oc=5",
+              "source": "Press Information Bureau",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-24T18:00:00.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.05,
+          "photo": {
+            "path": "work/photos/india/photo-india-13.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/business/Industry/centre-commits-1214-cr-to-23-rd-projects-under-second-rdi-cohort/article71853217.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/business/pe56jl/article71853462.ece/alternates/LANDSCAPE_1200/TDB.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Govt announces RDI scheme's second cohort with 23 projects; AI, energy, biotech among focus areas”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Kuki man killed in Manipur ambush",
+          "files": [
+            "data/editions/2026-12-25/india/1/slide-1.jpg",
+            "data/editions/2026-12-25/india/1/slide-2.jpg",
+            "data/editions/2026-12-25/india/1/slide-3.jpg",
+            "data/editions/2026-12-25/india/1/slide-4.jpg",
+            "data/editions/2026-12-25/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/india/1/slide-1.jpg",
+          "small": "data/editions/2026-12-25/india/1/small.jpg",
+          "drawn": "2026-12-25T02:34:11.392Z",
+          "alts": "data/editions/2026-12-25/india/1/alt.json",
+          "caption": "data/editions/2026-12-25/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Bank of India suspends digital services amid cyberattack attempts; SBI Life reports incident",
+          "files": [
+            "data/editions/2026-12-25/india/2/slide-1.jpg",
+            "data/editions/2026-12-25/india/2/slide-2.jpg",
+            "data/editions/2026-12-25/india/2/slide-3.jpg",
+            "data/editions/2026-12-25/india/2/slide-4.jpg",
+            "data/editions/2026-12-25/india/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/india/2/slide-1.jpg",
+          "small": "data/editions/2026-12-25/india/2/small.jpg",
+          "drawn": "2026-12-25T02:34:16.413Z",
+          "alts": "data/editions/2026-12-25/india/2/alt.json",
+          "caption": "data/editions/2026-12-25/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "From Catch-Up To Chip-In: How 2026 Became The Year India Changed The Global AI Game",
+          "files": [
+            "data/editions/2026-12-25/india/3/slide-1.jpg",
+            "data/editions/2026-12-25/india/3/slide-2.jpg",
+            "data/editions/2026-12-25/india/3/slide-3.jpg",
+            "data/editions/2026-12-25/india/3/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/india/3/slide-1.jpg",
+          "small": "data/editions/2026-12-25/india/3/small.jpg",
+          "drawn": "2026-12-25T02:34:20.457Z",
+          "alts": "data/editions/2026-12-25/india/3/alt.json",
+          "caption": "data/editions/2026-12-25/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "Delhi Wakes Up To Hazy Christmas Morning As Dense Fog Blankets City, IMD Issues Yellow Alert",
+          "files": [
+            "data/editions/2026-12-25/india/4/slide-1.jpg",
+            "data/editions/2026-12-25/india/4/slide-2.jpg",
+            "data/editions/2026-12-25/india/4/slide-3.jpg",
+            "data/editions/2026-12-25/india/4/slide-4.jpg",
+            "data/editions/2026-12-25/india/4/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/india/4/slide-1.jpg",
+          "small": "data/editions/2026-12-25/india/4/small.jpg",
+          "drawn": "2026-12-25T02:34:25.811Z",
+          "alts": "data/editions/2026-12-25/india/4/alt.json",
+          "caption": "data/editions/2026-12-25/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "\"Can Deport\": Canada Warns Citizens Against Joining Anti-Government Protests In India",
+          "files": [
+            "data/editions/2026-12-25/india/5/slide-1.jpg",
+            "data/editions/2026-12-25/india/5/slide-2.jpg",
+            "data/editions/2026-12-25/india/5/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/india/5/slide-1.jpg",
+          "small": "data/editions/2026-12-25/india/5/small.jpg",
+          "drawn": "2026-12-25T02:34:29.485Z",
+          "alts": "data/editions/2026-12-25/india/5/alt.json",
+          "caption": "data/editions/2026-12-25/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-6",
+          "story": "From 'Gaddar-e-Azam' To 'Gaddar Queen': Youth Congress Turns Up Heat On 'Traitor' Oppn Leaders Over Delimitation",
+          "files": [
+            "data/editions/2026-12-25/india/6/slide-1.jpg",
+            "data/editions/2026-12-25/india/6/slide-2.jpg",
+            "data/editions/2026-12-25/india/6/slide-3.jpg",
+            "data/editions/2026-12-25/india/6/slide-4.jpg",
+            "data/editions/2026-12-25/india/6/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/india/6/slide-1.jpg",
+          "small": "data/editions/2026-12-25/india/6/small.jpg",
+          "drawn": "2026-12-25T02:34:34.766Z",
+          "alts": "data/editions/2026-12-25/india/6/alt.json",
+          "caption": "data/editions/2026-12-25/caption-india-6.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-7",
+          "story": "Trump targets US firms moving white collar jobs overseas; India’s GCC sector could be hit",
+          "files": [
+            "data/editions/2026-12-25/india/7/slide-1.jpg",
+            "data/editions/2026-12-25/india/7/slide-2.jpg",
+            "data/editions/2026-12-25/india/7/slide-3.jpg",
+            "data/editions/2026-12-25/india/7/slide-4.jpg",
+            "data/editions/2026-12-25/india/7/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/india/7/slide-1.jpg",
+          "small": "data/editions/2026-12-25/india/7/small.jpg",
+          "drawn": "2026-12-25T02:34:39.964Z",
+          "alts": "data/editions/2026-12-25/india/7/alt.json",
+          "caption": "data/editions/2026-12-25/caption-india-7.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-8",
+          "story": "Karnataka sets up India's first consumer affairs directorate to crack down on unfair trade practices",
+          "files": [
+            "data/editions/2026-12-25/india/8/slide-1.jpg",
+            "data/editions/2026-12-25/india/8/slide-2.jpg",
+            "data/editions/2026-12-25/india/8/slide-3.jpg",
+            "data/editions/2026-12-25/india/8/slide-4.jpg",
+            "data/editions/2026-12-25/india/8/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/india/8/slide-1.jpg",
+          "small": "data/editions/2026-12-25/india/8/small.jpg",
+          "drawn": "2026-12-25T02:34:44.961Z",
+          "alts": "data/editions/2026-12-25/india/8/alt.json",
+          "caption": "data/editions/2026-12-25/caption-india-8.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-9",
+          "story": "Mother's live-in partner rapes 15-year-old girl in Gurugram, accused held",
+          "files": [
+            "data/editions/2026-12-25/india/9/slide-1.jpg",
+            "data/editions/2026-12-25/india/9/slide-2.jpg",
+            "data/editions/2026-12-25/india/9/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/india/9/slide-1.jpg",
+          "small": "data/editions/2026-12-25/india/9/small.jpg",
+          "drawn": "2026-12-25T02:34:47.731Z",
+          "alts": "data/editions/2026-12-25/india/9/alt.json",
+          "caption": "data/editions/2026-12-25/caption-india-9.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-10",
+          "story": "Azadpur Chowk renamed Atal Chowk; CM unveils former PM Vajpayee’s statue",
+          "files": [
+            "data/editions/2026-12-25/india/10/slide-1.jpg",
+            "data/editions/2026-12-25/india/10/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/india/10/slide-1.jpg",
+          "small": "data/editions/2026-12-25/india/10/small.jpg",
+          "drawn": "2026-12-25T02:34:49.927Z",
+          "alts": "data/editions/2026-12-25/india/10/alt.json",
+          "caption": "data/editions/2026-12-25/caption-india-10.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-11",
+          "story": "‘Your time is now my friend’: Kangana Ranaut praises ‘beautiful’ Shraddha Kapoor’s performance in Eetha",
+          "files": [
+            "data/editions/2026-12-25/india/11/slide-1.jpg",
+            "data/editions/2026-12-25/india/11/slide-2.jpg",
+            "data/editions/2026-12-25/india/11/slide-3.jpg",
+            "data/editions/2026-12-25/india/11/slide-4.jpg",
+            "data/editions/2026-12-25/india/11/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/india/11/slide-1.jpg",
+          "small": "data/editions/2026-12-25/india/11/small.jpg",
+          "drawn": "2026-12-25T02:34:55.169Z",
+          "alts": "data/editions/2026-12-25/india/11/alt.json",
+          "caption": "data/editions/2026-12-25/caption-india-11.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-12",
+          "story": "Govt announces RDI scheme's second cohort with 23 projects; AI, energy, biotech among focus areas",
+          "files": [
+            "data/editions/2026-12-25/india/12/slide-1.jpg",
+            "data/editions/2026-12-25/india/12/slide-2.jpg",
+            "data/editions/2026-12-25/india/12/slide-3.jpg",
+            "data/editions/2026-12-25/india/12/slide-4.jpg",
+            "data/editions/2026-12-25/india/12/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/india/12/slide-1.jpg",
+          "small": "data/editions/2026-12-25/india/12/small.jpg",
+          "drawn": "2026-12-25T02:35:00.592Z",
+          "alts": "data/editions/2026-12-25/india/12/alt.json",
+          "caption": "data/editions/2026-12-25/caption-india-12.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "At least 115 people killed in Congo during days of flooding in the capital Kinshasa",
+          "display": "At least 115 people killed in Congo during days of flooding in the capital Kinshasa",
+          "original": "At least 115 people killed in Congo during days of flooding in the capital Kinshasa",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "AP News",
+                "title": "At least 115 people killed in Congo during days of flooding in the capital Kinshasa",
+                "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPdC1OZUVfUks3c29DMUkyR2MzNnItazJzbHA1cVg1VUdTUXBpRU9MSWUteDRDa3dJQjdkYmJKdFVPS3lITzRVN3FDZFY4T0NzNjFHREhSRXlOWWczcE1Eb2VIS0lwVjdmSUg5ZEtDeFl4NE5JTnhyTWpYdFpYeERLSUtaTngxZVZwVUtj?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "CBC",
+                "title": "Flooding in Democratic Republic of Congo leaves at least 115 dead in capital of Kinshasa this week",
+                "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTF95bUtuNkRYdzVOZEdWc09MUG4yZmpFOFhuc0hOY2pPYzV5VG9yY281RVd5cEszWjJON3dRNmFydHdtY3dwUzRaMEJsU0pVV2x6TUJRa2JyZW1kcXRLQjlSQWlSdWVkMHB0OHZFcHpPX1lGLUQ5dzNmMUsya01rbDdDN0x4RjZkVm5BSWhOS1pXY2FUWVZnMTVn?oc=5",
+                "owner": "Government of Canada (Crown corporation)",
+                "funding": "state",
+                "country": "CA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · CBC",
+          "sourceNames": [
+            "AP News",
+            "CBC"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "Government of Canada (Crown corporation)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "CA"
+          ],
+          "fundings": [
+            "cooperative",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat"
+          ],
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPdC1OZUVfUks3c29DMUkyR2MzNnItazJzbHA1cVg1VUdTUXBpRU9MSWUteDRDa3dJQjdkYmJKdFVPS3lITzRVN3FDZFY4T0NzNjFHREhSRXlOWWczcE1Eb2VIS0lwVjdmSUg5ZEtDeFl4NE5JTnhyTWpYdFpYeERLSUtaTngxZVZwVUtj?oc=5",
+          "summary": "The flooding, which began on Monday and continued throughout Thursday, was caused by torrential rains, authorities said.",
+          "summaryFrom": "article",
+          "details": [
+            "The flooding, which began on Monday and continued throughout Thursday, was caused by torrential rains, authorities said.",
+            "At least 5,600 households have been affected, with 12 people reported missing, the report said."
+          ],
+          "readFrom": "CBC",
+          "more": [
+            [
+              "The flooding has also damaged at least 10 health facilities and hit sanitation infrastructure, including wells and latrines, the report said.",
+              "\"The primary causes are collapsing walls, landslides and rivers overflowing,\" said Daniel Bumba, Kinshasa's governor."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPdC1OZUVfUks3c29DMUkyR2MzNnItazJzbHA1cVg1VUdTUXBpRU9MSWUteDRDa3dJQjdkYmJKdFVPS3lITzRVN3FDZFY4T0NzNjFHREhSRXlOWWczcE1Eb2VIS0lwVjdmSUg5ZEtDeFl4NE5JTnhyTWpYdFpYeERLSUtaTngxZVZwVUtj?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTF95bUtuNkRYdzVOZEdWc09MUG4yZmpFOFhuc0hOY2pPYzV5VG9yY281RVd5cEszWjJON3dRNmFydHdtY3dwUzRaMEJsU0pVV2x6TUJRa2JyZW1kcXRLQjlSQWlSdWVkMHB0OHZFcHpPX1lGLUQ5dzNmMUsya01rbDdDN0x4RjZkVm5BSWhOS1pXY2FUWVZnMTVn?oc=5",
+              "source": "CBC",
+              "feedImage": null,
+              "article": "https://www.cbc.ca/news/world/democratic-republic-of-congo-flooding-capital-kinshasa-9.7474537"
+            }
+          ],
+          "published": "2026-12-24T22:21:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 16.05,
+          "articlePhotoError": "AP News: the article declares no picture",
+          "photoSmall": "620×349",
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: CBC",
+            "license": "publisher",
+            "pageUrl": "https://www.cbc.ca/news/world/democratic-republic-of-congo-flooding-capital-kinshasa-9.7474537",
+            "query": "(the article)",
+            "url": "https://i.cbc.ca/ais/f061143d-4049-42fa-be3c-3359fad1c551,1798139435459/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C285%2C5472%2C3078%29%3BResize%3D620",
+            "size": "620×349",
+            "edge": 620,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “At least 115 people killed in Congo during days of flooding in the capital Kinshasa”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Death toll from landslide in southern Peru climbs to 64",
+          "display": "Death toll from landslide in southern Peru climbs to 64",
+          "original": "Death toll from landslide in southern Peru climbs to 64",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "Death toll from landslide in southern Peru climbs to 64",
+                "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxONi1XY090WFE4a3hsNlVCU2t3b0wzaGFKNGZRYWZsVWd1bk5sZWRxVXNudWQ1RE1LZEJuTjNJbEUwQVZfYTB5NzdMMENOZlpRc3M0NFp2emRjVTJiUHJoa2RKd3gzVHFiNDQ5YV9tYnVpYkV3dm9ldlhSamVjLUpmRFdNSWk0LTBmSDk4WUdpUGdKaDR5NE9vb0gzS3lydTM1SFFv?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "BBC News",
+                "title": "Peru landslide death toll jumps as rescue efforts continue",
+                "link": "https://www.bbc.co.uk/news/articles/c84gg2pgvzgzo?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "Told only by British outlets (Reuters, BBC News) — no outlet from any other country is among the sources."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": "Peru landslide deaths rise to 54, with 60 still missing (reel)",
+          "source": "BBC News · Reuters",
+          "sourceNames": [
+            "BBC News",
+            "Reuters"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Thomson Reuters (Trust Principles)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxONi1XY090WFE4a3hsNlVCU2t3b0wzaGFKNGZRYWZsVWd1bk5sZWRxVXNudWQ1RE1LZEJuTjNJbEUwQVZfYTB5NzdMMENOZlpRc3M0NFp2emRjVTJiUHJoa2RKd3gzVHFiNDQ5YV9tYnVpYkV3dm9ldlhSamVjLUpmRFdNSWk0LTBmSDk4WUdpUGdKaDR5NE9vb0gzS3lydTM1SFFv?oc=5",
+          "summary": "Heavy rains caused a landslide that destroyed homes, wiped out part of a highway and buried vehicles under mud and rock.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Heavy rains caused a landslide that destroyed homes, wiped out part of a highway and buried vehicles under mud and rock.",
+            "At least 54 people have been killed and 60 more are missing after a landslide in Peru buried vehicles and destroyed part of a highway.",
+            "The devastating landslide hit the country's southern Puno region on Monday after heavy rains linked to the El Niño phenomenon, which is already the strongest in decades and possibly centuries."
+          ],
+          "readFrom": "BBC News",
+          "more": [
+            [
+              "Regional authorities updated the death toll on Wednesday as relatives of those missing used picks and shovels to search for survivors among crushed vehicles lying overturned in a riverbed filled with rocks and mud.",
+              "The avalanche of mud and rock destroyed 19 homes and a 2km stretch of a highway about 1,400km (870 miles) south-east of the capital, Lima.",
+              "Authorities said it struck vehicles, including two buses carrying dozens of passengers."
+            ],
+            [
+              "Videos and images from the scene appeared to show a bus half-buried by thick mud.",
+              "The mayor of the nearby town of San Gabán said that 31 bodies had been recovered, among them those of six children.",
+              "Peru's President Keiko Fujimori said she would not go on an upcoming trip to the US as she needed to \"remain in Peru to directly lead the response and relief efforts for our people\"."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/c84gg2pgvzgzo?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e401/live/e9c19830-ff3e-11f1-80f6-8de9d6d309d6.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxONi1XY090WFE4a3hsNlVCU2t3b0wzaGFKNGZRYWZsVWd1bk5sZWRxVXNudWQ1RE1LZEJuTjNJbEUwQVZfYTB5NzdMMENOZlpRc3M0NFp2emRjVTJiUHJoa2RKd3gzVHFiNDQ5YV9tYnVpYkV3dm9ldlhSamVjLUpmRFdNSWk0LTBmSDk4WUdpUGdKaDR5NE9vb0gzS3lydTM1SFFv?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-24T19:48:19.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 15.1,
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/c84gg2pgvzgzo?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/e401/live/e9c19830-ff3e-11f1-80f6-8de9d6d309d6.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Death toll from landslide in southern Peru climbs to 64”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Bangladesh Signs $2.3 Billion Deal To Acquire 20 Chinese J-10CE Fighter Jets",
+          "display": "Bangladesh Signs $2.3 Billion Deal To Acquire 20 Chinese J-10CE Fighter Jets",
+          "original": "Bangladesh Signs $2.3 Billion Deal To Acquire 20 Chinese J-10CE Fighter Jets",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "Bangladesh Signs $2.3 Billion Deal To Acquire 20 Chinese J-10CE Fighter Jets",
+                "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNbnJ2WTVXYy1WdlVsSkdZUzNlSjVtdkVxcW1OU2swRjJuaGhCWkpidDllb1hOVVN5WmxqRlkzcjRib2Z0eUg4TmhtYzRneWtvT21qVkdzZGItRERQcHlWak50QlppVS1ZeDBJeHk4RE5ZRmx4aVIzRUVUTGpJZUhLLUEweVBOUy1sZGRvXzVZMEkxVXpTdl9wXzdSaUQ0R2dBVEh4b3Z4NUpiS05PdFJTY1lPMmRZakHSAb8BQVVfeXFMTVJxN0FJaXladUZ0WUtneTRjOUJOWWtaVWNIVXkwUzZlUF80N2ZNd09tTi1TM20zTHlPRVV2aU9VQ1pjZnZlSG1EcWJ1dmR4M3p2VmhlbFdIanU1MEI2cVBtaW5mekdVZ1hZdHBnOXRKN3NtWGZ3aWtuX3ZKQnJNWTYwekFIbG9PNEJ2RHc4cmhCZGRmTk9rcFhFUkRZQWxhZEhsWlNZSGZNZlVrMU0xejd6SHpTQnBnNTA3NXQ0cmc?oc=5",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Dawn",
+                "title": "Bangladesh signs fighter jet deal with China to acquire J-10CEs",
+                "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE8zUFJUand0ek5rdkxScjhuWGM0Mml4V0lOMk54RzBVV1RtSW4xa2lLT0pCa054TFhIVjcyWW5IQUxFWF9UREQ0Xw?oc=5",
+                "owner": "Pakistan Herald Publications",
+                "funding": "commercial",
+                "country": "PK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Scroll",
+                "title": "Bangladesh to buy Chinese J-10 fighter jets",
+                "link": "https://scroll.in/latest/1097972/bangladesh-signs-deal-to-buy-chinese-j-10-fighter-jets?utm_source=rss&utm_medium=public",
+                "owner": "Scroll Media",
+                "funding": "reader",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · Dawn · Scroll",
+          "sourceNames": [
+            "NDTV",
+            "Dawn",
+            "Scroll"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Pakistan Herald Publications",
+            "Scroll Media"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN",
+            "PK"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial",
+            "reader"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat"
+          ],
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNbnJ2WTVXYy1WdlVsSkdZUzNlSjVtdkVxcW1OU2swRjJuaGhCWkpidDllb1hOVVN5WmxqRlkzcjRib2Z0eUg4TmhtYzRneWtvT21qVkdzZGItRERQcHlWak50QlppVS1ZeDBJeHk4RE5ZRmx4aVIzRUVUTGpJZUhLLUEweVBOUy1sZGRvXzVZMEkxVXpTdl9wXzdSaUQ0R2dBVEh4b3Z4NUpiS05PdFJTY1lPMmRZakHSAb8BQVVfeXFMTVJxN0FJaXladUZ0WUtneTRjOUJOWWtaVWNIVXkwUzZlUF80N2ZNd09tTi1TM20zTHlPRVV2aU9VQ1pjZnZlSG1EcWJ1dmR4M3p2VmhlbFdIanU1MEI2cVBtaW5mekdVZ1hZdHBnOXRKN3NtWGZ3aWtuX3ZKQnJNWTYwekFIbG9PNEJ2RHc4cmhCZGRmTk9rcFhFUkRZQWxhZEhsWlNZSGZNZlVrMU0xejd6SHpTQnBnNTA3NXQ0cmc?oc=5",
+          "summary": "The deal, estimated by local media to be worth $2.3 billion, was signed between the Bangladesh Air Force and the state-owned China National Aero-Technology Import & Export Corporation at a ceremony in Dhaka.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The deal, estimated by local media to be worth $2.3 billion, was signed between the Bangladesh Air Force and the state-owned China National Aero-Technology Import & Export Corporation at a ceremony in Dhaka.",
+            "Dhaka said the aircraft would strengthen its ability to protect the country’s airspace."
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNbnJ2WTVXYy1WdlVsSkdZUzNlSjVtdkVxcW1OU2swRjJuaGhCWkpidDllb1hOVVN5WmxqRlkzcjRib2Z0eUg4TmhtYzRneWtvT21qVkdzZGItRERQcHlWak50QlppVS1ZeDBJeHk4RE5ZRmx4aVIzRUVUTGpJZUhLLUEweVBOUy1sZGRvXzVZMEkxVXpTdl9wXzdSaUQ0R2dBVEh4b3Z4NUpiS05PdFJTY1lPMmRZakHSAb8BQVVfeXFMTVJxN0FJaXladUZ0WUtneTRjOUJOWWtaVWNIVXkwUzZlUF80N2ZNd09tTi1TM20zTHlPRVV2aU9VQ1pjZnZlSG1EcWJ1dmR4M3p2VmhlbFdIanU1MEI2cVBtaW5mekdVZ1hZdHBnOXRKN3NtWGZ3aWtuX3ZKQnJNWTYwekFIbG9PNEJ2RHc4cmhCZGRmTk9rcFhFUkRZQWxhZEhsWlNZSGZNZlVrMU0xejd6SHpTQnBnNTA3NXQ0cmc?oc=5",
+              "source": "NDTV",
+              "feedImage": null,
+              "article": "https://www.ndtv.com/world-news/bangladesh-signs-2-3-billion-deal-to-acquire-20-chinese-j-10ce-fighter-jets-12510486"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE8zUFJUand0ek5rdkxScjhuWGM0Mml4V0lOMk54RzBVV1RtSW4xa2lLT0pCa054TFhIVjcyWW5IQUxFWF9UREQ0Xw?oc=5",
+              "source": "Dawn",
+              "feedImage": null,
+              "article": "https://www.dawn.com/news/2053520"
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/bangladesh-signs-2-3-billion-deal-to-acquire-20-chinese-j-10ce-fighter-jets-12510486#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/cq88fznvz_j10ce-multirole-combat-aircraft_625x300_25_December_26.jpeg"
+            },
+            {
+              "link": "https://scroll.in/latest/1097972/bangladesh-signs-deal-to-buy-chinese-j-10-fighter-jets?utm_source=rss&utm_medium=public",
+              "source": "Scroll",
+              "feedImage": "https://sc0.blr1.cdn.digitaloceanspaces.com/article/217185-tmdreobdqu-1798106463.jpeg"
+            }
+          ],
+          "published": "2026-12-24T20:41:37.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "significant",
+          "score": 13.4,
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/world-news/bangladesh-signs-2-3-billion-deal-to-acquire-20-chinese-j-10ce-fighter-jets-12510486#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-12/cq88fznvz_j10ce-multirole-combat-aircraft_625x300_25_December_26.jpeg",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Bangladesh Signs $2.3 Billion Deal To Acquire 20 Chinese J-10CE Fighter Jets”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Trump says weighing whether Cuba military action necessary",
+          "display": "Trump says weighing whether Cuba military action necessary",
+          "original": "Trump says weighing whether Cuba military action necessary",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "France 24",
+                "title": "Trump says weighing whether Cuba military action necessary",
+                "link": "https://www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Trump says weighing whether Cuba military action necessary: NBC",
+                "link": "https://www.straitstimes.com/world/united-states/trump-tells-nbc-hell-decide-within-weeks-on-possible-cuba-military-action",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "NDTV",
+                "title": "Trump Says He'll Decide On Cuba Military Action In \"Next Couple Of Weeks\"",
+                "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWkRXa3ZvUk80SjBiRkpLTWwwSThsSHQxamJfcEFwR05NbmFobTZiZGtrUVZEYV9WbjhYU1B3YTNseWdmTTlpNGQ1N2Y4OFZoQnhfd0VsUFdEU1VJcWNldnBLOGdmc1JYTDVzVHNOVjJkX3liYU5pejlVeEU0aVg2QkNlVi00UEtMM29lZ1JpZFV1bHQtQkR6SHE3dkRFWnpEYnR5NkVjdEFMWmZQYi13T9IBuAFBVV95cUxOYVB0YTlJeGwzMGEzY3B5U1JfWHRjdGJONnA2MDlQZ0p4RWM0SV9FZWpzMjlUeVZpSko0Vk5aOG1VZHZCSXJ4UUhaRmdVaWpWblBzWFFZY1FrTGdWQjRMSmttSHhOeWN0bmItcjRhYlBZSExNUDVsTmd4UjB4VUZOOTlSV01wSWhTVFdxWXpaZ2NOblZGZlpqY2xZalA3ckM0S19PODk5TzI5YUZWNmRmS0ZWUkI3aW1W?oc=5",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · France 24 · The Straits Times",
+          "sourceNames": [
+            "NDTV",
+            "France 24",
+            "The Straits Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Government of France (France Médias Monde)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN",
+            "FR",
+            "SG"
+          ],
+          "fundings": [
+            "conglomerate",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary",
+          "summary": "US President Donald Trump said Thursday he will decide in the \"next couple of weeks\" whether to launch any military operations against Cuba, amid increasing talk in Washington over possible action against the communist-ruled island.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "US President Donald Trump said Thursday he will decide in the \"next couple of weeks\" whether to launch any military operations against Cuba, amid increasing talk in Washington over possible action against the communist-ruled island."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Later, speaking to reporters at his Mar-a-Lago estate in Florida, Trump said “we’ll see what happens with Cuba”.",
+              "US Secretary of State Marco Rubio “has been speaking to Cuba a lot”, he said.",
+              "Rubio, who is Cuban American, “speaks the language in two ways: both language and attitude”, Trump said."
+            ],
+            [
+              "Asked what period of time he was considering, Trump said: “Well, I don’t want to discuss that, but they can’t have anything that’s even potentially offensive.”"
+            ]
+          ],
+          "feedImage": "https://s.france24.com/media/display/20284246-ffe1-11f1-bbfa-c96e65c7c051/w:1024/p:16x9/4777a649ac562c5f21689abc9acbb9bc27ecd228.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWkRXa3ZvUk80SjBiRkpLTWwwSThsSHQxamJfcEFwR05NbmFobTZiZGtrUVZEYV9WbjhYU1B3YTNseWdmTTlpNGQ1N2Y4OFZoQnhfd0VsUFdEU1VJcWNldnBLOGdmc1JYTDVzVHNOVjJkX3liYU5pejlVeEU0aVg2QkNlVi00UEtMM29lZ1JpZFV1bHQtQkR6SHE3dkRFWnpEYnR5NkVjdEFMWmZQYi13T9IBuAFBVV95cUxOYVB0YTlJeGwzMGEzY3B5U1JfWHRjdGJONnA2MDlQZ0p4RWM0SV9FZWpzMjlUeVZpSko0Vk5aOG1VZHZCSXJ4UUhaRmdVaWpWblBzWFFZY1FrTGdWQjRMSmttSHhOeWN0bmItcjRhYlBZSExNUDVsTmd4UjB4VUZOOTlSV01wSWhTVFdxWXpaZ2NOblZGZlpqY2xZalA3ckM0S19PODk5TzI5YUZWNmRmS0ZWUkI3aW1W?oc=5",
+              "source": "NDTV",
+              "feedImage": null,
+              "article": "https://www.ndtv.com/world-news/trump-says-hell-decide-on-cuba-military-action-in-next-couple-of-weeks-12510436"
+            },
+            {
+              "link": "https://www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary",
+              "source": "France 24",
+              "feedImage": "https://s.france24.com/media/display/20284246-ffe1-11f1-bbfa-c96e65c7c051/w:1024/p:16x9/4777a649ac562c5f21689abc9acbb9bc27ecd228.jpg"
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/trump-tells-nbc-hell-decide-within-weeks-on-possible-cuba-military-action",
+              "source": "The Straits Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/trump-says-hell-decide-on-cuba-military-action-in-next-couple-of-weeks-12510436#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2025-10/l9cmrjrs_donald-trump-afp_625x300_15_October_25.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            }
+          ],
+          "published": "2026-12-24T21:29:40.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 9.6,
+          "photo": {
+            "path": "work/photos/world/photo-world-5.jpg",
+            "credit": "Photo: France 24",
+            "license": "publisher",
+            "pageUrl": "https://www.france24.com/en/americas/20261224-trump-says-weighing-whether-cuba-military-action-necessary",
+            "query": "(the feed)",
+            "url": "https://s.france24.com/media/display/20284246-ffe1-11f1-bbfa-c96e65c7c051/w:1024/p:16x9/4777a649ac562c5f21689abc9acbb9bc27ecd228.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump says weighing whether Cuba military action necessary”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Libya reopens Tripoli International Airport after 12 years of closure",
+          "display": "Libya reopens Tripoli International Airport after 12 years of closure",
+          "original": "Libya reopens Tripoli International Airport after 12 years of closure",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Al Jazeera",
+                "title": "Libya reopens Tripoli International Airport after 12 years of closure",
+                "link": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Libyan authorities reopen Tripoli International Airport after 12 years of closure",
+                "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNS0dISUpoUk1PN2liSGdFZjgwY3FvQzE3bVlCcHYzX2xwcnZ6RVVBYktrRWdwbllSbVBBWTVoeGtUUFA2ZVlEV2tOVW1qd21vTzFPNEd5bFRXYmJ1ZnBPMHBXZ0wxR0ROMnVERHhFZlFXRUJJTUlDT0c2WTNLYXZQNVh2a3FDeHlQZk9mTG1yN3hmN2ROUmNKcU9DVjhocDVySXZMSWM1a2RBOEhnN1p0SDF2UEVOZWxTejdUNHdyNTB2ckgxQlE?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Libyan authorities reopen Tripoli International Airport after 12 years of closure",
+                "link": "https://www.straitstimes.com/world/middle-east/libyan-authorities-reopen-tripoli-international-airport-after-12-years-of-closure",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Al Jazeera",
+          "sourceNames": [
+            "Reuters",
+            "Al Jazeera"
+          ],
+          "corroboration": 2,
+          "republishers": [
+            "The Straits Times"
+          ],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Government of Qatar"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "QA"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat"
+          ],
+          "passOn": true,
+          "link": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+          "summary": "Prime Minister Dbeibah says Terminal 1 is ready for passengers, with construction to begin on a second terminal.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Prime Minister Dbeibah says Terminal 1 is ready for passengers, with construction to begin on a second terminal."
+          ],
+          "readFrom": "Al Jazeera",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNS0dISUpoUk1PN2liSGdFZjgwY3FvQzE3bVlCcHYzX2xwcnZ6RVVBYktrRWdwbllSbVBBWTVoeGtUUFA2ZVlEV2tOVW1qd21vTzFPNEd5bFRXYmJ1ZnBPMHBXZ0wxR0ROMnVERHhFZlFXRUJJTUlDT0c2WTNLYXZQNVh2a3FDeHlQZk9mTG1yN3hmN2ROUmNKcU9DVjhocDVySXZMSWM1a2RBOEhnN1p0SDF2UEVOZWxTejdUNHdyNTB2ckgxQlE?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/middle-east/libyan-authorities-reopen-tripoli-international-airport-after-12-years-of-closure",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-25T01:15:21.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 9.35,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-6.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/news/2026/12/25/libya-reopens-tripoli-international-airport-after-12-years-of-closure?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2db8f87ee8-1798158584.jpg?resize=1920%2C1440",
+            "size": "1920×1440",
+            "edge": 1920,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Libya reopens Tripoli International Airport after 12 years of closure”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Christmas Eve storm bring flight chaos and flood warnings to US",
+          "display": "Christmas Eve storm bring flight chaos and flood warnings to US",
+          "original": "Christmas Eve storm bring flight chaos and flood warnings to US",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "BBC News",
+                "title": "Christmas Eve storm bring flight chaos and flood warnings to US",
+                "link": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "US winter storm triggers flash flood warnings, disrupts 5,000 flights on Christmas Eve",
+                "link": "https://timesofindia.indiatimes.com/world/us/christmas-eve-chaos-in-us-flooding-power-cuts-and-thousands-of-flight-delays/articleshow/137029658.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC News · Times of India",
+          "sourceNames": [
+            "BBC News",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
+          "summary": "Alongside travel disruption, flood warnings were in place for coastal areas of the US and Canada, including parts of Connecticut.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Alongside travel disruption, flood warnings were in place for coastal areas of the US and Canada, including parts of Connecticut.",
+            "Winter storms across the US are wreaking havoc on holiday travel as thousands of travellers face delays, cancellations, and ground stops due to inclement weather.",
+            "More than 1,200 flights within, into, or out of the US were cancelled on Thursday and more than 6,800 were delayed, according to the aviation tracking service FlightAware."
+          ],
+          "readFrom": "BBC News",
+          "more": [
+            [
+              "Some of the busiest airports on the East Coast, including John F Kennedy International Airport in New York and Newark Liberty International in New Jersey, had ground stops due to high winds.",
+              "The National Weather Service (NWS) also issued flood advisories for parts of the eastern US, and drivers faced flooded streets in parts of Connecticut on Thursday afternoon.",
+              "The NWS issued a flash flood warning for southwestern Connecticut, as well as coastal parts of the state."
+            ],
+            [
+              "More than 39,000 customers in Connecticut were experiencing outages along with almost 29,000 in Maine and 12,000 in New York state.",
+              "Power companies Con Edison and PSEG said they brought in extra crews to respond to thousands of outages in across New York and New Jersey.",
+              "Dozens of \"seasoned pros\" were working through the night at the Emergency Operations Center in Albany, said New York Governor Kathy Hochul."
+            ]
+          ],
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4652/live/ac6a4980-ffe0-11f1-8be5-5f5c379dfdb9.jpg",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4652/live/ac6a4980-ffe0-11f1-8be5-5f5c379dfdb9.jpg"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/world/us/christmas-eve-chaos-in-us-flooding-power-cuts-and-thousands-of-flight-delays/articleshow/137029658.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-137029729,imgsize-3454909.cms"
+            }
+          ],
+          "published": "2026-12-25T01:21:15.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.85,
+          "photo": {
+            "path": "work/photos/world/photo-world-7.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/4652/live/ac6a4980-ffe0-11f1-8be5-5f5c379dfdb9.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Christmas Eve storm bring flight chaos and flood warnings to US”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "At least 115 people killed in Congo during days of flooding in the capital Kinshasa",
+          "files": [
+            "data/editions/2026-12-25/world/1/slide-1.jpg",
+            "data/editions/2026-12-25/world/1/slide-2.jpg",
+            "data/editions/2026-12-25/world/1/slide-3.jpg",
+            "data/editions/2026-12-25/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-25/world/1/small.jpg",
+          "drawn": "2026-12-25T02:35:05.582Z",
+          "alts": "data/editions/2026-12-25/world/1/alt.json",
+          "caption": "data/editions/2026-12-25/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Death toll from landslide in southern Peru climbs to 64",
+          "files": [
+            "data/editions/2026-12-25/world/2/slide-1.jpg",
+            "data/editions/2026-12-25/world/2/slide-2.jpg",
+            "data/editions/2026-12-25/world/2/slide-3.jpg",
+            "data/editions/2026-12-25/world/2/slide-4.jpg",
+            "data/editions/2026-12-25/world/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/world/2/slide-1.jpg",
+          "small": "data/editions/2026-12-25/world/2/small.jpg",
+          "drawn": "2026-12-25T02:35:10.823Z",
+          "alts": "data/editions/2026-12-25/world/2/alt.json",
+          "caption": "data/editions/2026-12-25/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "Bangladesh Signs $2.3 Billion Deal To Acquire 20 Chinese J-10CE Fighter Jets",
+          "files": [
+            "data/editions/2026-12-25/world/3/slide-1.jpg",
+            "data/editions/2026-12-25/world/3/slide-2.jpg",
+            "data/editions/2026-12-25/world/3/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/world/3/slide-1.jpg",
+          "small": "data/editions/2026-12-25/world/3/small.jpg",
+          "drawn": "2026-12-25T02:35:13.915Z",
+          "alts": "data/editions/2026-12-25/world/3/alt.json",
+          "caption": "data/editions/2026-12-25/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-4",
+          "story": "Trump says weighing whether Cuba military action necessary",
+          "files": [
+            "data/editions/2026-12-25/world/4/slide-1.jpg",
+            "data/editions/2026-12-25/world/4/slide-2.jpg",
+            "data/editions/2026-12-25/world/4/slide-3.jpg",
+            "data/editions/2026-12-25/world/4/slide-4.jpg",
+            "data/editions/2026-12-25/world/4/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/world/4/slide-1.jpg",
+          "small": "data/editions/2026-12-25/world/4/small.jpg",
+          "drawn": "2026-12-25T02:35:18.536Z",
+          "alts": "data/editions/2026-12-25/world/4/alt.json",
+          "caption": "data/editions/2026-12-25/caption-world-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-5",
+          "story": "Libya reopens Tripoli International Airport after 12 years of closure",
+          "files": [
+            "data/editions/2026-12-25/world/5/slide-1.jpg",
+            "data/editions/2026-12-25/world/5/slide-2.jpg",
+            "data/editions/2026-12-25/world/5/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/world/5/slide-1.jpg",
+          "small": "data/editions/2026-12-25/world/5/small.jpg",
+          "drawn": "2026-12-25T02:35:21.646Z",
+          "alts": "data/editions/2026-12-25/world/5/alt.json",
+          "caption": "data/editions/2026-12-25/caption-world-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-6",
+          "story": "Christmas Eve storm bring flight chaos and flood warnings to US",
+          "files": [
+            "data/editions/2026-12-25/world/6/slide-1.jpg",
+            "data/editions/2026-12-25/world/6/slide-2.jpg",
+            "data/editions/2026-12-25/world/6/slide-3.jpg",
+            "data/editions/2026-12-25/world/6/slide-4.jpg",
+            "data/editions/2026-12-25/world/6/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/world/6/slide-1.jpg",
+          "small": "data/editions/2026-12-25/world/6/small.jpg",
+          "drawn": "2026-12-25T02:35:27.156Z",
+          "alts": "data/editions/2026-12-25/world/6/alt.json",
+          "caption": "data/editions/2026-12-25/caption-world-6.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "Trump says he'll sign Bill tightening China's access to advanced AI chips",
+          "display": "Trump says he'll sign Bill tightening China's access to advanced AI chips",
+          "original": "Trump says he'll sign Bill tightening China's access to advanced AI chips",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "desk": "tech",
+          "framing": {
+            "versions": [
+              {
+                "source": "Business Standard",
+                "title": "Trump says he'll sign Bill tightening China's access to advanced AI chips",
+                "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQamQ2NTd0YXlQLTFUOHVJV3l4RkhNS2dwbG9YM3ZlUXpJdUpQZ3h2dUxObEltWFpyVlRjQkVvLXREdVFkdWZFakJRR3Q2SlZSUWlpYUFBWFdONGRaUFJRYkNWNFNIeGoxaS1RN1NCaktGVm5rM2dsX1FlM0pFbjY1N0ZlTjRiWWk0ek00RDRZNXNtTnV2U2tjTUQ2RWRIRU55OWF2a2s2SHBMOTBYVlNTRGJ5N3c5TS1aZGEyZ203YnBpdHZwN0Q2WHhIRU0tRWdnSW9SYdIB2gFBVV95cUxNNkY1bVd2Sk1jV2N0NGg5ampDdjhBSTVHcGhNeVhWajZJUURKZ1VFTlpqczlRQV9XQlBhZGlCUWdhRjdSVkR6V0wtSndLcGN5TmdqS1hadjVFSmRCTGNxS3NHSnRWcUcxU3NqaHluY3RFRm5rOFdCdWFEVHktN1VHczhhU3o0T0pvRDMyRHJQRTgzWjNNMWNpOGd3S1ZhSlNxZFFoM1FPSm1OeXlhcF9rOUhsSU1URDlTejJKWEVnNFY0Vl9JbzVYWG43NmF4cmZwRk9KT20wanc5dw?oc=5",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Reuters",
+                "title": "Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation",
+                "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVGUzaHMzTlBpejdiQzZQU1VYUUZWdUpPTDdpR0U4ZmpvLUlxb3lxY2VYV2F5WmdmZDNDcGMtaURZUFpqVkFLOXgtRTBHaF9JQkh4ZWN0aHQ4eThKZ3VOZjA5NlM0cjhqb0NFNXAxbkVyT1IyWmZNTzZpU3FYMDFaSnM3OTktYU1pOEpoUWhJcWtlTExleGxhaWxSekZ3enlwZVBDcGNoWQ?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "Trump says he will sign a bill curbing China’s access to advanced US computing chips",
+                "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPek9vODFCTnNNb2FWZndmMFdiVGVpUm53R084UmxVenREaXNLZlQ3TDF4ODlIOVVhck5UNU95c2dRWUdNcmNNYTZLclU2aGxKSEtCVmhwczJoSDVjUENpekRwLXY3SWtRenRmbUcxSVpOWDRoSnFhQjJiYTFzVEFhdlY3ZnkzVzNnUVpXMUxKdWxOUnVyRUtTVnhQVHVIZw?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Trump to sign Bill restricting China’s access to AI chips; Beijing threatens retaliation",
+                "link": "https://www.straitstimes.com/world/united-states/trump-says-will-not-veto-us-chip-export-control-bill-reports-nbc-news",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Reuters states it as fact: “Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · AP News · Business Standard",
+          "sourceNames": [
+            "Reuters",
+            "AP News",
+            "Business Standard"
+          ],
+          "corroboration": 3,
+          "republishers": [
+            "The Straits Times"
+          ],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "AP (member cooperative)",
+            "Business Standard Pvt Ltd"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "US",
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "cooperative",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQamQ2NTd0YXlQLTFUOHVJV3l4RkhNS2dwbG9YM3ZlUXpJdUpQZ3h2dUxObEltWFpyVlRjQkVvLXREdVFkdWZFakJRR3Q2SlZSUWlpYUFBWFdONGRaUFJRYkNWNFNIeGoxaS1RN1NCaktGVm5rM2dsX1FlM0pFbjY1N0ZlTjRiWWk0ek00RDRZNXNtTnV2U2tjTUQ2RWRIRU55OWF2a2s2SHBMOTBYVlNTRGJ5N3c5TS1aZGEyZ203YnBpdHZwN0Q2WHhIRU0tRWdnSW9SYdIB2gFBVV95cUxNNkY1bVd2Sk1jV2N0NGg5ampDdjhBSTVHcGhNeVhWajZJUURKZ1VFTlpqczlRQV9XQlBhZGlCUWdhRjdSVkR6V0wtSndLcGN5TmdqS1hadjVFSmRCTGNxS3NHSnRWcUcxU3NqaHluY3RFRm5rOFdCdWFEVHktN1VHczhhU3o0T0pvRDMyRHJQRTgzWjNNMWNpOGd3S1ZhSlNxZFFoM1FPSm1OeXlhcF9rOUhsSU1URDlTejJKWEVnNFY0Vl9JbzVYWG43NmF4cmZwRk9KT20wanc5dw?oc=5",
+          "summary": "The move raised the prospect of renewed trade tensions between the world’s two biggest economies.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The move raised the prospect of renewed trade tensions between the world’s two biggest economies.",
+            "The legislation strengthens US export controls on advanced chips and chipmaking equipment amid heightened scrutiny of AI chip leader Nvidia’s dealings with China.",
+            "Trump announced his intention to sign the Bill in an NBC interview on Dec 24 and repeated it later at his Mar-a-Lago club, saying he would read the legislation in the evening before signing it."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "In Washington, the Chinese Embassy said: “China once again calls on the US to stop politicising and weaponising trade and tech issues and halt the legislation process,” adding, “Otherwise, China will respond with resolute countermeasures.”",
+              "The Bill could also strain ties with US allies Japan and the Netherlands, home to major chipmaking equipment suppliers, and hurt sales at companies including Advanced Micro Devices, Broadcom and ASML."
+            ],
+            [
+              "The Bill passed unanimously in both chambers of Congress, reflecting broad bipartisan support for restricting Beijing’s access to advanced US technology to preserve America’s lead in AI.",
+              "The Bill gives Congress more power over advanced chip exports, requires companies to track their chips to prevent smuggling and mandates tighter restrictions on exports of chipmaking equipment to China by US allies."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVGUzaHMzTlBpejdiQzZQU1VYUUZWdUpPTDdpR0U4ZmpvLUlxb3lxY2VYV2F5WmdmZDNDcGMtaURZUFpqVkFLOXgtRTBHaF9JQkh4ZWN0aHQ4eThKZ3VOZjA5NlM0cjhqb0NFNXAxbkVyT1IyWmZNTzZpU3FYMDFaSnM3OTktYU1pOEpoUWhJcWtlTExleGxhaWxSekZ3enlwZVBDcGNoWQ?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPek9vODFCTnNNb2FWZndmMFdiVGVpUm53R084UmxVenREaXNLZlQ3TDF4ODlIOVVhck5UNU95c2dRWUdNcmNNYTZLclU2aGxKSEtCVmhwczJoSDVjUENpekRwLXY3SWtRenRmbUcxSVpOWDRoSnFhQjJiYTFzVEFhdlY3ZnkzVzNnUVpXMUxKdWxOUnVyRUtTVnhQVHVIZw?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQamQ2NTd0YXlQLTFUOHVJV3l4RkhNS2dwbG9YM3ZlUXpJdUpQZ3h2dUxObEltWFpyVlRjQkVvLXREdVFkdWZFakJRR3Q2SlZSUWlpYUFBWFdONGRaUFJRYkNWNFNIeGoxaS1RN1NCaktGVm5rM2dsX1FlM0pFbjY1N0ZlTjRiWWk0ek00RDRZNXNtTnV2U2tjTUQ2RWRIRU55OWF2a2s2SHBMOTBYVlNTRGJ5N3c5TS1aZGEyZ203YnBpdHZwN0Q2WHhIRU0tRWdnSW9SYdIB2gFBVV95cUxNNkY1bVd2Sk1jV2N0NGg5ampDdjhBSTVHcGhNeVhWajZJUURKZ1VFTlpqczlRQV9XQlBhZGlCUWdhRjdSVkR6V0wtSndLcGN5TmdqS1hadjVFSmRCTGNxS3NHSnRWcUcxU3NqaHluY3RFRm5rOFdCdWFEVHktN1VHczhhU3o0T0pvRDMyRHJQRTgzWjNNMWNpOGd3S1ZhSlNxZFFoM1FPSm1OeXlhcF9rOUhsSU1URDlTejJKWEVnNFY0Vl9JbzVYWG43NmF4cmZwRk9KT20wanc5dw?oc=5",
+              "source": "Business Standard",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/trump-says-will-not-veto-us-chip-export-control-bill-reports-nbc-news",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-25T01:59:21.000Z",
+          "topic": "world",
+          "section": "tech",
+          "tier": "significant",
+          "score": 13.05,
+          "articlePhotoError": "Reuters: the article declares no picture; AP News: the article declares no picture; Business Standard: the article declares no picture",
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/united-states/trump-says-will-not-veto-us-chip-export-control-bill-reports-nbc-news",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/dfca5d4e7588df75da3a7142ab6a66abd2ed9171e13fa2cab97db3a67b9e3044?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Trump says he'll sign Bill tightening China's access to advanced AI chips”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "Trump says he'll sign Bill tightening China's access to advanced AI chips",
+          "files": [
+            "data/editions/2026-12-25/tech/1/slide-1.jpg",
+            "data/editions/2026-12-25/tech/1/slide-2.jpg",
+            "data/editions/2026-12-25/tech/1/slide-3.jpg",
+            "data/editions/2026-12-25/tech/1/slide-4.jpg",
+            "data/editions/2026-12-25/tech/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/tech/1/slide-1.jpg",
+          "small": "data/editions/2026-12-25/tech/1/small.jpg",
+          "drawn": "2026-12-25T02:35:33.451Z",
+          "alts": "data/editions/2026-12-25/tech/1/alt.json",
+          "caption": "data/editions/2026-12-25/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Cummins, Hazlewood, Murphy in Australia XI for Boxing Day Test",
+          "display": "Cummins, Hazlewood, Murphy in Australia XI for Boxing Day Test",
+          "original": "Cummins, Hazlewood, Murphy in Australia XI for Boxing Day Test",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Cricinfo",
+                "title": "Cummins, Hazlewood, Murphy in Australia XI for Boxing Day Test",
+                "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPOC10RlVraXgzSzl0NU50UFp4NlgtLWhwMEFSdVZtZHZuSFRoVDU5MnVzNE9RckRVbi1GdDNZa2h6cDFnMFE0QUpkV3VBU2xDYURfMHFodWtialBNMTE0LWtvU3g5dl8wN3hvYTNKOFpTSHBVQmxBeDQ2d1JuYmFxNTdWZ0J5aV9zeXFnQUhVVnhJYTVsQ2o2aFlVV1J1dGRyQlA2QU5XNWhXYmt6S0lCOXhwTdIBxAFBVV95cUxNWXhqMF8zaUE1Z09MbFlhMU84OEVvSTFQWlhwZy1HRk94NG9OM3V6NFQyRUx1dGlLcVl6ODcxOE9lYXVNRWpSZnRpUG1CbHVaZy1XeVRvN3lNcS1fbE1sNHE2RjZxbzl3ZVM2b2dnVUhPVU1tRVVHeS1GWXppUjVha0R4TmY1bmdsYmRGRkQ2UHlBbGpIQlJOcmFhbXk3d3B2TUZCV2Z6WDdBbW5FWldmazV6b2thVjdDeXlSZlZZdVB6dkRG?oc=5",
+                "owner": "The Walt Disney Company (ESPN)",
+                "funding": "conglomerate",
+                "country": "US",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Australia make four big changes for Boxing Day Test as Pat Cummins returns as captain",
+                "link": "https://timesofindia.indiatimes.com/sports/cricket/news/aus-vs-nz-3rd-test-australia-make-four-big-changes-for-boxing-day-test-as-pat-cummins-returns-as-captain/articleshow/137030642.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Sports! with Rodger Sherman",
+                "title": "Boxing Day Test Cricket: Australia vs. New Zealand Preview",
+                "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBIakJVQURYdVQ2eGZtY0tteS1KY2IwNmxPejVJMUIxa25KVWtIZllOSTlZNXN1LUVNaE5SOGpLZUw4UkJDU21TeEd5QWJVMWlmeDJnbll3eXB1UnhzUFE0ZzB4SGZpVjZTUXE5RVJNM2h3MS03WWRoanpZUQ?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; Sports! with Rodger Sherman reports it as somebody’s claim: “Boxing Day Test Cricket: Australia vs. New Zealand Preview”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Cricinfo · Times of India · Sports! with Rodger Sherman",
+          "sourceNames": [
+            "Cricinfo",
+            "Times of India",
+            "Sports! with Rodger Sherman"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Walt Disney Company (ESPN)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPOC10RlVraXgzSzl0NU50UFp4NlgtLWhwMEFSdVZtZHZuSFRoVDU5MnVzNE9RckRVbi1GdDNZa2h6cDFnMFE0QUpkV3VBU2xDYURfMHFodWtialBNMTE0LWtvU3g5dl8wN3hvYTNKOFpTSHBVQmxBeDQ2d1JuYmFxNTdWZ0J5aV9zeXFnQUhVVnhJYTVsQ2o2aFlVV1J1dGRyQlA2QU5XNWhXYmt6S0lCOXhwTdIBxAFBVV95cUxNWXhqMF8zaUE1Z09MbFlhMU84OEVvSTFQWlhwZy1HRk94NG9OM3V6NFQyRUx1dGlLcVl6ODcxOE9lYXVNRWpSZnRpUG1CbHVaZy1XeVRvN3lNcS1fbE1sNHE2RjZxbzl3ZVM2b2dnVUhPVU1tRVVHeS1GWXppUjVha0R4TmY1bmdsYmRGRkQ2UHlBbGpIQlJOcmFhbXk3d3B2TUZCV2Z6WDdBbW5FWldmazV6b2thVjdDeXlSZlZZdVB6dkRG?oc=5",
+          "summary": "Sydney Bauer on five-day test cricket ahead of the Boxing Day Test in Melbourne, the third test of the Australia-New Zealand series, starting Dec. 26.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Sydney Bauer on five-day test cricket ahead of the Boxing Day Test in Melbourne, the third test of the Australia-New Zealand series, starting Dec. 26.",
+            "Rodger here, excited to share another piece by Sydney Bauer — this one about why to watch test cricket.",
+            "I ultimately decided to use a Wikimedia Commons picture of cricket players playing cricket, but I was tempted to use this Wikimedia Commons picture entitled “Beer cup snake during the 2021 Boxing Day Test.”"
+          ],
+          "readFrom": "Sports! with Rodger Sherman",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPOC10RlVraXgzSzl0NU50UFp4NlgtLWhwMEFSdVZtZHZuSFRoVDU5MnVzNE9RckRVbi1GdDNZa2h6cDFnMFE0QUpkV3VBU2xDYURfMHFodWtialBNMTE0LWtvU3g5dl8wN3hvYTNKOFpTSHBVQmxBeDQ2d1JuYmFxNTdWZ0J5aV9zeXFnQUhVVnhJYTVsQ2o2aFlVV1J1dGRyQlA2QU5XNWhXYmt6S0lCOXhwTdIBxAFBVV95cUxNWXhqMF8zaUE1Z09MbFlhMU84OEVvSTFQWlhwZy1HRk94NG9OM3V6NFQyRUx1dGlLcVl6ODcxOE9lYXVNRWpSZnRpUG1CbHVaZy1XeVRvN3lNcS1fbE1sNHE2RjZxbzl3ZVM2b2dnVUhPVU1tRVVHeS1GWXppUjVha0R4TmY1bmdsYmRGRkQ2UHlBbGpIQlJOcmFhbXk3d3B2TUZCV2Z6WDdBbW5FWldmazV6b2thVjdDeXlSZlZZdVB6dkRG?oc=5",
+              "source": "Cricinfo",
+              "feedImage": null,
+              "article": "https://www.cricinfo.com/story/pat-cummins-josh-hazlewood-todd-murphy-in-australia-xi-for-boxing-day-test-1568269"
+            },
+            {
+              "link": "https://www.cricinfo.com/ci/content/story/1568269.html?ex_cid=OTC-RSS",
+              "source": "ESPNcricinfo",
+              "feedImage": "http://p.imgci.com/db/PICTURES/CMS/426300/426340.jpg"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/cricket/news/aus-vs-nz-3rd-test-australia-make-four-big-changes-for-boxing-day-test-as-pat-cummins-returns-as-captain/articleshow/137030642.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-137030671,imgsize-46230.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBIakJVQURYdVQ2eGZtY0tteS1KY2IwNmxPejVJMUIxa25KVWtIZllOSTlZNXN1LUVNaE5SOGpLZUw4UkJDU21TeEd5QWJVMWlmeDJnbll3eXB1UnhzUFE0ZzB4SGZpVjZTUXE5RVJNM2h3MS03WWRoanpZUQ?oc=5",
+              "source": "Sports! with Rodger Sherman",
+              "feedImage": null,
+              "article": "https://www.sports.cool/p/australia-new-zealand-boxing-day-test-cricket"
+            }
+          ],
+          "published": "2026-12-25T02:14:56.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 9.6,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: ESPNcricinfo",
+            "license": "publisher",
+            "pageUrl": "https://www.cricinfo.com/ci/content/story/1568269.html?ex_cid=OTC-RSS",
+            "query": "(the feed)",
+            "url": "http://p.imgci.com/db/PICTURES/CMS/426300/426340.jpg",
+            "size": "1400×2100",
+            "edge": 2100,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Cummins, Hazlewood, Murphy in Australia XI for Boxing Day Test”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Cedric Doumbe knocks out YouTuber-turned-boxer Jake Paul in 6th round",
+          "display": "Cedric Doumbe knocks out YouTuber-turned-boxer Jake Paul in 6th round",
+          "original": "Cedric Doumbe knocks out YouTuber-turned-boxer Jake Paul in 6th round",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "AP News",
+                "title": "Cedric Doumbe knocks out YouTuber-turned-boxer Jake Paul in 6th round",
+                "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNLW5tNVdzUkxKTy04eE5TZklGejc1emlVOEtESnNVcHZBcEFvcVZsNmRzcE1CeGNfX3lmSVk1UnlPM3BNRy1rY1FHbW5QakNLMXRoY0o1S0ZEcXl0aTVUUXNvcTI3ZDc5Rk81XzBSdDNwLWU4dFNiSGw1eVVGdGFsdXpPUkdHNkx3T1k1aUpJYjVWdjgtSlM1ZlFn?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Jake Paul's remark on retirement resurfaces as Cedric Doumbe knocks him out in Dubai",
+                "link": "https://www.hindustantimes.com/sports/us-sports/jake-pauls-remark-on-retirement-resurfaces-as-cedric-doumbe-knocks-him-out-in-dubai-101798152541760.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · Hindustan Times",
+          "sourceNames": [
+            "AP News",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "IN"
+          ],
+          "fundings": [
+            "cooperative",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "trending": [
+            {
+              "name": "Jake Paul",
+              "on": "X"
+            }
+          ],
+          "trendPick": true,
+          "footage": [
+            {
+              "on": "x",
+              "by": "TheChanceBand",
+              "url": "https://x.com/TheChanceBand/status/2136231779707269227",
+              "page": "Hindustan Times",
+              "whose": "other"
+            },
+            {
+              "on": "x",
+              "by": "Ortix008",
+              "url": "https://x.com/Ortix008/status/2136233213798281602",
+              "page": "Hindustan Times",
+              "whose": "other"
+            },
+            {
+              "on": "x",
+              "by": "TheCoachesDesk",
+              "url": "https://x.com/TheCoachesDesk/status/2136232404993925272",
+              "page": "Hindustan Times",
+              "whose": "other"
+            },
+            {
+              "on": "x",
+              "by": "footybeast22",
+              "url": "https://x.com/footybeast22/status/2136238934262780295",
+              "page": "Hindustan Times",
+              "whose": "other"
+            }
+          ],
+          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNLW5tNVdzUkxKTy04eE5TZklGejc1emlVOEtESnNVcHZBcEFvcVZsNmRzcE1CeGNfX3lmSVk1UnlPM3BNRy1rY1FHbW5QakNLMXRoY0o1S0ZEcXl0aTVUUXNvcTI3ZDc5Rk81XzBSdDNwLWU4dFNiSGw1eVVGdGFsdXpPUkdHNkx3T1k1aUpJYjVWdjgtSlM1ZlFn?oc=5",
+          "summary": "Jake Paul suffered a sixth-round knockout defeat to Cedric Doumbe in Dubai, raising questions about retirement after vowing to quit if he lost.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Jake Paul suffered a sixth-round knockout defeat to Cedric Doumbe in Dubai, raising questions about retirement after vowing to quit if he lost.",
+            "Jake Paul was knocked out by Cedric Dombe in the sixth round of their MMA matchup at the Coca-Cola Arena in Dubai on Christmas Eve.",
+            "Paul had said before the fight that he would \"for sure\" retire if he lost the fight to Doumbe."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Following the defeat to a deadly left hook from Doumbe with 2:59 minutes left, those comments came back to hunt the American.",
+              "However, that far from came to pass as Jake Paul struggled through the six rounds he was able to survive in the ring.",
+              "Many fans asked as the streamer-turned-boxer ended the year with another knockout defeat."
+            ],
+            [
+              "Jake Paul's record now stands 12-3, with 7 knockouts.",
+              "Here are some reactions to the knockout where Jake Paul was reminded of his apparent pledge to retire in the event of a loss to Cedric Doumbe.",
+              "“Merry Christmas Jake, Time to retire, is game over,” said another."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNLW5tNVdzUkxKTy04eE5TZklGejc1emlVOEtESnNVcHZBcEFvcVZsNmRzcE1CeGNfX3lmSVk1UnlPM3BNRy1rY1FHbW5QakNLMXRoY0o1S0ZEcXl0aTVUUXNvcTI3ZDc5Rk81XzBSdDNwLWU4dFNiSGw1eVVGdGFsdXpPUkdHNkx3T1k1aUpJYjVWdjgtSlM1ZlFn?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/sports/us-sports/jake-pauls-remark-on-retirement-resurfaces-as-cedric-doumbe-knocks-him-out-in-dubai-101798152541760.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/24/1600x900/logo/Jake_paul_retirement__1798152534238_MqHi_1798152534382_ZNhb_64aa838b-d02a-4867-bd45-a31c2a26ea64_P7cH.jpg"
+            }
+          ],
+          "published": "2026-12-24T23:49:00.000Z",
+          "topic": "world",
+          "section": "sports",
+          "tier": "notable",
+          "score": 8.25,
+          "articlePhotoError": "AP News: the article declares no picture; Hindustan Times: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Cedric Doumbe knocks out YouTuber-turned-boxer Jake Paul in 6th round”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Cummins, Hazlewood, Murphy in Australia XI for Boxing Day Test",
+          "files": [
+            "data/editions/2026-12-25/sports/1/slide-1.jpg",
+            "data/editions/2026-12-25/sports/1/slide-2.jpg",
+            "data/editions/2026-12-25/sports/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/sports/1/slide-1.jpg",
+          "small": "data/editions/2026-12-25/sports/1/small.jpg",
+          "drawn": "2026-12-25T02:35:36.897Z",
+          "alts": "data/editions/2026-12-25/sports/1/alt.json",
+          "caption": "data/editions/2026-12-25/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "sports-2",
+          "story": "Cedric Doumbe knocks out YouTuber-turned-boxer Jake Paul in 6th round",
+          "files": [
+            "data/editions/2026-12-25/sports/2/slide-1.jpg",
+            "data/editions/2026-12-25/sports/2/slide-2.jpg",
+            "data/editions/2026-12-25/sports/2/slide-3.jpg",
+            "data/editions/2026-12-25/sports/2/slide-4.jpg",
+            "data/editions/2026-12-25/sports/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/sports/2/slide-1.jpg",
+          "small": "data/editions/2026-12-25/sports/2/small.jpg",
+          "drawn": "2026-12-25T02:35:42.125Z",
+          "alts": "data/editions/2026-12-25/sports/2/alt.json",
+          "caption": "data/editions/2026-12-25/caption-sports-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "entertainment",
+      "label": "ENTERTAINMENT",
+      "stories": [
+        {
+          "headline": "\"Felt like a proud parent\": Karan Johar is all praise for Suhana Khan's performance in 'King'",
+          "display": "\"Felt like a proud parent\": Karan Johar is all praise for Suhana Khan's performance in 'King'",
+          "original": "\"Felt like a proud parent\": Karan Johar is all praise for Suhana Khan's performance in 'King'",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "ENTERTAINMENT",
+          "desk": "entertainment",
+          "framing": {
+            "versions": [
+              {
+                "source": "ANI News",
+                "title": "\"Felt like a proud parent\": Karan Johar is all praise for Suhana Khan's performance in 'King'",
+                "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPUl82cXl4WHE0cnY3VExvbTR3b2JwQUdnVWRGTnpEYlBJaDhVY2pFVTNwOE1NWS11MXB1SVJhWlQzN1ZPby1Ja1JJVUNhWFVhbEZOVTB5MlAyWnBLc25LN3dVaDRPOUpGdjJDd0RhX3NxcjFWaWxXOTBHNU5UbkZNY1Zjd3BFZHA1ekFkZDlzYmtNc2g5Vnd6Q1d2a1NWZTdQelRvWktiYU9Rb3JOYXdwdTFQUUtBMWhmLVd1T0pRcnBXQVpPdkxZWmF3MThwdUFockd0VGJpT2pvMTFPUUtpcWxQV2ZBR2pyMkE?oc=5",
+                "owner": "ANI Media Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Karan Johar reviews Shah Rukh Khan's King, says it made him emotional seeing Suhana Khan on screen: ‘I felt like a proud parent’",
+                "link": "https://www.hindustantimes.com/entertainment/bollywood/karan-johar-reviews-shah-rukh-khan-king-says-it-made-him-emotional-seeing-suhana-khan-on-screen-101798115458085.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "ANI News · Hindustan Times",
+          "sourceNames": [
+            "ANI News",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "ANI Media Pvt Ltd",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "instagram",
+              "by": "",
+              "url": "https://www.instagram.com/p/DhVEgFvxO-n/",
+              "page": "Hindustan Times",
+              "whose": "other"
+            }
+          ],
+          "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPUl82cXl4WHE0cnY3VExvbTR3b2JwQUdnVWRGTnpEYlBJaDhVY2pFVTNwOE1NWS11MXB1SVJhWlQzN1ZPby1Ja1JJVUNhWFVhbEZOVTB5MlAyWnBLc25LN3dVaDRPOUpGdjJDd0RhX3NxcjFWaWxXOTBHNU5UbkZNY1Zjd3BFZHA1ekFkZDlzYmtNc2g5Vnd6Q1d2a1NWZTdQelRvWktiYU9Rb3JOYXdwdTFQUUtBMWhmLVd1T0pRcnBXQVpPdkxZWmF3MThwdUFockd0VGJpT2pvMTFPUUtpcWxQV2ZBR2pyMkE?oc=5",
+          "summary": "King stars Shah Rukh Khan, Suhana Khan, Deepika Padukone and Abhishek Bachchan among others.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "King stars Shah Rukh Khan, Suhana Khan, Deepika Padukone and Abhishek Bachchan among others.",
+            "Shah Rukh Khan’s highly anticipated film King was released in theatres on December 24.",
+            "Filmmaker Karan Johar has now taken to Instagram to share his review of the film."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "At a promotional moment in Dubai ahead of release, Suhana had spoken about how she prepared for King.",
+              "King is directed by Siddharth Anand and marks the theatrical debut of Shah Rukh’s daughter Suhana Khan.",
+              "The film is produced by Shah Rukh's production house, Red Chillies Entertainment, along with director Siddharth Anand's Marflix Pictures."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPUl82cXl4WHE0cnY3VExvbTR3b2JwQUdnVWRGTnpEYlBJaDhVY2pFVTNwOE1NWS11MXB1SVJhWlQzN1ZPby1Ja1JJVUNhWFVhbEZOVTB5MlAyWnBLc25LN3dVaDRPOUpGdjJDd0RhX3NxcjFWaWxXOTBHNU5UbkZNY1Zjd3BFZHA1ekFkZDlzYmtNc2g5Vnd6Q1d2a1NWZTdQelRvWktiYU9Rb3JOYXdwdTFQUUtBMWhmLVd1T0pRcnBXQVpPdkxZWmF3MThwdUFockd0VGJpT2pvMTFPUUtpcWxQV2ZBR2pyMkE?oc=5",
+              "source": "ANI News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/entertainment/bollywood/karan-johar-reviews-shah-rukh-khan-king-says-it-made-him-emotional-seeing-suhana-khan-on-screen-101798115458085.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/24/1600x900/logo/karan_1798116081756_hb3X_1798116081923_Rf4z_5e6b026d-1ff1-4cb8-9e97-aa9d4fd1c730_dTz1.jpg"
+            }
+          ],
+          "published": "2026-12-24T13:03:00.000Z",
+          "topic": "entertainment",
+          "section": "entertainment",
+          "tier": "notable",
+          "score": 6.525,
+          "articlePhotoError": "ANI News: the article declares no picture; Hindustan Times: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “\"Felt like a proud parent\": Karan Johar is all praise for Suhana Khan's performance in 'King'”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "entertainment-1",
+          "story": "\"Felt like a proud parent\": Karan Johar is all praise for Suhana Khan's performance in 'King'",
+          "files": [
+            "data/editions/2026-12-25/entertainment/1/slide-1.jpg",
+            "data/editions/2026-12-25/entertainment/1/slide-2.jpg",
+            "data/editions/2026-12-25/entertainment/1/slide-3.jpg",
+            "data/editions/2026-12-25/entertainment/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-25/entertainment/1/slide-1.jpg",
+          "small": "data/editions/2026-12-25/entertainment/1/small.jpg",
+          "drawn": "2026-12-25T02:35:46.358Z",
+          "alts": "data/editions/2026-12-25/entertainment/1/alt.json",
+          "caption": "data/editions/2026-12-25/caption-entertainment-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: \"From Catch-Up To Chip-In: How 2026 Became Th…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Why 2026 is the year India lost its temper”.",
+    "INDIA: \"From 'Gaddar-e-Azam' To 'Gaddar Queen': Yout…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Gaddar-e-azam, gaddar queen: Youth Congress steps up attack on Owaisi, Kanimozhi”.",
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: also carried by Press Information Bureau — not counted as corroboration.",
+    "INTERNATIONAL: the only picture any outlet offered is 620×349 — smaller than the card, so it will look soft.",
+    "INTERNATIONAL: \"Death toll from landslide in southern Peru c…\" — Told only by British outlets (Reuters, BBC News) — no outlet from any other country is among the sources.",
+    "INTERNATIONAL: \"Death toll from landslide in southern Peru c…\" looks like a story you already posted today (“Peru landslide deaths rise to 54, with 60 still missing (reel)”). Posting it would be a second post about the same thing.",
+    "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
+    "TECHNOLOGY: also carried by The Straits Times — not counted as corroboration.",
+    "TECHNOLOGY: \"Trump says he'll sign Bill tightening China'…\" — The headline keeps this as somebody’s account; Reuters states it as fact: “Trump to sign bill restricting China's access to AI chips; Beijing threatens retaliation”.",
+    "SPORTS: \"Cummins, Hazlewood, Murphy in Australia XI f…\" — The headline states this as fact; Sports! with Rodger Sherman reports it as somebody’s claim: “Boxing Day Test Cricket: Australia vs. New Zealand Preview”.",
+    "SPORTS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "ENTERTAINMENT: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
+    "17 of 22 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
