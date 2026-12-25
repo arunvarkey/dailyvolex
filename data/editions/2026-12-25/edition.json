@@ -5967,7 +5967,22 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-25T03:22:40.280Z",
+            "made": "science-1-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Stj%C3%B3rn_page.jpg/960px-Stj%C3%B3rn_page.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/AM_227_fol."
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Kerria-lacca.jpg/1280px-Kerria-lacca.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Lac_(resin)",
+              "file": true
+            }
+          ]
         }
       ],
       "posts": [
@@ -5989,6 +6004,189 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "science-1-moving",
+          "of": "science-1",
+          "story": "Pink dye from an Indian insect turns up in a 700-year-old book in Iceland",
+          "files": [
+            "data/editions/2026-12-25/science/1/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25/science/1/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25/science/1/moving-cover.jpg",
+          "small": "data/editions/2026-12-25/science/1/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25/caption-science-1-moving.txt",
+          "alts": "",
+          "coverKey": "1|India's insect, in Iceland's book",
+          "drawn": "2026-12-25T03:22:40.280Z",
+          "seconds": 40,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T03:22:40.280Z",
+            "script": "The colour on three of its painted letters is lac, from the same insect that farmers in Jharkhand still raise for bangles.",
+            "headline": "Pink dye from an Indian insect turns up in a 700-year-old book in Iceland",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[null,null,null]",
+            "send": "someone who wears lac bangles",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.4,
+              "wpm": 195,
+              "sharp": 960,
+              "asks": 2,
+              "mine": 0.31,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 7.54,
+              "quiet": false
+            },
+            "hook": "How did an Indian insect get into this 700-year-old book?",
+            "heard": 0.9457532551354063,
+            "look": "frame",
+            "mood": "science",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.2,
+                1
+              ],
+              [
+                6.9,
+                0
+              ],
+              [
+                9.8,
+                1
+              ],
+              [
+                12.2,
+                0
+              ],
+              [
+                14,
+                0
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                17.9,
+                3
+              ],
+              [
+                21.1,
+                1
+              ],
+              [
+                24.2,
+                4
+              ],
+              [
+                27.6,
+                0
+              ],
+              [
+                30.5,
+                5
+              ],
+              [
+                33.7,
+                1
+              ],
+              [
+                35.5,
+                0
+              ]
+            ],
+            "narration": "How did an Indian insect get into this 700-year-old book? It is in the paint, because the pink on three of its big letters is lac, a dye that comes from a tiny insect of India. The book was written and painted by hand in Iceland in the 14th century, and is kept in Reykjavik. Scientists took a speck of that pink, less than a millionth of a gram, and found in it what only lac leaves behind. Nobody had ever seen it in an Icelandic manuscript, and they cannot yet say by what road it came. But farmers in Jharkhand still raise the insect on trees, so a lac bangle on your wrist comes from the same creature.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "Reykjavik",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "is",
+                    "label": "Reykjavik, Iceland",
+                    "ll": [
+                      64.13,
+                      -21.9
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "speck",
+                "kind": "number",
+                "big": "One speck",
+                "small": "of pink was enough to tell",
+                "icon": "search"
+              },
+              {
+                "say": 4,
+                "word": "Nobody",
+                "kind": "number",
+                "big": "Never before",
+                "small": "seen in an Icelandic manuscript",
+                "icon": "book-open"
+              },
+              {
+                "say": 5,
+                "word": "Jharkhand",
+                "kind": "list",
+                "title": "What the insect still gives",
+                "items": [
+                  {
+                    "label": "Lac for bangles"
+                  },
+                  {
+                    "label": "Sealing wax"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Stj%C3%B3rn_page.jpg/960px-Stj%C3%B3rn_page.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/AM_227_fol.",
+                "look": "0d8c8c8c0c0c8d0b",
+                "middle": "8c8c8c8c0c0d8c8d"
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Kerria-lacca.jpg/1280px-Kerria-lacca.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Lac_(resin)",
+                "look": "0001401ba9a8ce01",
+                "middle": "000000386c6c8d00",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 0.992,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     }
@@ -6001,7 +6199,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "1 of 11 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-25T03:22:13.238Z",
+  "revisedAt": "2026-12-25T03:22:40.280Z",
   "toppedAt": "2026-12-25T03:04:25.449Z",
   "checkedAt": "2026-12-25T03:04:25.449Z"
 }
