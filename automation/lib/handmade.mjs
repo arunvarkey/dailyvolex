@@ -10,6 +10,7 @@ import { whyNotOurs, whyNotHeadline, whyNotTold, whyNotWhole, whyNotOpening, why
 import { whyNotScenes, whyNotPlate } from './scenes.mjs';
 import { pageOf, reelOut } from './better.mjs';
 import { toldAlready } from './select.mjs';
+import { detailLinesOf } from './compose.mjs';
 
 const host = u => { try { const x = new URL(u); return x.protocol === 'https:' ? x.hostname.replace(/^(?:www|m|amp)\./, '') : ''; } catch { return ''; } };
 export const outletsOf = s => [...new Set((s?.sources || []).map(x => String(x?.source || '').trim()).filter(Boolean))];
@@ -43,6 +44,7 @@ export function storyOf(s, now = new Date()) {
 export function whyNotFit(s, story, { maps = {}, icons = {} } = {}) {
   const say = (what, list) => (list || []).map(w => `${what}: ${w}`);
   return [
+    ...(detailLinesOf(story).length ? [] : ['the cards: no line of it would be drawn, only the cover and the last page']),
     ...(s.facts || []).flatMap(f => say(`the fact “${f.say}”`, whyNotLooked(f.say, f.from))),
     ...say('the headline', whyNotHeadline(s.headline, { ...story, headline: story.original, display: story.original })),
     ...say('our line', whyNotOurs(s.ours, story)), ...say('the telling', whyNotTold(s.told, story)), ...whyNotWhole(s.news, s.matters, s.told),

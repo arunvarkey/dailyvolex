@@ -3796,6 +3796,11 @@ Reel opened on the next one and nobody was told: a story about a 700-year-old bo
 not passed until another page of it is given. Seen the same morning: the last page shows the whole of the opening picture, so a number plate cut off by every
 shot before it can be read there. Look at the last page at full size when there is a car in the opening picture.
 
+173. **A picture by its own address, and what is not fetched is said** (2026-12-25). `scenes.mjs --pages` takes a picture's own address as well as a page's, for when
+the page will not be read. A photograph that could not be fetched was passed over without a word; the job's log now says which, and why. A drawn Reel's poster is
+never marked FILE. And a story written here by hand, whose first line said the headline over again, lost all its lines on the cards: a cover, and "Follow". Only
+that line goes now, and `from-story.mjs` refuses one that would be drawn with no line at all.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

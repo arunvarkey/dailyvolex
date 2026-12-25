@@ -10805,6 +10805,11 @@ ok('and the word above the headline follows the desk',
       return /\? null : \(S\.holds \|\| \[\]\)\[i\] \?\? \(whole\(img, i\) \? null : heldAt\(img\)/.test(src) && !/files \|\| \[\]\)\[i\] \|\| CLIPS/.test(src) && MO.askedOf(h) !== MO.askedOf({}) && MO.askedOf({}) === '[null,null,null]'
         && MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', holds: [0.25], tops: [0] }).holds[0] === 0.25 && MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', tops: [0] }).tops[0] === 0
         && /const topOf = pic => \(S\.tops \|\| \[\]\)\[pic\] \?\? S\.focusY/.test(src) && /fy = \(S\.tops \|\| \[\]\)\[OPEN\] \?\?/.test(src); })());
+    ok('a story written by hand whose first line says the headline again keeps its other lines on the cards', await (async () => {
+      const CM = await import('./lib/compose.mjs'), HM = await import('./lib/handmade.mjs');
+      const st = { headline: 'Bank of India stops online transfers after a suspected cyberattack', summary: 'Bank of India on Thursday stopped online transfers after it found a suspected cyberattack.', source: 'The Hindu', sourceNames: ['The Hindu'],
+        details: ['Bank of India on Thursday stopped online transfers after it found a suspected cyberattack.', 'Its app now only shows the account, and payments by its QR codes are off.', 'The logins of a few customers may have been taken, and no date is given for its services to return.'] };
+      return CM.detailLinesOf({ ...st, byHand: true }).length === 2 && CM.detailLinesOf(st).length === 0 && /no line of it would be drawn/.test(readFileSync(join(TEST_ROOT, 'automation/lib/handmade.mjs'), 'utf8')) && typeof HM.whyNotFit === 'function'; })());
     ok('a picture may be given by its own address, one that is not fetched is said, and a drawn poster is never marked FILE', (() => {
       const src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8');
       return MO.isPicture('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Stj%C3%B3rn_page.jpg/960px-Stj%C3%B3rn_page.jpg') && MO.isPicture('https://x.org/a.webp?w=9') && !MO.isPicture('https://commons.wikimedia.org/wiki/File:Stj%C3%B3rn_page.jpg') && !MO.isPicture('https://x.org/news/a-story') && !MO.isPicture('')

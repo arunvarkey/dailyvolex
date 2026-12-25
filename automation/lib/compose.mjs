@@ -292,11 +292,13 @@ export function secondLineOf(story) {
  */
 export function detailLinesOf(story) {
   const first = secondLineOf(story);
-  if (!first) return [];
+  // One written by hand here, whose first line says the headline again, loses that line and not the rest of them: the Bank of India's post was a
+  // cover and "Follow", with three good lines never drawn (2026-12-25).
+  if (!first && !story?.byHand) return [];
   const headline = story?.display || story?.headline || '';
   const names = story?.sourceNames?.length ? story.sourceNames
     : String(story?.source || '').split('·');
-  const out = [first];
+  const out = first ? [first] : [];
   for (const raw of (Array.isArray(story?.details) ? story.details.slice(1) : [])) {
     const line = String(raw || '').trim();
     if (!line || out.length >= MOST_LINES) continue;
