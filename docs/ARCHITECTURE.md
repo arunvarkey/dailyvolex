@@ -3879,7 +3879,9 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      plain paragraphs, and only a page's own picture and its captioned figures were read. A page named by hand (`scenes.mjs --pages`)
      is read through now, since every picture it gives is looked at; any other page is read as before. And NASA's first pictures from
      the Roman telescope came at 770 across, cards cut by WordPress (`?resize=`) from photographs kept whole at the same address:
-     that is asked for first, in a Reel made again too.
+     that is asked for first, in a Reel made again too. The galleries' eight photographs all had the agency's name in the corner, which
+     the shots cut off and the sheet of whole photographs showed: a mark is not cropped away, so that agency's pages are passed over
+     by name (`MARKED`) and a clean gallery was named instead.
 
 ## What still grows
 
