@@ -17389,7 +17389,25 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "where": "Mumbai · Thursday"
+          "where": "Mumbai · Thursday",
+          "moving": {
+            "at": "2026-12-25T00:40:13.796Z",
+            "made": "entertainment-3-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://assets.thehansindia.com/h-upload/2026/12/24/1739169-celebrate.jpg",
+              "page": "https://www.thehansindia.com/cinema/fans-celebrate-shah-rukh-khans-return-to-big-screen-with-king-after-three-years-1155303"
+            },
+            {
+              "url": "https://static.india.com/wp-content/uploads/2026/12/1000028323.jpg",
+              "page": "https://www.india.com/entertainment/bollywood/king-fever-takes-over-shah-rukh-khan-fans-plan-530-am-show-grand-celebrations-across-70-countries-8555940/"
+            },
+            {
+              "url": "https://cdn.bollywoodbubble.com/wp-content/uploads/2026/12/Shah-Rukh-Khans-KING-To-Screen-At-5_30-AM-At-Gaiety-Galaxy.webp",
+              "page": "https://www.bollywoodbubble.com/bollywood-news/king-shah-rukh-khan-starrer-makes-history-at-gaiety-galaxy-to-have-g7s-earliest-show-ever-at-530-am/"
+            }
+          ]
         },
         {
           "headline": "Avengers: Doomsday passes a billion dollars before its first week is over",
@@ -17600,6 +17618,203 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "entertainment-3-moving",
+          "of": "entertainment-3",
+          "story": "Shah Rukh Khan's King opens before dawn, to his third-biggest first day",
+          "files": [
+            "data/editions/2026-12-24-evening/entertainment/3/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-24-evening/entertainment/3/moving-cover.jpg",
+          "poster": "data/editions/2026-12-24-evening/entertainment/3/moving-cover.jpg",
+          "small": "data/editions/2026-12-24-evening/entertainment/3/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-24-evening/caption-entertainment-3-moving.txt",
+          "alts": "",
+          "coverKey": "1|A film at 5:30 in the morning",
+          "drawn": "2026-12-25T00:40:13.796Z",
+          "seconds": 37,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T00:40:13.796Z",
+            "script": "Fans filled a Mumbai cinema at 5:30 in the morning, and by early counts the film made close to Rs 50 crore in India on day one.",
+            "headline": "Shah Rukh Khan's King opens before dawn, to his third-biggest first day",
+            "figures": [
+              "50"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 17,
+            "asked": "[null,null,null,{\"where\":\"Mumbai · Thursday\"}]",
+            "better": [
+              "It moves from the very first moment, where the first second stood almost still",
+              "The opening line has two shots, the second one closer",
+              "Each word of the opening line lands as it is said",
+              "The end runs back into the beginning, so that it plays round again",
+              "Every last page asks people to send it on, which is what brings new people"
+            ],
+            "measured": {
+              "shot": 3.58,
+              "wpm": 188,
+              "sharp": 768,
+              "asks": 2,
+              "mine": 0.48,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 11.5,
+              "quiet": false
+            },
+            "hook": "Who goes to a cinema at 5:30 in the morning?",
+            "heard": 0.9309250398724083,
+            "look": "frame",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.3,
+                1
+              ],
+              [
+                5.5,
+                2
+              ],
+              [
+                8.7,
+                3
+              ],
+              [
+                10.7,
+                3
+              ],
+              [
+                12.7,
+                0
+              ],
+              [
+                16.1,
+                4
+              ],
+              [
+                18.6,
+                4
+              ],
+              [
+                21.6,
+                5
+              ],
+              [
+                25.2,
+                1
+              ],
+              [
+                28.1,
+                0
+              ],
+              [
+                31.1,
+                6
+              ]
+            ],
+            "narration": "Who goes to a cinema at 5:30 in the morning? Shah Rukh Khan's fans did on Thursday, at the Gaiety Galaxy in Mumbai, for the first show of King. They brought drums, fireworks and cake, and that cinema had never opened a film so early. There were crowds in Delhi, Kolkata, Hyderabad, Bengaluru and Indore too. He had not had a new film out for three years, and in this one his daughter, Suhana, acts with him, her first in cinemas. By early counts it made close to Rs 50 crore in India on day one, and of his films only Jawan and Pathaan opened bigger.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "King",
+                "kind": "number",
+                "big": "5:30 am",
+                "small": "the first show, in Mumbai",
+                "icon": "clock"
+              },
+              {
+                "say": 3,
+                "word": "Delhi",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "dl",
+                    "label": "Delhi"
+                  },
+                  {
+                    "id": "wb",
+                    "label": "Kolkata",
+                    "ll": [
+                      22.57,
+                      88.36
+                    ]
+                  },
+                  {
+                    "id": "ka",
+                    "label": "Bengaluru",
+                    "ll": [
+                      12.97,
+                      77.59
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "three",
+                "kind": "number",
+                "big": "3 years",
+                "small": "since his last new film",
+                "icon": "calendar"
+              },
+              {
+                "say": 5,
+                "word": "Jawan",
+                "kind": "list",
+                "title": "His three biggest first days",
+                "items": [
+                  {
+                    "label": "Jawan"
+                  },
+                  {
+                    "label": "Pathaan"
+                  },
+                  {
+                    "label": "King"
+                  }
+                ],
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://assets.thehansindia.com/h-upload/2026/12/24/1739169-celebrate.jpg",
+                "pageUrl": "https://www.thehansindia.com/cinema/fans-celebrate-shah-rukh-khans-return-to-big-screen-with-king-after-three-years-1155303",
+                "look": "974fa7262564e8cc",
+                "middle": "9b96676766a7c48c"
+              },
+              {
+                "url": "https://static.india.com/wp-content/uploads/2026/12/1000028323.jpg",
+                "pageUrl": "https://www.india.com/entertainment/bollywood/king-fever-takes-over-shah-rukh-khan-fans-plan-530-am-show-grand-celebrations-across-70-countries-8555940/",
+                "look": "ce4e7e7e766c6c4c",
+                "middle": "0f2fef67e7e7ce96"
+              },
+              {
+                "url": "https://cdn.bollywoodbubble.com/wp-content/uploads/2026/12/Shah-Rukh-Khans-KING-To-Screen-At-5_30-AM-At-Gaiety-Galaxy.webp",
+                "pageUrl": "https://www.bollywoodbubble.com/bollywood-news/king-shah-rukh-khan-starrer-makes-history-at-gaiety-galaxy-to-have-g7s-earliest-show-ever-at-530-am/",
+                "look": "693b5363966b63b3",
+                "middle": "8ef8a9a9a6c6c878"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -20830,6 +21045,6 @@
     "15 of 47 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-25T00:32:51.569Z",
-  "revisedAt": "2026-12-25T00:36:57.107Z",
+  "revisedAt": "2026-12-25T00:40:13.796Z",
   "checkedAt": "2026-12-25T00:32:51.569Z"
 }
