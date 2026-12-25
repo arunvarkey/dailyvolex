@@ -10619,7 +10619,7 @@ ok('and the word above the headline follows the desk',
   ok('the place a story happened is on its first shot, as television puts it, when a place is known',
     MO.spec({ display: 'x' }, { photo: 'a', where: 'Kangpokpi' }).where === 'KANGPOKPI' && MO.spec({ display: 'x' }, { photo: 'a' }).where === null
     && /function drawWhere\(t\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'))
-    && /where = r\.story\.where \|\| r\.pics\.find\(p => p\.place\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
+    && /where = r\.story\.where \|\| r\.pics\.where \|\| null/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
   /* 2026-12-20: "make a different reel each time". */
   ok('each Reel takes the look after the last one made, and the page is told which',
     MO.nextLook(null) === 'paper' && MO.nextLook('paper') === 'top' && MO.nextLook('top') === 'frame' && MO.nextLook('frame') === 'paper'
@@ -11149,6 +11149,15 @@ ok('and the word above the headline follows the desk',
   {
     /* 2026-12-20, "I want more pictures in a reel": file pictures of who the voice names. */
     const FP = await import('./lib/filepics.mjs');
+    /* 2026-12-25: SEOUL on a photograph of Thessaloniki, in a Reel of Santas in three cities. */
+    const at = n => ({ name: n, place: true }), mark = (...l) => [{ marks: l.map(label => ({ label })) }];
+    const santas = { display: 'Santa has turned up on a mountain, at sea and in an aquarium', hook: 'This Santa has sharks to feed.', told: ['He is a diver in Rio de Janeiro.', 'In Seoul, Santas went up a mountain.'], scenes: mark('Rio de Janeiro', 'Thessaloniki', 'Seoul') };
+    ok('of several places, the one the opening names is said on the first picture, and none where it names another or two; a story with one place says it, wherever it is named',
+      FP.placeSaid(santas, [at('Seoul')]) === null
+        && FP.placeSaid({ hook: 'These Santas came by sea.', told: ['They crossed the bay at Thessaloniki, in Greece.', 'And in Rio de Janeiro another is in the aquarium.'], scenes: mark('Rio de Janeiro') }, [at('Thessaloniki')]) === 'Thessaloniki'
+        && FP.placeSaid({ hook: 'From Kyiv to Lviv.', told: ['It went on all night.'] }, [at('Kyiv'), at('Lviv')]) === null
+        && FP.placeSaid({ hook: 'This is what Christmas looks like in Cuba.', told: ['There are long queues.', 'For families in Havana it is dark.'], scenes: mark('Havana, Cuba') }, [at('Havana'), { name: 'Trump', person: true }]) === 'Havana'
+        && FP.placeSaid(santas, []) === null && /kept\.where = placeSaid\(/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')) && !/r\.pics\.find\(p => p\.place\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
     const asked = FP.titlesFor(['Shubman Gill and Virat Kohli hit centuries as India beat Sri Lanka in the ODI series.', 'Kohli followed suit with his 57th ODI ton.',
       'The Supreme Court told the FIR officers in Mumbai U.M Co to explain, Judge Vinod Joshi of the Rouse Avenue Courts said on Friday.'], { desk: 'india' });
     const titles = asked.map(a => a.title);
@@ -11263,6 +11272,9 @@ ok('and the word above the headline follows the desk',
     ['CLAT 2027 candidates flag final answer key errors', 'india', 'serious'],
     ['New scorpion species found surviving at nearly 4,000m in Chile\'s Atacama Desert', 'science', 'science'],
     ['Cricketer dies after being struck on the head', 'sports', 'grief'],
+    ['About 40 Santas cross a bay in Greece on paddleboards, for people with no home', 'world', 'hope'],
+    ['Manali delivery rider breaks off work to carry a hurt dog to a rescue centre', 'india', 'hope'],
+    ['Volunteer killed as floods reach a rescue centre', 'world', 'grief'],
   ];
   const wrongMood = moods.filter(([h, d, m]) => MD.moodOf({ display: h }, d) !== m);
   ok('each story is given the mood its own words say: a sentence for a killing is a court\'s, floods that kill grieve, a game\'s word off the sports desk is not a game',

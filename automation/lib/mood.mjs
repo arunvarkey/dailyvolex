@@ -18,7 +18,7 @@ const DEATH = /\b(?:kill(?:s|ed|ing)?|dead|deaths?|died|dies|death toll|bodies|d
 const CONFLICT = /\b(?:war|wars|airstrikes?|strikes? on|missiles?|troops|army|military|defen[cs]e|attacks?|attacked|bomb\w*|shelling|drones?|ceasefire|soldiers?|navy|militants?|terror\w*|insurgen\w*|invasion|nuclear|weapons?|warships?)\b/i;
 const CRIME = /\b(?:arrest\w*|police|charged|fraud|scam|brib\w*|smuggl\w*|raids?|seized|probe|investigat\w*|stolen|theft|robbery|custody)\b/i;
 const ALARM = /\b(?:storms?|floods?|flooding|cyclone|hurricane|typhoon|earthquake|quake|wildfires?|fire|blaze|landslides?|evacuat\w*|warning|alert|outbreak|epidemic|heatwave|drought|eruption|tsunami|crash\w*|collapse\w*|derail\w*|explosion|blast|missing|protests?|riots?|crisis)\b/i;
-const HOPE = /\b(?:rescued|saved|freed|reunited|recovered|survivors? found|honou?red|awarded|breakthrough|cured|celebrat\w*|first ever|historic win)\b/i;
+const HOPE = /\b(?:rescued|saved|freed|reunited|recovered|survivors? found|honou?red|awarded|breakthrough|cured|celebrat\w*|first ever|historic win|kindness|charity|volunteers?|santas?|rescue cent(?:re|er)|homecoming)\b/i;
 /* Off the sports desk only a game's own words: "final" is also an answer key's
    and a budget's ("Macron's final budget"). */
 const SPORT = /\b(?:match|matches|tournament|cricket|cricketer|football|footballer|tennis|hockey|olympic\w*|medal|innings|wickets?|batter|bowler|striker|midfielder)\b/i;

@@ -155,6 +155,19 @@ export function filePictures(asked, answer, { least = LEAST_FILE, most = MOST_FI
   return out;
 }
 
+/* The place said on the first shot. A Reel of Santas in Rio, Seoul and Thessaloniki had SEOUL on a photograph of Thessaloniki
+   (2026-12-25): the first place found anywhere in the telling was taken for where the picture was. With more places than one
+   in a story it is the one the opening names — headline, hook or first sentence — and where that names none, or two, none is said. Pure. */
+export function placeSaid(story, files = []) {
+  const named = [...new Set(files.filter(f => f?.place && f.name).map(f => f.name))];
+  if (!named.length) return null;
+  const marks = (story?.scenes || []).flatMap(s => (s.marks || []).map(m => String(m.label || '').split(',')[0].trim())).filter(Boolean);
+  const all = [...new Set([...named, ...marks])];
+  if (all.length === 1) return named[0];
+  const opening = [story?.display || story?.headline, story?.hook, (story?.told || [])[0]].filter(Boolean).join(' ').toLowerCase();
+  const here = all.filter(n => opening.includes(n.toLowerCase()));
+  return here.length === 1 && named.includes(here[0]) ? here[0] : null;
+}
 const placeLine = d => { const x = String(d || '').trim(); return x.length <= 60 ? x.charAt(0).toUpperCase() + x.slice(1) : ''; };
 
 /* A body whose article leads with its emblem: the photographs further down

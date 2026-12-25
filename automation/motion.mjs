@@ -52,7 +52,7 @@ import { candidates, stale, bareOf, openingOf, namesThem, spec as specOf, moving
 import { moodOf } from './lib/mood.mjs';
 import { whoLeads } from './lib/tags.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
-import { MOST_FILE, titlesFor, wikiQuery, filePictures, withNamesakes, galleryQuery, galleryPick } from './lib/filepics.mjs';
+import { placeSaid, MOST_FILE, titlesFor, wikiQuery, filePictures, withNamesakes, galleryQuery, galleryPick } from './lib/filepics.mjs';
 import { BOT_AGENT } from './lib/agent.mjs';
 import { score, wav } from './lib/score.mjs';
 import { imagesFromArticle, isFurniture, biggerVariants } from './lib/articleimage.mjs';
@@ -592,7 +592,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   }
   let k = 0;
   // The place is said in words on the first shot; its picture is not the news.
-  kept.where = files.find(f => f.place)?.name || null;
+  kept.where = placeSaid(story.told?.length ? story : { ...story, told }, files);
   for (const f of files) {
     if (kept.length >= MOST_IN_REEL) break;
     // Three of the news itself are enough: a portrait from years ago, small and soft, came round three times in the Fraser-McGurk Reel (2026-12-22).
@@ -975,7 +975,7 @@ async function makeAll(jobs, outDir) {
         const desk = r.edition.kind === 'breaking' ? 'BREAKING NEWS' : r.story.category || r.section.label;
         // (A drawn Reel is a card on its own colour, whatever the turn: its colours are what differ from one to the next.)
         const turn = nextLook(look); if (!r.story.plate) look = turn;
-        const ours = r.story.scenes || [], where = r.story.where || r.pics.find(p => p.place)?.name || r.pics.where || null, checked = newsroomsOf(r.story);
+        const ours = r.story.scenes || [], where = r.story.where || r.pics.where || null, checked = newsroomsOf(r.story);
         const s = specOf(r.view, { desk, open: opening, photo: web[0], photos: [...web, ...ours.map(() => null)], scenes: [...web.map(() => null), ...ours.map((sc, i) => beating(tl, sc, r.pics.length + i))], files: r.pics.map(p => !!p.file || oldPicture(r.story, p.url)),
           straps: r.pics.map(p => p.who || (p.file && (p.role || p.person) ? { name: p.name, role: p.role || '' } : null)), timeline: tl, look: r.story.plate ? 'frame' : look,
           holds: r.pics.map(p => (r.story.pictureHold || []).find(x => String(p.url || '').includes(x.match))?.at ?? null), tops: r.pics.map(p => (r.story.pictureHold || []).find(x => String(p.url || '').includes(x.match))?.top ?? null),

@@ -3843,6 +3843,12 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      go by itself at an hour still to come (`--by`), the owner's own video for two days. Nothing is deleted. On Today, a
      story whose Reel is out moves under Posted, and answered notes and comments heard go after a day.
 
+181. **A place on a picture is where the picture is** (`placeSaid`, `automation/lib/filepics.mjs`). A Reel of Santas in Rio,
+     Seoul and Thessaloniki said SEOUL over a photograph of Thessaloniki: the first place found anywhere in the telling was
+     taken for the picture's. With several places in a story, it is the one its opening names, or none is said;
+     `scenes.mjs --where` still says it by hand. A story of several places is written around the one its photographs are of,
+     and the others are drawn. Happy stories (charity, volunteers, a rescue centre, Santas) have the lighter bed (`moodOf`).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
