@@ -7919,6 +7919,10 @@
             "tone": "forest",
             "map": "world",
             "id": "ng"
+          },
+          "moving": {
+            "at": "2026-12-25T16:38:23.680Z",
+            "made": "world-14-moving"
           }
         }
       ],
@@ -9352,6 +9356,205 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-14-moving",
+          "of": "world-14",
+          "story": "Nineteen people are killed in a crowd crush in Calabar, southern Nigeria",
+          "files": [
+            "data/editions/2026-12-25-evening/world/14/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25-evening/world/14/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25-evening/world/14/moving-cover.jpg",
+          "small": "data/editions/2026-12-25-evening/world/14/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25-evening/caption-world-14-moving.txt",
+          "alts": "",
+          "coverKey": "1|They came for rice",
+          "drawn": "2026-12-25T16:38:23.680Z",
+          "seconds": 38,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T16:38:23.680Z",
+            "script": "Most of the dead are women, and the police say that nothing was being given out.",
+            "headline": "Nineteen people are killed in a crowd crush in Calabar, southern Nigeria",
+            "figures": [
+              "19"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[null,null,null]",
+            "send": "someone in Nigeria",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.18,
+              "wpm": 195,
+              "sharp": 1440,
+              "asks": 2,
+              "mine": 1,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 4.58,
+              "quiet": true
+            },
+            "hook": "They had come for free rice, at Christmas.",
+            "heard": 0.9557453416149069,
+            "look": "frame",
+            "mood": "grief",
+            "music": "news bed, sombre",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                2.8,
+                1
+              ],
+              [
+                5.4,
+                2
+              ],
+              [
+                7.9,
+                2
+              ],
+              [
+                10.6,
+                3
+              ],
+              [
+                13.6,
+                3
+              ],
+              [
+                16.6,
+                4
+              ],
+              [
+                19.7,
+                4
+              ],
+              [
+                22,
+                4
+              ],
+              [
+                25.2,
+                5
+              ],
+              [
+                28.3,
+                0
+              ],
+              [
+                30.1,
+                6
+              ],
+              [
+                33.2,
+                6
+              ]
+            ],
+            "narration": "They had come for free rice, at Christmas. Word had gone round Calabar, in the south of Nigeria, that rice would be given away, and a great crowd came for it. There was a crush, and 19 of them were killed, 15 of them women and one a child, and 12 more were hurt. The police say that nothing was being given out, though a senator has handed out food there at past Christmases, and they are asking whether anything was planned. What set it off, nobody knows yet. But it has happened before, and in December 2024 more than 60 people were killed in three crushes at Christmas handouts across the country.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Calabar",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "ng",
+                    "label": "Calabar, Nigeria",
+                    "ll": [
+                      4.96,
+                      8.33
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 1,
+                "word": "rice",
+                "kind": "number",
+                "big": "Free rice",
+                "small": "was what they had heard",
+                "icon": "wheat",
+                "stay": true
+              },
+              {
+                "say": 2,
+                "word": "19",
+                "kind": "number",
+                "big": "19 killed",
+                "small": "15 were women, and one a child",
+                "icon": "triangle-alert",
+                "stay": true
+              },
+              {
+                "say": 3,
+                "word": "nothing",
+                "kind": "number",
+                "big": "No rice",
+                "small": "was being given out, police say",
+                "icon": "ban",
+                "stay": true
+              },
+              {
+                "say": 4,
+                "word": "nobody",
+                "kind": "number",
+                "big": "Not known",
+                "small": "what set the crush off",
+                "icon": "search",
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "60",
+                "kind": "number",
+                "big": "60 and more",
+                "small": "killed the same way in 2024",
+                "icon": "calendar",
+                "stay": true
+              }
+            ],
+            "plate": {
+              "icons": [
+                "wheat",
+                "users",
+                "siren"
+              ],
+              "tone": "forest",
+              "map": "world",
+              "id": "ng"
+            },
+            "pictures": [
+              {
+                "url": "drawn:wheat+users+siren",
+                "pageUrl": null,
+                "look": "35333973621c9ba5",
+                "middle": "31393973621c9ba5"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -10597,19 +10800,7 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "moving": {
-            "at": "2026-12-25T16:21:29.263Z",
-            "made": "sports-4-moving"
-          },
           "hadPictures": [
-            {
-              "url": "https://media.telanganatoday.com/wp-content/uploads/2026/12/Shreyanka-Patil.jpg",
-              "page": "https://telanganatoday.com/shreyanka-patil-smashes-five-sixes-in-an-over-during-karnatakas-170-run-win"
-            },
-            {
-              "url": "https://cdn-english.zeenews.com/sites/default/files/2026/12/25/10908-shreyanka-patil-creates-history-with-five-consecutive-sixes-smashes-record-breaking-53-ball-century.jpg",
-              "page": "https://english.zeenews.com/sports/cricket/article-shreyanka-patil-creates-history-with-five-consecutive-sixes-smashes-record-breaking-53-ball-century-3165837"
-            },
             {
               "url": "https://cf-img-a-in.tosshub.com/lingo/stak/images/story/202612/6b2e33bb723ab-shreyanka-patil-251330752-16x9.jpg",
               "page": "https://thesportstak.com/cricket/story/rcbs-shreyanka-slams-59-ball-124-at-no7-hits-5-sixes-in-an-over-after-south-africa-tour-snub-arste-3572713-2026-12-25"
@@ -10674,184 +10865,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "sports-4-moving",
-          "of": "sports-4",
-          "story": "Shreyanka Patil hits five sixes in five balls, in an over worth 31 runs",
-          "files": [
-            "data/editions/2026-12-25-evening/sports/4/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-25-evening/sports/4/moving-cover.jpg",
-          "poster": "data/editions/2026-12-25-evening/sports/4/moving-cover.jpg",
-          "small": "data/editions/2026-12-25-evening/sports/4/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-25-evening/caption-sports-4-moving.txt",
-          "alts": "",
-          "coverKey": "1|Five balls, five sixes",
-          "drawn": "2026-12-25T16:21:29.263Z",
-          "seconds": 42,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-25T16:21:29.263Z",
-            "script": "India had left her out of its squads for South Africa, and she made 124 from 59 balls.",
-            "headline": "Shreyanka Patil hits five sixes in five balls, in an over worth 31 runs",
-            "figures": [
-              "5",
-              "31"
-            ],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 18,
-            "asked": "[null,null,null]",
-            "send": "someone who loves cricket",
-            "better": [
-              "More picture, up into empty space, and bigger words under it",
-              "The word that matters jumps as the voice says it",
-              "The last page says who to send it to, by the story",
-              "The opening stays on the person, not on the ground beside them",
-              "A bank or a board known by its letters is said letter by letter"
-            ],
-            "measured": {
-              "shot": 3.5,
-              "wpm": 176,
-              "sharp": 1200,
-              "asks": 2,
-              "mine": 0.41,
-              "twoshot": 1,
-              "dated": 0,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 5.11,
-              "quiet": false
-            },
-            "hook": "Five balls came down, and all five went for six.",
-            "heard": 0.8957877212187557,
-            "look": "top",
-            "mood": "sport",
-            "music": "news bed, light",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                3.6,
-                1
-              ],
-              [
-                6.8,
-                2
-              ],
-              [
-                9.7,
-                3
-              ],
-              [
-                12.7,
-                4
-              ],
-              [
-                15.7,
-                4
-              ],
-              [
-                19,
-                0
-              ],
-              [
-                22.1,
-                3
-              ],
-              [
-                24.1,
-                5
-              ],
-              [
-                27,
-                5
-              ],
-              [
-                30.4,
-                6
-              ],
-              [
-                32.4,
-                6
-              ],
-              [
-                34.2,
-                0
-              ],
-              [
-                36.8,
-                3
-              ]
-            ],
-            "narration": "Five balls came down, and all five went for six. Shreyanka Patil did it on Friday in Jaipur, batting for Karnataka against Tripura in the women's one-day trophy. She took a single off the sixth ball, which made 31 from the over, and that is reported as a record for one over in women's one-day cricket. Karnataka had been in trouble at 182 for 5 when she came in at number seven, but she made 124 from 59 balls, and her hundred took only 53. They reached 367 and won by 170 runs. And all of it came from a player India had left out of its squads for the tour of South Africa.",
-            "scenes": [
-              {
-                "say": 2,
-                "word": "31",
-                "kind": "number",
-                "big": "6 6 6 6 6 1",
-                "small": "31 runs from one over",
-                "icon": "trophy",
-                "stay": true
-              },
-              {
-                "say": 3,
-                "word": "124",
-                "kind": "number",
-                "big": "124 from 59",
-                "small": "and the hundred came in 53 balls",
-                "icon": "zap",
-                "stay": true
-              },
-              {
-                "say": 4,
-                "word": "170",
-                "kind": "number",
-                "big": "Won by 170",
-                "small": "Karnataka made 367 for 8",
-                "icon": "medal",
-                "stay": true
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://media.telanganatoday.com/wp-content/uploads/2026/12/Shreyanka-Patil.jpg",
-                "pageUrl": "https://telanganatoday.com/shreyanka-patil-smashes-five-sixes-in-an-over-during-karnatakas-170-run-win",
-                "look": "8e0e2424b3b23313",
-                "middle": "1f17ad6560797931"
-              },
-              {
-                "url": "https://cdn-english.zeenews.com/sites/default/files/2026/12/25/10908-shreyanka-patil-creates-history-with-five-consecutive-sixes-smashes-record-breaking-53-ball-century.jpg",
-                "pageUrl": "https://english.zeenews.com/sports/cricket/article-shreyanka-patil-creates-history-with-five-consecutive-sixes-smashes-record-breaking-53-ball-century-3165837",
-                "look": "a121e4ede8626656",
-                "middle": "e6e8e29a9ba4e523"
-              },
-              {
-                "url": "https://cf-img-a-in.tosshub.com/lingo/stak/images/story/202612/6b2e33bb723ab-shreyanka-patil-251330752-16x9.jpg",
-                "pageUrl": "https://thesportstak.com/cricket/story/rcbs-shreyanka-slams-59-ball-124-at-no7-hits-5-sixes-in-an-over-after-south-africa-tour-snub-arste-3572713-2026-12-25",
-                "look": "4d26266d6e63634c",
-                "middle": "0e6aa624c5c58884"
-              },
-              {
-                "url": "https://www.wisden.com/static-assets/waf-images/b5/8b/29/16-9/hx0GsmFePx.png",
-                "pageUrl": "https://www.wisden.com/cricket-news/shreyanka-patil-record-domestic-season-india-omission",
-                "look": "21213163e3cadb99",
-                "middle": "606070d0c109197a"
-              }
-            ],
-            "ear": {
-              "heard": 1,
-              "bad": []
-            },
-            "tries": 1
-          }
         }
       ]
     },
@@ -15188,6 +15201,6 @@
     "4 of 30 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-25T16:05:38.147Z",
-  "revisedAt": "2026-12-25T16:21:29.263Z",
+  "revisedAt": "2026-12-25T16:38:23.680Z",
   "checkedAt": "2026-12-25T16:05:38.147Z"
 }
