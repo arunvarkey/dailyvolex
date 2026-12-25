@@ -154,6 +154,21 @@ const QUOTE_THEN_WHO = new RegExp(`^\\s*[‘'"“](?:[^’'"”]|[’'](?=[A-Za-
 /* What is said to a court or a House is on the record, and is news. */
 const ON_THE_RECORD = /\b(?:tells?|told|informs?|informed|submits?|assures?)\s+(?:the\s+)?(?:SC|HC|Supreme Court|High Court|court|Court|NGT|tribunal|Parliament|Lok Sabha|Rajya Sabha|House|Assembly|panel)\b|\bin\s+(?:the\s+)?(?:SC|HC|Supreme Court|High Court|Parliament|Lok Sabha|Rajya Sabha)\b/;
 
+/* One party's attack on another, whichever of them makes it. The rule above knew only those who govern the Union, and
+   "‘Modi ji, why are you silent?’ Rahul Gandhi targets BJP as former Uttar Pradesh MLA seeks ‘reservation-free’ India" was a
+   breaking story on 2026-12-25. The owner's rule is for both sides ("we dont speak for the rulinv party", and the opposition's
+   talk is taken off too). Something that happened is still that thing's news: "…leaders attack Odisha govt over 42 hooch deaths"
+   was, and so is a court asked or a complaint made. Measured on every story offered and posted to that day: that one, and no
+   other. Pure. */
+const PARTY = `(?:(?:Congress|BJP|TMC|AAP|SP|BSP|RJD|JDU|JD\\(U\\)|DMK|AIADMK|CPI\\(M\\)|CPM|Shiv Sena|NCP|AIMIM|BRS|TDP|YSRCP|JMM|SAD|Left|INDIA bloc|Opposition|Oppn)(?:['’]s)?(?:\\s+(?:chief|leader|president|MPs?|MLAs?|spokesperson|general secretary))?(?:\\s+[A-Z][\\w.]+){0,3}|(?:Rahul|Priyanka|Sonia)(?:\\s+Gandhi)?(?:\\s+Vadra)?|(?:Mallikarjun\\s+)?Kharge|Jairam Ramesh|Pawan Khera|(?:Shashi )?Tharoor|KC Venugopal|(?:Akhilesh|Tejashwi)(?:\\s+Yadav)?|(?:Mamata|Abhishek)\\s+Banerjee|Mamata|(?:Arvind\\s+)?Kejriwal|Atishi|(?:Asaduddin\\s+)?Owaisi|Mayawati|(?:Uddhav|Aaditya|Raj)\\s+Thackeray|(?:Sharad\\s+)?Pawar|Supriya Sule|(?:MK\\s+|M\\s?K\\s+)?Stalin|Udhayanidhi|(?:KT Rama Rao|KTR|KCR)|Revanth Reddy|Siddaramaiah|DK Shivakumar|(?:Suvendu\\s+)?Adhikari|(?:Sanjay\\s+)?Raut|(?:Sukhbir\\s+)?Badal|Bhagwant Mann)`;
+const PARTY_ATTACKS = new RegExp(`^${PARTY}\\b[^;:]{0,40}?\\b(?:slams?|attacks?|targets?|hits\\s+out|hits\\s+back|lashes\\s+out|mocks?|blames?|accuses?|tears\\s+into|rips\\s+into|corners?|takes?\\s+(?:a\\s+)?(?:\\w+\\s+)?(?:dig|jibe|swipe|potshot|aim)|calls\\s+out|dares?|taunts?|trains\\s+guns)\\b[^;:]{0,45}?\\b(?:BJP|Congress|Centre|Union (?:government|govt)|(?:Modi|state|central|NDA|TMC|AAP|DMK|Yogi)\\s+(?:government|govt)|govt|government|PM|Modi|Amit Shah|Shah|RSS|TMC|AAP|SP|RJD|DMK|NDA|INDIA bloc|Opposition|CM|Chief Minister|Rahul|Gandhi|Kejriwal|Mamata|Yogi|EC|Election Commission|rivals?|JDU|Nitish)\\b`);
+const QUOTED_FIRST = /^\s*[‘'"“](?:[^’'"”]|[’'](?=[A-Za-z])){2,90}[’'"”]\s*[:,]?\s*/;
+const COURT_OR_COMPLAINT = /\b(?:Supreme Court|High Court|SC|HC|FIR|complaint|petition)\b/;
+export function isPartyAttack(title) {
+  const t = String(title || '').trim();
+  return [t, t.replace(OPENING, ''), t.replace(QUOTED_FIRST, '')].some(o => PARTY_ATTACKS.test(o)) && !SOMETHING_HAPPENED.test(t.replace(/\battack(?:s|ed)?\b/gi, '')) && !COURT_OR_COMPLAINT.test(t);
+}
+
 // Another country's government is not this rule's: lib/sections.mjs knows
 // what names abroad and what names home, and is handed in so that this file
 // imports nothing. A headline that names both is India's.
@@ -186,6 +201,7 @@ const CAME_OF_IT = /\b(?:sign(?:s|ed)?|ink(?:s|ed)?|seal(?:s|ed)?|clinch(?:es|ed
 const REMEMBRANCE = new RegExp(`^${WHO}\\b[^;:]{0,90}?\\b(?:pays?|paid|offers?|offered|lays?|laid)\\s+(?:a\\s+)?(?:floral\\s+)?(?:tributes?|homage|wreaths?|respects)\\b`, 'i');
 export function isPublicity(title, { abroad = () => false, home = () => false } = {}) {
   const t = String(title || '').trim();
+  if (isPartyAttack(t)) return true;
   if (t && !(abroad(t) && !home(t)) && [t, t.replace(OPENING, '')].some(o => REMEMBRANCE.test(o)) && !QUESTIONED.test(t)) return true;
   if (t && abroad(t) && [t, t.replace(OPENING, '')].some(o => UNION_ABROAD.test(o)))
     return !CAME_OF_IT.test(t) && !AFFECTS_PEOPLE.test(t) && !QUESTIONED.test(t) && !SOMETHING_HAPPENED.test(t);

@@ -3883,6 +3883,11 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      the shots cut off and the sheet of whole photographs showed: a mark is not cropped away, so that agency's pages are passed over
      by name (`MARKED`) and a clean gallery was named instead.
 
+187. **One party's attack on another is talk, whichever side makes it** (`lib/publicity.mjs`, `isPartyAttack`). The rule knew the
+     attacks of those who govern the Union and nobody else's, and "Rahul Gandhi targets BJP…" was a breaking story on 25 December.
+     The owner's rule is for both sides. A death, an arrest, a clash, a court asked or a complaint made is that thing's news still.
+     Measured on every story offered and posted up to that day: it takes that one headline and no other.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

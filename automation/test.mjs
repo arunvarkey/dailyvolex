@@ -3771,6 +3771,10 @@ ok('a generated thumbnail falls back to its original',
 ok('a card cut from a WordPress photograph is asked for whole, and a plain width there is raised as before',
   biggerVariants('https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b1.jpg?w=1200&resize=770%2C513&quality=80')[0] === 'https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b1.jpg'
     && biggerVariants('https://a.com/wp-content/uploads/2026/12/a.jpg?w=640')[0] === 'https://a.com/wp-content/uploads/2026/12/a.jpg?w=1200' && biggerVariants('https://a.com/photo.jpg?resize=770,433').length === 0);
+{ const PB = await import('./lib/publicity.mjs');
+  ok('one party\'s attack on another is talk, whichever side makes it, and what happened to people is not',
+    ['‘Modi ji, why are you silent?’ Rahul Gandhi targets BJP as former Uttar Pradesh MLA seeks ‘reservation-free’ India', 'BJP slams Congress over remark on Sanatan', 'Akhilesh Yadav takes a dig at BJP over potholes'].every(h => PB.isPublicity(h))
+      && !['‘Human life cheap under BJP’: Rahul Gandhi, Kharge, Opposition leaders attack Odisha govt over 42 hooch deaths', 'Rahul Gandhi moves Supreme Court, accuses EC of bias', 'Two TMC workers killed as BJP, TMC clash in Bengal', 'Rahul Gandhi detained during march on Parliament', 'Congress MPs protest against Lakshadweep cargo restrictions'].some(h => PB.isPublicity(h))); }
 ok('a size segment in the path is raised',
   biggerVariants('https://cdn.ex.com/thumb/320/story.jpg')[0] === 'https://cdn.ex.com/thumb/1200/story.jpg');
 ok('a plain url is left alone',
