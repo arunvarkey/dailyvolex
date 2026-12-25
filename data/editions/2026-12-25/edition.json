@@ -4255,7 +4255,25 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-25T06:00:58.431Z",
+            "made": "india-25-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2a7e61a73f-1797946977.jpg?resize=1920%2C1440",
+              "page": "https://www.aljazeera.com/news/2026/12/22/indias-deadly-coal-mine-disaster-families-clash-with-police-over-delays"
+            },
+            {
+              "url": "https://bsmedia.business-standard.com/_media/bs/img/article/2026-12/25/thumb/fitandfill/1200X628/1798137659-9059.jpg",
+              "page": "https://www.business-standard.com/amp/india-news/all-10-accused-arrested-in-wb-mine-blast-hc-tells-govt-to-retain-records-126122500009_1.html"
+            },
+            {
+              "url": "https://thecsrjournal.in/wp-content/uploads/2026/12/154368346.webp",
+              "page": "https://thecsrjournal.in/calcutta-hc-orders-preservation-evidence-chinakuri-mine-disaster-case"
+            }
+          ]
         }
       ],
       "posts": [
@@ -5368,6 +5386,201 @@
             ],
             "ear": {
               "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
+        },
+        {
+          "kind": "video",
+          "id": "india-25-moving",
+          "of": "india-25",
+          "story": "Families of 42 dead miners in Bengal were promised ₹99 lakh each, with no date",
+          "files": [
+            "data/editions/2026-12-25/india/25/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25/india/25/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25/india/25/moving-cover.jpg",
+          "small": "data/editions/2026-12-25/india/25/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25/caption-india-25-moving.txt",
+          "alts": "",
+          "coverKey": "1|₹99 lakh, and no date",
+          "drawn": "2026-12-25T06:00:58.431Z",
+          "seconds": 41,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T06:00:58.431Z",
+            "script": "The High Court now wants it in writing: who pays which part, and when.",
+            "headline": "Families of 42 dead miners in Bengal were promised ₹99 lakh each, with no date",
+            "figures": [
+              "42",
+              "₹99"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[null,null,null]",
+            "send": "someone who works in a mine",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.16,
+              "wpm": 182,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.32,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 8.84,
+              "quiet": false
+            },
+            "hook": "These families were given a promise, and no date.",
+            "heard": 0.9568627450980393,
+            "look": "paper",
+            "mood": "justice",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.6,
+                1
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                8.4,
+                0
+              ],
+              [
+                10.2,
+                3
+              ],
+              [
+                12.6,
+                3
+              ],
+              [
+                15.7,
+                1
+              ],
+              [
+                17.8,
+                2
+              ],
+              [
+                20.3,
+                0
+              ],
+              [
+                23.3,
+                4
+              ],
+              [
+                26.4,
+                1
+              ],
+              [
+                28.4,
+                1
+              ],
+              [
+                30.5,
+                5
+              ],
+              [
+                32.6,
+                5
+              ],
+              [
+                34.4,
+                2
+              ],
+              [
+                36.4,
+                2
+              ]
+            ],
+            "narration": "These families were given a promise, and no date. They lost 42 miners in the Chinakuri coal mine, in Bengal, after the blast of December 13. Each family was to get ₹99 lakh, and a permanent job for one of them. But who pays what, and by when, was never made clear, so the High Court has told the central government, the state and Coal India to put it in writing. It has also ordered every record of the mine kept safe, from the gas readings on. Six of the dead are still there under water, and about 20 miners have not been found. Until there is a date, ₹99 lakh is only a promise.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "family",
+                "kind": "list",
+                "title": "Promised to each family",
+                "items": [
+                  {
+                    "label": "₹99 lakh",
+                    "icon": "indian-rupee"
+                  },
+                  {
+                    "label": "A permanent job for one",
+                    "icon": "briefcase"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 3,
+                "word": "writing",
+                "kind": "number",
+                "big": "By when?",
+                "small": "the court wants it in writing",
+                "icon": "gavel"
+              },
+              {
+                "say": 5,
+                "word": "water",
+                "kind": "list",
+                "title": "Still in the mine",
+                "items": [
+                  {
+                    "label": "Six of the dead, under water",
+                    "icon": "droplets"
+                  },
+                  {
+                    "label": "About 20 not found",
+                    "icon": "search"
+                  }
+                ],
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2a7e61a73f-1797946977.jpg?resize=1920%2C1440",
+                "pageUrl": "https://www.aljazeera.com/news/2026/12/22/indias-deadly-coal-mine-disaster-families-clash-with-police-over-delays",
+                "look": "c4ce9b0e0e898d8d",
+                "middle": "969f1d5b1f8c0c25"
+              },
+              {
+                "url": "https://bsmedia.business-standard.com/_media/bs/img/article/2026-12/25/thumb/fitandfill/1200X628/1798137659-9059.jpg",
+                "pageUrl": "https://www.business-standard.com/amp/india-news/all-10-accused-arrested-in-wb-mine-blast-hc-tells-govt-to-retain-records-126122500009_1.html",
+                "look": "2736b193939393b3",
+                "middle": "c3d27a78252961b9"
+              },
+              {
+                "url": "https://thecsrjournal.in/wp-content/uploads/2026/12/154368346.webp",
+                "pageUrl": "https://thecsrjournal.in/calcutta-hc-orders-preservation-evidence-chinakuri-mine-disaster-case",
+                "look": "04141032b7eece50",
+                "middle": "13133233a3cb0fb0"
+              }
+            ],
+            "ear": {
+              "heard": 0.991,
               "bad": []
             },
             "tries": 1
@@ -10168,7 +10381,23 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-25T06:00:51.069Z",
+            "made": "entertainment-3-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Genelia_at_HDIL_India_Couture_Week.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+              "page": "https://en.wikipedia.org/wiki/Genelia_D%27Souza",
+              "file": true
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Genelia_Dsouza_at_Ebay_Dream_House_%282010%29.jpg/500px-Genelia_Dsouza_at_Ebay_Dream_House_%282010%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Genelia_D%27Souza",
+              "file": true
+            }
+          ]
         }
       ],
       "posts": [
@@ -10190,6 +10419,178 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "entertainment-3-moving",
+          "of": "entertainment-3",
+          "story": "Imran Khan and Genelia are back on screen together, 18 years after Jaane Tu",
+          "files": [
+            "data/editions/2026-12-25/entertainment/3/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25/entertainment/3/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25/entertainment/3/moving-cover.jpg",
+          "small": "data/editions/2026-12-25/entertainment/3/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25/caption-entertainment-3-moving.txt",
+          "alts": "",
+          "coverKey": "1|Jai and Aditi, once more",
+          "drawn": "2026-12-25T06:00:51.069Z",
+          "seconds": 37,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T06:00:51.069Z",
+            "script": "It is one short scene in the film that brings him back after 11 years, and her name in it is Aditi.",
+            "headline": "Imran Khan and Genelia are back on screen together, 18 years after Jaane Tu",
+            "figures": [
+              "18"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[null,null,null]",
+            "send": "someone who loved Jaane Tu",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.71,
+              "wpm": 207,
+              "sharp": 500,
+              "asks": 2,
+              "mine": 0.32,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 3.42,
+              "quiet": false
+            },
+            "hook": "Jai and Aditi have met again, 18 years later.",
+            "heard": 0.9185956790123457,
+            "look": "top",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.2,
+                2
+              ],
+              [
+                6.9,
+                3
+              ],
+              [
+                10.4,
+                1
+              ],
+              [
+                13.4,
+                0
+              ],
+              [
+                15.8,
+                1
+              ],
+              [
+                18.4,
+                0
+              ],
+              [
+                21.3,
+                1
+              ],
+              [
+                24.7,
+                4
+              ],
+              [
+                27.1,
+                4
+              ],
+              [
+                29,
+                5
+              ],
+              [
+                32.6,
+                0
+              ]
+            ],
+            "narration": "Jai and Aditi have met again, 18 years later. Imran Khan and Genelia, the pair from Jaane Tu Ya Jaane Na, share a scene in his new film, Adhure Hum Adhure Tum, on Netflix since Thursday. He is Raghav now, just divorced, and he runs into a mother from his daughter's school. She tells him her name, and it is Aditi, as it was in 2008, while the tune of Kabhi Kabhi Aditi plays behind them. It is a short scene near the end, and it closes with a plan for coffee. The film is his first in more than 11 years, so for those who grew up with the first one, two people come back at once.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "scene",
+                "kind": "list",
+                "title": "The same two, on screen",
+                "items": [
+                  {
+                    "label": "2008: Jai and Aditi",
+                    "icon": "video"
+                  },
+                  {
+                    "label": "2026: Raghav and Aditi",
+                    "icon": "tv"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "short",
+                "kind": "number",
+                "big": "One scene",
+                "small": "near the end of the film",
+                "icon": "clock"
+              },
+              {
+                "say": 5,
+                "word": "11",
+                "kind": "number",
+                "big": "11 years",
+                "small": "since his last film",
+                "icon": "calendar"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Genelia_at_HDIL_India_Couture_Week.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+                "pageUrl": "https://en.wikipedia.org/wiki/Genelia_D%27Souza",
+                "look": "c4cc8c6e6337879e",
+                "middle": "cc8c2c624b3615e7",
+                "file": true
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Genelia_Dsouza_at_Ebay_Dream_House_%282010%29.jpg/500px-Genelia_Dsouza_at_Ebay_Dream_House_%282010%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Genelia_D%27Souza",
+                "look": "24306973123eb4ec",
+                "middle": "30696973123e3cb4",
+                "file": true
+              },
+              {
+                "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Prime_Minister_Imran_Khan_Adresses_the_Forum_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+                "pageUrl": "https://en.wikipedia.org/wiki/Imran_Khan",
+                "look": "33494f0fccccd8ce",
+                "middle": "694d0f0dccccc8c8",
+                "file": true,
+                "name": "Imran Khan"
+              }
+            ],
+            "ear": {
+              "heard": 0.983,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
