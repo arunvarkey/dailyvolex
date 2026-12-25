@@ -2526,7 +2526,22 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "pagesAt": "2026-12-25T08:10:44.170Z"
+          "pagesAt": "2026-12-25T08:10:44.170Z",
+          "moving": {
+            "at": "2026-12-25T08:30:54.681Z",
+            "made": "india-11-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://assets.thehansindia.com/h-upload/2026/12/24/1739056-tiger.jpg",
+              "page": "https://www.thehansindia.com/telangana/tiger-rescued-safely-from-snare-in-amrabad-tiger-reserve-1155180"
+            },
+            {
+              "url": "https://media.andhrajyothy.com/media/2026/20261216/Untitled_1_copy_b288be4936_v_jpg.webp",
+              "page": "https://www.andhrajyothy.com/2026/telangana/mahbubnagar/telangana-tiger-rescue-nallamala-leopard-attack-medak-village-1588327.html",
+              "file": true
+            }
+          ]
         },
         {
           "headline": "Mother of the Bengal driver shot dead by police rejects their account",
@@ -4208,6 +4223,176 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-11-moving",
+          "of": "india-11",
+          "story": "A young tiger freed in Telangana goes back into the forest by itself",
+          "files": [
+            "data/editions/2026-12-25-midday/india/11/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25-midday/india/11/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25-midday/india/11/moving-cover.jpg",
+          "small": "data/editions/2026-12-25-midday/india/11/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25-midday/caption-india-11-moving.txt",
+          "alts": "",
+          "coverKey": "1|Freed, and back in the forest",
+          "drawn": "2026-12-25T08:30:54.681Z",
+          "seconds": 30,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T08:30:54.681Z",
+            "script": "It was farmers who found it, and it was farmers who rang the forest office.",
+            "headline": "A young tiger freed in Telangana goes back into the forest by itself",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[null,null,null]",
+            "pagesAt": "2026-12-25T08:10:44.170Z",
+            "send": "someone who loves tigers",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.45,
+              "wpm": 199,
+              "sharp": 1280,
+              "asks": 2,
+              "mine": 0.4,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 11.34,
+              "quiet": false
+            },
+            "hook": "What do you do when a tiger is in a snare?",
+            "heard": 0.9901960784313726,
+            "look": "paper",
+            "mood": "hope",
+            "music": "news bed, light",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                2.9,
+                1
+              ],
+              [
+                4.8,
+                1
+              ],
+              [
+                6.7,
+                2
+              ],
+              [
+                8.6,
+                3
+              ],
+              [
+                11.5,
+                0
+              ],
+              [
+                14.5,
+                4
+              ],
+              [
+                17.4,
+                1
+              ],
+              [
+                20.2,
+                5
+              ],
+              [
+                23.7,
+                0
+              ],
+              [
+                25.6,
+                0
+              ]
+            ],
+            "narration": "What do you do when a tiger is in a snare? Farmers near Amrabad, in Telangana, saw one on Tuesday, and they told the forest office. Experts came from Hyderabad, put the tiger to sleep, and took the snare off. It is a young one, about two years old, and it was not hurt. So they let it go, and by the next morning its pugmarks led back into the forest. A snare does not choose what it catches, and this tiger is walking because somebody told in time.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "told",
+                "kind": "number",
+                "big": "Farmers saw it",
+                "small": "and told the forest office",
+                "icon": "smartphone"
+              },
+              {
+                "say": 2,
+                "word": "Experts",
+                "kind": "list",
+                "title": "How it was freed",
+                "items": [
+                  {
+                    "label": "Experts from Hyderabad",
+                    "icon": "stethoscope"
+                  },
+                  {
+                    "label": "Put to sleep",
+                    "icon": "syringe"
+                  },
+                  {
+                    "label": "The snare taken off",
+                    "icon": "paw-print"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "two",
+                "kind": "number",
+                "big": "2 years old",
+                "small": "and not hurt",
+                "icon": "heart-pulse"
+              },
+              {
+                "say": 4,
+                "word": "forest",
+                "kind": "number",
+                "big": "Back home",
+                "small": "its pugmarks led to the forest",
+                "icon": "tree-pine"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://assets.thehansindia.com/h-upload/2026/12/24/1739056-tiger.jpg",
+                "pageUrl": "https://www.thehansindia.com/telangana/tiger-rescued-safely-from-snare-in-amrabad-tiger-reserve-1155180",
+                "look": "434929343fb71b0a",
+                "middle": "90ad6c7b7d6a1955"
+              },
+              {
+                "url": "https://media.andhrajyothy.com/media/2026/20261216/Untitled_1_copy_b288be4936_v_jpg.webp",
+                "pageUrl": "https://www.andhrajyothy.com/2026/telangana/mahbubnagar/telangana-tiger-rescue-nallamala-leopard-attack-medak-village-1588327.html",
+                "look": "2c4c0f8d989ada68",
+                "middle": "ae96162e1a7e1acb",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -9601,6 +9786,6 @@
     "Feeds that failed: dawn: HTTP 429; pti: HTTP 429; gnews-newsminute: HTTP 429"
   ],
   "toppedAt": "2026-12-25T08:24:22.890Z",
-  "revisedAt": "2026-12-25T08:24:11.419Z",
+  "revisedAt": "2026-12-25T08:30:54.681Z",
   "checkedAt": "2026-12-25T08:24:22.890Z"
 }
