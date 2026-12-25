@@ -1824,3 +1824,10 @@ ok('nothing that runs on the builder crops with ImageMagick\'s convert, which th
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
+{ /* 2026-12-25: the files took an hour and three minutes to be fetched, and every Reel behind it waited. */
+  ok('fetching the files for a Reel is given up on after six minutes and tried once more, from main both times', ['plan', 'motion'].every(j => {
+    const st = docs['motion.yml']?.jobs?.[j]?.steps || [], [a, b] = st;
+    return /checkout/.test(a?.uses || '') && a.id === 'files' && a['timeout-minutes'] === 6 && a['continue-on-error'] === true && a.with?.ref === 'main'
+      && /checkout/.test(b?.uses || '') && b.if === "steps.files.outcome != 'success'" && b['timeout-minutes'] > 6 && !b['continue-on-error'] && b.with?.ref === 'main';
+  }));
+}

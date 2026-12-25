@@ -47,7 +47,17 @@ jobs:
     env:
       DV_VOICE: ${{ secrets.ELEVENLABS_API_KEY != '' && 'eleven-daniel' || 'presenter-whole-feel' }}
     steps:
+      # 139 seconds at the most in 49 runs, and once an hour and three minutes (25 December): given up on at six, and tried again.
       - uses: actions/checkout@v4
+        id: files
+        continue-on-error: true
+        timeout-minutes: 6
+        with:
+          ref: main
+      - name: Fetch the files again, where the first try hung
+        if: steps.files.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 12
         with:
           ref: main
       - uses: actions/setup-node@v4
@@ -99,7 +109,17 @@ jobs:
       DV_PLAN: ${{ needs.plan.outputs.plan }}
       DV_SHARE: ${{ matrix.builder }}/${{ strategy.job-total }}
     steps:
+      # 139 seconds at the most in 49 runs, and once an hour and three minutes (25 December): given up on at six, and tried again.
       - uses: actions/checkout@v4
+        id: files
+        continue-on-error: true
+        timeout-minutes: 6
+        with:
+          ref: main
+      - name: Fetch the files again, where the first try hung
+        if: steps.files.outcome != 'success'
+        uses: actions/checkout@v4
+        timeout-minutes: 12
         with:
           ref: main
       - uses: actions/setup-node@v4

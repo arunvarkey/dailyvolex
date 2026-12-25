@@ -3860,6 +3860,11 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      "Web-Thumbnail" had a machine's portrait of another woman in the teacher's place: an address that calls itself a
      thumbnail somebody made is passed over (`MARKED`).
 
+184. **A fetch that hangs is given up on** (`motion.yml`). On 25 December GitHub took an hour and three minutes to hand a run its
+     files, 139 seconds being the most in the 49 before it, and the two Reels behind it waited all that while. It has six minutes
+     now, and then one more try. Only the workflow that makes Reels: those that post are left as they are, and have an hour's
+     warning of their own.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
