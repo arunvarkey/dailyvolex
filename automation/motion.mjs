@@ -47,9 +47,10 @@ import { tmpdir } from 'node:os';
 import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
-import { candidates, stale, bareOf, openingOf, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
+import { candidates, stale, bareOf, openingOf, namesThem, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
   distinctPictures, samePhoto, passedOver, hadPictures, underTheBlamed, numbersOn, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, ruledOf, isRuled, RULED, RULED_H, borderOf, BORDER_W, BORDER_H, splitOf, isSplit } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
+import { whoLeads } from './lib/tags.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
 import { MOST_FILE, titlesFor, wikiQuery, filePictures, galleryQuery, galleryPick } from './lib/filepics.mjs';
 import { BOT_AGENT } from './lib/agent.mjs';
@@ -834,9 +835,9 @@ export function stirOf(film, from = 0.05, seconds = 1) {
 /* The owner's own film; a photograph of the news; or, where every one is older than it, the first off a page named for the
    story, marked FILE — a cover of words alone was all the sewer workers' families had (2026-12-24). Pure. */
 // (And the one it was said to open on, before any of those: scenes.mjs --open. The night sky's Reel opened on an hour of satellites over Chile and had a stack of them in a hold on its cover, 2026-12-24.)
-export const coverPick = (pics, open = null) => pics.find(p => p.own) || (open && pics.find(p => !p.clip && String(p.url || '').includes(open))) || pics.find(p => !p.file && !p.clip) || pics.find(p => p.file && !p.name && !p.clip) || null;
+export const coverPick = (pics, open = null, who = null) => pics.find(p => p.own) || (open && pics.find(p => !p.clip && String(p.url || '').includes(open))) || (who && pics.find(p => !p.file && !p.clip && namesThem(p.url, who))) || pics.find(p => !p.file && !p.clip) || pics.find(p => p.file && !p.name && !p.clip) || null;
 async function coverFor(chrome, port, { story, five = false, desk, pics }) {
-  const title = coverTitle(story, five), pic = coverPick(pics, story?.openWith);
+  const title = coverTitle(story, five), pic = coverPick(pics, story?.openWith, whoLeads(story?.display || story?.headline));
   try {
     const bytes = await drawCover(chrome, port, coverOf({ five, title, desk, photo: pic ? `/${pic.path.slice(ROOT.length + 1)}` : null, file: !!pic && (!!pic.file || oldPicture(story, pic.url)) }));
     return { bytes, key: coverKey(title) };
@@ -957,7 +958,7 @@ async function makeAll(jobs, outDir) {
         const said = r.kept ? { open: r.kept.open, close: r.kept.close, parts: r.kept.parts }
           : { open: r.open ? secs[r.open] || 0 : 0, close: secs[close] || 0, parts: r.told.map((text, i) => ({ seconds: secs[r.parts[i]] || 0,
             ...(heard?.[r.parts[i]] ? { times: alignWords(pieces(text).flat(), heard[r.parts[i]], secs[r.parts[i]]).times } : {}) })) };
-        const people = titlesFor(r.told, { desk: r.section?.id }), opening = openingOf(r.pics.map(p => ({ own: p.own, file: p.file, url: p.url, light: lightOf(p.path) })), r.story.openWith);
+        const people = titlesFor(r.told, { desk: r.section?.id }), opening = openingOf(r.pics.map(p => ({ own: p.own, file: p.file, url: p.url, light: lightOf(p.path) })), r.story.openWith, whoLeads(r.story.display || r.story.headline));
         const tl = voicedTimeline(r.view, { open: said.open, close: said.close,
           ...(TOLD ? { rests: arcOf(r.told).map(a => a.rest) } : {}),
           pictures: [...r.pics.map((p, i) => { const face = i && !p.who && !p.file && !p.own ? faceIn(p.url, people) : null, cue = (r.story.pictureAt || []).find(x => String(p.url).includes(x.match));
@@ -1418,6 +1419,9 @@ async function review() {
     (m.pictures || []).forEach((x, i) => say(`   picture ${i}${x.who ? ` [${x.who}]` : x.file ? ' [FILE]' : ''}${when(i)}: ${x.url}  (${x.pageUrl || '-'})`));
     if (p.motion) for (const b of underTheBlamed(await readJson(join(ROOT, dirname(p.files[0]), VOICE_FILE), null), m.shown || [], (m.pictures || []).length)) say(`   🟠 as it says “${b.words}”: picture ${b.pictures.join(', ')}. Nobody in ${b.pictures.length > 1 ? 'them' : 'it'} may be taken for them (scenes.mjs --set a drawing there, or --at another)`);
     say(`   frames: ${sheet}`);
+    // About one person: is the first face theirs? (Shreyas Iyer's opened on Rohit Sharma's, over "Demoted", 2026-12-25.)
+    const lead = p.motion ? whoLeads(p.motion.headline) : null, first1 = lead ? p.motion.pictures?.[p.motion.shown?.[0]?.[1] ?? 0] : null;
+    if (first1 && !namesThem(first1.url, lead)) say(`   🟠 it is about ${lead.name}, and the picture it opens on does not say it is them: look who it is (scenes.mjs --open)`);
     const whole1 = join(ROOT, dirname(p.files[0]), WHOLE_FILE); if (p.motion && existsSync(whole1)) say(`   🟡 its pictures, each whole — look along the edges for a mark: ${whole1}`);
   }
   // What was heard is kept with those still ours to change: one badly said is made again after the push.

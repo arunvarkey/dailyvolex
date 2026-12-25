@@ -255,3 +255,9 @@ export function tagLine(stories) {
   const seen = new Set();
   return tags.filter(t => !seen.has(t.toLowerCase()) && seen.add(t.toLowerCase())).slice(0, MOST_TAGS).join(' ');
 }
+
+/* Who a headline is about, when it begins with their name — two words at least — and the other names in it. Pure. */
+export function whoLeads(headline) {
+  const names = namesIn(headline), name = names[0];
+  return name && name.split(' ').length > 1 && flat(headline).startsWith(name) ? { name, others: names.slice(1) } : null;
+}

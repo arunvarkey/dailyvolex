@@ -297,11 +297,22 @@ export const HOOK_AT = 0.35, HOOK_REST = 0.2, HOOK_PAUSE = 0.55, HOOK_LIFT = 0.3
    it by itself, and the cuts were laid as though it were the first: Rajasthan's and El Niño's opened on a picture and
    went straight to it again (2026-12-24). `light` is a picture's brightness, 0 to 255. Pure. */
 export const LIGHT_ENOUGH = 62;
-export function openingOf(pics, asked = null) {
+/* A story whose headline begins with somebody's name opens on them, where a picture's own address says it is them and nobody
+   else: Shreyas Iyer's opened on Rohit Sharma's face, over "Demoted … and captain" (2026-12-25). `who`: { name, others }. */
+const slugOf = s => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export function namesThem(url, who) {
+  if (!who?.name || who.name.trim().split(/\s+/).length < 2) return false;
+  let at = String(url || ''); for (let i = 0; i < 2; i++) { try { at = decodeURIComponent(at); } catch {} }
+  const slug = `-${slugOf(at)}-`;
+  return slug.includes(`-${slugOf(who.name)}-`) && !/-(?:squads?|teams?|announce\w*|vs|versus|and|with|collage)-/.test(slug) && !(who.others || []).some(o => slugOf(o).length > 3 && slug.includes(`-${slugOf(o)}-`));
+}
+export function openingOf(pics, asked = null, who = null) {
   const list = pics || [], light = list.map(p => (p?.file ? -1 : p?.light ?? 0));
   if (list[0]?.own) return 0;
   const by = asked ? list.findIndex(p => String(p?.url || '').includes(asked)) : -1;
   if (by >= 0) return by;
+  const them = who ? list.findIndex((p, i) => light[i] >= LIGHT_ENOUGH && namesThem(p?.url, who)) : -1;
+  if (them >= 0) return them;
   const ok = light.findIndex(x => x >= LIGHT_ENOUGH);
   return ok >= 0 ? ok : Math.max(0, light.indexOf(Math.max(...light, -1)));
 }

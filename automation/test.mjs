@@ -12074,6 +12074,15 @@ ok('and the word above the headline follows the desk',
   ok('the word that matters jumps as it is said, and is still before it and after', jump(-1) === 1 && jump(0) === 1 && jump(1.2) === 1 && jump(0.4) > 1.1 && jump(0.4) < 1.2 && Math.abs(jump(0.86) - 1) < 0.02 && (page.match(/jump\(\(t - /g) || []).length === 2 && M18.FORM >= 18);
 }
 
+/* Rohit Sharma's face over "Demoted … and captain", which was said of Shreyas Iyer (2026-12-25). */
+{
+  const { openingOf, namesThem } = await import('./lib/motion.mjs'), { whoLeads } = await import('./lib/tags.mjs'), { coverPick } = await import('./motion.mjs');
+  const who = whoLeads('Shreyas Iyer to lead India against Zimbabwe, with Kohli and Rohit under him'), p = url => ({ url, light: 100 });
+  const all = [p('https://crickettimes.com/India-announce-squad-for-Zimbabwe-ODIs-with-Shreyas-Iyer-as-captain.webp'), p('https://a.com/virat-kohli-rohit-sharma-jpg.jpeg'), p('https://newsx.com/indian-skipper-shreyas-iyer-image-ani.jpg')];
+  ok('a story about one person opens, and its cover is, a picture whose own address says it is them and nobody else', who?.name === 'Shreyas Iyer' && openingOf(all, null, who) === 2 && openingOf(all) === 0 && openingOf(all, 'kohli', who) === 1 && coverPick(all, null, who) === all[2] && coverPick(all) === all[0]
+    && whoLeads('Fog holds up 67 trains into Delhi') === null && !namesThem('https://a.com/iyer.jpg', who) && !namesThem('https://a.com/shreyas-iyer-and-rohit-sharma.jpg', who) && namesThem('https://x.com/r?url=https%3A%2F%2Fm.com%2FShreyas-Iyer.jpg', who) && /it is about \$\{lead\.name\}, and the picture it opens on/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
+}
+
 /* A tyre standing by itself in the snow, and a headline card, among Gulmarg's photographs (2026-12-25). */
 {
   const { madeUp } = await import('./motion.mjs');
