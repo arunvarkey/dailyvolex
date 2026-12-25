@@ -3238,19 +3238,18 @@
             },
             {
               "say": 3,
-              "word": "250,000",
-              "kind": "number",
-              "big": "250,000",
-              "small": "homes and more without power",
-              "icon": "zap-off"
-            },
-            {
-              "say": 4,
-              "word": "flights",
-              "kind": "number",
-              "big": "Hundreds",
-              "small": "of flights called off",
-              "icon": "plane"
+              "word": "same",
+              "kind": "list",
+              "title": "The same storm",
+              "items": [
+                {
+                  "label": "Lives lost in Texas and Minnesota"
+                },
+                {
+                  "label": "Over 250,000 homes without power"
+                }
+              ],
+              "stay": true
             },
             {
               "say": 5,
