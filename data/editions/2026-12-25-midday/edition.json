@@ -2246,23 +2246,16 @@
               "kind": "number",
               "big": "−9°C",
               "small": "in Gulmarg, and the gondola shut",
-              "icon": "snowflake"
+              "icon": "snowflake",
+              "stay": true
             },
             {
               "say": 3,
-              "word": "trains",
-              "kind": "list",
-              "title": "How else to travel",
-              "items": [
-                {
-                  "label": "Some trains hit too",
-                  "icon": "train-front"
-                },
-                {
-                  "label": "Highway to Jammu open",
-                  "icon": "route"
-                }
-              ],
+              "word": "though",
+              "kind": "number",
+              "big": "Open",
+              "small": "the highway down to Jammu",
+              "icon": "route",
               "stay": true
             },
             {
@@ -2284,11 +2277,12 @@
             },
             {
               "say": 5,
-              "word": "more",
+              "word": "because",
               "kind": "number",
               "big": "December 28",
               "small": "snow expected until early that day",
-              "icon": "cloud-rain"
+              "icon": "cloud-rain",
+              "stay": true
             }
           ],
           "byHand": true,
@@ -2315,7 +2309,34 @@
               "url": "https://officenewz.com/wp-content/uploads/2026/12/Snowfall-.jpg",
               "page": "https://officenewz.com/2026/12/25/snowfall-blankets-kashmir-as-chillai-kalan-tightens-grip-gulmarg-freezes-at-9-0c-srinagar-flights-cancelled-gondola-closed/"
             }
-          ]
+          ],
+          "pictureAt": [
+            {
+              "match": "tribuneindia.com/sortd-service",
+              "say": 1,
+              "word": "snowing"
+            },
+            {
+              "match": "1074262-indigo",
+              "say": 1,
+              "word": "airlines"
+            },
+            {
+              "match": "widespread-snowfall-in-kashmir",
+              "say": 2,
+              "word": "first"
+            },
+            {
+              "match": "Snowfall-.jpg",
+              "say": 3,
+              "word": "Some"
+            }
+          ],
+          "pictureOld": [
+            "1074262-indigo",
+            "Snowfall-.jpg"
+          ],
+          "openWith": "1074262-indigo"
         }
       ],
       "posts": [
