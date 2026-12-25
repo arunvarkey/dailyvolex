@@ -5580,14 +5580,9 @@
           ],
           "pictureAt": [
             {
-              "match": "844bfddeeab86fcdaf8c4452a776aadde3f3941af4b28ce468afd96f20db97fa",
+              "match": "0a7a3dd19983cb4216735bb438e5cbf9848815aa0458b95521ed8e63b1a52745",
               "say": 2,
               "word": "rescuers"
-            },
-            {
-              "match": "0a7a3dd19983cb4216735bb438e5cbf9848815aa0458b95521ed8e63b1a52745",
-              "say": 1,
-              "word": "owner"
             },
             {
               "match": "UYTHWGWG75AVTARXV6ZNYIIMSA",
@@ -5603,11 +5598,21 @@
           "pictureHold": [
             {
               "match": "UYTHWGWG75AVTARXV6ZNYIIMSA",
-              "at": 0.92,
+              "at": 0.8,
               "top": 0
+            },
+            {
+              "match": "844bfddeeab86fcdaf8c4452a776aadde3f3941af4b28ce468afd96f20db97fa",
+              "at": 0.5,
+              "top": 0.3
+            },
+            {
+              "match": "0a7a3dd19983cb4216735bb438e5cbf9848815aa0458b95521ed8e63b1a52745",
+              "at": 0.5,
+              "top": 0.4
             }
           ],
-          "openWith": "UYTHWGWG75AVTARXV6ZNYIIMSA",
+          "openWith": "844bfddeeab86fcdaf8c4452a776aadde3f3941af4b28ce468afd96f20db97fa",
           "moving": {
             "at": "2026-12-25T08:38:12.036Z",
             "made": "world-6-moving"
