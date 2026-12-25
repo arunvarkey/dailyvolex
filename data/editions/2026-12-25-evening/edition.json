@@ -11139,7 +11139,7 @@
           "stat": null,
           "backdrop": "editorial",
           "moving": {
-            "at": "2026-12-25T13:23:32.502Z",
+            "at": "2026-12-25T13:58:20.251Z",
             "made": "business-2-moving"
           },
           "revised": 1
@@ -11459,11 +11459,11 @@
           "caption": "data/editions/2026-12-25-evening/caption-business-2-moving.txt",
           "alts": "",
           "coverKey": "1|No text under Rs 500",
-          "drawn": "2026-12-25T13:23:32.502Z",
-          "seconds": 38,
+          "drawn": "2026-12-25T13:58:20.251Z",
+          "seconds": 35,
           "checked": null,
           "motion": {
-            "made": "2026-12-25T13:23:32.502Z",
+            "made": "2026-12-25T13:58:20.251Z",
             "script": "The text that tells you a small UPI payment has gone is about to stop at HDFC, ICICI and Axis.",
             "headline": "Three big banks will stop texts for payments up to Rs 500 from January",
             "figures": [
@@ -11484,8 +11484,8 @@
               "A bank or a board known by its letters is said letter by letter"
             ],
             "measured": {
-              "shot": 3.81,
-              "wpm": 196,
+              "shot": 3.47,
+              "wpm": 191,
               "sharp": 1440,
               "asks": 2,
               "mine": 1,
@@ -11494,11 +11494,11 @@
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 6.36,
+              "stir": 6.44,
               "quiet": false
             },
             "hook": "The message that says your money has gone may stop.",
-            "heard": 0.9791666666666666,
+            "heard": 0.9277777777777777,
             "look": "frame",
             "mood": "economy",
             "music": "news bed, standard",
@@ -11508,55 +11508,67 @@
                 0
               ],
               [
-                3.1,
+                3,
                 1
               ],
               [
-                6.9,
-                1
-              ],
-              [
-                10.3,
+                6.1,
                 2
               ],
               [
-                13.3,
+                8,
                 2
               ],
               [
-                15.9,
-                2
-              ],
-              [
-                19.1,
+                9.9,
                 3
               ],
               [
-                22.6,
+                13.4,
                 3
               ],
               [
-                25.6,
+                16,
+                3
+              ],
+              [
+                18.8,
                 4
               ],
               [
-                27.9,
+                21.3,
                 4
               ],
               [
-                30.4,
+                23.4,
                 5
               ],
               [
-                32.7,
+                25.8,
                 5
+              ],
+              [
+                27.7,
+                6
+              ],
+              [
+                29.5,
+                7
               ]
             ],
-            "narration": "The message that says your money has gone may stop. Every time you pay by UPI your bank texts you, but three big banks are about to stop for anything up to 500 rupees. HDFC Bank stops it on January 1, ICICI on January 7 and Axis on January 15. A new Reserve Bank rule says they have to text you for any payment above 500 rupees, but for less than that they can choose. If a small payment goes out that you did not make, there may be no text to tell you. So switch on email alerts, which are staying, and open your bank app every few days to look.",
+            "narration": "The message that says your money has gone may stop. Every time you pay by UPI your bank texts you, but three big banks are about to stop for anything up to 500 rupees. HDFC Bank stops on January 1, ICICI on January 7 and Axis on January 15. A new Reserve Bank rule makes them do it above 500 rupees, but for less than that they can choose. If a small payment goes out that you did not make, you may hear nothing. So switch on email alerts, which are staying, and look in your bank app every few days.",
             "scenes": [
               {
                 "say": 1,
-                "word": "text",
+                "word": "UPI",
+                "kind": "number",
+                "big": "A text, each time",
+                "small": "when you pay by UPI",
+                "icon": "message-square"
+              },
+              {
+                "say": 1,
+                "word": "three",
                 "kind": "number",
                 "big": "Up to ₹500",
                 "small": "the texts that are about to stop",
@@ -11613,18 +11625,18 @@
               {
                 "say": 5,
                 "word": "email",
-                "kind": "list",
-                "title": "Do this before January",
-                "items": [
-                  {
-                    "label": "Switch on email alerts",
-                    "icon": "message-square"
-                  },
-                  {
-                    "label": "Open your bank app and look",
-                    "icon": "search"
-                  }
-                ],
+                "kind": "number",
+                "big": "Email alerts",
+                "small": "they stay, for every amount",
+                "icon": "message-square"
+              },
+              {
+                "say": 5,
+                "word": "look",
+                "kind": "number",
+                "big": "Look in the app",
+                "small": "every few days",
+                "icon": "search",
                 "stay": true
               }
             ],
@@ -11645,10 +11657,10 @@
               }
             ],
             "ear": {
-              "heard": 0.991,
+              "heard": 0.99,
               "bad": []
             },
-            "tries": 2
+            "tries": 1
           }
         }
       ]
@@ -11661,6 +11673,6 @@
     "3 of 24 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-25T13:20:14.667Z",
-  "revisedAt": "2026-12-25T13:46:58.426Z",
+  "revisedAt": "2026-12-25T13:58:20.251Z",
   "checkedAt": "2026-12-25T13:20:14.667Z"
 }
