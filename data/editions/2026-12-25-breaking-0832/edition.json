@@ -1,0 +1,435 @@
+{
+  "id": "2026-12-25-breaking-0832",
+  "kind": "breaking",
+  "builtAt": "2026-12-25T08:32:04.754Z",
+  "pool": 1947,
+  "feedErrors": [
+    "theprint-india: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1947,
+    "published": 1,
+    "refused": 1757,
+    "consideredNotChosen": 189,
+    "byRule": {
+      "older than the window": {
+        "count": 1691,
+        "samples": [
+          {
+            "title": "Pope prays for 'peace of Christmas' as Ukraine and Russia truce holds",
+            "source": "BBC News"
+          },
+          {
+            "title": "'We're on constant combat alert': Uneasy Christmas near Ukraine front line as ceasefire begins",
+            "source": "BBC News"
+          },
+          {
+            "title": "Christmas Eve storms bring flight chaos and flood warnings to US",
+            "source": "BBC News"
+          },
+          {
+            "title": "At least 19 people killed in suicide bombing at Pakistan funeral",
+            "source": "BBC News"
+          },
+          {
+            "title": "Demand for cash jumps in Canada after cyber-attack warning",
+            "source": "BBC News"
+          },
+          {
+            "title": "Belgium's king uses Christmas message to call for end to political crisis",
+            "source": "BBC News"
+          },
+          {
+            "title": "Christmas Eve spacewalk disrupted by 'finicky' connector on International Space Station",
+            "source": "BBC News"
+          },
+          {
+            "title": "As Bangladesh's ousted leader says she'll return any minute, people fear violence",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 45,
+        "samples": [
+          {
+            "title": "In Argentina and beyond, IMF surcharges are undermining democracy",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Christmas is becoming a luxury for too many Africans",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "HMRC was owed £27bn in overdue tax this autumn amid economic squeeze",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Middle East respiratory syndrome (MERS)",
+            "source": "World Health Organization (WHO)"
+          },
+          {
+            "title": "From Citadel CEO’s donation to cyberattacks: 5 figures investors are watching this week",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "How the ‘taxi mafia’ in Goa is driving tourists away",
+            "source": "The Hindu"
+          },
+          {
+            "title": "National interest, protection of local industries cannot be subservient to foreign policy: Mehbooba",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Here are the big stories from Karnataka today",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "not news": {
+        "count": 9,
+        "samples": [
+          {
+            "title": "Eisenkot wishes Christians worldwide Merry Christmas",
+            "source": "JNS"
+          },
+          {
+            "title": "'Few customers suspected to be compromised': What we know on Bank of India cyberattack threat",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Who's batting 5? South Africa look to fix the puzzle vs England",
+            "source": "Cricbuzz"
+          },
+          {
+            "title": "IND-W vs SA-W T20I series: India looks to fine-tune combinations, carry winning momentum",
+            "source": "The Hindu"
+          },
+          {
+            "title": "BBC Sport's big cricket quiz of the year",
+            "source": "BBC Sport"
+          },
+          {
+            "title": "Cricket quiz: Test your 2026 cricket knowledge",
+            "source": "BBC"
+          },
+          {
+            "title": "South Africa vs England cricket: Dale Steyn backs Proteas to win Test series 2-1 as he praises Joe Root and Sonny Baker",
+            "source": "Sky Sports"
+          },
+          {
+            "title": "Sachin Tendulkar, Virat Kohli Lead Christmas Wishes As Cricket Stars Spread Festive Cheer",
+            "source": "NDTV Sports"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "The Arc of Belonging",
+            "source": "Open Magazine"
+          },
+          {
+            "title": "More From India's World",
+            "source": "India's World"
+          },
+          {
+            "title": "Rereading the Palm Leaf",
+            "source": "Open Magazine"
+          },
+          {
+            "title": "Small chips. Big possibilities.",
+            "source": "Technology Org"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Former BJP MLA, 11 other Hindu activists acquitted in 2006 Muzaffarnagar vandalism case",
+            "source": "The Hindu"
+          },
+          {
+            "title": "36Kr Research Institute | 2026 Four-Dimensional Evaluation & L1-L5 Grading Research Report for Embodied Intelligence Large Models",
+            "source": "36Kr"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "'In India, marriage isn’t a personal choice; it’s a national duty. Not getting married is practically tre",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "2nd Test South Africa vs England – Cricket Match Predictions: 26th-30th December",
+            "source": "Cricket World"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Yogi Adityanath Offers Prayers at Ram Temple",
+            "source": "News18"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 26,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 11,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 2,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 0,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 8,
+    "newslaundry": 2,
+    "altnews": 10,
+    "gnews-wire": 10,
+    "gnews-newsminute": 13,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 21,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 19,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 6,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "China says US should ‘cease threats of force’ against Cuba",
+          "display": "China says US should ‘cease threats of force’ against Cuba",
+          "original": "China says US should ‘cease threats of force’ against Cuba",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "China says US should ‘cease threats of force’ against Cuba",
+                "link": "https://www.straitstimes.com/world/united-states/china-says-us-should-cease-threats-of-force-against-cuba",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "France 24",
+                "title": "China urges US to 'cease threats of force' against Cuba as Trump weighs military action",
+                "link": "https://www.france24.com/en/americas/20261225-china-urges-us-to-cease-threats-of-force-against-cuba-as-trump-weighs-military-action",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "‘Cease threats of force’: China expresses ‘firm support’ for Cuba against US",
+                "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNTm5McHZNelF0VHp6WjZiejJNblAyMjNWa1ZiZUo2b3UyUUhDRDIyQ0FFLTFGQ1N6b0Z1bXAxcFBHdWxQcGkza1pOTy1UY2J1SktNeUtfS056R2IzVmpXVDF6MEZjaW9ybTh0TkNBQnkwV2VEZ0QxU0RDa1VZYk8wYTRwWVF5MWVQYzRob2pLRTFNcHljMzAzMzFpbzdXcHczcEhRRW5KcFJXb1hsM1VnNTF5bmxNTmxoMXl5NkxDRFAwaWp6T3V4dDNZbmNrQnpKUXJDSlRRU1g0c0l0STRnTkFuRkw4MUxQUlJ2TjFIVdIB9AFBVV95cUxQSTdFdGRyZjZEQmlnRW1pcEI0cFdoVllGZkkxQ2gzMXVJaG5HLUdJTm1KZmcwR1kwbVlqN3hNVHI2RWdncHVqUTlWcTRFSV9CeHZ2Y2tOSG41bmRlOEptSXY0TmdWNHgwQXhnZGpxWS1JZjQ3Z012Y1FxY2g5bEdNTDRDem95RU1kZktDVWNBaGVXOVdTYmhzeWlfcjliOGpySFFzeDJHZTJfZ3JfdDd3VWZ5Nk5lQzAtLVROUnFLRjR3bC1ld1dOQ2s4MENwbXJHNk0yN3RSSUppZHhtUUUxeTNkaDNZcEtRVEU4OWVaV1o0eXI4?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · France 24 · The Straits Times",
+          "sourceNames": [
+            "Hindustan Times",
+            "France 24",
+            "The Straits Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Government of France (France Médias Monde)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN",
+            "FR",
+            "SG"
+          ],
+          "fundings": [
+            "conglomerate",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/united-states/china-says-us-should-cease-threats-of-force-against-cuba",
+          "summary": "US President Donald Trump said he would decide in the “next couple of weeks” whether to attack Cuba.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "US President Donald Trump said he would decide in the “next couple of weeks” whether to attack Cuba."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Trump’s remarks suggested he did not expect an intervention against the island before the end of 2026 , a timeline media reports had said his administration might be considering.",
+              "Washington has launched devastating new sanctions and an oil blockade against Cuba since January, crippling its economy and leading to widespread blackouts and shortages of necessities."
+            ],
+            [
+              "A new wave of US sanctions on Cuba in November included for the first time Chinese companies accused of supplying the island’s military with electronics and other security equipment."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNTm5McHZNelF0VHp6WjZiejJNblAyMjNWa1ZiZUo2b3UyUUhDRDIyQ0FFLTFGQ1N6b0Z1bXAxcFBHdWxQcGkza1pOTy1UY2J1SktNeUtfS056R2IzVmpXVDF6MEZjaW9ybTh0TkNBQnkwV2VEZ0QxU0RDa1VZYk8wYTRwWVF5MWVQYzRob2pLRTFNcHljMzAzMzFpbzdXcHczcEhRRW5KcFJXb1hsM1VnNTF5bmxNTmxoMXl5NkxDRFAwaWp6T3V4dDNZbmNrQnpKUXJDSlRRU1g0c0l0STRnTkFuRkw4MUxQUlJ2TjFIVdIB9AFBVV95cUxQSTdFdGRyZjZEQmlnRW1pcEI0cFdoVllGZkkxQ2gzMXVJaG5HLUdJTm1KZmcwR1kwbVlqN3hNVHI2RWdncHVqUTlWcTRFSV9CeHZ2Y2tOSG41bmRlOEptSXY0TmdWNHgwQXhnZGpxWS1JZjQ3Z012Y1FxY2g5bEdNTDRDem95RU1kZktDVWNBaGVXOVdTYmhzeWlfcjliOGpySFFzeDJHZTJfZ3JfdDd3VWZ5Nk5lQzAtLVROUnFLRjR3bC1ld1dOQ2s4MENwbXJHNk0yN3RSSUppZHhtUUUxeTNkaDNZcEtRVEU4OWVaV1o0eXI4?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.france24.com/en/americas/20261225-china-urges-us-to-cease-threats-of-force-against-cuba-as-trump-weighs-military-action",
+              "source": "France 24",
+              "feedImage": "https://s.france24.com/media/display/dcb6fd36-003a-11f2-950a-dda51d11c6f2/w:1024/p:16x9/AFP-20260825-C6GT3LG-v1-HighRes-CubaDailyLife.jpg"
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/china-says-us-should-cease-threats-of-force-against-cuba",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-25T08:24:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 9.75,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: France 24",
+            "license": "publisher",
+            "pageUrl": "https://www.france24.com/en/americas/20261225-china-urges-us-to-cease-threats-of-force-against-cuba-as-trump-weighs-military-action",
+            "query": "(the feed)",
+            "url": "https://s.france24.com/media/display/dcb6fd36-003a-11f2-950a-dda51d11c6f2/w:1024/p:16x9/AFP-20260825-C6GT3LG-v1-HighRes-CubaDailyLife.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “China says US should ‘cease threats of force’ against Cuba”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "China says US should ‘cease threats of force’ against Cuba",
+          "files": [
+            "data/editions/2026-12-25-breaking-0832/world/1/slide-1.jpg",
+            "data/editions/2026-12-25-breaking-0832/world/1/slide-2.jpg",
+            "data/editions/2026-12-25-breaking-0832/world/1/slide-3.jpg",
+            "data/editions/2026-12-25-breaking-0832/world/1/slide-4.jpg",
+            "data/editions/2026-12-25-breaking-0832/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-25-breaking-0832/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-25-breaking-0832/world/1/small.jpg",
+          "drawn": "2026-12-25T08:32:13.291Z",
+          "alts": "data/editions/2026-12-25-breaking-0832/world/1/alt.json",
+          "caption": "data/editions/2026-12-25-breaking-0832/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "Feeds that failed: theprint-india: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
