@@ -5565,7 +5565,21 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-25T13:45:34.843Z",
+            "made": "world-9-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://s.w-x.co/wxnext/img/2_WorldsLargestIceSnowThemeParkOpens12182026-f6c0a0.jpg",
+              "page": "https://weather.com/2026/12/18/travel/video/worlds-largest-ice-and-snow-park-opens"
+            },
+            {
+              "url": "https://news.cgtn.com/news/2026-12-21/Live-Step-into-a-winter-wonderland-at-Harbin-Ice-and-Snow-World-1T3Ipf3jpkc/img/bb8a198971304ecea9a904511bb7f480/bb8a198971304ecea9a904511bb7f480-1920.png?t=20261221192906530",
+              "page": "https://news.cgtn.com/news/2026-12-21/Live-Step-into-a-winter-wonderland-at-Harbin-Ice-and-Snow-World-1T3Ipf3jpkc/p.html"
+            }
+          ]
         }
       ],
       "posts": [
@@ -6728,6 +6742,170 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-9-moving",
+          "of": "world-9",
+          "story": "The world's biggest ice park opens with ice kept all through the summer",
+          "files": [
+            "data/editions/2026-12-25-evening/world/9/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-25-evening/world/9/moving-cover.jpg",
+          "poster": "data/editions/2026-12-25-evening/world/9/moving-cover.jpg",
+          "small": "data/editions/2026-12-25-evening/world/9/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-25-evening/caption-world-9-moving.txt",
+          "alts": "",
+          "coverKey": "1|A park made of ice",
+          "drawn": "2026-12-25T13:45:34.843Z",
+          "seconds": 40,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-25T13:45:34.843Z",
+            "script": "Every winter Harbin in China builds a park out of its frozen river, and every spring it melts.",
+            "headline": "The world's biggest ice park opens with ice kept all through the summer",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 18,
+            "asked": "[null,null,null]",
+            "send": "someone who loves the snow",
+            "better": [
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
+            ],
+            "measured": {
+              "shot": 3.54,
+              "wpm": 194,
+              "sharp": 1600,
+              "asks": 2,
+              "mine": 0.33,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 6.98,
+              "quiet": false
+            },
+            "hook": "Every spring it melts, and every winter they build it again.",
+            "heard": 0.9627525252525254,
+            "look": "top",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.8,
+                1
+              ],
+              [
+                6.7,
+                0
+              ],
+              [
+                8.7,
+                2
+              ],
+              [
+                11.9,
+                1
+              ],
+              [
+                15.4,
+                3
+              ],
+              [
+                18.7,
+                4
+              ],
+              [
+                21.7,
+                0
+              ],
+              [
+                24.8,
+                1
+              ],
+              [
+                27.3,
+                0
+              ],
+              [
+                30.9,
+                5
+              ],
+              [
+                33.8,
+                1
+              ],
+              [
+                35.7,
+                1
+              ]
+            ],
+            "narration": "Every spring it melts, and every winter they build it again. It is a park made of ice and snow at Harbin, in the north-east of China, and this winter's is the largest there has been. Some of the ice was cut from the frozen Songhua River in January and kept all through the summer, so building could start early. There are more than 1,000 sculptures, made from about 400,000 cubic metres of ice and snow, and it opened on December 16. But how long they stand is up to the weather, and last winter's park had to shut in February, when it began to melt. So anybody who wants to see this one has only the cold weeks ahead.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "largest",
+                "kind": "number",
+                "big": "The largest yet",
+                "small": "1.25 million square metres",
+                "icon": "mountain"
+              },
+              {
+                "say": 2,
+                "word": "summer",
+                "kind": "number",
+                "big": "10 months",
+                "small": "the ice was kept, summer and all",
+                "icon": "sun"
+              },
+              {
+                "say": 3,
+                "word": "sculptures",
+                "kind": "number",
+                "big": "1,000+",
+                "small": "sculptures, all of ice and snow",
+                "icon": "snowflake"
+              },
+              {
+                "say": 4,
+                "word": "February",
+                "kind": "number",
+                "big": "February",
+                "small": "when last winter's began to melt",
+                "icon": "thermometer"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://s.w-x.co/wxnext/img/2_WorldsLargestIceSnowThemeParkOpens12182026-f6c0a0.jpg",
+                "pageUrl": "https://weather.com/2026/12/18/travel/video/worlds-largest-ice-and-snow-park-opens",
+                "look": "20246049c9dd9736",
+                "middle": "28e2d08c94b62737"
+              },
+              {
+                "url": "https://news.cgtn.com/news/2026-12-21/Live-Step-into-a-winter-wonderland-at-Harbin-Ice-and-Snow-World-1T3Ipf3jpkc/img/bb8a198971304ecea9a904511bb7f480/bb8a198971304ecea9a904511bb7f480-1920.png?t=20261221192906530",
+                "pageUrl": "https://news.cgtn.com/news/2026-12-21/Live-Step-into-a-winter-wonderland-at-Harbin-Ice-and-Snow-World-1T3Ipf3jpkc/p.html",
+                "look": "a5623e3e98539292",
+                "middle": "47e5fd6dbcb93818"
+              }
+            ],
+            "ear": {
+              "heard": 0.992,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -11474,6 +11652,6 @@
     "3 of 24 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-25T13:20:14.667Z",
-  "revisedAt": "2026-12-25T13:31:21.112Z",
+  "revisedAt": "2026-12-25T13:45:34.843Z",
   "checkedAt": "2026-12-25T13:20:14.667Z"
 }
