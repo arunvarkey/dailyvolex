@@ -2940,7 +2940,7 @@
           "scenes": [
             {
               "say": 1,
-              "word": "Manali",
+              "word": "It",
               "kind": "map",
               "map": "india",
               "marks": [
@@ -2952,19 +2952,46 @@
                     77.19
                   ]
                 }
-              ]
+              ],
+              "stay": true
+            },
+            {
+              "say": 2,
+              "word": "rider",
+              "kind": "number",
+              "big": "In his bag",
+              "small": "where the orders go",
+              "icon": "paw-print"
             },
             {
               "say": 2,
               "word": "rescue",
               "kind": "number",
-              "big": "Not the order",
-              "small": "a rescue centre, first",
-              "icon": "paw-print"
+              "big": "Rescue first",
+              "small": "the orders could wait",
+              "icon": "stethoscope",
+              "stay": true
+            },
+            {
+              "say": 3,
+              "word": "group",
+              "kind": "number",
+              "big": "The video",
+              "small": "shared by Manali Strays",
+              "icon": "smartphone"
+            },
+            {
+              "say": 3,
+              "word": "kindness",
+              "kind": "number",
+              "big": "His kindness",
+              "small": "made a difference, the group said",
+              "icon": "heart-pulse",
+              "stay": true
             },
             {
               "say": 4,
-              "word": "strangers",
+              "word": "They",
               "kind": "list",
               "title": "What people are asking",
               "items": [
@@ -2973,17 +3000,33 @@
                   "icon": "user"
                 },
                 {
-                  "label": "How do we thank him?",
+                  "label": "How do we send him money?",
                   "icon": "hand-coins"
                 }
               ],
+              "stay": true
+            },
+            {
+              "say": 5,
+              "word": "shift",
+              "kind": "number",
+              "big": "He stopped",
+              "small": "with a shift still to finish",
+              "icon": "clock",
               "stay": true
             }
           ],
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "movingTried": "2026-12-25T09:26:05.816Z"
+          "plate": {
+            "icons": [
+              "paw-print",
+              "map-pin",
+              "hand-coins"
+            ],
+            "tone": "forest"
+          }
         }
       ],
       "posts": [
