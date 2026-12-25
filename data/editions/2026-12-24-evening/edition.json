@@ -5651,7 +5651,11 @@
             "2026/12/Gulmarg.jpg",
             "image-1796806904618",
             "2026/12/image-61"
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-25T00:48:36.916Z",
+            "made": "india-29-moving"
+          }
         },
         {
           "headline": "Fog holds up 67 trains into Delhi, some of them by nearly 11 hours",
@@ -5837,18 +5841,10 @@
           "stat": null,
           "backdrop": "editorial",
           "where": "Delhi · Thursday",
-          "moving": {
-            "at": "2026-12-25T00:40:24.843Z",
-            "made": "india-30-moving"
-          },
           "hadPictures": [
             {
               "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWU4Zjk2OTkwLWZmNjctMTFmMS05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
               "page": "https://www.tribuneindia.com/news/delhi/dense-fog-in-delhi-disrupts-several-flights-and-trains-visibility-drops-sharply/"
-            },
-            {
-              "url": "https://cms.patrika.com/wp-content/uploads/2026/12/trains-delayed-in-Delhi.webp",
-              "page": "https://www.patrika.com/national-news/delhi-ncr-dense-fog-flights-cancelled-trains-delayed-21292573"
             }
           ],
           "photoPassed": [
@@ -8166,59 +8162,58 @@
         },
         {
           "kind": "video",
-          "id": "india-30-moving",
-          "of": "india-30",
-          "story": "Fog holds up 67 trains into Delhi, some of them by nearly 11 hours",
+          "id": "india-29-moving",
+          "of": "india-29",
+          "story": "Buses are stopped from going up to Gulmarg, with three days of snow forecast",
           "files": [
-            "data/editions/2026-12-24-evening/india/30/moving.mp4"
+            "data/editions/2026-12-24-evening/india/29/moving.mp4"
           ],
-          "cover": "data/editions/2026-12-24-evening/india/30/moving-cover.jpg",
-          "poster": "data/editions/2026-12-24-evening/india/30/moving-cover.jpg",
-          "small": "data/editions/2026-12-24-evening/india/30/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-24-evening/caption-india-30-moving.txt",
+          "cover": "data/editions/2026-12-24-evening/india/29/moving-cover.jpg",
+          "poster": "data/editions/2026-12-24-evening/india/29/moving-cover.jpg",
+          "small": "data/editions/2026-12-24-evening/india/29/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-24-evening/caption-india-29-moving.txt",
           "alts": "",
-          "coverKey": "1|When the train is 11 hours late",
-          "drawn": "2026-12-25T00:40:24.843Z",
-          "seconds": 34,
+          "coverKey": "1|White Christmas, stuck on the road",
+          "drawn": "2026-12-25T00:48:36.916Z",
+          "seconds": 35,
           "checked": null,
           "motion": {
-            "made": "2026-12-25T00:40:24.843Z",
-            "script": "If your train is more than three hours late and you do not travel, the railway owes you the whole fare, if you ask before it leaves.",
-            "headline": "Fog holds up 67 trains into Delhi, some of them by nearly 11 hours",
+            "made": "2026-12-25T00:48:36.916Z",
+            "script": "Vehicles with more than 10 seats have to stop below the resort, and heavy snow is forecast in Kashmir until Sunday.",
+            "headline": "Buses are stopped from going up to Gulmarg, with three days of snow forecast",
             "figures": [
-              "67",
-              "11"
+              "3"
             ],
             "voice": "presenter-whole-feel",
             "pace": 1,
             "cut": 3,
-            "form": 17,
-            "asked": "[null,null,null,{\"where\":\"Delhi · Thursday\"}]",
+            "form": 18,
+            "asked": "[\"Gulmarg.jpg\",null,null,{\"where\":\"Gulmarg, Kashmir · Thursday\"},{\"only\":[\"2026/12/Gulmarg.jpg\",\"image-1796806904618\",\"2026/12/image-61\"]}]",
             "better": [
-              "It moves from the very first moment, where the first second stood almost still",
-              "The opening line has two shots, the second one closer",
-              "Each word of the opening line lands as it is said",
-              "The end runs back into the beginning, so that it plays round again",
-              "Every last page asks people to send it on, which is what brings new people"
+              "More picture, up into empty space, and bigger words under it",
+              "The word that matters jumps as the voice says it",
+              "The last page says who to send it to, by the story",
+              "The opening stays on the person, not on the ground beside them",
+              "A bank or a board known by its letters is said letter by letter"
             ],
             "measured": {
-              "shot": 3.24,
-              "wpm": 203,
-              "sharp": 800,
+              "shot": 3.36,
+              "wpm": 201,
+              "sharp": 700,
               "asks": 2,
-              "mine": 0.36,
+              "mine": 0.41,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 0.91,
+              "stir": 7.25,
               "quiet": false
             },
-            "hook": "What if your train is 11 hours late?",
-            "heard": 0.9455065359477125,
-            "look": "top",
-            "mood": "serious",
+            "hook": "They went for a white Christmas and got a traffic jam.",
+            "heard": 0.967304625199362,
+            "look": "frame",
+            "mood": "justice",
             "music": "news bed, standard",
             "shown": [
               [
@@ -8226,107 +8221,119 @@
                 0
               ],
               [
-                2.7,
-                1
-              ],
-              [
-                4.7,
-                1
-              ],
-              [
-                6.5,
-                2
-              ],
-              [
-                9.5,
-                0
-              ],
-              [
-                12.5,
-                1
-              ],
-              [
-                14.5,
-                1
-              ],
-              [
-                16.3,
+                3.1,
                 3
               ],
               [
-                19.3,
-                0
+                5,
+                3
               ],
               [
-                21.1,
-                4
-              ],
-              [
-                24.4,
-                4
-              ],
-              [
-                26.6,
+                6.9,
                 1
               ],
               [
-                29.2,
+                9.1,
+                2
+              ],
+              [
+                12.3,
+                0
+              ],
+              [
+                14.8,
+                1
+              ],
+              [
+                18,
+                4
+              ],
+              [
+                21.3,
+                5
+              ],
+              [
+                24.6,
+                2
+              ],
+              [
+                26.7,
+                6
+              ],
+              [
+                29.5,
                 0
               ]
             ],
-            "narration": "What if your train is 11 hours late? Some were nearly that late on Thursday, when fog hid Delhi and held up 67 trains on their way in. Rajdhani, Duronto and Vande Bharat trains were caught in it too, and dozens of flights were cancelled. Here is what helps: once yours is more than three hours late, you can decide not to go and have the whole fare back. But you have to ask before it leaves your station, on the IRCTC site, in a form called TDR. More dense fog is forecast for Christmas Day, so look yours up before you leave home.",
+            "narration": "They went for a white Christmas and got a traffic jam. This week the 13-kilometre road up to Gulmarg in Kashmir filled with cars, and people sat in them for hours, below freezing. Every hotel up there is full, so many had come only for the day. Now the traffic police have stopped buses, and anything else with more than 10 seats, from going up at all. Passengers have to get down near Tangmarg, and carry on in a small one with chains on its tyres. Heavy snow is forecast until Sunday, and roads and flights could be hit, so check before you set out.",
             "scenes": [
               {
                 "say": 1,
-                "word": "67",
+                "word": "13",
                 "kind": "number",
-                "big": "67 trains",
-                "small": "late into Delhi on Thursday",
-                "icon": "train-front"
+                "big": "13 km",
+                "small": "of road, full of waiting cars",
+                "icon": "car"
               },
               {
                 "say": 3,
-                "word": "three",
+                "word": "10",
                 "kind": "number",
-                "big": "3 hours",
-                "small": "late, and it can all come back",
-                "icon": "indian-rupee"
+                "big": "10 seats",
+                "small": "anything bigger has to stop",
+                "icon": "bus"
               },
               {
                 "say": 4,
-                "word": "ask",
+                "word": "down",
                 "kind": "list",
-                "title": "How to ask for it",
+                "title": "How to get up there now",
                 "items": [
                   {
-                    "label": "Before the train leaves"
+                    "label": "Get down near Tangmarg"
                   },
                   {
-                    "label": "On the IRCTC site"
+                    "label": "Go on in a small vehicle"
                   },
                   {
-                    "label": "The form is called TDR"
+                    "label": "With chains on its tyres"
                   }
-                ],
-                "stay": true
+                ]
+              },
+              {
+                "say": 5,
+                "word": "Sunday",
+                "kind": "number",
+                "big": "3 days",
+                "small": "of snow and rain, until Sunday",
+                "icon": "snowflake"
               }
             ],
             "pictures": [
               {
-                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWU4Zjk2OTkwLWZmNjctMTFmMS05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
-                "pageUrl": "https://www.tribuneindia.com/news/delhi/dense-fog-in-delhi-disrupts-several-flights-and-trains-visibility-drops-sharply/",
-                "look": "0f0f0f1f1f8f0317",
-                "middle": "0707173f1f150227"
+                "url": "https://thekashmirimages.com/wp-content/uploads/2026/12/Gulmarg.jpg",
+                "pageUrl": "https://thekashmirimages.com/2026/12/07/post-snowfall-traffic-blockade-on-tangmarg-gulmarg-road-stretch/",
+                "look": "2d1d3b13317d4f2f",
+                "middle": "5d1d3b5250fecf25",
+                "file": true
               },
               {
-                "url": "https://cms.patrika.com/wp-content/uploads/2026/12/trains-delayed-in-Delhi.webp",
-                "pageUrl": "https://www.patrika.com/national-news/delhi-ncr-dense-fog-flights-cancelled-trains-delayed-21292573",
-                "look": "01010c0c0d1c3c38",
-                "middle": "0801070e0c9eded8"
+                "url": "https://cdn3.wionews.com/prod/wion/images/2026/20261209/image-1796806904618.jpeg?imwidth=1200&imheight=900",
+                "pageUrl": "https://www.wionews.com/india-news/gulmarg-turns-into-winter-wonderland-as-tourist-rush-surges-amid-freezing-temperatures-1796806514590",
+                "look": "f0aceb1dc5ced619",
+                "middle": "a04ccb1a84a7931c",
+                "file": true
+              },
+              {
+                "url": "https://sundayguardianlive.com/wp-content/uploads/2026/12/image-61.jpeg",
+                "pageUrl": "https://sundayguardianlive.com/news/tourists-return-as-fresh-snowfall-sweeps-kashmir-331962/",
+                "look": "0323363c69a52d5c",
+                "middle": "01a159fdc543cf6c",
+                "file": true
               }
             ],
             "ear": {
-              "heard": 0.99,
+              "heard": 0.991,
               "bad": []
             },
             "tries": 1
@@ -17599,18 +17606,10 @@
           "stat": null,
           "backdrop": "editorial",
           "where": "Mumbai · Thursday",
-          "moving": {
-            "at": "2026-12-25T00:40:13.796Z",
-            "made": "entertainment-3-moving"
-          },
           "hadPictures": [
             {
               "url": "https://assets.thehansindia.com/h-upload/2026/12/24/1739169-celebrate.jpg",
               "page": "https://www.thehansindia.com/cinema/fans-celebrate-shah-rukh-khans-return-to-big-screen-with-king-after-three-years-1155303"
-            },
-            {
-              "url": "https://static.india.com/wp-content/uploads/2026/12/1000028323.jpg",
-              "page": "https://www.india.com/entertainment/bollywood/king-fever-takes-over-shah-rukh-khan-fans-plan-530-am-show-grand-celebrations-across-70-countries-8555940/"
             },
             {
               "url": "https://cdn.bollywoodbubble.com/wp-content/uploads/2026/12/Shah-Rukh-Khans-KING-To-Screen-At-5_30-AM-At-Gaiety-Galaxy.webp",
@@ -17844,203 +17843,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "entertainment-3-moving",
-          "of": "entertainment-3",
-          "story": "Shah Rukh Khan’s King opens before sunrise, to his third-biggest first day",
-          "files": [
-            "data/editions/2026-12-24-evening/entertainment/3/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-24-evening/entertainment/3/moving-cover.jpg",
-          "poster": "data/editions/2026-12-24-evening/entertainment/3/moving-cover.jpg",
-          "small": "data/editions/2026-12-24-evening/entertainment/3/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-24-evening/caption-entertainment-3-moving.txt",
-          "alts": "",
-          "coverKey": "1|A film at 5:30 in the morning",
-          "drawn": "2026-12-25T00:40:13.796Z",
-          "seconds": 37,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-25T00:40:13.796Z",
-            "script": "Fans filled a Mumbai cinema at 5:30 in the morning, and by early counts the film made close to Rs 50 crore in India on day one.",
-            "headline": "Shah Rukh Khan's King opens before dawn, to his third-biggest first day",
-            "figures": [
-              "50"
-            ],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 17,
-            "asked": "[null,null,null,{\"where\":\"Mumbai · Thursday\"}]",
-            "better": [
-              "It moves from the very first moment, where the first second stood almost still",
-              "The opening line has two shots, the second one closer",
-              "Each word of the opening line lands as it is said",
-              "The end runs back into the beginning, so that it plays round again",
-              "Every last page asks people to send it on, which is what brings new people"
-            ],
-            "measured": {
-              "shot": 3.58,
-              "wpm": 188,
-              "sharp": 768,
-              "asks": 2,
-              "mine": 0.48,
-              "twoshot": 1,
-              "dated": 1,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 11.5,
-              "quiet": false
-            },
-            "hook": "Who goes to a cinema at 5:30 in the morning?",
-            "heard": 0.9309250398724083,
-            "look": "frame",
-            "mood": "serious",
-            "music": "news bed, standard",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                3.3,
-                1
-              ],
-              [
-                5.5,
-                2
-              ],
-              [
-                8.7,
-                3
-              ],
-              [
-                10.7,
-                3
-              ],
-              [
-                12.7,
-                0
-              ],
-              [
-                16.1,
-                4
-              ],
-              [
-                18.6,
-                4
-              ],
-              [
-                21.6,
-                5
-              ],
-              [
-                25.2,
-                1
-              ],
-              [
-                28.1,
-                0
-              ],
-              [
-                31.1,
-                6
-              ]
-            ],
-            "narration": "Who goes to a cinema at 5:30 in the morning? Shah Rukh Khan's fans did on Thursday, at the Gaiety Galaxy in Mumbai, for the first show of King. They brought drums, fireworks and cake, and that cinema had never opened a film so early. There were crowds in Delhi, Kolkata, Hyderabad, Bengaluru and Indore too. He had not had a new film out for three years, and in this one his daughter, Suhana, acts with him, her first in cinemas. By early counts it made close to Rs 50 crore in India on day one, and of his films only Jawan and Pathaan opened bigger.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "King",
-                "kind": "number",
-                "big": "5:30 am",
-                "small": "the first show, in Mumbai",
-                "icon": "clock"
-              },
-              {
-                "say": 3,
-                "word": "Delhi",
-                "kind": "map",
-                "map": "india",
-                "marks": [
-                  {
-                    "id": "dl",
-                    "label": "Delhi"
-                  },
-                  {
-                    "id": "wb",
-                    "label": "Kolkata",
-                    "ll": [
-                      22.57,
-                      88.36
-                    ]
-                  },
-                  {
-                    "id": "ka",
-                    "label": "Bengaluru",
-                    "ll": [
-                      12.97,
-                      77.59
-                    ]
-                  }
-                ]
-              },
-              {
-                "say": 4,
-                "word": "three",
-                "kind": "number",
-                "big": "3 years",
-                "small": "since his last new film",
-                "icon": "calendar"
-              },
-              {
-                "say": 5,
-                "word": "Jawan",
-                "kind": "list",
-                "title": "His three biggest first days",
-                "items": [
-                  {
-                    "label": "Jawan"
-                  },
-                  {
-                    "label": "Pathaan"
-                  },
-                  {
-                    "label": "King"
-                  }
-                ],
-                "stay": true
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://assets.thehansindia.com/h-upload/2026/12/24/1739169-celebrate.jpg",
-                "pageUrl": "https://www.thehansindia.com/cinema/fans-celebrate-shah-rukh-khans-return-to-big-screen-with-king-after-three-years-1155303",
-                "look": "974fa7262564e8cc",
-                "middle": "9b96676766a7c48c"
-              },
-              {
-                "url": "https://static.india.com/wp-content/uploads/2026/12/1000028323.jpg",
-                "pageUrl": "https://www.india.com/entertainment/bollywood/king-fever-takes-over-shah-rukh-khan-fans-plan-530-am-show-grand-celebrations-across-70-countries-8555940/",
-                "look": "ce4e7e7e766c6c4c",
-                "middle": "0f2fef67e7e7ce96"
-              },
-              {
-                "url": "https://cdn.bollywoodbubble.com/wp-content/uploads/2026/12/Shah-Rukh-Khans-KING-To-Screen-At-5_30-AM-At-Gaiety-Galaxy.webp",
-                "pageUrl": "https://www.bollywoodbubble.com/bollywood-news/king-shah-rukh-khan-starrer-makes-history-at-gaiety-galaxy-to-have-g7s-earliest-show-ever-at-530-am/",
-                "look": "693b5363966b63b3",
-                "middle": "8ef8a9a9a6c6c878"
-              }
-            ],
-            "ear": {
-              "heard": 1,
-              "bad": []
-            },
-            "tries": 1
-          }
         }
       ]
     },
@@ -21271,6 +21073,6 @@
     "15 of 47 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-25T00:32:51.569Z",
-  "revisedAt": "2026-12-25T00:42:57.459Z",
+  "revisedAt": "2026-12-25T00:48:36.916Z",
   "checkedAt": "2026-12-25T00:32:51.569Z"
 }
