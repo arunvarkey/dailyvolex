@@ -5845,7 +5845,7 @@
           ],
           "openWith": "844bfddeeab86fcdaf8c4452a776aadde3f3941af4b28ce468afd96f20db97fa",
           "moving": {
-            "at": "2026-12-25T08:38:12.036Z",
+            "at": "2026-12-25T08:49:04.916Z",
             "made": "world-6-moving"
           }
         },
@@ -6950,11 +6950,11 @@
           "caption": "data/editions/2026-12-25-midday/caption-world-6-moving.txt",
           "alts": "",
           "coverKey": "1|The calf that found a cave",
-          "drawn": "2026-12-25T08:38:12.036Z",
+          "drawn": "2026-12-25T08:49:04.916Z",
           "seconds": 32,
           "checked": null,
           "motion": {
-            "made": "2026-12-25T08:38:12.036Z",
+            "made": "2026-12-25T08:49:04.916Z",
             "script": "The calf was not hurt, and it is back with its mother.",
             "headline": "Rescuers go into a sinkhole in Tennessee for a calf, and see a cavern",
             "figures": [],
@@ -6962,7 +6962,7 @@
             "pace": 1,
             "cut": 3,
             "form": 18,
-            "asked": "[\"UYTHWGWG75AVTARXV6ZNYIIMSA\",[{\"match\":\"844bfddeeab86fcdaf8c4452a776aadde3f3941af4b28ce468afd96f20db97fa\",\"say\":2,\"word\":\"rescuers\"},{\"match\":\"0a7a3dd19983cb4216735bb438e5cbf9848815aa0458b95521ed8e63b1a52745\",\"say\":1,\"word\":\"owner\"},{\"match\":\"UYTHWGWG75AVTARXV6ZNYIIMSA\",\"say\":2,\"word\":\"looking\"},{\"match\":\"31fb80d0a879521add90711e5d67d5ed853419032b7dd449c9aef4817a392793\",\"say\":3,\"word\":\"One\"}],null,[{\"match\":\"UYTHWGWG75AVTARXV6ZNYIIMSA\",\"at\":0.92,\"top\":0}]]",
+            "asked": "[\"844bfddeeab86fcdaf8c4452a776aadde3f3941af4b28ce468afd96f20db97fa\",[{\"match\":\"0a7a3dd19983cb4216735bb438e5cbf9848815aa0458b95521ed8e63b1a52745\",\"say\":2,\"word\":\"rescuers\"},{\"match\":\"UYTHWGWG75AVTARXV6ZNYIIMSA\",\"say\":2,\"word\":\"looking\"},{\"match\":\"31fb80d0a879521add90711e5d67d5ed853419032b7dd449c9aef4817a392793\",\"say\":3,\"word\":\"One\"}],null,[{\"match\":\"UYTHWGWG75AVTARXV6ZNYIIMSA\",\"at\":0.8,\"top\":0},{\"match\":\"844bfddeeab86fcdaf8c4452a776aadde3f3941af4b28ce468afd96f20db97fa\",\"at\":0.5,\"top\":0.3},{\"match\":\"0a7a3dd19983cb4216735bb438e5cbf9848815aa0458b95521ed8e63b1a52745\",\"at\":0.5,\"top\":0.4}]]",
             "send": "someone who grew up on a farm",
             "better": [
               "More picture, up into empty space, and bigger words under it",
@@ -6980,20 +6980,20 @@
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
-              "again": 1,
+              "again": 0,
               "blank": 0,
-              "stir": 2.9,
+              "stir": 3.72,
               "quiet": false
             },
             "hook": "A calf fell down a hole and found a cave.",
             "heard": 0.9920634920634921,
-            "look": "paper",
+            "look": "frame",
             "mood": "serious",
             "music": "news bed, standard",
             "shown": [
               [
                 0,
-                0
+                1
               ],
               [
                 3.1,
@@ -7001,15 +7001,15 @@
               ],
               [
                 6.6,
-                2
-              ],
-              [
-                9.2,
                 1
               ],
               [
-                11.8,
+                9.2,
                 2
+              ],
+              [
+                11.8,
+                1
               ],
               [
                 14.1,
@@ -7128,7 +7128,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -10276,6 +10276,6 @@
     "Feeds that failed: dawn: HTTP 429; pti: HTTP 429; gnews-newsminute: HTTP 429"
   ],
   "toppedAt": "2026-12-25T08:33:40.591Z",
-  "revisedAt": "2026-12-25T08:43:18.204Z",
+  "revisedAt": "2026-12-25T08:49:04.916Z",
   "checkedAt": "2026-12-25T08:33:40.591Z"
 }
