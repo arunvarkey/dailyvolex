@@ -3731,7 +3731,7 @@ is built, tested when it is, and written up here when it lands.
 163. **Kishan's face came in under Karanbir Singh's name (2026-12-24).** Every picture of the story was of one batter and the
      voice named two others. A drawing with `"stay": true` is up until its sentence is over, cut on itself in as many parts
      as leave none waiting (`cutIn`), so nobody's picture stands under another's name. Used wherever the voice names
-     somebody there is no picture of. A day's Reels may be forty (`MOST_PER_DAY`), and `--plan` says in red when one told is
+     somebody there is no picture of. A day's Reels may be sixty (`MOST_PER_DAY`), and `--plan` says in red when one told is
      left waiting: the US jobs order waited an evening for a Reel that was never to come.
 
 164. **Chrome froze half way through a card, and nothing was waiting on it (2026-12-24).** The test run stood for fourteen

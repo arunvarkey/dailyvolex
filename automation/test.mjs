@@ -10329,7 +10329,7 @@ ok('and the word above the headline follows the desk',
         && MO.inTurn(l.filter(x => x.section === 'india')).length === 7; })(), MO.inTurn([...'abcdefg'].map(x => ({ section: 'india', id: x })).concat([...'wxyz'].map(x => ({ section: 'world', id: x })), { section: 'sports', id: 's' }, { section: 'tech', id: 't' })).map(x => x.id).join(''));
   ok('the stories with a picture of their own get one, best first, twelve a run at most, none past the day\'s thirty; with `others`, one whose picture was taken off after them',
     JSON.stringify(MO.candidates(ed).map(c => c.post)) === '["india-3","india-2","india-1"]'
-    && MO.MOST_PER_RUN === 12 && MO.MOST_PER_DAY === 40
+    && MO.MOST_PER_RUN === 12 && MO.MOST_PER_DAY === 60
     && JSON.stringify(MO.candidates(ed, { others: true }).map(c => c.post)) === '["india-3","india-2","india-1","india-5"]'
     && MO.candidates({ ...ed, sections: [sec([{ ...story, display: 'E', tier: 'lead', photo: null, noPhoto: true, movingTried: new Date().toISOString() }])] }, { others: true }).length === 0
     && MO.candidates(ed, { room: 1 }).length === 1 && MO.candidates(ed, { room: 0 }).length === 0
