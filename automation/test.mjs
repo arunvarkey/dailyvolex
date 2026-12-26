@@ -10883,6 +10883,9 @@ ok('and the word above the headline follows the desk',
       return MO.oldPicture(st, 'https://x.in/lastyears-snow.jpg') && !MO.oldPicture(st, 'https://x.in/today.jpg') && MO.oldPicture({ pictureOld: ['all'] }, 'https://x.in/today.jpg') && !MO.oldPicture({}, 'https://x.in/today.jpg')
         && MO.askedOf(st) !== MO.askedOf({}) && MO.askedOf({ pictureOld: [] }) === MO.askedOf({})
         && /\(S\.files \|\| \[\]\)\[OPEN\]\) \{[\s\S]{0,200}'FILE'/.test(frame) && /if \(s\.file\) \{[\s\S]{0,200}'FILE'/.test(cover) && /Math\.abs\(L\.whereY - L\.strapY\) < 130 \? L\.tagY/.test(frame); })());
+    ok('an older picture says FILE on the last page too, as on the opening and the cover', (() => {
+      const frame = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), last = frame.slice(frame.indexOf('function drawLast('), frame.indexOf('const { font, size, lines, lh } = LAST;'));
+      return /cover\(IMGS\[OPEN\][\s\S]*if \(\(S\.files \|\| \[\]\)\[OPEN\]\) \{[\s\S]*fillText\('FILE'/.test(last); })());
     ok('a page named as older gives FILE pictures by whatever way they were found; one of this news, or not named, does not', (() => {
       const st = { picturePages: ['https://www.paper.org/entry/warship-off-the-coast/', 'now:https://daily.org/today', 'gallery:https://photos.org/set'] };
       return MO.fromOlderPage(st, 'https://paper.org/entry/warship-off-the-coast?utm=1') && !MO.fromOlderPage(st, 'https://daily.org/today') && !MO.fromOlderPage(st, 'https://photos.org/set')

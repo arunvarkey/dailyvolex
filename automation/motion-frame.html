@@ -536,6 +536,12 @@ function drawLast(e, out) {
     ctx.save(); ctx.globalAlpha = out * k; ctx.translate(0, (1 - k) * 60);
     ctx.beginPath(); round(PAD, cy, cw, ch, 24); ctx.clip();
     cover(IMGS[OPEN], PAD, cy, cw, ch, 1.04 + 0.03 * clamp(e / 3), 0.5, topOf(OPEN));
+    // And says so where it is an old one, as on the opening and the cover: a ship's of 2020 stood here unmarked (2026-12-26).
+    if ((S.files || [])[OPEN]) {
+      ctx.font = `600 28px ${MONO}`; const fw = ctx.measureText('FILE').width + 36;
+      ctx.fillStyle = 'rgba(22,19,15,0.62)'; round(PAD + cw - 24 - fw, cy + 24, fw, 46, 8); ctx.fill();
+      ctx.textAlign = 'left'; ctx.fillStyle = '#FFFFFF'; ctx.fillText('FILE', PAD + cw - 24 - fw + 18, cy + 57);
+    }
     ctx.restore();
   }
   const { font, size, lines, lh } = LAST;
