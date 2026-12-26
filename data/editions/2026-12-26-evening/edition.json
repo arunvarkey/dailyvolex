@@ -9255,6 +9255,14 @@
               ]
             },
             {
+              "say": 1,
+              "word": "skull",
+              "kind": "number",
+              "big": "Half an inch",
+              "small": "the length of its skull",
+              "icon": "paw-print"
+            },
+            {
               "say": 2,
               "word": "years",
               "kind": "years",
@@ -9270,13 +9278,44 @@
               ]
             },
             {
+              "say": 3,
+              "word": "scans",
+              "kind": "list",
+              "title": "What settled it",
+              "items": [
+                {
+                  "label": "Scans",
+                  "icon": "search"
+                },
+                {
+                  "label": "A reading of its genes",
+                  "icon": "fingerprint"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "tiny",
+              "kind": "number",
+              "big": "Tiny",
+              "small": "what its name means",
+              "icon": "message-square"
+            },
+            {
               "say": 4,
               "word": "two",
               "kind": "number",
-              "big": "About 2 grams",
-              "small": "and only nine found so far",
-              "icon": "scale",
-              "stay": true
+              "big": "2 grams",
+              "small": "or so, is what it weighs",
+              "icon": "scale"
+            },
+            {
+              "say": 4,
+              "word": "nine",
+              "kind": "number",
+              "big": "Only 9",
+              "small": "found so far",
+              "icon": "search"
             },
             {
               "say": 5,
@@ -9318,6 +9357,14 @@
           "moving": {
             "at": "2026-12-26T15:02:49.190Z",
             "made": "science-2-moving"
+          },
+          "plate": {
+            "icons": [
+              "paw-print",
+              "mountain",
+              "search"
+            ],
+            "tone": "forest"
           }
         }
       ],
