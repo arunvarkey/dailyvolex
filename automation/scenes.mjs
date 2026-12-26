@@ -10,6 +10,7 @@
  *   node automation/scenes.mjs --edition <id> --post india-3 --open "part of the picture's address"   the one it opens on, the hook over it
  *   node automation/scenes.mjs --edition <id> --post india-3 --only "part,part,…"   these and no others: each has been looked at
  *   node automation/scenes.mjs --edition <id> --post india-3 --hold "part of the picture's address|0.25;;…"   where across it (0 to 1) what it is of stands, when the page's own guess lets the shot drift off it; a third number, "…|0.42|0", is how far down it is held (0: the top of it), for a head a near shot cuts off
+ *   node automation/scenes.mjs --edition <id> --post india-3 --crop "part of the picture's address|0,0.4,1,0.6;;…"   the only part of it that is shown (left, top, width, height, 0 to 1), in the film, on the cover and on the last page: for somebody in it who is not to be seen. With --only, so that nobody else's copy comes in whole. Never to take a mark off
  *   node automation/scenes.mjs --edition <id> --post india-3 --old "part,part"   a picture older than the news though its page is of the news: shown as FILE; "all" for a forecast, whose pictures are all of another time
  *   node automation/scenes.mjs --edition <id> --post india-3 --where "Kuwait City · Wednesday"   where and when it happened, on the first picture after the opening line
  *   node automation/scenes.mjs --edition <id> --post india-3 --plate "shield,indian-rupee,smartphone|teal"   a Reel drawn from end to end, for a story no honest photograph is to be had of: the poster it opens on (the thing itself, then what goes with it; a colour; and "|india:br" for a place behind it). Every sentence has its drawing first (--set). "" takes it off
@@ -61,8 +62,8 @@ async function look(scenes, into, size = [1080, 860]) {
 }
 
 export async function main() {
-  const id = arg('edition'), post = arg('post'), set = arg('set'), pages = arg('pages'), into = arg('look'), who = arg('who'), open = arg('open'), only = arg('only'), cues = arg('at'), files = arg('file'), holds = arg('hold'), old = arg('old'), where = arg('where'), plate = arg('plate'), clear = process.argv.includes('--clear');
-  if (!id || !post || (!set && !pages && !who && !open && !only && cues == null && files == null && holds == null && old == null && where == null && plate == null && !clear && into == null)) throw new Error('usage: scenes.mjs --edition <id> --post <id> (--set \'[…]\' | --pages "url,url" | --at "part|sentence|word;;…" | --open part | --file "Name" | --look <folder> | --clear)');
+  const id = arg('edition'), post = arg('post'), set = arg('set'), pages = arg('pages'), into = arg('look'), who = arg('who'), open = arg('open'), only = arg('only'), cues = arg('at'), files = arg('file'), holds = arg('hold'), old = arg('old'), where = arg('where'), crop = arg('crop'), plate = arg('plate'), clear = process.argv.includes('--clear');
+  if (!id || !post || (!set && !pages && !who && !open && !only && cues == null && files == null && holds == null && old == null && where == null && crop == null && plate == null && !clear && into == null)) throw new Error('usage: scenes.mjs --edition <id> --post <id> (--set \'[…]\' | --pages "url,url" | --at "part|sentence|word;;…" | --open part | --file "Name" | --look <folder> | --clear)');
   const edition = await load(ROOT, id), at = find(edition, post), story = at?.story;
   if (!story) throw new Error(`there is no ${post} in ${id}`);
   // The poster is set before the drawings are read: a Reel with no photograph may have more of them.
@@ -119,8 +120,18 @@ export async function main() {
   }
   if (open) { if (open.length < 6) throw new Error('--open: more of its address than that'); story.openWith = open; }
   if (only) { const parts = only.split(',').map(x => x.trim()).filter(Boolean); if (parts.some(x => x.length < 6)) throw new Error('--only: more of each address than that'); story.onlyPictures = parts; }
-  if (clear) { delete story.scenes; delete story.picturePages; delete story.pictureWho; delete story.openWith; delete story.onlyPictures; delete story.pictureAt; delete story.filesAlso; delete story.pictureHold; delete story.pictureOld; delete story.where; delete story.plate; }
-  if (set || pages != null || who || open || only || cues != null || files != null || holds != null || old != null || where != null || plate != null || clear) {
+  if (crop != null) {
+    story.pictureCut = crop.split(';;').map(x => x.trim()).filter(Boolean).map(x => {
+      const [match, part] = x.split('|').map(y => y.trim()), box = String(part || '').split(',').map(Number);
+      if (!match || match.length < 6 || box.length !== 4 || box.some(n => !(n >= 0 && n <= 1)) || box[2] < 0.3 || box[3] < 0.3 || box[0] + box[2] > 1.001 || box[1] + box[3] > 1.001) throw new Error(`--crop "part of its address|left,top,width,height", each 0 to 1 and a third of it at least: ${x}`);
+      return { match, box };
+    });
+    // The same photograph from another newsroom would come in whole.
+    if (story.pictureCut.length && !(story.onlyPictures || []).length) throw new Error('--crop needs --only as well: another newsroom\'s copy of the picture would be shown whole');
+    if (!story.pictureCut.length) delete story.pictureCut;
+  }
+  if (clear) { delete story.scenes; delete story.picturePages; delete story.pictureWho; delete story.openWith; delete story.onlyPictures; delete story.pictureAt; delete story.filesAlso; delete story.pictureHold; delete story.pictureOld; delete story.pictureCut; delete story.where; delete story.plate; }
+  if (set || pages != null || who || open || only || cues != null || files != null || holds != null || old != null || where != null || crop != null || plate != null || clear) {
     delete story.movingTried;   // looked for once in twelve hours — but not when what it is made of has just been put right
     await saveInPlace(ROOT, edition);
     const wrong = validate(await load(ROOT, id));

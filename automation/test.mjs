@@ -10954,6 +10954,15 @@ ok('and the word above the headline follows the desk',
       return /\? null : \(S\.holds \|\| \[\]\)\[i\] \?\? \(whole\(img, i\) \? null : \(S\.faces/.test(src) && !/files \|\| \[\]\)\[i\] \|\| CLIPS/.test(src) && MO.askedOf(h) !== MO.askedOf({}) && MO.askedOf({}) === '[null,null,null]'
         && MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', holds: [0.25], tops: [0] }).holds[0] === 0.25 && MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', tops: [0] }).tops[0] === 0
         && /const topOf = pic => \(S\.tops \|\| \[\]\)\[pic\] \?\? \(S\.faces \|\| \[\]\)\[pic\]\?\.top \?\? S\.focusY/.test(src) && /fy = \(S\.tops \|\| \[\]\)\[OPEN\] \?\?/.test(src); })());
+    ok('of a picture with somebody in it who is not to be seen, only the part said by hand is shown, everywhere; and nobody else\'s copy comes in whole', (() => {
+      const st = { pictureCut: [{ match: 'dogpic-1', box: [0, 0.44, 1, 0.56] }] }, src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'), tool = readFileSync(join(TEST_ROOT, 'automation/scenes.mjs'), 'utf8');
+      return MO.cutFor(st, 'https://x.org/dogpic-1.jpg?w=1200')?.[1] === 0.44 && MO.cutFor(st, 'https://x.org/other.jpg') === null && MO.cutFor({}, 'https://x.org/dogpic-1.jpg') === null
+        && MO.askedOf(st) !== MO.askedOf({}) && MO.askedOf({ pictureCut: [] }) === MO.askedOf({})
+        && !/normalise\(raw, out\)/.test(src) && (src.match(/normalise\(raw, out, cutFor\(story, /g) || []).length === 3 && /crop=iw\*\$\{part\[2\]\}:ih\*\$\{part\[3\]\}:iw\*\$\{part\[0\]\}:ih\*\$\{part\[1\]\}/.test(src)
+        && /pictureCut\.length && !\(story\.onlyPictures \|\| \[\]\)\.length\) throw/.test(tool) && /delete story\.pictureCut/.test(tool); })());
+    ok('a story written by hand asks nothing under somebody hurt, as one from a list does not', await (async () => {
+      const HM = await import('./lib/handmade.mjs'), of = (h, told) => HM.whyNotFit({ headline: h, ours: 'x', told, hook: 'x', cover: 'x', ask: 'Has a dog ever helped you?', news: 1, matters: 1 }, { headline: h, display: h, original: h, told, details: [] }).join('|');
+      return /nothing is asked under it/.test(of('A police dog finds a missing girl', ['She was taken to a hospital, and two others were killed.'])) && !/nothing is asked under it/.test(of('A dog learns to count to ten', ['It took a year, and now it counts every sheep.'])); })());
     ok('a story written by hand whose first line says the headline again keeps its other lines on the cards', await (async () => {
       const CM = await import('./lib/compose.mjs'), HM = await import('./lib/handmade.mjs');
       const st = { headline: 'Bank of India stops online transfers after a suspected cyberattack', summary: 'Bank of India on Thursday stopped online transfers after it found a suspected cyberattack.', source: 'The Hindu', sourceNames: ['The Hindu'],

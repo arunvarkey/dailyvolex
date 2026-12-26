@@ -64,7 +64,7 @@ import { isPng, pngsLast, PNG_WHILE, coverageFeeds, otherReports, isStockish, fi
 import { downloadImage } from './lib/imagery.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
-import { faceIn, askedOf, oldPicture, fromOlderPage, markedAt, newsroomsOf, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
+import { cutFor, faceIn, askedOf, oldPicture, fromOlderPage, markedAt, newsroomsOf, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
 import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiveStale, fiveIdOf, isFive,
   FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { groupOf } from './lib/timing.mjs';
@@ -369,8 +369,9 @@ function seamOf(file) {
 }
 
 /* A picture as the page will draw it: a JPEG no wider than 1600. */
-function normalise(from, to) {
-  if (ff(['-i', from, '-vf', "scale='min(1600,iw)':-2", '-frames:v', '1', '-q:v', '3', to]).status !== 0) return false;
+function normalise(from, to, part = null) {
+  const only = part ? `crop=iw*${part[2]}:ih*${part[3]}:iw*${part[0]}:ih*${part[1]},` : '';
+  if (ff(['-i', from, '-vf', `${only}scale='min(1600,iw)':-2`, '-frames:v', '1', '-q:v', '3', to]).status !== 0) return false;
   const r = spawnSync('ffmpeg', ['-v', 'error', '-i', to, '-vf', `scale=${BORDER_W}:${BORDER_H},format=rgb24`, '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 22 }), b = r.status === 0 ? borderOf(r.stdout) : null;
   if (b) {
     const cut = to.replace(/\.jpg$/, '-cut.jpg'), crop = `crop=iw*${(1 - b.left - b.right).toFixed(4)}:ih*${(1 - b.top - b.bottom).toFixed(4)}:iw*${b.left}:ih*${b.top}`;
@@ -481,7 +482,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     const raw = join(dir, `${key}-own.raw`), out = join(dir, `${key}-0.jpg`);
     try {
       const { bytes } = await downloadImage(story.photo.url, raw, { publisher: true, referer: story.photo.pageUrl || null });
-      if (bytes >= 12_000 && normalise(raw, out)) own = out;
+      if (bytes >= 12_000 && normalise(raw, out, cutFor(story, story.photo.url))) own = out;
     } catch { /* the card's copy, below */ }
   }
   // A story whose own picture was taken off has no card picture to fall back on — its first card is words.
@@ -562,7 +563,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
       const raw = join(dir, `${key}-c${n}.raw`), out = join(dir, `${key}-c${n}.jpg`);
       try {
         const { bytes } = await downloadImage(url, raw, { publisher: true, referer: g.pageUrl });
-        if (bytes < 12_000 || !normalise(raw, out)) continue;
+        if (bytes < 12_000 || !normalise(raw, out, cutFor(story, url))) continue;
         const before = distinctPictures(found).length;
         take(out, url, g.pageUrl);
         if (g.file || fromOlderPage(story, g.pageUrl)) found[found.length - 1].file = true;
@@ -659,7 +660,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     k++;
     try {
       const { bytes } = await downloadImage(f.url, raw, {});
-      if (bytes < 12_000 || !normalise(raw, out)) { say(`  file picture of ${f.title}: could not be read (${bytes} bytes)`); continue; }
+      if (bytes < 12_000 || !normalise(raw, out, cutFor(story, f.url))) { say(`  file picture of ${f.title}: could not be read (${bytes} bytes)`); continue; }
     } catch (e) { say(`  file picture of ${f.title}: not fetched (${e.message})`); continue; }
     say(`  file picture of ${f.title}: ${f.file}`);
     const pic = { path: out, url: f.url, pageUrl: `https://en.wikipedia.org/wiki/${encodeURIComponent(f.title.replace(/ /g, '_'))}`,

@@ -962,7 +962,11 @@ export function candidates(edition, { room = MOST_PER_DAY, voice = null, told = 
    was not read three times running, and the photograph itself was never in doubt (2026-12-25). Pure. */
 export const isPicture = link => { try { const u = new URL(String(link)); return /\.(?:jpe?g|png|webp|avif)$/i.test(u.pathname) && !/\/wiki\/File:/i.test(u.pathname); } catch { return false; } };
 export const notFound = (story, pictures) => { const part = story?.plate ? null : story?.openWith; return part && !(pictures || []).some(x => String(x?.url || '').includes(part)) ? part : null; };
-export const askedOf = story => JSON.stringify([story?.openWith || null, story?.pictureAt?.length ? story.pictureAt : null, story?.filesAlso?.length ? story.filesAlso : null, ...(story?.pictureHold?.length ? [story.pictureHold] : []), ...(story?.pictureOld?.length ? [{ old: story.pictureOld }] : []), ...(story?.where ? [{ where: story.where }] : []), ...(story?.onlyPictures?.length ? [{ only: story.onlyPictures }] : [])]);
+/* The part of a picture that is shown, and nothing else of it: [left, top, width, height], 0 to 1 (scenes.mjs --crop). For somebody in it who is
+   not to be seen: Ogi the police dog sat at the feet of the man holding the child it had found, her eyes uncovered, and holding a shot on the dog
+   still left her on the cover and the last page (2026-12-26). Never to take a mark off a picture. Pure. */
+export const cutFor = (story, url) => (story?.pictureCut || []).find(x => x.match && String(url || '').includes(x.match))?.box ?? null;
+export const askedOf = story => JSON.stringify([story?.openWith || null, story?.pictureAt?.length ? story.pictureAt : null, story?.filesAlso?.length ? story.filesAlso : null, ...(story?.pictureHold?.length ? [story.pictureHold] : []), ...(story?.pictureOld?.length ? [{ old: story.pictureOld }] : []), ...(story?.where ? [{ where: story.where }] : []), ...(story?.pictureCut?.length ? [{ cut: story.pictureCut }] : []), ...(story?.onlyPictures?.length ? [{ only: story.onlyPictures }] : [])]);
 /* A picture said by hand to be older than the news, whatever its page: a forecast's own report has no picture of what has not
    fallen yet, and shows last year's (scenes.mjs --old; snow due in Himachal, 2026-12-24). Pure. */
 // (A drawn Reel's poster is no photograph of any day: the OCI order's was stamped FILE, 2026-12-25.)

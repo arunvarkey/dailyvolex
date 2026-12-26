@@ -11,6 +11,7 @@ import { whyNotScenes, whyNotPlate } from './scenes.mjs';
 import { pageOf, reelOut } from './better.mjs';
 import { toldAlready } from './select.mjs';
 import { detailLinesOf } from './compose.mjs';
+import { questionFor, theRest } from '../caption.mjs';
 
 const host = u => { try { const x = new URL(u); return x.protocol === 'https:' ? x.hostname.replace(/^(?:www|m|amp)\./, '') : ''; } catch { return ''; } };
 export const outletsOf = s => [...new Set((s?.sources || []).map(x => String(x?.source || '').trim()).filter(Boolean))];
@@ -49,7 +50,8 @@ export function whyNotFit(s, story, { maps = {}, icons = {} } = {}) {
     ...say('the headline', whyNotHeadline(s.headline, { ...story, headline: story.original, display: story.original })),
     ...say('our line', whyNotOurs(s.ours, story)), ...say('the telling', whyNotTold(s.told, story)), ...whyNotWhole(s.news, s.matters, s.told),
     ...say('the hook', whyNotOpening(s.hook, story)), ...say('the cover', whyNotCover(s.cover, story)),
-    ...(s.ask ? say('the question', whyNotAsk(s.ask, story)) : []), ...(s.send ? say('whom to send it to', whyNotSend(s.send, story)) : ['whom to send it to: nobody is named (send: “someone …”)']), ...(s.scenes?.length ? whyNotScenes(s.scenes, story, { maps, icons }) : []), ...(s.plate ? whyNotPlate(s.plate, story, { maps, icons }) : []),
+    // (told.mjs asked nothing under somebody hurt; a story written by hand did, of a child taken to a hospital, 2026-12-26.)
+    ...(s.ask ? say('the question', [...(questionFor(story.display || story.headline, theRest(story)) ? [] : ['people were hurt in this story, or worse: nothing is asked under it']), ...whyNotAsk(s.ask, story)]) : []), ...(s.send ? say('whom to send it to', whyNotSend(s.send, story)) : ['whom to send it to: nobody is named (send: “someone …”)']), ...(s.scenes?.length ? whyNotScenes(s.scenes, story, { maps, icons }) : []), ...(s.plate ? whyNotPlate(s.plate, story, { maps, icons }) : []),
   ];
 }
 

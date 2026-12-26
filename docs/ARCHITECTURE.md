@@ -4025,6 +4025,12 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    none: India may take seven of the eight and the world the last. LeBron against his son had gone out at six and was not in the day's
    eight. The weightiest story of sport, science or money that was posted, and in which nobody died, is taken first now and shown last;
    and what is left to fill is filled with what was not posted before what was (`pick`, `lib/roundup.mjs`).
+208. **The part of a picture that may be seen** (26 December). The best photograph of Ogi, the police dog who found a lost girl of three,
+   has the girl in it too, in the sergeant's arms and with her eyes uncovered. A shot can be held on the dog (`--hold`), but the opening,
+   the cover and the last page take the picture whole. `scenes.mjs --crop "part|0,0.44,1,0.56"` (`pictureCut`, `cutFor`) cuts it as it is
+   fetched, so nothing after that has the rest of it. It needs `--only`: the same photograph from another newsroom would come in whole.
+   Never to take a mark off a picture. And a story written by hand is held to the rule a list's is: nothing is asked under somebody hurt.
+
 
 ## What still grows
 

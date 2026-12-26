@@ -137,6 +137,8 @@ sentence that begins with a word the last one ended on.
   `--at "part|sentence|word"` sets a photograph on the words it belongs to. `--hold "part|0.25"` says how far
   across it the subject stands, when a shot drifts off it: no second with the subject out of the frame. A
   newsroom's name on a microphone or a wall is `motion.mjs --drop`.
+  Somebody in a good picture who is not to be seen (a child's face): `--crop "part|left,top,width,height"` with
+  `--only`, 0 to 1, shows only that part, on the cover and the last page too. Never to take a mark off.
   For a death: that person, alone, looking as people knew them; no former partner, no party's stage.
 
 **The owner sends a video of a news event.** Find out what it shows (place, day,

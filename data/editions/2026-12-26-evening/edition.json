@@ -3545,7 +3545,7 @@
           "coverKey": "1|Black, and only a year old",
           "drawn": "2026-12-26T15:03:46.580Z",
           "seconds": 40,
-          "checked": null,
+          "checked": "2026-12-26T15:37:07.666Z",
           "motion": {
             "made": "2026-12-26T15:03:46.580Z",
             "script": "It is about one or two years old, and the reserve calls it the next generation.",
@@ -3715,8 +3715,64 @@
               "heard": 0.99,
               "bad": []
             },
-            "tries": 1
-          }
+            "tries": 1,
+            "whole": true
+          },
+          "against": {
+            "better": [
+              "Sharper pictures",
+              "A steadier speaking pace",
+              "Told as a story, one thing running into the next",
+              "An opening line that is not the headline again",
+              "Nothing said twice",
+              "Where and when, on the first picture"
+            ],
+            "best": [
+              "Shorter",
+              "A quicker opening line",
+              "More pictures",
+              "Bigger pictures",
+              "Bigger words",
+              "A clearer voice",
+              "Fewer words on the cover",
+              "A better ending",
+              "Nothing too long for one breath",
+              "Plainer words",
+              "An opening that fills the screen",
+              "No empty moment after the opening line",
+              "Numbers that stand out",
+              "The person stays in the picture",
+              "A whole story: what is new, and why it matters",
+              "Numbers right from the moment they show",
+              "Drawings that come in as they are said",
+              "A line that shows how little is left",
+              "Drawings that move",
+              "A last page that says what happened",
+              "Every picture seen before one comes back",
+              "An opening that comes closer with each word",
+              "Drawings on the story's own photograph",
+              "Words you can read ahead of the voice",
+              "Times said as people say them",
+              "No shot that waits",
+              "What is new and why it matters, marked",
+              "No picture too dark to see",
+              "How many newsrooms it was checked against",
+              "A first second that moves",
+              "A second, closer shot in the opening",
+              "Opening words that land as they are said",
+              "An end that runs into the beginning",
+              "Asked for to be sent on",
+              "The word that matters jumps as it is said",
+              "Who to send it to, by the story",
+              "An opening held on the person",
+              "More of it our own work"
+            ],
+            "behind": [
+              "Quicker cuts",
+              "No shot seen twice"
+            ]
+          },
+          "alone": "2026-12-26T15:37:07.666Z"
         }
       ]
     },
@@ -5951,17 +6007,17 @@
           "coverLine": "The nose that found her",
           "hook": "She was three, and lost in the rain for two nights.",
           "told": [
-            "It was near Elliotdale, in South Africa, where a little girl lost her way home on Tuesday, and for more than a day nobody could find her.",
-            "Then on Christmas Eve a police dog called Ogi came, a Belgian shepherd of five, with the sergeant who holds the lead.",
-            "In less than an hour the two of them were in the bushes, and there she was, weak and confused, but alive.",
-            "She had been out in heavy rain with nothing to eat or drink, and was taken to a hospital.",
+            "It was near Elliotdale, in South Africa, on Tuesday, and she had lost her way home.",
+            "People searched for more than a day and could not find her, until on Christmas Eve a police dog called Ogi came, a Belgian shepherd of five.",
+            "In less than an hour Ogi and the sergeant who holds the lead were in the bushes, and there she was, weak and confused, but alive.",
+            "She had been out in heavy rain with nothing to eat or drink, so she was taken to a hospital.",
             "What the searchers could not do in a day, one dog's nose did in under an hour."
           ],
           "whole": {
-            "news": "In less than an hour the two of them were in the bushes, and there she was, weak and confused, but alive.",
+            "news": "In less than an hour Ogi and the sergeant who holds the lead were in the bushes, and there she was, weak and confused, but alive.",
             "matters": "What the searchers could not do in a day, one dog's nose did in under an hour."
           },
-          "toldAt": "2026-12-26T15:19:13.369Z",
+          "toldAt": "2026-12-26T15:37:54.435Z",
           "looked": [
             {
               "say": "A girl of three was found alive near Elliotdale, in South Africa's Eastern Cape, on Christmas Eve, Thursday December 24, 2026, after two nights lost in heavy rain.",
@@ -5996,7 +6052,6 @@
               ]
             }
           ],
-          "ask": "Has a dog ever helped you?",
           "send": "someone who loves dogs",
           "picturePages": [
             "now:https://www.timeslive.co.za/news/2026-12-26-k9-tracker-dog-finds-missing-three-year-old-girl-alive-after-two-day-search/",
@@ -6022,7 +6077,16 @@
                     28.68
                   ]
                 }
-              ]
+              ],
+              "stay": true
+            },
+            {
+              "say": 2,
+              "word": "searched",
+              "kind": "number",
+              "big": "More than a day",
+              "small": "and nobody had found her",
+              "icon": "search"
             },
             {
               "say": 3,
@@ -6038,15 +6102,8 @@
                   "label": "But alive",
                   "icon": "heart-pulse"
                 }
-              ]
-            },
-            {
-              "say": 4,
-              "word": "rain",
-              "kind": "number",
-              "big": "Two nights",
-              "small": "in heavy rain, with no food",
-              "icon": "cloud-rain"
+              ],
+              "stay": true
             },
             {
               "say": 5,
@@ -6081,6 +6138,59 @@
             {
               "url": "https://cdn.briefly.co.za/images/1200x675/d6683006bcccbe3b.jpeg?v=1",
               "page": "https://briefly.co.za/people/262727-k9-ogi-finds-missing-year-girl-alive-eastern-cape-nights-rain/"
+            }
+          ],
+          "onlyPictures": [
+            "42IQS5IF7REJ",
+            "4P7RTTUNVV",
+            "966107163_409"
+          ],
+          "openWith": "42IQS5IF7REJ",
+          "pictureCut": [
+            {
+              "match": "42IQS5IF7REJ",
+              "box": [
+                0,
+                0.44,
+                1,
+                0.56
+              ]
+            }
+          ],
+          "pictureHold": [
+            {
+              "match": "42IQS5IF7REJ",
+              "at": 0.47,
+              "top": 0.3
+            },
+            {
+              "match": "966107163_409",
+              "at": 0.55
+            },
+            {
+              "match": "4P7RTTUNVV",
+              "at": 0.45
+            }
+          ],
+          "where": "Elliotdale · December 24",
+          "revised": 1,
+          "pictureAt": [
+            {
+              "match": "42IQS5IF7REJ",
+              "say": 2,
+              "word": "Christmas",
+              "again": true
+            },
+            {
+              "match": "966107163_409",
+              "say": 3,
+              "word": "sergeant",
+              "again": true
+            },
+            {
+              "match": "4P7RTTUNVV",
+              "say": 4,
+              "word": "hospital"
             }
           ]
         }
@@ -10724,6 +10834,6 @@
     "1 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T15:19:13.369Z",
-  "revisedAt": "2026-12-26T15:34:35.328Z",
+  "revisedAt": "2026-12-26T15:37:54.435Z",
   "checkedAt": "2026-12-26T15:19:13.369Z"
 }
