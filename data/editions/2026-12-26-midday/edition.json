@@ -2079,7 +2079,8 @@
               "kind": "number",
               "big": "3 am",
               "small": "when the snow came down",
-              "icon": "clock"
+              "icon": "clock",
+              "stay": true
             },
             {
               "say": 2,
@@ -2120,6 +2121,15 @@
               "stay": true
             },
             {
+              "say": 4,
+              "word": "another",
+              "kind": "number",
+              "big": "3 dead in Gurez",
+              "small": "another avalanche, the same night",
+              "icon": "mountain",
+              "stay": true
+            },
+            {
               "say": 5,
               "word": "road",
               "kind": "number",
@@ -2142,7 +2152,12 @@
           ],
           "where": "Dras · Saturday",
           "photoPassed": [
-            "https://www.news18.com/india/two-killed-six-missing-after-avalanche-hits-ladakhs-dras-vehicles-trapped-under-snow-10484003.html"
+            "https://www.news18.com/india/two-killed-six-missing-after-avalanche-hits-ladakhs-dras-vehicles-trapped-under-snow-10484003.html",
+            "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWM3ZmYyNTIwLTAxMDgtMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
+            "https://img-cdn.publive.online/fit-in/1200x675/filters:format(webp)/greater-kashmir/media/media_files/2026/12/26/avalanche-2026-12-26-13-04-31.jpeg",
+            "https://staticimg.amarujala.com/assets/images/2026/12/26/lthathakha-ma-hamasakhalna_73ef45ed085b1801a2cfc3ab4842d442.jpeg?w=1200&dpr=1.0",
+            "https://www.dailyexcelsior.com/sortd-service/imaginary/v22-01/jpg/large/high?url=cHVibGlzaC1kYWlseWV4Y2Vsc2lvci1jb20tcHJvZC1zb3J0ZC9tZWRpYTIxNzZhZmIwLTAxMDQtMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
+            "https://static.india.com/wp-content/uploads/2026/12/breaking-17.jpg"
           ],
           "articlePhotoError": "News18: fetch failed; NDTV: fetch failed",
           "photoError": "no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
@@ -2171,7 +2186,27 @@
               "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWM3ZmYyNTIwLTAxMDgtMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
               "page": "https://www.tribuneindia.com/news/ladakh/avalanche-near-minamarg-in-ladakh-triggers-rescue-operation-amid-heavy-snowfall"
             }
-          ]
+          ],
+          "photoPassedLooks": [
+            "12c68c1c99b5f08f",
+            "3903061c3c36b10d",
+            "82888081c1c4c74f",
+            "2044520020a2838d",
+            "b2c28f3c78793219",
+            "202c5f7efcf8f13c",
+            "03810c1e170c0d1b",
+            "0100a79d390f0e1a",
+            "0f4b6323636b3226",
+            "0f95a1e4a9c9e953"
+          ],
+          "plate": {
+            "icons": [
+              "mountain",
+              "truck",
+              "snowflake"
+            ],
+            "tone": "teal"
+          }
         },
         {
           "headline": "Rohit Pawar calls meeting of NCP(SP) leaders who quit over Delimitation Bill",

@@ -133,8 +133,9 @@ export const STOCKISH = /istock|gettyimages|getty-images|shutterstock|depositpho
    newsroom's library picture. The Hindu's "…/LANDSCAPE_1200/Fire.jpg" for
    the Surat fire was firefighters in silhouette against a wall of flame —
    no fire of that day. Of the 194 pictures in the kept lists, it is the one
-   so named. */
-const GENERIC_NAME = /^(?:fire|fires|blaze|flames?|accident|crash|road-?accident|police|cops?|court|courtroom|judge|gavel|hospital|ambulance|arrest|arrested|handcuffs?|rain|rains|flood|floods|generic|crime|murder|death|dead|body|dead-?body|suicide|rape|money|currency|rupee|notes|cash|school|students|exam|doctor|doctors|patients?|vaccine|virus|bank|banks|stock-?market|sensex|gold|petrol|fuel|train|railway|flight|plane|aircraft|airport|paper|papers|documents?|answer-?sheets?|exam-?hall)$/i;
+   so named. …and a newsroom's own banner: "breaking-17.jpg", the word BREAKING over a picture of the site's front page, opened the Reel
+   of the avalanche at Dras (2026-12-26, seen before it was sent). */
+const GENERIC_NAME = /^(?:breaking(?:[-_ ]?news)?|live[-_ ]?updates?|fire|fires|blaze|flames?|accident|crash|road-?accident|police|cops?|court|courtroom|judge|gavel|hospital|ambulance|arrest|arrested|handcuffs?|rain|rains|flood|floods|generic|crime|murder|death|dead|body|dead-?body|suicide|rape|money|currency|rupee|notes|cash|school|students|exam|doctor|doctors|patients?|vaccine|virus|bank|banks|stock-?market|sensex|gold|petrol|fuel|train|railway|flight|plane|aircraft|airport|paper|papers|documents?|answer-?sheets?|exam-?hall)$/i;
 /* And one named for a building that stands for an institution, numbered
    as a library numbers it: "…/U.S._Capitol_21351.jpg" in the Senate's Reel,
    no vote of that night. */
