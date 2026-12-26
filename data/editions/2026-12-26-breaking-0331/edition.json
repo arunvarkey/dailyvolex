@@ -496,7 +496,62 @@
           "whole": {
             "news": "Three people were killed, a mother and her small boy, and another young woman.",
             "matters": "A girl is still missing, and her neighbours went out in the dark to look for her."
-          }
+          },
+          "plate": {
+            "icons": [
+              "mountain",
+              "snowflake",
+              "house"
+            ],
+            "tone": "indigo"
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "Angayikot",
+              "kind": "number",
+              "big": "1:40 am",
+              "small": "Angayikot, in the Gurez valley",
+              "icon": "mountain",
+              "stay": true
+            },
+            {
+              "say": 2,
+              "word": "Three",
+              "kind": "number",
+              "big": "3 people killed",
+              "small": "a mother, her boy, a young woman",
+              "icon": "users",
+              "stay": true
+            },
+            {
+              "say": 3,
+              "word": "missing",
+              "kind": "number",
+              "big": "One girl missing",
+              "small": "her neighbours went to look",
+              "icon": "search",
+              "stay": true
+            },
+            {
+              "say": 4,
+              "word": "snow",
+              "kind": "number",
+              "big": "Still snowing",
+              "small": "so it is hard for help to come",
+              "icon": "snowflake",
+              "stay": true
+            },
+            {
+              "say": 5,
+              "word": "seven",
+              "kind": "number",
+              "big": "7 or more houses",
+              "small": "are damaged",
+              "icon": "house",
+              "stay": true
+            }
+          ]
         }
       ],
       "posts": [
