@@ -57,7 +57,7 @@ import { placeSaid, MOST_FILE, titlesFor, wikiQuery, filePictures, withNamesakes
 import { BOT_AGENT } from './lib/agent.mjs';
 import { score, wav } from './lib/score.mjs';
 import { imagesFromArticle, isFurniture, biggerVariants } from './lib/articleimage.mjs';
-import { waitsFor, toMind, nextAt, sayTime } from './lib/auto.mjs';
+import { waitsFor, toMind, nextAt, sayTime, asTold } from './lib/auto.mjs';
 import { finder, nameIn, willNotBeRead } from './lib/roundabout.mjs';
 import { fetchFeed } from './lib/rss.mjs';
 import { isPng, pngsLast, PNG_WHILE, coverageFeeds, otherReports, isStockish, fileWanted, fileByAddress } from './lib/newspics.mjs';
@@ -1451,7 +1451,7 @@ async function review() {
     ffOk(['-i', join(ROOT, p.files[0]), '-vf', [...numbersOn(p.motion ? m.shown : [], (m.pictures || []).length, p.seconds), `fps=1,scale=340:-1,tile=8x${Math.ceil((p.seconds + 1) / 8)}`].join(','), '-frames:v', '1', sheet]);
     const lost = p.motion ? notFound(story, m.pictures) : null;
     const stands = [...(m.ear ? m.ear.bad : ['nobody has listened to it (automation/ear-setup.sh)']), ...(lost ? [`the picture it was to open on was not found: “${lost}” (scenes.mjs --pages another page of it, or --open another)`] : []), ...(m.heard != null && m.heard < HEARD_ENOUGH ? [`${Math.round(100 * m.heard)}% heard as it was made`] : []),
-      ...(p.motion && !whole ? ['its story is not told whole'] : []), ...(p.motion && whyStill(m) ? [whyStill(m)] : []), ...(p.motion ? whyChoppy(story?.told).map(w => `it is read like a list: ${w}`) : []), ...(whole && ![whole.news, whole.matters].every(x => String(m.narration || '').includes(x)) ? ['it was told again since'] : []),
+      ...(p.motion && !whole ? ['its story is not told whole'] : []), ...(p.motion && whyStill(m) ? [whyStill(m)] : []), ...(p.motion ? whyChoppy(story?.told).map(w => `it is read like a list: ${w}`) : []), ...(p.motion && !asTold(story, p) ? ['it was told again since'] : []),
       ...(side.ok ? [] : [`better than the last one posted in ${side.better.length} points, not five: still to better ${side.behind.join(', ')}`])];
     wrong += stands.length ? 1 : 0;
     say(`\n${stands.length ? '🔴' : '✅'} ${p.id} — ${p.seconds} s${m.ear ? `, ${Math.round(100 * m.ear.heard)}% heard` : ''}${out(p.id) ? ' (approved or posted: left as it is)' : ''}`);
@@ -1523,7 +1523,7 @@ async function checkedReels() {
     if (p.motion) {
       const story = find(edition, p.of)?.story, whole = wholeOf(story);
       if (!whole) throw new Error(`${id}: its story is not told whole — which sentence is the news, and which says why it matters? (told.mjs --news N --matters N, or tell it again)`);
-      if (![whole.news, whole.matters].every(x => String(p.motion.narration || '').includes(x))) throw new Error(`${id}: it was told again since this film was made — it is made again first`);
+      if (!asTold(story, p)) throw new Error(`${id}: it was told again since this film was made — it is made again first`);
       const choppy = whyChoppy(story.told);
       if (choppy.length) throw new Error(`${id}: it is told like a list, not a story — ${choppy.join('; ')}`);
       if (whyStill(p.motion)) throw new Error(`${id}: ${whyStill(p.motion)}`);

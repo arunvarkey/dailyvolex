@@ -136,8 +136,10 @@ export function waitsFor(story, post = null, drawnAlone = DRAWN_ALONE) {
   return WAITS.map(([what, any, exact]) => ({ what, word: (any.exec(text) || (exact && exact.exec(text)) || [])[0] || '' })).filter(x => x.word);
 }
 
-/* Is the film the story as it is told now? One told again — it had moved on — has a Reel that says the old thing until it is made again. */
-export const asTold = (story, post) => { const said = String(post?.motion?.narration || ''); return !!said && (story?.told || []).every(x => said.includes(x)); };
+/* Is the film the story as it is told now? One told again — it had moved on — has a Reel that says the old thing until it is made again.
+   Its opening line is asked too: "For 45 years, nobody …" was put right to "since 1979" with not a word of the telling changed, and the
+   film that still said 45 could have been passed, or tapped (2026-12-26). Of 76 Reels of four days, it finds the three told again that hour. */
+export const asTold = (story, post) => { const said = String(post?.motion?.narration || ''); return !!said && [story?.hook, ...(story?.told || [])].filter(Boolean).every(x => said.includes(x)); };
 
 /* May this one go by itself at `at`? `ready` is a Reel of lib/board.mjs's shelf: looked at, not out, not lined up,
    not withdrawn, its story not told by another Reel. */

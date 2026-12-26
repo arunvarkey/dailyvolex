@@ -12094,6 +12094,9 @@ ok('and the word above the headline follows the desk',
     return /listsBefore = \(today\.earlier \|\| \[\]\)/.test(src) && /editions: \[data, \.\.\.breakingEds, \.\.\.earlierEds\]/.test(src); })());
   ok('a story told again since its film was made has no film to tap until the new one is there', (() => {
     const at = told => { const l = { ...list, sections: [{ ...list.sections[0], stories: [story('world-1', { told: ['At least eight are dead.', 'Nobody knows how many are inside.'] })], posts: [video('world-1', { motion: { made: '2026-12-22T20:00:00Z', narration: told } })] }] }; return B.reelsOf({ editions: [l], ledger: [], waiting: [], now }); };
+    // …nor when only its opening line was put right ("For 45 years", which was 1979).
+    const hook = h => { const l = { ...list, sections: [{ ...list.sections[0], stories: [story('world-1', { hook: 'Since 1979, nobody had.', told: ['He did it.'] })], posts: [video('world-1', { motion: { made: '2026-12-22T20:00:00Z', narration: h + ' He did it.' } })] }] }; return B.reelsOf({ editions: [l], ledger: [], waiting: [], now }).ready.length; };
+    if (hook('For 45 years, nobody had.') !== 0 || hook('Since 1979, nobody had.') !== 1) return false;
     const old = at('The hook. Five are dead. Nobody knows how many are inside.'), good = at('The hook. At least eight are dead. Nobody knows how many are inside.');
     return !old.ready.length && old.checking[0]?.moved === true && good.ready.length === 1 && !good.checking.length && /the story has moved on/.test(readFileSync(join(TEST_ROOT, 'index.html'), 'utf8')); })());
   ok('a time always has its day: today, tomorrow, then the day by name, by India\'s calendar',
