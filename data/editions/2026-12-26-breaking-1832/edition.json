@@ -1,0 +1,431 @@
+{
+  "id": "2026-12-26-breaking-1832",
+  "kind": "breaking",
+  "builtAt": "2026-12-26T18:32:13.478Z",
+  "pool": 2107,
+  "feedErrors": [
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2107,
+    "published": 1,
+    "refused": 1964,
+    "consideredNotChosen": 142,
+    "byRule": {
+      "older than the window": {
+        "count": 1910,
+        "samples": [
+          {
+            "title": "Zelensky warns of potential 'massive' Russian strikes ahead of next ceasefire",
+            "source": "BBC News"
+          },
+          {
+            "title": "Unrest grows in Bangladesh border town ahead of Sheikh Hasina's planned return",
+            "source": "BBC News"
+          },
+          {
+            "title": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
+            "source": "BBC News"
+          },
+          {
+            "title": "At least 14 elderly people killed in retirement home fire in Brazil",
+            "source": "BBC News"
+          },
+          {
+            "title": "Japan's defence minister admits failures over soldier's death",
+            "source": "BBC News"
+          },
+          {
+            "title": "Love Is Blind South Africa fuels debate over paying bride prices",
+            "source": "BBC News"
+          },
+          {
+            "title": "Bruce Willis' wife calls for US dementia registry",
+            "source": "BBC News"
+          },
+          {
+            "title": "Al Jazeera network banned from operating in Pakistan",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 29,
+        "samples": [
+          {
+            "title": "Why are tensions high between the US and Cuba right now?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Iraq puts security forces on highest alert after militia threat",
+            "source": "Reuters"
+          },
+          {
+            "title": "Iraq puts security forces on highest alert after militia threat",
+            "source": "Reuters"
+          },
+          {
+            "title": "Mada Masr case in Egypt puts independent journalism on trial",
+            "source": "DW"
+          },
+          {
+            "title": "Costly electricity, flour reverse weekly inflation's declining trend",
+            "source": "Dawn"
+          },
+          {
+            "title": "News Archives for World - 2026-12-26",
+            "source": "Dawn"
+          },
+          {
+            "title": "West Asia crisis, fuel diversification shape India's petroleum sector in 2026",
+            "source": "Times of India"
+          },
+          {
+            "title": "Canadian government updates travel advisory for India",
+            "source": "News On AIR"
+          }
+        ]
+      },
+      "not news": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "Israeli fire kills at least 4 people in Gaza, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "Boeing chartered flight from Havana to Miami under scrutiny amid US-Cuba tensions: What we know",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Israeli fire kills at least 4 people in Gaza, and other Mideast news",
+            "source": "NPR"
+          },
+          {
+            "title": "WATCH: Iranians express hope for peace in the coming year",
+            "source": "Dawn"
+          },
+          {
+            "title": "IND vs SL 3rd T20I predicted XI: Will India make changes in starting lineup in Pune after sealing series at Cuttack",
+            "source": "Yahoo Sports"
+          },
+          {
+            "title": "Rs 25 lakh for SRK's head: Right-wing outfit announces bounty over King scene row",
+            "source": "India Today"
+          },
+          {
+            "title": "Invest in plots or flats? CA explains how his ₹3.5 crore Agra land investment grew to ₹7.5 crore — Details here",
+            "source": "Mint"
+          },
+          {
+            "title": "South Africa vs England cricket: Dale Steyn backs Proteas to win Test series 2-1 as he praises Joe Root and Sonny Baker",
+            "source": "Sky Sports"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "Answers to global problems lie in Sanatan knowledge: Amit Shah",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "PM Modi's 8-day tour, 3 trade deals stunned world: Amit Shah",
+            "source": "India Today"
+          },
+          {
+            "title": "Congress announces first list of 11 candidates for 2027 Goa Assembly polls",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Goa Assembly Elections 2027: Congress Releases First List Of 11 Candidates, Retains 3 Sitting MLAs",
+            "source": "News18"
+          },
+          {
+            "title": "Nari Shakti Vandan Adhiniyam will transform women’s political representation, says Nirmala Sitharaman",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Rs 3,000 Monthly Hike For J&K SPOs: 27,666 Personnel Benefit; Families Thank Dr Jitendra Singh, Amit Shah",
+            "source": "News18"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "Ukraine",
+            "source": "AP News"
+          },
+          {
+            "title": "Fortune India: Eco Wrap",
+            "source": "Fortune India"
+          },
+          {
+            "title": "SIR: What Counts",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "Freebies Rock Economy: RBI",
+            "source": "The Financial World"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Scientists taught rats to drive tiny cars for an unusual experiment; the results revealed how their surro",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Scientists in South Korea 3D-printed spheres and cylinders with areas that attract and repel water; when",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Scientists taught rats to drive tiny cars for an unusual experiment; the results revealed how their surro",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Operation Sindoor: AFT rejects bail to IAF officer jailed for failing to follow operational orders; what tribunal said",
+            "source": "Mint"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 29,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 32,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 7,
+    "cna-asia": 14,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 1,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 12,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 20,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 24,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 6,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "2 women killed, 24 injured in Riyadh by debris from intercepted Houthi missile",
+          "display": "2 women killed, 24 injured in Riyadh by debris from intercepted Houthi missile",
+          "original": "2 women killed, 24 injured in Riyadh by debris from intercepted Houthi missile",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Dawn",
+                "title": "2 women killed, 24 injured in Riyadh by debris from intercepted Houthi missile",
+                "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQ3pMWkd0WkhONlBDMTh6R00zMjgybFBCaHpuTFozd0pSU3pBV3VQeFdvZTA5YkNGMzhZRnk4RDF0OS1CMThEWG9QX1NJcG8yZVRzOHJlWjZQNHBmYk9zektpdHZpLUVrdjlRM0o0cEpZN21ibFZUckRWcUVMOXNzTzVieER3a1N4NEpxelo1MElBc3dOTUlQTlFhX1NpVGEyRDI1M1lZTjFaX1QxcGo3OQ?oc=5",
+                "owner": "Pakistan Herald Publications",
+                "funding": "commercial",
+                "country": "PK",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "Missile debris kills two women in Riyadh as Yemen fighting intensifies",
+                "link": "https://www.aljazeera.com/news/2026/12/26/missile-debris-kills-two-women-in-riyadh-as-yemen-fighting-intensifies?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Two women killed in Riyadh by shrapnel from intercepted Houthi missile",
+                "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNYXJwSWxxSFVQNFc0SjVCa3k4WFNaWlFidGtreXdDYzNyQTlOTS11a1lOUkNESy10T1YySG1PRVNPUXZQa2dPZFFLM0RKdXFIWnhFc0JoR2loMDg5c1RFbkJYeU0xUjZQYkd5bWtrN2NmRUZlSUdTUC1zbU41TDVrd1FQeHp3cHFSNGdSVWkwcHhxeXc4OFFmU2FoZks2RV81RlcxclJrNnJPV2VuVmNLRmpiaGp4bFJueGRxdjdXLURha21lUjJuZA?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Al Jazeera · Dawn",
+          "sourceNames": [
+            "Reuters",
+            "Al Jazeera",
+            "Dawn"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Government of Qatar",
+            "Pakistan Herald Publications"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "QA",
+            "PK"
+          ],
+          "fundings": [
+            "trust",
+            "state",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat"
+          ],
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQ3pMWkd0WkhONlBDMTh6R00zMjgybFBCaHpuTFozd0pSU3pBV3VQeFdvZTA5YkNGMzhZRnk4RDF0OS1CMThEWG9QX1NJcG8yZVRzOHJlWjZQNHBmYk9zektpdHZpLUVrdjlRM0o0cEpZN21ibFZUckRWcUVMOXNzTzVieER3a1N4NEpxelo1MElBc3dOTUlQTlFhX1NpVGEyRDI1M1lZTjFaX1QxcGo3OQ?oc=5",
+          "summary": "First conflict-related deaths in Riyadh since October come as renewed fighting deepens Yemen’s humanitarian crisis.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "First conflict-related deaths in Riyadh since October come as renewed fighting deepens Yemen’s humanitarian crisis.",
+            "The deaths on Saturday were the first reported in Riyadh from such attacks since October."
+          ],
+          "readFrom": "Al Jazeera",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNYXJwSWxxSFVQNFc0SjVCa3k4WFNaWlFidGtreXdDYzNyQTlOTS11a1lOUkNESy10T1YySG1PRVNPUXZQa2dPZFFLM0RKdXFIWnhFc0JoR2loMDg5c1RFbkJYeU0xUjZQYkd5bWtrN2NmRUZlSUdTUC1zbU41TDVrd1FQeHp3cHFSNGdSVWkwcHhxeXc4OFFmU2FoZks2RV81RlcxclJrNnJPV2VuVmNLRmpiaGp4bFJueGRxdjdXLURha21lUjJuZA?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/26/missile-debris-kills-two-women-in-riyadh-as-yemen-fighting-intensifies?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQ3pMWkd0WkhONlBDMTh6R00zMjgybFBCaHpuTFozd0pSU3pBV3VQeFdvZTA5YkNGMzhZRnk4RDF0OS1CMThEWG9QX1NJcG8yZVRzOHJlWjZQNHBmYk9zektpdHZpLUVrdjlRM0o0cEpZN21ibFZUckRWcUVMOXNzTzVieER3a1N4NEpxelo1MElBc3dOTUlQTlFhX1NpVGEyRDI1M1lZTjFaX1QxcGo3OQ?oc=5",
+              "source": "Dawn",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-26T18:03:39.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 17.85,
+          "articlePhotoError": "Reuters: the article declares no picture; Dawn: HTTP 429",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “2 women killed, 24 injured in Riyadh by debris from intercepted Houthi missile”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "2 women killed, 24 injured in Riyadh by debris from intercepted Houthi missile",
+          "files": [
+            "data/editions/2026-12-26-breaking-1832/world/1/slide-1.jpg",
+            "data/editions/2026-12-26-breaking-1832/world/1/slide-2.jpg",
+            "data/editions/2026-12-26-breaking-1832/world/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-26-breaking-1832/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-26-breaking-1832/world/1/small.jpg",
+          "drawn": "2026-12-26T18:32:19.042Z",
+          "alts": "data/editions/2026-12-26-breaking-1832/world/1/alt.json",
+          "caption": "data/editions/2026-12-26-breaking-1832/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "Feeds that failed: newslaundry: answered, with no stories in it"
+  ]
+}
