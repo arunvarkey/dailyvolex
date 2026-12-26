@@ -450,7 +450,7 @@
           "backdrop": "editorial",
           "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Avalanche in Kashmir’s Bandipora kills three people, and a girl is missing”.",
           "ours": "It came down in the middle of the night, and heavy snow is slowing the search.",
-          "revised": 5,
+          "revised": 8,
           "noPhoto": true,
           "photoPassed": [
             "https://www.news18.com/india/killed-minor-girl-missing-as-avalanche-hits-jks-bandipora-amid-heavy-snowfall-10483718.html",
@@ -464,10 +464,39 @@
                 "https://www.deccanherald.com/india/jammu-and-kashmir/jammu-and-kashmir-3-killed-1-missing-as-avalanche-hits-bandipora-district-4267973",
                 "https://kashmirlife.net/three-killed-girl-missing-as-avalanche-hits-gurez-village-several-houses-damaged-467117/"
               ]
+            },
+            {
+              "say": "Two of the three who died were women, one 35 and one 21, and the third was a small boy; the 35-year-old was the boy's mother.",
+              "from": [
+                "https://kashmirlife.net/three-killed-girl-missing-as-avalanche-hits-gurez-village-several-houses-damaged-467117/",
+                "https://www.dnaindia.com/india/report-jammu-and-kashmir-avalanche-3-killed-including-5-year-old-child-in-bandipora-s-gurez-rescue-underway-3226009"
+              ]
+            },
+            {
+              "say": "It hit Angayikot, a village in the Gurez valley in Kashmir, around 1:40 am on Saturday, and local residents rushed to search for people under the snow.",
+              "from": [
+                "https://kashmirlife.net/three-killed-girl-missing-as-avalanche-hits-gurez-village-several-houses-damaged-467117/",
+                "https://www.deccanherald.com/india/jammu-and-kashmir/jammu-and-kashmir-3-killed-1-missing-as-avalanche-hits-bandipora-district-4267973"
+              ]
             }
           ],
           "theirHeadline": "Jammu and Kashmir: 3 killed, seven-year-old missing as avalanche hits Bandipora district",
-          "ownHeadline": true
+          "ownHeadline": true,
+          "coverLine": "The snow came at night",
+          "hook": "At 1:40 at night, the snow came down on a village.",
+          "send": "someone with family in Kashmir",
+          "told": [
+            "It was an avalanche, and it hit Angayikot, high in the Gurez valley in Kashmir.",
+            "Three people were killed, a mother and her small boy, and another young woman.",
+            "A girl is still missing, and her neighbours went out in the dark to look for her.",
+            "But the snow has not stopped, so it is hard for help to get there.",
+            "At least seven houses are damaged, and the search is still on."
+          ],
+          "toldAt": "2026-12-26T03:37:24.052Z",
+          "whole": {
+            "news": "Three people were killed, a mother and her small boy, and another young woman.",
+            "matters": "A girl is still missing, and her neighbours went out in the dark to look for her."
+          }
         }
       ],
       "posts": [
@@ -498,6 +527,6 @@
     "no photo — no picture — the owner’s choice",
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it"
   ],
-  "revisedAt": "2026-12-26T03:33:57.802Z",
+  "revisedAt": "2026-12-26T03:37:24.052Z",
   "checkedAt": "2026-12-26T03:31:38.431Z"
 }
