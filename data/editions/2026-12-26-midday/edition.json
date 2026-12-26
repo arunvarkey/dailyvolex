@@ -3489,11 +3489,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India-UK trade deal implementation strengthens bilateral ties in 2026”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India-UK trade deal implementation strengthens bilateral ties in 2026”. The card carries the photograph published with the report.",
+          "withdrawn": "a year-end piece on how well a deal is going: publicity"
         },
         {
           "headline": "Bus Runs Over People Near Delhi's Lotus Temple, Several Injured",
-          "display": "Bus Runs Over People Near Delhi's Lotus Temple, Several Injured",
+          "display": "Bus loses control near Delhi’s Lotus Temple and hits four people",
           "original": "Bus Runs Over People Near Delhi's Lotus Temple, Several Injured",
           "truncated": false,
           "lostAttribution": false,
@@ -3579,18 +3580,6 @@
             "The police has taken the driver of the bus into police custody to question him regarding the sequence of events leading to the road crash."
           ],
           "readFrom": "Hindustan Times",
-          "more": [
-            [
-              "No loss of life has been reported, the police said.",
-              "Deputy commissioner of police (southeast) Vineet Kumar said that around 1 pm, the driver lost control of the vehicle near the temple marking, resulting in injuries to four people.",
-              "The injured were shifted to a nearby hospital in police patrol vehicles."
-            ],
-            [
-              "The mishap happened around 1.45pm on Monday.",
-              "The bus driver, Sanjay Kumar, 46, was arrested and was sent to judicial custody for 14 days by a city court on Thursday.",
-              "During the hearing, the Delhi Police informed the court that Kumar neither applied the brakes nor pressed the emergency stop button in the vehicle, despite remaining conscious during the collision."
-            ]
-          ],
           "feedImage": "https://c.ndtvimg.com/2026-12/tfuxmmrzt_bus-kalkaji-accident_625x300_26_December_26.jpeg",
           "sources": [
             {
@@ -3615,21 +3604,20 @@
           "tier": "notable",
           "score": 10.3,
           "addedAt": "2026-12-26T11:33:32.255Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-23.jpg",
-            "credit": "Photo: NDTV",
-            "license": "publisher",
-            "pageUrl": "https://www.ndtv.com/delhi-news/kalkaji-bus-crash-bus-runs-over-people-outside-delhis-lotus-temple-several-injured-sangam-vihar-dtc-bus-crash-12514679#publisher=newsstand",
-            "query": "(the feed)",
-            "url": "https://c.ndtvimg.com/2026-12/tfuxmmrzt_bus-kalkaji-accident_625x300_26_December_26.jpeg",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bus Runs Over People Near Delhi's Lotus Temple, Several Injured”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bus loses control near Delhi’s Lotus Temple and hits four people”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.ndtv.com/delhi-news/kalkaji-bus-crash-bus-runs-over-people-outside-delhis-lotus-temple-several-injured-sangam-vihar-dtc-bus-crash-12514679#publisher=newsstand",
+            "https://c.ndtvimg.com/2026-12/tfuxmmrzt_bus-kalkaji-accident_625x300_26_December_26.jpeg"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 3,
+          "theirHeadline": "Bus Runs Over People Near Delhi's Lotus Temple, Several Injured",
+          "ownHeadline": true
         },
         {
           "headline": "‘Chandigarh done, Punjab loading’: BJP’s BL Santosh after municipal election win",
@@ -3750,7 +3738,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘Chandigarh done, Punjab loading’: BJP’s BL Santosh after municipal election win”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘Chandigarh done, Punjab loading’: BJP’s BL Santosh after municipal election win”.",
+          "withdrawn": "a party's boast after a vote: we do not speak for a party"
         }
       ],
       "posts": [
@@ -4945,60 +4934,18 @@
         },
         {
           "kind": "carousel",
-          "id": "india-21",
-          "story": "India-UK trade deal implementation strengthens bilateral ties in 2026",
-          "files": [
-            "data/editions/2026-12-26-midday/india/21/slide-1.jpg",
-            "data/editions/2026-12-26-midday/india/21/slide-2.jpg",
-            "data/editions/2026-12-26-midday/india/21/slide-3.jpg",
-            "data/editions/2026-12-26-midday/india/21/slide-4.jpg",
-            "data/editions/2026-12-26-midday/india/21/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-26-midday/india/21/slide-1.jpg",
-          "small": "data/editions/2026-12-26-midday/india/21/small.jpg",
-          "drawn": "2026-12-26T11:33:41.696Z",
-          "alts": "data/editions/2026-12-26-midday/india/21/alt.json",
-          "caption": "data/editions/2026-12-26-midday/caption-india-21.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-22",
-          "story": "Bus Runs Over People Near Delhi's Lotus Temple, Several Injured",
+          "story": "Bus loses control near Delhi’s Lotus Temple and hits four people",
           "files": [
             "data/editions/2026-12-26-midday/india/22/slide-1.jpg",
             "data/editions/2026-12-26-midday/india/22/slide-2.jpg",
-            "data/editions/2026-12-26-midday/india/22/slide-3.jpg",
-            "data/editions/2026-12-26-midday/india/22/slide-4.jpg",
-            "data/editions/2026-12-26-midday/india/22/slide-5.jpg"
+            "data/editions/2026-12-26-midday/india/22/slide-3.jpg"
           ],
           "cover": "data/editions/2026-12-26-midday/india/22/slide-1.jpg",
           "small": "data/editions/2026-12-26-midday/india/22/small.jpg",
-          "drawn": "2026-12-26T11:33:46.705Z",
+          "drawn": "2026-12-26T11:36:06.859Z",
           "alts": "data/editions/2026-12-26-midday/india/22/alt.json",
           "caption": "data/editions/2026-12-26-midday/caption-india-22.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-23",
-          "story": "‘Chandigarh done, Punjab loading’: BJP’s BL Santosh after municipal election win",
-          "files": [
-            "data/editions/2026-12-26-midday/india/23/slide-1.jpg",
-            "data/editions/2026-12-26-midday/india/23/slide-2.jpg",
-            "data/editions/2026-12-26-midday/india/23/slide-3.jpg",
-            "data/editions/2026-12-26-midday/india/23/slide-4.jpg",
-            "data/editions/2026-12-26-midday/india/23/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-26-midday/india/23/slide-1.jpg",
-          "small": "data/editions/2026-12-26-midday/india/23/small.jpg",
-          "drawn": "2026-12-26T11:33:51.093Z",
-          "alts": "data/editions/2026-12-26-midday/india/23/alt.json",
-          "caption": "data/editions/2026-12-26-midday/caption-india-23.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -8042,11 +7989,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Heavy snowfall brings GB to a standstill as roads blocked, locals stranded”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Heavy snowfall brings GB to a standstill as roads blocked, locals stranded”. The card carries the photograph published with the report.",
+          "withdrawn": "two snowfalls taken for one: Gilgit-Baltistan in the headline, Himachal in the lines"
         },
         {
           "headline": "Iran designates Australian navy as ‘terrorist organisation’ in reciprocal move",
-          "display": "Iran designates Australian navy as ‘terrorist organisation’ in reciprocal move",
+          "display": "Iran calls Australia’s navy a terrorist organisation, in answer to a listing",
           "original": "Iran designates Australian navy as ‘terrorist organisation’ in reciprocal move",
           "truncated": false,
           "lostAttribution": false,
@@ -8115,25 +8063,13 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://www.straitstimes.com/world/middle-east/iran-designates-australian-navy-as-terrorist-organisation-in-reciprocal-move",
-          "summary": "Australia listed the Islamic Revolutionary Guard Corps as a state sponsor of terrorism in November 2025.",
+          "summary": "In a statement on Friday, Iran’s foreign minister said the move from Australia violated “the fundamental principles of international law and constitutes a continuation of its anti-Iranian approach”.",
           "summaryFrom": "standfirst",
           "details": [
-            "Australia listed the Islamic Revolutionary Guard Corps as a state sponsor of terrorism in November 2025.",
             "In a statement on Friday, Iran’s foreign minister said the move from Australia violated “the fundamental principles of international law and constitutes a continuation of its anti-Iranian approach”.",
             "“It is self-evident that the Australian government shall bear all consequences arising from this decision,” Iran’s statement said."
           ],
           "readFrom": "The Guardian",
-          "more": [
-            [
-              "The government has “taken strong action to hold Iran to account for its domestic and international abuses” the spokesperson said, including the listing of the IRGC and sanctioning more than 230 Iran-linked persons and entities.",
-              "“The Australian Government will not allow Iran to undermine the safety of Australians or sow division in our community,” the spokesperson said.",
-              "Labor MP Josh Burns, responding to the listing, warned Iran should not be underestimated."
-            ],
-            [
-              "In November, the foreign affairs minister, Penny Wong, alleged that Australian citizen Zohair Hassib, who is now living in Iran, and former resident Kazem Hamad, were behind the “horrific antisemitic arson attacks targeting Australia’s Jewish community” on behalf of the IRGC.",
-              "In a statement, Wong claimed the men “used a complex chain of proxies” in 2024 to target Lewis’ Continental Kitchen in Sydney and the Adass Israel synagogue in Melbourne."
-            ]
-          ],
           "feedImage": null,
           "sources": [
             {
@@ -8158,7 +8094,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Iran designates Australian navy as ‘terrorist organisation’ in reciprocal move”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Iran calls Australia’s navy a terrorist organisation, in answer to a listing”.",
+          "theirHeadline": "Iran designates Australian navy as ‘terrorist organisation’ in reciprocal move",
+          "ownHeadline": true,
+          "revised": 4,
+          "ours": "Australia listed Iran's Islamic Revolutionary Guard Corps in November 2025."
         }
       ],
       "posts": [
@@ -10799,38 +10739,16 @@
         },
         {
           "kind": "carousel",
-          "id": "world-14",
-          "story": "Heavy snowfall brings GB to a standstill as roads blocked, locals stranded",
-          "files": [
-            "data/editions/2026-12-26-midday/world/14/slide-1.jpg",
-            "data/editions/2026-12-26-midday/world/14/slide-2.jpg",
-            "data/editions/2026-12-26-midday/world/14/slide-3.jpg",
-            "data/editions/2026-12-26-midday/world/14/slide-4.jpg",
-            "data/editions/2026-12-26-midday/world/14/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-26-midday/world/14/slide-1.jpg",
-          "small": "data/editions/2026-12-26-midday/world/14/small.jpg",
-          "drawn": "2026-12-26T11:33:56.317Z",
-          "alts": "data/editions/2026-12-26-midday/world/14/alt.json",
-          "caption": "data/editions/2026-12-26-midday/caption-world-14.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "world-15",
-          "story": "Iran designates Australian navy as ‘terrorist organisation’ in reciprocal move",
+          "story": "Iran calls Australia’s navy a terrorist organisation, in answer to a listing",
           "files": [
             "data/editions/2026-12-26-midday/world/15/slide-1.jpg",
             "data/editions/2026-12-26-midday/world/15/slide-2.jpg",
-            "data/editions/2026-12-26-midday/world/15/slide-3.jpg",
-            "data/editions/2026-12-26-midday/world/15/slide-4.jpg",
-            "data/editions/2026-12-26-midday/world/15/slide-5.jpg"
+            "data/editions/2026-12-26-midday/world/15/slide-3.jpg"
           ],
           "cover": "data/editions/2026-12-26-midday/world/15/slide-1.jpg",
           "small": "data/editions/2026-12-26-midday/world/15/small.jpg",
-          "drawn": "2026-12-26T11:34:01.249Z",
+          "drawn": "2026-12-26T11:36:43.412Z",
           "alts": "data/editions/2026-12-26-midday/world/15/alt.json",
           "caption": "data/editions/2026-12-26-midday/caption-world-15.txt",
           "commentOn": "",
@@ -14988,8 +14906,7 @@
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: Every outlet carrying this is a IN conglomerate-owned newsroom — no wire service, trust-owned or reader-funded outlet has it.",
-    "INDIA: \"‘Chandigarh done, Punjab loading’: BJP’s BL …\" — The headline keeps this as somebody’s account; The Tribune states it as fact: “Chandigarh done, Punjab loading: BJP after MC poll win in City Beautiful”.",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
     "INTERNATIONAL: \"US warship is filmed off Cuba by passengers …\" — Reuters and The Straits Times carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
@@ -14997,16 +14914,16 @@
     "INTERNATIONAL: no photo — every candidate failed to download (not an image (binary/octet-stream))",
     "INTERNATIONAL: \"Fire in a home for old people in Brazil kill…\" — Told only by Indian outlets (Times of India, NDTV) — no outlet from any other country is among the sources.",
     "INTERNATIONAL: no photo — every candidate failed to download (only 12 KB — furniture, not a photograph)",
-    "INTERNATIONAL: \"Iran designates Australian navy as ‘terroris…\" — The headline says “terrorist” — a label, not a description. Every outlet carrying it uses wording like this.",
-    "INTERNATIONAL: \"Iran designates Australian navy as ‘terroris…\" — The headline keeps this as somebody’s account; The Guardian states it as fact: “Iran designates Australian navy as terrorist organisation in political retaliation”.",
+    "INTERNATIONAL: \"Iran calls Australia’s navy a terrorist orga…\" — The headline says “terrorist” — a label, not a description. Every outlet carrying it uses wording like this.",
+    "INTERNATIONAL: \"Iran calls Australia’s navy a terrorist orga…\" — The headline keeps this as somebody’s account; The Guardian states it as fact: “Iran designates Australian navy as terrorist organisation in political retaliation”.",
     "INTERNATIONAL: no photo — every candidate failed to download (only 2 KB — furniture, not a photograph; HTTP 401)",
     "SPORTS: no photo — no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
     "SPORTS: \"LeBron James plays against his own son, a fi…\" has only ONE newsroom behind it.",
     "SPORTS: no photo — no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
     "SPORTS: no photo — no picture — the owner’s choice",
-    "8 of 35 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "5 of 32 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T11:33:32.255Z",
-  "revisedAt": "2026-12-26T11:11:44.763Z",
-  "checkedAt": "2026-12-26T10:35:29.980Z"
+  "revisedAt": "2026-12-26T11:36:39.942Z",
+  "checkedAt": "2026-12-26T11:33:32.255Z"
 }

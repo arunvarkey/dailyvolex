@@ -11292,6 +11292,11 @@ ok('and the word above the headline follows the desk',
         && biggerVariants('https://bc.x.example/image/upload/c_thumb,q_auto,w_700,f_jpg/media/gmg/2XN.jpg?api_key=a').includes('https://bc.x.example/image/upload/c_thumb,q_auto,w_1600,f_jpg/media/gmg/2XN.jpg?api_key=a')
         && biggerVariants('https://x.example/image/upload/w_700,h_350/a.jpg').includes('https://x.example/image/upload/w_1600,h_800/a.jpg');
     })());
+    ok('the snow of one valley is not the snow of another across the line', await (async () => {
+      const { sameStory, differentStates } = await import('./lib/select.mjs');
+      return !sameStory('Heavy snowfall brings GB to a standstill as roads blocked, locals stranded', 'Heavy snowfall brings Lahaul-Spiti to a standstill, 151 roads blocked')
+        && !differentStates('Heavy snowfall in Lahaul-Spiti blocks 151 roads', 'Himachal Pradesh: 151 roads blocked in Lahaul after snowfall') && !differentStates('Avalanche in Dras', 'Avalanche in Ladakh kills two');
+    })());
     ok('a drawing made by a machine, or the card a page is shared with, is no photograph of the news', await (async () => {
       const { isStockish } = await import('./lib/newspics.mjs');
       return isStockish('https://kantan.news/uploads/images/_share/ai_df2f690019ce7d3e_en_2a3013d6.jpg')

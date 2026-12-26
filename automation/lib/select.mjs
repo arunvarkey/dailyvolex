@@ -921,6 +921,12 @@ const CITIES = {
   manali: 'himachal pradesh', srinagar: 'kashmir', jammu: 'kashmir', imphal: 'manipur', shillong: 'meghalaya',
   aizawl: 'mizoram', kohima: 'nagaland', agartala: 'tripura', gangtok: 'sikkim', panaji: 'goa', leh: 'ladakh',
   gurugram: 'haryana', gurgaon: 'haryana', faridabad: 'haryana',
+  // The mountains, by their valleys: "Heavy snowfall brings GB to a standstill" (Gilgit-Baltistan, across the line) was made one story
+  // with the snow of Lahaul-Spiti, and the card read as Great Britain's (2026-12-26).
+  lahaul: 'himachal pradesh', spiti: 'himachal pradesh', kullu: 'himachal pradesh', kinnaur: 'himachal pradesh', dharamshala: 'himachal pradesh', chamba: 'himachal pradesh', kufri: 'himachal pradesh',
+  gulmarg: 'kashmir', pahalgam: 'kashmir', bandipora: 'kashmir', gurez: 'kashmir', kupwara: 'kashmir', pulwama: 'kashmir', anantnag: 'kashmir', baramulla: 'kashmir', kargil: 'ladakh', dras: 'ladakh', drass: 'ladakh',
+  auli: 'uttarakhand', badrinath: 'uttarakhand', kedarnath: 'uttarakhand', chamoli: 'uttarakhand', nainital: 'uttarakhand',
+  gb: 'gilgit-baltistan', gilgit: 'gilgit-baltistan', baltistan: 'gilgit-baltistan', skardu: 'gilgit-baltistan', hunza: 'gilgit-baltistan',
 };
 const statesIn = title => {
   const t = ` ${String(title || '').toLowerCase().replace(/[^a-z]+/g, ' ')} `;
