@@ -2909,7 +2909,7 @@
           "details": [
             "The blast was on Thursday at an illegal coal mine near Thangsko, in the East Jaintia Hills of Meghalaya.",
             "Teams of the national and state disaster forces are to start searching on Saturday morning.",
-            "Police in Assam say five workers from there are dead. Other reports say more, and the district has given no count."
+            "At least eight workers, all from Assam, were known to be dead by Friday night; some reports say nine."
           ],
           "more": [
             [
@@ -2958,16 +2958,16 @@
           "hook": "Nobody can say how many men are still in this mine.",
           "told": [
             "It blew up on Thursday, in the East Jaintia Hills of Meghalaya, at a place so remote that vehicles can hardly reach it.",
-            "Many of the workers had come from Assam, and police there say five of them are dead, but other reports say more, and the district has given no count.",
+            "By Friday night at least eight workers were known to be dead, all of them from Assam, and some reports say nine.",
             "This is rat-hole mining, where men crawl down narrow tunnels for coal, and it has been banned in Meghalaya since 2014.",
             "Yet it goes on, and in February a blast in the same hills killed at least 30.",
-            "Rescue teams are to start searching on Saturday morning, while their families wait."
+            "The search for the others was due to begin on Saturday morning, while their families wait."
           ],
           "whole": {
-            "news": "Many of the workers had come from Assam, and police there say five of them are dead, but other reports say more, and the district has given no count.",
+            "news": "By Friday night at least eight workers were known to be dead, all of them from Assam, and some reports say nine.",
             "matters": "Yet it goes on, and in February a blast in the same hills killed at least 30."
           },
-          "toldAt": "2026-12-25T15:18:12.407Z",
+          "toldAt": "2026-12-26T02:45:31.360Z",
           "looked": [
             {
               "say": "An explosion on Thursday December 24 at an illegal rat-hole coal mine near Thangsko in Meghalaya's East Jaintia Hills left several workers feared trapped; the place is remote and hard for vehicles to reach.",
@@ -3018,6 +3018,22 @@
                 "https://thefederal.com/category/states/north-east/meghalaya/meghalaya-coal-mine-blast-five-workers-from-assam-confirmed-dead-267476",
                 "https://dailypioneer.com/india/meghalaya-mine-blast-kills-at-least-five-several-workers-feared-trapped"
               ]
+            },
+            {
+              "say": "At least eight workers, all from Assam, were known to be dead by Friday night; some reports say nine.",
+              "from": [
+                "https://theprint.in/india/blast-at-illegal-coal-mine-in-meghalaya-at-least-8-workers-dead/3136680/",
+                "https://english.varthabharati.in/india/at-least-eight-workers-killed-in-blast-at-illegal-coal-mine-in-meghalaya-several-feared-trapped-2301548",
+                "https://www.etvbharat.com/en/state/meghalaya-workers-feared-trapped-in-suspected-rat-hole-coal-mine-after-blast-enn26122504650"
+              ]
+            },
+            {
+              "say": "At least eight workers, 8 of them, all from Assam, were known to be dead by Friday night; some reports say nine. The search was due to begin on Saturday morning.",
+              "from": [
+                "https://theprint.in/india/blast-at-illegal-coal-mine-in-meghalaya-at-least-8-workers-dead/3136680/",
+                "https://english.varthabharati.in/india/at-least-eight-workers-killed-in-blast-at-illegal-coal-mine-in-meghalaya-several-feared-trapped-2301548",
+                "https://www.etvbharat.com/en/state/meghalaya-workers-feared-trapped-in-suspected-rat-hole-coal-mine-after-blast-enn26122504650"
+              ]
             }
           ],
           "ask": "What would stop this kind of mining?",
@@ -3050,26 +3066,18 @@
             },
             {
               "say": 2,
-              "word": "Assam",
-              "kind": "map",
-              "map": "india",
-              "marks": [
-                {
-                  "id": "as",
-                  "label": "Assam, where many came from",
-                  "ll": [
-                    26.2,
-                    92.9
-                  ]
-                }
-              ]
+              "word": "eight",
+              "kind": "number",
+              "big": "8 or more dead",
+              "small": "all of them from Assam",
+              "icon": "triangle-alert"
             },
             {
               "say": 2,
-              "word": "five",
+              "word": "nine",
               "kind": "number",
-              "big": "5 dead",
-              "small": "say police in Assam; maybe more",
+              "big": "Or nine",
+              "small": "in some reports",
               "icon": "triangle-alert",
               "stay": true
             },
@@ -3101,10 +3109,10 @@
             },
             {
               "say": 5,
-              "word": "searching",
+              "word": "search",
               "kind": "number",
               "big": "Saturday morning",
-              "small": "when the search is to begin",
+              "small": "when the search was to begin",
               "icon": "search",
               "stay": true
             }
@@ -3126,7 +3134,7 @@
             "at": "2026-12-25T15:42:00.809Z",
             "made": "india-17-moving"
           },
-          "revised": 3
+          "revised": 5
         },
         {
           "headline": "Karnataka's anganwadi workers stay out in the cold, asking for better pay",
@@ -5127,7 +5135,7 @@
           ],
           "cover": "data/editions/2026-12-25-evening/india/17/slide-1.jpg",
           "small": "data/editions/2026-12-25-evening/india/17/small.jpg",
-          "drawn": "2026-12-25T15:18:18.091Z",
+          "drawn": "2026-12-26T02:45:26.319Z",
           "alts": "data/editions/2026-12-25-evening/india/17/alt.json",
           "caption": "data/editions/2026-12-25-evening/caption-india-17.txt",
           "commentOn": "",
@@ -16933,6 +16941,6 @@
     "4 of 32 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-25T21:38:45.160Z",
-  "revisedAt": "2026-12-25T22:20:05.628Z",
+  "revisedAt": "2026-12-26T02:45:31.360Z",
   "checkedAt": "2026-12-25T21:38:45.160Z"
 }
