@@ -3507,7 +3507,21 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-26T07:44:16.193Z",
+            "made": "world-6-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://assets.maestronewsroom.com/media/shared/wires/ap/20261225/ea57a68a15f1-Congo_Weather_Landslides_11939--fcfac.jpg",
+              "page": "https://www.arabnews.com/world/dozens-killed-in-four-days-of-kinshasa-flooding-3017772"
+            },
+            {
+              "url": "https://s.yimg.com/lo/mysterio/api/a9585ddf162a7b495595666599f42de627fc15faedb0ea924b85fa99116d6689/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fafp.co.uk%2F0034c184a87b114f41271dbad9030fb4.jpg_up.jpg",
+              "page": "https://uk.news.yahoo.com/kinshasa-floods-leave-least-115-162316003.html"
+            }
+          ]
         },
         {
           "headline": "Hillsides bury homes in Ecuador over Christmas, and at least 17 are dead",
@@ -4858,6 +4872,175 @@
                 "pageUrl": null,
                 "look": "4d0f3371319e4dd4",
                 "middle": "4d17237139964dd4"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
+        },
+        {
+          "kind": "video",
+          "id": "world-6-moving",
+          "of": "world-6",
+          "story": "Four days of rain in Kinshasa kill at least 115 people, and 12 are missing",
+          "files": [
+            "data/editions/2026-12-26-midday/world/6/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-26-midday/world/6/moving-cover.jpg",
+          "poster": "data/editions/2026-12-26-midday/world/6/moving-cover.jpg",
+          "small": "data/editions/2026-12-26-midday/world/6/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-26-midday/caption-world-6-moving.txt",
+          "alts": "",
+          "coverKey": "1|81 in one night",
+          "drawn": "2026-12-26T07:44:16.193Z",
+          "seconds": 34,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-26T07:44:16.193Z",
+            "script": "Most died when walls fell, hillsides slid or a river came over its banks.",
+            "headline": "Four days of rain in Kinshasa kill at least 115 people, and 12 are missing",
+            "figures": [
+              "4",
+              "115"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 19,
+            "asked": "[null,null,null]",
+            "send": "someone who follows world news",
+            "better": [
+              "The camera finds the face, turned aside or not, and never cuts it off",
+              "Who is spoken of stays on the screen while they are spoken of",
+              "A drawing stands on the picture just seen, not always on the first one",
+              "In a list, the line being said is the one that stands out",
+              "Things to do one after another are numbered: one, two, three"
+            ],
+            "measured": {
+              "shot": 3.35,
+              "wpm": 177,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.35,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 5.71,
+              "quiet": true
+            },
+            "hook": "In one night, a city lost 81 people to the rain.",
+            "heard": 0.9652406417112299,
+            "look": "top",
+            "mood": "grief",
+            "music": "news bed, sombre",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.7,
+                1
+              ],
+              [
+                7,
+                0
+              ],
+              [
+                9.7,
+                1
+              ],
+              [
+                12.1,
+                2
+              ],
+              [
+                14.8,
+                2
+              ],
+              [
+                18.1,
+                0
+              ],
+              [
+                20.2,
+                0
+              ],
+              [
+                22.2,
+                3
+              ],
+              [
+                25.3,
+                1
+              ],
+              [
+                27.5,
+                1
+              ],
+              [
+                29.4,
+                4
+              ]
+            ],
+            "narration": "In one night, a city lost 81 people to the rain. This is Kinshasa, the capital of the Democratic Republic of Congo, where four days of downpours have killed at least 115. Walls fell on them, hillsides slid, and the Ndjili River came over its banks into the streets. The drains are poor and the rivers were blocked, so the water had nowhere to go. 12 more are still missing, and over 5,000 households are affected. And it is not over, because heavy rain is expected until at least February.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "Walls",
+                "kind": "list",
+                "title": "How people died",
+                "items": [
+                  {
+                    "label": "Walls falling",
+                    "icon": "house"
+                  },
+                  {
+                    "label": "Hillsides sliding",
+                    "icon": "mountain"
+                  },
+                  {
+                    "label": "Rivers over their banks",
+                    "icon": "waves"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 4,
+                "word": "12",
+                "kind": "number",
+                "big": "12 people missing",
+                "small": "and over 5,000 households hit",
+                "icon": "users"
+              },
+              {
+                "say": 5,
+                "word": "February",
+                "kind": "number",
+                "big": "Until February",
+                "small": "more heavy rain is expected",
+                "icon": "cloud-rain",
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://assets.maestronewsroom.com/media/shared/wires/ap/20261225/ea57a68a15f1-Congo_Weather_Landslides_11939--fcfac.jpg",
+                "pageUrl": "https://www.arabnews.com/world/dozens-killed-in-four-days-of-kinshasa-flooding-3017772",
+                "look": "07071396971f2f87",
+                "middle": "03031b37172b6f06"
+              },
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/a9585ddf162a7b495595666599f42de627fc15faedb0ea924b85fa99116d6689/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fafp.co.uk%2F0034c184a87b114f41271dbad9030fb4.jpg_up.jpg",
+                "pageUrl": "https://uk.news.yahoo.com/kinshasa-floods-leave-least-115-162316003.html",
+                "look": "3d1b23171e9c4de3",
+                "middle": "6659a1a73b1d8d23"
               }
             ],
             "ear": {
@@ -8027,6 +8210,6 @@
     "3 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T07:34:09.791Z",
-  "revisedAt": "2026-12-26T07:43:29.366Z",
+  "revisedAt": "2026-12-26T07:44:16.193Z",
   "checkedAt": "2026-12-26T07:34:09.791Z"
 }
