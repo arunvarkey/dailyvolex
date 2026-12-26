@@ -554,11 +554,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “First time in nearly 40 years, no CRPF jawan killed in a year: Amit Shah”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “First time in nearly 40 years, no CRPF jawan killed in a year: Amit Shah”. The card carries the photograph published with the report.",
+          "withdrawn": "A minister's claim of success"
         },
         {
           "headline": "4 tourists killed as boulder crushes cab on Jammu-Srinagar highway",
-          "display": "4 tourists killed as boulder crushes cab on Jammu-Srinagar highway",
+          "display": "Four tourists from Odisha are killed as a boulder falls on a cab in Kashmir",
           "original": "4 tourists killed as boulder crushes cab on Jammu-Srinagar highway",
           "truncated": false,
           "lostAttribution": false,
@@ -626,7 +627,7 @@
           "details": [
             "The traffic on the highway was suspended following snowfall and incessant rains but efforts continued throughout the day to clear the stranded vehicles.",
             "The incident occurred at Roam Paddi near Chamalwas as the cab, carrying the tourists from Kashmir, was heading towards Jammu amid heavy rain in the area, the officials said.",
-            "They said the vehicle was crushed under a massive boulder that rolled down a hillock, making rescue operations challenging."
+            "The four who died were from Odisha, and four more people, among them the driver, were hurt."
           ],
           "readFrom": "Hindustan Times",
           "more": [
@@ -663,7 +664,20 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “4 tourists killed as boulder crushes cab on Jammu-Srinagar highway”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Four tourists from Odisha are killed as a boulder falls on a cab in Kashmir”.",
+          "ours": "The cab was on its way from Kashmir to Jammu in heavy rain when the rock rolled down the hill.",
+          "revised": 3,
+          "looked": [
+            {
+              "say": "The four who died were from Odisha, and four more people, among them the driver, were hurt.",
+              "from": [
+                "https://www.deccanherald.com/india/jammu-and-kashmir/four-tourists-killed-as-boulder-crushes-cab-on-jammu-srinagar-highway-4267953",
+                "https://thefederal.com/category/states/north/jammu-and-kashmir/4-tourists-killed-boulder-crushes-cab-267481"
+              ]
+            }
+          ],
+          "theirHeadline": "4 tourists killed as boulder crushes cab on Jammu-Srinagar highway",
+          "ownHeadline": true
         },
         {
           "headline": "JD(S) workers urge Kumaraswamy to accept Shivakumar’s Kanakapura challenge",
@@ -790,11 +804,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “JD(S) workers urge Kumaraswamy to accept Shivakumar’s Kanakapura challenge”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “JD(S) workers urge Kumaraswamy to accept Shivakumar’s Kanakapura challenge”. The card carries the photograph published with the report.",
+          "withdrawn": "Party talk"
         },
         {
           "headline": "Four Pakistan nationals who obtained Indian passports using forged documents held from Delhi airport",
-          "display": "Four Pakistan nationals who obtained Indian passports using forged documents held from Delhi airport",
+          "display": "Four men held at Delhi airport, accused of getting Indian passports by fraud",
           "original": "Four Pakistan nationals who obtained Indian passports using forged documents held from Delhi airport",
           "truncated": false,
           "lostAttribution": false,
@@ -897,21 +912,22 @@
           "tier": "notable",
           "score": 8.5,
           "articlePhotoError": "Deccan Herald: HTTP 403",
-          "photo": {
-            "path": "work/photos/india/photo-india-5.jpg",
-            "credit": "Photo: The Tribune",
-            "license": "publisher",
-            "pageUrl": "https://www.tribuneindia.com/news/delhi/4-pakistan-nationals-who-obtained-indian-passports-using-forged-documents-held-from-delhi-airport/",
-            "query": "(the article)",
-            "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTg4ZjE1YzQwLTAwOGItMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
-            "size": "800×422",
-            "edge": 800,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Four Pakistan nationals who obtained Indian passports using forged documents held from Delhi airport”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Four men held at Delhi airport, accused of getting Indian passports by fraud”.",
+          "ours": "Police say the four are citizens of Pakistan and could not show papers that made them Indian.",
+          "revised": 3,
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.tribuneindia.com/news/delhi/4-pakistan-nationals-who-obtained-indian-passports-using-forged-documents-held-from-delhi-airport/",
+            "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTg4ZjE1YzQwLTAwOGItMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc="
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "theirHeadline": "Four Pakistan nationals who obtained Indian passports using forged documents held from Delhi airport",
+          "ownHeadline": true,
+          "withdrawn": "One side only, the police's; it names a family and a date of birth"
         },
         {
           "headline": "Security guard injured in firing outside BJP leader's office in Haryana's Rohtak",
@@ -1044,7 +1060,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Security guard injured in firing outside BJP leader's office in Haryana's Rohtak”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Security guard injured in firing outside BJP leader's office in Haryana's Rohtak”.",
+          "withdrawn": "The two reports do not agree on who was hurt, and it is told by the politician's name"
         },
         {
           "headline": "Pandit Vishwa Mohan Bhatt, Patla Sathish Shetty selected for Alva’s Virasat awards",
@@ -1162,7 +1179,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Pandit Vishwa Mohan Bhatt, Patla Sathish Shetty selected for Alva’s Virasat awards”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Pandit Vishwa Mohan Bhatt, Patla Sathish Shetty selected for Alva’s Virasat awards”. The card carries the photograph published with the report.",
+          "withdrawn": "An award's own announcement, and a preview"
         },
         {
           "headline": "Coimbatore techie’s boyfriend detained day after her headless body found",
@@ -1280,34 +1298,15 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Coimbatore techie’s boyfriend detained day after her headless body found”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Coimbatore techie’s boyfriend detained day after her headless body found”. The card carries the photograph published with the report.",
+          "withdrawn": "Gruesome, and it names a man as guilty from what the police say of his messages"
         }
       ],
       "posts": [
         {
           "kind": "carousel",
-          "id": "india-1",
-          "story": "First time in nearly 40 years, no CRPF jawan killed in a year: Amit Shah",
-          "files": [
-            "data/editions/2026-12-26/india/1/slide-1.jpg",
-            "data/editions/2026-12-26/india/1/slide-2.jpg",
-            "data/editions/2026-12-26/india/1/slide-3.jpg",
-            "data/editions/2026-12-26/india/1/slide-4.jpg",
-            "data/editions/2026-12-26/india/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/india/1/slide-1.jpg",
-          "small": "data/editions/2026-12-26/india/1/small.jpg",
-          "drawn": "2026-12-26T02:36:12.048Z",
-          "alts": "data/editions/2026-12-26/india/1/alt.json",
-          "caption": "data/editions/2026-12-26/caption-india-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-2",
-          "story": "4 tourists killed as boulder crushes cab on Jammu-Srinagar highway",
+          "story": "Four tourists from Odisha are killed as a boulder falls on a cab in Kashmir",
           "files": [
             "data/editions/2026-12-26/india/2/slide-1.jpg",
             "data/editions/2026-12-26/india/2/slide-2.jpg",
@@ -1317,107 +1316,9 @@
           ],
           "cover": "data/editions/2026-12-26/india/2/slide-1.jpg",
           "small": "data/editions/2026-12-26/india/2/small.jpg",
-          "drawn": "2026-12-26T02:36:17.326Z",
+          "drawn": "2026-12-26T02:42:27.460Z",
           "alts": "data/editions/2026-12-26/india/2/alt.json",
           "caption": "data/editions/2026-12-26/caption-india-2.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-3",
-          "story": "JD(S) workers urge Kumaraswamy to accept Shivakumar’s Kanakapura challenge",
-          "files": [
-            "data/editions/2026-12-26/india/3/slide-1.jpg",
-            "data/editions/2026-12-26/india/3/slide-2.jpg",
-            "data/editions/2026-12-26/india/3/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/india/3/slide-1.jpg",
-          "small": "data/editions/2026-12-26/india/3/small.jpg",
-          "drawn": "2026-12-26T02:36:20.497Z",
-          "alts": "data/editions/2026-12-26/india/3/alt.json",
-          "caption": "data/editions/2026-12-26/caption-india-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-4",
-          "story": "Four Pakistan nationals who obtained Indian passports using forged documents held from Delhi airport",
-          "files": [
-            "data/editions/2026-12-26/india/4/slide-1.jpg",
-            "data/editions/2026-12-26/india/4/slide-2.jpg",
-            "data/editions/2026-12-26/india/4/slide-3.jpg",
-            "data/editions/2026-12-26/india/4/slide-4.jpg",
-            "data/editions/2026-12-26/india/4/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/india/4/slide-1.jpg",
-          "small": "data/editions/2026-12-26/india/4/small.jpg",
-          "drawn": "2026-12-26T02:36:25.987Z",
-          "alts": "data/editions/2026-12-26/india/4/alt.json",
-          "caption": "data/editions/2026-12-26/caption-india-4.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-5",
-          "story": "Security guard injured in firing outside BJP leader's office in Haryana's Rohtak",
-          "files": [
-            "data/editions/2026-12-26/india/5/slide-1.jpg",
-            "data/editions/2026-12-26/india/5/slide-2.jpg",
-            "data/editions/2026-12-26/india/5/slide-3.jpg",
-            "data/editions/2026-12-26/india/5/slide-4.jpg",
-            "data/editions/2026-12-26/india/5/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/india/5/slide-1.jpg",
-          "small": "data/editions/2026-12-26/india/5/small.jpg",
-          "drawn": "2026-12-26T02:36:31.545Z",
-          "alts": "data/editions/2026-12-26/india/5/alt.json",
-          "caption": "data/editions/2026-12-26/caption-india-5.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-6",
-          "story": "Pandit Vishwa Mohan Bhatt, Patla Sathish Shetty selected for Alva’s Virasat awards",
-          "files": [
-            "data/editions/2026-12-26/india/6/slide-1.jpg",
-            "data/editions/2026-12-26/india/6/slide-2.jpg",
-            "data/editions/2026-12-26/india/6/slide-3.jpg",
-            "data/editions/2026-12-26/india/6/slide-4.jpg",
-            "data/editions/2026-12-26/india/6/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/india/6/slide-1.jpg",
-          "small": "data/editions/2026-12-26/india/6/small.jpg",
-          "drawn": "2026-12-26T02:36:36.634Z",
-          "alts": "data/editions/2026-12-26/india/6/alt.json",
-          "caption": "data/editions/2026-12-26/caption-india-6.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-7",
-          "story": "Coimbatore techie’s boyfriend detained day after her headless body found",
-          "files": [
-            "data/editions/2026-12-26/india/7/slide-1.jpg",
-            "data/editions/2026-12-26/india/7/slide-2.jpg",
-            "data/editions/2026-12-26/india/7/slide-3.jpg",
-            "data/editions/2026-12-26/india/7/slide-4.jpg",
-            "data/editions/2026-12-26/india/7/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/india/7/slide-1.jpg",
-          "small": "data/editions/2026-12-26/india/7/small.jpg",
-          "drawn": "2026-12-26T02:36:42.323Z",
-          "alts": "data/editions/2026-12-26/india/7/alt.json",
-          "caption": "data/editions/2026-12-26/caption-india-7.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -1430,7 +1331,7 @@
       "stories": [
         {
           "headline": "Death toll in Peru rises to 73 after mudslide triggered by heavy rains, dozens missing",
-          "display": "Death toll in Peru rises to 73 after mudslide triggered by heavy rains, dozens missing",
+          "display": "Peru’s mudslide has now killed 73 people, and about 60 are still missing",
           "original": "Death toll in Peru rises to 73 after mudslide triggered by heavy rains, dozens missing",
           "truncated": false,
           "lostAttribution": false,
@@ -1530,7 +1431,7 @@
           "tier": "lead",
           "score": 14.5,
           "photo": {
-            "path": "work/photos/world/photo-world-2.jpg",
+            "path": "work/photos/world/own-2026-12-26-world-1.jpg",
             "credit": "Photo: France 24",
             "license": "publisher",
             "pageUrl": "https://www.france24.com/en/americas/20261225-death-toll-in-peru-rises-to-73-after-mudslide-triggered-by-heavy-rains",
@@ -1543,7 +1444,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Death toll in Peru rises to 73 after mudslide triggered by heavy rains, dozens missing”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Peru’s mudslide has now killed 73 people, and about 60 are still missing”. The card carries the photograph published with the report.",
+          "theirHeadline": "Death toll in Peru rises to 73 after mudslide triggered by heavy rains, dozens missing",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "Rain has started again over San Gaban, and rescuers say the place cannot be reached."
         },
         {
           "headline": "North Korea’s Kim opens ski resort, hails it as mark of ‘civilised life’",
@@ -1666,7 +1571,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “North Korea’s Kim opens ski resort, hails it as mark of ‘civilised life’”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “North Korea’s Kim opens ski resort, hails it as mark of ‘civilised life’”. The card carries the photograph published with the report.",
+          "withdrawn": "A government's own publicity, from its state media"
         },
         {
           "headline": "Serbia's presidential frontrunner says blast cause unknown, too soon to blame Russia",
@@ -1779,7 +1685,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Serbia's presidential frontrunner says blast cause unknown, too soon to blame Russia”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Serbia's presidential frontrunner says blast cause unknown, too soon to blame Russia”. The card carries the photograph published with the report.",
+          "withdrawn": "A candidate's words before a vote"
         },
         {
           "headline": "King Charles’s Christmas speech calls for compassion in an age of rapid tech advances",
@@ -1913,7 +1820,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “King Charles’s Christmas speech calls for compassion in an age of rapid tech advances”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “King Charles’s Christmas speech calls for compassion in an age of rapid tech advances”. The card carries the photograph published with the report.",
+          "withdrawn": "Told already: our Reel of it is out"
         },
         {
           "headline": "'Sickos': Trump Targets 'Illegal Immigrants' In Christmas Message",
@@ -2023,11 +1931,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “'Sickos': Trump Targets 'Illegal Immigrants' In Christmas Message”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “'Sickos': Trump Targets 'Illegal Immigrants' In Christmas Message”. The card carries the photograph published with the report.",
+          "withdrawn": "A politician's attack, with no news in it"
         },
         {
           "headline": "\"Dangerous Escalation\": Kuwait Condemns Drone Attack From Iraqi Territory",
-          "display": "\"Dangerous Escalation\": Kuwait Condemns Drone Attack From Iraqi Territory",
+          "display": "Kuwait says the drones sent at it on Thursday came from armed groups in Iraq",
           "original": "\"Dangerous Escalation\": Kuwait Condemns Drone Attack From Iraqi Territory",
           "truncated": false,
           "lostAttribution": false,
@@ -2094,7 +2003,8 @@
           "summary": "The foreign ministry in a statement expressed its \"denunciation, in the strongest terms, of the heinous attacks carried out by factions, militias and armed groups from Iraqi territory against the country\".",
           "summaryFrom": "standfirst",
           "details": [
-            "The foreign ministry in a statement expressed its \"denunciation, in the strongest terms, of the heinous attacks carried out by factions, militias and armed groups from Iraqi territory against the country\"."
+            "The foreign ministry in a statement expressed its \"denunciation, in the strongest terms, of the heinous attacks carried out by factions, militias and armed groups from Iraqi territory against the country\".",
+            "Kuwait's army said its air defences met the drones, and no damage or injury has been reported."
           ],
           "feedImage": null,
           "sources": [
@@ -2127,14 +2037,27 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “\"Dangerous Escalation\": Kuwait Condemns Drone Attack From Iraqi Territory”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Kuwait says the drones sent at it on Thursday came from armed groups in Iraq”.",
+          "looked": [
+            {
+              "say": "Kuwait's army said its air defences met the drones, and no damage or injury has been reported.",
+              "from": [
+                "https://www.thenationalnews.com/news/gulf/2026/12/25/kuwait-accuses-armed-groups-in-iraq-of-launching-drone-attack-on-thursday/",
+                "https://www.geo.tv/latest/696544-kuwait-says-thursday-drone-attack-launched-from-iraqi-territory"
+              ]
+            }
+          ],
+          "theirHeadline": "\"Dangerous Escalation\": Kuwait Condemns Drone Attack From Iraqi Territory",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "Kuwait calls the drones an attack on the country, and has not said what they were aimed at."
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "Death toll in Peru rises to 73 after mudslide triggered by heavy rains, dozens missing",
+          "story": "Peru’s mudslide has now killed 73 people, and about 60 are still missing",
           "files": [
             "data/editions/2026-12-26/world/1/slide-1.jpg",
             "data/editions/2026-12-26/world/1/slide-2.jpg",
@@ -2144,7 +2067,7 @@
           ],
           "cover": "data/editions/2026-12-26/world/1/slide-1.jpg",
           "small": "data/editions/2026-12-26/world/1/small.jpg",
-          "drawn": "2026-12-26T02:36:52.144Z",
+          "drawn": "2026-12-26T02:40:27.401Z",
           "alts": "data/editions/2026-12-26/world/1/alt.json",
           "caption": "data/editions/2026-12-26/caption-world-1.txt",
           "commentOn": "",
@@ -2153,83 +2076,8 @@
         },
         {
           "kind": "carousel",
-          "id": "world-2",
-          "story": "North Korea’s Kim opens ski resort, hails it as mark of ‘civilised life’",
-          "files": [
-            "data/editions/2026-12-26/world/2/slide-1.jpg",
-            "data/editions/2026-12-26/world/2/slide-2.jpg",
-            "data/editions/2026-12-26/world/2/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/world/2/slide-1.jpg",
-          "small": "data/editions/2026-12-26/world/2/small.jpg",
-          "drawn": "2026-12-26T02:36:55.505Z",
-          "alts": "data/editions/2026-12-26/world/2/alt.json",
-          "caption": "data/editions/2026-12-26/caption-world-2.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-3",
-          "story": "Serbia's presidential frontrunner says blast cause unknown, too soon to blame Russia",
-          "files": [
-            "data/editions/2026-12-26/world/3/slide-1.jpg",
-            "data/editions/2026-12-26/world/3/slide-2.jpg",
-            "data/editions/2026-12-26/world/3/slide-3.jpg",
-            "data/editions/2026-12-26/world/3/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/world/3/slide-1.jpg",
-          "small": "data/editions/2026-12-26/world/3/small.jpg",
-          "drawn": "2026-12-26T02:37:00.084Z",
-          "alts": "data/editions/2026-12-26/world/3/alt.json",
-          "caption": "data/editions/2026-12-26/caption-world-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-4",
-          "story": "King Charles’s Christmas speech calls for compassion in an age of rapid tech advances",
-          "files": [
-            "data/editions/2026-12-26/world/4/slide-1.jpg",
-            "data/editions/2026-12-26/world/4/slide-2.jpg",
-            "data/editions/2026-12-26/world/4/slide-3.jpg",
-            "data/editions/2026-12-26/world/4/slide-4.jpg",
-            "data/editions/2026-12-26/world/4/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/world/4/slide-1.jpg",
-          "small": "data/editions/2026-12-26/world/4/small.jpg",
-          "drawn": "2026-12-26T02:37:05.220Z",
-          "alts": "data/editions/2026-12-26/world/4/alt.json",
-          "caption": "data/editions/2026-12-26/caption-world-4.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-5",
-          "story": "'Sickos': Trump Targets 'Illegal Immigrants' In Christmas Message",
-          "files": [
-            "data/editions/2026-12-26/world/5/slide-1.jpg",
-            "data/editions/2026-12-26/world/5/slide-2.jpg",
-            "data/editions/2026-12-26/world/5/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/world/5/slide-1.jpg",
-          "small": "data/editions/2026-12-26/world/5/small.jpg",
-          "drawn": "2026-12-26T02:37:08.531Z",
-          "alts": "data/editions/2026-12-26/world/5/alt.json",
-          "caption": "data/editions/2026-12-26/caption-world-5.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "world-6",
-          "story": "\"Dangerous Escalation\": Kuwait Condemns Drone Attack From Iraqi Territory",
+          "story": "Kuwait says the drones sent at it on Thursday came from armed groups in Iraq",
           "files": [
             "data/editions/2026-12-26/world/6/slide-1.jpg",
             "data/editions/2026-12-26/world/6/slide-2.jpg",
@@ -2237,7 +2085,7 @@
           ],
           "cover": "data/editions/2026-12-26/world/6/slide-1.jpg",
           "small": "data/editions/2026-12-26/world/6/small.jpg",
-          "drawn": "2026-12-26T02:37:11.556Z",
+          "drawn": "2026-12-26T02:40:43.288Z",
           "alts": "data/editions/2026-12-26/world/6/alt.json",
           "caption": "data/editions/2026-12-26/caption-world-6.txt",
           "commentOn": "",
@@ -2252,7 +2100,7 @@
       "stories": [
         {
           "headline": "China warns of 'chaos' if Trump signs AI chip export control Bill",
-          "display": "China warns of 'chaos' if Trump signs AI chip export control Bill",
+          "display": "China warns of chaos in supply chains as the US gets ready to limit chip sales",
           "original": "China warns of 'chaos' if Trump signs AI chip export control Bill",
           "truncated": false,
           "lostAttribution": false,
@@ -2353,7 +2201,7 @@
           "tier": "significant",
           "score": 11.1,
           "photo": {
-            "path": "work/photos/tech/photo-tech-2.jpg",
+            "path": "work/photos/tech/own-2026-12-26-tech-1.jpg",
             "credit": "Photo: BBC News",
             "license": "publisher",
             "pageUrl": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
@@ -2366,7 +2214,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “China warns of 'chaos' if Trump signs AI chip export control Bill”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “China warns of chaos in supply chains as the US gets ready to limit chip sales”. The card carries the photograph published with the report.",
+          "theirHeadline": "China warns of 'chaos' if Trump signs AI chip export control Bill",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "Trump says he will sign it, though he says himself that a large trade war is likely."
         },
         {
           "headline": "WeWork India signs Rs 464-crore managed office deal with Amgen Technology in Hyderabad",
@@ -2459,14 +2311,15 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “WeWork India signs Rs 464-crore managed office deal with Amgen Technology in Hyderabad”."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “WeWork India signs Rs 464-crore managed office deal with Amgen Technology in Hyderabad”.",
+          "withdrawn": "A company's own announcement"
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "tech-1",
-          "story": "China warns of 'chaos' if Trump signs AI chip export control Bill",
+          "story": "China warns of chaos in supply chains as the US gets ready to limit chip sales",
           "files": [
             "data/editions/2026-12-26/tech/1/slide-1.jpg",
             "data/editions/2026-12-26/tech/1/slide-2.jpg",
@@ -2476,29 +2329,9 @@
           ],
           "cover": "data/editions/2026-12-26/tech/1/slide-1.jpg",
           "small": "data/editions/2026-12-26/tech/1/small.jpg",
-          "drawn": "2026-12-26T02:37:17.136Z",
+          "drawn": "2026-12-26T02:41:53.464Z",
           "alts": "data/editions/2026-12-26/tech/1/alt.json",
           "caption": "data/editions/2026-12-26/caption-tech-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "tech-2",
-          "story": "WeWork India signs Rs 464-crore managed office deal with Amgen Technology in Hyderabad",
-          "files": [
-            "data/editions/2026-12-26/tech/2/slide-1.jpg",
-            "data/editions/2026-12-26/tech/2/slide-2.jpg",
-            "data/editions/2026-12-26/tech/2/slide-3.jpg",
-            "data/editions/2026-12-26/tech/2/slide-4.jpg",
-            "data/editions/2026-12-26/tech/2/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/tech/2/slide-1.jpg",
-          "small": "data/editions/2026-12-26/tech/2/small.jpg",
-          "drawn": "2026-12-26T02:37:21.908Z",
-          "alts": "data/editions/2026-12-26/tech/2/alt.json",
-          "caption": "data/editions/2026-12-26/caption-tech-2.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -2638,11 +2471,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Zaire Franklin says family received threats after Packers LB’s controversial play involving Bears RB Kyle Monangai”."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Zaire Franklin says family received threats after Packers LB’s controversial play involving Bears RB Kyle Monangai”.",
+          "withdrawn": "One league's quarrel, of little meaning to our readers"
         },
         {
           "headline": "Why December 26 Is Called Boxing Day, And How The Iconic Test Match Tradition Began",
-          "display": "Why December 26 Is Called Boxing Day, And How The Iconic Test Match Tradition Began",
+          "display": "Why 26 December is called Boxing Day, when it has nothing to do with boxing",
           "original": "Why December 26 Is Called Boxing Day, And How The Iconic Test Match Tradition Began",
           "truncated": false,
           "lostAttribution": false,
@@ -2768,7 +2602,7 @@
           "tier": "notable",
           "score": 9.3,
           "photo": {
-            "path": "work/photos/sports/photo-sports-3.jpg",
+            "path": "work/photos/sports/own-2026-12-26-sports-2.jpg",
             "credit": "Photo: Times of India",
             "license": "publisher",
             "pageUrl": "https://timesofindia.indiatimes.com/sports/cricket/news/why-is-december-26-called-boxing-day-history-origin-and-two-big-test-matches-scheduled-for-2026/articleshow/137043918.cms",
@@ -2781,34 +2615,18 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Why December 26 Is Called Boxing Day, And How The Iconic Test Match Tradition Began”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Why 26 December is called Boxing Day, when it has nothing to do with boxing”. The card carries the photograph published with the report.",
+          "theirHeadline": "Why December 26 Is Called Boxing Day, And How The Iconic Test Match Tradition Began",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "Boxing Day goes back to Queen Victoria's Britain, to a day off for workers and a box of gifts."
         }
       ],
       "posts": [
         {
           "kind": "carousel",
-          "id": "sports-1",
-          "story": "Zaire Franklin says family received threats after Packers LB’s controversial play involving Bears RB Kyle Monangai",
-          "files": [
-            "data/editions/2026-12-26/sports/1/slide-1.jpg",
-            "data/editions/2026-12-26/sports/1/slide-2.jpg",
-            "data/editions/2026-12-26/sports/1/slide-3.jpg",
-            "data/editions/2026-12-26/sports/1/slide-4.jpg",
-            "data/editions/2026-12-26/sports/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/sports/1/slide-1.jpg",
-          "small": "data/editions/2026-12-26/sports/1/small.jpg",
-          "drawn": "2026-12-26T02:37:27.137Z",
-          "alts": "data/editions/2026-12-26/sports/1/alt.json",
-          "caption": "data/editions/2026-12-26/caption-sports-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "sports-2",
-          "story": "Why December 26 Is Called Boxing Day, And How The Iconic Test Match Tradition Began",
+          "story": "Why 26 December is called Boxing Day, when it has nothing to do with boxing",
           "files": [
             "data/editions/2026-12-26/sports/2/slide-1.jpg",
             "data/editions/2026-12-26/sports/2/slide-2.jpg",
@@ -2818,7 +2636,7 @@
           ],
           "cover": "data/editions/2026-12-26/sports/2/slide-1.jpg",
           "small": "data/editions/2026-12-26/sports/2/small.jpg",
-          "drawn": "2026-12-26T02:37:32.825Z",
+          "drawn": "2026-12-26T02:42:02.787Z",
           "alts": "data/editions/2026-12-26/sports/2/alt.json",
           "caption": "data/editions/2026-12-26/caption-sports-2.txt",
           "commentOn": "",
@@ -2830,22 +2648,11 @@
   ],
   "warnings": [
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: \"JD(S) workers urge Kumaraswamy to accept Shi…\" — The second card says “hit back” — a disagreement told as a fight. It is the outlet’s word.",
-    "INDIA: \"JD(S) workers urge Kumaraswamy to accept Shi…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “JD(S) leader H.D. Kumaraswamy accepts Karnataka Chief Minister D.K. Shivakumar’s challenge to contest from…”.",
-    "INDIA: also carried by ThePrint — not counted as corroboration.",
-    "INDIA: \"Security guard injured in firing outside BJP…\" — The headline keeps this as somebody’s account; ThePrint states it as fact: “Security guard injured in firing outside BJP leader’s office in Haryana’s Rohtak”.",
-    "INDIA: \"Security guard injured in firing outside BJP…\" — Press Trust of India and ThePrint carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INTERNATIONAL: also carried by U.S. News & World Report — not counted as corroboration.",
-    "INTERNATIONAL: \"King Charles’s Christmas speech calls for co…\" looks like a story you already posted today (“King Charles uses his Christmas message to warn about AI (reel)”). Posting it would be a second post about the same thing.",
-    "INTERNATIONAL: \"'Sickos': Trump Targets 'Illegal Immigrants'…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “'Sickos': Trump's Christmas message targets crime in US cities, illegal immigrants”.",
-    "INTERNATIONAL: \"'Sickos': Trump Targets 'Illegal Immigrants'…\" — Told only by Indian outlets (NDTV, Times of India) — no outlet from any other country is among the sources.",
-    "INTERNATIONAL: \"\"Dangerous Escalation\": Kuwait Condemns Dron…\" — The headline keeps this as somebody’s account; Dawn states it as fact: “Thursday drone attacks on Kuwait were launched from Iraqi territory: Kuwaiti foreign ministry”.",
+    "INTERNATIONAL: \"Kuwait says the drones sent at it on Thursda…\" — The headline keeps this as somebody’s account; Dawn states it as fact: “Thursday drone attacks on Kuwait were launched from Iraqi territory: Kuwaiti foreign ministry”.",
     "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "TECHNOLOGY: \"WeWork India signs Rs 464-crore managed offi…\" has only ONE newsroom behind it.",
-    "TECHNOLOGY: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "SPORTS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
-    "12 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "3 of 5 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ],
+  "revisedAt": "2026-12-26T02:42:22.006Z",
+  "checkedAt": "2026-12-26T02:35:53.480Z"
 }
