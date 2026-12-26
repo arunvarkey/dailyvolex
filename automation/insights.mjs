@@ -141,25 +141,23 @@ export async function facebookReelFor(id, token, { fetchImpl = fetch } = {}) {
 }
 
 /* What anybody can see under our own posts on Instagram: likes, comments and, where it will say, views. The key that posts may not read
-   insights (reach, watching time, sends), but it may read a post's own fields. Fifty at a time, by their ids — so this job is still not
+   insights (reach, watching time, sends), but it may read a post's own fields. One at a time, by its id — so this job is still not
    told the account's own id, without which nothing can be posted (test-workflows.mjs). One field fewer each time one is refused. */
 export async function publicCountsOf(ids, token, { fetchImpl = fetch } = {}) {
   const counts = {}, at = new Date().toISOString(), list = [...new Set((ids || []).filter(Boolean).map(String))];
-  let fields = ['view_count', 'like_count', 'comments_count'], why = null;
-  for (let i = 0; i < list.length; i += 50) {
+  let fields = ['view_count', 'like_count', 'comments_count'], why = null, refused = 0;
+  for (let i = 0; i < list.length && refused < 3; i++) {
     try {
-      const j = await (await fetchImpl(`${GRAPH}/?ids=${list.slice(i, i + 50).join(',')}&fields=${fields.join(',')}&access_token=${encodeURIComponent(token)}`)).json();
-      if (j?.error) {
-        const said = redact(j.error.message, token), gone = fields.find(f => said.includes(f));
+      const m = await (await fetchImpl(`${GRAPH}/${encodeURIComponent(list[i])}?fields=${fields.join(',')}&access_token=${encodeURIComponent(token)}`)).json();
+      if (m?.error) {
+        const said = redact(m.error.message, token), gone = fields.find(f => said.includes(f));
         why ||= said;
-        if (gone && fields.length > 1) { fields = fields.filter(f => f !== gone); i -= 50; continue; }
-        break;
+        if (gone && fields.length > 1) { fields = fields.filter(f => f !== gone); i--; } else refused++;   // (one taken down is refused, and is no reason to stop at the first)
+        continue;
       }
-      for (const [id, m] of Object.entries(j || {})) {
-        const got = { ...(Number.isFinite(m?.view_count) ? { views: m.view_count } : {}), ...(Number.isFinite(m?.like_count) ? { likes: m.like_count } : {}), ...(Number.isFinite(m?.comments_count) ? { comments: m.comments_count } : {}) };
-        if (Object.keys(got).length) counts[id] = { ...got, at };
-      }
-    } catch (e) { why ||= redact(e?.message || String(e), token); break; }
+      const got = { ...(Number.isFinite(m?.view_count) ? { views: m.view_count } : {}), ...(Number.isFinite(m?.like_count) ? { likes: m.like_count } : {}), ...(Number.isFinite(m?.comments_count) ? { comments: m.comments_count } : {}) };
+      if (Object.keys(got).length) { counts[list[i]] = { ...got, at }; refused = 0; }
+    } catch (e) { why ||= redact(e?.message || String(e), token); refused++; }
   }
   return { counts, why };
 }
@@ -313,7 +311,7 @@ async function main() {
       .map(e => ({ mediaId: e.mediaId, ...(e.insights ? { insights: e.insights } : {}),
         ...(e.fbInsights ? { fbInsights: e.fbInsights } : {}), ...(e.threadsInsights ? { threadsInsights: e.threadsInsights } : {}) }));
     if (token) {
-      const { counts, why } = await publicCountsOf((ledger.posted || []).slice(0, 200).map(r => r.mediaId), token), all = Object.values(counts);
+      const { counts, why } = await publicCountsOf((ledger.posted || []).slice(0, 90).map(r => r.mediaId), token), all = Object.values(counts);
       console.log(`Instagram's public numbers: ${all.length} post(s), ${all.filter(c => c.views != null).length} with views${why ? ` (${why})` : ''}`);
       if (all.length) measured.push({ public: counts });
     }

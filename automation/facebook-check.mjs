@@ -74,14 +74,16 @@ try {
 
 /* The Page as anybody sees it, field by field, so that one it will not say loses no other. The owner, 2026-12-26: "i have a daily volex
    page and daily volex facebook account i dont understand what is happening" — this is the one our posts go to. All of it is on the Page. */
-if (type === 'PAGE') {
+const seen = type === 'PAGE' ? 'me' : accounts.length === 1 ? accounts[0].id : (accounts.find(a => a.instagram_business_account) || accounts[0])?.id;
+if (accounts.length > 1) console.log(`  This key looks after ${accounts.length} Pages: ${accounts.map(a => `“${a.name}”${a.instagram_business_account ? ' (with the Instagram account)' : ''}`).join(', ')}`);
+if (seen) {
   for (const [f, say] of [['name', 'its name'], ['link', 'its address'], ['username', 'its @name'], ['category', 'what it is'], ['followers_count', 'followers'], ['fan_count', 'likes'], ['is_published', 'public'],
                           ['has_transitioned_to_new_page_experience', 'a new-style Page (it has a profile of its own to switch into)'], ['about', 'about'], ['website', 'website'], ['verification_status', 'verified']]) {
-    try { const got = (await get('me', { fields: f, access_token: token }))[f]; console.log(`  THE PAGE — ${say}: ${got ?? 'nothing there'}`); }
+    try { const got = (await get(seen, { fields: f, access_token: token }))[f]; console.log(`  THE PAGE — ${say}: ${got ?? 'nothing there'}`); }
     catch (e) { console.log(`  THE PAGE — ${say}: could not be asked (${e.message.slice(0, 80)})`); }
   }
   try {
-    const posts = (await get('me/published_posts', { fields: 'created_time,permalink_url,is_hidden,is_published', limit: '100', access_token: token })).data || [];
+    const posts = (await get(`${seen}/published_posts`, { fields: 'created_time,permalink_url,is_hidden,is_published', limit: '100', access_token: token })).data || [];
     console.log(`  THE PAGE — last ${posts.length} posts: ${posts.filter(x => x.is_hidden).length} hidden; newest ${posts.slice(0, 4).map(x => `${x.created_time?.slice(0, 16)} ${x.permalink_url}`).join(' · ')}`);
   } catch (e) { console.log(`  THE PAGE — its posts: could not be asked (${e.message.slice(0, 100)})`); }
 }
