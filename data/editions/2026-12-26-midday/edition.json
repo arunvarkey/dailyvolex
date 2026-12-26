@@ -5540,7 +5540,7 @@
           ],
           "where": "Kalynove · December 24",
           "moving": {
-            "at": "2026-12-26T08:56:25.801Z",
+            "at": "2026-12-26T09:21:10.430Z",
             "made": "world-9-moving"
           },
           "hadPictures": [
@@ -5551,6 +5551,10 @@
             {
               "url": "https://cosmosgroup.sgp1.digitaloceanspaces.com/news/8252422.webp",
               "page": "https://unb.com.bd/category/World/ukrainian-troops-use-ground-robots-to-evacuate-four-civilians-from-front-line-village/203604"
+            },
+            {
+              "url": "https://kantan.news/uploads/images/_share/ai_df2f690019ce7d3e_en_2a3013d6.jpg",
+              "page": "https://kantan.news/news/ukraine-evacuating-civilians-on-the-front-line-using-unmanned-ground-vehicles"
             }
           ]
         },
@@ -7213,11 +7217,11 @@
           "caption": "data/editions/2026-12-26-midday/caption-world-9-moving.txt",
           "alts": "",
           "coverKey": "1|Driven out by a robot",
-          "drawn": "2026-12-26T08:56:25.801Z",
-          "seconds": 39,
+          "drawn": "2026-12-26T09:21:10.430Z",
+          "seconds": 38,
           "checked": null,
           "motion": {
-            "made": "2026-12-26T08:56:25.801Z",
+            "made": "2026-12-26T09:21:10.430Z",
             "script": "Nina Posunko, 88, left her village on the front line in Ukraine on a robot.",
             "headline": "Robots bring four people out of a front line village in Ukraine at Christmas",
             "figures": [
@@ -7228,7 +7232,7 @@
             "cut": 3,
             "form": 19,
             "asked": "[null,null,null,{\"where\":\"Kalynove · December 24\"}]",
-            "pagesAt": "2026-12-26T08:38:59.348Z",
+            "pagesAt": "2026-12-26T08:57:34.632Z",
             "send": "someone who thinks robots are bad",
             "better": [
               "The camera finds the face, turned aside or not, and never cuts it off",
@@ -7238,22 +7242,22 @@
               "Things to do one after another are numbered: one, two, three"
             ],
             "measured": {
-              "shot": 3.33,
-              "wpm": 196,
+              "shot": 3.4,
+              "wpm": 193,
               "sharp": 1024,
               "asks": 2,
-              "mine": 0.42,
+              "mine": 0.41,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 8.57,
+              "stir": 8.45,
               "quiet": false
             },
             "hook": "A robot drove an 88-year-old woman out of a war.",
-            "heard": 0.9521739130434783,
-            "look": "top",
+            "heard": 0.9163561076604555,
+            "look": "paper",
             "mood": "science",
             "music": "news bed, standard",
             "shown": [
@@ -7266,51 +7270,51 @@
                 1
               ],
               [
-                6.1,
+                6.2,
+                3
+              ],
+              [
+                9.2,
                 2
               ],
               [
-                9.3,
+                11.6,
                 0
               ],
               [
-                11.9,
+                14.6,
                 1
               ],
               [
-                14.8,
-                0
+                17.8,
+                2
               ],
               [
-                18,
-                1
+                19.5,
+                2
               ],
               [
-                20.4,
-                3
-              ],
-              [
-                23.5,
-                3
-              ],
-              [
-                26.2,
+                21.5,
                 4
               ],
               [
-                29.6,
-                0
+                24.1,
+                4
               ],
               [
-                31.6,
-                0
-              ],
-              [
-                33.4,
+                26.9,
                 5
+              ],
+              [
+                30.2,
+                0
+              ],
+              [
+                32.7,
+                6
               ]
             ],
-            "narration": "A robot drove an 88-year-old woman out of a war. Her name is Nina Posunko, and her village, Kalynove in Ukraine, is so close to the fighting that drones hunt anything that moves. She had not wanted to leave, but in December a strike hit her house, and she and her son hid in the cellar. So on Christmas Eve, when a truce had made it quieter, soldiers sent in two robots, driven from far away, one for the people and one for their bags. They went about 20 kilometres, and brought four people out. It was the first rescue of this kind for those soldiers, and Ukraine now relies on robots where nobody can go.",
+            "narration": "A robot drove an 88-year-old woman out of a war. Her name is Nina Posunko, and her village in Ukraine, Kalynove, is so close to the fighting that drones hunt anything that moves. She had not wanted to leave, but in December a strike hit her house, and she and her son hid in the cellar. So on Christmas Eve, when a truce had made it quieter, soldiers sent in two robots, one for the people and one for their bags. They were driven from far away, about 20 kilometres, and brought four people out. Ukraine now relies on robots like these where it is too dangerous for anybody to go.",
             "scenes": [
               {
                 "say": 1,
@@ -7324,7 +7328,7 @@
                 "say": 3,
                 "word": "two",
                 "kind": "list",
-                "title": "Two robots, driven from far away",
+                "title": "Two robots, nobody at the wheel",
                 "items": [
                   {
                     "label": "One for the people",
@@ -7347,11 +7351,11 @@
               },
               {
                 "say": 5,
-                "word": "robots",
+                "word": "dangerous",
                 "kind": "number",
-                "big": "The first time",
-                "small": "for these soldiers",
-                "icon": "flag",
+                "big": "Too dangerous",
+                "small": "so a robot goes in their place",
+                "icon": "triangle-alert",
                 "stay": true
               }
             ],
@@ -7367,6 +7371,12 @@
                 "pageUrl": "https://unb.com.bd/category/World/ukrainian-troops-use-ground-robots-to-evacuate-four-civilians-from-front-line-village/203604",
                 "look": "0723645a5a4b7348",
                 "middle": "83e1e2baba88a82c"
+              },
+              {
+                "url": "https://kantan.news/uploads/images/_share/ai_df2f690019ce7d3e_en_2a3013d6.jpg",
+                "pageUrl": "https://kantan.news/news/ukraine-evacuating-civilians-on-the-front-line-using-unmanned-ground-vehicles",
+                "look": "d25f279109189d5a",
+                "middle": "106a63194c1e9339"
               }
             ],
             "ear": {
@@ -10938,6 +10948,6 @@
     "5 of 25 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T09:21:55.844Z",
-  "revisedAt": "2026-12-26T09:14:01.933Z",
+  "revisedAt": "2026-12-26T09:21:10.430Z",
   "checkedAt": "2026-12-26T09:21:55.844Z"
 }
