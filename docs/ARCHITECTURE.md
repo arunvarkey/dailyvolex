@@ -3959,6 +3959,11 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    story's, alone in a picture's name, makes it a file picture (`fileByAddress`, lib/newspics.mjs). Of 481 pictures kept before, it finds
    that one.
 
+198. **A count of years is looked up** (`toLookUp`, lib/ours.mjs, 2026-12-26). "For 45 years, nobody from New Zealand had matched
+   him" opened the cricket Reel; it was one newspaper's headline, another said 49, and Richard Hadlee had done it in 1979. Found by
+   the last look before it was passed. `told.mjs` and `from-story.mjs` now print a count of ten years or more beside the "never" and
+   the "first", with the year it would mean, and the year itself is said where the reports give it.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

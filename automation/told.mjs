@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { load, saveInPlace, validate } from './lib/edition.mjs';
 import { find, whyNot, stamp } from './lib/revise.mjs';
-import { whyNotTold, whyNotCover, whyNotOpening, whyNotAsk, whyNotSend, whyNotWhole, whyNotLooked, lettersIn } from './lib/ours.mjs';
+import { whyNotTold, whyNotCover, whyNotOpening, whyNotAsk, whyNotSend, whyNotWhole, whyNotLooked, lettersIn, toLookUp } from './lib/ours.mjs';
 import { reportFor } from './reports.mjs';
 import { movingIdOf } from './lib/motion.mjs';
 import { fiveIdOf } from './lib/explain.mjs';
@@ -108,9 +108,8 @@ async function main() {
   if (ask) console.log(`${postId}: ends on “${story.ask}”`);
   if (send) console.log(`${postId}: asks for it to be sent to ${story.send}`);
   if (story.told && !story.send) console.log(`${postId}: 🟠 it asks to be sent to “a friend”: say to whom, with --send "someone …"`);
-  // One newsroom's "never returned" was not so (Wang Qi, 2026-12-22): the word that cannot bend is looked up.
-  const flat = [hook, say, cover].filter(Boolean).join(' ').match(/\b(?:never|nobody|no one|first(?: ever| time)?|only|last|always|oldest|youngest|biggest|largest|fastest)\b/gi);
-  if (flat) console.log(`${postId}: CHECK outside its reports — ${[...new Set(flat.map(x => x.toLowerCase()))].join(', ')}`);
+  const flat = toLookUp([hook, say, cover].filter(Boolean).join(' '));
+  if (flat.length) console.log(`${postId}: CHECK outside its reports — ${flat.join(', ')}`);
   const letters = lettersIn([hook, say].filter(Boolean).join(' '));
   if (letters.length) console.log(`${postId}: does it say what these are? ${letters.join(', ')}`);
   if (story.whole && news != null) console.log(`${postId}: the news — “${story.whole.news}”\n${postId}: why it matters — “${story.whole.matters}”`);

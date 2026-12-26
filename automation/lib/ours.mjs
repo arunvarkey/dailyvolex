@@ -300,3 +300,14 @@ export function whyNotLooked(say, from) {
 /* Letters that stand for something — OBC, BBL — which a listener may not know. */
 const KNOWN = new Set(['US', 'UK', 'EU', 'UN', 'PM', 'AI', 'TV', 'USA', 'NASA', 'FIFA', 'IPL', 'ICC', 'BBC', 'COVID', 'WHO', 'NATO', 'II']);
 export const lettersIn = text => [...new Set((String(text || '').match(/\b[A-Z]{2,6}\b/g) || []).filter(w => !KNOWN.has(w)))];
+
+/* What in a script is looked up outside its own reports before it is set: the words that cannot bend (one newsroom's "never
+   returned" was not so: Wang Qi, 2026-12-22), and a count of years, with the year it would mean. "For 45 years, nobody from
+   New Zealand had matched him" was a newspaper's headline, and Hadlee had done it in 1979; another paper said 49
+   (2026-12-26, found the hour before the Reel was passed). The year itself is said instead, where the reports give it. Pure. */
+export function toLookUp(text, year = new Date().getUTCFullYear()) {
+  const t = String(text || '');
+  const flat = [...new Set((t.match(/\b(?:never|nobody|no one|first(?: ever| time)?|only|last|always|oldest|youngest|biggest|largest|fastest)\b/gi) || []).map(x => x.toLowerCase()))];
+  const spans = [...t.matchAll(/\b([1-9]\d{1,2})[ -]years?\b(?![ -]old (?:man|woman|boy|girl|student|farmer|driver))/gi)].filter(m => +m[1] >= 10 && (/\b(?:for|in|after|since|over|than|lasted|stood)\s+(?:more than |over |nearly |almost |about |the last |the past )?$/i.test(t.slice(0, m.index)) || /^\s*(?:ago|on|later|record|-old record|[ -]old record)/i.test(t.slice(m.index + m[0].length))));
+  return [...flat, ...new Set(spans.map(m => `${m[1]} years (since ${year - +m[1]}?)`))];
+}

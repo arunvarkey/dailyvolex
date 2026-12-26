@@ -10828,6 +10828,11 @@ ok('and the word above the headline follows the desk',
         && FB.owed(list({ ...st, whole: null })).some(l => /not whole/.test(l)) && !FB.owed(list(st)).some(l => /not whole/.test(l))
         && /is not told whole/.test(maker) && BET.against({ seconds: 29, motion: { form: 13, whole: true } }, { seconds: 29, motion: { form: 13 } }).better.includes('A whole story: what is new, and why it matters');
     })());
+    // 2026-12-26: "For 45 years, nobody from New Zealand had matched him" was a newspaper's headline; Hadlee had done it in 1979.
+    ok('a count of years is looked up before it is set, with the year it would mean; an age, a day’s hours or a short wait is not',
+      OWN.toLookUp('For 45 years, nobody from New Zealand had matched him.', 2026).join() === 'nobody,45 years (since 1981?)'
+      && OWN.toLookUp('matches a 49-year-old record', 2026).join() === '49 years (since 1977?)' && OWN.toLookUp('needed 25 matches, as Hadlee did 45 years ago', 2026).join() === '45 years (since 1981?)'
+      && ['She is a 28-year-old woman.', 'He was 81 years old.', 'The quiet lasted 48 hours.', 'Nothing changed in 5 years.', ''].every(t => !OWN.toLookUp(t, 2026).length));
     ok('no line is said in a rush: counted in syllables as it is said, a year too; a short line and one at its pace are left', MO.evened('Wang Qi was arrested in India in 1963 as a suspected spy.', 3.95) < 0.96
       && MO.evened('They had been recruited into the Russian army.', 1.9) === MO.LEAST_SLOWED && MO.evened('Now two of his grandchildren have it, through their grandmother\'s community.', 3.3) < 0.98
       && MO.evened('After prison he stayed, and married a local woman.', 3.5) === 1 && MO.evened('Some of them plan to appeal.', 1.5) === 1
