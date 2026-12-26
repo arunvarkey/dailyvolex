@@ -2621,7 +2621,25 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "where": "Chhattisgarh · December 23"
+          "where": "Chhattisgarh · December 23",
+          "moving": {
+            "at": "2026-12-26T14:43:11.969Z",
+            "made": "india-12-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://cms.patrika.com/wp-content/uploads/2026/12/Black-Leopard-ATR-Chhattisgarh-1.webp",
+              "page": "https://www.patrika.com/raipur-news/rare-black-panther-bagheera-has-been-spotted-once-again-in-achanakmar-tiger-reserve-of-chhattisgarh-21312454"
+            },
+            {
+              "url": "https://npg.news/h-upload/2026/12/25/1344450-achanakmar-tiger-reserve-gaurela-pendra-marwahi.jpg",
+              "page": "https://npg.news/chhattisgarh/achanakmar-mein-phir-dikha-kala-tendua-76-se-badhkar-108-hui-tenduon-ki-sankhya-1327315"
+            },
+            {
+              "url": "https://www.inhnews.in/Upload/News/639338121580051143.jpg",
+              "page": "https://www.inhnews.in/news/achanakmar-tiger-reserve-black-panther-spotted-again-chhattisgarh"
+            }
+          ]
         }
       ],
       "posts": [
@@ -3504,6 +3522,211 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-12-moving",
+          "of": "india-12",
+          "story": "A young black leopard is seen in Chhattisgarh, the first in about two years",
+          "files": [
+            "data/editions/2026-12-26-evening/india/12/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-26-evening/india/12/moving-cover.jpg",
+          "poster": "data/editions/2026-12-26-evening/india/12/moving-cover.jpg",
+          "small": "data/editions/2026-12-26-evening/india/12/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-26-evening/caption-india-12-moving.txt",
+          "alts": "",
+          "coverKey": "1|Black, and only a year old",
+          "drawn": "2026-12-26T14:43:11.969Z",
+          "seconds": 41,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-26T14:43:11.969Z",
+            "script": "It is about one or two years old, and the reserve calls it the next generation.",
+            "headline": "A young black leopard is seen in Chhattisgarh, the first in about two years",
+            "figures": [
+              "2"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 19,
+            "asked": "[null,null,null,{\"where\":\"Chhattisgarh · December 23\"}]",
+            "send": "someone who loves the forest",
+            "better": [
+              "The camera finds the face, turned aside or not, and never cuts it off",
+              "Who is spoken of stays on the screen while they are spoken of",
+              "A drawing stands on the picture just seen, not always on the first one",
+              "In a list, the line being said is the one that stands out",
+              "Things to do one after another are numbered: one, two, three"
+            ],
+            "measured": {
+              "shot": 3.3,
+              "wpm": 172,
+              "sharp": 711,
+              "asks": 2,
+              "mine": 0.42,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 4.19,
+              "quiet": false
+            },
+            "hook": "A camera in the forest caught something black in the night.",
+            "heard": 0.9803827751196172,
+            "look": "paper",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.1,
+                1
+              ],
+              [
+                6.6,
+                3
+              ],
+              [
+                9.6,
+                2
+              ],
+              [
+                11.9,
+                2
+              ],
+              [
+                14.2,
+                4
+              ],
+              [
+                17.4,
+                0
+              ],
+              [
+                19.5,
+                1
+              ],
+              [
+                22,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                26.7,
+                5
+              ],
+              [
+                28.6,
+                5
+              ],
+              [
+                30.4,
+                0
+              ],
+              [
+                32.2,
+                6
+              ],
+              [
+                35.1,
+                6
+              ]
+            ],
+            "narration": "A camera in the forest caught something black in the night. It was in the Achanakmar Tiger Reserve in Chhattisgarh, on December 23, and what had walked past was a young black leopard. Its cameras had not seen one for about two years, and this one is only a year or two old, so the reserve calls it the next generation. Many people would say black panther, but there is no such animal, only a leopard with a great deal of melanin, the same thing that makes hair dark. It has company, because the last count found 108 leopards in that forest, and the one before it 76.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Chhattisgarh",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "ct",
+                    "label": "Achanakmar, Chhattisgarh",
+                    "ll": [
+                      22.45,
+                      81.75
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "two",
+                "kind": "number",
+                "big": "About 2 years",
+                "small": "since the cameras last saw one",
+                "icon": "camera"
+              },
+              {
+                "say": 3,
+                "word": "melanin",
+                "kind": "list",
+                "title": "What makes it black",
+                "items": [
+                  {
+                    "label": "It is a leopard",
+                    "icon": "paw-print"
+                  },
+                  {
+                    "label": "With a great deal of melanin",
+                    "icon": "droplets"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "108",
+                "kind": "bars",
+                "title": "Leopards counted there",
+                "items": [
+                  {
+                    "n": 76,
+                    "label": "Before"
+                  },
+                  {
+                    "n": 108,
+                    "label": "Now"
+                  }
+                ],
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://cms.patrika.com/wp-content/uploads/2026/12/Black-Leopard-ATR-Chhattisgarh-1.webp",
+                "pageUrl": "https://www.patrika.com/raipur-news/rare-black-panther-bagheera-has-been-spotted-once-again-in-achanakmar-tiger-reserve-of-chhattisgarh-21312454",
+                "look": "0e0c0c0e0e1d1f17",
+                "middle": "2c2d0c0d8f342736"
+              },
+              {
+                "url": "https://npg.news/h-upload/2026/12/25/1344450-achanakmar-tiger-reserve-gaurela-pendra-marwahi.jpg",
+                "pageUrl": "https://npg.news/chhattisgarh/achanakmar-mein-phir-dikha-kala-tendua-76-se-badhkar-108-hui-tenduon-ki-sankhya-1327315",
+                "look": "187c1753591d0c65",
+                "middle": "349b1732ba1357da"
+              },
+              {
+                "url": "https://www.inhnews.in/Upload/News/639338121580051143.jpg",
+                "pageUrl": "https://www.inhnews.in/news/achanakmar-tiger-reserve-black-panther-spotted-again-chhattisgarh",
+                "look": "b3b7b3d2b1abbaaa",
+                "middle": "60636159594d69c9"
+              }
+            ],
+            "ear": {
+              "heard": 0.99,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -9741,6 +9964,6 @@
     "1 of 18 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T14:29:15.538Z",
-  "revisedAt": "2026-12-26T14:05:37.307Z",
+  "revisedAt": "2026-12-26T14:43:11.969Z",
   "checkedAt": "2026-12-26T14:29:15.538Z"
 }
