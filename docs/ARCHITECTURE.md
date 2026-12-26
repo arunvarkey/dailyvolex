@@ -3994,7 +3994,8 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    0.94 or more was the same picture to the eye, seventeen of 560, and none that was not. The anganwadi workers' had the crowd of the day
    before under a new address from the same newspaper: `shownBefore` holds each picture against the looks kept of every Reel passed or posted
    in the last fortnight. And it had two pictures of one crowd set side by side, where little changes at the join: `splitOf` now looks at the
-   very middle too, and asks how far it stands out from the eight columns on either side. A name that says "video-play" is refused.
+   very middle too, and asks how far it stands out from the eight columns on either side. (A portrait set beside a crowd, joined at
+   four tenths, came next: anywhere in the middle half, a join that runs nearly the whole height and stands out twice over.) A name that says "video-play" is refused.
 
 ## What still grows
 

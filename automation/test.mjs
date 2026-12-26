@@ -11248,7 +11248,8 @@ ok('and the word above the headline follows the desk',
       const w = 160, h = 120, one = new Float64Array(w * h), two = new Float64Array(w * h);
       const crowd = (x, y, s) => 110 + 45 * Math.sin((x + s) / 3.1 + Math.cos((y + s) / 4)) + 25 * Math.cos((y * 2 + x + s) / 5);
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { one[y * w + x] = crowd(x, y, 0); two[y * w + x] = crowd(x, y, 0) + (x >= w / 2 ? 55 : 0); }
-      return !isSplit(splitOf(one, w, h)) && isSplit(splitOf(two, w, h))
+      const off = new Float64Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) off[y * w + x] = crowd(x, y, 0) * 0.5 + (x >= 65 ? 60 : 0);
+      return !isSplit(splitOf(one, w, h)) && isSplit(splitOf(two, w, h)) && isSplit(splitOf(off, w, h)) && Math.abs(splitOf(off, w, h).edge.at - 65 / 160) < 0.02
         && isSplit({ at: 0.5, score: 2.3, strong: 0.63, half: { score: 2.3, strong: 0.63, beside: 2.16 } }) && !isSplit({ at: 0.5, score: 2.3, strong: 0.63, half: { score: 2.3, strong: 0.63, beside: 0.8 } });
     })());
     ok('a drawing made by a machine, or the card a page is shared with, is no photograph of the news', await (async () => {

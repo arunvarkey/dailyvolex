@@ -799,9 +799,14 @@ export function splitOf(gray, w, h) {
   }
   /* Exactly in the half, and how far it stands out from the columns beside it: two pictures of one crowd in one dress, set side by side
      (Freedom Park, 2026-12-26), change little at the join, 2.3 times the usual; but nothing within eight columns changes half as much. */
-  const mid = Math.floor(w / 2) - 1, halves = [mid - 1, mid, mid + 1].map(c => ({ ...cols[c], c })).sort((x, y) => y.mean - x.mean)[0];
-  const beside = Math.max(1, ...cols.slice(Math.max(0, halves.c - 9), halves.c - 1).map(x => x.mean), ...cols.slice(halves.c + 2, halves.c + 10).map(x => x.mean));
-  if (best && w >= 40) best.half = { score: +(halves.mean / median).toFixed(1), strong: +halves.strong.toFixed(2), beside: +(halves.mean / beside).toFixed(2) };
+  const beside = c => Math.max(1, ...cols.slice(Math.max(0, c - 9), Math.max(0, c - 1)).map(x => x.mean), ...cols.slice(c + 2, c + 10).map(x => x.mean));
+  const of = c => ({ at: +cols[c].at.toFixed(2), score: +(cols[c].mean / median).toFixed(1), strong: +cols[c].strong.toFixed(2), beside: +(cols[c].mean / beside(c)).toFixed(2) });
+  if (best && w >= 40) {
+    const mid = Math.floor(w / 2) - 1;
+    best.half = of([mid - 1, mid, mid + 1].sort((x, y) => cols[y].mean - cols[x].mean)[0]);
+    // …and anywhere across the middle, where it runs nearly the whole height: her portrait beside her fellow workers, joined at four tenths (the same hour).
+    for (let c = Math.floor(w * 0.25); c < Math.ceil(w * 0.75); c++) { const e = of(c); if (!best.edge || e.strong * e.beside > best.edge.strong * best.edge.beside) best.edge = e; }
+  }
   return best;
 }
 /* Or a join from top to bottom without a break, if a softer one: three
@@ -811,7 +816,7 @@ export function splitOf(gray, w, h) {
    Kerala teacher's (4.7× and 0.71, 4.4× and 0.87) went into a Reel (2026-12-25). Of 510 pictures measured in the runs of those two days, four
    stood so at the half, and all four had been taken out by hand; a third of hers came at 2.9× and 0.66, and no other of the 510 is past that. */
 export const isSplit = s => !!s && ((s.score >= SPLIT.score && s.strong >= SPLIT.strong) || (s.score >= 5 && s.strong >= 0.98) || (s.at === 0.5 && s.score >= 2.8 && s.strong >= 0.65)
-  || (s.half?.strong >= 0.55 && s.half.score >= 2 && s.half.beside >= 1.5));
+  || (s.half?.strong >= 0.55 && s.half.score >= 2 && s.half.beside >= 1.5) || (s.edge?.strong >= 0.9 && s.edge.score >= 3 && s.edge.beside >= 2.2));
 /* Or one above the other: Sabarimala's crowd over Sabarimala's gate, for five
    seconds of its Reel (2026-12-22). The same question of the picture on its
    side. Of 258 cover pictures kept from three days one passed the line — a
