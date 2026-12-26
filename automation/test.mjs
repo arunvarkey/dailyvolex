@@ -39,7 +39,7 @@ import { similarity, cluster, selectStories, selectSections, isRepeat, isTopical
          isSpeculation, isJunk, isPressRelease, isUnverified, isOpinion, isTooThin,
          rankClusters, rankEligible, rejectionReason, cluster as clusterBy,
          attributionOf, documentFrequency, subjectsOf, sharesSubject,
-         selectDesks, bestWording } from './lib/select.mjs';
+         selectDesks, bestWording, aNewAttack, WORLD_HOURS } from './lib/select.mjs';
 import { sectionOf, sectionLabel, SECTIONS, sortIntoSections,
          DESKS, deskOf, deskOfCluster, kickerSection, sortIntoDesks } from './lib/sections.mjs';
 import { loadedWords, isClaim, losesAttribution, figuresByKind, conflictsOfInterest,
@@ -4065,6 +4065,47 @@ ok('so an India-desk story is never headed WORLD NEWS',
       !offered.some(x => /tiger/i.test(x)) && offered.some(x => /Xi for dinner/.test(x))
       && selectDesks(two('Recaptured Vandalur tiger will not be exhibited, to stay at rescue centre for life', 'india', 'The Hindu', 'NDTV'), { now: t })
         .flatMap(d => d.clusters).length === 1, JSON.stringify(offered));
+  }
+
+  /* 2026-12-26: "Where are all the international news". Three reasons, each
+     from that day's own lists (docs/ARCHITECTURE.md item 196). */
+  {
+    const quiet = ['Christmas truce between Russia and Ukraine ends with no reports of major strikes',
+      'Russia and Ukraine ceasefire ends with accusations of breaches but no major strikes', "'Christmas truce' between Russia and Ukraine ends"];
+    const hit = ['Kyiv hit by Russian missiles moments after Ukraine Christmas truce ends', 'Missile strikes reported in Kyiv moments after Christmas ceasefire ends'];
+    ok('an attack is not hidden behind the breaking story that said there had been none',
+      aNewAttack(hit, quiet) && !aNewAttack(quiet, hit) && !aNewAttack(hit, hit)
+      && !aNewAttack(['Christmas truce between Russia and Ukraine is over', hit[0], 'Ukraine truce ends', 'Truce over, says Kyiv'], quiet)
+      && !aNewAttack([], quiet));
+    const pool = [...Array.from({ length: 40 }, (_, i) => ({ title: `Kerala rain closes ${i} schools across districts` })), ...quiet.map(title => ({ title }))];
+    const dfWide = documentFrequency(pool.map(x => x.title));
+    const got = titles => selectDesks([
+      { title: titles[0], source: 'BBC News', topic: 'world', published: t - 600000, weight: 1 },
+      { title: titles[1], source: 'Reuters', topic: 'world', published: t - 900000, weight: 1 },
+    ], { now: t, onOffer: [quiet], dfWide }).flatMap(d => d.clusters).length;
+    ok('…so Kyiv under fire is offered, and the truce ending told again is not',
+      got(hit) === 1 && got(['Christmas truce between Russia and Ukraine ends, both sides blame each other', 'Christmas truce between Russia and Ukraine ends as both trade blame']) === 0);
+
+    const old = h => [
+      { title: 'Landslides kill 17 in Ecuador after days of heavy rain', source: 'BBC News', topic: 'world', published: t - h * 3600000, weight: 1 },
+      { title: 'Landslides in Ecuador kill 17 after heavy rain', source: 'Reuters', topic: 'world', published: t - 3600000, weight: 1 }];
+    const home = h => old(h).map(x => ({ ...x, title: x.title.replace('Ecuador', 'Himachal Pradesh'), topic: 'india' }));
+    ok('a story from abroad has a day to be found in, whichever list it is; one from India has the list’s own hours',
+      WORLD_HOURS === 24
+      && selectDesks(old(20), { now: t, maxAgeHours: 10, worldHours: WORLD_HOURS }).flatMap(d => d.clusters).length === 1
+      && selectDesks(old(20), { now: t, maxAgeHours: 10 }).flatMap(d => d.clusters).length === 0
+      && selectDesks(old(30), { now: t, maxAgeHours: 10, worldHours: WORLD_HOURS }).flatMap(d => d.clusters).length === 0
+      && selectDesks(home(20), { now: t, maxAgeHours: 10, worldHours: WORLD_HOURS }).flatMap(d => d.clusters).length === 0);
+
+    const why = title => rejectionReason({ title, source: 'Reuters', topic: 'world', published: t - 600000 }, { now: t });
+    ok('a flood, a battle and a word with its last letter doubled each say something happened',
+      ['Rescuers search for survivors after deadly Ecuador landslides', "Sudan's military and rival RSF battle near Ethiopian border",
+       'Ndjili River overflows banks, causing landslides', 'South Korea battles oil spill in rough seas after tankers collide',
+       'Several feared trapped in illegal rat-hole coal mine in Meghalaya', 'Coimbatore techie murder: Suspect nabbed in Goa',
+       'Several UK festive swims cancelled over new water safety guidelines', 'Sale of Meta smart glasses banned in Netherlands']
+        .every(x => why(x) !== 'says nothing happened')
+      && ['Future of Sustainable Aviation Fuel (SAF) Technology', 'Too much cabbage, too few buyers: South Korea’s kimchi industry at a crossroads',
+          'Members of ‘drinking club with a running problem’ in Hong Kong'].every(x => why(x) !== null));
   }
 
   const thin = selectDesks([

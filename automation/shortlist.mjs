@@ -30,7 +30,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, basename } from 'node:path';
 import { fetchAll, parseFeed } from './lib/rss.mjs';
-import { selectStories, selectSections, selectDesks, rankEligible } from './lib/select.mjs';
+import { selectStories, selectSections, selectDesks, rankEligible, WORLD_HOURS } from './lib/select.mjs';
 import { sectionOf, deskOfCluster, kickerSection, DESKS } from './lib/sections.mjs';
 import { framingOf } from './lib/narrative.mjs';
 import { makeHeadline, categoryFor, sourceLine } from './lib/headline.mjs';
@@ -297,6 +297,11 @@ async function main() {
       : adding && DESKS.every(d =>
           (adding.sections.find(s => s.id === d.id)?.stories || []).length >= ((USUAL[slot] || USUAL.morning)[d.id] || 0))
         ? TOP_UP.lookBackHours : LOOK_BACK_HOURS[slot] || '24')) || 24);
+  /* …and a day for what happened abroad, whichever edition it is: another
+     country's news is reported through our night, and a second newsroom has
+     it hours after the first (lib/select.mjs, WORLD_HOURS). Not for a
+     breaking story, which is one that happened now. */
+  const worldHours = breaking ? 0 : Math.max(maxAgeHours, WORLD_HOURS);
 
   const { feeds } = finding ? { feeds: searchFeeds(findText, { hours: FIND_HOURS }) }
     : await readJson(join(HERE, 'feeds.json'), { feeds: [] });
@@ -464,7 +469,7 @@ async function main() {
 
   const sections = !sectioned ? null
     : desked
-      ? selectDesks(items, { history, quota, minSources, maxAgeHours,
+      ? selectDesks(items, { history, quota, minSources, maxAgeHours, worldHours,
                              rejected, weights: learned,
                              // What the channel leads with: lib/beat.mjs.
                              beat,
@@ -498,7 +503,7 @@ async function main() {
     const best = storyOfPost(findText, (sections || []).flatMap(s => s.clusters.map(of)));
     if (!best) {
       await foundOut({ why: whyNotFound(findText, { items, rejected,
-        ranked: rankEligible(items, { now: Date.now(), maxAgeHours, weights: learned }), history }) });
+        ranked: rankEligible(items, { now: Date.now(), maxAgeHours, worldHours, weights: learned }), history }) });
       log('the post’s story did not clear the bar, or was not found');
       return;
     }
@@ -561,7 +566,7 @@ async function main() {
   const postedToday = [...(await loadHistory(HISTORY))
     .filter(r => r.title && r.posted && Date.parse(r.posted) >= dayAgo), ...linedUp];
   const leads = postedToday.length && sections
-    ? rankEligible(items, { now: Date.now(), maxAgeHours, weights: learned }).map(c => c.lead.title)
+    ? rankEligible(items, { now: Date.now(), maxAgeHours, worldHours, weights: learned }).map(c => c.lead.title)
     : [];
   const dfToday = documentFrequency(leads);
   /* Every headline the story's newsrooms gave it is held against what was
@@ -827,7 +832,7 @@ async function main() {
     // …and each trend that may lift and is not on offer, and why not.
     if (lifting.length) {
       const missed = whyNotOffered(lifting, { stories, rejected,
-        ranked: rankEligible(items, { now: Date.now(), maxAgeHours, weights: learned }) });
+        ranked: rankEligible(items, { now: Date.now(), maxAgeHours, worldHours, weights: learned }) });
       if (missed.length) log(`trending, not offered: ${missed.length}`);
       for (const m of missed) log(`  ✗ ${m.name} (${m.on}) — ${m.why}${m.title ? `: ${m.title.slice(0, 90)}` : ''}`);
     }

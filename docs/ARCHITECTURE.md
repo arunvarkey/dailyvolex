@@ -3934,6 +3934,19 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      picture, `drawn:message-square+…`, is no address to fetch. The poster is drawn again for it. A cover drawn by itself had also lost the
      FILE of an older picture; it is carried now.
 
+196. **The world's news was being thrown away** (2026-12-26). The owner: "Where are all the international news". The midday list had
+   read 1,968 headlines and kept two stories from abroad; Kyiv was hit by missiles moments after the Christmas truce ended, and the
+   channel never said so. Four reasons, each measured on that day's lists. (a) The breaking story on offer said the truce had ended
+   "with no reports of major strikes", and every report of the strikes was taken for that story told again: now a story on offer
+   does not stand for an attack or a death it does not tell (`aNewAttack`, lib/select.mjs). (b) The midday list looks back ten hours,
+   the evening's twelve and a top-up six, so a flood reported by one newsroom through our night was too old when the second had it:
+   what happened abroad now has a day to be found in at every list (`WORLD_HOURS`); what was offered is not offered twice whatever
+   the window. (c) The rule that a headline must say something happened made "baned", "traped", "nabed" and "canceled" of the verbs
+   whose last letter doubles, and had no word for a river that overflows, a battle, survivors or "deadly"
+   (lib/verbs.mjs). (d) The world desk read fourteen newsrooms and never the page Google News keeps for the world, though the India
+   desk reads the one it keeps for India: that page (from India and from Britain) and Reuters' world section are being tried
+   (automation/feeds-trial.json).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

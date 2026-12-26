@@ -120,6 +120,20 @@ const FORMS = [
   'snaps', 'snapped', 'sheds', 'tanks', 'tanked', 'zooms', 'zoomed',
   'skids', 'skidded', 'okays', 'okayed', 'raps', 'rapped', 'junks', 'junked',
   'swears', 'swore', 'sworn', 'dead',
+  /* Disasters and wars, as the world's newsrooms write them. "Rescuers
+     search for survivors after deadly Ecuador landslides", "Sudan's military
+     and rival RSF battle near Ethiopian border" and "Ndjili River overflows
+     banks, causing landslides" — the floods that killed more than a hundred
+     in Kinshasa — were all refused as saying nothing happened, in the week
+     the owner asked where the international news was (2026-12-26). */
+  'deadly', 'survivors', 'battle', 'battles', 'battled', 'battling',
+  'overflows', 'overflowed', 'overflowing', 'causes', 'caused', 'causing',
+  'violates', 'violated', 'violating', 'vandalised', 'vandalized',
+  'compromises', 'compromised', 'hacked', 'hacks', 'privatise', 'privatize',
+  'designates', 'designated', 'swamps', 'swamped', 'engulfs', 'engulfed',
+  'gutted', 'guts', 'rocks', 'rocked', 'leaks', 'leaked', 'capsizes', 'capsized',
+  'buries', 'buried', 'swaps', 'swapped', 'feared', 'pounds', 'pounded',
+  'overwhelms', 'overwhelmed', 'burst', 'bursts',
 ];
 
 /* Irregular forms, which no rule would produce. */
@@ -136,6 +150,10 @@ const IRREGULAR = {
   burn: ['burnt'], spread: ['spread'], bar: ['barred'],
 };
 
+/* "running", "setting" and "winning" describe a thing as often as they
+   report one: "Members of 'drinking club with a running problem'". */
+const NOT_DOING = new Set(['run', 'set', 'win', 'fit', 'open', 'list']);
+
 function inflect(stem) {
   const out = new Set([stem]);
   // third person
@@ -148,6 +166,18 @@ function inflect(stem) {
   else out.add(stem + 'ed');
   // present participle
   out.add(stem.endsWith('e') ? stem.slice(0, -1) + 'ing' : stem + 'ing');
+  /* …and with its last letter doubled. "banned", "stabbed", "trapped",
+     "nabbed", "cancelled", "admitted" and "dropped" are how those verbs are
+     written, and the rule above made "baned" and "traped" of them: "Several
+     UK festive swims cancelled", "Suspect nabbed in Goa" and "Several feared
+     trapped in coal mine" were refused as saying nothing happened
+     (2026-12-26, docs/ARCHITECTURE.md item 196). A word nobody writes
+     ("openned") is in no headline and does no harm. */
+  if (/[^aeiou][aeiou][bdglmnprt]$/.test(stem)) {
+    const twice = stem + stem.slice(-1);
+    out.add(twice + 'ed');
+    if (!NOT_DOING.has(stem)) out.add(twice + 'ing');
+  }
   for (const extra of IRREGULAR[stem] || []) out.add(extra);
   return out;
 }

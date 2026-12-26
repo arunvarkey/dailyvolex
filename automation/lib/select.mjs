@@ -693,6 +693,28 @@ export function oneStoryToldTwice(titlesA = [], titlesB = [], df) {
   return shared.size >= 3;
 }
 
+/* Has something been struck, or somebody been killed, that the story on offer
+ * did not have?
+ *
+ * On 2026-12-25 "Christmas truce between Russia and Ukraine ends with no
+ * reports of major strikes" was offered as breaking. Moments later Kyiv was
+ * hit by missiles, and for a day every newsroom's report of it was the story
+ * already on offer, told again — so the channel said the truce had ended
+ * quietly and never said that it had not. A story on offer stands for its
+ * subject until something is done to people that it does not tell.
+ *
+ * Asked of most of the new story's headlines, not of one: "Tiger that killed
+ * five is recaptured" beside four that only say it was caught is the same
+ * story. And "no reports of major strikes" is not a strike. */
+const STRUCK = /\b(?:attack(?:s|ed)?|air ?strikes?|strikes?|struck|missiles?|bomb(?:s|ed|ing)?|shell(?:ed|ing)|kill(?:s|ed|ing)?|dead|dies|died|deaths?|wounded|injured|explosions?|blasts?)\b/i;
+const NONE_OF = /\b(?:no|without|not any|zero)\b[^,;:]{0,45}/gi;
+export function aNewAttack(mine = [], theirs = []) {
+  const has = t => STRUCK.test(String(t || '').replace(NONE_OF, ' '));
+  if (theirs.some(has)) return false;
+  const n = mine.filter(has).length;
+  return n > 0 && n * 2 >= mine.length;
+}
+
 /* The words of a headline that few of the day's headlines use — names and
    common nouns alike, which is the difference from subjectsOf. */
 function rareWords(title, df, { min = 2, max = 4 } = {}) {
@@ -1391,9 +1413,23 @@ const beatOf = topic => BEATS[topic] || 'general';
  * reason returned is the one that really dropped the item rather than the
  * first rule that happens to match.
  */
-export function rejectionReason(item, { now = Date.now(), maxAgeHours = 24 } = {}) {
+/* What a report from abroad is given to be found in: a day, at every edition.
+ *
+ * The midday list looks back ten hours and the evening's twelve, which suits
+ * India: its newsrooms work the hours the list is made in. The rest of the
+ * world does not. A flood in Kinshasa or a landslide in Ecuador is reported
+ * through an Indian night, by one newsroom first and by the second hours
+ * later, and by then the first was "older than the window" and the story had
+ * one newsroom again. On 2026-12-26 the midday list read 1,968 headlines and
+ * kept two stories from abroad, and the owner asked where the international
+ * news was. What was already offered is not offered twice whatever the
+ * window is (toldAlready), so a longer one brings only what was missed. */
+export const WORLD_HOURS = 24;
+
+export function rejectionReason(item, { now = Date.now(), maxAgeHours = 24, worldHours = 0 } = {}) {
   const title = item?.title || '';
-  if (item?.published && item.published < now - maxAgeHours * 3600000)
+  const hours = item?.topic === 'world' ? Math.max(maxAgeHours, worldHours || 0) : maxAgeHours;
+  if (item?.published && item.published < now - hours * 3600000)
     return 'older than the window';
   // The finance gate belongs only on finance feeds, whose tech and lifestyle
   // sections would otherwise leak in. A general news feed carries general
@@ -1441,11 +1477,11 @@ export function rejectionReason(item, { now = Date.now(), maxAgeHours = 24 } = {
 
 /* `rejected` is an optional array to collect what was refused, so a caller
    can report it without running the filters twice. */
-export function rankEligible(items, { now = Date.now(), maxAgeHours = 24,
+export function rankEligible(items, { now = Date.now(), maxAgeHours = 24, worldHours = 0,
                                       rejected = null, weights = null } = {}) {
   const fresh = [];
   for (const item of items) {
-    const why = rejectionReason(item, { now, maxAgeHours });
+    const why = rejectionReason(item, { now, maxAgeHours, worldHours });
     if (why) {
       if (rejected) rejected.push({ reason: why, title: item.title, source: item.source });
       continue;
@@ -1904,7 +1940,7 @@ export function aLeaderAtHome(headline) {
 
 export function selectDesks(items, { history = [], quota = { india: 7, world: 5 },
                                      now = Date.now(), minSources = 2,
-                                     maxAgeHours = 24, rejected = null,
+                                     maxAgeHours = 24, worldHours = 0, rejected = null,
                                      weights = null, already = [], beat = null,
                                      // What India is talking about (lib/trends.mjs,
                                      // trendingOf): a story → the trends it is.
@@ -1913,7 +1949,7 @@ export function selectDesks(items, { history = [], quota = { india: 7, world: 5 
                                         newsroom's headline for it, and how common each
                                         word is across all that has been offered. */
                                      onOffer = [], dfWide = null } = {}) {
-  const ranked = rankEligible(items, { now, maxAgeHours, rejected, weights });
+  const ranked = rankEligible(items, { now, maxAgeHours, worldHours, rejected, weights });
   const need = Math.max(2, minSources);
   /* Two independent newsrooms, for anything on the India, International,
      Business or Entertainment desks: that is where what a story is made to
@@ -1946,7 +1982,7 @@ export function selectDesks(items, { history = [], quota = { india: 7, world: 5 
        caught that way, eight of them the same story told again). */
     if (onOffer.length && dfWide) {
       const mine = (c.items?.length ? c.items : [c.lead]).map(i => i.title).filter(Boolean);
-      if (onOffer.some(g => oneStoryToldTwice(mine, g, dfWide))) return false;
+      if (onOffer.some(g => oneStoryToldTwice(mine, g, dfWide) && !aNewAttack(mine, g))) return false;
     }
     return (c.sources >= need || solo)
       && c.knownSources >= 1
