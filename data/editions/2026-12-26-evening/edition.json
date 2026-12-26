@@ -4223,7 +4223,11 @@
               "say": 4,
               "word": "cheque"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-26T12:45:17.261Z",
+            "made": "world-7-moving"
+          }
         }
       ],
       "posts": [
@@ -5521,6 +5525,213 @@
             ],
             "ear": {
               "heard": 0.984,
+              "bad": []
+            },
+            "tries": 1
+          }
+        },
+        {
+          "kind": "video",
+          "id": "world-7-moving",
+          "of": "world-7",
+          "story": "A man of 81 can stop mowing lawns, after people give over a million dollars",
+          "files": [
+            "data/editions/2026-12-26-evening/world/7/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-26-evening/world/7/moving-cover.jpg",
+          "poster": "data/editions/2026-12-26-evening/world/7/moving-cover.jpg",
+          "small": "data/editions/2026-12-26-evening/world/7/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-26-evening/caption-world-7-moving.txt",
+          "alts": "",
+          "coverKey": "1|The man who could not stop",
+          "drawn": "2026-12-26T12:45:17.261Z",
+          "seconds": 39,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-26T12:45:17.261Z",
+            "script": "Paul McCarthy can stop work now, and he says that he will still mow for those who need it.",
+            "headline": "A man of 81 can stop mowing lawns, after people give over a million dollars",
+            "figures": [
+              "81"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 19,
+            "asked": "[null,[{\"match\":\"738d117e-fbd7-4295-a1ba-d40e2e1b9a06\",\"say\":3,\"word\":\"two\"},{\"match\":\"9d1008d2-d7b3-429e-84a9-28819eca3ec6\",\"say\":4,\"word\":\"cheque\"}],null,{\"where\":\"Sydney · This month\"}]",
+            "pagesAt": "2026-12-26T12:29:08.118Z",
+            "send": "someone who never stops working",
+            "better": [
+              "The camera finds the face, turned aside or not, and never cuts it off",
+              "Who is spoken of stays on the screen while they are spoken of",
+              "A drawing stands on the picture just seen, not always on the first one",
+              "In a list, the line being said is the one that stands out",
+              "Things to do one after another are numbered: one, two, three"
+            ],
+            "measured": {
+              "shot": 3.22,
+              "wpm": 205,
+              "sharp": 720,
+              "asks": 2,
+              "mine": 0.37,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 6.74,
+              "quiet": false
+            },
+            "hook": "At 81, he was still mowing lawns seven days a week.",
+            "heard": 0.9464573268921095,
+            "look": "frame",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.8,
+                0
+              ],
+              [
+                6.9,
+                3
+              ],
+              [
+                9.6,
+                4
+              ],
+              [
+                11.4,
+                4
+              ],
+              [
+                13.3,
+                0
+              ],
+              [
+                16.1,
+                2
+              ],
+              [
+                18.7,
+                2
+              ],
+              [
+                21.1,
+                0
+              ],
+              [
+                23.4,
+                1
+              ],
+              [
+                26.3,
+                1
+              ],
+              [
+                29,
+                5
+              ],
+              [
+                32.2,
+                6
+              ],
+              [
+                34.1,
+                6
+              ]
+            ],
+            "narration": "At 81, he was still mowing lawns seven days a week. Paul McCarthy has done it for more than 50 years, in the west of Sydney, and he could not afford to stop. His wife has not been able to work since a heart attack in 2002, and they had no savings and a large mortgage. Then two men who make videos found him in the heat, mowing a sick neighbour's lawn for nothing. They asked the internet for help, and came back with a cheque for 915,000 Australian dollars, and by now it is over a million. So he can retire at last, but he will keep a few lawns, for people who need it, and mow them for free.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Sydney",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "au",
+                    "label": "Sydney, Australia",
+                    "ll": [
+                      -33.87,
+                      151
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "wife",
+                "kind": "list",
+                "title": "Why he could not stop",
+                "items": [
+                  {
+                    "label": "His wife could not work",
+                    "icon": "heart-pulse"
+                  },
+                  {
+                    "label": "No savings",
+                    "icon": "banknote"
+                  },
+                  {
+                    "label": "A large mortgage",
+                    "icon": "house"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "million",
+                "kind": "number",
+                "big": "Over a million",
+                "small": "Australian dollars, in two weeks",
+                "icon": "hand-coins",
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "few",
+                "kind": "list",
+                "title": "What he does now",
+                "items": [
+                  {
+                    "label": "No more paid work",
+                    "icon": "ban"
+                  },
+                  {
+                    "label": "Mows for free, for a few",
+                    "icon": "tractor"
+                  }
+                ],
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://www.goodnewsnetwork.org/wp-content/uploads/2026/12/Paul-McCarthy-courtesy-of-Samuel-Weidenhofer-Nathan-Stafford-GoFundMe.webp",
+                "pageUrl": "https://www.goodnewsnetwork.org/christmas-miracle-81-year-old-retire/",
+                "look": "46cecee91c1c3d1d",
+                "middle": "47498fd63736f696"
+              },
+              {
+                "url": "https://www.thesenior.com.au/images/transform/v1/crop/frm/233370197/9d1008d2-d7b3-429e-84a9-28819eca3ec6.png/r0_72_3840_2088_w1200_h630_fmax.jpg",
+                "pageUrl": "https://www.thesenior.com.au/story/9406478/gofundme-raises-747701-to-help-paul-mccarthy-81-retire/",
+                "look": "9195676707170723",
+                "middle": "727383c3412517a8"
+              },
+              {
+                "url": "https://www.thesenior.com.au/images/transform/v1/crop/frm/233370197/738d117e-fbd7-4295-a1ba-d40e2e1b9a06.png/r1_0_3839_2159_w3840_h2160_fmax.jpg",
+                "pageUrl": "https://www.thesenior.com.au/story/9406478/gofundme-raises-747701-to-help-paul-mccarthy-81-retire/",
+                "look": "abafa7237333a2a6",
+                "middle": "644ec3c151d1d6c2"
+              }
+            ],
+            "ear": {
+              "heard": 0.983,
               "bad": []
             },
             "tries": 1
@@ -7550,6 +7761,6 @@
     "1 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T12:12:48.519Z",
-  "revisedAt": "2026-12-26T12:41:37.860Z",
+  "revisedAt": "2026-12-26T12:45:17.261Z",
   "checkedAt": "2026-12-26T12:12:48.519Z"
 }
