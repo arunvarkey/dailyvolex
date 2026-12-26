@@ -30,7 +30,8 @@ import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const arg = name => { const i = process.argv.indexOf(`--${name}`); return i >= 0 ? process.argv[i + 1] ?? '' : null; };
+// A word that is itself a name of something is not this one's: "--look --edition …" drew into a folder called --edition (2026-12-26).
+const arg = name => { const i = process.argv.indexOf(`--${name}`), v = process.argv[i + 1] ?? ''; return i < 0 ? null : v.startsWith('--') ? '' : v; };
 const json = async p => JSON.parse(await readFile(join(ROOT, p), 'utf8'));
 
 /* Where and when, on the first picture: a place the telling or its reports name, and a day; short enough to be read at a
