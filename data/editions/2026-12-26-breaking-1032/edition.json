@@ -1,0 +1,501 @@
+{
+  "id": "2026-12-26-breaking-1032",
+  "kind": "breaking",
+  "builtAt": "2026-12-26T10:32:32.653Z",
+  "pool": 2093,
+  "feedErrors": [
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2093,
+    "published": 1,
+    "refused": 1916,
+    "consideredNotChosen": 176,
+    "byRule": {
+      "older than the window": {
+        "count": 1818,
+        "samples": [
+          {
+            "title": "Japan's defence minister admits communication failures over soldier's death",
+            "source": "BBC News"
+          },
+          {
+            "title": "US storms leave thousands without power and travel disrupted on Christmas Day",
+            "source": "BBC News"
+          },
+          {
+            "title": "As Bangladesh's ousted leader says she'll return any minute, people fear violence",
+            "source": "BBC News"
+          },
+          {
+            "title": "Bruce Willis' wife calls for US dementia registry",
+            "source": "BBC News"
+          },
+          {
+            "title": "Harry Potter fans and critics give their verdicts on new TV show",
+            "source": "BBC News"
+          },
+          {
+            "title": "Al Jazeera network banned from operating in Pakistan",
+            "source": "BBC News"
+          },
+          {
+            "title": "At least 14 elderly killed in retirement home fire in southern Brazil",
+            "source": "BBC News"
+          },
+          {
+            "title": "South African influencer Sbahle Mpisane, 33, found dead in Johannesburg",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 55,
+        "samples": [
+          {
+            "title": "Ishrs Dw Jnes Glb Screened Etf Usd Acc (IUSL.DE)",
+            "source": "Reuters"
+          },
+          {
+            "title": "Federal Reserve minutes dominate a holiday-shortened week, providing insight into inflation fight",
+            "source": "AP News"
+          },
+          {
+            "title": "Tribeca Loyal first out of the harbor in the annual Sydney to Hobart yacht race",
+            "source": "AP News"
+          },
+          {
+            "title": "College football | Latest News & Updates",
+            "source": "AP News"
+          },
+          {
+            "title": "What’s happening along the Sudan-Ethiopia border?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Nobel laureate Soai shares research tips with students",
+            "source": "NHKニュース"
+          },
+          {
+            "title": "Suspected Russian plane near Porvoo",
+            "source": "France 24"
+          },
+          {
+            "title": "The Future of General Insurance in Pakistan",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 17,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "Gadi Eisenkot",
+            "source": "AP News"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "Crime",
+            "source": "AP News"
+          },
+          {
+            "title": "Asia Pacific",
+            "source": "AP News"
+          },
+          {
+            "title": "Washington",
+            "source": "AP News"
+          }
+        ]
+      },
+      "not news": {
+        "count": 12,
+        "samples": [
+          {
+            "title": "US warship seen near Cuba after Trump’s latest threat: What we know so far",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "US warship seen near Cuba after Trump’s latest threat: What we know so far",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Explained: India's new rules bar OCIs and foreigners from taking part in protests",
+            "source": "The New Indian Express"
+          },
+          {
+            "title": "Question Time: Weekly News Quiz",
+            "source": "India Today"
+          },
+          {
+            "title": "Chandigarh Municipal Corporation Election Result 2026 Live Updates: BJP wins 15 wards, Congress 12 in key civic polls",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Keep the labels and sell it straight away - how to make money from unwanted Christmas presents",
+            "source": "BBC News"
+          },
+          {
+            "title": "Sagittarius Health Horoscope 2027: Saturn's Pressure Eases, but Will Old Habits Stand in the Way of Bette",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Latest cricket news, live scores and video",
+            "source": "Cricket World"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Delhi HC's '8 PM' rule for weddings at Siri Fort, Qutub Golf Course: What changes for future bookings?",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Anil Agrawal? Meet key suspect in Mahadev betting case brought back from Dubai",
+            "source": "Mint"
+          },
+          {
+            "title": "Dalal Street Week Ahead: Can bulls regain control in final week of 2026?",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "AI shopping agents set to reshape consumer buying, forcing brands to rethink digital visibility: McKinsey",
+            "source": "ANI News"
+          },
+          {
+            "title": "Cheers to the new year! 3 alcohol stocks to buy before welcoming 2027",
+            "source": "Economic Times"
+          },
+          {
+            "title": "D-Street's defence darlings! These 8 stocks rally up to 400% returns in 2026",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Delhi Horror: Bus Rams Into People Outside Lotus Temple, 4 Injured, Driver Detained \\ News18",
+            "source": "News18"
+          },
+          {
+            "title": "Responsible business. A healthier world: BMJ Group publishes first sustainability report",
+            "source": "BMJ Group"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Sri Lankan minister calls for stricter patrols to prevent poaching by Indian fishermen",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "BJP names 9 candidates for UP Legislative Council polls; Dara Singh Chauhan in list",
+            "source": "Deccan Herald"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Thailand and Japan partner on quantum technology development",
+            "source": "Telecompaper"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Doctor highlights 6 health warning signs people should pay attention to instead of brushing them aside in 2027",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Transfer rumors, news: Arsenal eye Vinícius Júnior loan move",
+            "source": "ESPN India"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "‘King’: Shah Rukh Khan’s film to remove controversial Durga Puja scene after legal row; Amita Sachdeva ha",
+            "source": "The Times of India"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 26,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 28,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 2,
+    "cna-asia": 15,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 4,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 11,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 19,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 22,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 4,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Congo says Ebola outbreak death toll tops 7,000",
+          "display": "Congo says Ebola outbreak death toll tops 7,000",
+          "original": "Congo says Ebola outbreak death toll tops 7,000",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "Congo says Ebola outbreak death toll tops 7,000",
+                "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOVjRUVm82a3ZSbFotTDBFRl96REpHeER2TmNRaFBtc2I3dndjSnM1RldQYzE4QWNNSzBRcmdwemkzYjRYVUV4b2dSS0xQSnJ3RC1SMDFFLVVGaUJuTkc1UnQyeXYxY1RrUjVlNXNYZERfYTdCYUFaQ3hmNEhyeEt6dWJEeVNfMk1BRERwU3QtYzBHQTk3a1l0V0FjUGE3U0tsUy1IMWd6NVVWNFR1d0tKR0QxUFBGa3FPMF9MUmNCbmJ0ajBuZ3dFQVNadw?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "France 24",
+                "title": "Ebola death toll tops 7,000 in record outbreak, government data shows",
+                "link": "https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "DRC’s Ebola death toll tops 7,000 as outbreak outpaces containment efforts",
+                "link": "https://www.straitstimes.com/world/congo-says-ebola-outbreak-death-toll-tops-7000",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; France 24 states it as fact: “Ebola death toll tops 7,000 in record outbreak, government data shows”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · France 24 · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "France 24",
+            "The Straits Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Government of France (France Médias Monde)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "FR",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOVjRUVm82a3ZSbFotTDBFRl96REpHeER2TmNRaFBtc2I3dndjSnM1RldQYzE4QWNNSzBRcmdwemkzYjRYVUV4b2dSS0xQSnJ3RC1SMDFFLVVGaUJuTkc1UnQyeXYxY1RrUjVlNXNYZERfYTdCYUFaQ3hmNEhyeEt6dWJEeVNfMk1BRERwU3QtYzBHQTk3a1l0V0FjUGE3U0tsUy1IMWd6NVVWNFR1d0tKR0QxUFBGa3FPMF9MUmNCbmJ0ajBuZ3dFQVNadw?oc=5",
+          "summary": "Ebola has killed more than 7,000 people in DR Congo according to government data released on Saturday, despite containment efforts.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Ebola has killed more than 7,000 people in DR Congo according to government data released on Saturday, despite containment efforts.",
+            "Congo's 17th outbreak, the worst so far, was declared on May 15 and is caused by a species of Ebola for which there is as yet no approved vaccine or treatment.",
+            "More than half of recorded patients have died, with most deaths occurring outside treatment centres."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "The case fatality ratio has risen steadily since the beginning of DRC’s latest outbreak, exceeding 50% earlier in December.",
+              "This means more than half of confirmed cases have resulted in death.",
+              "Regional public health experts say a higher ratio points to shortcomings in surveillance, case detection and access to care."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOVjRUVm82a3ZSbFotTDBFRl96REpHeER2TmNRaFBtc2I3dndjSnM1RldQYzE4QWNNSzBRcmdwemkzYjRYVUV4b2dSS0xQSnJ3RC1SMDFFLVVGaUJuTkc1UnQyeXYxY1RrUjVlNXNYZERfYTdCYUFaQ3hmNEhyeEt6dWJEeVNfMk1BRERwU3QtYzBHQTk3a1l0V0FjUGE3U0tsUy1IMWd6NVVWNFR1d0tKR0QxUFBGa3FPMF9MUmNCbmJ0ajBuZ3dFQVNadw?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
+              "source": "France 24",
+              "feedImage": "https://s.france24.com/media/display/c8138f82-010e-11f2-8275-dda51d11c6f2/w:1024/p:16x9/AP26329472702714.jpg"
+            },
+            {
+              "link": "https://www.straitstimes.com/world/congo-says-ebola-outbreak-death-toll-tops-7000",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-26T10:12:49.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 17.05,
+          "articlePhotoError": "Reuters: the article declares no picture; France 24: HTTP 403",
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/congo-says-ebola-outbreak-death-toll-tops-7000",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/03f3c73d2483b3b1731d48125428f76f1c615c2d6d3cef48d079e5feecf0954d?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Congo says Ebola outbreak death toll tops 7,000”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Congo says Ebola outbreak death toll tops 7,000",
+          "files": [
+            "data/editions/2026-12-26-breaking-1032/world/1/slide-1.jpg",
+            "data/editions/2026-12-26-breaking-1032/world/1/slide-2.jpg",
+            "data/editions/2026-12-26-breaking-1032/world/1/slide-3.jpg",
+            "data/editions/2026-12-26-breaking-1032/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-26-breaking-1032/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-26-breaking-1032/world/1/small.jpg",
+          "drawn": "2026-12-26T10:32:46.094Z",
+          "alts": "data/editions/2026-12-26-breaking-1032/world/1/alt.json",
+          "caption": "data/editions/2026-12-26-breaking-1032/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Congo says Ebola outbreak death toll tops 7,…\" — The headline keeps this as somebody’s account; France 24 states it as fact: “Ebola death toll tops 7,000 in record outbreak, government data shows”.",
+    "Feeds that failed: newslaundry: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
