@@ -4007,8 +4007,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    between them, the middle one 3. `publicCountsOf` reads what anybody can see under each Instagram post. And how each Reel was made
    (`madeOf`, `lib/performance.mjs`: desk, length, opening, photographs or drawn, cuts, pace) is kept beside it in the record, because the lists
    are gone two days later. `learnt.mjs` reads the two together and says what the most watched have in common, never of fewer than four.
-   The measuring job is still not told the account's id, without which nothing can be posted; its views are asked for by name in the study
-   (`study.mjs --ours`), which has the id and only reads.
+   The measuring job is still not told the account's id, without which nothing can be posted. The views were then asked for by name in the
+   study (`study.mjs --ours`), which has the id and only reads: refused too, "(#10) Application does not have permission", the same day. So
+   there is no way round it: how often Instagram shows a Reel is known only with the owner's own reading key, `IG_STATS_TOKEN`, and
+   `--ours` is for the day it is there.
 
 ## What still grows
 
