@@ -3131,7 +3131,11 @@
           },
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-26T07:43:29.366Z",
+            "made": "world-4-moving"
+          }
         },
         {
           "headline": "Missiles hit Kyiv about an hour after the Christmas truce runs out",
@@ -4679,6 +4683,185 @@
             ],
             "ear": {
               "heard": 0.981,
+              "bad": []
+            },
+            "tries": 1
+          }
+        },
+        {
+          "kind": "video",
+          "id": "world-4-moving",
+          "of": "world-4",
+          "story": "China warns the US of chaos if Trump signs a law on computer chips",
+          "files": [
+            "data/editions/2026-12-26-midday/world/4/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-26-midday/world/4/moving-cover.jpg",
+          "poster": "data/editions/2026-12-26-midday/world/4/moving-cover.jpg",
+          "small": "data/editions/2026-12-26-midday/world/4/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-26-midday/caption-world-4-moving.txt",
+          "alts": "",
+          "coverKey": "1|The law China fears",
+          "drawn": "2026-12-26T07:43:29.366Z",
+          "seconds": 38,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-26T07:43:29.366Z",
+            "script": "Trump says himself that the law would likely start a large trade war, and will sign it.",
+            "headline": "China warns the US of chaos if Trump signs a law on computer chips",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 19,
+            "asked": "[null,null,null]",
+            "send": "someone who works in tech",
+            "better": [
+              "The camera finds the face, turned aside or not, and never cuts it off",
+              "Who is spoken of stays on the screen while they are spoken of",
+              "A drawing stands on the picture just seen, not always on the first one",
+              "In a list, the line being said is the one that stands out",
+              "Things to do one after another are numbered: one, two, three"
+            ],
+            "measured": {
+              "shot": 3.32,
+              "wpm": 207,
+              "sharp": 1440,
+              "asks": 2,
+              "mine": 1,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 5.62,
+              "quiet": false
+            },
+            "hook": "Trump says it may start a trade war, and he'll sign it.",
+            "heard": 0.9935897435897436,
+            "look": "frame",
+            "mood": "conflict",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.4,
+                0
+              ],
+              [
+                6.4,
+                1
+              ],
+              [
+                8.4,
+                1
+              ],
+              [
+                10.5,
+                2
+              ],
+              [
+                13.7,
+                2
+              ],
+              [
+                16.9,
+                0
+              ],
+              [
+                19.5,
+                3
+              ],
+              [
+                22.4,
+                3
+              ],
+              [
+                24.3,
+                4
+              ],
+              [
+                27.6,
+                4
+              ],
+              [
+                30.4,
+                0
+              ],
+              [
+                33.5,
+                5
+              ]
+            ],
+            "narration": "Trump says it may start a trade war, and he'll sign it. It is a law that limits the sale to China of America's best computer chips, and of the machines that make them. Congress passed it this week without one vote against, though Trump has said that it would likely cause a large trade war, and worse. China says that supply chains around the world would be thrown into chaos, and promises to answer. And it has something to answer with, because about 9 out of every 10 rare earth magnets, which go into phones and cars, come from China. What it will do is not known yet, and Trump has not said which day he will sign.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "chips",
+                "kind": "number",
+                "big": "No best chips",
+                "small": "for China, nor the machines",
+                "icon": "cpu",
+                "stay": true
+              },
+              {
+                "say": 2,
+                "word": "without",
+                "kind": "number",
+                "big": "331 to 0",
+                "small": "the vote in the House",
+                "icon": "vote",
+                "stay": true
+              },
+              {
+                "say": 3,
+                "word": "chaos",
+                "kind": "number",
+                "big": "Chaos, it says",
+                "small": "for supply chains everywhere",
+                "icon": "globe",
+                "stay": true
+              },
+              {
+                "say": 4,
+                "word": "9",
+                "kind": "number",
+                "big": "9 in every 10",
+                "small": "rare earth magnets, from China",
+                "icon": "factory",
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "day",
+                "kind": "number",
+                "big": "No day yet",
+                "small": "for Trump to sign it",
+                "icon": "calendar",
+                "stay": true
+              }
+            ],
+            "plate": {
+              "icons": [
+                "cpu",
+                "ship",
+                "globe"
+              ],
+              "tone": "ochre"
+            },
+            "pictures": [
+              {
+                "url": "drawn:cpu+ship+globe",
+                "pageUrl": null,
+                "look": "4d0f3371319e4dd4",
+                "middle": "4d17237139964dd4"
+              }
+            ],
+            "ear": {
+              "heard": 1,
               "bad": []
             },
             "tries": 1
@@ -7844,6 +8027,6 @@
     "3 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T07:34:09.791Z",
-  "revisedAt": "2026-12-26T07:43:14.085Z",
+  "revisedAt": "2026-12-26T07:43:29.366Z",
   "checkedAt": "2026-12-26T07:34:09.791Z"
 }
