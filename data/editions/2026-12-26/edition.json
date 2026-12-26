@@ -4543,7 +4543,8 @@
           "moving": {
             "at": "2026-12-26T09:51:45.098Z",
             "made": "world-7-moving"
-          }
+          },
+          "withdrawn": "Carried into 2026-12-26-midday as world-13"
         },
         {
           "headline": "US warship spotted off Cuba as fears of military strike mount",
@@ -5250,24 +5251,6 @@
         },
         {
           "kind": "carousel",
-          "id": "world-7",
-          "story": "Fire in a home for old people in Brazil kills 14 on Christmas night",
-          "files": [
-            "data/editions/2026-12-26/world/7/slide-1.jpg",
-            "data/editions/2026-12-26/world/7/slide-2.jpg",
-            "data/editions/2026-12-26/world/7/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/world/7/slide-1.jpg",
-          "small": "data/editions/2026-12-26/world/7/small.jpg",
-          "drawn": "2026-12-26T05:09:23.780Z",
-          "alts": "data/editions/2026-12-26/world/7/alt.json",
-          "caption": "data/editions/2026-12-26/caption-world-7.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "world-10",
           "story": "Maldives bans Christmas events, tourists' too, but resorts say theirs went on",
           "files": [
@@ -5285,248 +5268,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "world-7-moving",
-          "of": "world-7",
-          "story": "Fire in a home for old people in Brazil kills 14 on Christmas night",
-          "files": [
-            "data/editions/2026-12-26/world/7/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-26/world/7/moving-cover.jpg",
-          "poster": "data/editions/2026-12-26/world/7/moving-cover.jpg",
-          "small": "data/editions/2026-12-26/world/7/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-26/caption-world-7-moving.txt",
-          "alts": "",
-          "coverKey": "1|Christmas night fire",
-          "drawn": "2026-12-26T09:51:45.098Z",
-          "seconds": 29,
-          "checked": "2026-12-26T09:53:33.692Z",
-          "motion": {
-            "made": "2026-12-26T09:51:45.098Z",
-            "script": "How the fire at the home in Brazil began is not known yet.",
-            "headline": "Fire in a home for old people in Brazil kills 14 on Christmas night",
-            "figures": [
-              "14"
-            ],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 19,
-            "asked": "[null,null,null,{\"where\":\"Porto Belo, Brazil · December 25\"}]",
-            "pagesAt": "2026-12-26T09:40:07.219Z",
-            "send": "someone who looks after a parent",
-            "better": [
-              "The camera finds the face, turned aside or not, and never cuts it off",
-              "Who is spoken of stays on the screen while they are spoken of",
-              "A drawing stands on the picture just seen, not always on the first one",
-              "In a list, the line being said is the one that stands out",
-              "Things to do one after another are numbered: one, two, three"
-            ],
-            "measured": {
-              "shot": 3.42,
-              "wpm": 213,
-              "sharp": 772,
-              "asks": 2,
-              "mine": 0.56,
-              "twoshot": 1,
-              "dated": 1,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 3.43,
-              "quiet": true
-            },
-            "hook": "When the fire came, many of them could not run.",
-            "heard": 0.9848484848484849,
-            "look": "frame",
-            "mood": "grief",
-            "music": "news bed, sombre",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                3,
-                1
-              ],
-              [
-                5.4,
-                2
-              ],
-              [
-                8.8,
-                5
-              ],
-              [
-                11.1,
-                5
-              ],
-              [
-                13.6,
-                6
-              ],
-              [
-                15.6,
-                6
-              ],
-              [
-                17.5,
-                3
-              ],
-              [
-                20.3,
-                7
-              ],
-              [
-                22.1,
-                8
-              ],
-              [
-                24.3,
-                8
-              ]
-            ],
-            "narration": "When the fire came, many of them could not run. It was Christmas night in Porto Belo, in the south of Brazil, and a home for old people was burning. At least 14 were killed, and seven were brought out alive. Those who lived there needed help just to move about, and crews say that is why it was so deadly. Rescuers had to hold back from some rooms, because part of the building may still fall. How it started is not known, and the police are looking into it.",
-            "scenes": [
-              {
-                "say": 2,
-                "word": "14",
-                "kind": "list",
-                "title": "What is known",
-                "items": [
-                  {
-                    "label": "At least 14 dead",
-                    "icon": "flame"
-                  },
-                  {
-                    "label": "7 brought out alive",
-                    "icon": "heart-pulse"
-                  }
-                ],
-                "stay": true
-              },
-              {
-                "say": 3,
-                "word": "move",
-                "kind": "number",
-                "big": "They needed help",
-                "small": "just to move about",
-                "icon": "users"
-              },
-              {
-                "say": 4,
-                "word": "building",
-                "kind": "number",
-                "big": "It may still fall",
-                "small": "so some rooms had to wait",
-                "icon": "triangle-alert",
-                "stay": true
-              },
-              {
-                "say": 5,
-                "word": "started",
-                "kind": "number",
-                "big": "Cause not known",
-                "small": "the police are looking into it",
-                "icon": "search"
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://i.metroimg.com/fY7GMe7GFk_zUkS7nqKkt1bE-iYjSD-bFTzDvvAWzWM/rs:fill:1200:800:1/g:no/q:85/f:webp/plain/https://images.metroimg.com/2026/12/lar-idosos-incendio.jpg",
-                "pageUrl": "https://www.metropoles.com/brasil/incendio-em-lar-de-idosos-deixa-13-mortos-em-porto-belo-litoral-de-sc",
-                "look": "64060f0b022f43c9",
-                "middle": "c3050f890947911c"
-              },
-              {
-                "url": "https://www.diariodepernambuco.com.br/_midias/jpg/2026/12/25/1200x800/1_incendio-1020622.jpeg?20261225235314",
-                "pageUrl": "https://www.diariodepernambuco.com.br/brasil/2026/12/11732496-incendio-em-casa-de-repouso-mata-ao-menos-13-idosos-no-natal-em-santa-catarina.html",
-                "look": "0f0f0f030f0f0f8b",
-                "middle": "4f8f05251f0f1d1c"
-              },
-              {
-                "url": "https://portalrbv.com.br/wp-content/uploads/2026/12/incendio-em-lar-de-idosos-em-porto-belo-deixa-13-mortos-e-mobiliza-familias.jpg",
-                "pageUrl": "https://portalrbv.com.br/geral/incendio-em-lar-de-idosos-em-porto-belo-deixa-13-mortos-e-mobiliza-familias/",
-                "look": "0d193b7f6666644c",
-                "middle": "0e3c7ed2c3e3c606"
-              },
-              {
-                "url": "https://media-storage.informat.ro/6b2f5babac4e1_screenshot-2026-12-26-080337.png",
-                "pageUrl": "https://informat.ro/en/international/fire-at-a-nursing-home-in-brazil-14-dead-153692",
-                "look": "b999991b7a6e6ee6",
-                "middle": "79391939f9e7e5e5"
-              },
-              {
-                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/e610/live/1228ab80-00e6-11f2-9620-f7e23a01e4fb.png",
-                "pageUrl": "https://www.bbc.com/news/articles/cmy5530nvexxo",
-                "look": "181e16161c0c3b1b",
-                "middle": "381f33330a4e785a"
-              }
-            ],
-            "ear": {
-              "heard": 1,
-              "bad": []
-            },
-            "tries": 1,
-            "whole": true
-          },
-          "against": {
-            "better": [
-              "Shorter",
-              "Sharper pictures",
-              "Fewer words on the cover",
-              "Nothing too long for one breath",
-              "An opening line that is not the headline again",
-              "Nothing said twice"
-            ],
-            "best": [
-              "A quicker opening line",
-              "More pictures",
-              "Bigger pictures",
-              "Bigger words",
-              "A clearer voice",
-              "A better ending",
-              "Told as a story, one thing running into the next",
-              "Plainer words",
-              "An opening that fills the screen",
-              "No empty moment after the opening line",
-              "Numbers that stand out",
-              "No shot seen twice",
-              "The person stays in the picture",
-              "A whole story: what is new, and why it matters",
-              "Numbers right from the moment they show",
-              "Drawings that come in as they are said",
-              "A line that shows how little is left",
-              "Drawings that move",
-              "A last page that says what happened",
-              "Every picture seen before one comes back",
-              "An opening that comes closer with each word",
-              "Drawings on the story's own photograph",
-              "Words you can read ahead of the voice",
-              "Times said as people say them",
-              "No shot that waits",
-              "Where and when, on the first picture",
-              "What is new and why it matters, marked",
-              "No picture too dark to see",
-              "How many newsrooms it was checked against",
-              "A first second that moves",
-              "A second, closer shot in the opening",
-              "Opening words that land as they are said",
-              "An end that runs into the beginning",
-              "Asked for to be sent on",
-              "The word that matters jumps as it is said",
-              "Who to send it to, by the story",
-              "An opening held on the person",
-              "More of it our own work"
-            ],
-            "behind": [
-              "Quicker cuts",
-              "A steadier speaking pace"
-            ]
-          }
         }
       ]
     },
@@ -8035,12 +7776,10 @@
     "INDIA: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: \"Kuwait says the drones sent at it on Thursda…\" — The headline keeps this as somebody’s account; Dawn states it as fact: “Thursday drone attacks on Kuwait were launched from Iraqi territory: Kuwaiti foreign ministry”.",
     "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INTERNATIONAL: \"Fire in a home for old people in Brazil kill…\" — Told only by Indian outlets (Times of India, NDTV) — no outlet from any other country is among the sources.",
-    "INTERNATIONAL: no photo — every candidate failed to download (only 12 KB — furniture, not a photograph)",
     "INTERNATIONAL: \"Maldives bans Christmas events, tourists' to…\" — Told only by Indian outlets (Business Standard, NDTV) — no outlet from any other country is among the sources.",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
-    "3 of 13 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "3 of 12 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "revisedAt": "2026-12-26T09:51:45.098Z",
   "checkedAt": "2026-12-26T06:34:46.225Z",
