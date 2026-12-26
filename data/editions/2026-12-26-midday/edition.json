@@ -2161,10 +2161,6 @@
           ],
           "articlePhotoError": "News18: fetch failed; NDTV: fetch failed",
           "photoError": "no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
-          "moving": {
-            "at": "2026-12-26T09:02:16.599Z",
-            "made": "india-11-moving"
-          },
           "hadPictures": [
             {
               "url": "https://static.india.com/wp-content/uploads/2026/12/breaking-17.jpg",
@@ -3205,214 +3201,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "india-11-moving",
-          "of": "india-11",
-          "story": "Avalanche near Dras in Ladakh kills two people, and at least six are missing",
-          "files": [
-            "data/editions/2026-12-26-midday/india/11/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-26-midday/india/11/moving-cover.jpg",
-          "poster": "data/editions/2026-12-26-midday/india/11/moving-cover.jpg",
-          "small": "data/editions/2026-12-26-midday/india/11/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-26-midday/caption-india-11-moving.txt",
-          "alts": "",
-          "coverKey": "1|Buried at 3 in the morning",
-          "drawn": "2026-12-26T09:02:16.599Z",
-          "seconds": 37,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-26T09:02:16.599Z",
-            "script": "An avalanche near Dras in Ladakh came down on parked vehicles at 3 in the morning.",
-            "headline": "Avalanche near Dras in Ladakh kills two people, and at least six are missing",
-            "figures": [
-              "2"
-            ],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 19,
-            "asked": "[null,null,null,{\"where\":\"Dras · Saturday\"}]",
-            "pagesAt": "2026-12-26T08:39:37.285Z",
-            "send": "someone who drives to Leh",
-            "better": [
-              "The camera finds the face, turned aside or not, and never cuts it off",
-              "Who is spoken of stays on the screen while they are spoken of",
-              "A drawing stands on the picture just seen, not always on the first one",
-              "In a list, the line being said is the one that stands out",
-              "Things to do one after another are numbered: one, two, three"
-            ],
-            "measured": {
-              "shot": 3.27,
-              "wpm": 192,
-              "sharp": 800,
-              "asks": 2,
-              "mine": 0.44,
-              "twoshot": 1,
-              "dated": 1,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 7.52,
-              "quiet": true
-            },
-            "hook": "At 3 in the morning, the mountain came down on them.",
-            "heard": 0.9569023569023569,
-            "look": "paper",
-            "mood": "grief",
-            "music": "news bed, sombre",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                3.5,
-                1
-              ],
-              [
-                6,
-                5
-              ],
-              [
-                9.2,
-                2
-              ],
-              [
-                12.5,
-                6
-              ],
-              [
-                14.5,
-                6
-              ],
-              [
-                16.7,
-                3
-              ],
-              [
-                18.9,
-                7
-              ],
-              [
-                20.9,
-                7
-              ],
-              [
-                23.6,
-                4
-              ],
-              [
-                26.6,
-                0
-              ],
-              [
-                28.6,
-                0
-              ],
-              [
-                31.4,
-                8
-              ]
-            ],
-            "narration": "At 3 in the morning, the mountain came down on them. It was an avalanche near Dras in Ladakh, on the highway between Srinagar and Leh, and it buried several vehicles on Saturday. Two people are dead, and 19 have been pulled out, but at least six more are missing. The snow that did it is now stopping the rescue, because helicopters cannot fly in it and heavy machines can hardly get up the road. And it was not the only one that night, because another avalanche in Gurez, in Kashmir, killed three. Travellers are asked to stay off this road until it is said to be safe.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "highway",
-                "kind": "number",
-                "big": "3 am",
-                "small": "when the snow came down",
-                "icon": "clock"
-              },
-              {
-                "say": 2,
-                "word": "19",
-                "kind": "list",
-                "title": "What is known",
-                "items": [
-                  {
-                    "label": "19 pulled out",
-                    "icon": "users"
-                  },
-                  {
-                    "label": "2 dead",
-                    "icon": "mountain"
-                  },
-                  {
-                    "label": "At least 6 missing",
-                    "icon": "search"
-                  }
-                ],
-                "stay": true
-              },
-              {
-                "say": 3,
-                "word": "helicopters",
-                "kind": "list",
-                "title": "What holds the rescue back",
-                "items": [
-                  {
-                    "label": "Helicopters cannot fly",
-                    "icon": "plane"
-                  },
-                  {
-                    "label": "The road is deep in snow",
-                    "icon": "snowflake"
-                  }
-                ],
-                "stay": true
-              },
-              {
-                "say": 5,
-                "word": "road",
-                "kind": "number",
-                "big": "Stay off it",
-                "small": "until the road is safe",
-                "icon": "triangle-alert",
-                "stay": true
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://static.india.com/wp-content/uploads/2026/12/breaking-17.jpg",
-                "pageUrl": "https://www.india.com/news/india/2-dead-6-missing-after-avalanche-hits-srinagar-kargil-road-in-ladakhs-dras-several-vehicles-trapped-under-snow-8556943/",
-                "look": "0f4b6323636b3226",
-                "middle": "0f95a1e4a9c9e953"
-              },
-              {
-                "url": "https://www.dailyexcelsior.com/sortd-service/imaginary/v22-01/jpg/large/high?url=cHVibGlzaC1kYWlseWV4Y2Vsc2lvci1jb20tcHJvZC1zb3J0ZC9tZWRpYTIxNzZhZmIwLTAxMDQtMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
-                "pageUrl": "https://www.dailyexcelsior.com/two-dead-6-missing-after-avalanche-hits-minamarg-on-leh-kargil-highway",
-                "look": "03810c1e170c0d1b",
-                "middle": "0100a79d390f0e1a"
-              },
-              {
-                "url": "https://staticimg.amarujala.com/assets/images/2026/12/26/lthathakha-ma-hamasakhalna_73ef45ed085b1801a2cfc3ab4842d442.jpeg?w=1200&dpr=1.0",
-                "pageUrl": "https://www.amarujala.com/jammu-and-kashmir/srinagar/two-dead-19-rescued-following-avalanche-in-ladakh-leh-2026-12-26",
-                "look": "b2c28f3c78793219",
-                "middle": "202c5f7efcf8f13c"
-              },
-              {
-                "url": "https://img-cdn.publive.online/fit-in/1200x675/filters:format(webp)/greater-kashmir/media/media_files/2026/12/26/avalanche-2026-12-26-13-04-31.jpeg",
-                "pageUrl": "https://www.greaterkashmir.com/kashmir/avalanche-strikes-near-minamarg-rescue-operations-underway-amid-heavy-snowfall-12950244",
-                "look": "82888081c1c4c74f",
-                "middle": "2044520020a2838d"
-              },
-              {
-                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWM3ZmYyNTIwLTAxMDgtMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
-                "pageUrl": "https://www.tribuneindia.com/news/ladakh/avalanche-near-minamarg-in-ladakh-triggers-rescue-operation-amid-heavy-snowfall",
-                "look": "12c68c1c99b5f08f",
-                "middle": "3903061c3c36b10d"
-              }
-            ],
-            "ear": {
-              "heard": 0.991,
-              "bad": []
-            },
-            "tries": 1
-          }
         }
       ]
     },
@@ -8357,7 +8145,53 @@
             "https://www.aljazeera.com/sports/2026/12/26/lebron-james-bronny-father-son-lakers-76ers-wembanyama-spurs-nba?traffic_source=rss"
           ],
           "articlePhotoError": "Al Jazeera: fetch failed",
-          "photoError": "no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")"
+          "photoError": "no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
+          "moving": {
+            "at": "2026-12-26T09:05:53.516Z",
+            "made": "sports-4-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://s.yimg.com/lo/mysterio/api/51852096643a4ae227cc29822ba01aab35a80f64107d40cbbcfd2f15adeda8d4/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2F2026-12%2F99ed5d99-432a-4294-9e78-970cfd1984d9",
+              "page": "https://sports.yahoo.com/nba/breaking-news/article/lebron-james-bronny-james-make-nba-history-as-first-father-son-duo-to-face-off-in-a-game-it-was-pretty-special-021921565.html"
+            },
+            {
+              "url": "https://library.sportingnews.com/styles/crop_style_16_9_1280_webp/s3/2026-12/LeBron%20James%20-%20Bronny%20James%20IMAGN%2012252026.JPG.webp?itok=Ct5fknQ_",
+              "page": "https://www.sportingnews.com/us/nba/los-angeles-lakers/news/bronny-james-gets-stop-lebron-james-first-nba-matchup-father-son/f0b81f1468545bcbc4b3f2e5"
+            },
+            {
+              "url": "https://ss-i.thgim.com/public/incoming/1nrdav/article71858341.ece/alternates/LANDSCAPE_1200/76ers_Lakers_Basketball__7943.jpg",
+              "page": "https://sportstar.thehindu.com/basketball/lebron-james-vs-bronny-james-nba-christmas-day-2026-76ers-beat-lakers-126-104/article71858340.ece"
+            },
+            {
+              "url": "https://gsp-image-cdn.wmsports.io/cms/prod/bleacher-report/getty_images/2026-12/2310747791_large_cropped.jpg?w=1200&h=630",
+              "page": "https://bleacherreport.com/articles/25548997-lebron-james-bronny-make-nba-history-1st-ever-father-son-matchup-lakers-vs-76ers"
+            },
+            {
+              "url": "https://larrybrownsports.com/wp-content/uploads/2026/12/lebron-bronny-james.jpg",
+              "page": "https://larrybrownsports.com/basketball/lebron-bronny-james-history-76ers-lakers-christmas-game/783817"
+            },
+            {
+              "url": "https://www.yardbarker.com/media/2/7/273e428329fb71d04839ff87cb502abc66f252d6/thumb_16x9/lebron-james-son-bronny-nba-history-on-same-court.jpg",
+              "page": "https://www.yardbarker.com/nba/articles/lebron_james_son_bronny_make_nba_history_as_opponents/s1_13132_44760462"
+            },
+            {
+              "url": "https://dallassportsjournal.com/wp-content/uploads/2026/12/bronny-james-lakers-lebron-james-76ers-december-2026-30661988.jpg",
+              "page": "https://dallassportsjournal.com/lebron-james-bronny-james-nba-history-76ers-lakers-christmas/"
+            },
+            {
+              "url": "https://i0.wp.com/ballexclusives.com/wp-content/uploads/2026/12/bronny-james-jr-cropped.jpg",
+              "page": "https://ballexclusives.com/watch-bronny-james-forces-lebron-james-into-a-miss-on-christmas/"
+            },
+            {
+              "url": "https://www.winonbetonline.com/wp-content/uploads/2026/12/lebron-james-faces-bronny-christmas-76ers-lakers.webp",
+              "page": "https://www.winonbetonline.com/lebron-james-faces-bronny-christmas-76ers-lakers/"
+            },
+            {
+              "url": "https://thebayareabrief.com/assets/lead-sf-goldengate.jpg",
+              "page": "https://thebayareabrief.com/articles/lebron-james-bronny-james-first-father-son-matchup-76ers-beat-lakers-126-104-christmas-day-los-angeles-return-dec-2026"
+            }
+          ]
         }
       ],
       "posts": [
@@ -8962,6 +8796,250 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "sports-4-moving",
+          "of": "sports-4",
+          "story": "LeBron James plays against his own son, a first for a father in the NBA",
+          "files": [
+            "data/editions/2026-12-26-midday/sports/4/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-26-midday/sports/4/moving-cover.jpg",
+          "poster": "data/editions/2026-12-26-midday/sports/4/moving-cover.jpg",
+          "small": "data/editions/2026-12-26-midday/sports/4/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-26-midday/caption-sports-4-moving.txt",
+          "alts": "",
+          "coverKey": "1|LeBron against his son",
+          "drawn": "2026-12-26T09:05:53.516Z",
+          "seconds": 40,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-26T09:05:53.516Z",
+            "script": "LeBron James and his son Bronny are the first father and son to face off in the NBA.",
+            "headline": "LeBron James plays against his own son, a first for a father in the NBA",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 19,
+            "asked": "[null,null,null,{\"where\":\"Los Angeles · Friday\"}]",
+            "pagesAt": "2026-12-26T08:38:14.892Z",
+            "send": "someone who plays with their dad",
+            "better": [
+              "The camera finds the face, turned aside or not, and never cuts it off",
+              "Who is spoken of stays on the screen while they are spoken of",
+              "A drawing stands on the picture just seen, not always on the first one",
+              "In a list, the line being said is the one that stands out",
+              "Things to do one after another are numbered: one, two, three"
+            ],
+            "measured": {
+              "shot": 3.5,
+              "wpm": 177,
+              "sharp": 1121,
+              "asks": 2,
+              "mine": 0.52,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 5,
+              "quiet": false
+            },
+            "hook": "For Christmas, LeBron James gave his boy a 22-point defeat.",
+            "heard": 0.9505376344086022,
+            "look": "paper",
+            "mood": "sport",
+            "music": "news bed, light",
+            "shown": [
+              [
+                0,
+                8
+              ],
+              [
+                4.5,
+                10
+              ],
+              [
+                6.4,
+                10
+              ],
+              [
+                8.2,
+                0
+              ],
+              [
+                10.1,
+                1
+              ],
+              [
+                12.2,
+                11
+              ],
+              [
+                15.6,
+                11
+              ],
+              [
+                18.8,
+                2
+              ],
+              [
+                21.8,
+                3
+              ],
+              [
+                24.1,
+                12
+              ],
+              [
+                27.6,
+                12
+              ],
+              [
+                30.8,
+                4
+              ],
+              [
+                32.8,
+                5
+              ],
+              [
+                35,
+                13
+              ]
+            ],
+            "narration": "For Christmas, LeBron James gave his boy a 22-point defeat. It was the first time that a father and a son had ever played against each other in the NBA, basketball's biggest league. They were team mates until July, when LeBron, who is 41, left Bronny and the Lakers and signed for Philadelphia. So on Friday, in Los Angeles, they stood on opposite sides, and Philadelphia won easily, 126 to 104, with 24 points from the old man and 7 from the young one. But late in the game Bronny got in his way, and LeBron missed. One of them has the win, and the other has that.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "father",
+                "kind": "number",
+                "big": "A first",
+                "small": "father against son, in the NBA",
+                "icon": "trophy"
+              },
+              {
+                "say": 2,
+                "word": "July",
+                "kind": "list",
+                "title": "Since July",
+                "items": [
+                  {
+                    "label": "LeBron: Philadelphia",
+                    "icon": "plane"
+                  },
+                  {
+                    "label": "Bronny: Los Angeles",
+                    "icon": "house"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 3,
+                "word": "126",
+                "kind": "list",
+                "title": "Philadelphia won, 126 to 104",
+                "items": [
+                  {
+                    "label": "LeBron: 24 points",
+                    "icon": "medal"
+                  },
+                  {
+                    "label": "Bronny: 7 points",
+                    "icon": "medal"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "win",
+                "kind": "list",
+                "title": "Who has what",
+                "items": [
+                  {
+                    "label": "LeBron: the win",
+                    "icon": "trophy"
+                  },
+                  {
+                    "label": "Bronny: the stop",
+                    "icon": "handshake"
+                  }
+                ],
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/51852096643a4ae227cc29822ba01aab35a80f64107d40cbbcfd2f15adeda8d4/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2F2026-12%2F99ed5d99-432a-4294-9e78-970cfd1984d9",
+                "pageUrl": "https://sports.yahoo.com/nba/breaking-news/article/lebron-james-bronny-james-make-nba-history-as-first-father-son-duo-to-face-off-in-a-game-it-was-pretty-special-021921565.html",
+                "look": "1222236364767672",
+                "middle": "b1c2c3f0e273f359"
+              },
+              {
+                "url": "https://library.sportingnews.com/styles/crop_style_16_9_1280_webp/s3/2026-12/LeBron%20James%20-%20Bronny%20James%20IMAGN%2012252026.JPG.webp?itok=Ct5fknQ_",
+                "pageUrl": "https://www.sportingnews.com/us/nba/los-angeles-lakers/news/bronny-james-gets-stop-lebron-james-first-nba-matchup-father-son/f0b81f1468545bcbc4b3f2e5",
+                "look": "08989c2c859d9b9f",
+                "middle": "981c66a6a7371939"
+              },
+              {
+                "url": "https://ss-i.thgim.com/public/incoming/1nrdav/article71858341.ece/alternates/LANDSCAPE_1200/76ers_Lakers_Basketball__7943.jpg",
+                "pageUrl": "https://sportstar.thehindu.com/basketball/lebron-james-vs-bronny-james-nba-christmas-day-2026-76ers-beat-lakers-126-104/article71858340.ece",
+                "look": "3131517763416462",
+                "middle": "f691b372c001c9d9"
+              },
+              {
+                "url": "https://gsp-image-cdn.wmsports.io/cms/prod/bleacher-report/getty_images/2026-12/2310747791_large_cropped.jpg?w=1200&h=630",
+                "pageUrl": "https://bleacherreport.com/articles/25548997-lebron-james-bronny-make-nba-history-1st-ever-father-son-matchup-lakers-vs-76ers",
+                "look": "4e6969c948832383",
+                "middle": "8ec4ac0c9c086184"
+              },
+              {
+                "url": "https://larrybrownsports.com/wp-content/uploads/2026/12/lebron-bronny-james.jpg",
+                "pageUrl": "https://larrybrownsports.com/basketball/lebron-bronny-james-history-76ers-lakers-christmas-game/783817",
+                "look": "464fc0f9b3a5614d",
+                "middle": "978d84b82122404e"
+              },
+              {
+                "url": "https://www.yardbarker.com/media/2/7/273e428329fb71d04839ff87cb502abc66f252d6/thumb_16x9/lebron-james-son-bronny-nba-history-on-same-court.jpg",
+                "pageUrl": "https://www.yardbarker.com/nba/articles/lebron_james_son_bronny_make_nba_history_as_opponents/s1_13132_44760462",
+                "look": "0989996565e3e76f",
+                "middle": "189c3c4fc2e1e7c7"
+              },
+              {
+                "url": "https://dallassportsjournal.com/wp-content/uploads/2026/12/bronny-james-lakers-lebron-james-76ers-december-2026-30661988.jpg",
+                "pageUrl": "https://dallassportsjournal.com/lebron-james-bronny-james-nba-history-76ers-lakers-christmas/",
+                "look": "000c0d0d0e0a8a0a",
+                "middle": "00049e0b2d0d2d2d"
+              },
+              {
+                "url": "https://i0.wp.com/ballexclusives.com/wp-content/uploads/2026/12/bronny-james-jr-cropped.jpg",
+                "pageUrl": "https://ballexclusives.com/watch-bronny-james-forces-lebron-james-into-a-miss-on-christmas/",
+                "look": "303bf97270e8ccc4",
+                "middle": "7179e8d9f0ccc8b6"
+              },
+              {
+                "url": "https://www.winonbetonline.com/wp-content/uploads/2026/12/lebron-james-faces-bronny-christmas-76ers-lakers.webp",
+                "pageUrl": "https://www.winonbetonline.com/lebron-james-faces-bronny-christmas-76ers-lakers/",
+                "look": "1bb3950d098d4d4f",
+                "middle": "383036064d0c4ecd"
+              },
+              {
+                "url": "https://thebayareabrief.com/assets/lead-sf-goldengate.jpg",
+                "pageUrl": "https://thebayareabrief.com/articles/lebron-james-bronny-james-first-father-son-matchup-76ers-beat-lakers-126-104-christmas-day-los-angeles-return-dec-2026",
+                "look": "e0e0eb45e0600131",
+                "middle": "e0e0c9c4c4c000f0"
+              }
+            ],
+            "ear": {
+              "heard": 0.99,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -10903,6 +10981,6 @@
     "5 of 24 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T09:01:28.396Z",
-  "revisedAt": "2026-12-26T09:03:21.798Z",
+  "revisedAt": "2026-12-26T09:05:53.516Z",
   "checkedAt": "2026-12-26T09:01:28.396Z"
 }
