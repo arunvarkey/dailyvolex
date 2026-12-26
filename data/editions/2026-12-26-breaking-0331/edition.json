@@ -320,7 +320,7 @@
       "stories": [
         {
           "headline": "Jammu and Kashmir: 3 killed, seven-year-old missing as avalanche hits Bandipora district",
-          "display": "Jammu and Kashmir: 3 killed, seven-year-old missing as avalanche hits Bandipora district",
+          "display": "Avalanche in Kashmir’s Bandipora kills three people, and a girl is missing",
           "original": "Jammu and Kashmir: 3 killed, seven-year-old missing as avalanche hits Bandipora district",
           "truncated": false,
           "lostAttribution": false,
@@ -399,12 +399,10 @@
           ],
           "passOn": true,
           "link": "https://www.deccanherald.com/india/jammu-and-kashmir/jammu-and-kashmir-3-killed-1-missing-as-avalanche-hits-bandipora-district-4267973",
-          "summary": "The avalanchehit the Angayikot village in Gurez around 1:40 am.",
+          "summary": "It hit the village of Angayikot, in Gurez, around 1:40 am on Saturday.",
           "summaryFrom": "standfirst",
           "details": [
-            "The avalanchehit the Angayikot village in Gurez around 1:40 am.",
-            "A minor girl remains missing, with search and rescue operations underway.",
-            "Seven to eight houses were also damaged in the incident."
+            "It hit the village of Angayikot, in Gurez, around 1:40 am on Saturday."
           ],
           "readFrom": "News18",
           "more": [
@@ -414,7 +412,6 @@
               "Heavy snowfall posed challenges to rescue and relief operations, as well as efforts to restore road connectivity in the affected area."
             ],
             [
-              "Authorities are working to expedite rescue and rehabilitation efforts.",
               "Meanwhile, the Mata Vaishno Devi pilgrimage in Jammu and Kashmir’s Reasi district remained suspended on Saturday due to continuous heavy rainfall and adverse weather conditions.",
               "The Shri Mata Vaishno Devi Shrine Board suspended the yatra on Friday evening as a precautionary measure and said it would remain suspended until further orders."
             ]
@@ -447,28 +444,37 @@
           "section": "india",
           "tier": "lead",
           "score": 18.1,
-          "photo": {
-            "path": "work/photos/india/photo-india-2.jpg",
-            "credit": "Photo: News18",
-            "license": "publisher",
-            "pageUrl": "https://www.news18.com/india/killed-minor-girl-missing-as-avalanche-hits-jks-bandipora-amid-heavy-snowfall-10483718.html",
-            "query": "(the feed)",
-            "url": "https://images.news18.com/ibnlive/uploads/2026/12/jammu-and-kashmir-bandipora-avalanche-Gurez-subdivision-North-Kashmir-news-today-2026-12-f133739447be1b4f0ec9a7dc86917603-1200x800.png",
-            "size": "1200×800",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Jammu and Kashmir: 3 killed, seven-year-old missing as avalanche hits Bandipora district”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Avalanche in Kashmir’s Bandipora kills three people, and a girl is missing”.",
+          "ours": "It came down in the middle of the night, and heavy snow is slowing the search.",
+          "revised": 5,
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.news18.com/india/killed-minor-girl-missing-as-avalanche-hits-jks-bandipora-amid-heavy-snowfall-10483718.html",
+            "https://images.news18.com/ibnlive/uploads/2026/12/jammu-and-kashmir-bandipora-avalanche-Gurez-subdivision-North-Kashmir-news-today-2026-12-f133739447be1b4f0ec9a7dc86917603-1200x800.png"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "looked": [
+            {
+              "say": "It hit the village of Angayikot, in Gurez, around 1:40 am on Saturday.",
+              "from": [
+                "https://www.deccanherald.com/india/jammu-and-kashmir/jammu-and-kashmir-3-killed-1-missing-as-avalanche-hits-bandipora-district-4267973",
+                "https://kashmirlife.net/three-killed-girl-missing-as-avalanche-hits-gurez-village-several-houses-damaged-467117/"
+              ]
+            }
+          ],
+          "theirHeadline": "Jammu and Kashmir: 3 killed, seven-year-old missing as avalanche hits Bandipora district",
+          "ownHeadline": true
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "india-1",
-          "story": "Jammu and Kashmir: 3 killed, seven-year-old missing as avalanche hits Bandipora district",
+          "story": "Avalanche in Kashmir’s Bandipora kills three people, and a girl is missing",
           "files": [
             "data/editions/2026-12-26-breaking-0331/india/1/slide-1.jpg",
             "data/editions/2026-12-26-breaking-0331/india/1/slide-2.jpg",
@@ -478,7 +484,7 @@
           ],
           "cover": "data/editions/2026-12-26-breaking-0331/india/1/slide-1.jpg",
           "small": "data/editions/2026-12-26-breaking-0331/india/1/small.jpg",
-          "drawn": "2026-12-26T03:31:59.982Z",
+          "drawn": "2026-12-26T03:34:02.306Z",
           "alts": "data/editions/2026-12-26-breaking-0331/india/1/alt.json",
           "caption": "data/editions/2026-12-26-breaking-0331/caption-india-1.txt",
           "commentOn": "",
@@ -489,7 +495,9 @@
     }
   ],
   "warnings": [
-    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
-    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "no photo — no picture — the owner’s choice",
+    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it"
+  ],
+  "revisedAt": "2026-12-26T03:33:57.802Z",
+  "checkedAt": "2026-12-26T03:31:38.431Z"
 }
