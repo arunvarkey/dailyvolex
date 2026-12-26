@@ -3147,7 +3147,7 @@
         },
         {
           "headline": "Missiles hit Kyiv about an hour after the Christmas truce runs out",
-          "display": "Missiles kill one person in Kyiv an hour after the Christmas truce runs out",
+          "display": "Missiles hit Kyiv an hour after the Christmas truce, and at least one is dead",
           "original": "Missile strikes reported in Kyiv moments after Christmas ceasefire ends",
           "truncated": false,
           "lostAttribution": false,
@@ -3210,22 +3210,22 @@
           "score": 10,
           "addedAt": "2026-12-26T07:17:54.403Z",
           "layout": "breaking",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Missiles kill one person in Kyiv an hour after the Christmas truce runs out”.",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Missiles hit Kyiv an hour after the Christmas truce, and at least one is dead”.",
           "ours": "Kyiv's quiet lasted 48 hours, and now 13 people are hurt and one is dead.",
           "ownHeadline": true,
           "coverLine": "An hour after the truce",
           "hook": "The quiet in this city lasted exactly 48 hours.",
           "told": [
             "This is Kyiv, where a truce for Christmas ran out late on Friday, and about an hour later Russian missiles were hitting the city.",
-            "One person was killed, 13 more were hurt, and water stopped on the whole eastern side of Kyiv and in parts of the west.",
+            "At least one person was killed, 13 more were hurt, and water stopped on the whole eastern side of Kyiv and in parts of the west.",
             "Ukraine and Europe had asked for the truce to go on, but Russia said no, and each side says that the other one broke it.",
             "Two more truces of 48 hours are planned, from December 31 and from January 6, and nobody knows yet if they will hold."
           ],
           "whole": {
             "news": "This is Kyiv, where a truce for Christmas ran out late on Friday, and about an hour later Russian missiles were hitting the city.",
-            "matters": "One person was killed, 13 more were hurt, and water stopped on the whole eastern side of Kyiv and in parts of the west."
+            "matters": "At least one person was killed, 13 more were hurt, and water stopped on the whole eastern side of Kyiv and in parts of the west."
           },
-          "toldAt": "2026-12-26T07:45:55.382Z",
+          "toldAt": "2026-12-26T08:25:14.592Z",
           "looked": [
             {
               "say": "A Christmas truce of 48 hours between Russia and Ukraine ran out on Friday night, December 25, 2026, and Russian ballistic missiles hit Kyiv about an hour later.",
@@ -3389,7 +3389,12 @@
             "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-12/AP26357481254003-ad5532.jpg",
             "https://www.cp24.com/resizer/v2/4Q6C3OR5LK2KFFBZN7GXRHALVE.jpg?smart=true&auth=30ba97f48339aa5d45fd18e47ee0edc3bfa7d22b6df7258ebbf0b36c133bb124&width=1200&height=630",
             "https://www.rte.ie/images/00259281-1600.jpg",
-            "https://kyivindependent.com/_next/image?url=https%3A%2F%2Fassets.kyivindependent.com%2Fcontent%2Fimages%2F2026%2F12%2F2026-12-10-17_16_21_20261210-221732.jpg&w=1536&q=100"
+            "https://kyivindependent.com/_next/image?url=https%3A%2F%2Fassets.kyivindependent.com%2Fcontent%2Fimages%2F2026%2F12%2F2026-12-10-17_16_21_20261210-221732.jpg&w=1536&q=100",
+            "https://media.slovoidilo.ua/media/publications/25/249527/249527-1_large.jpg",
+            "https://images.cnscdn.com/0/1/d/1/01d1c1927195e47bbc8df17c6fbb42ed/1200x1200.jpg",
+            "https://images.cnscdn.com/0/1/d/1/01d1c1927195e47bbc8df17c6fbb42ed/1200x630.jpg",
+            "https://images.cnscdn.com/5/9/0/2/5902e366518d9b02d6b0f5a6241c1b7b/1200x900.jpg",
+            "https://images.cnscdn.com/5/9/0/2/5902e366518d9b02d6b0f5a6241c1b7b/1200x630.jpg"
           ],
           "photoPassedLooks": [
             "e060e5e566e7e6d7",
@@ -3399,15 +3404,47 @@
             "efefcfcff3b32f3f",
             "474545475474cfef",
             "058f1680c03392c3",
-            "0607230280713123"
+            "0607230280713123",
+            "0103232326237373",
+            "000041c5d361e1f3",
+            "b1a41d1f470c0423",
+            "430b1a1e260f0901",
+            "424c1c9a830f0e24",
+            "4263c44c2e140183",
+            "83e1968c4d160001",
+            "62e4454dae140402",
+            "c0e6928e4ed31201"
           ],
-          "revised": 7,
+          "revised": 9,
           "pagesAt": "2026-12-26T07:45:55.460Z",
           "where": "Kyiv · Friday night",
           "moving": {
             "at": "2026-12-26T08:22:22.014Z",
             "made": "world-5-moving"
-          }
+          },
+          "pictureAt": [
+            {
+              "match": "7a599987801c",
+              "say": 1,
+              "word": "Christmas"
+            },
+            {
+              "match": "photo_2026-12-26_08",
+              "say": 1,
+              "word": "missiles"
+            },
+            {
+              "match": "news/202612/1653026",
+              "say": 2,
+              "word": "killed"
+            },
+            {
+              "match": "2lsig6",
+              "say": 3,
+              "word": "Ukraine"
+            }
+          ],
+          "openWith": "789d7265b823"
         },
         {
           "headline": "Four days of rain in Kinshasa kill at least 115 people, and 12 are missing",
@@ -4411,7 +4448,7 @@
         {
           "kind": "carousel",
           "id": "world-5",
-          "story": "Missiles kill one person in Kyiv an hour after the Christmas truce runs out",
+          "story": "Missiles hit Kyiv an hour after the Christmas truce, and at least one is dead",
           "files": [
             "data/editions/2026-12-26-midday/world/5/slide-1.jpg",
             "data/editions/2026-12-26-midday/world/5/slide-2.jpg",
@@ -4420,7 +4457,7 @@
           ],
           "cover": "data/editions/2026-12-26-midday/world/5/slide-1.jpg",
           "small": "data/editions/2026-12-26-midday/world/5/small.jpg",
-          "drawn": "2026-12-26T07:45:38.990Z",
+          "drawn": "2026-12-26T08:25:09.553Z",
           "alts": "data/editions/2026-12-26-midday/world/5/alt.json",
           "caption": "data/editions/2026-12-26-midday/caption-world-5.txt",
           "commentOn": "",
@@ -5358,7 +5395,7 @@
           "kind": "video",
           "id": "world-5-moving",
           "of": "world-5",
-          "story": "Missiles kill one person in Kyiv an hour after the Christmas truce runs out",
+          "story": "Missiles hit Kyiv an hour after the Christmas truce, and at least one is dead",
           "files": [
             "data/editions/2026-12-26-midday/world/5/moving.mp4"
           ],
@@ -8741,6 +8778,6 @@
     "3 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T07:34:09.791Z",
-  "revisedAt": "2026-12-26T08:22:22.014Z",
+  "revisedAt": "2026-12-26T08:25:14.592Z",
   "checkedAt": "2026-12-26T07:34:09.791Z"
 }

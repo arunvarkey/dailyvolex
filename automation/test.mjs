@@ -10734,6 +10734,10 @@ ok('and the word above the headline follows the desk',
       && ![2, 3, 4, 6].some(k => MO.cutOfOther(whole, thumb(k, 22, 64))) && !MO.cutOfOther(whole, null) && !MO.cutOfOther(null, null)
       && MO.distinctPictures([{ ...pic('a', hA), thumb: whole }, { ...pic('b', hB), thumb: thumb(1, 22, 64) }, { ...pic('c', hC), thumb: thumb(4, 0, 64) }]).map(x => x.url).join() === 'a,c');
   }
+  ok('a folder for each photograph and a file for each size of it: the folder is its name',
+    MO.photoName('https://images.cnscdn.com/0/1/d/1/01d1c1927195e47bbc8df17c6fbb42ed/1200x630.jpg') === '01d1c1927195e47bbc8df17c6fbb42ed'
+    && MO.photoName('https://images.cnscdn.com/0/1/d/1/01d1c1927195e47bbc8df17c6fbb42ed/1200x1200.jpg') === '01d1c1927195e47bbc8df17c6fbb42ed'
+    && !MO.photoName('https://x.com/uploads/2026/1200x630.jpg') && !MO.photoName('https://x.com/kyiv-attack-photographs/1200x630.jpg'));
   ok('one agency frame at three crops is one picture: by the name its newsroom gives it, or by its middle square',
     MO.photoName('https://s.france24.com/media/display/57a9/w:1024/p:16x9/AP26353032830893.jpg') === 'ap26353032830893'
     && MO.samePhoto({ url: 'https://a.com/w:1024/p:16x9/AP26353032830893.jpg' }, { url: 'https://b.com/p:1x1/AP26353032830893.jpg' })
@@ -11237,6 +11241,13 @@ ok('and the word above the headline follows the desk',
       NP.sameEvent(fire, { title: 'Surat fire: 9 killed at furniture warehouse in Ichhapore textile park', published: at(3) }).same
       && !NP.sameEvent(fire, { title: 'Fire at Surat textile market, no one hurt', published: at(2) }).same
       && !NP.sameEvent(fire, { title: 'Surat fire: 9 killed at furniture warehouse in Ichhapore textile park', published: at(-80) }).same);
+    // 2026-12-26: a burning coffee shop was in the Reel of the missiles on Kyiv, "one person dead" and "Kyiv" being in both headlines.
+    const kyiv = { display: 'Missiles kill one person in Kyiv an hour after the Christmas truce runs out', ours: 'Kyiv’s quiet lasted 48 hours, and now 13 people are hurt and one is dead.', published: at(0) };
+    ok('a fire is not a missile strike, whatever words the two share; a strike that starts a fire is one, and a headline that says neither is judged by its words',
+      !NP.sameEvent(kyiv, { title: 'Fire at Kyiv coffee shop after Christmas: one person dead, 13 hurt', published: at(2) }).same
+      && NP.sameEvent(kyiv, { title: 'Russian missiles set Kyiv flats on fire: one person dead, 13 hurt after truce', published: at(2) }).same
+      && NP.sameEvent(kyiv, { title: 'One person dead, 13 people hurt in Kyiv after Christmas truce', published: at(2) }).same
+      && !NP.kindsOf('Police open fire on protesters as ceasefire ends').size);
     const found = [
       { source: 'Times of India', title: 'Surat fire: nine killed at furniture warehouse in Ichhapore', link: 'x1', published: at(1) },
       { source: 'NDTV', title: '9 killed as fire breaks out at furniture warehouse in Gujarat\'s Surat', link: 'x2', published: at(1) },

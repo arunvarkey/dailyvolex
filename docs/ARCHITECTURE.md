@@ -3964,6 +3964,13 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    the last look before it was passed. `told.mjs` and `from-story.mjs` now print a count of ten years or more beside the "never" and
    the "first", with the year it would mean, and the year itself is said where the reports give it.
 
+199. **A fire is not a missile strike** (`kindsOf`, lib/newspics.mjs, 2026-12-26). The Reel of the missiles on Kyiv showed a coffee shop
+   on fire: "one person dead" and "Kyiv" were in both headlines, and four words in common made them one event. Where two headlines
+   each say what kind of thing it was (a strike, a fire, a crash, a flood, a quake, a crush, a crime) and agree on nothing, they are
+   of two events, and the other's photographs are not looked at. The same hour: a folder for each photograph and a file for each size
+   of it ("…/01d1c19…/1200x630.jpg") is one photograph (`photoName`), as a night picture is too dark to be told by its look; and
+   (item 198) a Reel whose opening line alone was put right is refused, on the shelf and at `--checked`, until it is made again (`asTold`).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

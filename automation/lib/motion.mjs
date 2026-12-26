@@ -603,7 +603,10 @@ export function sameFile(a, b) {
 export function photoName(url) {
   let path = '';
   try { path = new URL(String(url)).pathname; } catch { return ''; }
-  const last = decodeURIComponent(path.split('/').filter(Boolean).pop() || '');
+  const parts = path.split('/').filter(Boolean);
+  // A folder for each photograph and a file for each size of it: "…/01d1c1927195e47bbc8df17c6fbb42ed/1200x630.jpg" and
+  // "…/1200x1200.jpg" were Kyiv's crater twice (2026-12-26), and a night photograph is too dark to be told by its look.
+  const last = decodeURIComponent((/^(?:\d{2,4}x\d{2,4}|w?\d{3,4})\.(?:jpe?g|png|webp|avif)$/i.test(parts.at(-1) || '') && /^[0-9a-f-]{16,}$/i.test(parts.at(-2) || '') ? parts.at(-2) : parts.at(-1)) || '');
   const name = last.replace(/\.(?:jpe?g|png|webp|avif|gif)$/i, '')
     // Europa Press's "…-primer-premio_23_1200x630" and "…_25_1200x1200": two crops of one
     .replace(/_\d{1,3}_\d{3,4}x\d{3,4}$/, '')

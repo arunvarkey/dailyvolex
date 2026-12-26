@@ -76,6 +76,21 @@ export function coverageFeeds(story) {
 const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 const named = s => String(s || '').trim().toLowerCase();
 
+/* What kind of thing happened, where a headline says so. "Fire breaks out at coffee shop in Kyiv's Podil, one person dead" was
+   taken for another newsroom's report of "Missiles kill one person in Kyiv", with four words in common, and the burning coffee
+   shop was in the Reel of the attack (2026-12-26, seen before it was sent). A fire is not a missile, nor a crash a flood: two
+   headlines that each say what it was, and agree on nothing, are of two events. "Missile sets flats on fire" is both. Pure. */
+const KINDS = [
+  ['strike', /\b(?:missiles?|air ?strikes?|strikes?|struck|shell(?:ed|ing)|drones?|bomb\w*|rockets?|attack(?:s|ed)?|ballistic)\b/i],
+  ['fire', /(?<!\b(?:opens?|opened|under|cease|return(?:s|ed)?|friendly|gun) ?)\b(?:fires?|blaze|inferno|gutted|burn(?:s|t|ed|ing)?)\b/i],
+  ['crash', /\b(?:crash\w*|collision|collid\w+|derail\w*|overturn\w*|ramm?(?:s|ed)|plung\w+)\b/i],
+  ['weather', /\b(?:flood\w*|landslides?|mudslides?|avalanches?|cyclone|hurricane|typhoon|storms?|snow\w*|rains?|downpours?)\b/i],
+  ['quake', /\b(?:earthquakes?|quakes?|tremors?)\b/i],
+  ['crush', /\b(?:stampedes?|crowd crush|crush)\b/i],
+  ['crime', /\b(?:murder\w*|stabb\w+|shot dead|gunm[ae]n|shooting|rap(?:e|ed|ist)|robb\w+|kidnap\w*|strangl\w+)\b/i],
+];
+export const kindsOf = text => new Set(KINDS.filter(([, re]) => re.test(String(text || ''))).map(([k]) => k));
+
 /* Is this report of the same event as the story? Four of the words of our
    headline and line in its headline, one of them a word that names
    something, and published within REPORT_HOURS of ours. "Fire at Surat
@@ -85,7 +100,8 @@ export function sameEvent(story, item, { hours = REPORT_HOURS } = {}) {
   const mine = keyWords(text), names = namingWords(text);
   let shared = 0, byName = 0;
   for (const w of keyWords(item?.title || '')) if (mine.has(w)) { shared++; if (names.has(w)) byName++; }
-  const enough = shared >= 4 && byName >= 1;
+  const ourKind = kindsOf(`${text} ${story?.summary || ''}`), theirKind = kindsOf(item?.title);
+  const enough = shared >= 4 && byName >= 1 && !(ourKind.size && theirKind.size && ![...theirKind].some(k => ourKind.has(k)));
   const ours = Date.parse(story?.published || '') || 0, theirs = Number(item?.published) || 0;
   const near = !ours || !theirs || Math.abs(theirs - ours) <= hours * 3600_000;
   return { same: enough && near, shared, byName };
