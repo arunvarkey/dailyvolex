@@ -64,7 +64,7 @@ import { isPng, pngsLast, PNG_WHILE, coverageFeeds, otherReports, isStockish, fi
 import { downloadImage } from './lib/imagery.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
-import { faceIn, askedOf, oldPicture, markedAt, newsroomsOf, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
+import { faceIn, askedOf, oldPicture, fromOlderPage, markedAt, newsroomsOf, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
 import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiveStale, fiveIdOf, isFive,
   FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { groupOf } from './lib/timing.mjs';
@@ -540,7 +540,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
         if (bytes < 12_000 || !normalise(raw, out)) continue;
         const before = distinctPictures(found).length;
         take(out, url, g.pageUrl);
-        if (g.file) found[found.length - 1].file = true;
+        if (g.file || fromOlderPage(story, g.pageUrl)) found[found.length - 1].file = true;
         // Passed over before, under another newsroom's address (lib/motion.mjs, passedLook).
         if (passedLook(story, found[found.length - 1])) { found.pop(); say(`  pictures: ${g.who || 'a newsroom'} — a picture passed over before, from another newsroom`); break; }
         const seam = seamOf(out);

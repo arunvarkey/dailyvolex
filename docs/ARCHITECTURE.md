@@ -3923,6 +3923,11 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      this one too (`today.json`, `earlier`), and each Reel leaves when its twenty-four hours are over, as there. Seen on the way: a clock that
      rounded its minutes after its hours said "8:60 pm" for the half minute before nine (`lib/timing.mjs`).
 
+194. **A page named as older gives FILE pictures, by whatever way they were found** (`fromOlderPage`, `lib/motion.mjs`, 2026-12-26). Passengers
+     had filmed a US warship off Cuba; a clearer photograph of the same ship, of 2020, was named for its Reel without "now:", so that it
+     would say FILE. It did not: the search for other newsrooms had come upon the same page a step before, and took it as today's. The
+     mark goes by the page now, not by the step. Seen in the frames before it went to the owner.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

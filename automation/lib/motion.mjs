@@ -883,6 +883,10 @@ export const askedOf = story => JSON.stringify([story?.openWith || null, story?.
    fallen yet, and shows last year's (scenes.mjs --old; snow due in Himachal, 2026-12-24). Pure. */
 // (A drawn Reel's poster is no photograph of any day: the OCI order's was stamped FILE, 2026-12-25.)
 export const oldPicture = (story, url) => !story?.plate && (story?.pictureOld || []).some(x => x === 'all' || String(url || '').includes(x));
+/* Is this page one named by hand as older than the news (scenes.mjs --pages, without "now:")? Its photograph is FILE by whatever way it
+   was found: the search for other newsrooms came upon the same page first, and a ship of 2020 opened a Reel unmarked (2026-12-26). Pure. */
+const pageKey = u => { try { const x = new URL(u); return x.hostname.replace(/^(?:www|m|amp)\./, '') + x.pathname.replace(/\/+$/, ''); } catch { return null; } };
+export const fromOlderPage = (story, page) => { const k = pageKey(page); return !!k && (story?.picturePages || []).some(p => !/^(?:now|gallery):/.test(p) && pageKey(p) === k); };
 export function stale(edition, { held = [], posted = [], voice = null, sound = null, form = null, cut = null } = {}) {
   const out = [];
   const gone = id => (posted || []).some(r => r.edition === edition.id && r.post === id)

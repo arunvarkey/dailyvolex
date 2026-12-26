@@ -10883,6 +10883,11 @@ ok('and the word above the headline follows the desk',
       return MO.oldPicture(st, 'https://x.in/lastyears-snow.jpg') && !MO.oldPicture(st, 'https://x.in/today.jpg') && MO.oldPicture({ pictureOld: ['all'] }, 'https://x.in/today.jpg') && !MO.oldPicture({}, 'https://x.in/today.jpg')
         && MO.askedOf(st) !== MO.askedOf({}) && MO.askedOf({ pictureOld: [] }) === MO.askedOf({})
         && /\(S\.files \|\| \[\]\)\[OPEN\]\) \{[\s\S]{0,200}'FILE'/.test(frame) && /if \(s\.file\) \{[\s\S]{0,200}'FILE'/.test(cover) && /Math\.abs\(L\.whereY - L\.strapY\) < 130 \? L\.tagY/.test(frame); })());
+    ok('a page named as older gives FILE pictures by whatever way they were found; one of this news, or not named, does not', (() => {
+      const st = { picturePages: ['https://www.paper.org/entry/warship-off-the-coast/', 'now:https://daily.org/today', 'gallery:https://photos.org/set'] };
+      return MO.fromOlderPage(st, 'https://paper.org/entry/warship-off-the-coast?utm=1') && !MO.fromOlderPage(st, 'https://daily.org/today') && !MO.fromOlderPage(st, 'https://photos.org/set')
+        && !MO.fromOlderPage(st, 'https://paper.org/entry/another') && !MO.fromOlderPage({}, 'https://paper.org/entry/warship-off-the-coast') && !MO.fromOlderPage(st, null)
+        && /if \(g\.file \|\| fromOlderPage\(story, g\.pageUrl\)\) found\[found\.length - 1\]\.file = true/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')); })());
     ok('a cover has the news on it before an older picture, and an older one off a page named for it before none', (() => {
       const own = { own: true }, now = { url: 'a' }, old = { url: 'b', file: true }, face = { url: 'c', file: true, name: 'Somebody' };
       return MB.coverPick([old, now, own]) === own && MB.coverPick([old, now]) === now && MB.coverPick([face, old]) === old && MB.coverPick([face]) === null
