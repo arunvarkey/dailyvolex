@@ -196,6 +196,7 @@ The rules below win over them, and nothing is ever made up.
   the person speaking to be a bit faster", 2026-12-22): **as fast as our most watched
   Reel** ("match it with the speed of the highest liked video i mean speech", the same
   night): 4.65 syllables a second inside a sentence, a third of a second between
-  sentences, 171 words a minute in all (`matchedPace`). Each question of a 5 Ws is asked aloud
+  sentences, 171 words a minute in all, and never past its 185 inside a sentence (`matchedPace`;
+  short plain words had crept up to 205 by 26 December). Each question of a 5 Ws is asked aloud
   and left a moment.
 - Every Reel has a designed cover, on Instagram, Facebook and Threads alike.

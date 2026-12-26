@@ -10900,10 +10900,16 @@ ok('and the word above the headline follows the desk',
         && /ear-setup\.sh work\/voice\/ear \|\| echo/.test(setup) && readFileSync(join(TEST_ROOT, '.claude/skills/dailyvolex-reel/SKILL.md'), 'utf8').includes('--review');
     })());
     ok('a Reel is brought to the speed of the one most watched, whole, and no one line far past it', (() => {
-      const texts = ['Wang Qi was a Chinese army surveyor who says he lost his way in a forest.', 'He was jailed for spying, and spent six years in prison.'], n = texts.map(MO.syllables);
+      const texts = ['An international observatory photographed another distant galaxy yesterday evening.', 'Researchers immediately recognised something unexpected inside it.'], n = texts.map(MO.syllables);
       const slow = MO.matchedPace(texts, n.map(x => x / 4.2)), quick = MO.matchedPace(texts, n.map(x => x / 5)), uneven = MO.matchedPace(texts, [n[0] / 5.4, n[1] / 3.6]);
       return slow.every(p => Math.abs(p - MO.HIT_SPEED / 4.2) < 0.01) && quick.every(p => p < 1 && p > 0.9) && uneven[0] * 5.4 <= MO.HIT_MOST + 0.01 && MO.matchedPace(texts, [0, 0]).every(p => p === 1)
         && /matchedPace\(x\.texts/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'));
+    })());
+    ok('…and to its words a minute: a story told in short words is not read in a rush (205 a minute on 2026-12-26, where the one most watched was 185)', (() => {
+      const texts = ['He has done it for more than 50 years, and he could not afford to stop.', 'So he can stop at last, but he will keep a few lawns, and mow them for free.'], n = texts.map(MO.syllables);
+      const words = texts.map(t => MO.forSpeech ? MO.forSpeech(t) : t).join(' ').split(/\s+/).length, secs = n.map(x => x / 4.65), by = MO.matchedPace(texts, secs);
+      const after = secs.reduce((a, x, i) => a + x / by[i], 0), was = secs.reduce((a, x) => a + x, 0);
+      return words / was * 60 > 200 && by.every(p => p < 1 && p >= 0.84) && words / after * 60 < words / was * 60 - 12;
     })());
     ok('a share card with its headline drawn on it, and a site whose pictures a machine draws, are not a Reel\'s', (() => {
       const re = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8').match(/const MARKED = \/(.+)\/i;/)?.[1], marked = u => new RegExp(re, 'i').test(u);

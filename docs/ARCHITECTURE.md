@@ -4016,6 +4016,11 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    wrote the page and takes no file whose every word is that name. Another was a live shrew on a log, on a page that itself said nobody has
    a picture of this one alive: no rule sees that, so look up what a picture is of before it is passed, above all where the thing is rare.
    And its drawing of two years said "undefined" twice, because the years were given under other names: `whyNotScenes` refuses that now.
+206. **Plain words are quick words** (26 December). The voice is set to the syllables a second of our most watched Reel, 4.65. Its words ran
+   longer than ours do now: told plainly, at the same syllables, forty-one of forty-nine Reels were read at more than 190 words a minute
+   inside their sentences, the middle one at 204, where that one was at 185. The review said "still to better: a steadier speaking pace" under
+   nearly every one, and nobody asked why. `matchedPace` keeps to both now, the slower winning, and a Reel grows by two or three seconds.
+   Whether it is watched longer for it is for the Sunday review (`learnt.mjs` keeps each Reel's pace beside its views).
 
 ## What still grows
 

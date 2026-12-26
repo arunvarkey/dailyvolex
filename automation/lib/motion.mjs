@@ -336,11 +336,15 @@ export function evened(text, seconds) {
    its sentences, some 185 words a minute, and a third of a second between them; the evening's Reels ran at 4.3 and
    rested twice as long. So the whole of a Reel is brought to it, together, and no one line far past it. What each line
    is played at, 1 for as it is. Pure. */
-export const HIT_SPEED = 4.65, HIT_MOST = 5.5;
+/* …and at its words a minute, since 2026-12-26. Our words had grown plainer, and so shorter: at the same syllables a second
+   forty-one of forty-nine Reels were read at more than 190 words a minute inside their sentences, the middle one at 204, and the
+   one they were to be as fast as was at 185. The slower of the two wins, down to a sixth slower than the voice gave it. */
+export const HIT_SPEED = 4.65, HIT_MOST = 5.5, HIT_WORDS = 185;
 export function matchedPace(texts, seconds) {
   const n = texts.map(syllables), known = texts.map((_, i) => seconds[i] > 0), all = n.reduce((a, x, i) => a + (known[i] ? x : 0), 0), secs = seconds.reduce((a, s, i) => a + (known[i] ? s : 0), 0);
   if (!all || !secs) return texts.map(() => 1);
-  const by = Math.min(1.25, Math.max(0.88, HIT_SPEED / (all / secs)));
+  const words = texts.reduce((a, t, i) => a + (known[i] ? forSpeech(String(t || '')).trim().split(/\s+/).filter(Boolean).length : 0), 0);
+  const by = Math.min(1.25, Math.max(0.88, HIT_SPEED / (all / secs)), Math.max(0.84, HIT_WORDS / (words / secs * 60)));
   return texts.map((t, i) => (known[i] ? +Math.max(0.8, Math.min(by, HIT_MOST / (n[i] / seconds[i]))).toFixed(3) : 1));
 }
 /* A line of four words or fewer is said for its weight — "It is not." — and is left a moment longer. */
