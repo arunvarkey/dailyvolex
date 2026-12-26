@@ -293,7 +293,7 @@
       "stories": [
         {
           "headline": "7 killed, 60 wounded in Houthi drone strike on school in Yemen’s Taiz, government says",
-          "display": "7 killed, 60 wounded in Houthi drone strike on school in Yemen’s Taiz, government says",
+          "display": "Strike on a school in Taiz, Yemen, kills seven people who had sought shelter",
           "original": "7 killed, 60 wounded in Houthi drone strike on school in Yemen’s Taiz, government says",
           "truncated": false,
           "lostAttribution": false,
@@ -387,12 +387,10 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://www.straitstimes.com/world/middle-east/seven-killed-60-wounded-in-houthi-drone-strike-on-school-in-yemens-taiz-government-says",
-          "summary": "The seven are civilians taking shelter at the school, according to medical workers.",
+          "summary": "Yemen's army blames the Houthis and says 60 were hurt; the Houthis did not answer at once.",
           "summaryFrom": "standfirst",
           "details": [
-            "The seven are civilians taking shelter at the school, according to medical workers.",
-            "Military spokesperson Majed Abdullah Al-Nuzaily said the Houthis were continuing to commit “crimes against civilians in Taiz”, adding that the group had shelled residential districts in the east and west of the city and had raided civilian homes.",
-            "The Houthis did not immediately comment on the incident."
+            "Yemen's army blames the Houthis and says 60 were hurt; the Houthis did not answer at once."
           ],
           "readFrom": "The Straits Times",
           "more": [
@@ -434,14 +432,131 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “7 killed, 60 wounded in Houthi drone strike on school in Yemen’s Taiz, government says”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Strike on a school in Taiz, Yemen, kills seven people who had sought shelter”.",
+          "ours": "Medical workers say that all seven had taken shelter in the school.",
+          "revised": 11,
+          "looked": [
+            {
+              "say": "Seven people were killed in a strike on a school in the city of Taiz in Yemen on Saturday, medical workers say; they had left their homes because of the fighting and taken shelter in it.",
+              "from": [
+                "https://www.usnews.com/news/world/articles/2026-12-26/seven-killed-in-strike-on-school-in-yemens-taiz-medical-sources-say",
+                "https://kelo.com/2026/12/26/seven-killed-in-strike-on-school-in-yemens-taiz-medical-sources-say/"
+              ]
+            },
+            {
+              "say": "Yemen's army says that 60 more were hurt, and that it was a drone of the Houthis; the first reports did not say whose it was.",
+              "from": [
+                "https://www.straitstimes.com/world/middle-east/seven-killed-60-wounded-in-houthi-drone-strike-on-school-in-yemens-taiz-government-says",
+                "https://tafs.uz/en/2026/12/26/yemeni-army-7-killed-and-60-wounded-in-houthi-attack-on-school-in-taiz"
+              ]
+            },
+            {
+              "say": "The Houthis, the armed group that is trying to take Taiz, did not answer at once.",
+              "from": [
+                "https://www.straitstimes.com/world/middle-east/seven-killed-60-wounded-in-houthi-drone-strike-on-school-in-yemens-taiz-government-says",
+                "https://www.jpost.com/middle-east/article-919401"
+              ]
+            },
+            {
+              "say": "This week the Houthis said that they had captured Mount al-Arous, a mountain that looks down on the city.",
+              "from": [
+                "https://www.straitstimes.com/world/middle-east/seven-killed-60-wounded-in-houthi-drone-strike-on-school-in-yemens-taiz-government-says",
+                "https://www.jpost.com/middle-east/article-919401"
+              ]
+            },
+            {
+              "say": "Yemen's army blames the Houthis and says 60 were hurt; the Houthis did not answer at once.",
+              "from": [
+                "https://www.straitstimes.com/world/middle-east/seven-killed-60-wounded-in-houthi-drone-strike-on-school-in-yemens-taiz-government-says",
+                "https://tafs.uz/en/2026/12/26/yemeni-army-7-killed-and-60-wounded-in-houthi-attack-on-school-in-taiz"
+              ]
+            }
+          ],
+          "theirHeadline": "7 killed, 60 wounded in Houthi drone strike on school in Yemen’s Taiz, government says",
+          "ownHeadline": true,
+          "coverLine": "They fled to a school",
+          "hook": "They fled the fighting, and it found them in a school.",
+          "send": "someone who follows world news",
+          "told": [
+            "It was in Taiz, a city in Yemen, on Saturday, and the people inside had left their homes on its edges as the battle came near.",
+            "Seven of them were killed, medical workers say, and Yemen's army says that 60 more were hurt.",
+            "The army blames a drone of the Houthis, the armed group that is trying to take the city, but the group did not answer at once.",
+            "This week the Houthis said that they had captured a mountain that looks down on Taiz.",
+            "So for the families who are still there, a school is no safer than the homes they left."
+          ],
+          "toldAt": "2026-12-26T14:34:18.763Z",
+          "whole": {
+            "news": "Seven of them were killed, medical workers say, and Yemen's army says that 60 more were hurt.",
+            "matters": "So for the families who are still there, a school is no safer than the homes they left."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "Yemen",
+              "kind": "map",
+              "map": "world",
+              "marks": [
+                {
+                  "id": "ye",
+                  "label": "Taiz, Yemen",
+                  "ll": [
+                    13.58,
+                    44.02
+                  ]
+                }
+              ]
+            },
+            {
+              "say": 2,
+              "word": "Seven",
+              "kind": "number",
+              "big": "7 killed",
+              "small": "and 60 hurt, the army says",
+              "icon": "school"
+            },
+            {
+              "say": 3,
+              "word": "army",
+              "kind": "list",
+              "title": "Who says what",
+              "items": [
+                {
+                  "label": "The army: a Houthi drone",
+                  "icon": "shield"
+                },
+                {
+                  "label": "The Houthis: no answer at once",
+                  "icon": "message-square"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 4,
+              "word": "mountain",
+              "kind": "number",
+              "big": "A mountain",
+              "small": "over the city, the Houthis say",
+              "icon": "mountain"
+            }
+          ],
+          "pagesAt": "2026-12-26T14:34:18.872Z",
+          "picturePages": [
+            "now:https://www.usnews.com/news/world/articles/2026-12-26/seven-killed-in-strike-on-school-in-yemens-taiz-medical-sources-say",
+            "now:https://kelo.com/2026/12/26/seven-killed-in-strike-on-school-in-yemens-taiz-medical-sources-say/",
+            "now:https://www.straitstimes.com/world/middle-east/seven-killed-60-wounded-in-houthi-drone-strike-on-school-in-yemens-taiz-government-says",
+            "now:https://tafs.uz/en/2026/12/26/yemeni-army-7-killed-and-60-wounded-in-houthi-attack-on-school-in-taiz",
+            "now:https://www.jpost.com/middle-east/article-919401",
+            "now:https://www.trtworld.com/article/d0ee7e9a1af0"
+          ],
+          "where": "Taiz · Saturday"
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "7 killed, 60 wounded in Houthi drone strike on school in Yemen’s Taiz, government says",
+          "story": "Strike on a school in Taiz, Yemen, kills seven people who had sought shelter",
           "files": [
             "data/editions/2026-12-26-breaking-1432/world/1/slide-1.jpg",
             "data/editions/2026-12-26-breaking-1432/world/1/slide-2.jpg",
@@ -450,7 +565,7 @@
           ],
           "cover": "data/editions/2026-12-26-breaking-1432/world/1/slide-1.jpg",
           "small": "data/editions/2026-12-26-breaking-1432/world/1/small.jpg",
-          "drawn": "2026-12-26T14:32:20.208Z",
+          "drawn": "2026-12-26T14:34:49.291Z",
           "alts": "data/editions/2026-12-26-breaking-1432/world/1/alt.json",
           "caption": "data/editions/2026-12-26-breaking-1432/caption-world-1.txt",
           "commentOn": "",
@@ -461,8 +576,10 @@
     }
   ],
   "warnings": [
-    "\"7 killed, 60 wounded in Houthi drone strike …\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Seven killed, scores injured in strike on Yemen school”.",
+    "\"Strike on a school in Taiz, Yemen, kills sev…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Seven killed, scores injured in strike on Yemen school”.",
     "no photo — every candidate failed to download (only 7 KB — furniture, not a photograph)",
     "Feeds that failed: ap-world: HTTP 429; barandbench: answered, with no stories in it; gnews-sports: HTTP 429"
-  ]
+  ],
+  "revisedAt": "2026-12-26T14:34:44.760Z",
+  "checkedAt": "2026-12-26T14:32:05.299Z"
 }
