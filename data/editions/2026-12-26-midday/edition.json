@@ -3395,7 +3395,7 @@
         },
         {
           "headline": "Four days of rain in Kinshasa kill at least 115 people, and 12 are missing",
-          "display": "Four days of rain in Kinshasa kill at least 115 people, and 12 are missing",
+          "display": "Four days of rain in Kinshasa kill at least 115 people, and more are missing",
           "original": "At least 115 people killed in Congo during days of flooding in Kinshasa",
           "truncated": false,
           "lostAttribution": false,
@@ -3413,12 +3413,10 @@
           ],
           "corroboration": 4,
           "link": "https://www.pbs.org/newshour/world/at-least-115-people-killed-in-congo-during-days-of-flooding-in-kinshasa",
-          "summary": "Four days of heavy rain have killed at least 115 people in Kinshasa, the capital of the Democratic Republic of Congo, and 12 are missing.",
+          "summary": "Walls fell, hillsides slid and the Ndjili River came over its banks.",
           "summaryFrom": "article",
           "details": [
-            "Four days of heavy rain have killed at least 115 people in Kinshasa, the capital of the Democratic Republic of Congo, and 12 are missing.",
-            "Walls fell, hillsides slid and the Ndjili River came over its banks.",
-            "At least 5,600 households are affected."
+            "Walls fell, hillsides slid and the Ndjili River came over its banks."
           ],
           "more": [
             [
@@ -3459,7 +3457,7 @@
           "score": 10,
           "addedAt": "2026-12-26T07:25:49.002Z",
           "layout": "breaking",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Four days of rain in Kinshasa kill at least 115 people, and 12 are missing”.",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Four days of rain in Kinshasa kill at least 115 people, and more are missing”.",
           "ours": "Most died when walls fell, hillsides slid or a river came over its banks.",
           "ownHeadline": true,
           "coverLine": "81 in one night",
@@ -3468,14 +3466,14 @@
             "This is Kinshasa, the capital of the Democratic Republic of Congo, where four days of downpours have killed at least 115.",
             "Walls fell on them, hillsides slid, and the Ndjili River came over its banks into the streets.",
             "The drains are poor and the rivers were blocked, so the water had nowhere to go.",
-            "12 more are still missing, and over 5,000 households are affected.",
+            "At least 12 more are missing, and over 5,000 households are affected.",
             "And it is not over, because heavy rain is expected until at least February."
           ],
           "whole": {
             "news": "This is Kinshasa, the capital of the Democratic Republic of Congo, where four days of downpours have killed at least 115.",
             "matters": "The drains are poor and the rivers were blocked, so the water had nowhere to go."
           },
-          "toldAt": "2026-12-26T07:25:49.002Z",
+          "toldAt": "2026-12-26T07:48:11.429Z",
           "looked": [
             {
               "say": "Four days of heavy rain and flooding in Kinshasa, the capital of the Democratic Republic of Congo, killed at least 115 people by Thursday, December 24, 2026, and 12 people are still missing.",
@@ -3511,18 +3509,39 @@
                 "https://www.pbs.org/newshour/world/at-least-115-people-killed-in-congo-during-days-of-flooding-in-kinshasa",
                 "https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa"
               ]
+            },
+            {
+              "say": "At least 12 more people are missing in Kinshasa; counts run from 12 to about 20.",
+              "from": [
+                "https://www.pbs.org/newshour/world/at-least-115-people-killed-in-congo-during-days-of-flooding-in-kinshasa",
+                "https://nation.africa/kenya/news/africa/-foods-kill-115-in-kinshasa-in-another-bad-week-for-congo-11261310"
+              ]
             }
           ],
           "send": "someone who follows world news",
           "picturePages": [
-            "now:https://www.pbs.org/newshour/world/at-least-115-people-killed-in-congo-during-days-of-flooding-in-kinshasa",
-            "now:https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa",
-            "now:https://uk.news.yahoo.com/kinshasa-floods-leave-least-115-162316003.html",
-            "now:https://www.usnews.com/news/world/articles/2026-12-24/at-least-115-people-killed-in-congo-during-days-of-flooding-in-the-capital-kinshasa",
+            "now:https://nation.africa/kenya/news/africa/-foods-kill-115-in-kinshasa-in-another-bad-week-for-congo-11261310",
+            "now:https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o",
             "now:https://www.arabnews.com/world/dozens-killed-in-four-days-of-kinshasa-flooding-3017772",
-            "now:https://watchers.news/2026/12/25/floods-and-landslides-kill-81-overnight-in-kinshasa-dr-congo/"
+            "now:https://uk.news.yahoo.com/kinshasa-floods-leave-least-115-162316003.html",
+            "now:https://actualite.cd/2026/12/25/au-moins-400-morts-en-cinq-ans-kinshasa-les-pluies-tuent-les-plans-de-drainage-attendent",
+            "now:https://actualite.cd/2026/12/24/kinshasa-115-morts-et-12-disparus-apres-quatre-jours-de-pluies-diluviennes",
+            "now:https://www.straitstimes.com/world/kinshasa-floods-leave-at-least-115-dead",
+            "now:https://www.france24.com/en/ndjili-river-overflows-banks-causing-landslides",
+            "now:https://www.aljazeera.com/video/newsfeed/2026/12/26/families-in-dr-congo-grieve-over-christmas-after-deadly-floods",
+            "now:https://libnanews.com/kinshasa-au-moins-115-morts-dans-les-inondations/",
+            "now:https://3news.com/news/world/dr-congo-christmas-floods-ebola-war-kinshasa-beni-uvira"
           ],
           "scenes": [
+            {
+              "say": 1,
+              "word": "115",
+              "kind": "number",
+              "big": "115 people",
+              "small": "at least, in four days",
+              "icon": "droplets",
+              "stay": true
+            },
             {
               "say": 2,
               "word": "Walls",
@@ -3548,7 +3567,7 @@
               "say": 4,
               "word": "12",
               "kind": "number",
-              "big": "12 people missing",
+              "big": "At least 12 missing",
               "small": "and over 5,000 households hit",
               "icon": "users"
             },
@@ -3578,7 +3597,10 @@
               "url": "https://s.yimg.com/lo/mysterio/api/a9585ddf162a7b495595666599f42de627fc15faedb0ea924b85fa99116d6689/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fafp.co.uk%2F0034c184a87b114f41271dbad9030fb4.jpg_up.jpg",
               "page": "https://uk.news.yahoo.com/kinshasa-floods-leave-least-115-162316003.html"
             }
-          ]
+          ],
+          "revised": 4,
+          "pagesAt": "2026-12-26T07:48:02.515Z",
+          "where": "Kinshasa · This week"
         },
         {
           "headline": "Hillsides bury homes in Ecuador over Christmas, and at least 17 are dead",
@@ -4324,7 +4346,7 @@
         {
           "kind": "carousel",
           "id": "world-6",
-          "story": "Four days of rain in Kinshasa kill at least 115 people, and 12 are missing",
+          "story": "Four days of rain in Kinshasa kill at least 115 people, and more are missing",
           "files": [
             "data/editions/2026-12-26-midday/world/6/slide-1.jpg",
             "data/editions/2026-12-26-midday/world/6/slide-2.jpg",
@@ -4333,7 +4355,7 @@
           ],
           "cover": "data/editions/2026-12-26-midday/world/6/slide-1.jpg",
           "small": "data/editions/2026-12-26-midday/world/6/small.jpg",
-          "drawn": "2026-12-26T07:25:53.306Z",
+          "drawn": "2026-12-26T07:47:57.464Z",
           "alts": "data/editions/2026-12-26-midday/world/6/alt.json",
           "caption": "data/editions/2026-12-26-midday/caption-world-6.txt",
           "commentOn": "",
@@ -4971,7 +4993,7 @@
           "kind": "video",
           "id": "world-6-moving",
           "of": "world-6",
-          "story": "Four days of rain in Kinshasa kill at least 115 people, and 12 are missing",
+          "story": "Four days of rain in Kinshasa kill at least 115 people, and more are missing",
           "files": [
             "data/editions/2026-12-26-midday/world/6/moving.mp4"
           ],
@@ -8296,6 +8318,6 @@
     "3 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T07:34:09.791Z",
-  "revisedAt": "2026-12-26T07:46:46.421Z",
+  "revisedAt": "2026-12-26T07:48:11.429Z",
   "checkedAt": "2026-12-26T07:34:09.791Z"
 }
