@@ -11223,6 +11223,34 @@ ok('and the word above the headline follows the desk',
       && fig('Train stopped at Platform 4 with 300 people aboard') === '[{"n":"300","pre":"","label":"people aboard"}]'
       && (await import('./lib/newspics.mjs')).isStockish('https://images.news18.com/ibnlive/uploads/2026/12/MixCollage-21-Dec-2026-10-05-AM-4517.jpg')
       && !(await import('./lib/newspics.mjs')).isStockish('https://akm-img-a-in.tosshub.com/businesstoday/images/story/202612/6b28c-gurugram-fire-211323109-16x9.png'));
+    ok('two pieces of one photograph are one picture, wherever they were cut; two photographs are two', await (async () => {
+      const { overlapOf, OVERLAP, samePhoto } = await import('./lib/motion.mjs');
+      // A "photograph" 200 by 200, uneven everywhere, and two pieces of it: the upper with more sky, the lower with more road.
+      const at = (seed, x, y) => 120 + 60 * Math.sin((x + seed) / 11) * Math.cos((y + 2 * seed) / 17) + 40 * Math.sin((x * 1.7 + y + seed * 5) / 29) + 20 * Math.cos((x - y) / (7 + seed % 5));
+      const cut = (seed, y0, h) => { const w = 144, H = Math.round(h * w / 200), g = new Float64Array(w * H); for (let j = 0; j < H; j++) for (let i = 0; i < w; i++) g[j * w + i] = at(seed, i * 200 / w, y0 + j * 200 / w); return { g, w, h: H }; };
+      const upper = cut(3, 0, 112), lower = cut(3, 30, 134), other = cut(40, 0, 112);
+      return overlapOf(upper, lower) >= OVERLAP.most && overlapOf(upper, other) < OVERLAP.most && overlapOf(null, upper) === 0
+        && samePhoto({ url: 'https://a.example/1.jpg', thumb: upper }, { url: 'https://b.example/2.jpg', thumb: lower })
+        && !samePhoto({ url: 'https://a.example/1.jpg', thumb: upper }, { url: 'https://b.example/2.jpg', thumb: other });
+    })());
+    ok('a picture another Reel of ours has shown is known again under a new address', await (async () => {
+      const { shownBefore, bitsOf } = await import('./lib/motion.mjs');
+      const look = '135b1d505b5a6a85', middle = 'b13cbeab9899da96', flip = (hex, n) => bitsOf(hex).map((b, i) => (i * 7 % 64 < n ? 1 - b : b));
+      const old = [{ at: '2026-12-25-evening india-19-moving', url: 'https://x.example/1739088-angan.jpg', look: bitsOf(look), middle: bitsOf(middle) }];
+      return shownBefore({ url: 'https://x.example/1739930-anganwadi.jpg', hash: flip(look, 5), middle: flip(middle, 9) }, old)?.at === old[0].at
+        && shownBefore({ url: old[0].url }, old) === old[0]
+        && shownBefore({ url: 'https://x.example/2.jpg', hash: flip(look, 9), middle: flip(middle, 9) }, old) === null
+        && shownBefore({ url: 'https://x.example/3.jpg', hash: flip(look, 5), middle: flip(middle, 30) }, old) === null
+        && shownBefore({ url: 'https://x.example/3.jpg', hash: null }, old) === null;
+    })());
+    ok('two pictures of one crowd set side by side are two, though little changes at the join', await (async () => {
+      const { splitOf, isSplit } = await import('./lib/motion.mjs');
+      const w = 160, h = 120, one = new Float64Array(w * h), two = new Float64Array(w * h);
+      const crowd = (x, y, s) => 110 + 45 * Math.sin((x + s) / 3.1 + Math.cos((y + s) / 4)) + 25 * Math.cos((y * 2 + x + s) / 5);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { one[y * w + x] = crowd(x, y, 0); two[y * w + x] = crowd(x, y, 0) + (x >= w / 2 ? 55 : 0); }
+      return !isSplit(splitOf(one, w, h)) && isSplit(splitOf(two, w, h))
+        && isSplit({ at: 0.5, score: 2.3, strong: 0.63, half: { score: 2.3, strong: 0.63, beside: 2.16 } }) && !isSplit({ at: 0.5, score: 2.3, strong: 0.63, half: { score: 2.3, strong: 0.63, beside: 0.8 } });
+    })());
     ok('a drawing made by a machine, or the card a page is shared with, is no photograph of the news', await (async () => {
       const { isStockish } = await import('./lib/newspics.mjs');
       return isStockish('https://kantan.news/uploads/images/_share/ai_df2f690019ce7d3e_en_2a3013d6.jpg')

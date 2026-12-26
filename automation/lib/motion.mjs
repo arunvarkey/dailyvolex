@@ -723,13 +723,54 @@ export function cutOfOther(a, b, { steps = 16, most = 8 } = {}) {
   for (let i = 0; i <= steps; i++) if (hamming(hashOfPart(tall, 0, (tall.h - ch) * i / steps, tall.w, ch), look) <= most) return true;
   return false;
 }
+/* …or two pieces of one photograph, neither inside the other: the fire engine at Porto Belo, with more sky from one newspaper and more
+   road from another, opened Brazil's Reel and was its second shot too (2026-12-26). So one is laid over the other, small and grey, at
+   every place and at thirteen sizes, wherever half of the smaller is covered, and the greys are set against each other. On 53 past Reels
+   (560 pairs) all seventeen at 0.94 or more were the same picture to the eye; King Charles in his chair, near and far, 0.92, is two. Pure. */
+export const OVERLAP = { most: 0.94, half: 0.5, across: 40 };
+const smaller = ({ g, w, h }, W) => {
+  const H = Math.max(6, Math.round(h * W / w)), o = new Float64Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const xa = Math.floor(x * w / W), xb = Math.max(xa + 1, Math.floor((x + 1) * w / W)), ya = Math.floor(y * h / H), yb = Math.max(ya + 1, Math.floor((y + 1) * h / H));
+    let t = 0, n = 0;
+    for (let j = ya; j < yb && j < h; j++) for (let i = xa; i < xb && i < w; i++) { t += g[j * w + i]; n++; }
+    o[y * W + x] = n ? t / n : 0;
+  }
+  return { g: o, w: W, h: H };
+};
+export function overlapOf(a, b) {
+  if (!a?.g || !b?.g || !a.w || !b.w) return 0;
+  const A = smaller(a, OVERLAP.across);
+  let best = 0;
+  for (let k = -6; k <= 6; k++) {
+    const B = smaller(b, Math.round(OVERLAP.across * 1.08 ** k)), least = OVERLAP.half * Math.min(A.w * A.h, B.w * B.h);
+    for (let dy = 4 - B.h; dy < A.h - 3; dy++) for (let dx = 4 - B.w; dx < A.w - 3; dx++) {
+      const x0 = Math.max(0, dx), x1 = Math.min(A.w, B.w + dx), y0 = Math.max(0, dy), y1 = Math.min(A.h, B.h + dy), n = (x1 - x0) * (y1 - y0);
+      if (x1 <= x0 || y1 <= y0 || n < least) continue;
+      let p = 0, q = 0, pp = 0, qq = 0, pq = 0;
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const u = A.g[y * A.w + x], v = B.g[(y - dy) * B.w + x - dx]; p += u; q += v; pp += u * u; qq += v * v; pq += u * v; }
+      const va = pp - p * p / n, vb = qq - q * q / n;
+      if (va < n * 30 || vb < n * 30) continue;       // a plain sky says nothing
+      const r = (pq - p * q / n) / Math.sqrt(va * vb);
+      if (r > best) best = r;
+    }
+  }
+  return best;
+}
+/* One that another Reel of ours has shown ("we dont want the same image for 2 posts"): yesterday's crowd at Freedom Park came back
+   under a new address from the same newspaper (2026-12-26). Only the looks are kept of those, so it is asked more strictly than inside
+   one Reel: the whole of it within 6 of 64, and its middle not far off. Of 337 pictures in 79 Reels, two pairs: both the same. Pure. */
+export function shownBefore(pic, others) {
+  const near = (x, y, most) => x && y && x.length === y.length && hamming(x, y) <= most;
+  return (others || []).find(o => (o.url && o.url === pic.url) || (near(pic.hash, o.look, 6) && (!o.middle || near(pic.middle, o.middle, 14)))) || null;
+}
 export function samePhoto(a, b) {
   if (a.url === b.url) return true;
   if (sameFile(a.url, b.url)) return true;
   const na = photoName(a.url), nb = photoName(b.url);
   if (na && na === nb) return true;
   const pairs = [[a.hash, b.hash], [a.middle, b.middle], [a.hash, b.middle], [a.middle, b.hash]].filter(([x, y]) => x && y);
-  return pairs.some(([x, y]) => hamming(x, y) <= SAME_PHOTO) || cutOfOther(a.thumb, b.thumb);
+  return pairs.some(([x, y]) => hamming(x, y) <= SAME_PHOTO) || cutOfOther(a.thumb, b.thumb) || overlapOf(a.thumb, b.thumb) >= OVERLAP.most;
 }
 /* Two photographs set side by side and put up as one — a newsroom's way with
    two video stills (the Gurugram fire's Reel, 21 December: four of its five
@@ -756,6 +797,11 @@ export function splitOf(gray, w, h) {
     const score = x.mean / median;
     if (!best || score > best.score) best = { at: +x.at.toFixed(2), score: +score.toFixed(1), strong: +x.strong.toFixed(2) };
   }
+  /* Exactly in the half, and how far it stands out from the columns beside it: two pictures of one crowd in one dress, set side by side
+     (Freedom Park, 2026-12-26), change little at the join, 2.3 times the usual; but nothing within eight columns changes half as much. */
+  const mid = Math.floor(w / 2) - 1, halves = [mid - 1, mid, mid + 1].map(c => ({ ...cols[c], c })).sort((x, y) => y.mean - x.mean)[0];
+  const beside = Math.max(1, ...cols.slice(Math.max(0, halves.c - 9), halves.c - 1).map(x => x.mean), ...cols.slice(halves.c + 2, halves.c + 10).map(x => x.mean));
+  if (best && w >= 40) best.half = { score: +(halves.mean / median).toFixed(1), strong: +halves.strong.toFixed(2), beside: +(halves.mean / beside).toFixed(2) };
   return best;
 }
 /* Or a join from top to bottom without a break, if a softer one: three
@@ -764,7 +810,8 @@ export function splitOf(gray, w, h) {
 /* Or a softer one still, if it stands at the very half: two frames of one video side by side are alike in colour, and the
    Kerala teacher's (4.7× and 0.71, 4.4× and 0.87) went into a Reel (2026-12-25). Of 510 pictures measured in the runs of those two days, four
    stood so at the half, and all four had been taken out by hand; a third of hers came at 2.9× and 0.66, and no other of the 510 is past that. */
-export const isSplit = s => !!s && ((s.score >= SPLIT.score && s.strong >= SPLIT.strong) || (s.score >= 5 && s.strong >= 0.98) || (s.at === 0.5 && s.score >= 2.8 && s.strong >= 0.65));
+export const isSplit = s => !!s && ((s.score >= SPLIT.score && s.strong >= SPLIT.strong) || (s.score >= 5 && s.strong >= 0.98) || (s.at === 0.5 && s.score >= 2.8 && s.strong >= 0.65)
+  || (s.half?.strong >= 0.55 && s.half.score >= 2 && s.half.beside >= 1.5));
 /* Or one above the other: Sabarimala's crowd over Sabarimala's gate, for five
    seconds of its Reel (2026-12-22). The same question of the picture on its
    side. Of 258 cover pictures kept from three days one passed the line — a

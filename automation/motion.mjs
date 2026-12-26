@@ -49,7 +49,7 @@ import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
 import { expired } from './lib/board.mjs';
 import { candidates, stale, bareOf, openingOf, namesThem, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  notFound, isPicture, distinctPictures, samePhoto, passedOver, hadPictures, underTheBlamed, numbersOn, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, ruledOf, isRuled, RULED, RULED_H, borderOf, BORDER_W, BORDER_H, splitOf, isSplit, heldOnFaces } from './lib/motion.mjs';
+  notFound, isPicture, distinctPictures, samePhoto, shownBefore, bitsOf, passedOver, hadPictures, underTheBlamed, numbersOn, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, ruledOf, isRuled, RULED, RULED_H, borderOf, BORDER_W, BORDER_H, splitOf, isSplit, heldOnFaces } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { whoLeads } from './lib/tags.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
@@ -382,6 +382,22 @@ function normalise(from, to) {
 // One finder for the run: the aggregator is asked a few at a time, and not again once it refuses (lib/roundabout.mjs).
 let FINDER = null;
 const findArticle = () => (FINDER ||= finder({ most: 60 }));
+/* The looks of the pictures in our other Reels of the last fortnight that were passed or posted (lib/motion.mjs, shownBefore). */
+let SHOWN = null;
+async function shownElsewhere(id, own) {
+  if (!SHOWN) {
+    SHOWN = [];
+    const from = new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10);
+    for (const name of (await readdir(join(ROOT, 'data/editions')).catch(() => [])).filter(n => n >= from)) {
+      try {
+        const e = JSON.parse(await readFile(join(ROOT, 'data/editions', name, 'edition.json'), 'utf8'));
+        for (const p of (e.sections || []).flatMap(x => x.posts || [])) if (p.checked) for (const x of p.motion?.pictures || [])
+          if (x.look && !String(x.url).startsWith('drawn:')) SHOWN.push({ at: `${name} ${p.id}`, url: x.url, look: bitsOf(x.look), middle: x.middle ? bitsOf(x.middle) : null });
+      } catch { /* a list that cannot be read shows nothing */ }
+    }
+  }
+  return SHOWN.filter(x => x.at !== `${id} ${own}`);
+}
 // A newsroom's or a photographer's mark asked for in the address; a share card drawn with its headline on it; sites whose pictures are drawn by a machine (the betting ban, 2026-12-22).
 /* A picture a computer made, known by its address: some say so in it, and some hide the address that says so inside
    another, in base64. On 2026-12-23 two of eight in the gallium Reel were such, one of them from ".../ai_generated/…"
@@ -392,7 +408,7 @@ export const madeUp = url => {
   let plain = String(url); try { plain = decodeURIComponent(plain); } catch {}
   return [url, plain, ...inside].some(x => MADE_UP.test(x));
 };
-const MARKED = /watermark|(?:play|video)[-_](?:icon|button)|l_text:|overlay-|\/og-cache\/|etvbharat\/prod-images\/[^?]*thumbnail|untitled[-_]design|(?:web|copy[-_]of)[-_\w]*thumbnail|\/\/(?:[^/]*\.)?(?:imagecodex|startupfortune|thecooldown)\.com\/|\/\/img\.khan\.co\.kr\/|\/\/(?:[^/]*\.)?(?:news|people(?:\.com)?|chinanews(?:\.com)?)\.cn\/|\/\/(?:[^/]*\.)?(?:xinhuanet|chinanews)\.com\/|vajiram|drishtiias|visionias|insightsonindia|iasbaba|nextias|forumias|byjus|adda247|testbook|jagranjosh|gktoday|affairscloud|[-_]poster[-_\d]*\.(?:jpe?g|png|webp|avif)\b|\/\/media\.thenextweb\.com\//i;
+const MARKED = /watermark|(?:play|video)[-_](?:icon|button|play)|l_text:|overlay-|\/og-cache\/|etvbharat\/prod-images\/[^?]*thumbnail|untitled[-_]design|(?:web|copy[-_]of)[-_\w]*thumbnail|\/\/(?:[^/]*\.)?(?:imagecodex|startupfortune|thecooldown)\.com\/|\/\/img\.khan\.co\.kr\/|\/\/(?:[^/]*\.)?(?:news|people(?:\.com)?|chinanews(?:\.com)?)\.cn\/|\/\/(?:[^/]*\.)?(?:xinhuanet|chinanews)\.com\/|vajiram|drishtiias|visionias|insightsonindia|iasbaba|nextias|forumias|byjus|adda247|testbook|jagranjosh|gktoday|affairscloud|[-_]poster[-_\d]*\.(?:jpe?g|png|webp|avif)\b|\/\/media\.thenextweb\.com\//i;
 // The last ones: a coaching class's page on the day's news is a poster with its name on it, and The Cool Down's animals come out of a picture library (two dragonflies of Kerala, 2026-12-25). And China's agency puts its name in the corner of every photograph
 // it gives out, on its own pages and the party paper's: eight of the ice park's ten, the same evening; its other agency does the same.
 // A newsroom that prints its mark over the photographs it took, faint and four times over: Manorama's, across the boats at Beypore that opened Lakshadweep's Reel
@@ -476,6 +492,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   else if (own) take(own, story.photo?.url || null, story.photo?.pageUrl || null);
   if (!NET) return film.length ? film : distinctPictures(found);
 
+  const shown = await shownElsewhere(edition.id, movingIdOf(post.id));
   // The other newsrooms'.
   const passed = new Set((story.photoPassed || []).filter(Boolean));
   const others = new Set();
@@ -550,6 +567,9 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
         take(out, url, g.pageUrl);
         if (g.file || fromOlderPage(story, g.pageUrl)) found[found.length - 1].file = true;
         // Passed over before, under another newsroom's address (lib/motion.mjs, passedLook).
+        // Shown in another Reel of ours already: not a second time, unless it was named by hand.
+        const twice = (story.onlyPictures || []).length ? null : shownBefore(found[found.length - 1], shown);
+        if (twice) { found.pop(); say(`  pictures: ${g.who || 'a newsroom'} — shown before, in ${twice.at}: passed over`); break; }
         if (passedLook(story, found[found.length - 1])) { found.pop(); say(`  pictures: ${g.who || 'a newsroom'} — a picture passed over before, from another newsroom`); break; }
         const seam = seamOf(out);
         if (seam?.bare) { found.pop(); say(`  pictures: ${g.who || 'a newsroom'} — ${seam.bare}: passed over`); continue; }

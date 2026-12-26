@@ -3988,6 +3988,14 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    photographs show is in: the weeds he pulls out, woven into more than 200 giant nests. Look at the pictures before the telling is
    settled: they often hold the best line.
 
+202. **A picture once, and whole** (26 December, three Reels in one hour, each seen before it was sent). Brazil's opened on a fire engine and
+   cut to the same fire engine: one newspaper's copy had more sky and another's more road, so neither held the other and no hash agreed.
+   `overlapOf` (`lib/motion.mjs`) lays one over the other, small and grey, at every place and thirteen sizes; on 53 past Reels every pair at
+   0.94 or more was the same picture to the eye, seventeen of 560, and none that was not. The anganwadi workers' had the crowd of the day
+   before under a new address from the same newspaper: `shownBefore` holds each picture against the looks kept of every Reel passed or posted
+   in the last fortnight. And it had two pictures of one crowd set side by side, where little changes at the join: `splitOf` now looks at the
+   very middle too, and asks how far it stands out from the eight columns on either side. A name that says "video-play" is refused.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
