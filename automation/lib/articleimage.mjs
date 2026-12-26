@@ -435,8 +435,11 @@ export function biggerVariants(url) {
   // NASA's Roman telescope came at 770 across when the newsroom held them whole (2026-12-25).
   if (/\/wp-content\/uploads\/[^?]+\.(?:jpe?g|webp)\?(?:.*&)?(?:resize|fit|crop)=/i.test(u)) out.push(u.replace(/\?.*$/, ''));
   // A width in the query: ?w=240, &width=320
-  if (/[?&](w|width|size)=\d{2,4}\b/i.test(u))
-    out.push(u.replace(/([?&](?:w|width|size)=)\d{2,4}\b/gi, '$11200'));
+  /* …and the height with it. The Australian broadcaster was asked for 862×485 made 1200 wide and 485 tall, and sent just that: the people of
+     Kyiv, and a botanist, a third wider than they are (2026-12-26, seen after the Reel was passed). Elsewhere the same asks for a strip. */
+  const wide = /[?&](?:w|width|size)=(\d{2,4})\b/i.exec(u);
+  if (wide) out.push(u.replace(/([?&](?:w|width|size)=)\d{2,4}\b/gi, '$11200')
+    .replace(/([?&](?:h|height)=)(\d{2,4})\b/gi, (_, k, h) => k + Math.round(h * 1200 / wide[1])));
   // WordPress and friends: name-150x150.jpg is a generated thumbnail and the
   // original sits beside it without the suffix.
   if (/-\d{2,4}x\d{2,4}\.(jpe?g|png|webp)$/i.test(u))

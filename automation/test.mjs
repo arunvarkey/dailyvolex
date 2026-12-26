@@ -11252,6 +11252,12 @@ ok('and the word above the headline follows the desk',
       return !isSplit(splitOf(one, w, h)) && isSplit(splitOf(two, w, h)) && isSplit(splitOf(off, w, h)) && Math.abs(splitOf(off, w, h).edge.at - 65 / 160) < 0.02
         && isSplit({ at: 0.5, score: 2.3, strong: 0.63, half: { score: 2.3, strong: 0.63, beside: 2.16 } }) && !isSplit({ at: 0.5, score: 2.3, strong: 0.63, half: { score: 2.3, strong: 0.63, beside: 0.8 } });
     })());
+    ok('a bigger copy of a picture is asked for in its own shape, never stretched', await (async () => {
+      const { biggerVariants } = await import('./lib/articleimage.mjs');
+      return biggerVariants('https://x.example/789d?impolicy=crop&cropH=2531&cropW=4500&xPos=0&yPos=235&width=862&height=485').includes('https://x.example/789d?impolicy=crop&cropH=2531&cropW=4500&xPos=0&yPos=235&width=1200&height=675')
+        && biggerVariants('https://x.example/a.jpg?w=240&h=135&fit=crop').includes('https://x.example/a.jpg?w=1200&h=675&fit=crop')
+        && biggerVariants('https://x.example/a.jpg?w=240').includes('https://x.example/a.jpg?w=1200');
+    })());
     ok('a drawing made by a machine, or the card a page is shared with, is no photograph of the news', await (async () => {
       const { isStockish } = await import('./lib/newspics.mjs');
       return isStockish('https://kantan.news/uploads/images/_share/ai_df2f690019ce7d3e_en_2a3013d6.jpg')

@@ -3996,6 +3996,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    in the last fortnight. And it had two pictures of one crowd set side by side, where little changes at the join: `splitOf` now looks at the
    very middle too, and asks how far it stands out from the eight columns on either side. (A portrait set beside a crowd, joined at
    four tenths, came next: anywhere in the middle half, a join that runs nearly the whole height and stands out twice over.) A name that says "video-play" is refused.
+203. **A bigger picture in its own shape** (26 December). Kyiv's Reel had been passed and sent when a botanist in the next one looked too
+   wide: `biggerVariants` asked for 1200 across and left the height as it was, and the Australian broadcaster's server sent exactly that, a
+   photograph pulled a third wider than it is. Four posted Reels had one or more (24 to 26 December). The height goes up with the width now.
+   Looking at a whole-picture sheet, look at faces and wheels too: a round thing that is not round is a fault of ours.
 
 ## What still grows
 
