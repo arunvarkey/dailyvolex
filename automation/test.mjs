@@ -12582,6 +12582,12 @@ ok('and the word above the headline follows the desk',
     && !MO.underTheBlamed(null).length && !MO.underTheBlamed({ told: ['Nine overs, no runs.'], parts: [{ seconds: 3, times: [0, 1, 2, 2.5] }] }, [[0, 0]], 2).length && /underTheBlamed\(await/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')), JSON.stringify(got));
 }
 
+/* Two Hindi newsrooms' pictures are posters with the news lettered across them: the black leopard of Achanakmar was behind both (2026-12-26). */
+{
+  const AI = await import('./lib/articleimage.mjs');
+  ok('a site whose every picture is a poster with its headline on it is passed over', AI.isFurniture('https://npg.news/h-upload/2026/12/25/1344450-achanakmar.jpg') && AI.isFurniture('https://www.inhnews.in/Upload/News/639338121580051143.jpg') && AI.isFurniture('https://gsmglobalnews.com/images/news/d1.jpg') && !AI.isFurniture('https://cms.patrika.com/wp-content/uploads/2026/12/Black-Leopard-ATR-Chhattisgarh-1.webp'));
+}
+
 /* A journalist's portrait, "bron.png", would have stood where the scientist was named (2026-12-26). */
 {
   const AI = await import('./lib/articleimage.mjs');
