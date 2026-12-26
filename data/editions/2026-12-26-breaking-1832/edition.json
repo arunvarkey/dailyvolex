@@ -555,7 +555,11 @@
               "icon": "triangle-alert",
               "stay": true
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-26T18:53:37.053Z",
+            "made": "world-1-moving"
+          }
         }
       ],
       "posts": [
@@ -576,6 +580,221 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-1-moving",
+          "of": "world-1",
+          "story": "Two women are killed in Riyadh, and Indians are among the 24 people hurt",
+          "files": [
+            "data/editions/2026-12-26-breaking-1832/world/1/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-26-breaking-1832/world/1/moving-cover.jpg",
+          "poster": "data/editions/2026-12-26-breaking-1832/world/1/moving-cover.jpg",
+          "small": "data/editions/2026-12-26-breaking-1832/world/1/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-26-breaking-1832/caption-world-1-moving.txt",
+          "alts": "",
+          "coverKey": "1|The pieces still fell",
+          "drawn": "2026-12-26T18:53:37.053Z",
+          "seconds": 40,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-26T18:53:37.053Z",
+            "script": "The missile had been shot down, and its pieces fell on homes in Riyadh.",
+            "headline": "Two women are killed in Riyadh, and Indians are among the 24 people hurt",
+            "figures": [
+              "2",
+              "24"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 20,
+            "signOff": "Follow us for more.",
+            "asked": "[null,null,null,{\"where\":\"Riyadh · Saturday\"}]",
+            "send": "someone who works in Saudi Arabia",
+            "better": [
+              "A map fills the screen with the country, then comes in to the place, its name beside it",
+              "The title over a list is large enough to read",
+              "An animal or a thing stays in the shot, as a person does",
+              "A picture with blurred sides is cut to the picture itself",
+              "The voice asks the last question aloud, so that people answer it"
+            ],
+            "measured": {
+              "shot": 3.5,
+              "wpm": 175,
+              "sharp": 1440,
+              "asks": 2,
+              "mine": 1,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 3.91,
+              "quiet": true
+            },
+            "hook": "The missile was stopped, and two women still died.",
+            "heard": 0.9880952380952381,
+            "look": "frame",
+            "mood": "grief",
+            "music": "news bed, sombre",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.4,
+                1
+              ],
+              [
+                6.1,
+                1
+              ],
+              [
+                8.2,
+                2
+              ],
+              [
+                10.9,
+                3
+              ],
+              [
+                12.9,
+                4
+              ],
+              [
+                15.5,
+                4
+              ],
+              [
+                18.1,
+                0
+              ],
+              [
+                19.9,
+                5
+              ],
+              [
+                23.4,
+                6
+              ],
+              [
+                26.2,
+                6
+              ],
+              [
+                28.6,
+                6
+              ],
+              [
+                31.3,
+                7
+              ],
+              [
+                34.7,
+                7
+              ]
+            ],
+            "narration": "The missile was stopped, and two women still died. It was over Riyadh, the Saudi capital, on Saturday, and when it was shot down its pieces fell on the city. One of the women was Egyptian and the other Syrian, and 16 of the 24 people who were hurt are from other countries. Indians are among them, and more than two million Indians live in Saudi Arabia. Its government blames the Houthis, the armed group it is fighting in Yemen, who say they aimed at two power stations. They say there is more to come, until Saudi Arabia ends its attacks and its blockade of their ports.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Riyadh",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "sa",
+                    "label": "Riyadh, Saudi Arabia",
+                    "ll": [
+                      24.71,
+                      46.68
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 1,
+                "word": "pieces",
+                "kind": "number",
+                "big": "Shot down",
+                "small": "but its pieces fell on the city",
+                "icon": "triangle-alert"
+              },
+              {
+                "say": 2,
+                "word": "women",
+                "kind": "number",
+                "big": "2 killed",
+                "small": "an Egyptian and a Syrian",
+                "icon": "siren"
+              },
+              {
+                "say": 2,
+                "word": "16",
+                "kind": "number",
+                "big": "24 hurt",
+                "small": "16 of them from other countries",
+                "icon": "ambulance"
+              },
+              {
+                "say": 3,
+                "word": "two",
+                "kind": "number",
+                "big": "Over 2 million",
+                "small": "Indians live in Saudi Arabia",
+                "icon": "users"
+              },
+              {
+                "say": 4,
+                "word": "blames",
+                "kind": "list",
+                "title": "Who says what",
+                "items": [
+                  {
+                    "label": "Saudi Arabia: a Houthi missile",
+                    "icon": "shield"
+                  },
+                  {
+                    "label": "Houthis: at power stations",
+                    "icon": "zap"
+                  }
+                ]
+              },
+              {
+                "say": 5,
+                "word": "more",
+                "kind": "number",
+                "big": "More to come",
+                "small": "the Houthis say",
+                "icon": "triangle-alert",
+                "stay": true
+              }
+            ],
+            "plate": {
+              "icons": [
+                "siren",
+                "building-2",
+                "shield-alert"
+              ],
+              "tone": "clay"
+            },
+            "pictures": [
+              {
+                "url": "drawn:siren+building-2+shield-alert",
+                "pageUrl": null,
+                "look": "4d0f3323339f4dd4",
+                "middle": "4d17332b33bb4dd4"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     }
@@ -584,6 +803,6 @@
     "no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "Feeds that failed: newslaundry: answered, with no stories in it"
   ],
-  "revisedAt": "2026-12-26T18:34:58.249Z",
+  "revisedAt": "2026-12-26T18:53:37.053Z",
   "checkedAt": "2026-12-26T18:32:13.478Z"
 }
