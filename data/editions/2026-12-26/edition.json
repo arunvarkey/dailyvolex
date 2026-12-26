@@ -2481,7 +2481,7 @@
         },
         {
           "headline": "‘Prosecution failed to prove case’: Court acquits six in 2020 Delhi riots murder",
-          "display": "‘Prosecution failed to prove case’: Court acquits six in 2020 Delhi riots murder",
+          "display": "Court clears six men of murder in the 2020 Delhi riots",
           "original": "‘Prosecution failed to prove case’: Court acquits six in 2020 Delhi riots murder",
           "truncated": false,
           "lostAttribution": false,
@@ -2566,7 +2566,8 @@
           "summary": "The judge said that one witness was ‘found to be lying through his teeth’.",
           "summaryFrom": "standfirst",
           "details": [
-            "The judge said that one witness was ‘found to be lying through his teeth’."
+            "The judge said that one witness was ‘found to be lying through his teeth’.",
+            "The case rested on one eyewitness, and the judge found that he could not be relied on."
           ],
           "readFrom": "LiveLaw",
           "feedImage": null,
@@ -2599,11 +2600,24 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘Prosecution failed to prove case’: Court acquits six in 2020 Delhi riots murder”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Court clears six men of murder in the 2020 Delhi riots”.",
+          "looked": [
+            {
+              "say": "The case rested on one eyewitness, and the judge found that he could not be relied on.",
+              "from": [
+                "https://www.millenniumpost.in/delhi/delhi-riots-court-acquits-6-accused-of-murdering-man-688347",
+                "https://thepatriot.in/crime/delhi-riots-court-acquits-six-in-murder-case-finds-eyewitness-unreliable-92830"
+              ]
+            }
+          ],
+          "revised": 3,
+          "theirHeadline": "‘Prosecution failed to prove case’: Court acquits six in 2020 Delhi riots murder",
+          "ownHeadline": true,
+          "ours": "The judge found nothing else that placed the six men in the mob."
         },
         {
           "headline": "Bangladesh ex-PM Hasina plans to return on Monday from India, her party says",
-          "display": "Bangladesh ex-PM Hasina plans to return on Monday from India, her party says",
+          "display": "Hasina, sentenced to death in Bangladesh, plans to return on Monday",
           "original": "Bangladesh ex-PM Hasina plans to return on Monday from India, her party says",
           "truncated": false,
           "lostAttribution": false,
@@ -2682,10 +2696,9 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://www.scmp.com/news/asia/south-asia/article/3379366/bangladesh-ex-pm-hasina-plans-return-monday-india-her-party-says",
-          "summary": "Sheikh Hasina, who led Bangladesh for two decades with an increasingly iron grip, survived military rule and many assassination attempts.",
+          "summary": "She is now planning to embark on another risky gamble: returning from exile in India to a country that has sentenced her to death.",
           "summaryFrom": "standfirst",
           "details": [
-            "Sheikh Hasina, who led Bangladesh for two decades with an increasingly iron grip, survived military rule and many assassination attempts.",
             "She is now planning to embark on another risky gamble: returning from exile in India to a country that has sentenced her to death."
           ],
           "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/25/e2fe7296-80fe-4e7e-92dd-d116481e50bd_a15b5a7d.jpg?itok=wZ272n-k&v=1798210011",
@@ -2714,7 +2727,7 @@
           "score": 10.05,
           "addedAt": "2026-12-26T06:34:46.225Z",
           "photo": {
-            "path": "work/photos/india/photo-india-17.jpg",
+            "path": "work/photos/india/own-2026-12-26-india-16.jpg",
             "credit": "Photo: South China Morning Post",
             "license": "publisher",
             "pageUrl": "https://www.scmp.com/news/asia/south-asia/article/3379366/bangladesh-ex-pm-hasina-plans-return-monday-india-her-party-says",
@@ -2727,7 +2740,118 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bangladesh ex-PM Hasina plans to return on Monday from India, her party says”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Hasina, sentenced to death in Bangladesh, plans to return on Monday”. The card carries the photograph published with the report.",
+          "theirHeadline": "Bangladesh ex-PM Hasina plans to return on Monday from India, her party says",
+          "ownHeadline": true,
+          "revised": 8,
+          "ours": "Hasina was found guilty of ordering a deadly crackdown on students, and she rejects the verdict.",
+          "looked": [
+            {
+              "say": "Sheikh Hasina led Bangladesh until August 2024, when an uprising led by students drove her out and she fled to India.",
+              "from": [
+                "https://www.nbcnews.com/world/asia/bangladesh-sentences-sheikh-hasina-death-students-crackdown-rcna244320",
+                "https://www.nst.com.my/opinion/columnists/2026/12/1606206/sheikh-hasina-bangladeshs-ousted-pm-plans-return-home-despite"
+              ]
+            },
+            {
+              "say": "Hundreds of protesters were killed in 2024, and a court in Dhaka sentenced her to death in 2025 for ordering the crackdown on them. She rejects the verdict.",
+              "from": [
+                "https://www.nbcnews.com/world/asia/bangladesh-sentences-sheikh-hasina-death-students-crackdown-rcna244320",
+                "https://www.nst.com.my/opinion/columnists/2026/12/1606206/sheikh-hasina-bangladeshs-ousted-pm-plans-return-home-despite"
+              ]
+            },
+            {
+              "say": "Her party, the Awami League, says that she will cross into Bangladesh by land at Benapole on Monday morning, December 28, 2026.",
+              "from": [
+                "https://m.thewire.in/article/south-asia/awami-league-sets-december-28-for-hasina-return-dhaka-brands-it-deception",
+                "https://www.scmp.com/news/asia/south-asia/article/3379366/bangladesh-ex-pm-hasina-plans-return-monday-india-her-party-says"
+              ]
+            },
+            {
+              "say": "Bangladesh's government calls the date a deception, and says that the death sentence will be carried out if she comes.",
+              "from": [
+                "https://m.thewire.in/article/south-asia/awami-league-sets-december-28-for-hasina-return-dhaka-brands-it-deception",
+                "https://world.storm.mg/articles/1194619"
+              ]
+            },
+            {
+              "say": "She was first to go back on December 16, and put it off.",
+              "from": [
+                "https://www.aljazeera.com/news/2026/12/3/sheikh-hasina-says-return-to-bangladesh-could-be-delayed",
+                "https://www.chathamhouse.org/2026/12/sheikh-hasinas-planned-return-bangladesh-has-upended-countrys-return-normalcy"
+              ]
+            }
+          ],
+          "coverLine": "Home to a death sentence",
+          "hook": "Would you go home to a death sentence?",
+          "send": "someone who follows Bangladesh",
+          "told": [
+            "Sheikh Hasina led Bangladesh until August 2024, when students rose against her and she fled to India.",
+            "Hundreds of the protesters were killed, and a court in Dhaka has since sentenced her to death for ordering the crackdown, which she rejects.",
+            "But her party says that on Monday morning she will cross the border by land, at Benapole.",
+            "The government there calls the date a deception, and says that if she comes, the sentence will be carried out.",
+            "She was to go back on December 16 as well, and did not, so nobody can be sure until Monday."
+          ],
+          "toldAt": "2026-12-26T06:39:39.670Z",
+          "whole": {
+            "news": "But her party says that on Monday morning she will cross the border by land, at Benapole.",
+            "matters": "The government there calls the date a deception, and says that if she comes, the sentence will be carried out."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "Hundreds",
+              "kind": "number",
+              "big": "Hundreds killed",
+              "small": "in the protests of 2024",
+              "icon": "users"
+            },
+            {
+              "say": 3,
+              "word": "Monday",
+              "kind": "number",
+              "big": "Monday morning",
+              "small": "by land, her party says",
+              "icon": "calendar",
+              "stay": true
+            },
+            {
+              "say": 4,
+              "word": "deception",
+              "kind": "list",
+              "title": "What the government says",
+              "items": [
+                {
+                  "label": "The date is a deception",
+                  "icon": "calendar"
+                },
+                {
+                  "label": "The sentence stands",
+                  "icon": "gavel"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 5,
+              "word": "December",
+              "kind": "number",
+              "big": "December 16",
+              "small": "the day she did not go back",
+              "icon": "calendar"
+            }
+          ],
+          "pagesAt": "2026-12-26T06:39:39.743Z",
+          "picturePages": [
+            "https://www.nbcnews.com/world/asia/bangladesh-sentences-sheikh-hasina-death-students-crackdown-rcna244320",
+            "https://khaleejtimes.com/world/asia/ex-pm-sheikh-hasina-plan-return-to-bangladesh-death-sentence",
+            "https://www.usnews.com/news/world/articles/2026-12-25/bangladeshs-ousted-leader-hasina-to-return-home-monday-as-tensions-rise-in-the-country",
+            "https://m.thewire.in/article/south-asia/awami-league-sets-december-28-for-hasina-return-dhaka-brands-it-deception",
+            "https://www.aljazeera.com/news/2026/12/3/sheikh-hasina-says-return-to-bangladesh-could-be-delayed"
+          ],
+          "pictureOld": [
+            "all"
+          ]
         },
         {
           "headline": "Chandigarh Municipal Polls: BJP Wins 6 Wards, Leads In 2; Congress Bags 2",
@@ -2852,11 +2976,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Chandigarh Municipal Polls: BJP Wins 6 Wards, Leads In 2; Congress Bags 2”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Chandigarh Municipal Polls: BJP Wins 6 Wards, Leads In 2; Congress Bags 2”. The card carries the photograph published with the report.",
+          "withdrawn": "a count that is not finished, of parties"
         },
         {
           "headline": "Woman alleges rape by bus conductor on Delhi-Hardoi journey; accused arrested",
-          "display": "Woman alleges rape by bus conductor on Delhi-Hardoi journey; accused arrested",
+          "display": "Bus conductor arrested after a woman says she was raped on a sleeper bus",
           "original": "Woman alleges rape by bus conductor on Delhi-Hardoi journey; accused arrested",
           "truncated": false,
           "lostAttribution": false,
@@ -2965,21 +3090,21 @@
           "tier": "notable",
           "score": 9.15,
           "addedAt": "2026-12-26T06:34:46.225Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-19.jpg",
-            "credit": "Photo: Times of India",
-            "license": "publisher",
-            "pageUrl": "https://timesofindia.indiatimes.com/city/lucknow/woman-raped-by-conductor-on-moving-delhi-hardoi-bus-accused-arrested/articleshow/137052074.cms",
-            "query": "(the feed)",
-            "url": "https://static.toiimg.com/photo/msid-137052234,imgsize-65844.cms",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Woman alleges rape by bus conductor on Delhi-Hardoi journey; accused arrested”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bus conductor arrested after a woman says she was raped on a sleeper bus”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://timesofindia.indiatimes.com/city/lucknow/woman-raped-by-conductor-on-moving-delhi-hardoi-bus-accused-arrested/articleshow/137052074.cms",
+            "https://static.toiimg.com/photo/msid-137052234,imgsize-65844.cms"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 3,
+          "theirHeadline": "Woman alleges rape by bus conductor on Delhi-Hardoi journey; accused arrested",
+          "ownHeadline": true,
+          "ours": "The woman was asleep on a berth between Delhi and Hardoi, and told the police when she got there."
         }
       ],
       "posts": [
@@ -3632,7 +3757,7 @@
         {
           "kind": "carousel",
           "id": "india-15",
-          "story": "‘Prosecution failed to prove case’: Court acquits six in 2020 Delhi riots murder",
+          "story": "Court clears six men of murder in the 2020 Delhi riots",
           "files": [
             "data/editions/2026-12-26/india/15/slide-1.jpg",
             "data/editions/2026-12-26/india/15/slide-2.jpg",
@@ -3640,7 +3765,7 @@
           ],
           "cover": "data/editions/2026-12-26/india/15/slide-1.jpg",
           "small": "data/editions/2026-12-26/india/15/small.jpg",
-          "drawn": "2026-12-26T06:34:59.990Z",
+          "drawn": "2026-12-26T06:39:05.746Z",
           "alts": "data/editions/2026-12-26/india/15/alt.json",
           "caption": "data/editions/2026-12-26/caption-india-15.txt",
           "commentOn": "",
@@ -3650,7 +3775,7 @@
         {
           "kind": "carousel",
           "id": "india-16",
-          "story": "Bangladesh ex-PM Hasina plans to return on Monday from India, her party says",
+          "story": "Hasina, sentenced to death in Bangladesh, plans to return on Monday",
           "files": [
             "data/editions/2026-12-26/india/16/slide-1.jpg",
             "data/editions/2026-12-26/india/16/slide-2.jpg",
@@ -3658,7 +3783,7 @@
           ],
           "cover": "data/editions/2026-12-26/india/16/slide-1.jpg",
           "small": "data/editions/2026-12-26/india/16/small.jpg",
-          "drawn": "2026-12-26T06:35:03.471Z",
+          "drawn": "2026-12-26T06:39:34.352Z",
           "alts": "data/editions/2026-12-26/india/16/alt.json",
           "caption": "data/editions/2026-12-26/caption-india-16.txt",
           "commentOn": "",
@@ -3667,28 +3792,8 @@
         },
         {
           "kind": "carousel",
-          "id": "india-17",
-          "story": "Chandigarh Municipal Polls: BJP Wins 6 Wards, Leads In 2; Congress Bags 2",
-          "files": [
-            "data/editions/2026-12-26/india/17/slide-1.jpg",
-            "data/editions/2026-12-26/india/17/slide-2.jpg",
-            "data/editions/2026-12-26/india/17/slide-3.jpg",
-            "data/editions/2026-12-26/india/17/slide-4.jpg",
-            "data/editions/2026-12-26/india/17/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/india/17/slide-1.jpg",
-          "small": "data/editions/2026-12-26/india/17/small.jpg",
-          "drawn": "2026-12-26T06:35:09.788Z",
-          "alts": "data/editions/2026-12-26/india/17/alt.json",
-          "caption": "data/editions/2026-12-26/caption-india-17.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-18",
-          "story": "Woman alleges rape by bus conductor on Delhi-Hardoi journey; accused arrested",
+          "story": "Bus conductor arrested after a woman says she was raped on a sleeper bus",
           "files": [
             "data/editions/2026-12-26/india/18/slide-1.jpg",
             "data/editions/2026-12-26/india/18/slide-2.jpg",
@@ -3698,7 +3803,7 @@
           ],
           "cover": "data/editions/2026-12-26/india/18/slide-1.jpg",
           "small": "data/editions/2026-12-26/india/18/small.jpg",
-          "drawn": "2026-12-26T06:35:15.516Z",
+          "drawn": "2026-12-26T06:37:58.135Z",
           "alts": "data/editions/2026-12-26/india/18/alt.json",
           "caption": "data/editions/2026-12-26/caption-india-18.txt",
           "commentOn": "",
@@ -4985,7 +5090,7 @@
         },
         {
           "headline": "US warns travellers after Maldives imposes ban on Christmas activities",
-          "display": "US warns travellers after Maldives imposes ban on Christmas activities",
+          "display": "Maldives bans Christmas events, tourists' too, but resorts say theirs went on",
           "original": "US warns travellers after Maldives imposes ban on Christmas activities",
           "truncated": false,
           "lostAttribution": false,
@@ -5056,8 +5161,7 @@
           "summary": "The controversy stems from a circular issued by the Maldives Ministry of Islamic Affairs and Endowments, titled Regarding the Prohibition of Celebrating Religious Festivals of Non-Islamic Religions, such as Christmas, in the Maldives.",
           "summaryFrom": "standfirst",
           "details": [
-            "The controversy stems from a circular issued by the Maldives Ministry of Islamic Affairs and Endowments, titled Regarding the Prohibition of Celebrating Religious Festivals of Non-Islamic Religions, such as Christmas, in the Maldives.",
-            "US Under Secretary of State for Public Diplomacy Sarah B Rogers on Friday (local time) said that Americans travelling abroad \"deserve to know what they're signing up for\" after the Maldives announced a ban on Christmas activities extending to foreign tourists."
+            "The controversy stems from a circular issued by the Maldives Ministry of Islamic Affairs and Endowments, titled Regarding the Prohibition of Celebrating Religious Festivals of Non-Islamic Religions, such as Christmas, in the Maldives."
           ],
           "readFrom": "Business Standard",
           "more": [
@@ -5095,21 +5199,21 @@
           "tier": "notable",
           "score": 9.1,
           "addedAt": "2026-12-26T06:34:46.225Z",
-          "photo": {
-            "path": "work/photos/world/photo-world-11.jpg",
-            "credit": "Photo: NDTV",
-            "license": "publisher",
-            "pageUrl": "https://www.ndtv.com/world-news/us-slams-maldives-over-christmas-ban-warns-american-tourists-12513560#publisher=newsstand",
-            "query": "(the feed)",
-            "url": "https://c.ndtvimg.com/2026-12/pd7cveml3_christmas_625x300_26_December_26.jpeg",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US warns travellers after Maldives imposes ban on Christmas activities”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Maldives bans Christmas events, tourists' too, but resorts say theirs went on”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.ndtv.com/world-news/us-slams-maldives-over-christmas-ban-warns-american-tourists-12513560#publisher=newsstand",
+            "https://c.ndtvimg.com/2026-12/pd7cveml3_christmas_625x300_26_December_26.jpeg"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 3,
+          "theirHeadline": "US warns travellers after Maldives imposes ban on Christmas activities",
+          "ownHeadline": true,
+          "ours": "Maldives resorts say celebrations there went on, though the order names them as well."
         },
         {
           "headline": "Israel’s PM Eisenkot says will reinstate regular briefings for opposition head",
@@ -5216,7 +5320,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Israel’s PM Eisenkot says will reinstate regular briefings for opposition head”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Israel’s PM Eisenkot says will reinstate regular briefings for opposition head”. The card carries the photograph published with the report.",
+          "withdrawn": "talk between party leaders"
         }
       ],
       "posts": [
@@ -5539,7 +5644,7 @@
         {
           "kind": "carousel",
           "id": "world-10",
-          "story": "US warns travellers after Maldives imposes ban on Christmas activities",
+          "story": "Maldives bans Christmas events, tourists' too, but resorts say theirs went on",
           "files": [
             "data/editions/2026-12-26/world/10/slide-1.jpg",
             "data/editions/2026-12-26/world/10/slide-2.jpg",
@@ -5549,27 +5654,9 @@
           ],
           "cover": "data/editions/2026-12-26/world/10/slide-1.jpg",
           "small": "data/editions/2026-12-26/world/10/small.jpg",
-          "drawn": "2026-12-26T06:35:21.357Z",
+          "drawn": "2026-12-26T06:38:17.109Z",
           "alts": "data/editions/2026-12-26/world/10/alt.json",
           "caption": "data/editions/2026-12-26/caption-world-10.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-11",
-          "story": "Israel’s PM Eisenkot says will reinstate regular briefings for opposition head",
-          "files": [
-            "data/editions/2026-12-26/world/11/slide-1.jpg",
-            "data/editions/2026-12-26/world/11/slide-2.jpg",
-            "data/editions/2026-12-26/world/11/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/world/11/slide-1.jpg",
-          "small": "data/editions/2026-12-26/world/11/small.jpg",
-          "drawn": "2026-12-26T06:35:25.074Z",
-          "alts": "data/editions/2026-12-26/world/11/alt.json",
-          "caption": "data/editions/2026-12-26/caption-world-11.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -6237,7 +6324,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Andhra records progress in irrigation, industry, technology and welfare in 2026”."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Andhra records progress in irrigation, industry, technology and welfare in 2026”.",
+          "withdrawn": "a government's list of its own successes"
         }
       ],
       "posts": [
@@ -6530,26 +6618,6 @@
             ]
           },
           "alone": "2026-12-26T06:22:46.242Z"
-        },
-        {
-          "kind": "carousel",
-          "id": "tech-5",
-          "story": "Andhra records progress in irrigation, industry, technology and welfare in 2026",
-          "files": [
-            "data/editions/2026-12-26/tech/5/slide-1.jpg",
-            "data/editions/2026-12-26/tech/5/slide-2.jpg",
-            "data/editions/2026-12-26/tech/5/slide-3.jpg",
-            "data/editions/2026-12-26/tech/5/slide-4.jpg",
-            "data/editions/2026-12-26/tech/5/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/tech/5/slide-1.jpg",
-          "small": "data/editions/2026-12-26/tech/5/small.jpg",
-          "drawn": "2026-12-26T06:35:31.232Z",
-          "alts": "data/editions/2026-12-26/tech/5/alt.json",
-          "caption": "data/editions/2026-12-26/caption-tech-5.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
         }
       ]
     },
@@ -7449,7 +7517,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Shreyanka smashes a record 31 runs in an over in List-A cricket”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Shreyanka smashes a record 31 runs in an over in List-A cricket”. The card carries the photograph published with the report.",
+          "withdrawn": "told already: our Reel of it went out this morning"
         }
       ],
       "posts": [
@@ -7750,26 +7819,6 @@
             ]
           },
           "alone": "2026-12-26T04:56:30.503Z"
-        },
-        {
-          "kind": "carousel",
-          "id": "sports-5",
-          "story": "Shreyanka smashes a record 31 runs in an over in List-A cricket",
-          "files": [
-            "data/editions/2026-12-26/sports/5/slide-1.jpg",
-            "data/editions/2026-12-26/sports/5/slide-2.jpg",
-            "data/editions/2026-12-26/sports/5/slide-3.jpg",
-            "data/editions/2026-12-26/sports/5/slide-4.jpg",
-            "data/editions/2026-12-26/sports/5/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/sports/5/slide-1.jpg",
-          "small": "data/editions/2026-12-26/sports/5/small.jpg",
-          "drawn": "2026-12-26T06:35:37.510Z",
-          "alts": "data/editions/2026-12-26/sports/5/alt.json",
-          "caption": "data/editions/2026-12-26/caption-sports-5.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
         }
       ]
     },
@@ -9465,31 +9514,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Ramayana Box Office Collection Day 51: Slowdown Continues Amid OTT And King’s Release”."
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Ramayana Box Office Collection Day 51: Slowdown Continues Amid OTT And King’s Release”.",
+          "withdrawn": "its headline is of one film and its lines are of another"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "entertainment-2",
-          "story": "Ramayana Box Office Collection Day 51: Slowdown Continues Amid OTT And King’s Release",
-          "files": [
-            "data/editions/2026-12-26/entertainment/2/slide-1.jpg",
-            "data/editions/2026-12-26/entertainment/2/slide-2.jpg",
-            "data/editions/2026-12-26/entertainment/2/slide-3.jpg",
-            "data/editions/2026-12-26/entertainment/2/slide-4.jpg",
-            "data/editions/2026-12-26/entertainment/2/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/entertainment/2/slide-1.jpg",
-          "small": "data/editions/2026-12-26/entertainment/2/small.jpg",
-          "drawn": "2026-12-26T06:35:43.149Z",
-          "alts": "data/editions/2026-12-26/entertainment/2/alt.json",
-          "caption": "data/editions/2026-12-26/caption-entertainment-2.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
@@ -9502,28 +9531,22 @@
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: the only picture any outlet offered is 510×287 — smaller than the card, so it will look soft.",
-    "INDIA: \"‘Prosecution failed to prove case’: Court ac…\" — The headline keeps this as somebody’s account; Scroll states it as fact: “2020 Delhi riots: Six acquitted in murder cases, court cites contradictions in witness accounts”.",
+    "INDIA: \"Court clears six men of murder in the 2020 D…\" — The headline keeps this as somebody’s account; Scroll states it as fact: “2020 Delhi riots: Six acquitted in murder cases, court cites contradictions in witness accounts”.",
     "INDIA: no photo — every candidate failed to download (not an image (binary/octet-stream))",
-    "INDIA: \"Bangladesh ex-PM Hasina plans to return on M…\" — The headline keeps this as somebody’s account; AP News states it as fact: “Bangladesh’s ousted leader Hasina to return home Monday as tensions rise in the country”.",
-    "INDIA: \"Chandigarh Municipal Polls: BJP Wins 6 Wards…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “BJP wins 6 wards, leads in 2; Congress bags 2 in Chandigarh Municipal polls”.",
+    "INDIA: \"Hasina, sentenced to death in Bangladesh, pl…\" — The headline keeps this as somebody’s account; AP News states it as fact: “Bangladesh’s ousted leader Hasina to return home Monday as tensions rise in the country”.",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: \"Kuwait says the drones sent at it on Thursda…\" — The headline keeps this as somebody’s account; Dawn states it as fact: “Thursday drone attacks on Kuwait were launched from Iraqi territory: Kuwaiti foreign ministry”.",
     "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INTERNATIONAL: \"Fire in a home for old people in Brazil kill…\" — Told only by Indian outlets (Times of India, NDTV) — no outlet from any other country is among the sources.",
     "INTERNATIONAL: no photo — every candidate failed to download (only 12 KB — furniture, not a photograph)",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
     "INTERNATIONAL: \"US warship is filmed off Cuba by passengers …\" — Reuters and The Straits Times carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
-    "INTERNATIONAL: \"US warns travellers after Maldives imposes b…\" — Told only by Indian outlets (Business Standard, NDTV) — no outlet from any other country is among the sources.",
-    "INTERNATIONAL: \"Israel’s PM Eisenkot says will reinstate reg…\" — The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Eisenkot to restore regular briefings for opposition head Netanyahu”.",
-    "TECHNOLOGY: \"Andhra records progress in irrigation, indus…\" has only ONE newsroom behind it.",
-    "TECHNOLOGY: also carried by ThePrint — not counted as corroboration.",
-    "TECHNOLOGY: \"Andhra records progress in irrigation, indus…\" — All 2 outlets carry the same sentence word for word. That is ONE report — probably an agency’s — printed 2 times, not 2 newsrooms confirming it.",
-    "TECHNOLOGY: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "SPORTS: \"Shreyanka smashes a record 31 runs in an ove…\" looks like a story you already posted today (“Shreyanka Patil hits five sixes in five balls, in an over worth 31 runs (reel)”). Posting it would be a second post about the same thing.",
-    "ENTERTAINMENT: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INTERNATIONAL: \"Maldives bans Christmas events, tourists' to…\" — Told only by Indian outlets (Business Standard, NDTV) — no outlet from any other country is among the sources.",
+    "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
-    "11 of 27 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "6 of 22 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-26T06:31:13.073Z",
-  "checkedAt": "2026-12-26T05:25:14.139Z",
+  "revisedAt": "2026-12-26T06:39:39.670Z",
+  "checkedAt": "2026-12-26T06:34:46.225Z",
   "toppedAt": "2026-12-26T06:34:46.225Z"
 }
