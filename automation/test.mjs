@@ -11256,7 +11256,9 @@ ok('and the word above the headline follows the desk',
       const { biggerVariants } = await import('./lib/articleimage.mjs');
       return biggerVariants('https://x.example/789d?impolicy=crop&cropH=2531&cropW=4500&xPos=0&yPos=235&width=862&height=485').includes('https://x.example/789d?impolicy=crop&cropH=2531&cropW=4500&xPos=0&yPos=235&width=1200&height=675')
         && biggerVariants('https://x.example/a.jpg?w=240&h=135&fit=crop').includes('https://x.example/a.jpg?w=1200&h=675&fit=crop')
-        && biggerVariants('https://x.example/a.jpg?w=240').includes('https://x.example/a.jpg?w=1200');
+        && biggerVariants('https://x.example/a.jpg?w=240').includes('https://x.example/a.jpg?w=1200')
+        && biggerVariants('https://bc.x.example/image/upload/c_thumb,q_auto,w_700,f_jpg/media/gmg/2XN.jpg?api_key=a').includes('https://bc.x.example/image/upload/c_thumb,q_auto,w_1600,f_jpg/media/gmg/2XN.jpg?api_key=a')
+        && biggerVariants('https://x.example/image/upload/w_700,h_350/a.jpg').includes('https://x.example/image/upload/w_1600,h_800/a.jpg');
     })());
     ok('a drawing made by a machine, or the card a page is shared with, is no photograph of the news', await (async () => {
       const { isStockish } = await import('./lib/newspics.mjs');

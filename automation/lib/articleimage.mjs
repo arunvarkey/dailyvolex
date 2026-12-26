@@ -440,6 +440,10 @@ export function biggerVariants(url) {
   const wide = /[?&](?:w|width|size)=(\d{2,4})\b/i.exec(u);
   if (wide) out.push(u.replace(/([?&](?:w|width|size)=)\d{2,4}\b/gi, '$11200')
     .replace(/([?&](?:h|height)=)(\d{2,4})\b/gi, (_, k, h) => k + Math.round(h * 1200 / wide[1])));
+  // A width written into the path of an image service: ".../upload/c_thumb,q_auto,w_700,f_jpg/media/…" — 700 across where the same address
+  // gives 1600 (a nurse's hands in Congo's Reel, 2026-12-26). The height, where it is said, goes up with it.
+  const said = /\/(?:image\/)?upload\/[^/]*?\bw_(\d{2,4})\b/i.exec(u);
+  if (said && +said[1] < 1200) out.push(u.replace(/\/upload\/[^/]+/i, m => m.replace(/\bw_\d+/, 'w_1600').replace(/\bh_(\d+)/, (_, h) => 'h_' + Math.round(h * 1600 / said[1]))));
   // WordPress and friends: name-150x150.jpg is a generated thumbnail and the
   // original sits beside it without the suffix.
   if (/-\d{2,4}x\d{2,4}\.(jpe?g|png|webp)$/i.test(u))

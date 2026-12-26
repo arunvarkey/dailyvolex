@@ -463,7 +463,7 @@
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Congo’s worst Ebola outbreak has now killed more than 7,000 people”. The card carries the photograph published with the report.",
           "theirHeadline": "Congo says Ebola outbreak death toll tops 7,000",
           "ownHeadline": true,
-          "revised": 13,
+          "revised": 14,
           "looked": [
             {
               "say": "Six in ten of those deaths are outside the treatment centres, and fighting in the east keeps health teams away.",
@@ -523,16 +523,16 @@
           "hook": "More than half of those who catch this Ebola die.",
           "send": "someone who works in health",
           "told": [
-            "It is the worst outbreak that the Democratic Republic of the Congo has ever had, and it was declared on May 15.",
-            "Almost 14,000 people have caught it since then, and 7,000 of them are dead.",
-            "But six in ten of the deaths are outside the treatment centres, because many are found too late and fighting keeps the health teams away.",
-            "There is no approved vaccine yet, though the first ones made for this kind of Ebola are now being tested in the city of Bunia.",
+            "It is the worst outbreak in the history of the Democratic Republic of the Congo, and it was declared on May 15.",
+            "Since then almost 14,000 people have caught it, and 7,000 of them are dead.",
+            "But six in ten of the deaths are outside treatment centres, because many patients are found too late, and fighting keeps the health teams away.",
+            "There is still no approved vaccine, though the first ones made for this kind of Ebola are being tested in the city of Bunia.",
             "And the head of the World Health Organization is asking for a ceasefire, so that the teams can get in."
           ],
-          "toldAt": "2026-12-26T10:35:22.755Z",
+          "toldAt": "2026-12-26T10:57:01.582Z",
           "whole": {
-            "news": "Almost 14,000 people have caught it since then, and 7,000 of them are dead.",
-            "matters": "But six in ten of the deaths are outside the treatment centres, because many are found too late and fighting keeps the health teams away."
+            "news": "Since then almost 14,000 people have caught it, and 7,000 of them are dead.",
+            "matters": "But six in ten of the deaths are outside treatment centres, because many patients are found too late, and fighting keeps the health teams away."
           },
           "scenes": [
             {
@@ -639,6 +639,41 @@
             {
               "url": "https://assets.maestronewsroom.com/media/shared/wires/reuters/20261225/e2f540e695a3-2026-12-25T122243Z_683079531_RC2DEPANUERV_RTRMADP_3_HEALTH-EBOLA-CONGO-CHRISTMAS.JPG",
               "page": "https://www.arabnews.com/world/congo-says-ebola-outbreak-death-toll-tops-7000-3017829"
+            }
+          ],
+          "photoPassed": [
+            "https://assets.maestronewsroom.com/media/shared/wires/reuters/20261225/e2f540e695a3-2026-12-25T122243Z_683079531_RC2DEPANUERV_RTRMADP_3_HEALTH-EBOLA-CONGO-CHRISTMAS.JPG",
+            "https://www.cp24.com/resizer/v2/UC63J752WPNLALFY4NQJ6O5674.jpg?auth=e3f72a6b857837e874d4d6dbd33c7cbead6804ad32c6620f3538eb0cb89a80ba&width=1200&height=799",
+            "https://www.cp24.com/resizer/v2/7OADH3QUOPCWIPN2ATTODTSPKM.jpg?smart=true&auth=d0f2951160c248ebfc18c333e66ae9ccf97675c073beb325f99127b73b5638d7&width=1200&height=630"
+          ],
+          "photoPassedLooks": [
+            "3b296c6c94c0c8e4",
+            "39296cec94c0e1cc",
+            "461e070f8792d68c",
+            "272f07470539930e",
+            "8c9c9c98d8703433",
+            "1f2f243c34b0f122"
+          ],
+          "pictureAt": [
+            {
+              "match": "2XNQUOKSW5B53FV3",
+              "say": 1,
+              "word": "outbreak"
+            },
+            {
+              "match": "FDQSTUBYCJDARUQ5",
+              "say": 3,
+              "word": "late"
+            },
+            {
+              "match": "PNRZGXMHP5ZQLZ4P",
+              "say": 3,
+              "word": "health"
+            },
+            {
+              "match": "PHOTO-9",
+              "say": 4,
+              "word": "vaccine"
             }
           ]
         }
@@ -902,6 +937,6 @@
     "Feeds that failed: newslaundry: answered, with no stories in it",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-26T10:55:25.096Z",
+  "revisedAt": "2026-12-26T10:57:01.585Z",
   "checkedAt": "2026-12-26T10:32:32.653Z"
 }
