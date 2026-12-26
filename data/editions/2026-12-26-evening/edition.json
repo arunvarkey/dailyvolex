@@ -6266,16 +6266,16 @@
           "coverLine": "Six kilos of hippo",
           "hook": "He weighs six kilos, and he is a hippo.",
           "told": [
-            "He is a pygmy hippo, born on December 21 at a zoo in Richmond, Virginia, and even when he is grown he will weigh 270 kilos at most.",
-            "His parents, Iris and Corwin, have had four calves, but he is the first boy, and his sister Poppy, who is two, is famous already.",
-            "Every birth counts, because fewer than 2,500 grown ones are thought to be left in the wild, in the swamps and rivers of West Africa.",
-            "This one is healthy, but he has no name yet, and the zoo will say when people can come and see him."
+            "Born on December 21 at a zoo in Richmond, Virginia, he is a pygmy hippo, so even grown he will weigh 270 kilos at most.",
+            "His parents have had four calves, but he is the first boy, and his sister Poppy, who is two, is famous already.",
+            "Every birth counts, because fewer than 2,500 grown ones are thought to be left in the wild, in West Africa.",
+            "He is healthy, but nobody can visit him yet, and he still has no name."
           ],
           "whole": {
-            "news": "He is a pygmy hippo, born on December 21 at a zoo in Richmond, Virginia, and even when he is grown he will weigh 270 kilos at most.",
-            "matters": "Every birth counts, because fewer than 2,500 grown ones are thought to be left in the wild, in the swamps and rivers of West Africa."
+            "news": "Born on December 21 at a zoo in Richmond, Virginia, he is a pygmy hippo, so even grown he will weigh 270 kilos at most.",
+            "matters": "Every birth counts, because fewer than 2,500 grown ones are thought to be left in the wild, in West Africa."
           },
-          "toldAt": "2026-12-26T15:50:59.043Z",
+          "toldAt": "2026-12-26T16:11:11.036Z",
           "looked": [
             {
               "say": "A male pygmy hippo was born on December 21, 2026, at a zoo, the Metro Richmond Zoo, in Richmond, Virginia, and weighed 13 pounds, about six kilos.",
@@ -6348,18 +6348,14 @@
               "say": 2,
               "word": "first",
               "kind": "list",
-              "title": "The family",
+              "title": "The calves",
               "items": [
                 {
-                  "label": "Iris and Corwin",
-                  "icon": "users"
+                  "label": "Three girls",
+                  "icon": "paw-print"
                 },
                 {
-                  "label": "Poppy, who is two",
-                  "icon": "camera"
-                },
-                {
-                  "label": "And now a brother",
+                  "label": "And now a boy",
                   "icon": "paw-print"
                 }
               ]
@@ -6374,11 +6370,12 @@
             },
             {
               "say": 4,
-              "word": "name",
+              "word": "no",
               "kind": "number",
               "big": "No name yet",
               "small": "and no visitors yet",
-              "icon": "search"
+              "icon": "search",
+              "stay": true
             }
           ],
           "byHand": true,
@@ -6401,6 +6398,21 @@
             {
               "url": "https://i.abcnewsfe.com/a/97281d7e-e534-4292-a73f-16ad878ad9d5/hippo-2-ht-jef-261224_1798134454266_hpEmbed_3x2.jpg",
               "page": "https://abcnews.com/US/pygmy-hippo-poppy-gets-new-baby-brother-christmas/story?id=139171200"
+            }
+          ],
+          "revised": 1,
+          "pictureHold": [
+            {
+              "match": "hippo-3-ht",
+              "at": 0.4
+            },
+            {
+              "match": "hippo-1-ht",
+              "at": 0.5
+            },
+            {
+              "match": "hippo-2-ht",
+              "at": 0.5
             }
           ]
         },
@@ -11532,6 +11544,6 @@
     "1 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T15:51:04.804Z",
-  "revisedAt": "2026-12-26T16:10:10.725Z",
+  "revisedAt": "2026-12-26T16:11:11.041Z",
   "checkedAt": "2026-12-26T15:51:04.804Z"
 }
