@@ -39,7 +39,8 @@ import { similarity, cluster, selectStories, selectSections, isRepeat, isTopical
          isSpeculation, isJunk, isPressRelease, isUnverified, isOpinion, isTooThin,
          rankClusters, rankEligible, rejectionReason, cluster as clusterBy,
          attributionOf, documentFrequency, subjectsOf, sharesSubject,
-         selectDesks, bestWording, aNewAttack, WORLD_HOURS } from './lib/select.mjs';
+         selectDesks, bestWording, aNewAttack, WORLD_HOURS, toldAlready } from './lib/select.mjs';
+import { countriesIn, elsewhereThan } from './lib/countries.mjs';
 import { sectionOf, sectionLabel, SECTIONS, sortIntoSections,
          DESKS, deskOf, deskOfCluster, kickerSection, sortIntoDesks } from './lib/sections.mjs';
 import { loadedWords, isClaim, losesAttribution, figuresByKind, conflictsOfInterest,
@@ -4085,6 +4086,23 @@ ok('so an India-desk story is never headed WORLD NEWS',
     ], { now: t, onOffer: [quiet], dfWide }).flatMap(d => d.clusters).length;
     ok('…so Kyiv under fire is offered, and the truce ending told again is not',
       got(hit) === 1 && got(['Christmas truce between Russia and Ukraine ends, both sides blame each other', 'Christmas truce between Russia and Ukraine ends as both trade blame']) === 0);
+
+    /* The other two, found on the 2,079 headlines a trial of the feeds read that morning: Ecuador's landslides were
+       "told already" by Peru's, and the strikes on Kyiv by the same quiet card, in the record of what was offered. */
+    const peru = 'Death toll in Peru rises to 73 after mudslide triggered by heavy rains, dozens missing', ecuador = 'Ecuador landslides triggered by heavy rains kill 17';
+    ok('two disasters in two countries are two stories, however alike their words',
+      isRepeat(ecuador, [{ title: peru }], 0.4) && !toldAlready(ecuador, [{ title: peru }])
+      && toldAlready('Peru mudslide death toll rises to 73 after heavy rains', [{ title: peru }])
+      && toldAlready('Mudslide triggered by heavy rains: death toll rises to 73, dozens missing', [{ title: peru }]));
+    ok('a country is known by its people and its capital, and a headline that names none is judged by its words',
+      !elsewhereThan('Russian cruise missile shot down in Finland', 'Finnish air force shoots down cruise missile')
+      && !elsewhereThan('Kyiv hit with missiles', 'Strikes on Ukraine') && !elsewhereThan('Floods kill 115 in Kinshasa', 'Floods in DR Congo kill 115')
+      && elsewhereThan('Quake hits Indonesia', 'Quake hits Philippines') && !elsewhereThan('Quake hits coast', 'Quake hits Philippines')
+      && [...countriesIn('South Korean and North Korean ships collide, says US')].sort().join() === 'North Korea,South Korea,United States');
+    const four = (list, topic = 'world') => list.map((title, i) => ({ title, source: ['BBC News', 'Reuters', 'AP News', 'The Guardian'][i], topic, published: t - 600000 * (i + 1), weight: 1 }));
+    ok('…and the card in the record of what was offered does not stand for the strikes either',
+      selectDesks(four(hit), { now: t, history: quiet.map(title => ({ title })) }).flatMap(d => d.clusters).length === 1
+      && selectDesks(four(hit), { now: t, history: [{ title: hit[1] }] }).flatMap(d => d.clusters).length === 0);
 
     const old = h => [
       { title: 'Landslides kill 17 in Ecuador after days of heavy rain', source: 'BBC News', topic: 'world', published: t - h * 3600000, weight: 1 },

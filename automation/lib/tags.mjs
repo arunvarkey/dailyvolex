@@ -63,7 +63,7 @@ const PEOPLES = new Set(['Indian', 'Indians', 'Chinese', 'Israeli', 'Israelis', 
   'Tamils', 'Sinhalese', 'Hazara', 'Hazaras', 'Copt', 'Copts', 'Coptic', 'Bedouin', 'Romani']);
 /* The country of a people. Nobody searches #Finnish; they search #Finland (2026-12-23, the Finnish drone's Reel). India's is left
    out, as every Indian post would carry it, and America's ("South American", "an American born in Afghanistan"), and so is any people with no one country, or whose side is part of the story. */
-const COUNTRY_OF = { Finnish: 'Finland', Swedish: 'Sweden', Norwegian: 'Norway', Danish: 'Denmark', Icelandic: 'Iceland', Estonian: 'Estonia', Latvian: 'Latvia', Lithuanian: 'Lithuania',
+export const COUNTRY_OF = { Finnish: 'Finland', Swedish: 'Sweden', Norwegian: 'Norway', Danish: 'Denmark', Icelandic: 'Iceland', Estonian: 'Estonia', Latvian: 'Latvia', Lithuanian: 'Lithuania',
   Polish: 'Poland', Czech: 'Czechia', Slovak: 'Slovakia', Hungarian: 'Hungary', Austrian: 'Austria', German: 'Germany', Dutch: 'Netherlands', Belgian: 'Belgium', French: 'France', Swiss: 'Switzerland',
   Italian: 'Italy', Spanish: 'Spain', Portuguese: 'Portugal', Greek: 'Greece', Turkish: 'Turkey', Irish: 'Ireland', Scottish: 'Scotland', Welsh: 'Wales', British: 'UK', Serbian: 'Serbia', Croatian: 'Croatia',
   Romanian: 'Romania', Bulgarian: 'Bulgaria', Ukrainian: 'Ukraine', Russian: 'Russia', Georgian: 'Georgia', Armenian: 'Armenia', Chinese: 'China', Japanese: 'Japan', 'South Korean': 'South Korea',

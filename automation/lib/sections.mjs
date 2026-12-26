@@ -77,6 +77,13 @@ const ABROAD = [
   'south africa\\w*', 'indonesia\\w*', 'vietnam\\w*', 'thailand', 'thai', 'philippines',
   'filipino', 'malaysia\\w*', 'singapore\\w*', 'taiwan\\w*', 'hong kong', 'cambodia\\w*',
   'mongolia\\w*', 'kazakh\\w+', 'uzbek\\w+',
+  // …and these, found missing on 2026-12-26, when Ecuador's landslides were nobody's news
+  'ecuador\\w*', 'bolivia\\w*', 'paragua\\w+', 'uruguay\\w*', 'haiti\\w*', 'jamaica\\w*', 'guatemala\\w*', 'hondura\\w+',
+  'nicaragua\\w*', 'el salvador', 'panama', 'costa rica', 'dominican republic', 'trinidad', 'estonia\\w*', 'latvia\\w*',
+  'lithuania\\w*', 'croatia\\w*', 'bulgaria\\w*', 'slovak\\w+', 'slovenia\\w*', 'bosnia\\w*', 'albania\\w*', 'kosovo', 'moldova\\w*',
+  'belarus\\w*', 'armenia\\w*', 'azerbaijan\\w*', 'iceland\\w*', 'greenland\\w*', 'cyprus', 'laos', 'papua new guinea', 'fiji\\w*',
+  'mozambi\\w+', 'malawi\\w*', 'zambia\\w*', 'zimbabwe\\w*', 'angola\\w*', 'cameroon\\w*', 'senegal\\w*', 'burkina faso',
+  'rwanda\\w*', 'burundi\\w*', 'madagascar', 'chadian\\w*', 'kinshasa', 'havana', 'caracas',
   'america', 'american', 'americans', 'united states', 'u\\.s\\.',
   // blocs and bodies
   'europe', 'european', 'european union', 'eu', 'nato', 'united nations',

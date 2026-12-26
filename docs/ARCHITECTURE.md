@@ -3934,18 +3934,21 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      picture, `drawn:message-square+…`, is no address to fetch. The poster is drawn again for it. A cover drawn by itself had also lost the
      FILE of an older picture; it is carried now.
 
-196. **The world's news was being thrown away** (2026-12-26). The owner: "Where are all the international news". The midday list had
-   read 1,968 headlines and kept two stories from abroad; Kyiv was hit by missiles moments after the Christmas truce ended, and the
-   channel never said so. Four reasons, each measured on that day's lists. (a) The breaking story on offer said the truce had ended
-   "with no reports of major strikes", and every report of the strikes was taken for that story told again: now a story on offer
-   does not stand for an attack or a death it does not tell (`aNewAttack`, lib/select.mjs). (b) The midday list looks back ten hours,
-   the evening's twelve and a top-up six, so a flood reported by one newsroom through our night was too old when the second had it:
-   what happened abroad now has a day to be found in at every list (`WORLD_HOURS`); what was offered is not offered twice whatever
-   the window. (c) The rule that a headline must say something happened made "baned", "traped", "nabed" and "canceled" of the verbs
-   whose last letter doubles, and had no word for a river that overflows, a battle, survivors or "deadly"
-   (lib/verbs.mjs). (d) The world desk read fourteen newsrooms and never the page Google News keeps for the world, though the India
-   desk reads the one it keeps for India: that page (from India and from Britain) and Reuters' world section are being tried
-   (automation/feeds-trial.json).
+196. **The world's news was being thrown away** (2026-12-26). The owner: "Where are all the international news". Kyiv was hit by
+   missiles moments after the Christmas truce ended and the channel never said so; seventeen people died in Ecuador and it was never
+   offered. The trial of new sources now prints every headline it reads (`--print-pool`), and the rules were tried on that morning's
+   2,079. With the same headlines the world's desk goes from one new story to five. What was wrong: (a) The breaking story on offer
+   said the truce had ended "with no reports of major strikes", and every report of the strikes was taken for that story told again,
+   there and in the record of what was offered: now a story does not stand for an attack or a death it does not tell
+   (`aNewAttack`, lib/select.mjs). (b) "Ecuador landslides triggered by heavy rains kill 17" was told already by "Death toll in Peru
+   rises to 73 after mudslide triggered by heavy rains": two headlines that each say where, and name no country in common, are two
+   stories (`elsewhereThan`, lib/countries.mjs). (c) The midday list looks back ten hours, the evening's twelve and a top-up six, so
+   what one newsroom reported through our night was too old when the second had it: what happened abroad has a day to be found in at
+   every list (`WORLD_HOURS`); what was offered is not offered twice whatever the window. (d) The rule that a headline must say
+   something happened made "baned", "traped", "nabed" and "canceled" of the verbs whose last letter doubles, and had no word for a
+   river that overflows, a battle, survivors or "deadly" (lib/verbs.mjs). (e) Ecuador and thirty other countries were not in the
+   list of what is abroad (lib/sections.mjs). Google News's own page for the world, from India and from Britain, and Reuters' world
+   section are read from now on. After each list the day's biggest stories abroad are searched for by hand (docs/HOURLY.md).
 
 ## What still grows
 

@@ -1,29 +1,4 @@
 {
-  "comment": "Candidate feeds, NOT read by any build. trial-sources.yml builds an edition with and without these and prints the difference per desk, so a source is measured before it is moved into feeds.json. The nine tried on 2026-12-11 were switched on that evening (docs/ARCHITECTURE.md item 25). Not readable from GitHub then: The Telegraph and The Tribune (403); BOOM's feed was a day old.",
-  "feeds": [
-    {
-      "id": "gnews-world-topic",
-      "name": "Google News",
-      "topic": "world",
-      "weight": 1.3,
-      "aggregator": true,
-      "url": "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-IN&gl=IN&ceid=IN:en"
-    },
-    {
-      "id": "gnews-world-gb",
-      "name": "Google News",
-      "topic": "world",
-      "weight": 1.2,
-      "aggregator": true,
-      "url": "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-GB&gl=GB&ceid=GB:en"
-    },
-    {
-      "id": "reuters-world-day",
-      "name": "Reuters",
-      "topic": "world",
-      "weight": 1.7,
-      "url": "https://news.google.com/rss/search?q=site:reuters.com/world+when:24h&hl=en-US&gl=US&ceid=US:en",
-      "aggregator": true
-    }
-  ]
+  "comment": "Candidate feeds, NOT read by any build. trial-sources.yml builds an edition with and without these and prints the difference per desk, so a source is measured before it is moved into feeds.json. The nine tried on 2026-12-11 were switched on that evening (docs/ARCHITECTURE.md item 25). Not readable from GitHub then: The Telegraph and The Tribune (403); BOOM's feed was a day old. 2026-12-26: Google News's World page (India, Britain) and Reuters' world section were switched on that morning (item 196).",
+  "feeds": []
 }

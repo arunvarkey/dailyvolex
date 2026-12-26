@@ -486,6 +486,7 @@ export function similarity(a, b) {
                                                  // long one still counts.
 
 import { looksLikeNews, NEWS_VERBS } from './verbs.mjs';
+import { elsewhereThan } from './countries.mjs';
 import { hasWireSlug, namesAnOutlet, citesANewsroom } from './voice.mjs';
 
 /* What a headline is ABOUT, as far as word counting can tell.
@@ -1360,10 +1361,14 @@ export function isRepeat(title, history, threshold = 0.6) {
  * Less alike is enough — four words in ten — when three of the words they
  * share are the story's own: names, things, figures, and not the verbs and
  * small words every headline has.
+ *
+ * And never when each says where it was and the two are different countries: Ecuador's landslides were
+ * "told already" by Peru's (lib/countries.mjs, 2026-12-26).
  */
 export function toldAlready(title, history) {
   return (history || []).some(h => {
     const sim = similarity(title, h.title);
+    if (sim < 0.4 || elsewhereThan(title, h.title)) return false;
     return sim >= 0.6 || (!h.talk && sim >= 0.4 && sharedWords(title, h.title).length >= 3);
   });
 }
@@ -1960,6 +1965,13 @@ export function selectDesks(items, { history = [], quota = { india: 7, world: 5 
      is enough when it is one whose owner is on record, for at most half the
      desk, and the owner is told it is one (lib/doubts.mjs says so on every
      such story). The corroborated ones still rank first. */
+  /* Told already under any of its newsrooms' headlines — by a story that had what this one has. The card that
+     said the Christmas truce had ended "with no reports of major strikes" is in the record of what was offered
+     as well as in the breaking stories, and there too it stood for the strikes (aNewAttack). */
+  const told = c => {
+    const titles = (c.items?.length ? c.items : [c.lead]).map(i => i.title).filter(Boolean);
+    return titles.some(t => history.some(h => toldAlready(t, [h]) && !aNewAttack(titles, [h.title])));
+  };
   const eligible = (c, chosenHere, elsewhere, desk = null) => {
     const solo = SOLO_DESKS.has(desk) && c.sources === 1 && c.knownSources >= 1
       && standsOnOneNewsroom(c.lead.title, c.sourceNames || (c.items || []).map(i => i.source))
@@ -1991,7 +2003,7 @@ export function selectDesks(items, { history = [], quota = { india: 7, world: 5 
          is another newsroom's than the morning's: on 2026-12-06 three
          stories were on offer twice, the second time with the very report
          that had led the first sitting inside it. */
-      && !(c.items?.length ? c.items : [c.lead]).some(i => toldAlready(i.title, history))
+      && !told(c)
       /* …nor already in this edition, under any of its newsrooms' headlines
          — asked the way the history is. "Britain’s social media ban for
          under-16s set for May 2027" and "UK To Ban Social Media Use For
