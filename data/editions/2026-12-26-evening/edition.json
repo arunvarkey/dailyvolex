@@ -1207,11 +1207,19 @@
           "scenes": [
             {
               "say": 1,
-              "word": "highway",
+              "word": "Dras",
               "kind": "number",
-              "big": "3 am",
-              "small": "when the snow came down",
-              "icon": "clock"
+              "big": "Near Dras",
+              "small": "on the road from Srinagar to Leh",
+              "icon": "map-pin"
+            },
+            {
+              "say": 1,
+              "word": "buried",
+              "kind": "number",
+              "big": "Trucks buried",
+              "small": "standing beside the road",
+              "icon": "truck"
             },
             {
               "say": 2,
@@ -1224,37 +1232,33 @@
                   "icon": "mountain"
                 },
                 {
-                  "label": "19 pulled out",
+                  "label": "63 brought out",
                   "icon": "users"
-                },
-                {
-                  "label": "At least 6 missing",
-                  "icon": "search"
                 }
               ]
             },
             {
               "say": 3,
-              "word": "helicopters",
-              "kind": "list",
-              "title": "What holds the rescue back",
-              "items": [
-                {
-                  "label": "Helicopters cannot fly",
-                  "icon": "plane"
-                },
-                {
-                  "label": "The road is deep in snow",
-                  "icon": "snowflake"
-                }
-              ]
+              "word": "missing",
+              "kind": "number",
+              "big": "How many more?",
+              "small": "nobody can say yet",
+              "icon": "search"
+            },
+            {
+              "say": 3,
+              "word": "stop",
+              "kind": "number",
+              "big": "Search stopped",
+              "small": "another avalanche came so close",
+              "icon": "triangle-alert"
             },
             {
               "say": 4,
-              "word": "another",
+              "word": "Gurez",
               "kind": "number",
               "big": "3 dead in Gurez",
-              "small": "another avalanche, the same night",
+              "small": "another avalanche, the same day",
               "icon": "mountain"
             },
             {
@@ -1263,7 +1267,8 @@
               "kind": "number",
               "big": "Stay off it",
               "small": "until the road is safe",
-              "icon": "triangle-alert"
+              "icon": "triangle-alert",
+              "stay": true
             }
           ],
           "pagesAt": "2026-12-26T08:39:37.285Z",
