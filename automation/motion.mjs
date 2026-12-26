@@ -76,7 +76,7 @@ import { toldAlready } from './lib/select.mjs';
 import { wholeOf, whyChoppy } from './lib/ours.mjs';
 import { reportFor } from './reports.mjs';
 import { smallCover } from './lib/small.mjs';
-import { coverTitle, coverOf, coverKey, coversDue, drawCover, fetchCoverPicture, coverFirst, keepCover, workOf } from './lib/covers.mjs';
+import { coverTitle, coverOf, holdFor, coverKey, coversDue, drawCover, fetchCoverPicture, coverFirst, keepCover, workOf } from './lib/covers.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -868,7 +868,7 @@ export const coverPick = (pics, open = null, who = null) => pics.find(p => p.own
 async function coverFor(chrome, port, { story, five = false, desk, pics }) {
   const title = coverTitle(story, five), pic = coverPick(pics, story?.openWith, whoLeads(story?.display || story?.headline));
   try {
-    const bytes = await drawCover(chrome, port, coverOf({ five, title, desk, photo: pic ? `/${pic.path.slice(ROOT.length + 1)}` : null, file: !!pic && (!!pic.file || oldPicture(story, pic.url)) }));
+    const bytes = await drawCover(chrome, port, coverOf({ five, title, desk, photo: pic ? `/${pic.path.slice(ROOT.length + 1)}` : null, file: !!pic && (!!pic.file || oldPicture(story, pic.url)), hold: pic && !pic.plate ? holdFor(story, pic.url) || facesIn([pic.path])[0] : null }));
     return { bytes, key: coverKey(title) };
   } catch (e) { say(`  its cover was not drawn — ${e.message}`); return { bytes: null, key: null }; }
 }
@@ -1341,7 +1341,7 @@ async function makeCovers(now) {
         const key = `${d.edition}-${d.id}`;
         const photo = await fetchCoverPicture(ROOT, d.picture, workOf(ROOT, `${key}-photo.jpg`));
         if (!photo && d.picture && !d.five) { say(`  ${key}: left as it is — its picture could not be had`); continue; }
-        const cover = await keepCover(workOf(ROOT, `${key}.jpg`), await drawCover(chrome, port, coverOf({ ...d, photo })));
+        const cover = await keepCover(workOf(ROOT, `${key}.jpg`), await drawCover(chrome, port, coverOf({ ...d, photo, hold: d.hold || (photo ? facesIn([join(ROOT, photo)])[0] : null) })));
         const film = workOf(ROOT, `${key}.mp4`);
         await coverFirst(join(ROOT, d.film), cover, film);
         made.push({ ...d, made: { cover, film }, key: coverKey(d.title) });

@@ -3911,6 +3911,7 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      who is brought in on their own words stays, in a nearer shot, until the sentence is over (`shotPlan`); a drawing stands on the
      photograph just seen (`groundFor`: "1932" was printed over Charles as the voice told of his great-grandfather); the line of a
      list that is being said stands out; and things to do in turn are numbered (`"steps": true` in a list).
+     A cover is cut round the face as well (`lib/covers.mjs`, `hold`), and is of the picture the Reel opens on.
 
 192. **A story told again has no film to tap until the new one is there** (`lib/board.mjs`, 2026-12-26). The mine in Meghalaya: the Reel
      waiting for the owner said five dead, the toll had gone to at least eight overnight, and the words were put right while the old film

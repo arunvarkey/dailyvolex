@@ -27,8 +27,10 @@ export const coverTitle = (story, five = false) =>
   String((five && story?.fivew?.hook) || story?.coverLine || story?.display || story?.headline || '').trim();
 
 /* What the page is handed. `photo` is a path on the server, or null. */
-export const coverOf = ({ five = false, title, desk = '', photo = null, file = false }) =>
-  ({ kind: five ? 'five' : 'news', title, desk, photo, ...(photo && file ? { file: true } : {}) });
+export const coverOf = ({ five = false, title, desk = '', photo = null, file = false, hold = null }) =>
+  ({ kind: five ? 'five' : 'news', title, desk, photo, ...(photo && file ? { file: true } : {}), ...(photo && hold ? { hold: { at: hold.at ?? null, top: hold.top ?? null } } : {}) });
+/* Where it was said by hand that a picture is to be held (scenes.mjs --hold), for the cover as for the film. */
+export const holdFor = (story, url) => (h => (h ? { at: h.at, top: h.top ?? null } : null))((story?.pictureHold || []).find(x => x.match && String(url || '').includes(x.match)));
 
 /* What a cover was drawn from: a Reel whose key differs has an old one. */
 export const coverKey = title => `${COVER_FORM}|${title}`;
@@ -37,7 +39,8 @@ export const coverKey = title => `${COVER_FORM}|${title}`;
    news's own — not a file picture, not a still from somebody's video. */
 export function coverPicture(reel, story) {
   const pics = reel?.motion?.pictures || reel?.explain?.pictures || [];
-  const own = pics.find(p => p?.url && !p.file && !p.clip);
+  // The one it was said to open on (scenes.mjs --open), and then the first.
+  const own = (story?.openWith && pics.find(p => p?.url && !p.clip && p.url.includes(story.openWith))) || pics.find(p => p?.url && !p.file && !p.clip);
   if (own) return { url: own.url, pageUrl: own.pageUrl || null };
   const passed = new Set(story?.photoPassed || []);
   return reel?.clip && story?.photo?.url && !passed.has(story.photo.url)
@@ -58,7 +61,7 @@ export function coversDue(edition, { held = [], posted = [], skip = new Set() } 
     const title = coverTitle(story, !!p.explain);
     if (!title || p.coverKey === coverKey(title)) continue;
     out.push({ edition: edition.id, id: p.id, film: p.files[0], cover: p.cover, five: !!p.explain, title,
-      desk: edition.kind === 'breaking' ? 'Breaking news' : story.category || sec.label || '', picture: coverPicture(p, story) });
+      desk: edition.kind === 'breaking' ? 'Breaking news' : story.category || sec.label || '', picture: coverPicture(p, story), hold: holdFor(story, coverPicture(p, story)?.url) });
   }
   return out;
 }

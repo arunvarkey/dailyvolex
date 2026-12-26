@@ -44,10 +44,12 @@ function fit(text, { from, to, max, tall, lh, most }) {
   const font = `800 ${to}px ${SERIF}`;
   return { size: to, font, lines: wrap(text, font, max) };
 }
-// Filling its box, its middle kept — a little above the middle, where faces are.
-function fill(img, x, y, w, h) {
-  const k = Math.max(w / img.width, h / img.height), sw = w / k, sh = h / k;
-  ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) * 0.4, sw, sh, x, y, w, h);
+/* Filling its box. On the face in it, where one was found or it was said by hand (`hold`: { at, top }); else its middle, a little
+   above the middle, where faces are. Shah Rukh Khan stood at the right of his, and half of it was the drum in his hand (2026-12-26). */
+function fill(img, x, y, w, h, hold = null) {
+  const k = Math.max(w / img.width, h / img.height), sw = w / k, sh = h / k, in01 = v => Math.max(0, Math.min(1, v));
+  const sx = hold && hold.at != null ? Math.max(0, Math.min(img.width - sw, hold.at * img.width - sw / 2)) : (img.width - sw) / 2;
+  ctx.drawImage(img, sx, (img.height - sh) * (hold && hold.top != null ? in01(hold.top) : 0.4), sw, sh, x, y, w, h);
 }
 function desk() {
   ctx.fillStyle = DESK; ctx.fillRect(0, 0, W, H);
@@ -85,7 +87,7 @@ function news(s, img) {
   const TOP = 236, EDGE = 1120;
   ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
   name();
-  fill(img, 0, TOP, W, EDGE - TOP);
+  fill(img, 0, TOP, W, EDGE - TOP, s.hold);
   // A picture older than the news says so on the cover too, where the grid shows it.
   if (s.file) {
     ctx.save(); ctx.textBaseline = 'alphabetic'; ctx.font = `700 30px ${MONO}`; const fw = ctx.measureText('FILE').width + 36;
@@ -114,7 +116,7 @@ function five(s, img) {
     ctx.save(); ctx.translate(W / 2, y + h / 2); ctx.rotate(rad(1.1)); ctx.translate(-w / 2, -h / 2);
     ctx.shadowColor = 'rgba(60,40,15,0.35)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10;
     ctx.fillStyle = '#FFF'; ctx.fillRect(0, 0, w, h); ctx.shadowColor = 'transparent';
-    fill(img, 14, 14, w - 28, h - 28);
+    fill(img, 14, 14, w - 28, h - 28, s.hold);
     ctx.restore();
     return y + h;
   }
