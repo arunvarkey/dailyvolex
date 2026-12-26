@@ -6119,7 +6119,7 @@
           "stat": null,
           "backdrop": "editorial",
           "moving": {
-            "at": "2026-12-26T15:34:35.328Z",
+            "at": "2026-12-26T15:53:19.479Z",
             "made": "world-9-moving"
           },
           "hadPictures": [
@@ -8529,11 +8529,11 @@
           "caption": "data/editions/2026-12-26-evening/caption-world-9-moving.txt",
           "alts": "",
           "coverKey": "1|The nose that found her",
-          "drawn": "2026-12-26T15:34:35.328Z",
-          "seconds": 42,
+          "drawn": "2026-12-26T15:53:19.479Z",
+          "seconds": 41,
           "checked": null,
           "motion": {
-            "made": "2026-12-26T15:34:35.328Z",
+            "made": "2026-12-26T15:53:19.479Z",
             "script": "Ogi had been looking for less than an hour, after more than a day of searching.",
             "headline": "Ogi the police dog finds a missing girl in under an hour in South Africa",
             "figures": [],
@@ -8541,7 +8541,7 @@
             "pace": 1,
             "cut": 3,
             "form": 19,
-            "asked": "[null,null,null]",
+            "asked": "[\"42IQS5IF7REJ\",[{\"match\":\"42IQS5IF7REJ\",\"say\":2,\"word\":\"Christmas\",\"again\":true},{\"match\":\"966107163_409\",\"say\":3,\"word\":\"sergeant\",\"again\":true},{\"match\":\"4P7RTTUNVV\",\"say\":4,\"word\":\"hospital\"}],null,[{\"match\":\"42IQS5IF7REJ\",\"at\":0.47,\"top\":0.3},{\"match\":\"966107163_409\",\"at\":0.55},{\"match\":\"4P7RTTUNVV\",\"at\":0.45}],{\"where\":\"Elliotdale · December 24\"},{\"cut\":[{\"match\":\"42IQS5IF7REJ\",\"box\":[0,0.44,1,0.56]}]},{\"only\":[\"42IQS5IF7REJ\",\"4P7RTTUNVV\",\"966107163_409\"]}]",
             "send": "someone who loves dogs",
             "better": [
               "The camera finds the face, turned aside or not, and never cuts it off",
@@ -8551,83 +8551,91 @@
               "Things to do one after another are numbered: one, two, three"
             ],
             "measured": {
-              "shot": 3.45,
-              "wpm": 181,
+              "shot": 3.13,
+              "wpm": 184,
               "sharp": 1200,
               "asks": 2,
-              "mine": 0.32,
+              "mine": 0.42,
               "twoshot": 1,
-              "dated": 0,
+              "dated": 1,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 7.01,
+              "stir": 6.89,
               "quiet": false
             },
             "hook": "She was three, and lost in the rain for two nights.",
-            "heard": 0.9938271604938271,
-            "look": "paper",
+            "heard": 0.9895833333333334,
+            "look": "top",
             "mood": "justice",
             "music": "news bed, standard",
             "shown": [
               [
                 0,
-                0
+                1
               ],
               [
-                4.3,
+                4.2,
+                3
+              ],
+              [
+                7.3,
+                3
+              ],
+              [
+                10.2,
                 4
               ],
               [
-                7.4,
+                12.1,
+                4
+              ],
+              [
+                13.9,
                 1
               ],
               [
-                10.4,
-                2
-              ],
-              [
-                13.6,
-                3
-              ],
-              [
-                15.4,
-                0
-              ],
-              [
-                17.8,
+                16,
                 1
               ],
               [
-                21.1,
+                18.6,
+                1
+              ],
+              [
+                21.5,
                 2
               ],
               [
-                24.2,
+                24.6,
                 5
               ],
               [
-                27.1,
-                3
+                26.5,
+                5
               ],
               [
-                29.4,
+                28.2,
+                1
+              ],
+              [
+                30.1,
+                1
+              ],
+              [
+                32.1,
+                0
+              ],
+              [
+                33.9,
+                0
+              ],
+              [
+                35.9,
                 6
-              ],
-              [
-                32.6,
-                0
-              ],
-              [
-                34.7,
-                0
-              ],
-              [
-                36.5,
-                7
               ]
             ],
-            "narration": "She was three, and lost in the rain for two nights. It was near Elliotdale, in South Africa, where a little girl lost her way home on Tuesday, and for more than a day nobody could find her. Then on Christmas Eve a police dog called Ogi came, a Belgian shepherd of five, with the sergeant who holds the lead. In less than an hour the two of them were in the bushes, and there she was, weak and confused, but alive. She had been out in heavy rain with nothing to eat or drink, and was taken to a hospital. What the searchers could not do in a day, one dog's nose did in under an hour.",
+            "narration": "She was three, and lost in the rain for two nights. It was near Elliotdale, in South Africa, on Tuesday, and she had lost her way home. People searched for more than a day and could not find her, until on Christmas Eve a police dog called Ogi came, a Belgian shepherd of five. In less than an hour Ogi and the sergeant who holds the lead were in the bushes, and there she was, weak and confused, but alive. She had been out in heavy rain with nothing to eat or drink, so she was taken to a hospital. What the searchers could not do in a day, one dog's nose did in under an hour.",
             "scenes": [
               {
                 "say": 1,
@@ -8643,7 +8651,16 @@
                       28.68
                     ]
                   }
-                ]
+                ],
+                "stay": true
+              },
+              {
+                "say": 2,
+                "word": "searched",
+                "kind": "number",
+                "big": "More than a day",
+                "small": "and nobody had found her",
+                "icon": "search"
               },
               {
                 "say": 3,
@@ -8659,15 +8676,8 @@
                     "label": "But alive",
                     "icon": "heart-pulse"
                   }
-                ]
-              },
-              {
-                "say": 4,
-                "word": "rain",
-                "kind": "number",
-                "big": "Two nights",
-                "small": "in heavy rain, with no food",
-                "icon": "cloud-rain"
+                ],
+                "stay": true
               },
               {
                 "say": 5,
@@ -8689,20 +8699,14 @@
               {
                 "url": "https://www.timeslive.co.za/resizer/v2/42IQS5IF7REJXBRZL54VKCVRSU.jfif?auth=b79a45d26355cdd39eb955f520b2a4f39c722725935c23bb23a57e49ef53e771&width=1200&height=1600&smart=true",
                 "pageUrl": "https://www.timeslive.co.za/news/2026-12-26-k9-tracker-dog-finds-missing-three-year-old-girl-alive-after-two-day-search/",
-                "look": "a9e0d26060e21234",
-                "middle": "e453f26160e0ca12"
+                "look": "6162e0e2ca12143c",
+                "middle": "e0d1e441cd33127e"
               },
               {
                 "url": "https://www.capetownetc.com/wp-content/uploads/2026/12/966107163_4092546624387364_2907719500763169676_n-1.jpeg",
                 "pageUrl": "https://www.capetownetc.com/news/christmas-relief-as-k9-dog-ogi-finds-missing-toddler-alive-in-eastern-cape-bush/",
                 "look": "d9cd654861e5cdd1",
                 "middle": "3a8ec689a0464610"
-              },
-              {
-                "url": "https://cdn.briefly.co.za/images/1200x675/d6683006bcccbe3b.jpeg?v=1",
-                "pageUrl": "https://briefly.co.za/people/262727-k9-ogi-finds-missing-year-girl-alive-eastern-cape-nights-rain/",
-                "look": "94969898b8949495",
-                "middle": "3b333d7c74773333"
               }
             ],
             "ear": {
@@ -11252,6 +11256,6 @@
     "1 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T15:51:04.804Z",
-  "revisedAt": "2026-12-26T15:38:48.132Z",
+  "revisedAt": "2026-12-26T15:53:19.479Z",
   "checkedAt": "2026-12-26T15:51:04.804Z"
 }
