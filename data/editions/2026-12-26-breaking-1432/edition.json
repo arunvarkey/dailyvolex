@@ -1,0 +1,468 @@
+{
+  "id": "2026-12-26-breaking-1432",
+  "kind": "breaking",
+  "builtAt": "2026-12-26T14:32:05.299Z",
+  "pool": 2022,
+  "feedErrors": [
+    "ap-world: HTTP 429",
+    "barandbench: answered, with no stories in it",
+    "gnews-sports: HTTP 429"
+  ],
+  "refusals": {
+    "read": 2022,
+    "published": 1,
+    "refused": 1838,
+    "consideredNotChosen": 183,
+    "byRule": {
+      "older than the window": {
+        "count": 1772,
+        "samples": [
+          {
+            "title": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
+            "source": "BBC News"
+          },
+          {
+            "title": "At least 14 elderly people killed in retirement home fire in Brazil",
+            "source": "BBC News"
+          },
+          {
+            "title": "Japan's defence minister admits failures over soldier's death",
+            "source": "BBC News"
+          },
+          {
+            "title": "Love Is Blind South Africa fuels debate over paying bride prices",
+            "source": "BBC News"
+          },
+          {
+            "title": "Bruce Willis' wife calls for US dementia registry",
+            "source": "BBC News"
+          },
+          {
+            "title": "Al Jazeera network banned from operating in Pakistan",
+            "source": "BBC News"
+          },
+          {
+            "title": "US storms leave thousands without power and travel disrupted on Christmas Day",
+            "source": "BBC News"
+          },
+          {
+            "title": "As Bangladesh's ousted leader says she'll return any minute, people fear violence",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 41,
+        "samples": [
+          {
+            "title": "Intellinetics Inc (INLX.A) | Stock Price & Latest News",
+            "source": "Reuters"
+          },
+          {
+            "title": "More snow expected on Sea of Japan coast",
+            "source": "NHKニュース"
+          },
+          {
+            "title": "Iraq puts security forces on highest alert nationwide after Kataib Hezbollah threats",
+            "source": "Reuters"
+          },
+          {
+            "title": "South America is grappling with El Niño weather phenomenon",
+            "source": "France 24"
+          },
+          {
+            "title": "In the final 2 years of Xi-Trump, what can they do for each other?",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Woman jogging in Bengaluru sexually assaulted on road; incident caught on CCTV",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Renewed request for Mallikarjun’s statue in Hyderabad",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Students get ‘Board games with library’ section at District Central Library in Ranipet to encourage reading habit",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 9,
+        "samples": [
+          {
+            "title": "CM Naidu unveils Assembly calender, themed on AP Rivers",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Haryana Governor calls for accessible, impartial justice at Dr. B.R. Ambedkar National Law University convocation",
+            "source": "The Hindu"
+          },
+          {
+            "title": "BJP Names 9 Candidates For UP Legislative Council Polls",
+            "source": "NDTV"
+          },
+          {
+            "title": "Modi Says India Has 20 Years to Become a Developed Country by 2047",
+            "source": "ClashReport"
+          },
+          {
+            "title": "CM Omar Abdullah urges people to avoid unnecessary travel amid heavy snowfall, rain in J&K",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "CM Omar Abdullah urges people to avoid unnecessary travel amid heavy snowfall, rain in J&K",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Goa Assembly Elections 2027: Congress Releases First List Of 11 Candidates, Check Full List",
+            "source": "News18"
+          },
+          {
+            "title": "India must turn women's rising labour force participation into higher incomes: Sitharaman",
+            "source": "ANI News"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Tilak Varma targets ICC Men's Cricket World Cup 2027 berth",
+            "source": "ICC"
+          },
+          {
+            "title": "Kauvery Hospital and The Hindu to hold webinar on prostate health in ageing men",
+            "source": "The Hindu"
+          },
+          {
+            "title": "BREAKING | Jama Masjid Firing: Suspected Shooter's Picture Accessed, Was Out On Bail | News18",
+            "source": "News18"
+          },
+          {
+            "title": "Kauvery Hospital and The Hindu to hold webinar on prostate health in ageing men",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Tilak Varma targets ICC Men's Cricket World Cup 2027 berth",
+            "source": "ICC"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Opinion: Sheikh Hasina's Return Puts Bangladesh's Political Future On Knife's Edge",
+            "source": "NDTV"
+          },
+          {
+            "title": "Why India’s trade deal euphoria must give way to a hard look at services",
+            "source": "The Federal"
+          },
+          {
+            "title": "'Punjab Is Now Loading': What BJP-SAD Alliance's Chandigarh Civic Poll Victory Means For 2027 Assembly Elections",
+            "source": "News18"
+          },
+          {
+            "title": "How Business Leaders Can Prepare For Technology Disruptions In 2027",
+            "source": "Forbes"
+          },
+          {
+            "title": "How Business Leaders Can Prepare For Technology Disruptions In 2027",
+            "source": "Forbes"
+          }
+        ]
+      },
+      "not news": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "‘Thank you, Chandigarh’: PM Modi reacts to BJP-SAD alliance's civic poll win",
+            "source": "Times of India"
+          },
+          {
+            "title": "Kashmir Snowfall LIVE: Jammu-Srinagar Highway Shut, Avalanche Strands Vehicles, Flood Alert Issued, CM Warns Against Unnecessary Travel",
+            "source": "News18"
+          },
+          {
+            "title": "South Africa vs England cricket: Dale Steyn backs Proteas to win Test series 2-1 as he praises Joe Root and Sonny Baker",
+            "source": "Sky Sports"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "What Happened in 2026",
+            "source": "CEO Economy"
+          },
+          {
+            "title": "Cricket Grounds",
+            "source": "Cricinfo"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "\"Just a matter of one or two innings”: Tilak Varma backs out-of-form Iyer ahead of Pune T20I",
+            "source": "ANI News"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 28,
+    "reuters-world": 40,
+    "ap-world": 0,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 31,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 4,
+    "cna-asia": 14,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 0,
+    "newslaundry": 2,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 16,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 0,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 19,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 22,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 5,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "7 killed, 60 wounded in Houthi drone strike on school in Yemen’s Taiz, government says",
+          "display": "7 killed, 60 wounded in Houthi drone strike on school in Yemen’s Taiz, government says",
+          "original": "7 killed, 60 wounded in Houthi drone strike on school in Yemen’s Taiz, government says",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "7 killed, 60 wounded in Houthi drone strike on school in Yemen’s Taiz, government says",
+                "link": "https://www.straitstimes.com/world/middle-east/seven-killed-60-wounded-in-houthi-drone-strike-on-school-in-yemens-taiz-government-says",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Reuters",
+                "title": "Seven killed, 60 wounded in Houthi drone strike on school in Yemen's Taiz, government says",
+                "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOOTlmcDVXV2YzVHdBQmptLWxnUUl1R3hGNEpBMW9wVG5aRTlXSXVvbHh1eTRYZjRvNXk3bG5tcE5xSUpjY0QyYm9kc04yN2ZXNWlUeDI4TVZXWDdaSEhCWVN0aldyeTdCeWp4SFRxZDhlNFppM2RkX3hvaURhM0Y0dFhDZUNaYkZ2QWVDWF90MVdoaXVyM2pfS3Fnal9id3gyUk5DelpvTU4ycVg0bERPN1B3?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "Seven killed, scores injured in strike on Yemen school",
+                "link": "https://timesofindia.indiatimes.com/world/middle-east/seven-killed-scores-injured-in-strike-on-yemen-school-as-clashes-between-houthis-government-intensify/articleshow/137063789.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Seven killed in strike on school in Yemen's Taiz: Report",
+                "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOU3lHdC1TSVhtTVpoanZFRG9XUWI3djZzQ01DbEdXTUc2X01KY2tIN3VJcUxYY0pXV3lRSmNBTklVTXlwbjMtcTRPcTY1SjFIMnZHTkkwRUtHbWZoWTRtTEdUNVpKa2YxMlE0cjhlNC1ncXV6aTZmejltUlVvLWFncUZZNWI5a1c0enc4b3VRZDJLRDhLMUlBQVdQejFmQjhzSTk4NG5nRG1qMVFpeHFySnFkX0dTR3lqUUVQYTFSS3VRYUhIeXhYaHF6Q18xeW5qY1M40gHYAUFVX3lxTE1hTXJTeFRUbXhJSThoSmxLR1V2LUpVYnJhWDlWc2lNUWpXaERjcXBieW1tX0QwVU5vaFlhZlViRnV0ZEtqTkl3azNzRHg5NHQzOGtuNTJLbW1ZU0lqRFBzdzFZN25XVG9wZklCUGk0NGluN2ZmeWU0VXk0MnFoWk5PSHB2OEZYazRHQXZhNGZXWWw5b1BGMnV2ZjlQa21HckRBMVIxOXNCWHlMS3VZX05SMnlwNndMbW9ubkY3TVVmUnlnVG9LTTJTcloxM1E3YWVSc3ZaeU9LZw?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Times of India states it as fact: “Seven killed, scores injured in strike on Yemen school”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · Reuters · The Straits Times",
+          "sourceNames": [
+            "Hindustan Times",
+            "Reuters",
+            "The Straits Times",
+            "Times of India"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Thomson Reuters (Trust Principles)",
+            "SPH Media Trust (government-funded)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "IN",
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "conglomerate",
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/middle-east/seven-killed-60-wounded-in-houthi-drone-strike-on-school-in-yemens-taiz-government-says",
+          "summary": "The seven are civilians taking shelter at the school, according to medical workers.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The seven are civilians taking shelter at the school, according to medical workers.",
+            "Military spokesperson Majed Abdullah Al-Nuzaily said the Houthis were continuing to commit “crimes against civilians in Taiz”, adding that the group had shelled residential districts in the east and west of the city and had raided civilian homes.",
+            "The Houthis did not immediately comment on the incident."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Displaced people sheltering in the school had fled the Al-Matar and Thabat neighbourhoods on the outskirts of Taiz after fighting there intensified.",
+              "The Houthis have stepped up their efforts to seize Taiz and said this week they had captured Mount al-Arous overlooking the government-controlled city."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOU3lHdC1TSVhtTVpoanZFRG9XUWI3djZzQ01DbEdXTUc2X01KY2tIN3VJcUxYY0pXV3lRSmNBTklVTXlwbjMtcTRPcTY1SjFIMnZHTkkwRUtHbWZoWTRtTEdUNVpKa2YxMlE0cjhlNC1ncXV6aTZmejltUlVvLWFncUZZNWI5a1c0enc4b3VRZDJLRDhLMUlBQVdQejFmQjhzSTk4NG5nRG1qMVFpeHFySnFkX0dTR3lqUUVQYTFSS3VRYUhIeXhYaHF6Q18xeW5qY1M40gHYAUFVX3lxTE1hTXJTeFRUbXhJSThoSmxLR1V2LUpVYnJhWDlWc2lNUWpXaERjcXBieW1tX0QwVU5vaFlhZlViRnV0ZEtqTkl3azNzRHg5NHQzOGtuNTJLbW1ZU0lqRFBzdzFZN25XVG9wZklCUGk0NGluN2ZmeWU0VXk0MnFoWk5PSHB2OEZYazRHQXZhNGZXWWw5b1BGMnV2ZjlQa21HckRBMVIxOXNCWHlMS3VZX05SMnlwNndMbW9ubkY3TVVmUnlnVG9LTTJTcloxM1E3YWVSc3ZaeU9LZw?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOOTlmcDVXV2YzVHdBQmptLWxnUUl1R3hGNEpBMW9wVG5aRTlXSXVvbHh1eTRYZjRvNXk3bG5tcE5xSUpjY0QyYm9kc04yN2ZXNWlUeDI4TVZXWDdaSEhCWVN0aldyeTdCeWp4SFRxZDhlNFppM2RkX3hvaURhM0Y0dFhDZUNaYkZ2QWVDWF90MVdoaXVyM2pfS3Fnal9id3gyUk5DelpvTU4ycVg0bERPN1B3?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/middle-east/seven-killed-60-wounded-in-houthi-drone-strike-on-school-in-yemens-taiz-government-says",
+              "source": "The Straits Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/world/middle-east/seven-killed-scores-injured-in-strike-on-yemen-school-as-clashes-between-houthis-government-intensify/articleshow/137063789.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-47529300.cms"
+            }
+          ],
+          "published": "2026-12-26T14:15:25.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 18.55,
+          "photoError": "every candidate failed to download (only 7 KB — furniture, not a photograph)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “7 killed, 60 wounded in Houthi drone strike on school in Yemen’s Taiz, government says”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "7 killed, 60 wounded in Houthi drone strike on school in Yemen’s Taiz, government says",
+          "files": [
+            "data/editions/2026-12-26-breaking-1432/world/1/slide-1.jpg",
+            "data/editions/2026-12-26-breaking-1432/world/1/slide-2.jpg",
+            "data/editions/2026-12-26-breaking-1432/world/1/slide-3.jpg",
+            "data/editions/2026-12-26-breaking-1432/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-26-breaking-1432/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-26-breaking-1432/world/1/small.jpg",
+          "drawn": "2026-12-26T14:32:20.208Z",
+          "alts": "data/editions/2026-12-26-breaking-1432/world/1/alt.json",
+          "caption": "data/editions/2026-12-26-breaking-1432/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"7 killed, 60 wounded in Houthi drone strike …\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Seven killed, scores injured in strike on Yemen school”.",
+    "no photo — every candidate failed to download (only 7 KB — furniture, not a photograph)",
+    "Feeds that failed: ap-world: HTTP 429; barandbench: answered, with no stories in it; gnews-sports: HTTP 429"
+  ]
+}
