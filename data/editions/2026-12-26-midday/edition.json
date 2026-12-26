@@ -3565,7 +3565,7 @@
           "stat": null,
           "backdrop": "editorial",
           "moving": {
-            "at": "2026-12-26T07:44:16.193Z",
+            "at": "2026-12-26T08:13:47.770Z",
             "made": "world-6-moving"
           },
           "hadPictures": [
@@ -3576,6 +3576,18 @@
             {
               "url": "https://s.yimg.com/lo/mysterio/api/a9585ddf162a7b495595666599f42de627fc15faedb0ea924b85fa99116d6689/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fafp.co.uk%2F0034c184a87b114f41271dbad9030fb4.jpg_up.jpg",
               "page": "https://uk.news.yahoo.com/kinshasa-floods-leave-least-115-162316003.html"
+            },
+            {
+              "url": "https://cassette.sphdigital.com.sg/image/straitstimes/f7fb4539baa1c22d8d70da2669521d0cb9a23050b865c47270adf414bce4e6f0?t=og",
+              "page": "https://www.straitstimes.com/world/kinshasa-floods-leave-at-least-115-dead"
+            },
+            {
+              "url": "https://cassette.sphdigital.com.sg/image/straitstimes/366a63960e7a7de90206acc2f42464fdae47c7999ac95dbe643965c0f2e6dc53",
+              "page": "https://www.straitstimes.com/world/kinshasa-floods-leave-at-least-115-dead"
+            },
+            {
+              "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798253267.jpg",
+              "page": "https://www.aljazeera.com/video/newsfeed/2026/12/26/families-in-dr-congo-grieve-over-christmas-after-deadly-floods"
             }
           ],
           "revised": 4,
@@ -4607,13 +4619,13 @@
           "caption": "data/editions/2026-12-26-midday/caption-world-6-moving.txt",
           "alts": "",
           "coverKey": "1|81 in one night",
-          "drawn": "2026-12-26T07:44:16.193Z",
+          "drawn": "2026-12-26T08:13:47.770Z",
           "seconds": 34,
           "checked": null,
           "motion": {
-            "made": "2026-12-26T07:44:16.193Z",
+            "made": "2026-12-26T08:13:47.770Z",
             "script": "Most died when walls fell, hillsides slid or a river came over its banks.",
-            "headline": "Four days of rain in Kinshasa kill at least 115 people, and 12 are missing",
+            "headline": "Four days of rain in Kinshasa kill at least 115 people, and more are missing",
             "figures": [
               "4",
               "115"
@@ -4622,7 +4634,8 @@
             "pace": 1,
             "cut": 3,
             "form": 19,
-            "asked": "[null,null,null]",
+            "asked": "[null,null,null,{\"where\":\"Kinshasa · This week\"}]",
+            "pagesAt": "2026-12-26T07:48:02.515Z",
             "send": "someone who follows world news",
             "better": [
               "The camera finds the face, turned aside or not, and never cuts it off",
@@ -4632,11 +4645,11 @@
               "Things to do one after another are numbered: one, two, three"
             ],
             "measured": {
-              "shot": 3.35,
+              "shot": 3.34,
               "wpm": 177,
               "sharp": 1200,
               "asks": 2,
-              "mine": 0.35,
+              "mine": 0.43,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
@@ -4646,8 +4659,8 @@
               "quiet": true
             },
             "hook": "In one night, a city lost 81 people to the rain.",
-            "heard": 0.9652406417112299,
-            "look": "top",
+            "heard": 0.9665032679738562,
+            "look": "frame",
             "mood": "grief",
             "music": "news bed, sombre",
             "shown": [
@@ -4661,47 +4674,56 @@
               ],
               [
                 7,
-                0
+                2
               ],
               [
                 9.7,
-                1
+                5
               ],
               [
                 12.1,
-                2
+                6
               ],
               [
                 14.8,
-                2
+                6
               ],
               [
                 18.1,
-                0
-              ],
-              [
-                20.2,
-                0
-              ],
-              [
-                22.2,
                 3
               ],
               [
-                25.3,
-                1
-              ],
-              [
-                27.5,
-                1
-              ],
-              [
-                29.4,
+                20.5,
                 4
+              ],
+              [
+                22.4,
+                7
+              ],
+              [
+                25.7,
+                0
+              ],
+              [
+                27.8,
+                0
+              ],
+              [
+                29.6,
+                8
               ]
             ],
-            "narration": "In one night, a city lost 81 people to the rain. This is Kinshasa, the capital of the Democratic Republic of Congo, where four days of downpours have killed at least 115. Walls fell on them, hillsides slid, and the Ndjili River came over its banks into the streets. The drains are poor and the rivers were blocked, so the water had nowhere to go. 12 more are still missing, and over 5,000 households are affected. And it is not over, because heavy rain is expected until at least February.",
+            "narration": "In one night, a city lost 81 people to the rain. This is Kinshasa, the capital of the Democratic Republic of Congo, where four days of downpours have killed at least 115. Walls fell on them, hillsides slid, and the Ndjili River came over its banks into the streets. The drains are poor and the rivers were blocked, so the water had nowhere to go. At least 12 more are missing, and over 5,000 households are affected. And it is not over, because heavy rain is expected until at least February.",
             "scenes": [
+              {
+                "say": 1,
+                "word": "115",
+                "kind": "number",
+                "big": "115 people",
+                "small": "at least, in four days",
+                "icon": "droplets",
+                "stay": true
+              },
               {
                 "say": 2,
                 "word": "Walls",
@@ -4727,7 +4749,7 @@
                 "say": 4,
                 "word": "12",
                 "kind": "number",
-                "big": "12 people missing",
+                "big": "At least 12 missing",
                 "small": "and over 5,000 households hit",
                 "icon": "users"
               },
@@ -4753,6 +4775,24 @@
                 "pageUrl": "https://uk.news.yahoo.com/kinshasa-floods-leave-least-115-162316003.html",
                 "look": "3d1b23171e9c4de3",
                 "middle": "6659a1a73b1d8d23"
+              },
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/f7fb4539baa1c22d8d70da2669521d0cb9a23050b865c47270adf414bce4e6f0?t=og",
+                "pageUrl": "https://www.straitstimes.com/world/kinshasa-floods-leave-at-least-115-dead",
+                "look": "19199c0d84cd495c",
+                "middle": "3c1d192ba296beb7"
+              },
+              {
+                "url": "https://cassette.sphdigital.com.sg/image/straitstimes/366a63960e7a7de90206acc2f42464fdae47c7999ac95dbe643965c0f2e6dc53",
+                "pageUrl": "https://www.straitstimes.com/world/kinshasa-floods-leave-at-least-115-dead",
+                "look": "0f8016170d0e07e3",
+                "middle": "0f2037262c0b02e5"
+              },
+              {
+                "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798253267.jpg",
+                "pageUrl": "https://www.aljazeera.com/video/newsfeed/2026/12/26/families-in-dr-congo-grieve-over-christmas-after-deadly-floods",
+                "look": "6d29a9692c3b2b27",
+                "middle": "c6d45ccc4d5d4dc1"
               }
             ],
             "ear": {
@@ -8359,6 +8399,6 @@
     "3 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T07:34:09.791Z",
-  "revisedAt": "2026-12-26T08:12:04.708Z",
+  "revisedAt": "2026-12-26T08:13:47.770Z",
   "checkedAt": "2026-12-26T07:34:09.791Z"
 }
