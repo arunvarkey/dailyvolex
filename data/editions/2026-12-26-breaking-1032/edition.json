@@ -335,7 +335,7 @@
       "stories": [
         {
           "headline": "Congo says Ebola outbreak death toll tops 7,000",
-          "display": "Congo says Ebola outbreak death toll tops 7,000",
+          "display": "Congo’s worst Ebola outbreak has now killed more than 7,000 people",
           "original": "Congo says Ebola outbreak death toll tops 7,000",
           "truncated": false,
           "lostAttribution": false,
@@ -414,21 +414,14 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOVjRUVm82a3ZSbFotTDBFRl96REpHeER2TmNRaFBtc2I3dndjSnM1RldQYzE4QWNNSzBRcmdwemkzYjRYVUV4b2dSS0xQSnJ3RC1SMDFFLVVGaUJuTkc1UnQyeXYxY1RrUjVlNXNYZERfYTdCYUFaQ3hmNEhyeEt6dWJEeVNfMk1BRERwU3QtYzBHQTk3a1l0V0FjUGE3U0tsUy1IMWd6NVVWNFR1d0tKR0QxUFBGa3FPMF9MUmNCbmJ0ajBuZ3dFQVNadw?oc=5",
-          "summary": "Ebola has killed more than 7,000 people in DR Congo according to government data released on Saturday, despite containment efforts.",
+          "summary": "Congo's 17th outbreak, the worst so far, was declared on May 15 and is caused by a species of Ebola for which there is as yet no approved vaccine or treatment.",
           "summaryFrom": "standfirst",
           "details": [
-            "Ebola has killed more than 7,000 people in DR Congo according to government data released on Saturday, despite containment efforts.",
             "Congo's 17th outbreak, the worst so far, was declared on May 15 and is caused by a species of Ebola for which there is as yet no approved vaccine or treatment.",
-            "More than half of recorded patients have died, with most deaths occurring outside treatment centres."
+            "Six in ten of those deaths are outside the treatment centres, and fighting in the east keeps health teams away.",
+            "The first vaccines made for this kind of Ebola are now being tested in the city of Bunia."
           ],
           "readFrom": "The Straits Times",
-          "more": [
-            [
-              "The case fatality ratio has risen steadily since the beginning of DRC’s latest outbreak, exceeding 50% earlier in December.",
-              "This means more than half of confirmed cases have resulted in death.",
-              "Regional public health experts say a higher ratio points to shortcomings in surveillance, case detection and access to care."
-            ]
-          ],
           "feedImage": null,
           "sources": [
             {
@@ -454,7 +447,7 @@
           "score": 17.05,
           "articlePhotoError": "Reuters: the article declares no picture; France 24: HTTP 403",
           "photo": {
-            "path": "work/photos/world/photo-world-2.jpg",
+            "path": "work/photos/world/own-2026-12-26-breaking-1032-world-1.jpg",
             "credit": "Photo: The Straits Times",
             "license": "publisher",
             "pageUrl": "https://www.straitstimes.com/world/congo-says-ebola-outbreak-death-toll-tops-7000",
@@ -467,23 +460,160 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Congo says Ebola outbreak death toll tops 7,000”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Congo’s worst Ebola outbreak has now killed more than 7,000 people”. The card carries the photograph published with the report.",
+          "theirHeadline": "Congo says Ebola outbreak death toll tops 7,000",
+          "ownHeadline": true,
+          "revised": 13,
+          "looked": [
+            {
+              "say": "Six in ten of those deaths are outside the treatment centres, and fighting in the east keeps health teams away.",
+              "from": [
+                "https://www.arabnews.com/world/congo-says-ebola-outbreak-death-toll-tops-7000-3017829",
+                "https://www.wral.com/news/ap/d5c75-death-toll-in-congo-s-ebola-outbreak-surpasses-7-000-people/"
+              ]
+            },
+            {
+              "say": "Congo's Health Ministry reported 7,021 deaths from 13,946 confirmed cases of Ebola on Saturday December 26, 2026; it is the worst outbreak the Democratic Republic of the Congo has ever had.",
+              "from": [
+                "https://www.wral.com/news/ap/d5c75-death-toll-in-congo-s-ebola-outbreak-surpasses-7-000-people/",
+                "https://www.arabnews.com/world/congo-says-ebola-outbreak-death-toll-tops-7000-3017829"
+              ]
+            },
+            {
+              "say": "Six in ten of the deaths are outside the treatment centres; many are found too late, and fighting in the east keeps health teams away.",
+              "from": [
+                "https://www.arabnews.com/world/congo-says-ebola-outbreak-death-toll-tops-7000-3017829",
+                "https://www.wral.com/news/ap/d5c75-death-toll-in-congo-s-ebola-outbreak-surpasses-7-000-people/",
+                "https://www.garoweonline.com/en/health/infectious-diseases/who-africa-cdc-push-community-ebola-plan-amid-eastern-drc-violence"
+              ]
+            },
+            {
+              "say": "This kind of Ebola, Bundibugyo, has no approved vaccine or treatment. The first vaccines made for it are being tested in the city of Bunia since November 30 and December 7.",
+              "from": [
+                "https://cepi.net/first-vaccine-designed-bundibugyo-ebolavirus-begins-efficacy-testing-drc",
+                "https://medicalxpress.com/news/2026-12-vaccine-specifically-bundibugyo-ebolavirus-efficacy.html",
+                "https://news.un.org/en/story/2026/11/1168742"
+              ]
+            },
+            {
+              "say": "The head of the World Health Organization, Tedros Adhanom Ghebreyesus, has asked for a ceasefire so that health teams can work safely.",
+              "from": [
+                "https://www.wral.com/news/ap/d5c75-death-toll-in-congo-s-ebola-outbreak-surpasses-7-000-people/",
+                "https://www.riotimesonline.com/who-chief-beni-ebola-truce-congo/"
+              ]
+            },
+            {
+              "say": "The first vaccines made for this kind of Ebola are now being tested in the city of Bunia.",
+              "from": [
+                "https://cepi.net/first-vaccine-designed-bundibugyo-ebolavirus-begins-efficacy-testing-drc",
+                "https://medicalxpress.com/news/2026-12-vaccine-specifically-bundibugyo-ebolavirus-efficacy.html",
+                "https://news.un.org/en/story/2026/11/1168742"
+              ]
+            },
+            {
+              "say": "Almost 14,000 people have caught it, in eight provinces of the country; of every 10 who died, 6 were outside a treatment centre and 4 inside one.",
+              "from": [
+                "https://www.wral.com/news/ap/d5c75-death-toll-in-congo-s-ebola-outbreak-surpasses-7-000-people/",
+                "https://www.arabnews.com/world/congo-says-ebola-outbreak-death-toll-tops-7000-3017829"
+              ]
+            }
+          ],
+          "ours": "More than half of the people in Congo known to have caught this Ebola have died.",
+          "coverLine": "7,000 dead, no vaccine yet",
+          "hook": "More than half of those who catch this Ebola die.",
+          "send": "someone who works in health",
+          "told": [
+            "It is the worst outbreak that the Democratic Republic of the Congo has ever had, and it was declared on May 15.",
+            "Almost 14,000 people have caught it since then, and 7,000 of them are dead.",
+            "But six in ten of the deaths are outside the treatment centres, because many are found too late and fighting keeps the health teams away.",
+            "There is no approved vaccine yet, though the first ones made for this kind of Ebola are now being tested in the city of Bunia.",
+            "And the head of the World Health Organization is asking for a ceasefire, so that the teams can get in."
+          ],
+          "toldAt": "2026-12-26T10:35:22.755Z",
+          "whole": {
+            "news": "Almost 14,000 people have caught it since then, and 7,000 of them are dead.",
+            "matters": "But six in ten of the deaths are outside the treatment centres, because many are found too late and fighting keeps the health teams away."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "14,000",
+              "kind": "list",
+              "title": "Since May 15",
+              "items": [
+                {
+                  "label": "Almost 14,000 caught it",
+                  "icon": "users"
+                },
+                {
+                  "label": "More than 7,000 dead",
+                  "icon": "heart-pulse"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 3,
+              "word": "six",
+              "kind": "people",
+              "parts": [
+                {
+                  "n": 6,
+                  "label": "died outside the centres"
+                },
+                {
+                  "n": 4,
+                  "label": "died inside them"
+                }
+              ],
+              "total": 10
+            },
+            {
+              "say": 4,
+              "word": "first",
+              "kind": "number",
+              "big": "First vaccines",
+              "small": "made for it, now being tested",
+              "icon": "syringe",
+              "stay": true
+            },
+            {
+              "say": 5,
+              "word": "ceasefire",
+              "kind": "number",
+              "big": "A ceasefire",
+              "small": "so that health teams can get in",
+              "icon": "handshake",
+              "stay": true
+            }
+          ],
+          "pagesAt": "2026-12-26T10:35:12.815Z",
+          "picturePages": [
+            "now:https://www.wral.com/news/ap/d5c75-death-toll-in-congo-s-ebola-outbreak-surpasses-7-000-people/",
+            "now:https://www.france24.com/en/africa/20261226-ebola-death-toll-tops-7-000-in-record-outbreak-government-data-shows",
+            "now:https://www.cp24.com/news/world/2026/12/23/families-grieving-ebola-deaths-in-congo-wish-for-a-little-christmas-joy/",
+            "now:https://www.washingtonpost.com/world/2026/12/01/congo-ebola-vaccine-trial/4e381810-ed8e-11f1-9a60-dca748881cec_story.html",
+            "now:https://www.afro.who.int/countries/democratic-republic-of-congo/news/ebola-vaccine-trial-bolsters-democratic-republic-congo-outbreak-response",
+            "now:https://www.arabnews.com/world/congo-says-ebola-outbreak-death-toll-tops-7000-3017829",
+            "now:https://www.riotimesonline.com/who-chief-beni-ebola-truce-congo/",
+            "now:https://www.sabcnews.com/sabcnews/drc-says-ebola-outbreak-death-toll-tops-7-000/"
+          ],
+          "where": "DR Congo · Saturday"
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "Congo says Ebola outbreak death toll tops 7,000",
+          "story": "Congo’s worst Ebola outbreak has now killed more than 7,000 people",
           "files": [
             "data/editions/2026-12-26-breaking-1032/world/1/slide-1.jpg",
             "data/editions/2026-12-26-breaking-1032/world/1/slide-2.jpg",
-            "data/editions/2026-12-26-breaking-1032/world/1/slide-3.jpg",
-            "data/editions/2026-12-26-breaking-1032/world/1/slide-4.jpg"
+            "data/editions/2026-12-26-breaking-1032/world/1/slide-3.jpg"
           ],
           "cover": "data/editions/2026-12-26-breaking-1032/world/1/slide-1.jpg",
           "small": "data/editions/2026-12-26-breaking-1032/world/1/small.jpg",
-          "drawn": "2026-12-26T10:32:46.094Z",
+          "drawn": "2026-12-26T10:34:57.157Z",
           "alts": "data/editions/2026-12-26-breaking-1032/world/1/alt.json",
           "caption": "data/editions/2026-12-26-breaking-1032/caption-world-1.txt",
           "commentOn": "",
@@ -494,8 +624,10 @@
     }
   ],
   "warnings": [
-    "\"Congo says Ebola outbreak death toll tops 7,…\" — The headline keeps this as somebody’s account; France 24 states it as fact: “Ebola death toll tops 7,000 in record outbreak, government data shows”.",
+    "\"Congo’s worst Ebola outbreak has now killed …\" — The headline keeps this as somebody’s account; France 24 states it as fact: “Ebola death toll tops 7,000 in record outbreak, government data shows”.",
     "Feeds that failed: newslaundry: answered, with no stories in it",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+  ],
+  "revisedAt": "2026-12-26T10:35:22.755Z",
+  "checkedAt": "2026-12-26T10:32:32.653Z"
 }
