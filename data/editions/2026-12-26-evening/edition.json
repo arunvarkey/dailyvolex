@@ -2033,10 +2033,6 @@
             "now:https://www.prabhatkhabar.com/entertainment/bollywood/king-durga-puja-fight-scene-removed-siddharth-anand-statement-revised-version",
             "now:https://thenewsmill.com/2026/12/siddharth-anand-confirms-durga-puja-scene-removed-from-king/"
           ],
-          "moving": {
-            "at": "2026-12-26T13:57:24.369Z",
-            "made": "india-8-moving"
-          },
           "hadPictures": [
             {
               "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTE2YmMxYmUwLTAxMWUtMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5wbmc=",
@@ -2071,6 +2067,10 @@
               "tickets"
             ],
             "tone": "plum"
+          },
+          "moving": {
+            "at": "2026-12-26T14:05:37.307Z",
+            "made": "india-8-moving"
           }
         },
         {
@@ -3041,11 +3041,11 @@
           "caption": "data/editions/2026-12-26-evening/caption-india-8-moving.txt",
           "alts": "",
           "coverKey": "1|King, nine minutes shorter",
-          "drawn": "2026-12-26T13:57:24.369Z",
+          "drawn": "2026-12-26T14:05:37.307Z",
           "seconds": 43,
           "checked": null,
           "motion": {
-            "made": "2026-12-26T13:57:24.369Z",
+            "made": "2026-12-26T14:05:37.307Z",
             "script": "The makers say that they did not want to hurt anybody, and the shorter film opens on Sunday.",
             "headline": "Shah Rukh Khan’s King drops its Durga Puja fight, and eight parts in all",
             "figures": [
@@ -3066,22 +3066,22 @@
               "Things to do one after another are numbered: one, two, three"
             ],
             "measured": {
-              "shot": 3.06,
+              "shot": 3.67,
               "wpm": 175,
-              "sharp": 800,
+              "sharp": 1440,
               "asks": 2,
-              "mine": 0.26,
+              "mine": 1,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 4.93,
+              "stir": 6.25,
               "quiet": false
             },
             "hook": "Shah Rukh Khan's new film is losing almost nine minutes.",
             "heard": 0.9581501831501832,
-            "look": "paper",
+            "look": "frame",
             "mood": "serious",
             "music": "news bed, standard",
             "shown": [
@@ -3091,47 +3091,39 @@
               ],
               [
                 4.5,
-                1
+                0
               ],
               [
-                7.4,
-                2
+                6.3,
+                1
               ],
               [
                 9.7,
-                0
-              ],
-              [
-                12.5,
                 1
               ],
               [
-                14.5,
-                1
-              ],
-              [
-                16.6,
-                3
-              ],
-              [
-                18.4,
-                3
-              ],
-              [
-                20.2,
+                13.4,
                 2
               ],
               [
-                23.2,
+                16.6,
+                2
+              ],
+              [
+                18.9,
                 0
               ],
               [
-                25.6,
-                1
+                21.8,
+                0
               ],
               [
-                27.6,
-                1
+                23.8,
+                3
+              ],
+              [
+                26.3,
+                3
               ],
               [
                 29.5,
@@ -3139,26 +3131,34 @@
               ],
               [
                 32.5,
-                2
+                5
               ],
               [
                 34.8,
-                2
+                5
               ],
               [
                 36.6,
-                5
+                6
               ],
               [
                 38.6,
-                5
+                6
               ]
             ],
             "narration": "Shah Rukh Khan's new film is losing almost nine minutes. What people had objected to in King is one fight, set at a Durga Puja, with women dressed as the goddess. On Friday a lawyer sent the makers a legal notice, and gave them seven days to take it out. But they did not wait, and a day later the director, Siddharth Anand, said that the fight was gone, and that they had not wanted to hurt anybody. It was not the only cut, because eight parts are out, and a film of 3 hours and 17 minutes is now 3 hours and 8. So whoever goes from Sunday sees another film than those who went before.",
             "scenes": [
               {
+                "say": 1,
+                "word": "one",
+                "kind": "number",
+                "big": "One fight",
+                "small": "set at a Durga Puja",
+                "icon": "video"
+              },
+              {
                 "say": 2,
-                "word": "seven",
+                "word": "lawyer",
                 "kind": "list",
                 "title": "The legal notice",
                 "items": [
@@ -3170,8 +3170,15 @@
                     "label": "Within seven days",
                     "icon": "calendar"
                   }
-                ],
-                "stay": true
+                ]
+              },
+              {
+                "say": 3,
+                "word": "gone",
+                "kind": "number",
+                "big": "The fight is out",
+                "small": "the director said on Saturday",
+                "icon": "ban"
               },
               {
                 "say": 4,
@@ -3180,6 +3187,22 @@
                 "big": "8 parts cut",
                 "small": "almost nine minutes in all",
                 "icon": "camera"
+              },
+              {
+                "say": 4,
+                "word": "17",
+                "kind": "bars",
+                "title": "How long it is, in minutes",
+                "items": [
+                  {
+                    "n": 197,
+                    "label": "Before"
+                  },
+                  {
+                    "n": 188,
+                    "label": "Now"
+                  }
+                ]
               },
               {
                 "say": 5,
@@ -3191,24 +3214,20 @@
                 "stay": true
               }
             ],
+            "plate": {
+              "icons": [
+                "camera",
+                "scroll-text",
+                "tickets"
+              ],
+              "tone": "plum"
+            },
             "pictures": [
               {
-                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTE2YmMxYmUwLTAxMWUtMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5wbmc=",
-                "pageUrl": "https://www.tribuneindia.com/news/entertainment/filmmaker-siddharth-anand-says-durga-puja-scene-to-be-removed-from-king/",
-                "look": "3f1fcfcddcda4f5d",
-                "middle": "3f1d8f8f9e1c0e3e"
-              },
-              {
-                "url": "https://wpmedia.prabhatkhabar.com/uploads/2026/12/23/1798043246448/sizes/shah-rukh-khan-king-movie-2a1f26-hero.webp",
-                "pageUrl": "https://www.prabhatkhabar.com/entertainment/bollywood/king-durga-puja-fight-scene-removed-siddharth-anand-statement-revised-version",
-                "look": "7a38d9d37135e5e9",
-                "middle": "585a2c6c6573cbc9"
-              },
-              {
-                "url": "https://thenewsmill.com/wp-content/uploads/2026/12/siddharth-anand-confirms-durga-puja-scene-removed-from-king.jpg",
-                "pageUrl": "https://thenewsmill.com/2026/12/siddharth-anand-confirms-durga-puja-scene-removed-from-king/",
-                "look": "bd98da8ac264a482",
-                "middle": "7e5a594d896626a2"
+                "url": "drawn:camera+scroll-text+tickets",
+                "pageUrl": null,
+                "look": "cd0f3375318f4d52",
+                "middle": "4d173375310f0d52"
               }
             ],
             "ear": {
@@ -9454,6 +9473,6 @@
     "1 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T13:33:30.263Z",
-  "revisedAt": "2026-12-26T13:57:24.369Z",
+  "revisedAt": "2026-12-26T14:05:37.307Z",
   "checkedAt": "2026-12-26T13:33:30.263Z"
 }
