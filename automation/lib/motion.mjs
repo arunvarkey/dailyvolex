@@ -610,7 +610,7 @@ export function photoName(url) {
   const name = last.replace(/\.(?:jpe?g|png|webp|avif|gif)$/i, '')
     // Europa Press's "…-primer-premio_23_1200x630" and "…_25_1200x1200": two crops of one
     .replace(/_\d{1,3}_\d{3,4}x\d{3,4}$/, '')
-    .replace(/[-_](?:\d{2,4}x\d{2,4}|w\d{2,4}|h\d{2,4}|\d{2,4}w|scaled|large|medium|small|thumb(?:nail)?|original|crop(?:ped)?)$/gi, '')
+    .replace(/[-_](?:\d{1,4}x\d{1,4}|w\d{2,4}|h\d{2,4}|\d{2,4}w|scaled|large|medium|small|thumb(?:nail)?|original|crop(?:ped)?)$/gi, '')
     .toLowerCase();
   return name.length >= 10 && !/^(?:image|photo|default|picture|img)[-_]?\d*$/.test(name) ? name : '';
 }

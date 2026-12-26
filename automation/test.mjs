@@ -10739,6 +10739,8 @@ ok('and the word above the headline follows the desk',
   ok('a folder for each photograph and a file for each size of it: the folder is its name',
     MO.photoName('https://images.cnscdn.com/0/1/d/1/01d1c1927195e47bbc8df17c6fbb42ed/1200x630.jpg') === '01d1c1927195e47bbc8df17c6fbb42ed'
     && MO.photoName('https://images.cnscdn.com/0/1/d/1/01d1c1927195e47bbc8df17c6fbb42ed/1200x1200.jpg') === '01d1c1927195e47bbc8df17c6fbb42ed'
+    // …and one saved in two shapes, "…-16x9.jpg" and "…-4x3.jpg": the crater again, the second time with the rescuers' mark on it
+    && MO.photoName('https://assets.k.com/2026/12/photo_2026-12-26_08-56-49-080652-16x9.jpg') === MO.photoName('https://assets.k.com/2026/12/photo_2026-12-26_08-56-49-080652-4x3.jpg')
     && !MO.photoName('https://x.com/uploads/2026/1200x630.jpg') && !MO.photoName('https://x.com/kyiv-attack-photographs/1200x630.jpg'));
   ok('one agency frame at three crops is one picture: by the name its newsroom gives it, or by its middle square',
     MO.photoName('https://s.france24.com/media/display/57a9/w:1024/p:16x9/AP26353032830893.jpg') === 'ap26353032830893'
