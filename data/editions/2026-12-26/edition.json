@@ -1497,7 +1497,7 @@
         },
         {
           "headline": "Jaipur: Govt bus hits car, drags it into transformer; four killed as both vehicles go up in flames",
-          "display": "Jaipur: Govt bus hits car, drags it into transformer; four killed as both vehicles go up in flames",
+          "display": "Four die near Jaipur as a bus drags their parked car into a transformer",
           "original": "Jaipur: Govt bus hits car, drags it into transformer; four killed as both vehicles go up in flames",
           "truncated": false,
           "lostAttribution": false,
@@ -1593,10 +1593,9 @@
             "it happened where the readers are"
           ],
           "link": "https://www.deccanherald.com/india/rajasthan/jaipur-govt-bus-hits-car-drags-it-into-transformer-four-killed-as-both-vehicles-go-up-in-flames-4267858",
-          "summary": "Four people died in Jaipur when a Rajasthan Roadways bus rammed into their parked car and dragged it into an electricity transformer, causing a massive fire.",
+          "summary": "The accident took place around 7 pm near the Morija Road culvert in Chomu, along National Highway-52.",
           "summaryFrom": "standfirst",
           "details": [
-            "Four people died in Jaipur when a Rajasthan Roadways bus rammed into their parked car and dragged it into an electricity transformer, causing a massive fire.",
             "The accident took place around 7 pm near the Morija Road culvert in Chomu, along National Highway-52.",
             "The bus was travelling from Churu to Jaipur and had around 45 passengers on board."
           ],
@@ -1642,21 +1641,21 @@
           "tier": "lead",
           "score": 17.3,
           "addedAt": "2026-12-26T05:03:15.311Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-10.jpg",
-            "credit": "Photo: News18",
-            "license": "publisher",
-            "pageUrl": "https://www.news18.com/india/4-car-occupants-burnt-to-death-after-rajasthan-roadways-bus-drags-it-into-transformer-ws-l-10483640.html",
-            "query": "(the feed)",
-            "url": "https://images.news18.com/ibnlive/uploads/2026/12/RS-bus-2026-12-d7d33231857b27e515d703bdd65a30a7-1200x800.jpg",
-            "size": "1200×800",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Jaipur: Govt bus hits car, drags it into transformer; four killed as both vehicles go up in flames”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Four die near Jaipur as a bus drags their parked car into a transformer”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.news18.com/india/4-car-occupants-burnt-to-death-after-rajasthan-roadways-bus-drags-it-into-transformer-ws-l-10483640.html",
+            "https://images.news18.com/ibnlive/uploads/2026/12/RS-bus-2026-12-d7d33231857b27e515d703bdd65a30a7-1200x800.jpg"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 3,
+          "theirHeadline": "Jaipur: Govt bus hits car, drags it into transformer; four killed as both vehicles go up in flames",
+          "ownHeadline": true,
+          "ours": "The car had broken down, and the one who lived had gone to fetch water."
         },
         {
           "headline": "UP man strangles wife to death over suspected infidelity, kills 6-year-old son who witnessed murder",
@@ -1782,11 +1781,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “UP man strangles wife to death over suspected infidelity, kills 6-year-old son who witnessed murder”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “UP man strangles wife to death over suspected infidelity, kills 6-year-old son who witnessed murder”.",
+          "withdrawn": "a killing at home told with the motive the accused gives, against a woman who cannot answer, and a child killed"
         },
         {
           "headline": "Auspicious Mandala Puja will be held tomorrow at Sabarimala temple",
-          "display": "Auspicious Mandala Puja will be held tomorrow at Sabarimala temple",
+          "display": "Sabarimala stops spot booking, and only those who booked online can go in",
           "original": "Auspicious Mandala Puja will be held tomorrow at Sabarimala temple",
           "truncated": false,
           "lostAttribution": false,
@@ -1854,18 +1854,16 @@
           ],
           "trendPick": true,
           "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPVWhuaFNuc1VOeVctOUUzOS1ic2RLdkZGOW1ieEFaRzhxejJOcjFkMmRrbWplbVp5bnI4ME5IWk9kVTlISEZrSFkwZ1lMVzZfTFBTVUNzZ2JUZWdVN1ptU0tScXdUVElBYjVhbjg0c3NRenc2bkwyZnFaMDVGZ0FNekZSQkZtdFoyRFNwRUw2NHRaa294dUM0?oc=5",
-          "summary": "The procession carrying the sacred golden attire of Lord Ayyappa, which will adorn the deity during the ritual, will reach Pampa today.",
+          "summary": "The limit is 30,000 pilgrims on Saturday and 35,000 on Sunday, the day of the Mandala Puja.",
           "summaryFrom": "article",
           "details": [
-            "The procession carrying the sacred golden attire of Lord Ayyappa, which will adorn the deity during the ritual, will reach Pampa today.",
-            "Darshan will be permitted to 30,000 pilgrims today and 35,000 tomorrow."
+            "The limit is 30,000 pilgrims on Saturday and 35,000 on Sunday, the day of the Mandala Puja."
           ],
           "readFrom": "News On AIR",
           "more": [
             [
               "Authorities have tightened restrictions to manage the heavy pilgrim rush.",
-              "Entry to the temple will be restricted to pilgrims with valid virtual queue bookings.",
-              "Spot booking for Sabarimala darshan has been discontinued from yesterday."
+              "Entry to the temple will be restricted to pilgrims with valid virtual queue bookings."
             ]
           ],
           "feedImage": null,
@@ -1894,11 +1892,24 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Auspicious Mandala Puja will be held tomorrow at Sabarimala temple”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sabarimala stops spot booking, and only those who booked online can go in”.",
+          "looked": [
+            {
+              "say": "The limit is 30,000 pilgrims on Saturday and 35,000 on Sunday, the day of the Mandala Puja.",
+              "from": [
+                "https://www.thenewsminute.com/kerala/sabarimala-rush-spot-bookings-halted-for-dec-26-27-mandala-pooja",
+                "https://www.etvbharat.com/en/state/sabarimala-temple-stops-spot-booking-know-darshan-rules-guidelines-for-pilgrims-enn26122502074"
+              ]
+            }
+          ],
+          "theirHeadline": "Auspicious Mandala Puja will be held tomorrow at Sabarimala temple",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "Sabarimala pilgrims without a virtual queue booking are being turned back on the way."
         },
         {
           "headline": "19 Sabarimala Pilgrims, Including Three Children, Injured As Mini-Bus Falls Into Gorge In Kerala's Idukki",
-          "display": "19 Sabarimala Pilgrims, Including Three Children, Injured As Mini-Bus Falls Into Gorge In Kerala's Idukki",
+          "display": "Mini-bus with Sabarimala pilgrims falls into a gorge in Idukki, and 19 hurt",
           "original": "19 Sabarimala Pilgrims, Including Three Children, Injured As Mini-Bus Falls Into Gorge In Kerala's Idukki",
           "truncated": false,
           "lostAttribution": false,
@@ -2063,11 +2074,15 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “19 Sabarimala Pilgrims, Including Three Children, Injured As Mini-Bus Falls Into Gorge In Kerala's Idukki”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Mini-bus with Sabarimala pilgrims falls into a gorge in Idukki, and 19 hurt”.",
+          "ours": "Sabarimala pilgrims were pulled out of the gorge by people who live nearby.",
+          "revised": 2,
+          "theirHeadline": "19 Sabarimala Pilgrims, Including Three Children, Injured As Mini-Bus Falls Into Gorge In Kerala's Idukki",
+          "ownHeadline": true
         },
         {
           "headline": "Delhi content creator Harsh Yadav ‘thrashed’ in Connaught Place; police take cognisance of social media clip",
-          "display": "Delhi content creator Harsh Yadav ‘thrashed’ in Connaught Place; police take cognisance of social media clip",
+          "display": "Delhi video creator Harsh Yadav says a group beat him up in Connaught Place",
           "original": "Delhi content creator Harsh Yadav ‘thrashed’ in Connaught Place; police take cognisance of social media clip",
           "truncated": false,
           "lostAttribution": false,
@@ -2159,11 +2174,6 @@
               "Delhi Police said they had taken cognisance of the videos circulating on social media and were trying to contact him to record his statement and seek a formal complaint.",
               "In a subsequent post on X, Yadav said he was struggling to walk and had not been able to undergo a CT scan or an X-ray to assess his injuries.",
               "He said doctors had to inform the police and complete medico-legal formalities (MLC) before conducting the scans."
-            ],
-            [
-              "Yadav also referred to the alleged detention of a Dalit professor at Delhi University, claiming that Delhi Police personnel picked up the professor and two or three students from a protest site around 3am.",
-              "He thanked a doctor who had provided him with preliminary treatment at a hospital but said he was still unaware of the extent of his head and leg injuries, including whether his leg was fractured.",
-              "He added that he hoped to gather the courage to seek proper medical treatment the following day."
             ]
           ],
           "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/26/1600x900/MixCollage-26-Dec-2026-08-57-AM-59_1798255662934_uyG6_1798255673543_uGhw_75eed41d-b67b-4c8d-bc3e-8a69e38d79ef_SeY3.jpg",
@@ -2193,7 +2203,7 @@
           "articlePhotoError": "Hindustan Times: the article declares no picture; Deccan Herald: HTTP 403",
           "photoSmall": "510×287",
           "photo": {
-            "path": "work/photos/india/photo-india-14.jpg",
+            "path": "work/photos/india/own-2026-12-26-india-13.jpg",
             "credit": "Photo: Deccan Herald",
             "license": "publisher",
             "pageUrl": "https://www.deccanherald.com/india/delhi/delhi-content-creator-thrashed-in-cp-police-take-cognisance-of-social-media-clip-4267827",
@@ -2206,7 +2216,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Delhi content creator Harsh Yadav ‘thrashed’ in Connaught Place; police take cognisance of social media clip”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Delhi video creator Harsh Yadav says a group beat him up in Connaught Place”. The card carries the photograph published with the report.",
+          "theirHeadline": "Delhi content creator Harsh Yadav ‘thrashed’ in Connaught Place; police take cognisance of social media clip",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "Harsh Yadav says doctors had to tell the police before they could scan his head and leg."
         }
       ],
       "posts": [
@@ -2515,7 +2529,7 @@
         {
           "kind": "carousel",
           "id": "india-9",
-          "story": "Jaipur: Govt bus hits car, drags it into transformer; four killed as both vehicles go up in flames",
+          "story": "Four die near Jaipur as a bus drags their parked car into a transformer",
           "files": [
             "data/editions/2026-12-26/india/9/slide-1.jpg",
             "data/editions/2026-12-26/india/9/slide-2.jpg",
@@ -2525,7 +2539,7 @@
           ],
           "cover": "data/editions/2026-12-26/india/9/slide-1.jpg",
           "small": "data/editions/2026-12-26/india/9/small.jpg",
-          "drawn": "2026-12-26T05:03:29.895Z",
+          "drawn": "2026-12-26T05:06:18.378Z",
           "alts": "data/editions/2026-12-26/india/9/alt.json",
           "caption": "data/editions/2026-12-26/caption-india-9.txt",
           "commentOn": "",
@@ -2534,26 +2548,8 @@
         },
         {
           "kind": "carousel",
-          "id": "india-10",
-          "story": "UP man strangles wife to death over suspected infidelity, kills 6-year-old son who witnessed murder",
-          "files": [
-            "data/editions/2026-12-26/india/10/slide-1.jpg",
-            "data/editions/2026-12-26/india/10/slide-2.jpg",
-            "data/editions/2026-12-26/india/10/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/india/10/slide-1.jpg",
-          "small": "data/editions/2026-12-26/india/10/small.jpg",
-          "drawn": "2026-12-26T05:03:32.144Z",
-          "alts": "data/editions/2026-12-26/india/10/alt.json",
-          "caption": "data/editions/2026-12-26/caption-india-10.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-11",
-          "story": "Auspicious Mandala Puja will be held tomorrow at Sabarimala temple",
+          "story": "Sabarimala stops spot booking, and only those who booked online can go in",
           "files": [
             "data/editions/2026-12-26/india/11/slide-1.jpg",
             "data/editions/2026-12-26/india/11/slide-2.jpg",
@@ -2562,7 +2558,7 @@
           ],
           "cover": "data/editions/2026-12-26/india/11/slide-1.jpg",
           "small": "data/editions/2026-12-26/india/11/small.jpg",
-          "drawn": "2026-12-26T05:03:35.555Z",
+          "drawn": "2026-12-26T05:08:33.453Z",
           "alts": "data/editions/2026-12-26/india/11/alt.json",
           "caption": "data/editions/2026-12-26/caption-india-11.txt",
           "commentOn": "",
@@ -2572,7 +2568,7 @@
         {
           "kind": "carousel",
           "id": "india-12",
-          "story": "19 Sabarimala Pilgrims, Including Three Children, Injured As Mini-Bus Falls Into Gorge In Kerala's Idukki",
+          "story": "Mini-bus with Sabarimala pilgrims falls into a gorge in Idukki, and 19 hurt",
           "files": [
             "data/editions/2026-12-26/india/12/slide-1.jpg",
             "data/editions/2026-12-26/india/12/slide-2.jpg",
@@ -2580,7 +2576,7 @@
           ],
           "cover": "data/editions/2026-12-26/india/12/slide-1.jpg",
           "small": "data/editions/2026-12-26/india/12/small.jpg",
-          "drawn": "2026-12-26T05:03:38.046Z",
+          "drawn": "2026-12-26T05:07:21.035Z",
           "alts": "data/editions/2026-12-26/india/12/alt.json",
           "caption": "data/editions/2026-12-26/caption-india-12.txt",
           "commentOn": "",
@@ -2590,17 +2586,16 @@
         {
           "kind": "carousel",
           "id": "india-13",
-          "story": "Delhi content creator Harsh Yadav ‘thrashed’ in Connaught Place; police take cognisance of social media clip",
+          "story": "Delhi video creator Harsh Yadav says a group beat him up in Connaught Place",
           "files": [
             "data/editions/2026-12-26/india/13/slide-1.jpg",
             "data/editions/2026-12-26/india/13/slide-2.jpg",
             "data/editions/2026-12-26/india/13/slide-3.jpg",
-            "data/editions/2026-12-26/india/13/slide-4.jpg",
-            "data/editions/2026-12-26/india/13/slide-5.jpg"
+            "data/editions/2026-12-26/india/13/slide-4.jpg"
           ],
           "cover": "data/editions/2026-12-26/india/13/slide-1.jpg",
           "small": "data/editions/2026-12-26/india/13/small.jpg",
-          "drawn": "2026-12-26T05:03:42.650Z",
+          "drawn": "2026-12-26T05:06:43.213Z",
           "alts": "data/editions/2026-12-26/india/13/alt.json",
           "caption": "data/editions/2026-12-26/caption-india-13.txt",
           "commentOn": "",
@@ -3338,7 +3333,7 @@
         },
         {
           "headline": "13 dead in fire at retirement home in southern Brazil",
-          "display": "13 dead in fire at retirement home in southern Brazil",
+          "display": "Fire in a home for old people in Brazil kills 14 on Christmas night",
           "original": "13 dead in fire at retirement home in southern Brazil",
           "truncated": false,
           "lostAttribution": false,
@@ -3405,12 +3400,11 @@
           ],
           "passOn": true,
           "link": "https://timesofindia.indiatimes.com/world/rest-of-world/at-least-13-dead-in-fire-at-retirement-home-in-southern-brazil/articleshow/137052520.cms",
-          "summary": "A fire at the Lirio do Campo nursing home in Porto Belo, Brazil, killed at least 13 people.",
+          "summary": "It reportedly began around 7:30 p.m. Friday in Santa Catarina state.",
           "summaryFrom": "standfirst",
           "details": [
-            "A fire at the Lirio do Campo nursing home in Porto Belo, Brazil, killed at least 13 people.",
             "It reportedly began around 7:30 p.m. Friday in Santa Catarina state.",
-            "Seven people were injured, and officials said eight were taken to hospital."
+            "The count of the dead rose to 14, and seven people were pulled out alive."
           ],
           "feedImage": "https://static.toiimg.com/photo/msid-137052607,imgsize-39342.cms",
           "sources": [
@@ -3437,11 +3431,31 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “13 dead in fire at retirement home in southern Brazil”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Fire in a home for old people in Brazil kills 14 on Christmas night”.",
+          "ours": "How the fire at the home in Brazil began is not known yet.",
+          "revised": 5,
+          "looked": [
+            {
+              "say": "Fourteen people, 14, died on Christmas night, and seven were pulled out alive.",
+              "from": [
+                "https://www.metropoles.com/brasil/incendio-em-lar-de-idosos-deixa-13-mortos-em-porto-belo-litoral-de-sc",
+                "https://www.cnnbrasil.com.br/nacional/sul/sc/santa-catarina-decreto-luto-oficial-mortes-casa-repouso/"
+              ]
+            },
+            {
+              "say": "The count of the dead rose to 14, and seven people were pulled out alive.",
+              "from": [
+                "https://www.metropoles.com/brasil/incendio-em-lar-de-idosos-deixa-13-mortos-em-porto-belo-litoral-de-sc",
+                "https://www.cnnbrasil.com.br/nacional/sul/sc/santa-catarina-decreto-luto-oficial-mortes-casa-repouso/"
+              ]
+            }
+          ],
+          "theirHeadline": "13 dead in fire at retirement home in southern Brazil",
+          "ownHeadline": true
         },
         {
           "headline": "US warship spotted off Cuba as fears of military strike mount",
-          "display": "US warship spotted off Cuba as fears of military strike mount",
+          "display": "US warship is filmed off Cuba by passengers on a cruise ship",
           "original": "US warship spotted off Cuba as fears of military strike mount",
           "truncated": false,
           "lostAttribution": false,
@@ -3544,7 +3558,6 @@
           "readFrom": "The Straits Times",
           "more": [
             [
-              "The sighting comes amid mounting tensions between Washington and Havana, with rumours of potential US strikes unsettling Cubans ahead of Christmas.",
               "The US military has conducted a series of maritime and amphibious drills in the Caribbean in recent days, including near its naval base at Guantanamo Bay in Cuba.",
               "The Cuban government has responded by updating its defence plans and stepping up military preparations for possible US attacks."
             ],
@@ -3584,7 +3597,7 @@
           "addedAt": "2026-12-26T05:03:15.311Z",
           "articlePhotoError": "Reuters: the article declares no picture; NDTV: HTTP 403",
           "photo": {
-            "path": "work/photos/world/photo-world-9.jpg",
+            "path": "work/photos/world/own-2026-12-26-world-8.jpg",
             "credit": "Photo: Al Jazeera",
             "license": "publisher",
             "pageUrl": "https://www.aljazeera.com/news/2026/12/26/us-warship-spotted-off-cuban-coast-as-fears-of-strike-grow?traffic_source=rss",
@@ -3597,7 +3610,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US warship spotted off Cuba as fears of military strike mount”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US warship is filmed off Cuba by passengers on a cruise ship”. The card carries the photograph published with the report.",
+          "theirHeadline": "US warship spotted off Cuba as fears of military strike mount",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "Passengers also saw helicopters on the ship, and Trump has not ruled out an attack on Cuba."
         },
         {
           "headline": "5.5-magnitude quake hits Indonesia's Sulawesi Island; no losses reported",
@@ -3703,7 +3720,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “5.5-magnitude quake hits Indonesia's Sulawesi Island; no losses reported”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “5.5-magnitude quake hits Indonesia's Sulawesi Island; no losses reported”.",
+          "withdrawn": "a small tremor with no losses is not news people need"
         }
       ],
       "posts": [
@@ -3748,7 +3766,7 @@
         {
           "kind": "carousel",
           "id": "world-7",
-          "story": "13 dead in fire at retirement home in southern Brazil",
+          "story": "Fire in a home for old people in Brazil kills 14 on Christmas night",
           "files": [
             "data/editions/2026-12-26/world/7/slide-1.jpg",
             "data/editions/2026-12-26/world/7/slide-2.jpg",
@@ -3756,7 +3774,7 @@
           ],
           "cover": "data/editions/2026-12-26/world/7/slide-1.jpg",
           "small": "data/editions/2026-12-26/world/7/small.jpg",
-          "drawn": "2026-12-26T05:03:45.158Z",
+          "drawn": "2026-12-26T05:09:23.780Z",
           "alts": "data/editions/2026-12-26/world/7/alt.json",
           "caption": "data/editions/2026-12-26/caption-world-7.txt",
           "commentOn": "",
@@ -3766,7 +3784,7 @@
         {
           "kind": "carousel",
           "id": "world-8",
-          "story": "US warship spotted off Cuba as fears of military strike mount",
+          "story": "US warship is filmed off Cuba by passengers on a cruise ship",
           "files": [
             "data/editions/2026-12-26/world/8/slide-1.jpg",
             "data/editions/2026-12-26/world/8/slide-2.jpg",
@@ -3776,28 +3794,9 @@
           ],
           "cover": "data/editions/2026-12-26/world/8/slide-1.jpg",
           "small": "data/editions/2026-12-26/world/8/small.jpg",
-          "drawn": "2026-12-26T05:03:49.461Z",
+          "drawn": "2026-12-26T05:07:03.262Z",
           "alts": "data/editions/2026-12-26/world/8/alt.json",
           "caption": "data/editions/2026-12-26/caption-world-8.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-9",
-          "story": "5.5-magnitude quake hits Indonesia's Sulawesi Island; no losses reported",
-          "files": [
-            "data/editions/2026-12-26/world/9/slide-1.jpg",
-            "data/editions/2026-12-26/world/9/slide-2.jpg",
-            "data/editions/2026-12-26/world/9/slide-3.jpg",
-            "data/editions/2026-12-26/world/9/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/world/9/slide-1.jpg",
-          "small": "data/editions/2026-12-26/world/9/small.jpg",
-          "drawn": "2026-12-26T05:03:52.663Z",
-          "alts": "data/editions/2026-12-26/world/9/alt.json",
-          "caption": "data/editions/2026-12-26/caption-world-9.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -4143,21 +4142,209 @@
           "score": 8.5,
           "addedAt": "2026-12-26T05:03:15.311Z",
           "articlePhotoError": "Hindustan Times: the article declares no picture; Press Trust of India: the article declares no picture",
-          "photo": {
-            "path": "work/photos/tech/photo-tech-4.jpg",
-            "credit": "Photo: ET Telecom",
-            "license": "publisher",
-            "pageUrl": "https://telecom.economictimes.indiatimes.com/news/india-proposes-interoperability-portability-in-messaging-apps-verification-of-online-accounts/137051570",
-            "query": "(the article)",
-            "url": "https://etimg.etb2bimg.com/thumb/msid-137051570,imgsize-71514,width-1200,height=627,resizemode-75/policy/india-proposes-interoperability-portability-in-messaging-apps-verification-of-online-accounts.jpg",
-            "size": "1200×627",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “India proposes interoperability, portability in messaging apps, verification of online accounts”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “India proposes interoperability, portability in messaging apps, verification of online accounts”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://telecom.economictimes.indiatimes.com/news/india-proposes-interoperability-portability-in-messaging-apps-verification-of-online-accounts/137051570",
+            "https://etimg.etb2bimg.com/thumb/msid-137051570,imgsize-71514,width-1200,height=627,resizemode-75/policy/india-proposes-interoperability-portability-in-messaging-apps-verification-of-online-accounts.jpg"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1,
+          "withdrawn": "told again in our own words, from the people's side: what would change, what nobody has answered, and how to have a say"
+        },
+        {
+          "headline": "India asks if WhatsApp messages could go to people on other apps",
+          "display": "India wants views on letting chats cross from one app to another",
+          "original": "WhatsApp users should be able to message Zoho's Arattai",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "desk": "tech",
+          "conflicts": [],
+          "followsUp": null,
+          "source": "ThePrint · Free Press Journal · Hindustan Times · Business Upturn",
+          "sourceNames": [
+            "ThePrint",
+            "Free Press Journal",
+            "Hindustan Times",
+            "Business Upturn"
+          ],
+          "corroboration": 4,
+          "link": "https://theprint.in/tech/whatsapp-users-should-be-able-to-message-zohos-arattai-interoperability-a-must-says-it-minister/3136070/",
+          "summary": "A paper put out on December 24 asks if messaging apps should let people write to each other across apps, where that can be done.",
+          "summaryFrom": "article",
+          "details": [
+            "A paper put out on December 24 asks if messaging apps should let people write to each other across apps, where that can be done.",
+            "WhatsApp messages are locked, so that only the two people talking can read them. How that would work between two apps is not said.",
+            "The same paper asks about checking who is behind an account and taking fake ones down."
+          ],
+          "more": [
+            [
+              "Views can be sent through the MyGov website or by email."
+            ]
+          ],
+          "sources": [
+            {
+              "source": "ThePrint",
+              "title": "WhatsApp users should be able to message Zoho's Arattai",
+              "link": "https://theprint.in/tech/whatsapp-users-should-be-able-to-message-zohos-arattai-interoperability-a-must-says-it-minister/3136070/"
+            },
+            {
+              "source": "Free Press Journal",
+              "title": "Indian Govt Proposes UPI-Like Interoperability For Messaging Apps",
+              "link": "https://www.freepressjournal.in/tech/indian-govt-proposes-upi-like-interoperability-for-messaging-apps-such-as-whatsapp-arattai-what-does-this-mean"
+            },
+            {
+              "source": "Hindustan Times",
+              "title": "Govt proposes interoperability, portability in messaging apps",
+              "link": "https://www.hindustantimes.com/india-news/govt-proposes-interoperability-portability-in-messaging-apps-verification-of-online-accounts-101798218011918.html"
+            },
+            {
+              "source": "Business Upturn",
+              "title": "India proposes cross-app messaging",
+              "link": "https://businessupturn.com/technology/india-proposes-cross-app-messaging-so-whatsapp-users-could-reach-arattai/"
+            }
+          ],
+          "titles": [
+            "WhatsApp users should be able to message Zoho's Arattai",
+            "Indian Govt Proposes UPI-Like Interoperability For Messaging Apps",
+            "Govt proposes interoperability, portability in messaging apps",
+            "India proposes cross-app messaging"
+          ],
+          "published": "2026-12-26T04:30:00Z",
+          "section": "tech",
+          "tier": "lead",
+          "score": 10,
+          "addedAt": "2026-12-26T05:08:55.005Z",
+          "layout": "breaking",
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “India wants views on letting chats cross from one app to another”.",
+          "ours": "It is only an idea for now, and anybody can send their view until January 31.",
+          "ownHeadline": true,
+          "coverLine": "WhatsApp to any app",
+          "hook": "What if WhatsApp could message people who don't have it?",
+          "told": [
+            "India is asking if messages could travel between apps, so that you could write to somebody who uses a different one.",
+            "That is how UPI works already, where money goes from one app to another and nobody asks which one you have.",
+            "But a message on WhatsApp is locked, so that only the two of you can read it, and nobody has said how that lock would hold between two apps.",
+            "The same paper also asks about checking who is behind an account, and taking the fake ones down.",
+            "It is only an idea for now, and anybody can say what they think of it until January 31."
+          ],
+          "whole": {
+            "news": "India is asking if messages could travel between apps, so that you could write to somebody who uses a different one.",
+            "matters": "But a message on WhatsApp is locked, so that only the two of you can read it, and nobody has said how that lock would hold between two apps."
+          },
+          "toldAt": "2026-12-26T05:08:55.005Z",
+          "looked": [
+            {
+              "say": "A consultation paper on online safety, put out in India on December 24, 2026, asks if messaging apps should let people send messages to people who use other apps, where that can be done.",
+              "from": [
+                "https://theprint.in/tech/whatsapp-users-should-be-able-to-message-zohos-arattai-interoperability-a-must-says-it-minister/3136070/",
+                "https://businessupturn.com/technology/india-proposes-cross-app-messaging-so-whatsapp-users-could-reach-arattai/"
+              ]
+            },
+            {
+              "say": "The idea is likened to UPI, where money goes from one app to another.",
+              "from": [
+                "https://www.freepressjournal.in/tech/indian-govt-proposes-upi-like-interoperability-for-messaging-apps-such-as-whatsapp-arattai-what-does-this-mean",
+                "https://businessupturn.com/technology/india-proposes-cross-app-messaging-so-whatsapp-users-could-reach-arattai/"
+              ]
+            },
+            {
+              "say": "WhatsApp messages are locked end to end, so that only the two people talking can read them; the paper does not say how that would be kept between two apps.",
+              "from": [
+                "https://www.freepressjournal.in/tech/indian-govt-proposes-upi-like-interoperability-for-messaging-apps-such-as-whatsapp-arattai-what-does-this-mean",
+                "https://businessupturn.com/technology/india-proposes-cross-app-messaging-so-whatsapp-users-could-reach-arattai/"
+              ]
+            },
+            {
+              "say": "The paper also asks about checking who is behind an account, and about taking fake accounts down.",
+              "from": [
+                "https://www.hindustantimes.com/india-news/govt-proposes-interoperability-portability-in-messaging-apps-verification-of-online-accounts-101798218011918.html",
+                "https://asiadaily.org/news/23872/"
+              ]
+            },
+            {
+              "say": "It is a proposal, not a rule. Anybody can send their view until January 31, 2027, through the MyGov website or by email.",
+              "from": [
+                "https://www.freepressjournal.in/tech/indian-govt-proposes-upi-like-interoperability-for-messaging-apps-such-as-whatsapp-arattai-what-does-this-mean",
+                "https://asiadaily.org/news/23872/"
+              ]
+            }
+          ],
+          "ask": "Would you want messages between apps?",
+          "send": "someone who is not on WhatsApp",
+          "scenes": [
+            {
+              "say": 1,
+              "word": "between",
+              "kind": "list",
+              "title": "A message could go from",
+              "items": [
+                {
+                  "label": "Your app",
+                  "icon": "smartphone"
+                },
+                {
+                  "label": "To any other app",
+                  "icon": "message-square"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 2,
+              "word": "UPI",
+              "kind": "number",
+              "big": "Like UPI",
+              "small": "money goes from app to app",
+              "icon": "indian-rupee",
+              "stay": true
+            },
+            {
+              "say": 3,
+              "word": "locked",
+              "kind": "number",
+              "big": "What of the lock?",
+              "small": "only the two of you can read it",
+              "icon": "lock",
+              "stay": true
+            },
+            {
+              "say": 4,
+              "word": "checking",
+              "kind": "number",
+              "big": "Who is behind it?",
+              "small": "checks on accounts, as well",
+              "icon": "id-card",
+              "stay": true
+            },
+            {
+              "say": 5,
+              "word": "anybody",
+              "kind": "number",
+              "big": "January 31",
+              "small": "the last day to have your say",
+              "icon": "calendar",
+              "stay": true
+            }
+          ],
+          "plate": {
+            "icons": [
+              "message-square",
+              "smartphone",
+              "lock"
+            ],
+            "tone": "plum"
+          },
+          "byHand": true,
+          "stat": null,
+          "backdrop": "editorial",
+          "revised": 1
         }
       ],
       "posts": [
@@ -4183,19 +4370,19 @@
         },
         {
           "kind": "carousel",
-          "id": "tech-3",
-          "story": "India proposes interoperability, portability in messaging apps, verification of online accounts",
+          "id": "tech-4",
+          "story": "India wants views on letting chats cross from one app to another",
           "files": [
-            "data/editions/2026-12-26/tech/3/slide-1.jpg",
-            "data/editions/2026-12-26/tech/3/slide-2.jpg",
-            "data/editions/2026-12-26/tech/3/slide-3.jpg",
-            "data/editions/2026-12-26/tech/3/slide-4.jpg"
+            "data/editions/2026-12-26/tech/4/slide-1.jpg",
+            "data/editions/2026-12-26/tech/4/slide-2.jpg",
+            "data/editions/2026-12-26/tech/4/slide-3.jpg",
+            "data/editions/2026-12-26/tech/4/slide-4.jpg"
           ],
-          "cover": "data/editions/2026-12-26/tech/3/slide-1.jpg",
-          "small": "data/editions/2026-12-26/tech/3/small.jpg",
-          "drawn": "2026-12-26T05:03:57.123Z",
-          "alts": "data/editions/2026-12-26/tech/3/alt.json",
-          "caption": "data/editions/2026-12-26/caption-tech-3.txt",
+          "cover": "data/editions/2026-12-26/tech/4/slide-1.jpg",
+          "small": "data/editions/2026-12-26/tech/4/small.jpg",
+          "drawn": "2026-12-26T05:09:15.368Z",
+          "alts": "data/editions/2026-12-26/tech/4/alt.json",
+          "caption": "data/editions/2026-12-26/caption-tech-4.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -4954,7 +5141,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “South Africa Women suffer injury blow ahead of India T20Is as Reyneke, Marx ruled out”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “South Africa Women suffer injury blow ahead of India T20Is as Reyneke, Marx ruled out”. The card carries the photograph published with the report.",
+          "withdrawn": "an injury note before a series, with nothing played yet"
         }
       ],
       "posts": [
@@ -5255,25 +5443,6 @@
             ]
           },
           "alone": "2026-12-26T04:56:30.503Z"
-        },
-        {
-          "kind": "carousel",
-          "id": "sports-4",
-          "story": "South Africa Women suffer injury blow ahead of India T20Is as Reyneke, Marx ruled out",
-          "files": [
-            "data/editions/2026-12-26/sports/4/slide-1.jpg",
-            "data/editions/2026-12-26/sports/4/slide-2.jpg",
-            "data/editions/2026-12-26/sports/4/slide-3.jpg",
-            "data/editions/2026-12-26/sports/4/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/sports/4/slide-1.jpg",
-          "small": "data/editions/2026-12-26/sports/4/small.jpg",
-          "drawn": "2026-12-26T05:04:00.631Z",
-          "alts": "data/editions/2026-12-26/sports/4/alt.json",
-          "caption": "data/editions/2026-12-26/caption-sports-4.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
         }
       ]
     },
@@ -6851,59 +7020,33 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “'This time, we did it right': JK Rowling shades OG Harry Potter film series as HBO reboot show, fans livid”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “'This time, we did it right': JK Rowling shades OG Harry Potter film series as HBO reboot show, fans livid”. The card carries the photograph published with the report.",
+          "withdrawn": "a remark on social media and people's anger at it"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "entertainment-1",
-          "story": "'This time, we did it right': JK Rowling shades OG Harry Potter film series as HBO reboot show, fans livid",
-          "files": [
-            "data/editions/2026-12-26/entertainment/1/slide-1.jpg",
-            "data/editions/2026-12-26/entertainment/1/slide-2.jpg",
-            "data/editions/2026-12-26/entertainment/1/slide-3.jpg",
-            "data/editions/2026-12-26/entertainment/1/slide-4.jpg",
-            "data/editions/2026-12-26/entertainment/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-26/entertainment/1/slide-1.jpg",
-          "small": "data/editions/2026-12-26/entertainment/1/small.jpg",
-          "drawn": "2026-12-26T05:04:05.816Z",
-          "alts": "data/editions/2026-12-26/entertainment/1/alt.json",
-          "caption": "data/editions/2026-12-26/caption-entertainment-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: also carried by Deccan Herald — not counted as corroboration.",
-    "INDIA: \"Jaipur: Govt bus hits car, drags it into tra…\" — The second card says “massive” — a verdict on the event. It is the outlet’s word.",
-    "INDIA: \"Jaipur: Govt bus hits car, drags it into tra…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Four killed after speeding Rajasthan bus crashes into parked car in Jaipur”.",
-    "INDIA: \"Jaipur: Govt bus hits car, drags it into tra…\" — Deccan Herald and Press Trust of India carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
-    "INDIA: \"UP man strangles wife to death over suspecte…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “UP Man Kills Wife Over Affair Suspicion, Then Son Who Witnessed Murder”.",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: \"Four die near Jaipur as a bus drags their pa…\" — The second card says “massive” — a verdict on the event. It is the outlet’s word.",
+    "INDIA: \"Four die near Jaipur as a bus drags their pa…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Four killed after speeding Rajasthan bus crashes into parked car in Jaipur”.",
+    "INDIA: \"Four die near Jaipur as a bus drags their pa…\" — Deccan Herald and Press Trust of India carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: the only picture any outlet offered is 510×287 — smaller than the card, so it will look soft.",
     "INTERNATIONAL: \"Kuwait says the drones sent at it on Thursda…\" — The headline keeps this as somebody’s account; Dawn states it as fact: “Thursday drone attacks on Kuwait were launched from Iraqi territory: Kuwaiti foreign ministry”.",
     "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INTERNATIONAL: \"13 dead in fire at retirement home in southe…\" — Told only by Indian outlets (Times of India, NDTV) — no outlet from any other country is among the sources.",
+    "INTERNATIONAL: \"Fire in a home for old people in Brazil kill…\" — Told only by Indian outlets (Times of India, NDTV) — no outlet from any other country is among the sources.",
     "INTERNATIONAL: no photo — every candidate failed to download (only 12 KB — furniture, not a photograph)",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
-    "INTERNATIONAL: \"US warship spotted off Cuba as fears of mili…\" — Reuters and The Straits Times carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
-    "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "TECHNOLOGY: also carried by Hindustan Times — not counted as corroboration.",
-    "SPORTS: also carried by The Tribune — not counted as corroboration.",
-    "SPORTS: \"South Africa Women suffer injury blow ahead …\" — The Tribune and ANI News carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
-    "ENTERTAINMENT: \"'This time, we did it right': JK Rowling sha…\" — The headline keeps this as somebody’s account; BBC News states it as fact: “Harry Potter fans and critics give their verdicts on new TV show”.",
+    "INTERNATIONAL: \"US warship is filmed off Cuba by passengers …\" — Reuters and The Straits Times carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
-    "9 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "5 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-26T04:55:36.974Z",
-  "checkedAt": "2026-12-26T03:54:15.648Z",
-  "toppedAt": "2026-12-26T05:03:15.311Z"
+  "revisedAt": "2026-12-26T05:09:20.423Z",
+  "checkedAt": "2026-12-26T05:08:55.005Z",
+  "toppedAt": "2026-12-26T05:08:55.005Z"
 }
