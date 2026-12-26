@@ -163,9 +163,10 @@ const MADE_UP = /collage|fotojet|^interactive[-_]|montage|composite|split-?scree
 /* What a newsroom shows where it has no picture: its own name. "abc_news_default_2000x2000_…" opened the Reel of a novelist in
    Mexico, came back twice and ended it (24 December, seen before it was sent). */
 /* …and a card its page is shared with, or a graphic made for the day's weather, by the folder it is kept in. */
-const MADE_FOLDER = /\/(?:template\/images?|og(?:-images?)?|opengraph(?:-image)?|social-cards?|share-cards?)\//i;
+const MADE_FOLDER = /\/(?:template\/images?|og(?:-images?)?|opengraph(?:-image)?|social-cards?|share-cards?|_share(?:s|d)?|share-images?)\//i;   // "…/_share/ai_df2f69…_en.jpg": a drawing with the page's title on it, in the robots' Reel (26 December)
+const DRAWN_BY_AI = /^ai[-_][0-9a-f]{8,}|(?:^|[-_ ])(?:ai[-_ ]?generated|chatgpt[-_ ]?image|gemini[-_ ]?generated|midjourney|dall[-_]?e)(?:[-_. \d]|$)/i;
 const STAND_IN = /news[-_]?default|(?:^|[-_])default[-_](?:image|img|thumb|og|share|social|logo|\d{3,4}x\d{3,4})|place-?holder|fall-?back|no[-_]?image|(?:^|[-_])(?:site|share|social|og)[-_](?:logo|image|default)/i;
-export const isStockish = url => STOCKISH.test(String(url || '')) || isGenericName(url) || MADE_FOLDER.test(String(url || '').split('?')[0]) || [MADE_UP, STAND_IN].some(x => x.test(String(url || '').split('?')[0].split('/').pop() || ''));
+export const isStockish = url => STOCKISH.test(String(url || '')) || isGenericName(url) || MADE_FOLDER.test(String(url || '').split('?')[0]) || [MADE_UP, STAND_IN, DRAWN_BY_AI].some(x => x.test(String(url || '').split('?')[0].split('/').pop() || ''));
 
 /* A picture its newsroom put up a week or more before the story: a file
    picture, whatever it shows. Many addresses say when ("…/uploads/2026/11/
