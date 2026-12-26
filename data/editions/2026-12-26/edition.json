@@ -4049,7 +4049,11 @@
           },
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-26T03:46:54.177Z",
+            "made": "business-1-moving"
+          }
         }
       ],
       "posts": [
@@ -4071,6 +4075,193 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "business-1-moving",
+          "of": "business-1",
+          "story": "From January 1, airlines have to show what cancelling costs before you book",
+          "files": [
+            "data/editions/2026-12-26/business/1/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-26/business/1/moving-cover.jpg",
+          "poster": "data/editions/2026-12-26/business/1/moving-cover.jpg",
+          "small": "data/editions/2026-12-26/business/1/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-26/caption-business-1-moving.txt",
+          "alts": "",
+          "coverKey": "1|What cancelling costs",
+          "drawn": "2026-12-26T03:46:54.177Z",
+          "seconds": 30,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-26T03:46:54.177Z",
+            "script": "The rule makes airlines show the price of cancelling, and does not make cancelling any cheaper.",
+            "headline": "From January 1, airlines have to show what cancelling costs before you book",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 19,
+            "asked": "[null,null,null]",
+            "send": "someone who books the flights",
+            "better": [
+              "The camera finds the face, turned aside or not, and never cuts it off",
+              "Who is spoken of stays on the screen while they are spoken of",
+              "A drawing stands on the picture just seen, not always on the first one",
+              "In a list, the line being said is the one that stands out",
+              "Things to do one after another are numbered: one, two, three"
+            ],
+            "measured": {
+              "shot": 3.49,
+              "wpm": 206,
+              "sharp": 1440,
+              "asks": 2,
+              "mine": 1,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 5.87,
+              "quiet": false
+            },
+            "hook": "What do you lose if you cancel a flight?",
+            "heard": 0.9831649831649831,
+            "look": "frame",
+            "mood": "economy",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                2.8,
+                0
+              ],
+              [
+                6.3,
+                1
+              ],
+              [
+                8.5,
+                1
+              ],
+              [
+                10.6,
+                2
+              ],
+              [
+                12.9,
+                3
+              ],
+              [
+                15.8,
+                3
+              ],
+              [
+                19.3,
+                0
+              ],
+              [
+                22.1,
+                4
+              ],
+              [
+                24.9,
+                5
+              ]
+            ],
+            "narration": "What do you lose if you cancel a flight? From January 1, airlines in India have to tell you that before you book, and show it on the ticket as well. They also have to say when you would get your money back. The basic fare, the taxes and the fees already had to be there, so this is the part that was missing. But it does not make cancelling any cheaper, and there is still no limit on the fare itself. So read that line before you pay for the ticket.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "before",
+                "kind": "number",
+                "big": "Before you book",
+                "small": "from January 1, and on the ticket",
+                "icon": "plane",
+                "stay": true
+              },
+              {
+                "say": 2,
+                "word": "when",
+                "kind": "list",
+                "title": "New on the page",
+                "items": [
+                  {
+                    "label": "What you lose if you cancel",
+                    "icon": "indian-rupee"
+                  },
+                  {
+                    "label": "When you get money back",
+                    "icon": "clock"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 3,
+                "word": "basic",
+                "kind": "list",
+                "title": "There already",
+                "items": [
+                  {
+                    "label": "The basic fare",
+                    "icon": "tickets"
+                  },
+                  {
+                    "label": "The taxes",
+                    "icon": "landmark"
+                  },
+                  {
+                    "label": "The fees",
+                    "icon": "banknote"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 4,
+                "word": "limit",
+                "kind": "number",
+                "big": "Still no limit",
+                "small": "on the fare itself",
+                "icon": "trending-up",
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "line",
+                "kind": "number",
+                "big": "Read that line",
+                "small": "before you pay for the ticket",
+                "icon": "search",
+                "stay": true
+              }
+            ],
+            "plate": {
+              "icons": [
+                "plane",
+                "indian-rupee",
+                "tickets"
+              ],
+              "tone": "teal"
+            },
+            "pictures": [
+              {
+                "url": "drawn:plane+indian-rupee+tickets",
+                "pageUrl": null,
+                "look": "4d0f2b2b2b8f4dd6",
+                "middle": "4d0f2b2b2b8f0d54"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     }
@@ -4082,7 +4273,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "3 of 9 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-26T03:23:14.184Z",
+  "revisedAt": "2026-12-26T03:46:54.177Z",
   "checkedAt": "2026-12-26T03:34:07.410Z",
   "toppedAt": "2026-12-26T03:34:07.410Z"
 }
