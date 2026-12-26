@@ -12569,6 +12569,13 @@ ok('and the word above the headline follows the desk',
     && !MO.underTheBlamed(null).length && !MO.underTheBlamed({ told: ['Nine overs, no runs.'], parts: [{ seconds: 3, times: [0, 1, 2, 2.5] }] }, [[0, 0]], 2).length && /underTheBlamed\(await/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')), JSON.stringify(got));
 }
 
+/* The shrew of Colorado's two years were drawn as the word "undefined", twice, and nothing refused it (2026-12-26). */
+{
+  const SC = await import('./lib/scenes.mjs'), st = { headline: 'A shrew found in 2012', hook: 'x', told: ['It was found in 2012 and named in 2026.'], published: '2026-12-22T12:00:00Z' };
+  const why = items => SC.whyNotScenes([{ say: 1, kind: 'years', items }], st).join(' | ');
+  ok('a drawing of years says each year and what happened in it, or is refused', !why([{ y: '2012', t: 'Found' }, { y: '2026', t: 'Named' }]) && /each year is/.test(why([{ year: 2012, label: 'Found' }, { year: 2026, label: 'Named' }])) && /each year is/.test(why([{ y: '2012', t: 'Found' }, { y: '2026' }])));
+}
+
 /* Eight stories of 2026-12-24 had no honest photograph, and no Reel: one may be drawn from end to end. */
 {
   const SC = await import('./lib/scenes.mjs'), MO = await import('./lib/motion.mjs'), AU = await import('./lib/auto.mjs'), src = f => readFileSync(join(TEST_ROOT, 'automation', f), 'utf8');
