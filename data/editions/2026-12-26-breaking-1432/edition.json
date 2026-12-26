@@ -511,8 +511,16 @@
               "word": "Seven",
               "kind": "number",
               "big": "7 killed",
-              "small": "and 60 hurt, the army says",
+              "small": "medical workers say",
               "icon": "school"
+            },
+            {
+              "say": 2,
+              "word": "60",
+              "kind": "number",
+              "big": "60 hurt",
+              "small": "the army says",
+              "icon": "hospital"
             },
             {
               "say": 3,
@@ -528,8 +536,7 @@
                   "label": "The Houthis: no answer at once",
                   "icon": "message-square"
                 }
-              ],
-              "stay": true
+              ]
             },
             {
               "say": 4,
@@ -538,6 +545,15 @@
               "big": "A mountain",
               "small": "over the city, the Houthis say",
               "icon": "mountain"
+            },
+            {
+              "say": 5,
+              "word": "school",
+              "kind": "number",
+              "big": "No safer",
+              "small": "than the homes they left",
+              "icon": "house",
+              "stay": true
             }
           ],
           "pagesAt": "2026-12-26T14:34:18.872Z",
@@ -550,7 +566,14 @@
             "now:https://www.trtworld.com/article/d0ee7e9a1af0"
           ],
           "where": "Taiz · Saturday",
-          "movingTried": "2026-12-26T14:49:52.984Z"
+          "plate": {
+            "icons": [
+              "school",
+              "house",
+              "shield-alert"
+            ],
+            "tone": "indigo"
+          }
         }
       ],
       "posts": [
