@@ -3864,22 +3864,10 @@
             {
               "say": 2,
               "word": "permit",
-              "kind": "list",
-              "title": "How he got out",
-              "items": [
-                {
-                  "label": "A legal permit",
-                  "icon": "file-text"
-                },
-                {
-                  "label": "Vets, for a safe journey",
-                  "icon": "stethoscope"
-                },
-                {
-                  "label": "A sanctuary",
-                  "icon": "tree-pine"
-                }
-              ]
+              "kind": "number",
+              "big": "A legal permit",
+              "small": "was needed to take him away",
+              "icon": "file-text"
             },
             {
               "say": 4,
@@ -3932,7 +3920,61 @@
               "url": "https://www.newsefir.net/wp-content/uploads/2026/12/efir-c3b4ccee05e58372fe446dd3a055484b.jpg",
               "page": "https://www.newsefir.net/en/post/bears-rescued-armenia-restaurant-cage"
             }
-          ]
+          ],
+          "onlyPictures": [
+            "1f57591ebe02f667eaeeb43952d84ef2",
+            "4f03a3f9c8a7a2c5a27516f09e9cac13",
+            "bears-rescued-after-decade-trapped-in-concrete-cage",
+            "2d71986f73dc42b5a6b8fd40ea3ec1bf",
+            "efir-c3b4ccee05e58372fe446dd3a055484b"
+          ],
+          "openWith": "2d71986f73dc42b5a6b8fd40ea3ec1bf",
+          "pictureHold": [
+            {
+              "match": "2d71986f73dc42b5a6b8fd40ea3ec1bf",
+              "at": 0.42
+            },
+            {
+              "match": "4f03a3f9c8a7a2c5a27516f09e9cac13",
+              "at": 0.5
+            },
+            {
+              "match": "1f57591ebe02f667eaeeb43952d84ef2",
+              "at": 0.5
+            },
+            {
+              "match": "bears-rescued-after-decade-trapped-in-concrete-cage",
+              "at": 0.58
+            }
+          ],
+          "pictureAt": [
+            {
+              "match": "1f57591ebe02f667eaeeb43952d84ef2",
+              "say": 1,
+              "word": "Bruno"
+            },
+            {
+              "match": "bears-rescued-after-decade-trapped-in-concrete-cage",
+              "say": 1,
+              "word": "concrete"
+            },
+            {
+              "match": "efir-c3b4ccee05e58372fe446dd3a055484b",
+              "say": 2,
+              "word": "vets"
+            },
+            {
+              "match": "4f03a3f9c8a7a2c5a27516f09e9cac13",
+              "say": 3,
+              "word": "snowed"
+            },
+            {
+              "match": "2d71986f73dc42b5a6b8fd40ea3ec1bf",
+              "say": 3,
+              "word": "came"
+            }
+          ],
+          "where": "Armenia · This month"
         },
         {
           "headline": "A man of 81 can stop mowing lawns, after people give over a million dollars",
