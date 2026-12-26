@@ -4651,7 +4651,11 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "revised": 1
+          "revised": 1,
+          "moving": {
+            "at": "2026-12-26T05:27:13.347Z",
+            "made": "tech-4-moving"
+          }
         }
       ],
       "posts": [
@@ -4693,6 +4697,201 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "tech-4-moving",
+          "of": "tech-4",
+          "story": "India wants views on letting chats cross from one app to another",
+          "files": [
+            "data/editions/2026-12-26/tech/4/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-26/tech/4/moving-cover.jpg",
+          "poster": "data/editions/2026-12-26/tech/4/moving-cover.jpg",
+          "small": "data/editions/2026-12-26/tech/4/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-26/caption-tech-4-moving.txt",
+          "alts": "",
+          "coverKey": "1|WhatsApp to any app",
+          "drawn": "2026-12-26T05:27:13.347Z",
+          "seconds": 41,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-26T05:27:13.347Z",
+            "script": "It is only an idea for now, and anybody can send their view until January 31.",
+            "headline": "India wants views on letting chats cross from one app to another",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 19,
+            "asked": "[null,null,null]",
+            "send": "someone who is not on WhatsApp",
+            "better": [
+              "The camera finds the face, turned aside or not, and never cuts it off",
+              "Who is spoken of stays on the screen while they are spoken of",
+              "A drawing stands on the picture just seen, not always on the first one",
+              "In a list, the line being said is the one that stands out",
+              "Things to do one after another are numbered: one, two, three"
+            ],
+            "measured": {
+              "shot": 3.46,
+              "wpm": 188,
+              "sharp": 1440,
+              "asks": 2,
+              "mine": 1,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 5.48,
+              "quiet": false
+            },
+            "hook": "What if WhatsApp could message people who don't have it?",
+            "heard": 0.9912280701754387,
+            "look": "frame",
+            "mood": "science",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.6,
+                0
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                8.4,
+                1
+              ],
+              [
+                11.3,
+                2
+              ],
+              [
+                13.8,
+                2
+              ],
+              [
+                16.4,
+                2
+              ],
+              [
+                18.5,
+                3
+              ],
+              [
+                22,
+                3
+              ],
+              [
+                24.5,
+                3
+              ],
+              [
+                27.8,
+                4
+              ],
+              [
+                29.7,
+                4
+              ],
+              [
+                32.3,
+                0
+              ],
+              [
+                34,
+                5
+              ],
+              [
+                35.8,
+                5
+              ]
+            ],
+            "narration": "What if WhatsApp could message people who don't have it? India is asking if messages could travel between apps, so that you could write to somebody who uses a different one. That is how UPI works already, where money goes from one app to another and nobody asks which one you have. But a message on WhatsApp is locked, so that only the two of you can read it, and nobody has said how that lock would hold between two apps. The same paper also asks about checking who is behind an account, and taking the fake ones down. It is only an idea for now, and anybody can say what they think of it until January 31.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "between",
+                "kind": "list",
+                "title": "A message could go from",
+                "items": [
+                  {
+                    "label": "Your app",
+                    "icon": "smartphone"
+                  },
+                  {
+                    "label": "To any other app",
+                    "icon": "message-square"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 2,
+                "word": "UPI",
+                "kind": "number",
+                "big": "Like UPI",
+                "small": "money goes from app to app",
+                "icon": "indian-rupee",
+                "stay": true
+              },
+              {
+                "say": 3,
+                "word": "locked",
+                "kind": "number",
+                "big": "What of the lock?",
+                "small": "only the two of you can read it",
+                "icon": "lock",
+                "stay": true
+              },
+              {
+                "say": 4,
+                "word": "checking",
+                "kind": "number",
+                "big": "Who is behind it?",
+                "small": "checks on accounts, as well",
+                "icon": "id-card",
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "anybody",
+                "kind": "number",
+                "big": "January 31",
+                "small": "the last day to have your say",
+                "icon": "calendar",
+                "stay": true
+              }
+            ],
+            "plate": {
+              "icons": [
+                "message-square",
+                "smartphone",
+                "lock"
+              ],
+              "tone": "plum"
+            },
+            "pictures": [
+              {
+                "url": "drawn:message-square+smartphone+lock",
+                "pageUrl": null,
+                "look": "ce0f2b2d2b8f8e6b",
+                "middle": "ce0f2b2d2b0f8e6a"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -7353,7 +7552,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "5 of 18 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-26T05:25:28.597Z",
+  "revisedAt": "2026-12-26T05:27:13.347Z",
   "checkedAt": "2026-12-26T05:25:14.139Z",
   "toppedAt": "2026-12-26T05:25:14.139Z"
 }
