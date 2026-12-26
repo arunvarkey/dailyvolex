@@ -1489,7 +1489,11 @@
           },
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-26T02:58:11.845Z",
+            "made": "india-8-moving"
+          }
         }
       ],
       "posts": [
@@ -1531,6 +1535,213 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-8-moving",
+          "of": "india-8",
+          "story": "At least 18 trains lose their superfast name on January 1, and cost less",
+          "files": [
+            "data/editions/2026-12-26/india/8/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-26/india/8/moving-cover.jpg",
+          "poster": "data/editions/2026-12-26/india/8/moving-cover.jpg",
+          "small": "data/editions/2026-12-26/india/8/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-26/caption-india-8-moving.txt",
+          "alts": "",
+          "coverKey": "1|The price of being slow",
+          "drawn": "2026-12-26T02:58:11.845Z",
+          "seconds": 39,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-26T02:58:11.845Z",
+            "script": "Shramjeevi and Sapt Kranti are two of them, and their numbers change on the same day.",
+            "headline": "At least 18 trains lose their superfast name on January 1, and cost less",
+            "figures": [
+              "18"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 19,
+            "asked": "[null,null,null]",
+            "send": "someone who goes home by train",
+            "better": [
+              "The camera finds the face, turned aside or not, and never cuts it off",
+              "Who is spoken of stays on the screen while they are spoken of",
+              "A drawing stands on the picture just seen, not always on the first one",
+              "In a list, the line being said is the one that stands out",
+              "Things to do one after another are numbered: one, two, three"
+            ],
+            "measured": {
+              "shot": 3.13,
+              "wpm": 199,
+              "sharp": 1440,
+              "asks": 2,
+              "mine": 1,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 6.14,
+              "quiet": false
+            },
+            "hook": "Some train tickets get cheaper on January 1, for being slow.",
+            "heard": 0.9573622279769207,
+            "look": "frame",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.1,
+                1
+              ],
+              [
+                7.2,
+                1
+              ],
+              [
+                10.1,
+                2
+              ],
+              [
+                12.6,
+                3
+              ],
+              [
+                15.5,
+                3
+              ],
+              [
+                17.7,
+                3
+              ],
+              [
+                20.3,
+                4
+              ],
+              [
+                22.2,
+                4
+              ],
+              [
+                24.2,
+                5
+              ],
+              [
+                26.9,
+                5
+              ],
+              [
+                29.5,
+                5
+              ],
+              [
+                31.6,
+                0
+              ],
+              [
+                34.3,
+                6
+              ]
+            ],
+            "narration": "Some train tickets get cheaper on January 1, for being slow. At least 18 trains in India have not kept up the speed that a superfast train has to, so they lose the name, and the extra charge with it. That is up to 30 rupees off a ticket in sleeper class, and up to 75 rupees off in the highest AC class. But each of them gets a new number as well, and that could catch people out. Two of them are the Shramjeevi Express, between Rajgir and New Delhi, and the Sapt Kranti, between Muzaffarpur and Anand Vihar in Delhi. So if you travel in January, look for your train by its name before you book.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "18",
+                "kind": "number",
+                "big": "18 or more trains",
+                "small": "too slow to be called superfast",
+                "icon": "train-front"
+              },
+              {
+                "say": 1,
+                "word": "extra",
+                "kind": "number",
+                "big": "No extra charge",
+                "small": "it goes with the name",
+                "icon": "ban",
+                "stay": true
+              },
+              {
+                "say": 2,
+                "word": "30",
+                "kind": "list",
+                "title": "Off your ticket, up to",
+                "items": [
+                  {
+                    "label": "Sleeper: ₹30",
+                    "icon": "indian-rupee"
+                  },
+                  {
+                    "label": "Highest AC: ₹75",
+                    "icon": "indian-rupee"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 3,
+                "word": "new",
+                "kind": "number",
+                "big": "A new number",
+                "small": "for every one of them",
+                "icon": "tickets",
+                "stay": true
+              },
+              {
+                "say": 4,
+                "word": "Shramjeevi",
+                "kind": "list",
+                "title": "From January 1",
+                "items": [
+                  {
+                    "label": "Shramjeevi: 12391 becomes 13291"
+                  },
+                  {
+                    "label": "Sapt Kranti: 12557 becomes 15577"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "name",
+                "kind": "number",
+                "big": "Search by name",
+                "small": "before you book for January",
+                "icon": "search",
+                "stay": true
+              }
+            ],
+            "plate": {
+              "icons": [
+                "train-front",
+                "indian-rupee",
+                "tickets"
+              ],
+              "tone": "forest"
+            },
+            "pictures": [
+              {
+                "url": "drawn:train-front+indian-rupee+tickets",
+                "pageUrl": null,
+                "look": "4c172b292b0ecfb5",
+                "middle": "4d172b292b0f4eb5"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -3023,10 +3234,6 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "moving": {
-            "at": "2026-12-26T02:55:40.100Z",
-            "made": "science-1-moving"
-          },
           "hadPictures": [
             {
               "url": "https://www.earth.com/assets/_next/image/?url=%2Fimg%2F16x9%2F1920%2Fmedia-2026%2F2026%2F12%2F10094917%2Fbaboon-learning.jpg&w=1200&q=75",
@@ -3034,14 +3241,6 @@
             },
             {
               "url": "https://storage.ghost.io/c/0f/76/0f76b548-bc58-4f25-abc3-3f5ebca07da4/content/images/2026/12/data-src-image-5a56323a-9cb4-4c5b-948b-830deac5e512-1.jpeg",
-              "page": "https://www.404media.co/just-like-us-baboons-love-to-play-games-on-touchscreens-scientists-discover/"
-            },
-            {
-              "url": "https://storage.ghost.io/c/0f/76/0f76b548-bc58-4f25-abc3-3f5ebca07da4/content/images/2026/12/data-src-image-1155ea4f-e48c-469c-af09-64375a195e67.jpeg",
-              "page": "https://www.404media.co/just-like-us-baboons-love-to-play-games-on-touchscreens-scientists-discover/"
-            },
-            {
-              "url": "https://storage.ghost.io/c/0f/76/0f76b548-bc58-4f25-abc3-3f5ebca07da4/content/images/2026/12/data-src-image-79cb24f6-66df-4420-bb8e-db0698452a32.jpeg",
               "page": "https://www.404media.co/just-like-us-baboons-love-to-play-games-on-touchscreens-scientists-discover/"
             }
           ],
@@ -3088,194 +3287,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "science-1-moving",
-          "of": "science-1",
-          "story": "Two baboons keep choosing hard puzzles over an easy one that pays in food",
-          "files": [
-            "data/editions/2026-12-26/science/1/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-26/science/1/moving-cover.jpg",
-          "poster": "data/editions/2026-12-26/science/1/moving-cover.jpg",
-          "small": "data/editions/2026-12-26/science/1/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-26/caption-science-1-moving.txt",
-          "alts": "",
-          "coverKey": "1|No to easy food",
-          "drawn": "2026-12-26T02:55:40.100Z",
-          "seconds": 36,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-26T02:55:40.100Z",
-            "script": "Mako and Lome could have had an easy treat, and went back to the games they had to learn.",
-            "headline": "Two baboons keep choosing hard puzzles over an easy one that pays in food",
-            "figures": [
-              "2"
-            ],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 19,
-            "asked": "[null,null,null]",
-            "send": "someone who loves a hard puzzle",
-            "better": [
-              "The camera finds the face, turned aside or not, and never cuts it off",
-              "Who is spoken of stays on the screen while they are spoken of",
-              "A drawing stands on the picture just seen, not always on the first one",
-              "In a list, the line being said is the one that stands out",
-              "Things to do one after another are numbered: one, two, three"
-            ],
-            "measured": {
-              "shot": 3.46,
-              "wpm": 207,
-              "sharp": 659,
-              "asks": 2,
-              "mine": 0.37,
-              "twoshot": 1,
-              "dated": 1,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 7.26,
-              "quiet": false
-            },
-            "hook": "Why would a baboon say no to easy food?",
-            "heard": 0.9674185463659147,
-            "look": "paper",
-            "mood": "science",
-            "music": "news bed, standard",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                3.4,
-                1
-              ],
-              [
-                5.7,
-                4
-              ],
-              [
-                7.4,
-                4
-              ],
-              [
-                9.3,
-                2
-              ],
-              [
-                12.3,
-                3
-              ],
-              [
-                15.7,
-                5
-              ],
-              [
-                18.7,
-                0
-              ],
-              [
-                21.4,
-                6
-              ],
-              [
-                24.5,
-                1
-              ],
-              [
-                27.3,
-                2
-              ],
-              [
-                29,
-                2
-              ],
-              [
-                31,
-                7
-              ]
-            ],
-            "narration": "Why would a baboon say no to easy food? At a research station in France, 22 of them were shown five games on a touchscreen, and one was so easy that it was as good as a free snack. Most did what you would expect, and as a group they chose it about two thirds of the time. But two of them, called Mako and Lome, kept leaving it for memory games, which get harder and harder. They got very good at it, and Lome learned every one, even the hardest. The scientists think that some baboons may enjoy learning for itself, though they say two animals are far too few to be sure.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "22",
-                "kind": "number",
-                "big": "22 baboons",
-                "small": "and five games on a touchscreen",
-                "icon": "paw-print"
-              },
-              {
-                "say": 2,
-                "word": "thirds",
-                "kind": "bars",
-                "title": "Out of three choices",
-                "items": [
-                  {
-                    "n": 2,
-                    "label": "were for the easy game"
-                  },
-                  {
-                    "n": 1,
-                    "label": "was for another"
-                  }
-                ],
-                "stay": true
-              },
-              {
-                "say": 3,
-                "word": "harder",
-                "kind": "number",
-                "big": "Mako and Lome",
-                "small": "kept choosing the hard ones",
-                "icon": "trending-up"
-              },
-              {
-                "say": 5,
-                "word": "two",
-                "kind": "number",
-                "big": "Only two",
-                "small": "far too few to be sure",
-                "icon": "search",
-                "stay": true
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://www.earth.com/assets/_next/image/?url=%2Fimg%2F16x9%2F1920%2Fmedia-2026%2F2026%2F12%2F10094917%2Fbaboon-learning.jpg&w=1200&q=75",
-                "pageUrl": "https://www.earth.com/animals/some-baboons-pass-up-a-guaranteed-reward-for-the-challenge-of-learning-a-harder-game/",
-                "look": "0436a2a1317168c0",
-                "middle": "276260e0f050d895"
-              },
-              {
-                "url": "https://storage.ghost.io/c/0f/76/0f76b548-bc58-4f25-abc3-3f5ebca07da4/content/images/2026/12/data-src-image-5a56323a-9cb4-4c5b-948b-830deac5e512-1.jpeg",
-                "pageUrl": "https://www.404media.co/just-like-us-baboons-love-to-play-games-on-touchscreens-scientists-discover/",
-                "look": "341c9dad73628f8d",
-                "middle": "b2b63fd791d94d97"
-              },
-              {
-                "url": "https://storage.ghost.io/c/0f/76/0f76b548-bc58-4f25-abc3-3f5ebca07da4/content/images/2026/12/data-src-image-1155ea4f-e48c-469c-af09-64375a195e67.jpeg",
-                "pageUrl": "https://www.404media.co/just-like-us-baboons-love-to-play-games-on-touchscreens-scientists-discover/",
-                "look": "1e1e0f0f1f496b63",
-                "middle": "3d3d1e1f9bccc9c1"
-              },
-              {
-                "url": "https://storage.ghost.io/c/0f/76/0f76b548-bc58-4f25-abc3-3f5ebca07da4/content/images/2026/12/data-src-image-79cb24f6-66df-4420-bb8e-db0698452a32.jpeg",
-                "pageUrl": "https://www.404media.co/just-like-us-baboons-love-to-play-games-on-touchscreens-scientists-discover/",
-                "look": "069d7de36165099d",
-                "middle": "0a9d7de36965099d"
-              }
-            ],
-            "ear": {
-              "heard": 1,
-              "bad": []
-            },
-            "tries": 1
-          }
         }
       ]
     }
@@ -3287,7 +3298,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "3 of 7 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-26T02:55:40.100Z",
+  "revisedAt": "2026-12-26T02:58:11.845Z",
   "checkedAt": "2026-12-26T02:44:08.160Z",
   "toppedAt": "2026-12-26T02:44:08.160Z"
 }
