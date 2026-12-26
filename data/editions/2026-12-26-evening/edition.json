@@ -1336,7 +1336,7 @@
             "tone": "teal"
           },
           "moving": {
-            "at": "2026-12-26T09:31:33.868Z",
+            "at": "2026-12-26T20:41:39.191Z",
             "made": "india-5-moving"
           },
           "carriedFrom": "2026-12-26-midday india-11"
@@ -2746,33 +2746,35 @@
           "caption": "data/editions/2026-12-26-evening/caption-india-5-moving.txt",
           "alts": "",
           "coverKey": "1|Buried at 3 in the morning",
-          "drawn": "2026-12-26T09:31:33.868Z",
-          "seconds": 37,
-          "checked": "2026-12-26T16:24:23.210Z",
+          "drawn": "2026-12-26T20:41:39.191Z",
+          "seconds": 42,
+          "checked": null,
           "motion": {
-            "made": "2026-12-26T09:31:33.868Z",
+            "made": "2026-12-26T20:41:39.191Z",
             "script": "An avalanche near Dras in Ladakh came down on parked vehicles at 3 in the morning.",
-            "headline": "Avalanche near Dras in Ladakh kills two people, and at least six are missing",
+            "headline": "Two die under avalanches near Dras in Ladakh, and 63 people are rescued",
             "figures": [
-              "2"
+              "2",
+              "63"
             ],
             "voice": "presenter-whole-feel",
             "pace": 1,
             "cut": 3,
-            "form": 19,
+            "form": 20,
+            "signOff": "Follow us for more.",
             "asked": "[null,null,null,{\"where\":\"Dras · Saturday\"}]",
             "pagesAt": "2026-12-26T08:39:37.285Z",
             "send": "someone who drives to Leh",
             "better": [
-              "The camera finds the face, turned aside or not, and never cuts it off",
-              "Who is spoken of stays on the screen while they are spoken of",
-              "A drawing stands on the picture just seen, not always on the first one",
-              "In a list, the line being said is the one that stands out",
-              "Things to do one after another are numbered: one, two, three"
+              "A map fills the screen with the country, then comes in to the place, its name beside it",
+              "The title over a list is large enough to read",
+              "An animal or a thing stays in the shot, as a person does",
+              "A picture with blurred sides is cut to the picture itself",
+              "The voice asks the last question aloud, so that people answer it"
             ],
             "measured": {
-              "shot": 3.27,
-              "wpm": 192,
+              "shot": 3.64,
+              "wpm": 176,
               "sharp": 1440,
               "asks": 2,
               "mine": 1,
@@ -2781,77 +2783,89 @@
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 3.37,
-              "quiet": true
+              "stir": 5.56,
+              "quiet": false
             },
             "hook": "At 3 in the morning, the mountain came down on them.",
-            "heard": 0.9569023569023569,
+            "heard": 0.9618055555555557,
             "look": "frame",
-            "mood": "grief",
-            "music": "news bed, sombre",
+            "mood": "justice",
+            "music": "news bed, standard",
             "shown": [
               [
                 0,
                 0
               ],
               [
-                3.5,
-                0
-              ],
-              [
-                6,
+                3.4,
                 1
               ],
               [
-                8.8,
+                6.6,
                 1
               ],
               [
-                11.7,
+                10.2,
                 2
               ],
               [
-                14.5,
-                2
-              ],
-              [
-                16.7,
-                0
-              ],
-              [
-                18.9,
+                12.7,
                 3
               ],
               [
-                20.9,
+                16.2,
                 3
+              ],
+              [
+                19.6,
+                4
+              ],
+              [
+                21.6,
+                4
               ],
               [
                 23.6,
+                5
+              ],
+              [
+                25.8,
+                5
+              ],
+              [
+                28.2,
                 0
               ],
               [
-                25.6,
-                4
+                30.9,
+                6
               ],
               [
-                28.1,
-                4
+                33.9,
+                6
               ],
               [
-                31.4,
-                5
+                36.5,
+                7
               ]
             ],
-            "narration": "At 3 in the morning, the mountain came down on them. It was an avalanche near Dras in Ladakh, on the highway between Srinagar and Leh, and it buried several vehicles on Saturday. Two people are dead, and 19 have been pulled out, but at least six more are missing. The snow that did it is now stopping the rescue, because helicopters cannot fly in it and heavy machines can hardly get up the road. And it was not the only one that night, because another avalanche in Gurez, in Kashmir, killed three. Travellers are asked to stay off this road until it is said to be safe.",
+            "narration": "At 3 in the morning, the mountain came down on them. It was near Dras in Ladakh, on Saturday, where several avalanches hit the highway between Srinagar and Leh and buried trucks standing beside it. Two people are dead, but 63 have been brought out, drivers and their helpers among them. Several more are feared missing, and nobody can say yet how many, because the search had to stop for the night after another avalanche almost caught the rescuers. It was not the only place, because on the same day an avalanche in Gurez, in Kashmir, killed three. So travellers are asked to stay off this road until it is said to be safe.",
             "scenes": [
               {
                 "say": 1,
-                "word": "highway",
+                "word": "Dras",
                 "kind": "number",
-                "big": "3 am",
-                "small": "when the snow came down",
-                "icon": "clock"
+                "big": "Near Dras",
+                "small": "on the road from Srinagar to Leh",
+                "icon": "map-pin"
+              },
+              {
+                "say": 1,
+                "word": "buried",
+                "kind": "number",
+                "big": "Trucks buried",
+                "small": "standing beside the road",
+                "icon": "truck"
               },
               {
                 "say": 2,
@@ -2864,37 +2878,33 @@
                     "icon": "mountain"
                   },
                   {
-                    "label": "19 pulled out",
+                    "label": "63 brought out",
                     "icon": "users"
-                  },
-                  {
-                    "label": "At least 6 missing",
-                    "icon": "search"
                   }
                 ]
               },
               {
                 "say": 3,
-                "word": "helicopters",
-                "kind": "list",
-                "title": "What holds the rescue back",
-                "items": [
-                  {
-                    "label": "Helicopters cannot fly",
-                    "icon": "plane"
-                  },
-                  {
-                    "label": "The road is deep in snow",
-                    "icon": "snowflake"
-                  }
-                ]
+                "word": "missing",
+                "kind": "number",
+                "big": "How many more?",
+                "small": "nobody can say yet",
+                "icon": "search"
+              },
+              {
+                "say": 3,
+                "word": "stop",
+                "kind": "number",
+                "big": "Search stopped",
+                "small": "another avalanche came so close",
+                "icon": "triangle-alert"
               },
               {
                 "say": 4,
-                "word": "another",
+                "word": "Gurez",
                 "kind": "number",
                 "big": "3 dead in Gurez",
-                "small": "another avalanche, the same night",
+                "small": "another avalanche, the same day",
                 "icon": "mountain"
               },
               {
@@ -2903,7 +2913,8 @@
                 "kind": "number",
                 "big": "Stay off it",
                 "small": "until the road is safe",
-                "icon": "triangle-alert"
+                "icon": "triangle-alert",
+                "stay": true
               }
             ],
             "plate": {
@@ -2923,11 +2934,10 @@
               }
             ],
             "ear": {
-              "heard": 0.991,
+              "heard": 1,
               "bad": []
             },
-            "tries": 2,
-            "whole": true
+            "tries": 1
           },
           "against": {
             "better": [
@@ -11865,6 +11875,6 @@
     "1 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T15:51:04.804Z",
-  "revisedAt": "2026-12-26T20:24:44.664Z",
+  "revisedAt": "2026-12-26T20:41:39.191Z",
   "checkedAt": "2026-12-26T15:51:04.804Z"
 }
