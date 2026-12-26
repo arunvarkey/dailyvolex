@@ -278,9 +278,28 @@ export function leadsAway(fig, before, pageUrl) {
     if (elsewhere(m[1]) && (/<img\b/i.test(m[2]) || (caption && words(m[2]).length >= caption.length * 0.8))) return true;
   return false;
 }
+/* A picture named for the one who wrote the page is that writer's portrait. The tiny shrew of Colorado (2026-12-26) had, among its
+   four, "bron.png": Bronwyn, who wrote the report, and shown while the voice named the scientist. The page says who wrote it; a file
+   whose every word is the writer's name, or how it begins, is theirs. Pure. */
+export function writersOf(html) {
+  const text = String(html || ''), names = [];
+  const name = v => { if (typeof v === 'string') names.push(v); else if (Array.isArray(v)) v.forEach(name); else if (v && typeof v === 'object') name(v.name); };
+  const walk = n => { if (Array.isArray(n)) n.forEach(walk); else if (n && typeof n === 'object') { name(n.author); walk(n['@graph']); walk(n.mainEntity); } };
+  for (const m of text.matchAll(LD)) { try { walk(JSON.parse(m[1].trim())); } catch { /* not ours to mend */ } }
+  for (const m of text.matchAll(/<meta\b[^>]*(?:name|property)=["'](?:author|article:author|parsely-author|sailthru\.author)["'][^>]*>/gi)) name(m[0].match(/content=["']([^"']+)["']/i)?.[1]);
+  return [...new Set(names.map(n => n.trim()).filter(n => n && !/^https?:/i.test(n)))].slice(0, 12);
+}
+const NO_NAME = /^(?:head|shot|headshot|photo|image|img|pic|portrait|bio|staff|reporter|writer|small|large|square|crop|cropped|final|copy|new|web|bw|jpe?g|png|webp|scaled|edited)$/;
+export function isTheWriter(url, writers = []) {
+  const words = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z]+/).filter(Boolean);
+  let base; try { base = decodeURIComponent(new URL(url).pathname.split('/').pop() || ''); } catch { return false; }
+  const said = words(base.replace(/\.[a-z0-9]{2,5}$/i, '')).filter(w => w.length > 1 && !NO_NAME.test(w));
+  return said.some(w => w.length >= 4) && writers.some(n => { const own = words(n); return said.every(w => own.some(o => o === w || (w.length >= 4 && o.startsWith(w))) || w === own.join('')); });
+}
 export function imagesFrom(html, pageUrl, { most = 12, gallery = false } = {}) {
   const text = String(html || '');
   const out = [];
+  const writers = writersOf(text);
   const add = raw => {
     const cleaned = String(raw || '').trim().replace(/&amp;/g, '&');
     if (!cleaned || /^data:/i.test(cleaned) || out.length >= most) return;
@@ -288,7 +307,7 @@ export function imagesFrom(html, pageUrl, { most = 12, gallery = false } = {}) {
     try { abs = new URL(cleaned, pageUrl).toString(); } catch { return; }
     if (!/^https?:/i.test(abs)) return;
     abs = withoutItsMark(abs);
-    if (!isFurniture(abs) && !TELEVISION.test(abs) && !out.includes(abs)) out.push(abs);
+    if (!isFurniture(abs) && !TELEVISION.test(abs) && !isTheWriter(abs, writers) && !out.includes(abs)) out.push(abs);
   };
   for (const re of ALL_META) for (const m of text.matchAll(re)) add(m[1]);
   for (const raw of photosFromLd(text)) add(raw);

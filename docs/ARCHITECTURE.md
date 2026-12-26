@@ -4011,6 +4011,11 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    study (`study.mjs --ours`), which has the id and only reads: refused too, "(#10) Application does not have permission", the same day. So
    there is no way round it: how often Instagram shows a Reel is known only with the owner's own reading key, `IG_STATS_TOKEN`, and
    `--ours` is for the day it is there.
+205. **Whose face is that** (26 December). The tiny shrew of Colorado had four photographs. One was the journalist who had written one of
+   the reports ("bron.png", Bronwyn), and the voice was naming the scientist over it: `isTheWriter` (`lib/articleimage.mjs`) reads who
+   wrote the page and takes no file whose every word is that name. Another was a live shrew on a log, on a page that itself said nobody has
+   a picture of this one alive: no rule sees that, so look up what a picture is of before it is passed, above all where the thing is rare.
+   And its drawing of two years said "undefined" twice, because the years were given under other names: `whyNotScenes` refuses that now.
 
 ## What still grows
 

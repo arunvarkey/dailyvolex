@@ -12569,6 +12569,15 @@ ok('and the word above the headline follows the desk',
     && !MO.underTheBlamed(null).length && !MO.underTheBlamed({ told: ['Nine overs, no runs.'], parts: [{ seconds: 3, times: [0, 1, 2, 2.5] }] }, [[0, 0]], 2).length && /underTheBlamed\(await/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')), JSON.stringify(got));
 }
 
+/* A journalist's portrait, "bron.png", would have stood where the scientist was named (2026-12-26). */
+{
+  const AI = await import('./lib/articleimage.mjs');
+  const page = who => `<script type="application/ld+json">{"@type":"NewsArticle","author":[{"@type":"Person","name":"${who}"}],"image":["https://a.example/x/bron.png","https://a.example/x/new-shrew.jpg"]}</script><meta property="og:image" content="https://a.example/x/shrew.jpg">`;
+  const got = who => AI.imagesFrom(page(who), 'https://a.example/story');
+  ok('a picture named for the one who wrote the page is their portrait, and is not taken', !got('Bronwyn Thompson').some(u => /bron/.test(u)) && got('Bronwyn Thompson').some(u => /new-shrew/.test(u)) && got('Sarah Jones').some(u => /bron/.test(u)));
+  ok('…by both names, one, or run together; and nothing else is', ['sarah-jones-headshot-300x300.jpg', 'SarahJones.png', 'Jones_photo2.jpg'].every(f => AI.isTheWriter(`https://a.example/${f}`, ['Sarah Jones'])) && !['sarah-jones-meets-minister.jpg', 'fire-in-delhi.jpg', 'IMG_2031.jpg', '8f3a2b.jpg'].some(f => AI.isTheWriter(`https://a.example/${f}`, ['Sarah Jones'])) && !AI.isTheWriter('https://a.example/sarah.jpg', []));
+}
+
 /* The shrew of Colorado's two years were drawn as the word "undefined", twice, and nothing refused it (2026-12-26). */
 {
   const SC = await import('./lib/scenes.mjs'), st = { headline: 'A shrew found in 2012', hook: 'x', told: ['It was found in 2012 and named in 2026.'], published: '2026-12-22T12:00:00Z' };
