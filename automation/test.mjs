@@ -11197,6 +11197,7 @@ ok('and the word above the headline follows the desk',
       FP.placeSaid(santas, [at('Seoul')]) === null
         && FP.placeSaid({ hook: 'These Santas came by sea.', told: ['They crossed the bay at Thessaloniki, in Greece.', 'And in Rio de Janeiro another is in the aquarium.'], scenes: mark('Rio de Janeiro') }, [at('Thessaloniki')]) === 'Thessaloniki'
         && FP.placeSaid({ hook: 'From Kyiv to Lviv.', told: ['It went on all night.'] }, [at('Kyiv'), at('Lviv')]) === null
+        && FP.placeSaid({ hook: 'Why say no?', told: ['But two baboons, called Mako and Lome, kept leaving it.'] }, [at('Lome')]) === null && FP.placeSaid({ hook: 'It flooded.', told: ['Water came into a village called Lome.'] }, [at('Lome')]) === 'Lome' && FP.placeSaid({ hook: 'It left.', told: ['The ship reached Lome on Friday.'] }, [at('Lome')]) === 'Lome'
         && FP.placeSaid({ hook: 'This is what Christmas looks like in Cuba.', told: ['There are long queues.', 'For families in Havana it is dark.'], scenes: mark('Havana, Cuba') }, [at('Havana'), { name: 'Trump', person: true }]) === 'Havana'
         && FP.placeSaid(santas, []) === null && /kept\.where = placeSaid\(/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')) && !/r\.pics\.find\(p => p\.place\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
     const asked = FP.titlesFor(['Shubman Gill and Virat Kohli hit centuries as India beat Sri Lanka in the ODI series.', 'Kohli followed suit with his 57th ODI ton.',

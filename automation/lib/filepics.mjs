@@ -159,7 +159,9 @@ export function filePictures(asked, answer, { least = LEAST_FILE, most = MOST_FI
    (2026-12-25): the first place found anywhere in the telling was taken for where the picture was. With more places than one
    in a story it is the one the opening names — headline, hook or first sentence — and where that names none, or two, none is said. Pure. */
 export function placeSaid(story, files = []) {
-  const named = [...new Set(files.filter(f => f?.place && f.name).map(f => f.name))];
+  // Not one that somebody is called: "two of them, called Mako and Lome" are baboons, and LOME stood on the picture, Togo's capital (2026-12-26).
+  const told = [story?.hook, ...(story?.told || [])].filter(Boolean).join(' '), isCalled = n => new RegExp(`(?<!\\b(?:village|town|city|place|island|hamlet|suburb|district|port|state|country)\\s)\\b(?:called|named|nicknamed)\\s+(?:\\p{Lu}[\\p{L}'’-]*(?:,\\s+|\\s+and\\s+))*${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'u').test(told);
+  const named = [...new Set(files.filter(f => f?.place && f.name).map(f => f.name))].filter(n => !isCalled(n));
   if (!named.length) return null;
   const marks = (story?.scenes || []).flatMap(s => (s.marks || []).map(m => String(m.label || '').split(',')[0].trim())).filter(Boolean);
   const all = [...new Set([...named, ...marks])];
