@@ -1915,11 +1915,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘Not a single CRPF trooper killed in action in ’26, a first in 35-40 yrs’: Amit Shah”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘Not a single CRPF trooper killed in action in ’26, a first in 35-40 yrs’: Amit Shah”.",
+          "withdrawn": "a minister's claim of success for the government: we do not speak for the ruling party"
         },
         {
           "headline": "Two Killed, Six Missing After Avalanche Hits Ladakh's Dras; Vehicles Trapped Under Snow",
-          "display": "Two Killed, Six Missing After Avalanche Hits Ladakh's Dras; Vehicles Trapped Under Snow",
+          "display": "Avalanche near Dras in Ladakh kills two people, and at least six are missing",
           "original": "Two Killed, Six Missing After Avalanche Hits Ladakh's Dras; Vehicles Trapped Under Snow",
           "truncated": false,
           "lostAttribution": false,
@@ -1985,8 +1986,7 @@
           "summaryFrom": "standfirst",
           "details": [
             "The avalanche struck near the heavy vehicle stand, around 1 km from the Minamarg Police Post towards Drass, at around 3 am on Saturday.",
-            "At least two people have died, and 19 others have been rescued after an avalanche struck near Drass in Ladakh, while more than six people are still missing, according to Ladakh Police.",
-            "Rescue operations are underway amid heavy snowfall and difficult weather conditions that have made air support impossible."
+            "Two people are dead, 19 have been rescued, and at least six are missing."
           ],
           "readFrom": "News18",
           "more": [
@@ -1996,8 +1996,6 @@
               "Heavy snowfall on the Leh-Kargil Highway has restricted the movement of rescue teams and heavy machinery, affecting efforts to carry out rescue and relief work."
             ],
             [
-              "Ladakh Lieutenant Governor Vinai Kumar Saxen expressed concern over the incident in a post on X, saying that rescue operations were underway despite challenging weather conditions.",
-              "Despite network disruptions and incessant snowfall making helicopter operations near impossible, on-ground rescue ops by the Administration are in full swing.",
               "Authorities have urged travellers to avoid the affected route until it is declared safe."
             ]
           ],
@@ -2020,21 +2018,134 @@
           "tier": "lead",
           "score": 15.35,
           "addedAt": "2026-12-26T08:34:48.049Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-12.jpg",
-            "credit": "Photo: News18",
-            "license": "publisher",
-            "pageUrl": "https://www.news18.com/india/two-killed-six-missing-after-avalanche-hits-ladakhs-dras-vehicles-trapped-under-snow-10484003.html",
-            "query": "(the feed)",
-            "url": "https://images.news18.com/ibnlive/uploads/2026/12/Untitled-Design-63-2026-12-3236e2a77a795bf9f5d6a3d99c23ae35-1200x800.jpg",
-            "size": "1200×800",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Two Killed, Six Missing After Avalanche Hits Ladakh's Dras; Vehicles Trapped Under Snow”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Avalanche near Dras in Ladakh kills two people, and at least six are missing”.",
+          "ours": "An avalanche near Dras in Ladakh came down on parked vehicles at 3 in the morning.",
+          "revised": 12,
+          "looked": [
+            {
+              "say": "The avalanche came down around 3 am on Saturday, December 26, near the heavy vehicle stand close to Minamarg, near Dras in Ladakh, on the highway between Srinagar and Leh, and several vehicles were buried.",
+              "from": [
+                "https://www.dtnext.in/news/national/two-dead-19-rescued-following-avalanche-in-ladakh",
+                "https://kalingatv.com/nation/ladakh-drass-avalanche/"
+              ]
+            },
+            {
+              "say": "Helicopters cannot fly in the snow, and heavy snow on the highway keeps rescue teams and heavy machines back.",
+              "from": [
+                "https://www.thedailyjagran.com/india/news/ladakh-drass-avalanche-latest-updated-killed-injured-rescued-heavy-snowfall-lg-vinai-kumar-saxena-statement-10341393",
+                "https://www.dtnext.in/news/national/two-dead-19-rescued-following-avalanche-in-ladakh"
+              ]
+            },
+            {
+              "say": "The same night another avalanche killed three people in Gurez, in Kashmir.",
+              "from": [
+                "https://www.deccanherald.com/india/jammu-and-kashmir/jammu-and-kashmir-3-killed-1-missing-as-avalanche-hits-bandipora-district-4267973",
+                "https://kashmirlife.net/three-killed-girl-missing-as-avalanche-hits-gurez-village-several-houses-damaged-467117/"
+              ]
+            },
+            {
+              "say": "Two people are dead, 19 have been rescued, and at least six are missing.",
+              "from": [
+                "https://www.dtnext.in/news/national/two-dead-19-rescued-following-avalanche-in-ladakh",
+                "https://www.dailyexcelsior.com/two-dead-6-missing-after-avalanche-hits-minamarg-on-leh-kargil-highway"
+              ]
+            }
+          ],
+          "theirHeadline": "Two Killed, Six Missing After Avalanche Hits Ladakh's Dras; Vehicles Trapped Under Snow",
+          "ownHeadline": true,
+          "coverLine": "Buried at 3 in the morning",
+          "hook": "At 3 in the morning, the mountain came down on them.",
+          "send": "someone who drives to Leh",
+          "told": [
+            "It was an avalanche near Dras in Ladakh, on the highway between Srinagar and Leh, and it buried several vehicles on Saturday.",
+            "Two people are dead, and 19 have been pulled out, but at least six more are missing.",
+            "The snow that did it is now stopping the rescue, because helicopters cannot fly in it and heavy machines can hardly get up the road.",
+            "And it was not the only one that night, because another avalanche in Gurez, in Kashmir, killed three.",
+            "Travellers are asked to stay off this road until it is said to be safe."
+          ],
+          "toldAt": "2026-12-26T08:39:37.206Z",
+          "whole": {
+            "news": "Two people are dead, and 19 have been pulled out, but at least six more are missing.",
+            "matters": "Travellers are asked to stay off this road until it is said to be safe."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "highway",
+              "kind": "number",
+              "big": "3 am",
+              "small": "when the snow came down",
+              "icon": "clock"
+            },
+            {
+              "say": 2,
+              "word": "19",
+              "kind": "list",
+              "title": "What is known",
+              "items": [
+                {
+                  "label": "19 pulled out",
+                  "icon": "users"
+                },
+                {
+                  "label": "2 dead",
+                  "icon": "mountain"
+                },
+                {
+                  "label": "At least 6 missing",
+                  "icon": "search"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 3,
+              "word": "helicopters",
+              "kind": "list",
+              "title": "What holds the rescue back",
+              "items": [
+                {
+                  "label": "Helicopters cannot fly",
+                  "icon": "plane"
+                },
+                {
+                  "label": "The road is deep in snow",
+                  "icon": "snowflake"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 5,
+              "word": "road",
+              "kind": "number",
+              "big": "Stay off it",
+              "small": "until the road is safe",
+              "icon": "triangle-alert",
+              "stay": true
+            }
+          ],
+          "pagesAt": "2026-12-26T08:39:37.285Z",
+          "picturePages": [
+            "now:https://kashmirlife.net/two-dead-several-missing-after-avalanche-hits-minamarg-on-leh-kargil-highway-467172/",
+            "now:https://www.dailyexcelsior.com/two-dead-6-missing-after-avalanche-hits-minamarg-on-leh-kargil-highway",
+            "now:https://kalingatv.com/nation/ladakh-drass-avalanche/",
+            "now:https://www.thedailyjagran.com/india/news/ladakh-drass-avalanche-latest-updated-killed-injured-rescued-heavy-snowfall-lg-vinai-kumar-saxena-statement-10341393",
+            "now:https://www.amarujala.com/jammu-and-kashmir/srinagar/two-dead-19-rescued-following-avalanche-in-ladakh-leh-2026-12-26",
+            "now:https://www.greaterkashmir.com/kashmir/avalanche-strikes-near-minamarg-rescue-operations-underway-amid-heavy-snowfall-12950244",
+            "now:https://www.tribuneindia.com/news/ladakh/avalanche-near-minamarg-in-ladakh-triggers-rescue-operation-amid-heavy-snowfall",
+            "now:https://www.dtnext.in/news/national/two-dead-19-rescued-following-avalanche-in-ladakh"
+          ],
+          "where": "Dras · Saturday",
+          "photoPassed": [
+            "https://www.news18.com/india/two-killed-six-missing-after-avalanche-hits-ladakhs-dras-vehicles-trapped-under-snow-10484003.html"
+          ],
+          "articlePhotoError": "News18: fetch failed; NDTV: fetch failed",
+          "photoError": "no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")"
         },
         {
           "headline": "Rohit Pawar calls meeting of NCP(SP) leaders who quit over Delimitation Bill",
@@ -2145,11 +2256,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Rohit Pawar calls meeting of NCP(SP) leaders who quit over Delimitation Bill”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Rohit Pawar calls meeting of NCP(SP) leaders who quit over Delimitation Bill”.",
+          "withdrawn": "party talk: a meeting of one party's leaders"
         },
         {
           "headline": "All Srinagar flights cancelled, Vaishno Devi yatra halted as J&K faces weather fury",
-          "display": "All Srinagar flights cancelled, Vaishno Devi yatra halted as J&K faces weather fury",
+          "display": "Vaishno Devi pilgrimage halted, and Srinagar has no flights for a second day",
           "original": "All Srinagar flights cancelled, Vaishno Devi yatra halted as J&K faces weather fury",
           "truncated": false,
           "lostAttribution": false,
@@ -2261,7 +2373,7 @@
           "score": 9.5,
           "addedAt": "2026-12-26T08:34:48.049Z",
           "photo": {
-            "path": "work/photos/india/photo-india-14.jpg",
+            "path": "work/photos/india/own-2026-12-26-midday-india-13.jpg",
             "credit": "Photo: India Today",
             "license": "publisher",
             "pageUrl": "https://www.indiatoday.in/india/story/mata-vaishno-devi-yatra-suspended-in-jammu-and-kashmir-due-to-heavy-rain-in-katra-3068976-2026-12-26?utm_source=rss",
@@ -2274,7 +2386,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “All Srinagar flights cancelled, Vaishno Devi yatra halted as J&K faces weather fury”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Vaishno Devi pilgrimage halted, and Srinagar has no flights for a second day”. The card carries the photograph published with the report.",
+          "ours": "Over 16 trains in the Kashmir valley are off too, and three more days of snow are forecast.",
+          "revised": 2,
+          "theirHeadline": "All Srinagar flights cancelled, Vaishno Devi yatra halted as J&K faces weather fury",
+          "ownHeadline": true
         },
         {
           "headline": "PM Modi leads tributes to Sahibzadas on Veer Bal Diwas",
@@ -2391,7 +2507,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “PM Modi leads tributes to Sahibzadas on Veer Bal Diwas”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “PM Modi leads tributes to Sahibzadas on Veer Bal Diwas”. The card carries the photograph published with the report.",
+          "withdrawn": "publicity: the PM's tributes"
         }
       ],
       "posts": [
@@ -2990,28 +3107,8 @@
         },
         {
           "kind": "carousel",
-          "id": "india-10",
-          "story": "‘Not a single CRPF trooper killed in action in ’26, a first in 35-40 yrs’: Amit Shah",
-          "files": [
-            "data/editions/2026-12-26-midday/india/10/slide-1.jpg",
-            "data/editions/2026-12-26-midday/india/10/slide-2.jpg",
-            "data/editions/2026-12-26-midday/india/10/slide-3.jpg",
-            "data/editions/2026-12-26-midday/india/10/slide-4.jpg",
-            "data/editions/2026-12-26-midday/india/10/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-26-midday/india/10/slide-1.jpg",
-          "small": "data/editions/2026-12-26-midday/india/10/small.jpg",
-          "drawn": "2026-12-26T08:35:06.399Z",
-          "alts": "data/editions/2026-12-26-midday/india/10/alt.json",
-          "caption": "data/editions/2026-12-26-midday/caption-india-10.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-11",
-          "story": "Two Killed, Six Missing After Avalanche Hits Ladakh's Dras; Vehicles Trapped Under Snow",
+          "story": "Avalanche near Dras in Ladakh kills two people, and at least six are missing",
           "files": [
             "data/editions/2026-12-26-midday/india/11/slide-1.jpg",
             "data/editions/2026-12-26-midday/india/11/slide-2.jpg",
@@ -3021,7 +3118,7 @@
           ],
           "cover": "data/editions/2026-12-26-midday/india/11/slide-1.jpg",
           "small": "data/editions/2026-12-26-midday/india/11/small.jpg",
-          "drawn": "2026-12-26T08:35:12.732Z",
+          "drawn": "2026-12-26T08:42:22.101Z",
           "alts": "data/editions/2026-12-26-midday/india/11/alt.json",
           "caption": "data/editions/2026-12-26-midday/caption-india-11.txt",
           "commentOn": "",
@@ -3030,27 +3127,8 @@
         },
         {
           "kind": "carousel",
-          "id": "india-12",
-          "story": "Rohit Pawar calls meeting of NCP(SP) leaders who quit over Delimitation Bill",
-          "files": [
-            "data/editions/2026-12-26-midday/india/12/slide-1.jpg",
-            "data/editions/2026-12-26-midday/india/12/slide-2.jpg",
-            "data/editions/2026-12-26-midday/india/12/slide-3.jpg",
-            "data/editions/2026-12-26-midday/india/12/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-26-midday/india/12/slide-1.jpg",
-          "small": "data/editions/2026-12-26-midday/india/12/small.jpg",
-          "drawn": "2026-12-26T08:35:16.858Z",
-          "alts": "data/editions/2026-12-26-midday/india/12/alt.json",
-          "caption": "data/editions/2026-12-26-midday/caption-india-12.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-13",
-          "story": "All Srinagar flights cancelled, Vaishno Devi yatra halted as J&K faces weather fury",
+          "story": "Vaishno Devi pilgrimage halted, and Srinagar has no flights for a second day",
           "files": [
             "data/editions/2026-12-26-midday/india/13/slide-1.jpg",
             "data/editions/2026-12-26-midday/india/13/slide-2.jpg",
@@ -3060,28 +3138,9 @@
           ],
           "cover": "data/editions/2026-12-26-midday/india/13/slide-1.jpg",
           "small": "data/editions/2026-12-26-midday/india/13/small.jpg",
-          "drawn": "2026-12-26T08:35:23.229Z",
+          "drawn": "2026-12-26T08:39:57.223Z",
           "alts": "data/editions/2026-12-26-midday/india/13/alt.json",
           "caption": "data/editions/2026-12-26-midday/caption-india-13.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-14",
-          "story": "PM Modi leads tributes to Sahibzadas on Veer Bal Diwas",
-          "files": [
-            "data/editions/2026-12-26-midday/india/14/slide-1.jpg",
-            "data/editions/2026-12-26-midday/india/14/slide-2.jpg",
-            "data/editions/2026-12-26-midday/india/14/slide-3.jpg",
-            "data/editions/2026-12-26-midday/india/14/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-26-midday/india/14/slide-1.jpg",
-          "small": "data/editions/2026-12-26-midday/india/14/small.jpg",
-          "drawn": "2026-12-26T08:35:28.194Z",
-          "alts": "data/editions/2026-12-26-midday/india/14/alt.json",
-          "caption": "data/editions/2026-12-26-midday/caption-india-14.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -4808,7 +4867,7 @@
         },
         {
           "headline": "Ukrainian soldiers use ground robot to evacuate 4 civilians from a front-line village",
-          "display": "Ukrainian soldiers use ground robot to evacuate 4 civilians from a front-line village",
+          "display": "Robots bring four people out of a front line village in Ukraine at Christmas",
           "original": "Ukrainian soldiers use ground robot to evacuate 4 civilians from a front-line village",
           "truncated": false,
           "lostAttribution": false,
@@ -4873,10 +4932,9 @@
           ],
           "passOn": true,
           "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPY0F5Y2djWWN6YVd6OXNMN3dCdXF0Wm91ZlRzcHVsUWw2UjFIUm56TEZnMnNXbkxkbG9nS3Z1dUdoQUFoY2I0UmJSc1N0QWwxR1JmZ01xUDdDU0RZd3ZhZ1k3NGtHNmVKZ0taTFVZSGs3UmV0UVRaMWo5S21mNXdwNmNmMC1Sa0Qzd3hYVVZacmRWalF5SHpLMEo1NnQ3Tkhrd3NNV3VFenBLbFE?oc=5",
-          "summary": "When Nina Posunko, 88, first laid eyes on the vehicle that would carry her out of the kill zone, it looked to her like some strange creature.",
+          "summary": "Two days earlier, she had learned how she would leave her frontline village: on a ground robot.",
           "summaryFrom": "standfirst",
           "details": [
-            "When Nina Posunko, 88, first laid eyes on the vehicle that would carry her out of the kill zone, it looked to her like some strange creature.",
             "Two days earlier, she had learned how she would leave her frontline village: on a ground robot.",
             "Ukraine has come to rely on such robots in the kill zone, where drones hunt anything that moves."
           ],
@@ -4900,7 +4958,7 @@
           "score": 9.05,
           "addedAt": "2026-12-26T08:34:48.049Z",
           "photo": {
-            "path": "work/photos/world/photo-world-10.jpg",
+            "path": "work/photos/world/own-2026-12-26-midday-world-9.jpg",
             "credit": "Photo: South China Morning Post",
             "license": "publisher",
             "pageUrl": "https://www.scmp.com/news/world/russia-central-asia/article/3379391/how-ground-robot-helps-ukraine-evacuate-civilians-frontline-village",
@@ -4913,7 +4971,124 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Ukrainian soldiers use ground robot to evacuate 4 civilians from a front-line village”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Robots bring four people out of a front line village in Ukraine at Christmas”. The card carries the photograph published with the report.",
+          "ours": "Nina Posunko, 88, left her village on the front line in Ukraine on a robot.",
+          "revised": 10,
+          "looked": [
+            {
+              "say": "Nina Posunko is 88. She did not want to leave, but on December 6 a strike hit her house, and she and her son hid in the cellar.",
+              "from": [
+                "https://dtnext.in/news/world/there-was-no-choice-but-to-leave-ukraine-evacuates-four-civilians-from-front-line-village-using-ground-robot",
+                "https://www.thetelegraph.com/news/world/article/ukrainian-soldiers-use-ground-robot-to-evacuate-4-22597806.php"
+              ]
+            },
+            {
+              "say": "The village had been without electricity or internet since the end of summer.",
+              "from": [
+                "https://www.koreatimes.co.kr/world/20261226/ukrainian-soldiers-use-ground-robot-to-evacuate-4-civilians-from-front-line-village",
+                "https://www.bostonglobe.com/2026/12/26/world/ukraine-robot-evacuate-civilians-front-line-village/"
+              ]
+            },
+            {
+              "say": "The soldiers chose that day because a truce for the holiday had quietened the fighting; it was the first rescue of this kind by their unit.",
+              "from": [
+                "https://orissapost.com/ukraine-deploys-ground-robots-to-evacuate-civilians-from-deadly-front-lines",
+                "https://dtnext.in/news/world/there-was-no-choice-but-to-leave-ukraine-evacuates-four-civilians-from-front-line-village-using-ground-robot"
+              ]
+            },
+            {
+              "say": "The robots went about 20 kilometres.",
+              "from": [
+                "https://www.koreatimes.co.kr/world/20261226/ukrainian-soldiers-use-ground-robot-to-evacuate-4-civilians-from-front-line-village",
+                "https://orissapost.com/ukraine-deploys-ground-robots-to-evacuate-civilians-from-deadly-front-lines"
+              ]
+            },
+            {
+              "say": "On Christmas Eve, Ukrainian soldiers used two ground robots, driven from far away, to bring four people out of Kalynove, a village on the front line: one carried the people and the other their bags.",
+              "from": [
+                "https://www.koreatimes.co.kr/world/20261226/ukrainian-soldiers-use-ground-robot-to-evacuate-4-civilians-from-front-line-village",
+                "https://orissapost.com/ukraine-deploys-ground-robots-to-evacuate-civilians-from-deadly-front-lines"
+              ]
+            },
+            {
+              "say": "On Christmas Eve, Ukrainian soldiers used two robots, driven from far away, to bring four people out of Kalynove, a village on the front line.",
+              "from": [
+                "https://www.koreatimes.co.kr/world/20261226/ukrainian-soldiers-use-ground-robot-to-evacuate-4-civilians-from-front-line-village",
+                "https://orissapost.com/ukraine-deploys-ground-robots-to-evacuate-civilians-from-deadly-front-lines"
+              ]
+            }
+          ],
+          "theirHeadline": "Ukrainian soldiers use ground robot to evacuate 4 civilians from a front-line village",
+          "ownHeadline": true,
+          "coverLine": "Driven out by a robot",
+          "hook": "A robot drove an 88-year-old woman out of a war.",
+          "send": "someone who thinks robots are bad",
+          "told": [
+            "Her name is Nina Posunko, and her village, Kalynove in Ukraine, is so close to the fighting that drones hunt anything that moves.",
+            "She had not wanted to leave, but in December a strike hit her house, and she and her son hid in the cellar.",
+            "So on Christmas Eve, when a truce had made it quieter, soldiers sent in two robots, driven from far away, one for the people and one for their bags.",
+            "They went about 20 kilometres, and brought four people out.",
+            "It was the first rescue of this kind for those soldiers, and Ukraine now relies on robots where nobody can go."
+          ],
+          "toldAt": "2026-12-26T08:38:59.265Z",
+          "whole": {
+            "news": "So on Christmas Eve, when a truce had made it quieter, soldiers sent in two robots, driven from far away, one for the people and one for their bags.",
+            "matters": "It was the first rescue of this kind for those soldiers, and Ukraine now relies on robots where nobody can go."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "Kalynove",
+              "kind": "number",
+              "big": "Kalynove",
+              "small": "a village on the front line",
+              "icon": "map-pin"
+            },
+            {
+              "say": 3,
+              "word": "two",
+              "kind": "list",
+              "title": "Two robots, driven from far away",
+              "items": [
+                {
+                  "label": "One for the people",
+                  "icon": "users"
+                },
+                {
+                  "label": "One for their bags",
+                  "icon": "briefcase"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 4,
+              "word": "20",
+              "kind": "number",
+              "big": "20 kilometres",
+              "small": "and four people out",
+              "icon": "route"
+            },
+            {
+              "say": 5,
+              "word": "robots",
+              "kind": "number",
+              "big": "The first time",
+              "small": "for these soldiers",
+              "icon": "flag",
+              "stay": true
+            }
+          ],
+          "pagesAt": "2026-12-26T08:38:59.348Z",
+          "picturePages": [
+            "now:https://www.koreatimes.co.kr/world/20261226/ukrainian-soldiers-use-ground-robot-to-evacuate-4-civilians-from-front-line-village",
+            "now:https://www.scmp.com/news/world/russia-central-asia/article/3379391/how-ground-robot-helps-ukraine-evacuate-civilians-frontline-village",
+            "now:https://www.bostonglobe.com/2026/12/26/world/ukraine-robot-evacuate-civilians-front-line-village/",
+            "now:https://www.thetelegraph.com/news/world/article/ukrainian-soldiers-use-ground-robot-to-evacuate-4-22597806.php",
+            "now:https://dtnext.in/news/world/there-was-no-choice-but-to-leave-ukraine-evacuates-four-civilians-from-front-line-village-using-ground-robot",
+            "now:https://orissapost.com/ukraine-deploys-ground-robots-to-evacuate-civilians-from-deadly-front-lines"
+          ],
+          "where": "Kalynove · December 24"
         },
         {
           "headline": "Indonesia denies planning to buy S-400 air defence from Türkiye",
@@ -5023,7 +5198,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Indonesia denies planning to buy S-400 air defence from Türkiye”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Indonesia denies planning to buy S-400 air defence from Türkiye”. The card carries the photograph published with the report.",
+          "withdrawn": "a denial with nothing behind it that has happened"
         }
       ],
       "posts": [
@@ -6324,7 +6500,7 @@
         {
           "kind": "carousel",
           "id": "world-9",
-          "story": "Ukrainian soldiers use ground robot to evacuate 4 civilians from a front-line village",
+          "story": "Robots bring four people out of a front line village in Ukraine at Christmas",
           "files": [
             "data/editions/2026-12-26-midday/world/9/slide-1.jpg",
             "data/editions/2026-12-26-midday/world/9/slide-2.jpg",
@@ -6332,28 +6508,9 @@
           ],
           "cover": "data/editions/2026-12-26-midday/world/9/slide-1.jpg",
           "small": "data/editions/2026-12-26-midday/world/9/small.jpg",
-          "drawn": "2026-12-26T08:35:31.713Z",
+          "drawn": "2026-12-26T08:42:11.682Z",
           "alts": "data/editions/2026-12-26-midday/world/9/alt.json",
           "caption": "data/editions/2026-12-26-midday/caption-world-9.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-10",
-          "story": "Indonesia denies planning to buy S-400 air defence from Türkiye",
-          "files": [
-            "data/editions/2026-12-26-midday/world/10/slide-1.jpg",
-            "data/editions/2026-12-26-midday/world/10/slide-2.jpg",
-            "data/editions/2026-12-26-midday/world/10/slide-3.jpg",
-            "data/editions/2026-12-26-midday/world/10/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-26-midday/world/10/slide-1.jpg",
-          "small": "data/editions/2026-12-26-midday/world/10/small.jpg",
-          "drawn": "2026-12-26T08:35:36.658Z",
-          "alts": "data/editions/2026-12-26-midday/world/10/alt.json",
-          "caption": "data/editions/2026-12-26-midday/caption-world-10.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -7066,7 +7223,7 @@
         },
         {
           "headline": "Wembanyama inspires Spurs win as LeBron and son Bronny make NBA history",
-          "display": "Wembanyama inspires Spurs win as LeBron and son Bronny make NBA history",
+          "display": "LeBron James plays against his own son, a first for a father in the NBA",
           "original": "Wembanyama inspires Spurs win as LeBron and son Bronny make NBA history",
           "truncated": false,
           "lostAttribution": false,
@@ -7112,18 +7269,12 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://www.aljazeera.com/sports/2026/12/26/lebron-james-bronny-father-son-lakers-76ers-wembanyama-spurs-nba?traffic_source=rss",
-          "summary": "Wembanyama scores 41 of San Antonio's 93 points as the Jameses become first father and son to face off in NBA.",
+          "summary": "Philadelphia won by 126 to 104, with 24 points from LeBron and 7 from Bronny.",
           "summaryFrom": "standfirst",
           "details": [
-            "Wembanyama scores 41 of San Antonio's 93 points as the Jameses become first father and son to face off in NBA.",
-            "Victor Wembanyama has delivered a Christmas gem, pouring in 41 points to lead the San Antonio Spurs to a 93-91 victory over defending champions New York Knicks in an NBA Finals rematch."
+            "Philadelphia won by 126 to 104, with 24 points from LeBron and 7 from Bronny."
           ],
           "readFrom": "Al Jazeera",
-          "more": [
-            [
-              "The thriller on Friday at Madison Square Garden was part of a five-game Christmas Day slate that saw superstar LeBron James make a triumphant return to Los Angeles and the Boston Celtics underscore their dominance in the East with a 131-85 rout of the Miami Heat."
-            ]
-          ],
           "feedImage": null,
           "sources": [
             {
@@ -7138,21 +7289,159 @@
           "tier": "notable",
           "score": 6.9,
           "addedAt": "2026-12-26T08:34:48.049Z",
-          "photo": {
-            "path": "work/photos/sports/photo-sports-5.jpg",
-            "credit": "Photo: Al Jazeera",
-            "license": "publisher",
-            "pageUrl": "https://www.aljazeera.com/sports/2026/12/26/lebron-james-bronny-father-son-lakers-76ers-wembanyama-spurs-nba?traffic_source=rss",
-            "query": "(the article)",
-            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AFP__20261225__2311699301__v1__HighRes__SanAntonioSpursVNewYorkKnicks-1798266495_122d27-1798266690.jpg",
-            "size": "1200×630",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Wembanyama inspires Spurs win as LeBron and son Bronny make NBA history”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “LeBron James plays against his own son, a first for a father in the NBA”.",
+          "theirHeadline": "Wembanyama inspires Spurs win as LeBron and son Bronny make NBA history",
+          "ownHeadline": true,
+          "revised": 15,
+          "ours": "LeBron James and his son Bronny are the first father and son to face off in the NBA.",
+          "looked": [
+            {
+              "say": "LeBron James and his son Bronny became the first father and son to play against each other in the NBA, on Friday, Christmas Day, in Los Angeles.",
+              "from": [
+                "https://larrybrownsports.com/basketball/lebron-bronny-james-history-76ers-lakers-christmas-game/783817",
+                "https://www.yardbarker.com/nba/articles/lebron_james_son_bronny_make_nba_history_as_opponents/s1_13132_44760462"
+              ]
+            },
+            {
+              "say": "LeBron's team, the Philadelphia 76ers, beat Bronny's, the Los Angeles Lakers, by 126 to 104; LeBron scored 24 points and Bronny 7.",
+              "from": [
+                "https://dallassportsjournal.com/lebron-james-bronny-james-nba-history-76ers-lakers-christmas/",
+                "https://thebayareabrief.com/articles/lebron-james-bronny-james-first-father-son-matchup-76ers-beat-lakers-126-104-christmas-day-los-angeles-return-dec-2026"
+              ]
+            },
+            {
+              "say": "Late in the game Bronny guarded his father, and LeBron missed.",
+              "from": [
+                "https://larrybrownsports.com/basketball/lebron-bronny-james-history-76ers-lakers-christmas-game/783817",
+                "https://thebayareabrief.com/articles/lebron-james-bronny-james-first-father-son-matchup-76ers-beat-lakers-126-104-christmas-day-los-angeles-return-dec-2026"
+              ]
+            },
+            {
+              "say": "LeBron and Bronny played for the same team, the Lakers, until LeBron, who is 41, signed for Philadelphia in July 2026.",
+              "from": [
+                "https://www.bostonglobe.com/2026/07/24/sports/lebron-james-76ers/",
+                "https://thesource.com/2026/07/28/lebron-james-signs-philadelphia-76ers-2/"
+              ]
+            },
+            {
+              "say": "Philadelphia won by 22 points, 126 to 104, on Christmas Day.",
+              "from": [
+                "https://dallassportsjournal.com/lebron-james-bronny-james-nba-history-76ers-lakers-christmas/",
+                "https://thebayareabrief.com/articles/lebron-james-bronny-james-first-father-son-matchup-76ers-beat-lakers-126-104-christmas-day-los-angeles-return-dec-2026"
+              ]
+            },
+            {
+              "say": "LeBron James and his son Bronny became the first father and son to play against each other in the NBA, on Friday in Los Angeles.",
+              "from": [
+                "https://larrybrownsports.com/basketball/lebron-bronny-james-history-76ers-lakers-christmas-game/783817",
+                "https://www.yardbarker.com/nba/articles/lebron_james_son_bronny_make_nba_history_as_opponents/s1_13132_44760462"
+              ]
+            },
+            {
+              "say": "Philadelphia won by 126 to 104, with 24 points from LeBron and 7 from Bronny.",
+              "from": [
+                "https://dallassportsjournal.com/lebron-james-bronny-james-nba-history-76ers-lakers-christmas/",
+                "https://thebayareabrief.com/articles/lebron-james-bronny-james-first-father-son-matchup-76ers-beat-lakers-126-104-christmas-day-los-angeles-return-dec-2026"
+              ]
+            }
+          ],
+          "coverLine": "LeBron against his son",
+          "hook": "For Christmas, LeBron James gave his boy a 22-point defeat.",
+          "ask": "Could you beat your father at his own game?",
+          "send": "someone who plays with their dad",
+          "told": [
+            "It was the first time that a father and a son had ever played against each other in the NBA, basketball's biggest league.",
+            "They were team mates until July, when LeBron, who is 41, left Bronny and the Lakers and signed for Philadelphia.",
+            "So on Friday, in Los Angeles, they stood on opposite sides, and Philadelphia won easily, 126 to 104, with 24 points from the old man and 7 from the young one.",
+            "But late in the game Bronny got in his way, and LeBron missed.",
+            "One of them has the win, and the other has that."
+          ],
+          "toldAt": "2026-12-26T08:38:51.059Z",
+          "whole": {
+            "news": "So on Friday, in Los Angeles, they stood on opposite sides, and Philadelphia won easily, 126 to 104, with 24 points from the old man and 7 from the young one.",
+            "matters": "It was the first time that a father and a son had ever played against each other in the NBA, basketball's biggest league."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "father",
+              "kind": "number",
+              "big": "A first",
+              "small": "father against son, in the NBA",
+              "icon": "trophy"
+            },
+            {
+              "say": 2,
+              "word": "July",
+              "kind": "list",
+              "title": "Since July",
+              "items": [
+                {
+                  "label": "LeBron: Philadelphia",
+                  "icon": "plane"
+                },
+                {
+                  "label": "Bronny: Los Angeles",
+                  "icon": "house"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 3,
+              "word": "126",
+              "kind": "list",
+              "title": "Philadelphia won, 126 to 104",
+              "items": [
+                {
+                  "label": "LeBron: 24 points",
+                  "icon": "medal"
+                },
+                {
+                  "label": "Bronny: 7 points",
+                  "icon": "medal"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 5,
+              "word": "win",
+              "kind": "list",
+              "title": "Who has what",
+              "items": [
+                {
+                  "label": "LeBron: the win",
+                  "icon": "trophy"
+                },
+                {
+                  "label": "Bronny: the stop",
+                  "icon": "handshake"
+                }
+              ],
+              "stay": true
+            }
+          ],
+          "pagesAt": "2026-12-26T08:38:14.892Z",
+          "picturePages": [
+            "now:https://larrybrownsports.com/basketball/lebron-bronny-james-history-76ers-lakers-christmas-game/783817",
+            "now:https://www.yardbarker.com/nba/articles/lebron_james_son_bronny_make_nba_history_as_opponents/s1_13132_44760462",
+            "now:https://dallassportsjournal.com/lebron-james-bronny-james-nba-history-76ers-lakers-christmas/",
+            "now:https://sportscalendar.io/article/184235",
+            "now:https://ballexclusives.com/watch-bronny-james-forces-lebron-james-into-a-miss-on-christmas/",
+            "now:https://www.winonbetonline.com/lebron-james-faces-bronny-christmas-76ers-lakers/",
+            "now:https://thebayareabrief.com/articles/lebron-james-bronny-james-first-father-son-matchup-76ers-beat-lakers-126-104-christmas-day-los-angeles-return-dec-2026"
+          ],
+          "where": "Los Angeles · Friday",
+          "photoPassed": [
+            "https://www.aljazeera.com/sports/2026/12/26/lebron-james-bronny-father-son-lakers-76ers-wembanyama-spurs-nba?traffic_source=rss"
+          ],
+          "articlePhotoError": "Al Jazeera: fetch failed",
+          "photoError": "no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")"
         }
       ],
       "posts": [
@@ -7675,16 +7964,15 @@
         {
           "kind": "carousel",
           "id": "sports-4",
-          "story": "Wembanyama inspires Spurs win as LeBron and son Bronny make NBA history",
+          "story": "LeBron James plays against his own son, a first for a father in the NBA",
           "files": [
             "data/editions/2026-12-26-midday/sports/4/slide-1.jpg",
             "data/editions/2026-12-26-midday/sports/4/slide-2.jpg",
-            "data/editions/2026-12-26-midday/sports/4/slide-3.jpg",
-            "data/editions/2026-12-26-midday/sports/4/slide-4.jpg"
+            "data/editions/2026-12-26-midday/sports/4/slide-3.jpg"
           ],
           "cover": "data/editions/2026-12-26-midday/sports/4/slide-1.jpg",
           "small": "data/editions/2026-12-26-midday/sports/4/small.jpg",
-          "drawn": "2026-12-26T08:35:41.096Z",
+          "drawn": "2026-12-26T08:41:15.411Z",
           "alts": "data/editions/2026-12-26-midday/sports/4/alt.json",
           "caption": "data/editions/2026-12-26-midday/caption-sports-4.txt",
           "commentOn": "",
@@ -9621,19 +9909,16 @@
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: \"Hasina, sentenced to death in Bangladesh, pl…\" — The headline keeps this as somebody’s account; AP News states it as fact: “Bangladesh’s ousted leader Hasina to return home Monday as tensions rise in the country”.",
-    "INDIA: \"‘Not a single CRPF trooper killed in action …\" — The second card says “eliminated” — the authorities’ own word for it. It is the outlet’s word.",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: \"Rohit Pawar calls meeting of NCP(SP) leaders…\" — The second card says “shocking” — a verdict on the event. It is the outlet’s word.",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: \"PM Modi leads tributes to Sahibzadas on Veer…\" — The headline states this as fact; News18 reports it as somebody’s claim: “Veer Baal Diwas: PM Modi Pays Tribute To Sahibzadas And Mata Gujri, Recalls Their Supreme Sacrifice”.",
+    "INDIA: no photo — no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
     "INTERNATIONAL: \"US warship is filmed off Cuba by passengers …\" — Reuters and The Straits Times carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
     "SPORTS: no photo — no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
-    "SPORTS: \"Wembanyama inspires Spurs win as LeBron and …\" has only ONE newsroom behind it.",
-    "9 of 27 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "SPORTS: \"LeBron James plays against his own son, a fi…\" has only ONE newsroom behind it.",
+    "SPORTS: no photo — no other newsroom has a picture of it (searched \"(another newsroom’s photograph)\")",
+    "5 of 23 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T08:34:48.049Z",
-  "revisedAt": "2026-12-26T08:29:45.246Z",
-  "checkedAt": "2026-12-26T07:34:09.791Z"
+  "revisedAt": "2026-12-26T08:42:16.725Z",
+  "checkedAt": "2026-12-26T08:34:48.049Z"
 }
