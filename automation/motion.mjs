@@ -316,6 +316,14 @@ function hashOf(file, middle = false) {
   const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', vf, '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 20 });
   return r.status === 0 && r.stdout.length >= 72 ? dhash(r.stdout) : null;
 }
+/* It small and grey, for one photograph cut to two shapes (lib/motion.mjs, cutOfOther). Never kept with the post. */
+function thumbOf(file) {
+  const { width, height } = sizeOf(file);
+  if (!width || !height) return null;
+  const w = 144, h = Math.max(8, Math.round(height * w / width));
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', `scale=${w}:${h}:flags=area,format=gray`, '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 22 });
+  return r.status === 0 && r.stdout.length >= w * h ? { g: r.stdout, w, h } : null;
+}
 /* How light it is, 0 to 255: a crowd at night, nearly black, does not open a Reel (lib/motion.mjs, openingOf). With `part`,
    how light the lightest part of it is: 0.95, what 95 in a hundred of it is darker than. */
 function lightOf(file, part = null) {
@@ -414,7 +422,7 @@ async function ownClips(story, key, dir) {
     const paths = r.status === 0 ? (await readdir(frames)).filter(f => f.endsWith('.jpg')).sort().map(f => join(frames, f)) : [];
     if (paths.length < OWN_FPS) { say(`  film: ${c.file} could not be cut`); continue; }
     const still = paths[Math.floor(paths.length / 2)];
-    out.push({ path: still, url: c.file, pageUrl: null, ...sizeOf(still), hash: hashOf(still), middle: hashOf(still, true), clip: true, own: true, fps: OWN_FPS, frames: paths, by: '' });
+    out.push({ path: still, url: c.file, pageUrl: null, ...sizeOf(still), hash: hashOf(still), middle: hashOf(still, true), thumb: thumbOf(still), clip: true, own: true, fps: OWN_FPS, frames: paths, by: '' });
   }
   if (out.length) say(`  film: ${out.length} moments of the owner's own`);
   return out;
@@ -438,7 +446,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   if (story.plate) {
     const path = await plateFor(story.plate, join(dir, `${key}-plate.jpg`));
     say('  pictures: drawn from end to end; no photograph is looked for');
-    return [{ path, url: `drawn:${story.plate.icons.join('+')}`, pageUrl: null, ...sizeOf(path), hash: hashOf(path), middle: hashOf(path, true), plate: true }];
+    return [{ path, url: `drawn:${story.plate.icons.join('+')}`, pageUrl: null, ...sizeOf(path), hash: hashOf(path), middle: hashOf(path, true), thumb: thumbOf(path), plate: true }];
   }
   const found = [];
   // Only these, where somebody has looked at them and said so (scenes.mjs --only).
@@ -446,7 +454,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   const take = (path, url, pageUrl) => {
     if (only.length && url && !only.some(x => String(url).includes(x))) return;
     const { width, height } = sizeOf(path);
-    found.push({ path, url: url || path, pageUrl: pageUrl || null, width, height, hash: hashOf(path), middle: hashOf(path, true) });
+    found.push({ path, url: url || path, pageUrl: pageUrl || null, width, height, hash: hashOf(path), middle: hashOf(path, true), thumb: thumbOf(path) });
   };
 
   // The story's own. (A story told over the owner's own film: the film is it, below; its card is a frame of it.)
@@ -588,7 +596,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
         if (paths.length < 30) say(`  clip: ${clip.url} — could not be cut (${paths.length} frames)`);
         else {
           const still = paths[Math.floor(paths.length / 2)];
-          kept.splice(1, 0, { path: still, url: clip.url, pageUrl: clip.page || null, ...sizeOf(still), hash: hashOf(still), middle: hashOf(still, true),
+          kept.splice(1, 0, { path: still, url: clip.url, pageUrl: clip.page || null, ...sizeOf(still), hash: hashOf(still), middle: hashOf(still, true), thumb: thumbOf(still),
             clip: true, frames: paths, by: a.by || clip.by || '' });
           say(`  clip: ${clip.url} by @${a.by || clip.by} — ${paths.length} frames`);
         }
@@ -635,7 +643,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     } catch (e) { say(`  file picture of ${f.title}: not fetched (${e.message})`); continue; }
     say(`  file picture of ${f.title}: ${f.file}`);
     const pic = { path: out, url: f.url, pageUrl: `https://en.wikipedia.org/wiki/${encodeURIComponent(f.title.replace(/ /g, '_'))}`,
-      ...sizeOf(out), hash: hashOf(out), middle: hashOf(out, true), file: true, name: f.name, role: f.role || '', ...(f.place ? { place: true } : {}), ...(f.person ? { person: true } : {}) };
+      ...sizeOf(out), hash: hashOf(out), middle: hashOf(out, true), thumb: thumbOf(out), file: true, name: f.name, role: f.role || '', ...(f.place ? { place: true } : {}), ...(f.person ? { person: true } : {}) };
     if (!pic.hash || kept.some(x => samePhoto(x, pic))) continue;
     kept.push(pic);
   }

@@ -10615,6 +10615,9 @@ ok('and the word above the headline follows the desk',
     ok('a newsroom\'s file picture is known by a date in its address, Deccan Herald\'s with dashes too',
       NP2.fileByAddress('https://cf-images.assettype.com/deccanherald/2026-11-24/u3fmlt9x/Kerala-High-Court', '2026-12-21T06:00:00Z')
       && !NP2.fileByAddress('https://cf-images.assettype.com/deccanherald/2026-12-20/03cm/fire.jpg', '2026-12-20T09:00:00Z')
+      // …and the year alone, in the name somebody gave it: a sunny street of 2005 under landslides of 2026; never a size, nor the year itself
+      && NP2.fileByAddress('https://media.3news.com/atacames-ecuador-beach-street-2005.jpg', '2026-12-26T03:30:00Z')
+      && !['photo-2000-1500', 'a-1920x1080', 'abc-1200-2000', 'ice-park-2026', 'budget_2027_1', '1798257544578'].some(n => NP2.fileByAddress(`https://x.com/${n}.jpg`, '2026-12-26T03:30:00Z'))
       && NP2.fileByAddress('https://bsmedia.business-standard.com/_media/bs/img/article/2026-09/11/thumb/fitandfill/1200X628/1789105011-80.jpg', '2026-12-21T06:00:00Z')
       && /notOfIt\(story, c\)/.test(readFileSync(join(TEST_ROOT, 'automation/render.mjs'), 'utf8')));
   }
@@ -10716,6 +10719,17 @@ ok('and the word above the headline follows the desk',
     JSON.stringify(kept.map(k => k.url)) === '["own","other","third","fourth","fifth"]'
     && MO.distinctPictures(kept, { most: 4 }).length === 4, JSON.stringify(kept.map(k => k.url)));
 
+  /* 2026-12-26: the same men digging in the same rubble twice in Ecuador's Reel, one paper's 4:3 and another's 1200×535. On the
+     44 sheets of pictures of four days, 465 pairs: the five that were one photograph 1 to 4 apart, every other pair 12 or more. */
+  {
+    const w = 144, h = 108, at = (x, y, k) => 127 + 60 * Math.sin(x / (7 + k) + k) * Math.cos(y / (5 + k)) + 50 * Math.sin((x * y) / (300 + 40 * k)) + (y / h) * 12;
+    const thumb = (k, y0 = 0, hh = h, f = 1) => ({ w, h: hh, g: Float64Array.from({ length: w * hh }, (_, i) => at(i % w, Math.floor(i / w) + y0, k) * f) });
+    const whole = thumb(1);
+    ok('one photograph cut to two shapes is one, wherever the strip was taken; another photograph is not',
+      [0, 11, 22, 40].every(y => MO.cutOfOther(whole, thumb(1, y, 64, 0.92))) && MO.cutOfOther(thumb(1, 22, 64), whole)
+      && ![2, 3, 4, 6].some(k => MO.cutOfOther(whole, thumb(k, 22, 64))) && !MO.cutOfOther(whole, null) && !MO.cutOfOther(null, null)
+      && MO.distinctPictures([{ ...pic('a', hA), thumb: whole }, { ...pic('b', hB), thumb: thumb(1, 22, 64) }, { ...pic('c', hC), thumb: thumb(4, 0, 64) }]).map(x => x.url).join() === 'a,c');
+  }
   ok('one agency frame at three crops is one picture: by the name its newsroom gives it, or by its middle square',
     MO.photoName('https://s.france24.com/media/display/57a9/w:1024/p:16x9/AP26353032830893.jpg') === 'ap26353032830893'
     && MO.samePhoto({ url: 'https://a.com/w:1024/p:16x9/AP26353032830893.jpg' }, { url: 'https://b.com/p:1x1/AP26353032830893.jpg' })

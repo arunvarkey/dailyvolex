@@ -184,6 +184,10 @@ export function fileByAddress(url, published, { days = 7 } = {}) {
      under trains stopped this week; AP's "AP12_24_2026_000001B" was of the day. It is the picture's own day, so it is asked first. */
   const own = path.match(/(?:PTI|AP|ANI|AFP|UNI)[ _-]?(0[1-9]|1[0-2])[_-](0[1-9]|[12]\d|3[01])[_-](20\d\d)(?!\d)/i);
   if (own && at) return at - Date.UTC(+own[3], +own[1] - 1, +own[2], 23, 59) > days * 86_400_000;
+  /* And the year alone, in the name somebody gave it: "atacames-ecuador-beach-street-2005.jpg", a sunny street twenty-one years
+     before the landslides it was shown under (2026-12-26). Not a size ("photo-2000-1500", "1920x1080") nor part of a longer number. */
+  const year = (path.split('/').pop() || '').match(/(?:^|[-_ ])(19[5-9]\d|20[0-4]\d)(?=[-_ .]|$)(?![-_ .]\d{3,4}(?!\d))/);
+  if (year && at && !/[-_ ]\d{3,4}[-_ ]$/.test(path.split('/').pop().slice(0, year.index + 1)) && +year[1] < new Date(at).getUTCFullYear() - (new Date(at).getUTCMonth() < 1 ? 1 : 0)) return true;
   if (!m || !at) return false;
   const day = m[3] ? +m[3] : new Date(Date.UTC(+m[1], +m[2], 0)).getUTCDate();
   return at - Date.UTC(+m[1], +m[2] - 1, day, 23, 59) > days * 86_400_000;

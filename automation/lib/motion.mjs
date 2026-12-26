@@ -697,13 +697,36 @@ export function passedLook(story, pic) {
   if (!looks.length || !pic) return false;
   return looks.some(l => [pic.hash, pic.middle].some(h => h && h.length === l.length && hamming(h, l) <= SAME_PHOTO));
 }
+/* One photograph cut to two shapes. A newspaper's 1200×535 and another's 4:3 of the same men digging in the rubble were two
+   shots of Ecuador's Reel (2026-12-26): a strip taken off the top and the bottom moves every row of the difference hash, and
+   the middle square of a wide strip is not the middle square of the whole. So the taller one is cut to the wider one's shape,
+   a step at a time from its top to its bottom (or from side to side), and each cut is asked. `thumb` is the picture small and
+   grey, {g, w, h}. Pure. */
+export function hashOfPart({ g, w, h }, x0 = 0, y0 = 0, cw = w, ch = h) {
+  const cell = new Float64Array(72);
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 9; x++) {
+    const xa = Math.floor(x0 + x * cw / 9), xb = Math.max(xa + 1, Math.floor(x0 + (x + 1) * cw / 9)), ya = Math.floor(y0 + y * ch / 8), yb = Math.max(ya + 1, Math.floor(y0 + (y + 1) * ch / 8));
+    let t = 0, n = 0;
+    for (let j = ya; j < yb && j < h; j++) for (let i = xa; i < xb && i < w; i++) { t += g[j * w + i]; n++; }
+    cell[y * 9 + x] = n ? t / n : 0;
+  }
+  return dhash(cell);
+}
+export function cutOfOther(a, b, { steps = 16, most = 8 } = {}) {
+  if (!a?.g || !b?.g || !a.w || !b.w) return false;
+  const ra = a.w / a.h, rb = b.w / b.h, [tall, wide] = ra < rb ? [a, b] : [b, a], shape = wide.w / wide.h;
+  const ch = tall.w / shape, look = hashOfPart(wide);
+  if (ch > tall.h * 0.97) return false;            // the same shape: the whole hash has been asked
+  for (let i = 0; i <= steps; i++) if (hamming(hashOfPart(tall, 0, (tall.h - ch) * i / steps, tall.w, ch), look) <= most) return true;
+  return false;
+}
 export function samePhoto(a, b) {
   if (a.url === b.url) return true;
   if (sameFile(a.url, b.url)) return true;
   const na = photoName(a.url), nb = photoName(b.url);
   if (na && na === nb) return true;
   const pairs = [[a.hash, b.hash], [a.middle, b.middle], [a.hash, b.middle], [a.middle, b.hash]].filter(([x, y]) => x && y);
-  return pairs.some(([x, y]) => hamming(x, y) <= SAME_PHOTO);
+  return pairs.some(([x, y]) => hamming(x, y) <= SAME_PHOTO) || cutOfOther(a.thumb, b.thumb);
 }
 /* Two photographs set side by side and put up as one — a newsroom's way with
    two video stills (the Gurugram fire's Reel, 21 December: four of its five

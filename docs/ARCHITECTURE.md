@@ -3950,6 +3950,15 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    list of what is abroad (lib/sections.mjs). Google News's own page for the world, from India and from Britain, and Reuters' world
    section are read from now on. After each list the day's biggest stories abroad are searched for by hand (docs/HOURLY.md).
 
+197. **A photograph cut to two shapes, and a year in a picture's name** (2026-12-26, Ecuador's landslides, seen before it was
+   sent). The same men digging in the same rubble were two shots, one paper's 4:3 and another's wide strip: neither the difference hash
+   of the whole nor of the middle square survives a strip taken off the top and bottom. The taller of two pictures is now cut to
+   the wider one's shape, sixteen steps from its top to its bottom, and each cut is compared (`cutOfOther`, lib/motion.mjs). Measured on
+   465 pairs from four days' Reels: the five that were one photograph came out 1 to 4 bits apart, every other pair 12 or more; the line
+   is 8. And "atacames-ecuador-beach-street-2005.jpg" was a sunny street under "the mud came down on homes": a year older than the
+   story's, alone in a picture's name, makes it a file picture (`fileByAddress`, lib/newspics.mjs). Of 481 pictures kept before, it finds
+   that one.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
