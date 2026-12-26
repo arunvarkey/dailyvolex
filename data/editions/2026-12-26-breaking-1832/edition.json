@@ -403,7 +403,7 @@
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Two women are killed in Riyadh, and Indians are among the 24 people hurt”.",
           "where": "Riyadh · Saturday",
           "ours": "The missile had been shot down, and its pieces fell on homes in Riyadh.",
-          "revised": 11,
+          "revised": 12,
           "looked": [
             {
               "say": "The missile was shot down over Riyadh, the capital of Saudi Arabia, on Saturday, December 26, and its pieces fell on the city, on civilian property and homes.",
@@ -458,7 +458,7 @@
           ],
           "theirHeadline": "2 women killed, 24 injured in Riyadh by debris from intercepted Houthi missile",
           "ownHeadline": true,
-          "coverLine": "The pieces still fell",
+          "coverLine": "Two women killed in Riyadh",
           "hook": "The missile was stopped, and two women still died.",
           "send": "someone who works in Saudi Arabia",
           "told": [
@@ -597,7 +597,7 @@
           "coverKey": "1|The pieces still fell",
           "drawn": "2026-12-26T18:53:37.053Z",
           "seconds": 40,
-          "checked": null,
+          "checked": "2026-12-26T18:54:09.474Z",
           "motion": {
             "made": "2026-12-26T18:53:37.053Z",
             "script": "The missile had been shot down, and its pieces fell on homes in Riyadh.",
@@ -793,7 +793,62 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 1,
+            "whole": true
+          },
+          "against": {
+            "better": [
+              "More pictures",
+              "A steadier speaking pace",
+              "Told as a story, one thing running into the next",
+              "Nothing too long for one breath",
+              "Nothing said twice",
+              "Where and when, on the first picture"
+            ],
+            "best": [
+              "Shorter",
+              "A quicker opening line",
+              "Bigger pictures",
+              "Sharper pictures",
+              "Bigger words",
+              "A clearer voice",
+              "Fewer words on the cover",
+              "A better ending",
+              "Plainer words",
+              "An opening line that is not the headline again",
+              "An opening that fills the screen",
+              "No empty moment after the opening line",
+              "Numbers that stand out",
+              "No shot seen twice",
+              "The person stays in the picture",
+              "A whole story: what is new, and why it matters",
+              "Numbers right from the moment they show",
+              "Drawings that come in as they are said",
+              "A line that shows how little is left",
+              "Drawings that move",
+              "A last page that says what happened",
+              "Every picture seen before one comes back",
+              "An opening that comes closer with each word",
+              "Drawings on the story's own photograph",
+              "Words you can read ahead of the voice",
+              "Times said as people say them",
+              "No shot that waits",
+              "What is new and why it matters, marked",
+              "No picture too dark to see",
+              "How many newsrooms it was checked against",
+              "A first second that moves",
+              "A second, closer shot in the opening",
+              "Opening words that land as they are said",
+              "An end that runs into the beginning",
+              "Asked for to be sent on",
+              "The word that matters jumps as it is said",
+              "Who to send it to, by the story",
+              "An opening held on the person",
+              "More of it our own work"
+            ],
+            "behind": [
+              "Quicker cuts"
+            ]
           }
         }
       ]
@@ -803,6 +858,6 @@
     "no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "Feeds that failed: newslaundry: answered, with no stories in it"
   ],
-  "revisedAt": "2026-12-26T18:53:37.053Z",
+  "revisedAt": "2026-12-26T18:54:09.379Z",
   "checkedAt": "2026-12-26T18:32:13.478Z"
 }
