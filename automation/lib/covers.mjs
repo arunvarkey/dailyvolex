@@ -41,7 +41,7 @@ export function coverPicture(reel, story) {
   const pics = reel?.motion?.pictures || reel?.explain?.pictures || [];
   // The one it was said to open on (scenes.mjs --open), and then the first.
   const own = (story?.openWith && pics.find(p => p?.url && !p.clip && p.url.includes(story.openWith))) || pics.find(p => p?.url && !p.file && !p.clip);
-  if (own) return { url: own.url, pageUrl: own.pageUrl || null };
+  if (own) return { url: own.url, pageUrl: own.pageUrl || null, ...(own.file ? { file: true } : {}) };
   const passed = new Set(story?.photoPassed || []);
   return reel?.clip && story?.photo?.url && !passed.has(story.photo.url)
     ? { url: story.photo.url, pageUrl: story.photo.pageUrl || null } : null;
@@ -61,7 +61,9 @@ export function coversDue(edition, { held = [], posted = [], skip = new Set() } 
     const title = coverTitle(story, !!p.explain);
     if (!title || p.coverKey === coverKey(title)) continue;
     out.push({ edition: edition.id, id: p.id, film: p.files[0], cover: p.cover, five: !!p.explain, title,
-      desk: edition.kind === 'breaking' ? 'Breaking news' : story.category || sec.label || '', picture: coverPicture(p, story), hold: holdFor(story, coverPicture(p, story)?.url) });
+      desk: edition.kind === 'breaking' ? 'Breaking news' : story.category || sec.label || '', picture: coverPicture(p, story), hold: holdFor(story, coverPicture(p, story)?.url),
+      // A Reel drawn from end to end has no photograph to fetch: its poster is drawn again (new words for a cover were never put on one, 2026-12-26).
+      ...(story.plate && p.motion ? { plate: story.plate } : {}) });
   }
   return out;
 }

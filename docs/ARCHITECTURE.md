@@ -3929,6 +3929,11 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      mark goes by the page now, not by the step. Seen in the frames before it went to the owner. The last page shows the opening's
      picture again, and says FILE as well since then (`drawLast`).
 
+195. **New words for a cover reach a drawn Reel** (`coversDue`, `makeCovers`, 2026-12-26). "WhatsApp to any app" was put right to "If
+     WhatsApp could reach any app", since it is an idea and not a thing done, and the cover did not change: only the cover was due, and its
+     picture, `drawn:message-square+…`, is no address to fetch. The poster is drawn again for it. A cover drawn by itself had also lost the
+     FILE of an older picture; it is carried now.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

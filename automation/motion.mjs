@@ -1339,9 +1339,9 @@ async function makeCovers(now) {
     try {
       for (const d of due) try {
         const key = `${d.edition}-${d.id}`;
-        const photo = await fetchCoverPicture(ROOT, d.picture, workOf(ROOT, `${key}-photo.jpg`));
+        const photo = d.plate ? `/${(await plateFor(d.plate, workOf(ROOT, `${key}-plate.jpg`))).slice(ROOT.length + 1)}` : await fetchCoverPicture(ROOT, d.picture, workOf(ROOT, `${key}-photo.jpg`));
         if (!photo && d.picture && !d.five) { say(`  ${key}: left as it is — its picture could not be had`); continue; }
-        const cover = await keepCover(workOf(ROOT, `${key}.jpg`), await drawCover(chrome, port, coverOf({ ...d, photo, hold: d.hold || (photo ? facesIn([join(ROOT, photo)])[0] : null) })));
+        const cover = await keepCover(workOf(ROOT, `${key}.jpg`), await drawCover(chrome, port, coverOf({ ...d, photo, file: !!d.picture?.file, hold: d.plate ? null : d.hold || (photo ? facesIn([join(ROOT, photo)])[0] : null) })));
         const film = workOf(ROOT, `${key}.mp4`);
         await coverFirst(join(ROOT, d.film), cover, film);
         made.push({ ...d, made: { cover, film }, key: coverKey(d.title) });

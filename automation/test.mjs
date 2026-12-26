@@ -11795,6 +11795,12 @@ ok('and the word above the headline follows the desk',
       && C.coversDue(ed(reel({ coverKey: C.coverKey(story.headline) }))).length === 0
       && C.coversDue(ed(reel({ coverKey: C.coverKey('Old words') }))).length === 1;
   })());
+  ok('new words for a cover reach a drawn Reel, whose poster is drawn again, and an older picture keeps its FILE there', (() => {
+    const plate = { icons: ['lock'], tone: 'plum' }, r = reel(); r.motion.pictures = [{ url: 'drawn:lock' }];
+    const [d] = C.coversDue(ed(r, { ...story, plate })), old = C.coverPicture(reel(), { openWith: 'file.jpg' }), film = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8');
+    return d.plate === plate && d.picture.url === 'drawn:lock' && !('plate' in C.coversDue(ed(reel()))[0]) && old.file === true && !C.coverPicture(reel(), story).file
+      && /const photo = d\.plate \? [^\n]*plateFor\(d\.plate/.test(film) && /coverOf\(\{ \.\.\.d, photo, file: !!d\.picture\?\.file/.test(film) && C.coverOf({ ...d, photo: '/x.jpg', file: true }).file === true;
+  })());
   ok('one that has gone out, is lined up, is about to be made again, or sits under another story is left alone', (() => {
     const e = ed(reel());
     return !C.coversDue(e, { posted: [{ edition: 'E', post: 'india-1-moving' }] }).length && !C.coversDue(e, { held: [{ edition: 'E', posts: [{ id: 'india-1-moving' }] }] }).length
