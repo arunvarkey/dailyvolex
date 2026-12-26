@@ -3959,6 +3959,15 @@
               "stay": true
             },
             {
+              "say": 3,
+              "word": "worked",
+              "kind": "number",
+              "big": "Since 1989",
+              "small": "she has worked for the UN",
+              "icon": "landmark",
+              "stay": true
+            },
+            {
               "say": 4,
               "word": "powers",
               "kind": "list",
@@ -4013,7 +4022,20 @@
               "url": "https://www.garoweonline.com/storage/variants/105646-dd22b8b7/og.jpg",
               "page": "https://www.garoweonline.com/en/news/world/international-relations/guyanas-catherine-pollard-emerges-as-choice-for-acting-un-chief"
             }
-          ]
+          ],
+          "pictureAt": [
+            {
+              "match": "catherine-pollard-caretaker",
+              "say": 1,
+              "word": "Catherine"
+            },
+            {
+              "match": "catherine-pollard-un-sec-gen",
+              "say": 2,
+              "word": "two"
+            }
+          ],
+          "where": "The UN · January 1"
         }
       ],
       "posts": [
