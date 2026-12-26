@@ -10827,6 +10827,10 @@ ok('and the word above the headline follows the desk',
     })());
     /* And then: "every reel should be better than the old reel in 5 points until you run out of points". */
     /* 2026-12-24, form 16. The Reels of the morning had used up the last five, and the next three were each refused for a shot that waited. */
+    ok('a picture of nobody named, set on words of the story, does not wait past the longest shot; a named person is still held on', (() => {
+      const cut = p => MO.cutIn([{ at: 0, pic: 0 }, { at: 3, pic: 1, move: 'set' }], { captions: [{ at: 3, words: ['a', 'cheque'], step: 0.4 }, { at: 4.9, words: ['for', '915,000'], step: 0.5 }], endAt: 6.9 }, [{}, p]).length;
+      return cut({ once: true, set: true }) === 3 && cut({ once: true }) === 2 && cut({ once: true, set: true, whole: true }) === 2;
+    })());
     ok('no shot waits: a cut comes a caption early rather than late, and a drawing that runs on is cut on itself, still being drawn', (() => {
       const st = { headline: 'x', ours: 'x', hook: 'Nine overs, three wickets, and not a single run.', told: ['That is what Sajana bowled for Kerala on Wednesday, against Uttarakhand in the trophy in Cuttack.', 'Every over was a maiden, she took a hat-trick on the way, and Uttarakhand were all out for 40.', 'Nobody, man or woman, had ever bowled nine maidens in a match before that one.'] };
       const lay = pics => MO.voicedTimeline(st, { parts: MO.narrationOf(st).map(text => ({ text, seconds: text.split(' ').length / 2.9 })), close: 1.5, pictures: pics });
