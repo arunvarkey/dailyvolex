@@ -3865,6 +3865,26 @@
               ]
             },
             {
+              "say": 2,
+              "word": "permit",
+              "kind": "list",
+              "title": "How he got out",
+              "items": [
+                {
+                  "label": "A legal permit",
+                  "icon": "file-text"
+                },
+                {
+                  "label": "Vets put him to sleep",
+                  "icon": "syringe"
+                },
+                {
+                  "label": "A sanctuary",
+                  "icon": "tree-pine"
+                }
+              ]
+            },
+            {
               "say": 4,
               "word": "mountains",
               "kind": "list",
@@ -4021,6 +4041,22 @@
           ],
           "scenes": [
             {
+              "say": 1,
+              "word": "Sydney",
+              "kind": "map",
+              "map": "world",
+              "marks": [
+                {
+                  "id": "au",
+                  "label": "Sydney, Australia",
+                  "ll": [
+                    -33.87,
+                    151
+                  ]
+                }
+              ]
+            },
+            {
               "say": 2,
               "word": "wife",
               "kind": "list",
@@ -4047,6 +4083,23 @@
               "big": "Over a million",
               "small": "Australian dollars, in two weeks",
               "icon": "hand-coins",
+              "stay": true
+            },
+            {
+              "say": 5,
+              "word": "few",
+              "kind": "list",
+              "title": "What he does now",
+              "items": [
+                {
+                  "label": "No more paid work",
+                  "icon": "ban"
+                },
+                {
+                  "label": "Mows for free, for a few",
+                  "icon": "tractor"
+                }
+              ],
               "stay": true
             }
           ],
@@ -6809,12 +6862,36 @@
               ]
             },
             {
+              "say": 2,
+              "word": "years",
+              "kind": "years",
+              "items": [
+                {
+                  "year": 2012,
+                  "label": "Found in a trap"
+                },
+                {
+                  "year": 2026,
+                  "label": "Given a name"
+                }
+              ]
+            },
+            {
               "say": 4,
               "word": "two",
               "kind": "number",
               "big": "About 2 grams",
               "small": "and only nine found so far",
               "icon": "scale",
+              "stay": true
+            },
+            {
+              "say": 5,
+              "word": "1938",
+              "kind": "number",
+              "big": "1938",
+              "small": "the last one before it",
+              "icon": "calendar",
               "stay": true
             }
           ],
