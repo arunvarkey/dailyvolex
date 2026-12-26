@@ -153,7 +153,8 @@ export function slots(count, { now = Date.now(), taken = [], gapMinutes = GAP_MI
 /* ── Saying it ────────────────────────────────────────────────── */
 
 const clock = minutes => {
-  const h = Math.floor(minutes / 60) % 24, m = Math.round(minutes % 60);
+  // To the nearest minute first, and then into hours: thirty seconds before nine was "8:60 pm" (2026-12-26).
+  const n = Math.round(minutes), h = Math.floor(n / 60) % 24, m = n % 60;
   return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
 };
 

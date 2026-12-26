@@ -109,6 +109,9 @@ export function reelsOf({ editions = [], ledger = [], waiting = [], now = Date.n
     if (item.came && ms(now) >= goesAt(item.came, !!e.own)) continue;
     if (p.motion && [st?.link, st?.original, st?.display, st?.headline].some(x => x && told.has(/^http/.test(x) ? x : clean(x).toLowerCase()))) continue;
     // One of yesterday's never passed is not "being checked": nobody will.
+    /* Told again since its film was made: it is on its way to being made again, and is not there to be tapped. Five dead at a mine in
+       Meghalaya, the film said, and at least eight were (2026-12-26); auto-post would not have sent it (lib/auto.mjs, asTold), a tap would. */
+    if (p.motion?.narration && (st?.told || []).some(x => !p.motion.narration.includes(x))) { checking.push({ ...item, again: true, moved: true }); continue; }
     if (p.checked || e.own || p.clip) ready.push(item); else if (ms(now) - ms(e.toppedAt || e.builtAt || 0) < 14 * 3600000) checking.push(item);
   }
   const rank = x => (x.breaking ? 0 : 1);

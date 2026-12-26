@@ -1871,7 +1871,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-25-c'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-26-b'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6459,7 +6459,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
   const esc = v => String(v==null?'':v)
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
-  let data, breakingNow = [];
+  let data, breakingNow = [], listsBefore = [];
   try {
     /* data/today.json points at the DAY's edition, and lists beside it the
        breaking stories of the last few hours. It used to be latest.json —
@@ -6473,6 +6473,7 @@ async function loadToday({ quiet = false, saved = false } = {}) {
         const today = await t.json();
         latest = today.regular || null;
         // The owner's own video stays two days; a breaking story six hours, and its Reel a day from when it came in (lib/board.mjs).
+        listsBefore = (today.earlier || []).filter(e => e && e.dir && !/-roundup$/.test(e.id));
         breakingNow = (today.breaking || []).filter(b => b && b.dir
           && Date.now() - Date.parse(b.builtAt) < (b.own ? 48 : 36) * 3600000);
         for (const b of breakingNow) get(b.dir + '/edition.json');
@@ -7279,7 +7280,10 @@ async function loadToday({ quiet = false, saved = false } = {}) {
   /* The Reels ready to post, side by side at the top, a breaking story's first — each to watch and post this
      minute ("every reel … we need to post immediately", 2026-12-16). What is ready, waiting and out is worked
      out in one place for this page and the Reels page (automation/lib/board.mjs). */
-  const shelf = B ? B.reelsOf({ editions: [data, ...breakingEds], ledger: postedAll, waiting: waitingAll }) : { ready: [], waiting: [], checking: [], posted: [] };
+  /* The lists before this one as well: a Reel has its twenty-four hours whichever list it came in. At eight every morning in India this
+     page said "Reels ready to post: none", with six there on the Reels page, some of them waiting for nothing but a tap (2026-12-26). */
+  const earlierEds = (await Promise.all(listsBefore.map(e => get(e.dir + '/edition.json').then(r => (r.ok ? r.json() : null)).catch(() => null)))).filter(Boolean);
+  const shelf = B ? B.reelsOf({ editions: [data, ...breakingEds, ...earlierEds], ledger: postedAll, waiting: waitingAll }) : { ready: [], waiting: [], checking: [], posted: [] };
   const readyReels = shelf.ready.filter(x => !x.own && !(x.edition === data.id && sentAt({ id: x.id })));
   const askFor = (edition, words) => `https://github.com/${REPO}/issues/new?title=${encodeURIComponent('/approve ' + words)}`
     + `&body=${encodeURIComponent(`edition: ${edition}\n\nApproved from the DailyVolex app.`)}`;
@@ -8134,7 +8138,7 @@ async function loadReels() {
         ${shelf.ready.filter(x => x.kind !== 'clip').map(readyCard).join('') || `<p class="today-whennote">${shelf.waiting.length ? 'You have approved every one that is made. More are on the way.' : 'New ones are being made.'}</p>`}
         <p class="today-whennote">The newest is first. A Reel you have not posted within 24 hours of its coming in is deleted, and new ones take its place.</p></section>
       ${shelf.checking.length ? `<section class="rs-part" id="rsChecking"><h3 class="today-part">Not ready yet<span>${shelf.checking.length}</span></h3>
-        <ul class="rs-list">${shelf.checking.map(x => line(x, x.again ? 'Being made again: a picture in it was wrong' : 'Being checked, picture by picture', '')).join('')}</ul>
+        <ul class="rs-list">${shelf.checking.map(x => line(x, x.moved ? 'Being made again: the story has moved on' : x.again ? 'Being made again: a picture in it was wrong' : 'Being checked, picture by picture', '')).join('')}</ul>
         <p class="today-whennote">Each comes up under Ready to post when it passes, usually within half an hour.</p></section>` : ''}
       <section class="rs-part" id="rsWaiting"><h3 class="today-part">Approved, about to go out<span>${shelf.waiting.length || 'none'}</span></h3>
         ${shelf.waiting.length ? `<ul class="rs-list">${shelf.waiting.map(x => line(x, x.late ? '<b class="is-late">Did not go out</b>' : `Goes out <b>${esc(whenSay(x.due))}</b>`,

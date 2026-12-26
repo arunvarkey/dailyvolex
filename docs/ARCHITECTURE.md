@@ -3912,6 +3912,16 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      photograph just seen (`groundFor`: "1932" was printed over Charles as the voice told of his great-grandfather); the line of a
      list that is being said stands out; and things to do in turn are numbered (`"steps": true` in a list).
 
+192. **A story told again has no film to tap until the new one is there** (`lib/board.mjs`, 2026-12-26). The mine in Meghalaya: the Reel
+     waiting for the owner said five dead, the toll had gone to at least eight overnight, and the words were put right while the old film
+     stayed on the shelf for the half hour it takes to make the new one. Auto-post would not have sent it (`asTold`); a tap would. It
+     stands under "Not ready yet" now, and says that the story has moved on. Of sixty-four passed films it takes that one.
+
+193. **The home page has every Reel that may still be tapped** (2026-12-26). It counted those of the day's own list, and a new day's list has
+     none: at eight every morning in India it said "Reels ready to post: none", with fifteen on the Reels page. It reads the lists before
+     this one too (`today.json`, `earlier`), and each Reel leaves when its twenty-four hours are over, as there. Seen on the way: a clock that
+     rounded its minutes after its hours said "8:60 pm" for the half minute before nine (`lib/timing.mjs`).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

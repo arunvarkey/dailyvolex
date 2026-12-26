@@ -5387,7 +5387,7 @@ ok('a posted story is recorded with what the app needs to show it', (() => {
 
   ok('the time is said in India’s clock, wherever it is read',
     indiaClock('2026-12-05T01:30:00Z') === '7:00 am' && indiaClock('2026-12-05T13:00:00Z') === '6:30 pm'
-    && indiaClock('2026-12-05T06:30:00Z') === '12:00 pm' && indiaClock('2026-12-04T18:35:00Z') === '12:05 am');
+    && indiaClock('2026-12-05T06:30:00Z') === '12:00 pm' && indiaClock('2026-12-04T18:35:00Z') === '12:05 am' && indiaClock('2026-12-05T15:29:45Z') === '9:00 pm' && indiaClock('2026-12-05T18:29:50Z') === '12:00 am' && indiaClock('2026-12-05T06:29:40Z') === '12:00 pm');
   ok('and how long that is from now',
     fromNow('2026-12-05T01:30:00Z', at('2026-12-04T20:06:00Z')) === 'in 5 h 24 min'
     && fromNow('2026-12-05T01:30:00Z', at('2026-12-05T01:18:00Z')) === 'in 12 min'
@@ -11986,6 +11986,13 @@ ok('and the word above the headline follows the desk',
   ok('every Reel is where it belongs: ready with the breaking one first, waiting with its time, being checked; none withdrawn, and none of a story whose Reel is out',
     r.ready.map(x => x.id).join() === 'india-1-moving,world-1-moving' && r.ready[0].edition === breaking.id && r.waiting.map(x => x.id).join() === 'world-2-moving' && r.waiting[0].due && r.waiting[0].head === 'Few words world-2'
       && r.checking.map(x => x.id).join() === 'world-3-moving' && r.posted.length === 1, JSON.stringify({ ready: r.ready.map(x => x.id), w: r.waiting.map(x => x.id), c: r.checking.map(x => x.id) }));
+  ok('the home page has every Reel that may still be tapped, whichever list it came in, as the Reels page has', (() => {
+    const src = readFileSync(join(TEST_ROOT, 'index.html'), 'utf8');
+    return /listsBefore = \(today\.earlier \|\| \[\]\)/.test(src) && /editions: \[data, \.\.\.breakingEds, \.\.\.earlierEds\]/.test(src); })());
+  ok('a story told again since its film was made has no film to tap until the new one is there', (() => {
+    const at = told => { const l = { ...list, sections: [{ ...list.sections[0], stories: [story('world-1', { told: ['At least eight are dead.', 'Nobody knows how many are inside.'] })], posts: [video('world-1', { motion: { made: '2026-12-22T20:00:00Z', narration: told } })] }] }; return B.reelsOf({ editions: [l], ledger: [], waiting: [], now }); };
+    const old = at('The hook. Five are dead. Nobody knows how many are inside.'), good = at('The hook. At least eight are dead. Nobody knows how many are inside.');
+    return !old.ready.length && old.checking[0]?.moved === true && good.ready.length === 1 && !good.checking.length && /the story has moved on/.test(readFileSync(join(TEST_ROOT, 'index.html'), 'utf8')); })());
   ok('a time always has its day: today, tomorrow, then the day by name, by India\'s calendar',
     [B.dayWords('2026-12-23T02:30:00Z', now), B.dayWords('2026-12-24T02:30:00Z', now), B.dayWords('2026-12-25T02:30:00Z', now), B.dayWords('2026-12-23T19:00:00Z', now)].join('|') === 'Today|Tomorrow|Fri 25 Dec|Tomorrow',
     [B.dayWords('2026-12-25T02:30:00Z', now), B.dayWords('2026-12-23T19:00:00Z', now)].join('|'));
