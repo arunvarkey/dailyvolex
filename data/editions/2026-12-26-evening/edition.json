@@ -6382,7 +6382,7 @@
           "backdrop": "editorial",
           "where": "Richmond · December 21",
           "moving": {
-            "at": "2026-12-26T16:10:10.725Z",
+            "at": "2026-12-26T16:38:16.782Z",
             "made": "world-10-moving"
           },
           "hadPictures": [
@@ -8865,11 +8865,11 @@
           "caption": "data/editions/2026-12-26-evening/caption-world-10-moving.txt",
           "alts": "",
           "coverKey": "1|Six kilos of hippo",
-          "drawn": "2026-12-26T16:10:10.725Z",
-          "seconds": 41,
+          "drawn": "2026-12-26T16:38:16.782Z",
+          "seconds": 36,
           "checked": null,
           "motion": {
-            "made": "2026-12-26T16:10:10.725Z",
+            "made": "2026-12-26T16:38:16.782Z",
             "script": "He is the first boy of four, and fewer than 2,500 grown pygmy hippos are thought to be left in the wild.",
             "headline": "Poppy the famous pygmy hippo has a baby brother, born just before Christmas",
             "figures": [
@@ -8879,7 +8879,7 @@
             "pace": 1,
             "cut": 3,
             "form": 19,
-            "asked": "[null,null,null,{\"where\":\"Richmond · December 21\"}]",
+            "asked": "[null,null,null,[{\"match\":\"hippo-3-ht\",\"at\":0.4},{\"match\":\"hippo-1-ht\",\"at\":0.5},{\"match\":\"hippo-2-ht\",\"at\":0.5}],{\"where\":\"Richmond · December 21\"}]",
             "send": "someone who needs a smile",
             "better": [
               "The camera finds the face, turned aside or not, and never cuts it off",
@@ -8889,22 +8889,22 @@
               "Things to do one after another are numbered: one, two, three"
             ],
             "measured": {
-              "shot": 3.5,
-              "wpm": 172,
+              "shot": 3.29,
+              "wpm": 165,
               "sharp": 1200,
               "asks": 2,
-              "mine": 0.37,
+              "mine": 0.4,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 7.54,
+              "stir": 7.62,
               "quiet": false
             },
             "hook": "He weighs six kilos, and he is a hippo.",
-            "heard": 0.9768571428571429,
-            "look": "frame",
+            "heard": 0.9547272727272726,
+            "look": "top",
             "mood": "serious",
             "music": "news bed, standard",
             "shown": [
@@ -8913,63 +8913,51 @@
                 0
               ],
               [
-                3.6,
+                3.4,
                 1
               ],
               [
-                6.5,
-                2
-              ],
-              [
-                8.2,
+                6.7,
                 3
               ],
               [
-                11.3,
-                0
-              ],
-              [
-                14.4,
-                1
-              ],
-              [
-                16.4,
+                9.6,
                 2
               ],
               [
-                18.4,
+                12.1,
+                0
+              ],
+              [
+                15.4,
                 4
               ],
               [
-                21.9,
-                0
-              ],
-              [
-                24.5,
-                5
-              ],
-              [
-                27.6,
+                18.6,
                 1
               ],
               [
-                30.4,
+                21.4,
+                5
+              ],
+              [
+                24.6,
                 2
               ],
               [
-                32.5,
-                0
+                27.2,
+                2
               ],
               [
-                34.2,
+                29.7,
                 6
               ],
               [
-                36.6,
+                32,
                 6
               ]
             ],
-            "narration": "He weighs six kilos, and he is a hippo. He is a pygmy hippo, born on December 21 at a zoo in Richmond, Virginia, and even when he is grown he will weigh 270 kilos at most. His parents, Iris and Corwin, have had four calves, but he is the first boy, and his sister Poppy, who is two, is famous already. Every birth counts, because fewer than 2,500 grown ones are thought to be left in the wild, in the swamps and rivers of West Africa. This one is healthy, but he has no name yet, and the zoo will say when people can come and see him.",
+            "narration": "He weighs six kilos, and he is a hippo. Born on December 21 at a zoo in Richmond, Virginia, he is a pygmy hippo, so even grown he will weigh 270 kilos at most. His parents have had four calves, but he is the first boy, and his sister Poppy, who is two, is famous already. Every birth counts, because fewer than 2,500 grown ones are thought to be left in the wild, in West Africa. He is healthy, but nobody can visit him yet, and he still has no name.",
             "scenes": [
               {
                 "say": 1,
@@ -8991,18 +8979,14 @@
                 "say": 2,
                 "word": "first",
                 "kind": "list",
-                "title": "The family",
+                "title": "The calves",
                 "items": [
                   {
-                    "label": "Iris and Corwin",
-                    "icon": "users"
+                    "label": "Three girls",
+                    "icon": "paw-print"
                   },
                   {
-                    "label": "Poppy, who is two",
-                    "icon": "camera"
-                  },
-                  {
-                    "label": "And now a brother",
+                    "label": "And now a boy",
                     "icon": "paw-print"
                   }
                 ]
@@ -9017,11 +9001,12 @@
               },
               {
                 "say": 4,
-                "word": "name",
+                "word": "no",
                 "kind": "number",
                 "big": "No name yet",
                 "small": "and no visitors yet",
-                "icon": "search"
+                "icon": "search",
+                "stay": true
               }
             ],
             "pictures": [
@@ -11736,6 +11721,6 @@
     "1 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T15:51:04.804Z",
-  "revisedAt": "2026-12-26T16:25:04.925Z",
+  "revisedAt": "2026-12-26T16:38:16.782Z",
   "checkedAt": "2026-12-26T15:51:04.804Z"
 }
