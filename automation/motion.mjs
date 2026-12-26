@@ -76,7 +76,7 @@ import { toldAlready } from './lib/select.mjs';
 import { wholeOf, whyChoppy } from './lib/ours.mjs';
 import { reportFor } from './reports.mjs';
 import { smallCover } from './lib/small.mjs';
-import { coverTitle, coverOf, holdFor, coverKey, coversDue, drawCover, fetchCoverPicture, coverFirst, keepCover, workOf } from './lib/covers.mjs';
+import { cutFilter, coverTitle, coverOf, holdFor, coverKey, coversDue, drawCover, fetchCoverPicture, coverFirst, keepCover, workOf } from './lib/covers.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -370,8 +370,7 @@ function seamOf(file) {
 
 /* A picture as the page will draw it: a JPEG no wider than 1600. */
 function normalise(from, to, part = null) {
-  const only = part ? `crop=iw*${part[2]}:ih*${part[3]}:iw*${part[0]}:ih*${part[1]},` : '';
-  if (ff(['-i', from, '-vf', `${only}scale='min(1600,iw)':-2`, '-frames:v', '1', '-q:v', '3', to]).status !== 0) return false;
+  if (ff(['-i', from, '-vf', `${cutFilter(part)}scale='min(1600,iw)':-2`, '-frames:v', '1', '-q:v', '3', to]).status !== 0) return false;
   const r = spawnSync('ffmpeg', ['-v', 'error', '-i', to, '-vf', `scale=${BORDER_W}:${BORDER_H},format=rgb24`, '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 22 }), b = r.status === 0 ? borderOf(r.stdout) : null;
   if (b) {
     const cut = to.replace(/\.jpg$/, '-cut.jpg'), crop = `crop=iw*${(1 - b.left - b.right).toFixed(4)}:ih*${(1 - b.top - b.bottom).toFixed(4)}:iw*${b.left}:ih*${b.top}`;

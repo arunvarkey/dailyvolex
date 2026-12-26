@@ -32,6 +32,14 @@ export const coverOf = ({ five = false, title, desk = '', photo = null, file = f
 /* Where it was said by hand that a picture is to be held (scenes.mjs --hold), for the cover as for the film. */
 export const holdFor = (story, url) => (h => (h ? { at: h.at, top: h.top ?? null } : null))((story?.pictureHold || []).find(x => x.match && String(url || '').includes(x.match)));
 
+/* The part of a picture that is shown, and nothing else of it: [left, top, width, height], 0 to 1 (scenes.mjs --crop). For somebody in it who is
+   not to be seen: Ogi the police dog sat at the feet of the man holding the child it had found, her eyes uncovered, and holding a shot on the dog
+   still left her on the cover and the last page (2026-12-26). Never to take a mark off a picture. Pure. */
+export const cutFor = (story, url) => (story?.pictureCut || []).find(x => x.match && String(url || '').includes(x.match))?.box ?? null;
+/* …as ffmpeg is told it, before anything else is done to the picture. The film fetches a picture and so does a cover drawn again for new words:
+   both cut it, or the child is on the cover the day its words are changed. Pure. */
+export const cutFilter = box => (box ? `crop=iw*${box[2]}:ih*${box[3]}:iw*${box[0]}:ih*${box[1]},` : '');
+
 /* What a cover was drawn from: a Reel whose key differs has an old one. */
 export const coverKey = title => `${COVER_FORM}|${title}`;
 
@@ -41,10 +49,10 @@ export function coverPicture(reel, story) {
   const pics = reel?.motion?.pictures || reel?.explain?.pictures || [];
   // The one it was said to open on (scenes.mjs --open), and then the first.
   const own = (story?.openWith && pics.find(p => p?.url && !p.clip && p.url.includes(story.openWith))) || pics.find(p => p?.url && !p.file && !p.clip);
-  if (own) return { url: own.url, pageUrl: own.pageUrl || null, ...(own.file ? { file: true } : {}) };
+  if (own) { const cut = cutFor(story, own.url); return { url: own.url, pageUrl: own.pageUrl || null, ...(own.file ? { file: true } : {}), ...(cut ? { cut } : {}) }; }
   const passed = new Set(story?.photoPassed || []);
   return reel?.clip && story?.photo?.url && !passed.has(story.photo.url)
-    ? { url: story.photo.url, pageUrl: story.photo.pageUrl || null } : null;
+    ? { url: story.photo.url, pageUrl: story.photo.pageUrl || null, ...(cutFor(story, story.photo.url) ? { cut: cutFor(story, story.photo.url) } : {}) } : null;
 }
 
 /* The Reels of a list whose cover is not one of these, or says old words.
@@ -99,7 +107,7 @@ export async function fetchCoverPicture(root, picture, into, { fetchImpl = fetch
   await mkdir(dirname(into), { recursive: true });
   try {
     await downloadImage(picture.url, `${into}.raw`, { fetchImpl, publisher: !/wikimedia\.org/.test(picture.url), referer: picture.pageUrl });
-    ff(['-i', `${into}.raw`, '-frames:v', '1', '-vf', "scale='min(1920,iw)':-2", '-q:v', '2', into]);
+    ff(['-i', `${into}.raw`, '-frames:v', '1', '-vf', `${cutFilter(picture.cut)}scale='min(1920,iw)':-2`, '-q:v', '2', into]);
     return `/${relative(root, into).split('\\').join('/')}`;
   } catch (e) { console.log(`  cover: its picture could not be had (${String(e.message).slice(0, 80)})`); return null; }
   finally { await rm(`${into}.raw`, { force: true }); }

@@ -10958,8 +10958,16 @@ ok('and the word above the headline follows the desk',
       const st = { pictureCut: [{ match: 'dogpic-1', box: [0, 0.44, 1, 0.56] }] }, src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'), tool = readFileSync(join(TEST_ROOT, 'automation/scenes.mjs'), 'utf8');
       return MO.cutFor(st, 'https://x.org/dogpic-1.jpg?w=1200')?.[1] === 0.44 && MO.cutFor(st, 'https://x.org/other.jpg') === null && MO.cutFor({}, 'https://x.org/dogpic-1.jpg') === null
         && MO.askedOf(st) !== MO.askedOf({}) && MO.askedOf({ pictureCut: [] }) === MO.askedOf({})
-        && !/normalise\(raw, out\)/.test(src) && (src.match(/normalise\(raw, out, cutFor\(story, /g) || []).length === 3 && /crop=iw\*\$\{part\[2\]\}:ih\*\$\{part\[3\]\}:iw\*\$\{part\[0\]\}:ih\*\$\{part\[1\]\}/.test(src)
+        && !/normalise\(raw, out\)/.test(src) && (src.match(/normalise\(raw, out, cutFor\(story, /g) || []).length === 3 && /\$\{cutFilter\(part\)\}scale=/.test(src)
         && /pictureCut\.length && !\(story\.onlyPictures \|\| \[\]\)\.length\) throw/.test(tool) && /delete story\.pictureCut/.test(tool); })());
+    ok('…and so does its cover, drawn again for new words from the picture as the newsroom has it', await (async () => {
+      const C = await import('./lib/covers.mjs'), { mkdtempSync, rmSync } = await import('node:fs'), { tmpdir } = await import('node:os'), url = 'https://x.org/dogpic-1.jpg', st = { openWith: 'dogpic-1', pictureCut: [{ match: 'dogpic-1', box: [0, 0.5, 1, 0.5] }] }, reel = { motion: { pictures: [{ url }] } };
+      const dir = mkdtempSync(join(tmpdir(), 'dv-cut-')), whole = join(dir, 'whole.jpg');
+      if (spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc2=size=1200x1600:duration=1', '-frames:v', '1', '-q:v', '1', whole]).status !== 0) return true;
+      const bytes = readFileSync(whole), fetchImpl = async () => new Response(bytes, { status: 200, headers: { 'content-type': 'image/jpeg' } });
+      const high = async picture => { const at = await C.fetchCoverPicture(dir, picture, join(dir, 'c', 'p.jpg'), { fetchImpl }); return at && spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', join(dir, at)], { encoding: 'utf8' }).stdout.trim(); };
+      const got = [await high(C.coverPicture(reel, st)), await high(C.coverPicture(reel, {}))]; rmSync(dir, { recursive: true, force: true });
+      return C.cutFilter(null) === '' && got[0] === '1200,800' && got[1] === '1200,1600'; })());
     ok('a story written by hand asks nothing under somebody hurt, as one from a list does not', await (async () => {
       const HM = await import('./lib/handmade.mjs'), of = (h, told) => HM.whyNotFit({ headline: h, ours: 'x', told, hook: 'x', cover: 'x', ask: 'Has a dog ever helped you?', news: 1, matters: 1 }, { headline: h, display: h, original: h, told, details: [] }).join('|');
       return /nothing is asked under it/.test(of('A police dog finds a missing girl', ['She was taken to a hospital, and two others were killed.'])) && !/nothing is asked under it/.test(of('A dog learns to count to ten', ['It took a year, and now it counts every sheep.'])); })());

@@ -4029,6 +4029,7 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    has the girl in it too, in the sergeant's arms and with her eyes uncovered. A shot can be held on the dog (`--hold`), but the opening,
    the cover and the last page take the picture whole. `scenes.mjs --crop "part|0,0.44,1,0.56"` (`pictureCut`, `cutFor`) cuts it as it is
    fetched, so nothing after that has the rest of it. It needs `--only`: the same photograph from another newsroom would come in whole.
+   A cover drawn again for new words fetches the picture by itself, so it is cut there too (`cutFilter`, `coverPicture`).
    Never to take a mark off a picture. And a story written by hand is held to the rule a list's is: nothing is asked under somebody hurt.
 
 
