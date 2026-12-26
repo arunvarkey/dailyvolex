@@ -34,7 +34,7 @@ import { tierOf, isCryptoVertical, TIER_POINTS } from './lib/importance.mjs';
 import { shareScore, sharePoints, MAX_SHARE_POINTS } from './lib/share.mjs';
 import { learn, summarise, shareRate, MIN_POSTS, MIN_PER_SIGNAL,
          WEIGHT_FLOOR, WEIGHT_CEIL } from './lib/performance.mjs';
-import { dueForInsights, applyMeasured, facebookInsightsFor, threadsInsightsFor } from './insights.mjs';
+import { dueForInsights, applyMeasured, facebookInsightsFor, threadsInsightsFor, publicCountsOf, applyPublic } from './insights.mjs';
 import { similarity, cluster, selectStories, selectSections, isRepeat, isTopical, isAdvice,
          isSpeculation, isJunk, isPressRelease, isUnverified, isOpinion, isTooThin,
          rankClusters, rankEligible, rejectionReason, cluster as clusterBy,
@@ -5601,6 +5601,37 @@ await (async () => {
   clock = 5000; let calls = 0;
   await sleepUntil(new Date(1000), { now: () => clock, say: () => {}, sleep: async () => { calls++; } });
   ok('a time already past is not waited for', calls === 0);
+})();
+
+
+/* "Are we learning something from insights and making reels better every time" (the owner, 2026-12-26). */
+await (async () => {
+  const G = 'https://graph.facebook.com/v21.0', gone = f => ({ error: { message: `(#100) Tried accessing nonexisting field (${f}) on node type (Video)` } });
+  const fb = await facebookInsightsFor('5', 'k', { fetchImpl: async url => ({ json: async () => {
+    if (url.startsWith(`${G}/5?fields=shares`)) return gone('shares');
+    if (url.startsWith(`${G}/5?fields=views,likes`)) return gone('views');
+    if (url.startsWith(`${G}/5?fields=likes`)) return { likes: { summary: { total_count: 7 } }, comments: { summary: { total_count: 1 } }, post_id: '88' };
+    if (url.startsWith(`${G}/me?`)) return { id: '44' };
+    if (url.startsWith(`${G}/44_88?fields=shares`)) return { shares: { count: 3 } };
+    return { error: { message: 'unknown' } };
+  } }) });
+  ok('a Reel on Facebook is asked for what a video has: one field refused is no reason to learn nothing', fb.insights?.reactions === 7 && fb.insights.comments === 1 && fb.insights.shares === 3 && fb.error === null, JSON.stringify(fb));
+  const asked = [];
+  const pub = await publicCountsOf(['1', '2', null, '1'], 'secretkey', { fetchImpl: async url => { asked.push(url); return { json: async () => (/view_count/.test(url)
+    ? { error: { message: '(#100) Tried accessing nonexisting field (view_count) access_token=secretkey' } } : { 1: { like_count: 11, comments_count: 0, id: '1' }, 2: { like_count: 2, comments_count: 1, id: '2' } }) }; } });
+  const led = { posted: [{ mediaId: '1' }, { mediaId: '2' }, { mediaId: null }] };
+  ok('what anybody can see under our own posts is read, a field that is refused left out, and put beside each', applyPublic(led, pub.counts) === 2 && led.posted[0].public.likes === 11 && led.posted[1].public.comments === 1 && !led.posted[2].public
+    && asked.length === 2 && /ids=1,2&/.test(asked[1]) && /view_count/.test(pub.why) && !/secretkey/.test(pub.why), JSON.stringify(pub));
+  const views = await publicCountsOf(['1'], 'k', { fetchImpl: async () => ({ json: async () => ({ 1: { view_count: 1201, like_count: 11 } }) }) });
+  ok('and its views, where Instagram says them', views.counts[1].views === 1201 && views.why === null);
+  const no = await publicCountsOf(['17'], 'secretkey', { fetchImpl: async () => ({ json: async () => ({ error: { message: 'no permission access_token=secretkey' } }) }) });
+  ok('refused, it says why, and never the key', !Object.keys(no.counts).length && /permission/.test(no.why) && !/secretkey/.test(no.why));
+  const { madeOf, commonOf } = await import('./lib/performance.mjs');
+  const made = madeOf({ sections: [{ id: 'world', posts: [{ id: 'world-1' }, { id: 'world-1-moving', seconds: 33, motion: { hook: 'This forest is here because one man hated weeds.', pictures: [{ url: 'a' }, { url: 'a' }, { url: 'b' }], measured: { shot: 2.9, wpm: 180 }, form: 19 } }] }] }, 'world-1-moving');
+  ok('how a Reel was made is kept in a line', made.desk === 'world' && made.seconds === 33 && made.hook === 9 && made.pictures === 2 && made.drawn === false && made.wpm === 180 && madeOf({ sections: [] }, 'x') === null, JSON.stringify(made));
+  const row = (desk, views) => ({ made: { desk, seconds: 33, hook: 9, words: 'x' }, v: views, posted: '2026-12-26T03:30:00Z' });
+  const c = commonOf([row('sports', 90), row('sports', 60), row('sports', 80), row('sports', 70), row('india', 5), row('india', 7), row('india', 6), row('india', 200), row('tech', 999)], r => r.v);
+  ok('kinds are set side by side by the middle one, and a kind with too few is not spoken of', c.ways.desk.length === 2 && c.ways.desk[0].is === 'sports' && c.ways.desk[0].middle === 75 && c.ways.desk[1].middle === 6.5 && c.of === 9, JSON.stringify(c.ways.desk));
 })();
 
 

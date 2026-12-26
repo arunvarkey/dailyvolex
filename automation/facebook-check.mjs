@@ -72,6 +72,19 @@ try {
   if (type !== 'PAGE') accounts = (await get('me/accounts', { fields: 'id,name,tasks,instagram_business_account{username}', limit: '100', access_token: token })).data || [];
 } catch (e) { said.push(`the Pages could not be listed: ${e.message}`); }
 
+/* The Page as anybody sees it, field by field, so that one it will not say loses no other. The owner, 2026-12-26: "i have a daily volex
+   page and daily volex facebook account i dont understand what is happening" — this is the one our posts go to. All of it is on the Page. */
+if (type === 'PAGE') {
+  for (const [f, say] of [['name', 'its name'], ['link', 'its address'], ['username', 'its @name'], ['category', 'what it is'], ['followers_count', 'followers'], ['fan_count', 'likes'], ['is_published', 'public'],
+                          ['has_transitioned_to_new_page_experience', 'a new-style Page (it has a profile of its own to switch into)'], ['about', 'about'], ['website', 'website'], ['verification_status', 'verified']]) {
+    try { const got = (await get('me', { fields: f, access_token: token }))[f]; console.log(`  THE PAGE — ${say}: ${got ?? 'nothing there'}`); }
+    catch (e) { console.log(`  THE PAGE — ${say}: could not be asked (${e.message.slice(0, 80)})`); }
+  }
+  try {
+    const posts = (await get('me/published_posts', { fields: 'created_time,permalink_url,is_hidden,is_published', limit: '100', access_token: token })).data || [];
+    console.log(`  THE PAGE — last ${posts.length} posts: ${posts.filter(x => x.is_hidden).length} hidden; newest ${posts.slice(0, 4).map(x => `${x.created_time?.slice(0, 16)} ${x.permalink_url}`).join(' · ')}`);
+  } catch (e) { console.log(`  THE PAGE — its posts: could not be asked (${e.message.slice(0, 100)})`); }
+}
 const r = readiness({ debug: debug || (type === 'PAGE' ? { type: 'PAGE' } : null), me, accounts }, null, { own });
 /* How long the key lasts, where Meta says: a key from the Explorer lasts an
    hour or two until it is extended, and sixty days after. */

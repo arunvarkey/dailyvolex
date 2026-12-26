@@ -148,3 +148,29 @@ export function summarise(result) {
     + ` (${d.withRate} vs ${d.withoutRate} shares per 1,000 reached)`;
   return `${result.sample} posts measured. ` + moved.map(say).join('; ');
 }
+
+/* How a Reel was made, in a line, to be read beside what became of it: which desk, how long, how many words open it, photographs or
+   drawn from end to end, how many pictures, how fast it cuts and speaks. Null for anything else. Pure. */
+export function madeOf(edition, id) {
+  for (const sec of edition?.sections || []) for (const p of sec.posts || []) {
+    if (p.id !== id || !p.motion) continue;
+    const m = p.motion, x = m.measured || {}, n = v => (Number.isFinite(v) ? v : null);
+    return { desk: sec.id, seconds: n(p.seconds), hook: String(m.hook || '').split(/\s+/).filter(Boolean).length || null, words: m.hook || null, drawn: !!m.plate,
+      pictures: new Set((m.pictures || []).filter(q => !String(q.url).startsWith('drawn:')).map(q => q.url)).size, shot: n(x.shot), wpm: n(x.wpm), mine: n(x.mine), form: n(m.form), voice: m.voice || null, asks: !!m.ask, send: !!m.send };
+  }
+  return null;
+}
+/* What the Reels most looked at have in common: for each way one can be made, the middle number of views of each kind, with how many
+   there were. `views` says which number to read off a row. A kind with fewer than four is not spoken of. Pure. */
+export function commonOf(rows, views, { least = 4 } = {}) {
+  const got = (rows || []).filter(r => r.made && Number.isFinite(views(r)));
+  const mid = l => { const v = l.map(views).sort((a, b) => a - b); return v.length % 2 ? v[v.length >> 1] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2; };
+  const hour = r => new Date(Date.parse(r.posted) + 5.5 * 3600e3).getUTCHours();
+  const ways = { desk: r => r.made.desk, picture: r => (r.made.drawn ? 'drawn by us' : 'photographs'), length: r => (r.made.seconds == null ? null : r.made.seconds <= 30 ? '30 seconds or less' : r.made.seconds <= 38 ? '31 to 38 seconds' : 'over 38 seconds'),
+    opening: r => (r.made.hook == null ? null : r.made.hook <= 8 ? 'opening of 8 words or fewer' : 'opening of 9 or more'), numbers: r => (r.made.words == null ? null : /\d/.test(r.made.words) ? 'a number in the opening' : 'no number in it'),
+    hour: r => (Number.isFinite(hour(r)) ? hour(r) < 12 ? 'morning, India' : hour(r) < 17 ? 'afternoon' : 'evening' : null) };
+  return { of: got.length, middle: got.length ? mid(got) : null, ways: Object.fromEntries(Object.entries(ways).map(([k, f]) => {
+    const g = {}; for (const r of got) { const v = f(r); if (v != null) (g[v] ??= []).push(r); }
+    return [k, Object.entries(g).filter(([, l]) => l.length >= least).map(([v, l]) => ({ is: v, n: l.length, middle: mid(l) })).sort((a, b) => b.middle - a.middle)];
+  })) };
+}

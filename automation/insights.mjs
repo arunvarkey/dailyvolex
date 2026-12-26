@@ -25,7 +25,7 @@ import { writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { readJson } from './lib/store.mjs';
-import { learn, summarise } from './lib/performance.mjs';
+import { learn, summarise, madeOf } from './lib/performance.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -96,6 +96,7 @@ export async function facebookInsightsFor(id, token, { fetchImpl = fetch } = {})
   try {
     const r = await fetchImpl(`${GRAPH}/${encodeURIComponent(id)}?fields=shares,reactions.summary(true).limit(0),comments.summary(true).limit(0)&access_token=${encodeURIComponent(token)}`);
     const j = await r.json();
+    if (j?.error && /nonexisting field \(shares\)/i.test(j.error.message || '')) return await facebookReelFor(id, token, { fetchImpl });
     if (j?.error) why.push(redact(j.error.message, token));
     if (Number.isFinite(j?.shares?.count)) out.shares = j.shares.count;
     if (Number.isFinite(j?.reactions?.summary?.total_count)) out.reactions = j.reactions.summary.total_count;
@@ -111,6 +112,56 @@ export async function facebookInsightsFor(id, token, { fetchImpl = fetch } = {})
     } catch { /* one missing metric is not a failure */ }
   }
   return Object.keys(out).length ? { insights: { ...out, at: new Date().toISOString() }, error: null } : { insights: null, error: why[0] || 'no metrics returned' };
+}
+/* A Reel on the Page is a video, and a video has no `shares`: asked for it with the rest, Facebook refused the whole question, and
+   every Reel of ours went unmeasured for a week (found 2026-12-26, when the owner asked "are we learning something from insights").
+   Its own fields are asked for, one fewer each time one is refused, and its shares of the post it stands in. */
+export async function facebookReelFor(id, token, { fetchImpl = fetch } = {}) {
+  const ask = async (path, fields) => (await fetchImpl(`${GRAPH}/${path}?fields=${fields}&access_token=${encodeURIComponent(token)}`)).json();
+  let fields = ['views', 'likes.summary(true).limit(0)', 'comments.summary(true).limit(0)', 'post_id'], j = null;
+  try {
+    for (;;) {
+      j = await ask(encodeURIComponent(id), fields.join(','));
+      const gone = /nonexisting field \((\w+)\)/i.exec(j?.error?.message || '')?.[1], left = gone ? fields.filter(f => !f.startsWith(gone)) : fields;
+      if (left.length === fields.length || !left.length) break;
+      fields = left;
+    }
+    if (j?.error) return { insights: null, error: redact(j.error.message, token) };
+    const out = {};
+    if (Number.isFinite(j?.views)) out.views = j.views;
+    if (Number.isFinite(j?.likes?.summary?.total_count)) out.reactions = j.likes.summary.total_count;
+    if (Number.isFinite(j?.comments?.summary?.total_count)) out.comments = j.comments.summary.total_count;
+    if (j?.post_id) {
+      const page = String(j.post_id).includes('_') ? '' : `${(await ask('me', 'id'))?.id || ''}_`;
+      const p = page === '_' ? null : await ask(encodeURIComponent(page + j.post_id), 'shares');
+      if (p && !p.error) out.shares = p.shares?.count ?? 0;
+    }
+    return Object.keys(out).length ? { insights: { ...out, at: new Date().toISOString() }, error: null } : { insights: null, error: 'no metrics returned' };
+  } catch (e) { return { insights: null, error: redact(e?.message || String(e), token) }; }
+}
+
+/* What anybody can see under our own posts on Instagram: likes, comments and, where it will say, views. The key that posts may not read
+   insights (reach, watching time, sends), but it may read a post's own fields. Fifty at a time, by their ids — so this job is still not
+   told the account's own id, without which nothing can be posted (test-workflows.mjs). One field fewer each time one is refused. */
+export async function publicCountsOf(ids, token, { fetchImpl = fetch } = {}) {
+  const counts = {}, at = new Date().toISOString(), list = [...new Set((ids || []).filter(Boolean).map(String))];
+  let fields = ['view_count', 'like_count', 'comments_count'], why = null;
+  for (let i = 0; i < list.length; i += 50) {
+    try {
+      const j = await (await fetchImpl(`${GRAPH}/?ids=${list.slice(i, i + 50).join(',')}&fields=${fields.join(',')}&access_token=${encodeURIComponent(token)}`)).json();
+      if (j?.error) {
+        const said = redact(j.error.message, token), gone = fields.find(f => said.includes(f));
+        why ||= said;
+        if (gone && fields.length > 1) { fields = fields.filter(f => f !== gone); i -= 50; continue; }
+        break;
+      }
+      for (const [id, m] of Object.entries(j || {})) {
+        const got = { ...(Number.isFinite(m?.view_count) ? { views: m.view_count } : {}), ...(Number.isFinite(m?.like_count) ? { likes: m.like_count } : {}), ...(Number.isFinite(m?.comments_count) ? { comments: m.comments_count } : {}) };
+        if (Object.keys(got).length) counts[id] = { ...got, at };
+      }
+    } catch (e) { why ||= redact(e?.message || String(e), token); break; }
+  }
+  return { counts, why };
 }
 export async function threadsInsightsFor(id, token, { fetchImpl = fetch } = {}) {
   try {
@@ -147,6 +198,11 @@ export function dueForInsights(ledger, { now = Date.now(), afterHours = 24,
 /* Put measurements into a record: each one beside the post it measured,
    found by its media id. Pure — a record and measurements in, how many
    landed out. */
+export function applyPublic(ledger, counts = {}) {
+  let n = 0;
+  for (const row of ledger?.posted || []) { const got = row.mediaId && counts[String(row.mediaId)]; if (got) { row.public = got; n++; } }
+  return n;
+}
 export function applyMeasured(ledger, measured = []) {
   const byId = new Map((measured || []).filter(m => m && m.mediaId && (m.insights || m.fbInsights || m.threadsInsights))
     .map(m => [String(m.mediaId), m]));
@@ -182,7 +238,16 @@ async function main() {
   if (applyFile) {
     const measured = await readJson(join(ROOT, applyFile), []);
     if (!Array.isArray(measured) || !measured.length) { console.log('nothing was measured — nothing to write'); return; }
-    const n = applyMeasured(ledger, measured);
+    const n = applyMeasured(ledger, measured.filter(m => m.mediaId));
+    const seen = applyPublic(ledger, measured.find(m => m.public)?.public || {});
+    // How each Reel was made, kept beside what became of it: the lists themselves are gone two days later (lib/performance.mjs, madeOf).
+    let made = 0;
+    for (const row of ledger.posted || []) {
+      if (row.made || !row.edition || !row.post) continue;
+      const e = await readJson(join(ROOT, 'data/editions', row.edition, 'edition.json'), null), m = e && madeOf(e, row.post);
+      if (m) { row.made = m; made++; }
+    }
+    console.log(`public numbers beside ${seen} post(s); how it was made beside ${made} more`);
     const previous = (await readJson(weightsPath, {})).weights || {};
     const result = learn(ledger, { previous });
     await writeFile(ledgerPath, JSON.stringify(ledger, null, 2) + '\n', 'utf8');
@@ -207,7 +272,7 @@ async function main() {
       if (fbToken && entry.fbId) {
         const { insights, error } = await facebookInsightsFor(entry.fbId, fbToken);
         if (insights) entry.fbInsights = insights;
-        said.push(insights ? `facebook reach ${insights.reach ?? '?'} · reactions ${insights.reactions ?? '?'} · shares ${insights.shares ?? '?'}` : `facebook — ${error}`);
+        said.push(insights ? `facebook reach ${insights.reach ?? '?'} · views ${insights.views ?? '?'} · reactions ${insights.reactions ?? '?'} · shares ${insights.shares ?? '?'}` : `facebook — ${error}`);
       }
       if (threadsToken && entry.threadsId) {
         const { insights, error } = await threadsInsightsFor(entry.threadsId, threadsToken);
@@ -247,6 +312,11 @@ async function main() {
     const measured = due.filter(e => e.mediaId && (e.insights || e.fbInsights || e.threadsInsights))
       .map(e => ({ mediaId: e.mediaId, ...(e.insights ? { insights: e.insights } : {}),
         ...(e.fbInsights ? { fbInsights: e.fbInsights } : {}), ...(e.threadsInsights ? { threadsInsights: e.threadsInsights } : {}) }));
+    if (token) {
+      const { counts, why } = await publicCountsOf((ledger.posted || []).slice(0, 200).map(r => r.mediaId), token), all = Object.values(counts);
+      console.log(`Instagram's public numbers: ${all.length} post(s), ${all.filter(c => c.views != null).length} with views${why ? ` (${why})` : ''}`);
+      if (all.length) measured.push({ public: counts });
+    }
     await mkdir(dirname(join(ROOT, outFile)), { recursive: true });
     await writeFile(join(ROOT, outFile), JSON.stringify(measured, null, 2) + '\n', 'utf8');
     console.log(`${measured.length} measurement${measured.length === 1 ? '' : 's'} kept in ${outFile}`);
