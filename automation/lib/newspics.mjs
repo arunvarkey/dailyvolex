@@ -166,7 +166,9 @@ function inLetters(path) {
 }
 export function fileByAddress(url, published, { days = 7 } = {}) {
   let path;
-  try { path = new URL(String(url)).pathname; } catch { return false; }
+  /* A site built one way serves every picture through one address, "/_next/image?url=…", and the picture's own is inside it: a car
+     burning in Zaporizhzhia on 10 December was under Kyiv's missiles of the 25th, its day in its name (2026-12-26). */
+  try { const u = new URL(String(url)), own = u.searchParams.get('url'); path = (own && /^https?:/.test(own) ? new URL(own) : u).pathname; } catch { return false; }
   // "/2026/11/" or "/2026/11/24/" (or with the time after the day, "/2026/12/04154146/": Ronaldo of three weeks before the final), and Deccan Herald's "/2026-11-24/"
   // and Business Standard's "/2026-09/11/"
   const m = path.match(/\/(20\d\d)\/(0[1-9]|1[0-2])(?:\/(0[1-9]|[12]\d|3[01])(?:[01]\d|2[0-3])?(?:[0-5]\d[0-5]\d)?)?\//) || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\//)
@@ -184,6 +186,11 @@ export function fileByAddress(url, published, { days = 7 } = {}) {
      under trains stopped this week; AP's "AP12_24_2026_000001B" was of the day. It is the picture's own day, so it is asked first. */
   const own = path.match(/(?:PTI|AP|ANI|AFP|UNI)[ _-]?(0[1-9]|1[0-2])[_-](0[1-9]|[12]\d|3[01])[_-](20\d\d)(?!\d)/i);
   if (own && at) return at - Date.UTC(+own[3], +own[1] - 1, +own[2], 23, 59) > days * 86_400_000;
+  // …and a photograph named by its day, "…/2026/12/2026-12-10-17_16_21_…": its own day, not the month of the folder it is in;
+  // and the wire's own number, "AP26357481254003": the 357th day of 2026.
+  const day0 = path.match(/\/(20\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])[-_][^/]*$/), ap = path.match(/(?:^|[^a-z])AP(\d\d)([0-3]\d\d)\d{6,}/i);
+  if (day0 && at) return at - Date.UTC(+day0[1], +day0[2] - 1, +day0[3], 23, 59) > days * 86_400_000;
+  if (ap && +ap[2] > 0 && +ap[2] <= 366 && at) return at - Date.UTC(2000 + +ap[1], 0, +ap[2], 23, 59) > days * 86_400_000;
   /* And the year alone, in the name somebody gave it: "atacames-ecuador-beach-street-2005.jpg", a sunny street twenty-one years
      before the landslides it was shown under (2026-12-26). Not a size ("photo-2000-1500", "1920x1080") nor part of a longer number. */
   const year = (path.split('/').pop() || '').match(/(?:^|[-_ ])(19[5-9]\d|20[0-4]\d)(?=[-_ .]|$)(?![-_ .]\d{3,4}(?!\d))/);

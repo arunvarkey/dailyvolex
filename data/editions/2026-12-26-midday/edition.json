@@ -3023,19 +3023,18 @@
           "ours": "Trump says himself that the law would likely start a large trade war, and will sign it.",
           "ownHeadline": true,
           "coverLine": "The law China fears",
-          "hook": "Trump says it may start a trade war, and he'll sign it.",
+          "hook": "The next big trade war could start over this.",
           "told": [
-            "It is a law that limits the sale to China of America's best computer chips, and of the machines that make them.",
-            "Congress passed it this week without one vote against, though Trump has said that it would likely cause a large trade war, and worse.",
-            "China says that supply chains around the world would be thrown into chaos, and promises to answer.",
-            "And it has something to answer with, because about 9 out of every 10 rare earth magnets, which go into phones and cars, come from China.",
-            "What it will do is not known yet, and Trump has not said which day he will sign."
+            "It is a computer chip, and a US law that waits to be signed would keep America's best ones, and the machines that make them, out of China's hands.",
+            "Trump has warned that it is likely to set off exactly that, a large trade war, and yet he says that he will sign.",
+            "China speaks of chaos for supply chains everywhere, and it can answer, because about 9 out of every 10 rare earth magnets come from there.",
+            "Those go into phones and cars, so a fight over chips may not stay a fight over chips."
           ],
           "whole": {
-            "news": "China says that supply chains around the world would be thrown into chaos, and promises to answer.",
-            "matters": "And it has something to answer with, because about 9 out of every 10 rare earth magnets, which go into phones and cars, come from China."
+            "news": "It is a computer chip, and a US law that waits to be signed would keep America's best ones, and the machines that make them, out of China's hands.",
+            "matters": "Those go into phones and cars, so a fight over chips may not stay a fight over chips."
           },
-          "toldAt": "2026-12-26T07:17:49.398Z",
+          "toldAt": "2026-12-26T07:46:46.420Z",
           "looked": [
             {
               "say": "The Export Controls Modernization Act limits the sale to China of America's most advanced computer chips and the machines that make them.",
@@ -3077,7 +3076,7 @@
           "scenes": [
             {
               "say": 1,
-              "word": "chips",
+              "word": "law",
               "kind": "number",
               "big": "No best chips",
               "small": "for China, nor the machines",
@@ -3086,24 +3085,23 @@
             },
             {
               "say": 2,
-              "word": "without",
-              "kind": "number",
-              "big": "331 to 0",
-              "small": "the vote in the House",
-              "icon": "vote",
+              "word": "Trump",
+              "kind": "list",
+              "title": "What Trump says of it",
+              "items": [
+                {
+                  "label": "Likely a large trade war",
+                  "icon": "triangle-alert"
+                },
+                {
+                  "label": "He will sign it",
+                  "icon": "file-text"
+                }
+              ],
               "stay": true
             },
             {
               "say": 3,
-              "word": "chaos",
-              "kind": "number",
-              "big": "Chaos, it says",
-              "small": "for supply chains everywhere",
-              "icon": "globe",
-              "stay": true
-            },
-            {
-              "say": 4,
               "word": "9",
               "kind": "number",
               "big": "9 in every 10",
@@ -3112,12 +3110,20 @@
               "stay": true
             },
             {
-              "say": 5,
-              "word": "day",
-              "kind": "number",
-              "big": "No day yet",
-              "small": "for Trump to sign it",
-              "icon": "calendar",
+              "say": 4,
+              "word": "phones",
+              "kind": "list",
+              "title": "Where the magnets go",
+              "items": [
+                {
+                  "label": "Phones",
+                  "icon": "smartphone"
+                },
+                {
+                  "label": "Cars",
+                  "icon": "car"
+                }
+              ],
               "stay": true
             }
           ],
@@ -3135,11 +3141,13 @@
           "moving": {
             "at": "2026-12-26T07:43:29.366Z",
             "made": "world-4-moving"
-          }
+          },
+          "revised": 3,
+          "where": "The US · This week"
         },
         {
           "headline": "Missiles hit Kyiv about an hour after the Christmas truce runs out",
-          "display": "Missiles hit Kyiv about an hour after the Christmas truce runs out",
+          "display": "Missiles kill one person in Kyiv an hour after the Christmas truce runs out",
           "original": "Missile strikes reported in Kyiv moments after Christmas ceasefire ends",
           "truncated": false,
           "lostAttribution": false,
@@ -3157,12 +3165,11 @@
           ],
           "corroboration": 4,
           "link": "https://www.abc.net.au/news/2026-12-26/kyiv-missile-strikes-ukraine-christmas-ceasefire/107537706",
-          "summary": "Russian missiles hit Kyiv on Friday night, about an hour after a truce of 48 hours for Christmas had run out.",
+          "summary": "Ukraine and Europe had asked for the truce to go on, and Russia refused.",
           "summaryFrom": "article",
           "details": [
-            "Russian missiles hit Kyiv on Friday night, about an hour after a truce of 48 hours for Christmas had run out.",
-            "A block of flats was damaged, 11 people were hurt, and the eastern side of the city lost its water.",
-            "Ukraine and Europe had asked for the truce to go on, and Russia refused."
+            "Ukraine and Europe had asked for the truce to go on, and Russia refused.",
+            "One person was killed and 13 were hurt, and the eastern side of Kyiv lost its water."
           ],
           "more": [
             [
@@ -3203,23 +3210,22 @@
           "score": 10,
           "addedAt": "2026-12-26T07:17:54.403Z",
           "layout": "breaking",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Missiles hit Kyiv about an hour after the Christmas truce runs out”.",
-          "ours": "Kyiv's eastern side lost its water, and 11 people were hurt.",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Missiles kill one person in Kyiv an hour after the Christmas truce runs out”.",
+          "ours": "Kyiv's quiet lasted 48 hours, and now 13 people are hurt and one is dead.",
           "ownHeadline": true,
           "coverLine": "An hour after the truce",
-          "hook": "Kyiv had a quiet Christmas, and it lasted 48 hours.",
+          "hook": "The quiet in this city lasted exactly 48 hours.",
           "told": [
-            "Then the truce ran out on Friday night, and about an hour later Russian missiles were falling on the city.",
-            "A block of flats was damaged, 11 people were hurt, and the whole eastern side of Kyiv lost its water.",
-            "Ukraine and Europe had asked for the truce to go on, but Russia said no, and it says that Ukraine had broken it thousands of times.",
-            "Ukraine says that Russia broke it as well, and that two people were killed in Donetsk.",
-            "Another 48 hours without attacks are planned for the New Year, from December 31."
+            "This is Kyiv, where a truce for Christmas ran out late on Friday, and about an hour later Russian missiles were hitting the city.",
+            "One person was killed, 13 more were hurt, and water stopped on the whole eastern side of Kyiv and in parts of the west.",
+            "Ukraine and Europe had asked for the truce to go on, but Russia said no, and each side says that the other one broke it.",
+            "Two more truces of 48 hours are planned, from December 31 and from January 6, and nobody knows yet if they will hold."
           ],
           "whole": {
-            "news": "Then the truce ran out on Friday night, and about an hour later Russian missiles were falling on the city.",
-            "matters": "Ukraine and Europe had asked for the truce to go on, but Russia said no, and it says that Ukraine had broken it thousands of times."
+            "news": "This is Kyiv, where a truce for Christmas ran out late on Friday, and about an hour later Russian missiles were hitting the city.",
+            "matters": "One person was killed, 13 more were hurt, and water stopped on the whole eastern side of Kyiv and in parts of the west."
           },
-          "toldAt": "2026-12-26T07:17:54.403Z",
+          "toldAt": "2026-12-26T07:45:55.382Z",
           "looked": [
             {
               "say": "A Christmas truce of 48 hours between Russia and Ukraine ran out on Friday night, December 25, 2026, and Russian ballistic missiles hit Kyiv about an hour later.",
@@ -3255,24 +3261,56 @@
                 "https://www.nbcnews.com/world/ukraine/ukraine-russia-christmas-truce-holds-no-sign-extension-rcna616385",
                 "https://www.usnews.com/news/world/articles/2026-12-25/russian-attack-kills-2-as-moscow-and-kyiv-trade-accusations-of-christmas-truce-violations"
               ]
+            },
+            {
+              "say": "One person was killed and 13 were hurt, and the eastern side of Kyiv lost its water.",
+              "from": [
+                "https://censor.net/ua/news/4040676/naslidky-balistychnoi-ataky-rf-na-kyiv-zahynula-liudyna-13-postrazhdalykh",
+                "https://bukvy.org/unaslidok-nichnoyi-ataky-na-kyyiv-zagynula-lyudyna-shhe-13-postrazhdaly/"
+              ]
+            },
+            {
+              "say": "One person was killed and 13 more were hurt when Russian missiles hit Kyiv late on Friday, December 25, 2026.",
+              "from": [
+                "https://censor.net/ua/news/4040676/naslidky-balistychnoi-ataky-rf-na-kyiv-zahynula-liudyna-13-postrazhdalykh",
+                "https://bukvy.org/unaslidok-nichnoyi-ataky-na-kyyiv-zagynula-lyudyna-shhe-13-postrazhdaly/"
+              ]
+            },
+            {
+              "say": "Water stopped on the whole left bank, the eastern side of Kyiv, and in parts of the right bank, the west.",
+              "from": [
+                "https://censor.net/ua/news/4040676/naslidky-balistychnoi-ataky-rf-na-kyiv-zahynula-liudyna-13-postrazhdalykh",
+                "https://www.slovoidilo.ua/2026/12/26/novyna/bezpeka/kyyevi-11-postrazhdalyx-cherez-rosijsku-ataku-chastyna-mista-vody"
+              ]
             }
           ],
           "send": "someone who follows the war",
           "picturePages": [
-            "now:https://kyivindependent.com/russian-ballistic-missiles-rock-kyiv-infrastructure-facility-reportedly-hit/",
+            "now:https://censor.net/ua/news/4040676/naslidky-balistychnoi-ataky-rf-na-kyiv-zahynula-liudyna-13-postrazhdalykh",
+            "now:https://tsn.ua/ukrayina/udar-po-kyyevu-pislia-peremyria-ye-zertva-ponad-10-osib-postrazdaly-3253135.html",
+            "now:https://focus.ua/uk/voennye-novosti/779509-obstril-kiyeva-26-grudnya-poshkodzheno-zhitloviy-budinok-11-postrazhdalih",
+            "now:https://zaxid.net/pislya_zavershennya_rizdvyanogo_peremirya_rosiya_atakuvala_kiyiv_balistichnimi_raketami_n1653026",
+            "now:https://news.telegraf.com.ua/ukr/kiev/5960963-v-kieve-progremeli-vzryvy-posle-zaversheniya-peremiriya-kakovy-posledstviya-nochnogo-udara-rf",
+            "now:https://bukvy.org/unaslidok-nichnoyi-ataky-na-kyyiv-zagynula-lyudyna-shhe-13-postrazhdaly/",
+            "now:https://www.slovoidilo.ua/2026/12/26/novyna/bezpeka/kyyevi-11-postrazhdalyx-cherez-rosijsku-ataku-chastyna-mista-vody",
             "now:https://kyivindependent.com/russia-launches-ballistic-missile-at-kyiv-shortly-after-christmas-ceasefire-ends/",
-            "now:https://www.abc.net.au/news/2026-12-26/kyiv-missile-strikes-ukraine-christmas-ceasefire/107537706",
-            "now:https://www.cbsnews.com/news/russia-ukraine-christmas-ceasefire-ends-attacks/",
-            "now:https://www.cp24.com/news/world/2026/12/25/russian-missiles-target-kyiv-after-christmas-truce-ends/",
-            "now:https://www.nbcnews.com/world/ukraine/ukraine-russia-christmas-truce-holds-no-sign-extension-rcna616385"
+            "now:https://www.abc.net.au/news/2026-12-26/kyiv-missile-strikes-ukraine-christmas-ceasefire/107537706"
           ],
           "scenes": [
             {
-              "say": 2,
-              "word": "11",
+              "say": 1,
+              "word": "hour",
               "kind": "number",
-              "big": "11 people hurt",
-              "small": "and no water in eastern Kyiv",
+              "big": "One hour",
+              "small": "from the truce to the missiles",
+              "icon": "clock"
+            },
+            {
+              "say": 2,
+              "word": "water",
+              "kind": "number",
+              "big": "No water",
+              "small": "on the whole eastern side",
               "icon": "droplets"
             },
             {
@@ -3293,8 +3331,8 @@
               "stay": true
             },
             {
-              "say": 5,
-              "word": "48",
+              "say": 4,
+              "word": "December",
               "kind": "number",
               "big": "December 31",
               "small": "when the next truce is planned",
@@ -3334,7 +3372,26 @@
               "url": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-12/AP26357481254003-ad5532.jpg",
               "page": "https://www.nbcnews.com/world/ukraine/ukraine-russia-christmas-truce-holds-no-sign-extension-rcna616385"
             }
-          ]
+          ],
+          "photoPassed": [
+            "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-12/AP26357481254003-ad5532.jpg",
+            "https://www.cp24.com/resizer/v2/4Q6C3OR5LK2KFFBZN7GXRHALVE.jpg?smart=true&auth=30ba97f48339aa5d45fd18e47ee0edc3bfa7d22b6df7258ebbf0b36c133bb124&width=1200&height=630",
+            "https://www.rte.ie/images/00259281-1600.jpg",
+            "https://kyivindependent.com/_next/image?url=https%3A%2F%2Fassets.kyivindependent.com%2Fcontent%2Fimages%2F2026%2F12%2F2026-12-10-17_16_21_20261210-221732.jpg&w=1536&q=100"
+          ],
+          "photoPassedLooks": [
+            "e060e5e566e7e6d7",
+            "81a4a2e7c7e1c135",
+            "719393657933b293",
+            "f03838a6bee16870",
+            "efefcfcff3b32f3f",
+            "474545475474cfef",
+            "058f1680c03392c3",
+            "0607230280713123"
+          ],
+          "revised": 7,
+          "pagesAt": "2026-12-26T07:45:55.460Z",
+          "where": "Kyiv · Friday night"
         },
         {
           "headline": "Four days of rain in Kinshasa kill at least 115 people, and 12 are missing",
@@ -4248,7 +4305,7 @@
         {
           "kind": "carousel",
           "id": "world-5",
-          "story": "Missiles hit Kyiv about an hour after the Christmas truce runs out",
+          "story": "Missiles kill one person in Kyiv an hour after the Christmas truce runs out",
           "files": [
             "data/editions/2026-12-26-midday/world/5/slide-1.jpg",
             "data/editions/2026-12-26-midday/world/5/slide-2.jpg",
@@ -4257,7 +4314,7 @@
           ],
           "cover": "data/editions/2026-12-26-midday/world/5/slide-1.jpg",
           "small": "data/editions/2026-12-26-midday/world/5/small.jpg",
-          "drawn": "2026-12-26T07:17:58.408Z",
+          "drawn": "2026-12-26T07:45:38.990Z",
           "alts": "data/editions/2026-12-26-midday/world/5/alt.json",
           "caption": "data/editions/2026-12-26-midday/caption-world-5.txt",
           "commentOn": "",
@@ -4543,7 +4600,7 @@
           "kind": "video",
           "id": "world-5-moving",
           "of": "world-5",
-          "story": "Missiles hit Kyiv about an hour after the Christmas truce runs out",
+          "story": "Missiles kill one person in Kyiv an hour after the Christmas truce runs out",
           "files": [
             "data/editions/2026-12-26-midday/world/5/moving.mp4"
           ],
@@ -8239,6 +8296,6 @@
     "3 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T07:34:09.791Z",
-  "revisedAt": "2026-12-26T07:44:16.193Z",
+  "revisedAt": "2026-12-26T07:46:46.421Z",
   "checkedAt": "2026-12-26T07:34:09.791Z"
 }

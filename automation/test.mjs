@@ -10615,6 +10615,10 @@ ok('and the word above the headline follows the desk',
     ok('a newsroom\'s file picture is known by a date in its address, Deccan Herald\'s with dashes too',
       NP2.fileByAddress('https://cf-images.assettype.com/deccanherald/2026-11-24/u3fmlt9x/Kerala-High-Court', '2026-12-21T06:00:00Z')
       && !NP2.fileByAddress('https://cf-images.assettype.com/deccanherald/2026-12-20/03cm/fire.jpg', '2026-12-20T09:00:00Z')
+      // …its own day wherever the site keeps it: inside a "/_next/image?url=" address, or in the wire's number
+      && NP2.fileByAddress('https://kyivindependent.com/_next/image?url=https%3A%2F%2Fassets.kyivindependent.com%2Fcontent%2Fimages%2F2026%2F12%2F2026-12-10-17_16_21_20261210-221732.jpg&w=1536&q=100', '2026-12-26T06:00:00Z')
+      && !NP2.fileByAddress('https://x.com/_next/image?url=https%3A%2F%2Fassets.x.com%2F2026%2F12%2F2026-12-25-23_16_21.jpg&w=1536', '2026-12-26T06:00:00Z')
+      && NP2.fileByAddress('https://media.x.com/rockcms/2026-12/AP26300481254003-ad5532.jpg', '2026-12-26T06:00:00Z') && !NP2.fileByAddress('https://media.x.com/rockcms/2026-12/AP26357481254003-ad5532.jpg', '2026-12-26T06:00:00Z')
       // …and the year alone, in the name somebody gave it: a sunny street of 2005 under landslides of 2026; never a size, nor the year itself
       && NP2.fileByAddress('https://media.3news.com/atacames-ecuador-beach-street-2005.jpg', '2026-12-26T03:30:00Z')
       && !['photo-2000-1500', 'a-1920x1080', 'abc-1200-2000', 'ice-park-2026', 'budget_2027_1', '1798257544578'].some(n => NP2.fileByAddress(`https://x.com/${n}.jpg`, '2026-12-26T03:30:00Z'))
