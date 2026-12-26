@@ -1134,7 +1134,7 @@
           "backdrop": "editorial",
           "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Two die under avalanches near Dras in Ladakh, and 63 people are rescued”.",
           "ours": "An avalanche near Dras in Ladakh came down on parked vehicles at 3 in the morning.",
-          "revised": 19,
+          "revised": 20,
           "looked": [
             {
               "say": "The avalanche came down around 3 am on Saturday, December 26, near the heavy vehicle stand close to Minamarg, near Dras in Ladakh, on the highway between Srinagar and Leh, and several vehicles were buried.",
@@ -1193,13 +1193,13 @@
           "hook": "At 3 in the morning, the mountain came down on them.",
           "send": "someone who drives to Leh",
           "told": [
-            "It was near Dras in Ladakh, on Saturday, where several avalanches hit the highway between Srinagar and Leh and buried trucks standing beside it.",
+            "It was near Dras in Ladakh, on Saturday, where avalanches buried trucks on the highway between Srinagar and Leh.",
             "Two people are dead, but 63 have been brought out, drivers and their helpers among them.",
             "Several more are feared missing, and nobody can say yet how many, because the search had to stop for the night after another avalanche almost caught the rescuers.",
             "It was not the only place, because on the same day an avalanche in Gurez, in Kashmir, killed three.",
             "So travellers are asked to stay off this road until it is said to be safe."
           ],
-          "toldAt": "2026-12-26T20:24:44.664Z",
+          "toldAt": "2026-12-26T20:42:19.694Z",
           "whole": {
             "news": "Two people are dead, but 63 have been brought out, drivers and their helpers among them.",
             "matters": "So travellers are asked to stay off this road until it is said to be safe."
@@ -1218,24 +1218,24 @@
               "word": "buried",
               "kind": "number",
               "big": "Trucks buried",
-              "small": "standing beside the road",
+              "small": "by one avalanche after another",
               "icon": "truck"
             },
             {
               "say": 2,
               "word": "Two",
-              "kind": "list",
-              "title": "What is known",
-              "items": [
-                {
-                  "label": "2 dead",
-                  "icon": "mountain"
-                },
-                {
-                  "label": "63 brought out",
-                  "icon": "users"
-                }
-              ]
+              "kind": "number",
+              "big": "2 dead",
+              "small": "on Saturday",
+              "icon": "mountain"
+            },
+            {
+              "say": 2,
+              "word": "63",
+              "kind": "number",
+              "big": "63 brought out",
+              "small": "drivers and helpers among them",
+              "icon": "users"
             },
             {
               "say": 3,
@@ -11875,6 +11875,6 @@
     "1 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T15:51:04.804Z",
-  "revisedAt": "2026-12-26T20:41:39.191Z",
+  "revisedAt": "2026-12-26T20:42:19.694Z",
   "checkedAt": "2026-12-26T15:51:04.804Z"
 }
