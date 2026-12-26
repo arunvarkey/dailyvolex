@@ -589,7 +589,7 @@
             "tone": "indigo"
           },
           "moving": {
-            "at": "2026-12-26T15:16:16.867Z",
+            "at": "2026-12-26T18:38:22.306Z",
             "made": "world-1-moving"
           }
         }
@@ -628,11 +628,11 @@
           "caption": "data/editions/2026-12-26-breaking-1432/caption-world-1-moving.txt",
           "alts": "",
           "coverKey": "1|They fled to a school",
-          "drawn": "2026-12-26T15:16:16.867Z",
-          "seconds": 39,
-          "checked": "2026-12-26T15:37:07.847Z",
+          "drawn": "2026-12-26T18:38:22.306Z",
+          "seconds": 40,
+          "checked": null,
           "motion": {
-            "made": "2026-12-26T15:16:16.867Z",
+            "made": "2026-12-26T18:38:22.306Z",
             "script": "Medical workers say that all seven had taken shelter in the school.",
             "headline": "Strike on a school in Taiz, Yemen, kills seven people who had sought shelter",
             "figures": [
@@ -641,20 +641,21 @@
             "voice": "presenter-whole-feel",
             "pace": 1,
             "cut": 3,
-            "form": 19,
+            "form": 20,
+            "signOff": "Follow us for more.",
             "asked": "[null,null,null,{\"where\":\"Taiz · Saturday\"}]",
             "pagesAt": "2026-12-26T14:34:18.872Z",
             "send": "someone who follows world news",
             "better": [
-              "The camera finds the face, turned aside or not, and never cuts it off",
-              "Who is spoken of stays on the screen while they are spoken of",
-              "A drawing stands on the picture just seen, not always on the first one",
-              "In a list, the line being said is the one that stands out",
-              "Things to do one after another are numbered: one, two, three"
+              "A map fills the screen with the country, then comes in to the place, its name beside it",
+              "The title over a list is large enough to read",
+              "An animal or a thing stays in the shot, as a person does",
+              "A picture with blurred sides is cut to the picture itself",
+              "The voice asks the last question aloud, so that people answer it"
             ],
             "measured": {
               "shot": 3.53,
-              "wpm": 189,
+              "wpm": 188,
               "sharp": 1440,
               "asks": 2,
               "mine": 1,
@@ -667,7 +668,7 @@
               "quiet": true
             },
             "hook": "They fled the fighting, and it found them in a school.",
-            "heard": 0.9871794871794872,
+            "heard": 0.9935897435897436,
             "look": "frame",
             "mood": "grief",
             "music": "news bed, sombre",
@@ -693,43 +694,39 @@
                 2
               ],
               [
-                13.7,
-                2
-              ],
-              [
-                15.7,
+                15.1,
                 3
               ],
               [
-                18.4,
+                17.6,
                 4
               ],
               [
-                20.9,
+                20.3,
                 4
               ],
               [
-                23.5,
+                23.3,
                 4
               ],
               [
-                26,
+                26.7,
                 0
               ],
               [
-                28.1,
+                28.8,
                 5
               ],
               [
-                31.3,
+                32,
                 0
               ],
               [
-                33.5,
+                34.2,
                 6
               ]
             ],
-            "narration": "They fled the fighting, and it found them in a school. It was in Taiz, a city in Yemen, on Saturday, and the people inside had left their homes on its edges as the battle came near. Seven of them were killed, medical workers say, and Yemen's army says that 60 more were hurt. The army blames a drone of the Houthis, the armed group that is trying to take the city, but the group did not answer at once. This week the Houthis said that they had captured a mountain that looks down on Taiz. So for the families who are still there, a school is no safer than the homes they left.",
+            "narration": "They fled the fighting, and it found them in a school. It was in Taiz, a city in Yemen, on Saturday, and the people inside had left their homes on its edges as the battle came near. Seven of them were killed, medical workers say, and Yemen's army says that 60 more were hurt. The army blames a drone of the Houthis, the armed group that is trying to take the city, but a Houthi official denies it and blames Saudi warplanes. This week the Houthis said that they had captured a mountain that looks down on Taiz. So for the families who are still there, a school is no safer than the homes they left.",
             "scenes": [
               {
                 "say": 1,
@@ -774,7 +771,7 @@
                     "icon": "shield"
                   },
                   {
-                    "label": "The Houthis: no answer at once",
+                    "label": "A Houthi official: not us",
                     "icon": "message-square"
                   }
                 ]
@@ -817,8 +814,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1,
-            "whole": true
+            "tries": 1
           },
           "against": {
             "better": [
@@ -883,6 +879,6 @@
     "no photo — every candidate failed to download (only 7 KB — furniture, not a photograph)",
     "Feeds that failed: ap-world: HTTP 429; barandbench: answered, with no stories in it; gnews-sports: HTTP 429"
   ],
-  "revisedAt": "2026-12-26T18:24:42.334Z",
+  "revisedAt": "2026-12-26T18:38:22.306Z",
   "checkedAt": "2026-12-26T14:32:05.299Z"
 }
