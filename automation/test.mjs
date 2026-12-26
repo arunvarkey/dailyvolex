@@ -5618,11 +5618,11 @@ await (async () => {
   ok('a Reel on Facebook is asked for what a video has: one field refused is no reason to learn nothing', fb.insights?.reactions === 7 && fb.insights.comments === 1 && fb.insights.shares === 3 && fb.error === null, JSON.stringify(fb));
   const asked = [];
   const pub = await publicCountsOf(['1', '2', null, '1', '3'], 'secretkey', { fetchImpl: async url => { asked.push(url); return { json: async () => (/view_count/.test(url)
-    ? { error: { message: '(#100) Tried accessing nonexisting field (view_count) access_token=secretkey' } } : /\/3\?/.test(url) ? { error: { message: 'Unsupported get request' } }
+    ? { error: { message: '(#36104) You do not have permission to access this field outside of the Business Discovery API. access_token=secretkey' } } : /\/3\?/.test(url) ? { error: { message: 'Unsupported get request' } }
       : /\/1\?/.test(url) ? { like_count: 11, comments_count: 0, id: '1' } : { like_count: 2, comments_count: 1, id: '2' }) }; } });
   const led = { posted: [{ mediaId: '1' }, { mediaId: '2' }, { mediaId: null }] };
   ok('what anybody can see under our own posts is read, a field that is refused left out, and put beside each', applyPublic(led, pub.counts) === 2 && led.posted[0].public.likes === 11 && led.posted[1].public.comments === 1 && !led.posted[2].public
-    && asked.length === 4 && !pub.counts[3] && /view_count/.test(pub.why) && !/secretkey/.test(pub.why), JSON.stringify(pub));
+    && asked.length === 4 && !pub.counts[3] && /Business Discovery/.test(pub.why) && !/secretkey/.test(pub.why), JSON.stringify(pub));
   const views = await publicCountsOf(['1'], 'k', { fetchImpl: async () => ({ json: async () => ({ view_count: 1201, like_count: 11 }) }) });
   ok('and its views, where Instagram says them', views.counts[1].views === 1201 && views.why === null);
   const no = await publicCountsOf(['17'], 'secretkey', { fetchImpl: async () => ({ json: async () => ({ error: { message: 'no permission access_token=secretkey' } }) }) });

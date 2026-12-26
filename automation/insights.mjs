@@ -150,7 +150,7 @@ export async function publicCountsOf(ids, token, { fetchImpl = fetch } = {}) {
     try {
       const m = await (await fetchImpl(`${GRAPH}/${encodeURIComponent(list[i])}?fields=${fields.join(',')}&access_token=${encodeURIComponent(token)}`)).json();
       if (m?.error) {
-        const said = redact(m.error.message, token), gone = fields.find(f => said.includes(f));
+        const said = redact(m.error.message, token), gone = fields.find(f => said.includes(f)) || (/outside of the Business Discovery/i.test(said) ? fields.find(f => f === 'view_count') : null);   // views are said of an account asked for by name only
         why ||= said;
         if (gone && fields.length > 1) { fields = fields.filter(f => f !== gone); i--; } else refused++;   // (one taken down is refused, and is no reason to stop at the first)
         continue;
