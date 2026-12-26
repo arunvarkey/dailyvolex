@@ -42,8 +42,9 @@ jobs:
             base.feeds.push(...trial.feeds);
             fs.writeFileSync("automation/feeds.json", JSON.stringify(base, null, 2));
             console.log(`feeds: ${base.feeds.length}`);'
-          node automation/shortlist.mjs --slot evening --no-record > "$RUNNER_TEMP/after.log" 2>&1 || true
-          tail -n 60 "$RUNNER_TEMP/after.log"
+          node automation/shortlist.mjs --slot evening --no-record --print-pool > "$RUNNER_TEMP/after.log" 2>&1 || true
+          grep "^POOL" "$RUNNER_TEMP/after.log" || true
+          grep -v "^POOL" "$RUNNER_TEMP/after.log" | tail -n 60
           cp "data/editions/$(date -u +%Y-%m-%d)-evening/edition.json" "$RUNNER_TEMP/after.json"
       - name: What changes
         run: node automation/compare-editions.mjs "$RUNNER_TEMP/before.json" "$RUNNER_TEMP/after.json"

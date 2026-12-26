@@ -330,6 +330,12 @@ async function main() {
     : await loadFromNetwork(feeds);
 
   log(`read ${items.length} items from ${feeds.length} feeds`);
+  /* Every headline read, one to a line, for the trial of new sources
+     (.github/workflows/trial-sources.yml): what a rule does to a day's news
+     is found out on the news itself, and the lists keep only eight examples
+     of what each rule refused. */
+  if (FLAG('print-pool')) for (const i of items)
+    console.log(`POOL\t${JSON.stringify([i.title, i.source, i.topic, i.published ? Math.round((Date.now() - i.published) / 60000) : null, i.national ? 1 : 0, i.weight ?? 1, i.link || ''])}`);
   for (const e of errors) log(`  ! ${e}`);
 
   if (!items.length && finding) {
