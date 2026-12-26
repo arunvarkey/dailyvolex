@@ -3978,6 +3978,16 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    been offered, or posted by itself, again. Now the watch reads without taking, and `push-data.sh` never sends a file the approvals
    share, whatever is in its index. Of 260 changes to the record, that one row was lost; it was put back the same hour.
 
+201. **A drawing made by a machine is no photograph, and a garden is no hospital** (26 December). The robots' Reel came back with a third
+   picture: cogs and a toy robot, with the page's own title written over them. It was the card that page is shared with, kept at
+   `…/_share/ai_df2f69…_en.jpg`, and nothing in its name was on any list. `lib/newspics.mjs` now refuses the folder (`_share`, `share-images`)
+   and the name (`ai_` and a long number, "ChatGPT Image", "ai-generated", Midjourney, DALL-E): one of 811 addresses in all our lists, the
+   one it was written for. The same hour, no question could be asked under a man who weeded for 50 years, because the forest is
+   "critically endangered" and `GRAVE` in `caption.mjs` reads "critically" as somebody in hospital: not before "endangered" now. And his
+   Reel said he planted about 80 trees, as two reports of the day do; an older programme says 1,500. The number is out, and what the
+   photographs show is in: the weeds he pulls out, woven into more than 200 giant nests. Look at the pictures before the telling is
+   settled: they often hold the best line.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
