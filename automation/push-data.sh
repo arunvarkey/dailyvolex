@@ -24,8 +24,22 @@ PATHS=("$@")
 git config user.name  "dailyvolex-bot"
 git config user.email "noreply@github.com"
 
+# The files every approval shares are never this script's to send.
+#
+# The breaking watch takes the record as it stands on main, to see whether a
+# story it offered was posted (watch.yml), and `git checkout` puts what it
+# takes in the index as well: so "Watch - nothing new", given one path to
+# push, sent its copy of data/ledger.json too. On 2026-12-26 the owner tapped
+# ten Reels at 2:30 pm in India; the watch read the record, the Meghalaya
+# mine's Reel went out and was written down, and fifteen seconds later the
+# watch's copy put the record back to before it. A story whose row is gone
+# looks unposted — to the app, to auto-post, to the next list. push-shared.sh
+# is how those files are changed; from here they are left as they are on main.
+SHARED=(data/ledger.json data/weights.json data/held.json data/held data/comments.json data/read.json data/auto.json)
+
 stage_and_commit() {
   git add -- "${PATHS[@]}"
+  for f in "${SHARED[@]}"; do git reset -q -- "$f" 2>/dev/null || true; done
   if git diff --cached --quiet; then
     return 1          # nothing to say
   fi

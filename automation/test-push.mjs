@@ -79,6 +79,23 @@ try {
       json(now, 'data/ledger.json').posted.map(r => r.title).join());
   }
 
+  /* ── The watch took the record to read it, and sent it back ─── */
+  {
+    const watch = clone('watch'), tap = clone('tap');
+    git(watch, 'fetch', '-q', 'origin', 'main'); git(watch, 'checkout', '-q', 'origin/main', '--', 'data/ledger.json');
+    ok('a post goes out while the watch is looking', sh(tap, 'push-shared.sh', ['Posted', '--', ...addRow('mine')]).code === 0);
+    git(watch, 'fetch', '-q', 'origin', 'main');
+    put(watch, 'data/offered.json', { posted: [{ title: 'seen' }] });
+    // Its copy is a post behind, and in the index, as `git checkout` leaves it.
+    put(watch, 'data/ledger.json', { posted: [{ title: 'x' }] }); git(watch, 'add', '--', 'data/ledger.json');
+    const sent = sh(watch, 'push-data.sh', ['Watch - nothing new', 'data/offered.json']), now = tip();
+    ok('what the watch offered is remembered, and the post that went out meanwhile is still in the record',
+      sent.code === 0 && json(now, 'data/offered.json').posted[0].title === 'seen' && json(now, 'data/ledger.json').posted.map(r => r.title).join() === 'x,A,mine',
+      json(now, 'data/ledger.json').posted.map(r => r.title).join());
+    // Back to what the tests after this one start from.
+    sh(clone('undo'), 'push-shared.sh', ['Undo', '--', 'node', '-e', "const fs=require('fs');const p='data/ledger.json';const l=JSON.parse(fs.readFileSync(p));l.posted=l.posted.filter(r=>r.title!=='mine');fs.writeFileSync(p,JSON.stringify(l,null,2)+'\\n')"]);
+  }
+
   /* ── Two approvals waking in the same minute ────────────────── */
   const one = clone('one'), two = clone('two');     // both from the same main
   ok('the first records its post', sh(one, 'push-shared.sh', ['Posted', '--', ...addRow('B')]).code === 0);

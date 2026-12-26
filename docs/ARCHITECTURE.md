@@ -3971,6 +3971,13 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    of it ("…/01d1c19…/1200x630.jpg") is one photograph (`photoName`), as a night picture is too dark to be told by its look; and
    (item 198) a Reel whose opening line alone was put right is refused, on the shelf and at `--checked`, until it is made again (`asTold`).
 
+200. **The watch put the record back** (`push-data.sh`, 2026-12-26). The owner tapped ten Reels at 2:30 pm India; the Meghalaya mine's
+   was posted on all three places and written in data/ledger.json, and fifteen seconds later "Watch - nothing new" sent a copy of the
+   record from before it. The watch reads the record from main to see which breaking stories were posted, `git checkout` leaves what it
+   takes in the index, and a push of one path carries whatever the index holds. A story whose row is gone looks unposted: it could have
+   been offered, or posted by itself, again. Now the watch reads without taking, and `push-data.sh` never sends a file the approvals
+   share, whatever is in its index. Of 260 changes to the record, that one row was lost; it was put back the same hour.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

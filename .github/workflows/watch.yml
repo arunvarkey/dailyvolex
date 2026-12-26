@@ -96,7 +96,10 @@ jobs:
         id: pending
         run: |
           git fetch -q origin main
-          git checkout -q origin/main -- data/ledger.json 2>/dev/null || true
+          # Read, not taken: `git checkout` would put this copy in the index, and
+          # whatever this job pushes next would carry it (automation/push-data.sh).
+          git show origin/main:data/ledger.json > work/ledger-now.json 2>/dev/null \
+            && cp work/ledger-now.json data/ledger.json || true
           node automation/dv.mjs breaking --open work/open-breaking.json --out work/breaking.json
 
       - name: Close the breaking offers that are finished with
