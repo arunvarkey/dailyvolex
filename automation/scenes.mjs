@@ -21,7 +21,7 @@
  * runs it commits and pushes; the Reel is made again with them.
  */
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { load, saveInPlace, validate } from './lib/edition.mjs';
 import { find } from './lib/revise.mjs';
@@ -139,6 +139,6 @@ export async function main() {
     console.log(`${post}: ${(story.scenes || []).length} drawn picture(s), ${(story.picturePages || []).length} more page(s) to look on`);
     if (set && (story.scenes || []).length < 4) console.log(`🟠 ${post}: four drawings are wanted, so that a third of the Reel is our own work (lib/better.mjs, MINE)`);
   }
-  if (into != null) { await look((story.scenes || []).map(pinned), join(ROOT, into || 'work/scene')); console.log(`drawn into ${into || 'work/scene'}`); }
+  if (into != null) { await look((story.scenes || []).map(pinned), resolve(ROOT, into || 'work/scene')); console.log(`drawn into ${into || 'work/scene'}`); }
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) main().then(() => process.exit(0), err => { console.error(`scenes: ${err.message}`); process.exit(1); });
