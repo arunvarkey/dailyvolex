@@ -2374,7 +2374,8 @@
                   "label": "The highway to Jammu",
                   "icon": "car"
                 }
-              ]
+              ],
+              "stay": true
             },
             {
               "say": 3,
@@ -2382,7 +2383,8 @@
               "kind": "number",
               "big": "7 people killed",
               "small": "or more, in two days of snow",
-              "icon": "mountain"
+              "icon": "mountain",
+              "stay": true
             },
             {
               "say": 4,
@@ -2430,6 +2432,31 @@
             {
               "url": "https://thekashmirimages.com/wp-content/uploads/2026/12/snow-5.jpg",
               "page": "https://thekashmirimages.com/2026/12/26/snow-shuts-kashmirs-air-and-road-links-heavier-spell-ahead/"
+            }
+          ],
+          "photoPassed": [
+            "https://resize.indiatv.in/resize/newbucket/1200_-/2026/12/srinagar-airport-1798258425.jpg"
+          ],
+          "photoPassedLooks": [
+            "0171f1cdd266e69f",
+            "09f0e0ca1ac1c53b"
+          ],
+          "where": "Srinagar · Saturday",
+          "pictureAt": [
+            {
+              "match": "snowfall-in-srinagar",
+              "say": 2,
+              "word": "tourists"
+            },
+            {
+              "match": "sortd-service",
+              "say": 2,
+              "word": "trains"
+            },
+            {
+              "match": "snow-5",
+              "say": 3,
+              "word": "far"
             }
           ]
         }
