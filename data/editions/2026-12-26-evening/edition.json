@@ -5098,7 +5098,25 @@
             "now:https://timesofisrael.com/liveblog-december-26-2026"
           ],
           "where": "Baghdad · Saturday",
-          "ask": "What would you do if you lived next door?"
+          "ask": "What would you do if you lived next door?",
+          "moving": {
+            "at": "2026-12-26T13:54:27.322Z",
+            "made": "world-8-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://img.huffingtonpost.com/asset/6b2fbe4c1800008df3d9c496.jpeg?cache=ckcWbd8FPy&ops=1200_630",
+              "page": "https://www.huffpost.com/entry/iraq-militia-us-embassy-baghdad_n_6b2fbd56e4b08783e2775c04"
+            },
+            {
+              "url": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/26/2026-12-26T121527Z_1_LYNXMPEMBP05T_RTROPTP_3_IRAQ-SECURITY.JPG",
+              "page": "https://whtc.com/2026/12/26/iraqs-kataib-hezbollah-warns-residents-near-us-embassy-to-move-away/"
+            },
+            {
+              "url": "https://img.turkiyetoday.com/images/2026/12/26/iraqs-kataib-hezbollah-warns-residents-near-us-embassy-to-move-away-3235302_20261226162257.jpg",
+              "page": "https://www.turkiyetoday.com/region/iraqs-kataib-hezbollah-warns-residents-near-us-embassy-to-move-away-3235302"
+            }
+          ]
         }
       ],
       "posts": [
@@ -6759,6 +6777,213 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-8-moving",
+          "of": "world-8",
+          "story": "Iraq sends forces across Baghdad after a militia’s warning over the US embassy",
+          "files": [
+            "data/editions/2026-12-26-evening/world/8/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-26-evening/world/8/moving-cover.jpg",
+          "poster": "data/editions/2026-12-26-evening/world/8/moving-cover.jpg",
+          "small": "data/editions/2026-12-26-evening/world/8/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-26-evening/caption-world-8-moving.txt",
+          "alts": "",
+          "coverKey": "1|250 metres, from 6 pm",
+          "drawn": "2026-12-26T13:54:27.322Z",
+          "seconds": 46,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-26T13:54:27.322Z",
+            "script": "People living near the embassy were given until 6 pm on Saturday.",
+            "headline": "Iraq sends forces across Baghdad after a militia’s warning over the US embassy",
+            "figures": [
+              "6"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 19,
+            "asked": "[null,null,null,{\"where\":\"Baghdad · Saturday\"}]",
+            "pagesAt": "2026-12-26T13:39:02.973Z",
+            "send": "someone who follows world news",
+            "better": [
+              "The camera finds the face, turned aside or not, and never cuts it off",
+              "Who is spoken of stays on the screen while they are spoken of",
+              "A drawing stands on the picture just seen, not always on the first one",
+              "In a list, the line being said is the one that stands out",
+              "Things to do one after another are numbered: one, two, three"
+            ],
+            "measured": {
+              "shot": 3.54,
+              "wpm": 169,
+              "sharp": 800,
+              "asks": 2,
+              "mine": 0.36,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 5.59,
+              "quiet": false
+            },
+            "hook": "Stay 250 metres from the US embassy, a militia told Baghdad.",
+            "heard": 0.9516041642478424,
+            "look": "top",
+            "mood": "alarm",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                5.4,
+                1
+              ],
+              [
+                8.9,
+                2
+              ],
+              [
+                10.8,
+                2
+              ],
+              [
+                12.8,
+                3
+              ],
+              [
+                14.5,
+                3
+              ],
+              [
+                16.8,
+                0
+              ],
+              [
+                20,
+                4
+              ],
+              [
+                23.3,
+                1
+              ],
+              [
+                26.7,
+                2
+              ],
+              [
+                29.6,
+                0
+              ],
+              [
+                33.2,
+                5
+              ],
+              [
+                35.7,
+                5
+              ],
+              [
+                38.1,
+                1
+              ],
+              [
+                39.9,
+                6
+              ]
+            ],
+            "narration": "Stay 250 metres from the US embassy, a militia told Baghdad. The order came on Saturday from Kataib Hezbollah, an armed group backed by Iran, and it was for everybody who lives nearby, from 6 pm that day. Only a day before, the same group had said that it targeted an American base in Kuwait. But its quarrel is with Iraq's own prime minister too, Ali al-Zaidi, who wants such groups to hand in their weapons, and whom it accuses of arresting its men. So it also told people to take their money out of a bank that it says is his, and gave them three days. The government has answered by sending security forces out across the whole city.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "6",
+                "kind": "number",
+                "big": "250 metres",
+                "small": "away, from 6 pm on Saturday",
+                "icon": "ban"
+              },
+              {
+                "say": 2,
+                "word": "Kuwait",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "iq",
+                    "label": "Baghdad, Iraq",
+                    "ll": [
+                      33.31,
+                      44.37
+                    ]
+                  },
+                  {
+                    "id": "kw",
+                    "label": "Kuwait"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "money",
+                "kind": "list",
+                "title": "What else it ordered",
+                "items": [
+                  {
+                    "label": "Money out of his bank",
+                    "icon": "landmark"
+                  },
+                  {
+                    "label": "Quit his companies",
+                    "icon": "briefcase"
+                  },
+                  {
+                    "label": "Within three days",
+                    "icon": "calendar"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "security",
+                "kind": "number",
+                "big": "Forces out",
+                "small": "across the whole of Baghdad",
+                "icon": "shield",
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://img.huffingtonpost.com/asset/6b2fbe4c1800008df3d9c496.jpeg?cache=ckcWbd8FPy&ops=1200_630",
+                "pageUrl": "https://www.huffpost.com/entry/iraq-militia-us-embassy-baghdad_n_6b2fbd56e4b08783e2775c04",
+                "look": "126607666acbc607",
+                "middle": "396965c38c898f27"
+              },
+              {
+                "url": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/26/2026-12-26T121527Z_1_LYNXMPEMBP05T_RTROPTP_3_IRAQ-SECURITY.JPG",
+                "pageUrl": "https://whtc.com/2026/12/26/iraqs-kataib-hezbollah-warns-residents-near-us-embassy-to-move-away/",
+                "look": "060747071d5c6ca0",
+                "middle": "060391133b9a4e60"
+              },
+              {
+                "url": "https://img.turkiyetoday.com/images/2026/12/26/iraqs-kataib-hezbollah-warns-residents-near-us-embassy-to-move-away-3235302_20261226162257.jpg",
+                "pageUrl": "https://www.turkiyetoday.com/region/iraqs-kataib-hezbollah-warns-residents-near-us-embassy-to-move-away-3235302",
+                "look": "41517373c12b231f",
+                "middle": "aaaabbb39448c93b"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -8913,6 +9138,6 @@
     "1 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T13:33:30.263Z",
-  "revisedAt": "2026-12-26T13:42:04.458Z",
+  "revisedAt": "2026-12-26T13:54:27.322Z",
   "checkedAt": "2026-12-26T13:33:30.263Z"
 }
