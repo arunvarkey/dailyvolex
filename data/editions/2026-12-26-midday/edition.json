@@ -2199,7 +2199,7 @@
             "tone": "teal"
           },
           "moving": {
-            "at": "2026-12-26T09:14:01.933Z",
+            "at": "2026-12-26T09:31:33.868Z",
             "made": "india-11-moving"
           }
         },
@@ -3387,11 +3387,11 @@
           "caption": "data/editions/2026-12-26-midday/caption-india-11-moving.txt",
           "alts": "",
           "coverKey": "1|Buried at 3 in the morning",
-          "drawn": "2026-12-26T09:14:01.933Z",
+          "drawn": "2026-12-26T09:31:33.868Z",
           "seconds": 37,
           "checked": null,
           "motion": {
-            "made": "2026-12-26T09:14:01.933Z",
+            "made": "2026-12-26T09:31:33.868Z",
             "script": "An avalanche near Dras in Ladakh came down on parked vehicles at 3 in the morning.",
             "headline": "Avalanche near Dras in Ladakh kills two people, and at least six are missing",
             "figures": [
@@ -3444,11 +3444,11 @@
                 1
               ],
               [
-                9.2,
+                8.8,
                 1
               ],
               [
-                12.5,
+                11.7,
                 2
               ],
               [
@@ -3492,29 +3492,27 @@
                 "kind": "number",
                 "big": "3 am",
                 "small": "when the snow came down",
-                "icon": "clock",
-                "stay": true
+                "icon": "clock"
               },
               {
                 "say": 2,
-                "word": "19",
+                "word": "Two",
                 "kind": "list",
                 "title": "What is known",
                 "items": [
-                  {
-                    "label": "19 pulled out",
-                    "icon": "users"
-                  },
                   {
                     "label": "2 dead",
                     "icon": "mountain"
                   },
                   {
+                    "label": "19 pulled out",
+                    "icon": "users"
+                  },
+                  {
                     "label": "At least 6 missing",
                     "icon": "search"
                   }
-                ],
-                "stay": true
+                ]
               },
               {
                 "say": 3,
@@ -3530,8 +3528,7 @@
                     "label": "The road is deep in snow",
                     "icon": "snowflake"
                   }
-                ],
-                "stay": true
+                ]
               },
               {
                 "say": 4,
@@ -3539,8 +3536,7 @@
                 "kind": "number",
                 "big": "3 dead in Gurez",
                 "small": "another avalanche, the same night",
-                "icon": "mountain",
-                "stay": true
+                "icon": "mountain"
               },
               {
                 "say": 5,
@@ -3548,8 +3544,7 @@
                 "kind": "number",
                 "big": "Stay off it",
                 "small": "until the road is safe",
-                "icon": "triangle-alert",
-                "stay": true
+                "icon": "triangle-alert"
               }
             ],
             "plate": {
@@ -3572,7 +3567,7 @@
               "heard": 0.991,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         },
         {
@@ -11203,6 +11198,6 @@
     "5 of 25 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T09:21:55.844Z",
-  "revisedAt": "2026-12-26T09:25:21.350Z",
+  "revisedAt": "2026-12-26T09:31:33.868Z",
   "checkedAt": "2026-12-26T09:21:55.844Z"
 }
