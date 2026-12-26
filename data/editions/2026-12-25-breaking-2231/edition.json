@@ -257,7 +257,7 @@
       "stories": [
         {
           "headline": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
-          "display": "Ukraine’s Christmas truce is over, after two days with no big strikes reported",
+          "display": "Ukraine’s Christmas truce is over, and Russia would not make it longer",
           "original": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
           "truncated": false,
           "lostAttribution": false,
@@ -338,8 +338,8 @@
           "summaryFrom": "standfirst",
           "details": [
             "The short ceasefire was the first of three brokered by the US earlier this month covering Christmas, the New Year and the Orthodox Christmas.",
-            "The temporary pause in hostilities officially ended at 21:01 GMT on Friday.",
-            "Kyiv and its allies had called for a \"full and continuous\" truce between the Christmases, but Moscow refused an extension."
+            "Kyiv and its allies had called for a \"full and continuous\" truce between the Christmases, but Moscow refused an extension.",
+            "Ukrainian police say Russian attacks killed two people in Donetsk while it was on, and each side says the other broke it."
           ],
           "readFrom": "BBC News",
           "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/61da/live/15756a50-008a-11f2-bc93-6998beb19a10.jpg",
@@ -379,18 +379,27 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Ukraine’s Christmas truce is over, after two days with no big strikes reported”. The card carries the photograph published with the report.",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Ukraine’s Christmas truce is over, and Russia would not make it longer”. The card carries the photograph published with the report.",
           "theirHeadline": "Christmas truce between Russia and Ukraine ends with no reports of major strikes",
           "ownHeadline": true,
-          "revised": 4,
-          "ours": "Ukraine asked for the truce to last until the Orthodox Christmas in the new year, and Russia said no."
+          "revised": 5,
+          "ours": "Ukraine asked for the truce to last until the Orthodox Christmas in the new year, and Russia said no.",
+          "looked": [
+            {
+              "say": "Ukrainian police say Russian attacks killed two people in Donetsk while it was on, and each side says the other broke it.",
+              "from": [
+                "https://www.usnews.com/news/world/articles/2026-12-25/russian-attack-kills-2-as-moscow-and-kyiv-trade-accusations-of-christmas-truce-violations",
+                "https://www.abc.net.au/news/2026-12-26/moscow-and-kyiv-trade-accusations-of-christmas-truce-violations/107537200"
+              ]
+            }
+          ]
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "Ukraine’s Christmas truce is over, after two days with no big strikes reported",
+          "story": "Ukraine’s Christmas truce is over, and Russia would not make it longer",
           "files": [
             "data/editions/2026-12-25-breaking-2231/world/1/slide-1.jpg",
             "data/editions/2026-12-25-breaking-2231/world/1/slide-2.jpg",
@@ -398,7 +407,7 @@
           ],
           "cover": "data/editions/2026-12-25-breaking-2231/world/1/slide-1.jpg",
           "small": "data/editions/2026-12-25-breaking-2231/world/1/small.jpg",
-          "drawn": "2026-12-25T22:33:31.391Z",
+          "drawn": "2026-12-26T00:07:37.335Z",
           "alts": "data/editions/2026-12-25-breaking-2231/world/1/alt.json",
           "caption": "data/editions/2026-12-25-breaking-2231/caption-world-1.txt",
           "commentOn": "",
@@ -409,11 +418,11 @@
     }
   ],
   "warnings": [
-    "\"Ukraine’s Christmas truce is over, after two…\" — The headline states this as fact; NHKニュース reports it as somebody’s claim: “'Christmas truce' between Russia and Ukraine ends”.",
-    "\"Ukraine’s Christmas truce is over, after two…\" — Told only by British outlets (BBC News, The Guardian) — no outlet from any other country is among the sources.",
+    "\"Ukraine’s Christmas truce is over, and Russi…\" — The headline states this as fact; NHKニュース reports it as somebody’s claim: “'Christmas truce' between Russia and Ukraine ends”.",
+    "\"Ukraine’s Christmas truce is over, and Russi…\" — Told only by British outlets (BBC News, The Guardian) — no outlet from any other country is among the sources.",
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-25T22:33:29.199Z",
+  "revisedAt": "2026-12-26T00:07:33.773Z",
   "checkedAt": "2026-12-25T22:31:49.724Z"
 }
