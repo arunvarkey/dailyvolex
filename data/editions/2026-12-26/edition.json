@@ -4383,7 +4383,7 @@
           "backdrop": "editorial",
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Fire in a home for old people in Brazil kills 14 on Christmas night”.",
           "ours": "How the fire at the home in Brazil began is not known yet.",
-          "revised": 5,
+          "revised": 12,
           "looked": [
             {
               "say": "Fourteen people, 14, died on Christmas night, and seven were pulled out alive.",
@@ -4398,10 +4398,116 @@
                 "https://www.metropoles.com/brasil/incendio-em-lar-de-idosos-deixa-13-mortos-em-porto-belo-litoral-de-sc",
                 "https://www.cnnbrasil.com.br/nacional/sul/sc/santa-catarina-decreto-luto-oficial-mortes-casa-repouso/"
               ]
+            },
+            {
+              "say": "The fire was on Christmas night, 25 December, at a home for old people in Porto Belo, a town in Santa Catarina in the south of Brazil.",
+              "from": [
+                "https://www.aljazeera.com/news/2026/12/26/at-least-14-people-killed-in-retirement-home-fire-in-southern-brazil",
+                "https://www.metropoles.com/brasil/incendio-em-lar-de-idosos-deixa-13-mortos-em-porto-belo-litoral-de-sc"
+              ]
+            },
+            {
+              "say": "At least 14 people were killed, and seven were brought out alive and taken to hospital.",
+              "from": [
+                "https://www.aljazeera.com/news/2026/12/26/at-least-14-people-killed-in-retirement-home-fire-in-southern-brazil",
+                "https://www.cnnbrasil.com.br/nacional/sul/sc/incendio-em-casa-de-repouso-deixa-mortos-em-porto-belo-santa-catarina/"
+              ]
+            },
+            {
+              "say": "Many of those who lived there could hardly move by themselves, and the fire crews say that is why so many died.",
+              "from": [
+                "https://www.nsctotal.com.br/cotidiano/incendio-mata-idosos-em-asilo-de-porto-belo",
+                "https://www.diariodepernambuco.com.br/brasil/2026/12/11732496-incendio-em-casa-de-repouso-mata-ao-menos-13-idosos-no-natal-em-santa-catarina.html"
+              ]
+            },
+            {
+              "say": "Part of the building may still fall, so the fire crews could not get into every room at first.",
+              "from": [
+                "https://www.cnnbrasil.com.br/nacional/sul/sc/incendio-em-casa-de-repouso-deixa-mortos-em-porto-belo-santa-catarina/",
+                "https://www.metropoles.com/brasil/incendio-em-lar-de-idosos-deixa-13-mortos-em-porto-belo-litoral-de-sc"
+              ]
+            },
+            {
+              "say": "How the fire started is not known, and the police are looking into it.",
+              "from": [
+                "https://www.aljazeera.com/news/2026/12/26/at-least-14-people-killed-in-retirement-home-fire-in-southern-brazil",
+                "https://www.cnnbrasil.com.br/nacional/sul/sc/incendio-em-casa-de-repouso-deixa-mortos-em-porto-belo-santa-catarina/"
+              ]
             }
           ],
           "theirHeadline": "13 dead in fire at retirement home in southern Brazil",
-          "ownHeadline": true
+          "ownHeadline": true,
+          "coverLine": "Christmas night fire",
+          "hook": "When the fire came, many of them could not run.",
+          "send": "someone who looks after a parent",
+          "told": [
+            "It was Christmas night in Porto Belo, in the south of Brazil, and a home for old people was burning.",
+            "At least 14 were killed, and seven were brought out alive.",
+            "Those who lived there needed help just to move about, and crews say that is why it was so deadly.",
+            "Rescuers had to hold back from some rooms, because part of the building may still fall.",
+            "How it started is not known, and the police are looking into it."
+          ],
+          "toldAt": "2026-12-26T09:21:30.088Z",
+          "whole": {
+            "news": "At least 14 were killed, and seven were brought out alive.",
+            "matters": "Those who lived there needed help just to move about, and crews say that is why it was so deadly."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "14",
+              "kind": "list",
+              "title": "What is known",
+              "items": [
+                {
+                  "label": "At least 14 dead",
+                  "icon": "flame"
+                },
+                {
+                  "label": "7 brought out alive",
+                  "icon": "heart-pulse"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 3,
+              "word": "move",
+              "kind": "number",
+              "big": "They needed help",
+              "small": "just to move about",
+              "icon": "users"
+            },
+            {
+              "say": 4,
+              "word": "building",
+              "kind": "number",
+              "big": "It may still fall",
+              "small": "so some rooms had to wait",
+              "icon": "triangle-alert",
+              "stay": true
+            },
+            {
+              "say": 5,
+              "word": "started",
+              "kind": "number",
+              "big": "Cause not known",
+              "small": "the police are looking into it",
+              "icon": "search"
+            }
+          ],
+          "pagesAt": "2026-12-26T09:21:48.515Z",
+          "picturePages": [
+            "now:https://www.aljazeera.com/news/2026/12/26/at-least-14-people-killed-in-retirement-home-fire-in-southern-brazil",
+            "now:https://www.cnnbrasil.com.br/nacional/sul/sc/incendio-em-casa-de-repouso-deixa-mortos-em-porto-belo-santa-catarina/",
+            "now:https://www.metropoles.com/brasil/incendio-em-lar-de-idosos-deixa-13-mortos-em-porto-belo-litoral-de-sc",
+            "now:https://www.nsctotal.com.br/cotidiano/incendio-mata-idosos-em-asilo-de-porto-belo",
+            "now:https://ndmais.com.br/seguranca/dona-de-lar-de-idosos-em-porto-belo/",
+            "now:https://www.diariodepernambuco.com.br/brasil/2026/12/11732496-incendio-em-casa-de-repouso-mata-ao-menos-13-idosos-no-natal-em-santa-catarina.html",
+            "now:https://www.bbc.co.uk/news/articles/cmy5530nvexxo",
+            "now:https://www.theguardian.com/world/2026/dec/26/deadly-retirement-home-fire-brazil"
+          ],
+          "where": "Porto Belo, Brazil · December 25"
         },
         {
           "headline": "US warship spotted off Cuba as fears of military strike mount",
@@ -7658,7 +7764,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "3 of 13 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-26T07:17:49.313Z",
+  "revisedAt": "2026-12-26T09:21:30.088Z",
   "checkedAt": "2026-12-26T06:34:46.225Z",
   "toppedAt": "2026-12-26T06:34:46.225Z"
 }
