@@ -5088,7 +5088,21 @@
             "now:https://dtnext.in/news/world/there-was-no-choice-but-to-leave-ukraine-evacuates-four-civilians-from-front-line-village-using-ground-robot",
             "now:https://orissapost.com/ukraine-deploys-ground-robots-to-evacuate-civilians-from-deadly-front-lines"
           ],
-          "where": "Kalynove · December 24"
+          "where": "Kalynove · December 24",
+          "moving": {
+            "at": "2026-12-26T08:56:25.801Z",
+            "made": "world-9-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/26/bee23999-4ceb-4331-9073-372bfc1f4b03_80a7a031.jpg?itok=sksSGH_j&v=1798269355",
+              "page": "https://www.scmp.com/news/world/russia-central-asia/article/3379391/how-ground-robot-helps-ukraine-evacuate-civilians-frontline-village"
+            },
+            {
+              "url": "https://cosmosgroup.sgp1.digitaloceanspaces.com/news/8252422.webp",
+              "page": "https://unb.com.bd/category/World/ukrainian-troops-use-ground-robots-to-evacuate-four-civilians-from-front-line-village/203604"
+            }
+          ]
         },
         {
           "headline": "Indonesia denies planning to buy S-400 air defence from Türkiye",
@@ -6578,6 +6592,183 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-9-moving",
+          "of": "world-9",
+          "story": "Robots bring four people out of a front line village in Ukraine at Christmas",
+          "files": [
+            "data/editions/2026-12-26-midday/world/9/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-26-midday/world/9/moving-cover.jpg",
+          "poster": "data/editions/2026-12-26-midday/world/9/moving-cover.jpg",
+          "small": "data/editions/2026-12-26-midday/world/9/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-26-midday/caption-world-9-moving.txt",
+          "alts": "",
+          "coverKey": "1|Driven out by a robot",
+          "drawn": "2026-12-26T08:56:25.801Z",
+          "seconds": 39,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-26T08:56:25.801Z",
+            "script": "Nina Posunko, 88, left her village on the front line in Ukraine on a robot.",
+            "headline": "Robots bring four people out of a front line village in Ukraine at Christmas",
+            "figures": [
+              "4"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 19,
+            "asked": "[null,null,null,{\"where\":\"Kalynove · December 24\"}]",
+            "pagesAt": "2026-12-26T08:38:59.348Z",
+            "send": "someone who thinks robots are bad",
+            "better": [
+              "The camera finds the face, turned aside or not, and never cuts it off",
+              "Who is spoken of stays on the screen while they are spoken of",
+              "A drawing stands on the picture just seen, not always on the first one",
+              "In a list, the line being said is the one that stands out",
+              "Things to do one after another are numbered: one, two, three"
+            ],
+            "measured": {
+              "shot": 3.33,
+              "wpm": 196,
+              "sharp": 1024,
+              "asks": 2,
+              "mine": 0.42,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 8.57,
+              "quiet": false
+            },
+            "hook": "A robot drove an 88-year-old woman out of a war.",
+            "heard": 0.9521739130434783,
+            "look": "top",
+            "mood": "science",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.5,
+                1
+              ],
+              [
+                6.1,
+                2
+              ],
+              [
+                9.3,
+                0
+              ],
+              [
+                11.9,
+                1
+              ],
+              [
+                14.8,
+                0
+              ],
+              [
+                18,
+                1
+              ],
+              [
+                20.4,
+                3
+              ],
+              [
+                23.5,
+                3
+              ],
+              [
+                26.2,
+                4
+              ],
+              [
+                29.6,
+                0
+              ],
+              [
+                31.6,
+                0
+              ],
+              [
+                33.4,
+                5
+              ]
+            ],
+            "narration": "A robot drove an 88-year-old woman out of a war. Her name is Nina Posunko, and her village, Kalynove in Ukraine, is so close to the fighting that drones hunt anything that moves. She had not wanted to leave, but in December a strike hit her house, and she and her son hid in the cellar. So on Christmas Eve, when a truce had made it quieter, soldiers sent in two robots, driven from far away, one for the people and one for their bags. They went about 20 kilometres, and brought four people out. It was the first rescue of this kind for those soldiers, and Ukraine now relies on robots where nobody can go.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Kalynove",
+                "kind": "number",
+                "big": "Kalynove",
+                "small": "a village on the front line",
+                "icon": "map-pin"
+              },
+              {
+                "say": 3,
+                "word": "two",
+                "kind": "list",
+                "title": "Two robots, driven from far away",
+                "items": [
+                  {
+                    "label": "One for the people",
+                    "icon": "users"
+                  },
+                  {
+                    "label": "One for their bags",
+                    "icon": "briefcase"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 4,
+                "word": "20",
+                "kind": "number",
+                "big": "20 kilometres",
+                "small": "and four people out",
+                "icon": "route"
+              },
+              {
+                "say": 5,
+                "word": "robots",
+                "kind": "number",
+                "big": "The first time",
+                "small": "for these soldiers",
+                "icon": "flag",
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/26/bee23999-4ceb-4331-9073-372bfc1f4b03_80a7a031.jpg?itok=sksSGH_j&v=1798269355",
+                "pageUrl": "https://www.scmp.com/news/world/russia-central-asia/article/3379391/how-ground-robot-helps-ukraine-evacuate-civilians-frontline-village",
+                "look": "0e06262794145672",
+                "middle": "0701c3d7b7bb9bab"
+              },
+              {
+                "url": "https://cosmosgroup.sgp1.digitaloceanspaces.com/news/8252422.webp",
+                "pageUrl": "https://unb.com.bd/category/World/ukrainian-troops-use-ground-robots-to-evacuate-four-civilians-from-front-line-village/203604",
+                "look": "0723645a5a4b7348",
+                "middle": "83e1e2baba88a82c"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -10060,6 +10251,6 @@
     "5 of 23 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T08:34:48.049Z",
-  "revisedAt": "2026-12-26T08:43:58.050Z",
+  "revisedAt": "2026-12-26T08:56:25.801Z",
   "checkedAt": "2026-12-26T08:34:48.049Z"
 }
