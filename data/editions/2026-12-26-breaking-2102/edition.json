@@ -239,7 +239,7 @@
       "stories": [
         {
           "headline": "Israeli strike in Lebanon targets senior Hezbollah official dubbed 'imminent threat’",
-          "display": "Israeli strike in Lebanon targets senior Hezbollah official dubbed 'imminent threat’",
+          "display": "Israel strikes near Beirut, the closest to the capital since June’s truce",
           "original": "Israeli strike in Lebanon targets senior Hezbollah official dubbed 'imminent threat’",
           "truncated": false,
           "lostAttribution": false,
@@ -337,8 +337,7 @@
           "summaryFrom": "standfirst",
           "details": [
             "The strike took place in the Mount Lebanon area, south of Beirut.",
-            "The Israeli military said on Dec 26 it struck a senior member of Hezbollah’s military wing south of Beirut “to remove an immediate threat,” without providing details about the member’s identity.",
-            "There was no immediate statement from Hezbollah, and no immediate reports of casualties."
+            "Israeli media say the target was the chief of staff of Hezbollah's military wing; that he was killed is not confirmed."
           ],
           "readFrom": "The Straits Times",
           "more": [
@@ -372,7 +371,7 @@
           "score": 10.05,
           "articlePhotoError": "Hindustan Times: the article declares no picture; Reuters: the article declares no picture",
           "photo": {
-            "path": "work/photos/world/photo-world-2.jpg",
+            "path": "work/photos/world/own-2026-12-26-breaking-2102-world-1.jpg",
             "credit": "Photo: The Straits Times",
             "license": "publisher",
             "pageUrl": "https://www.straitstimes.com/world/middle-east/israeli-military-says-it-struck-senior-hezbollah-member",
@@ -385,14 +384,27 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Israeli strike in Lebanon targets senior Hezbollah official dubbed 'imminent threat’”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Israel strikes near Beirut, the closest to the capital since June’s truce”. The card carries the photograph published with the report.",
+          "theirHeadline": "Israeli strike in Lebanon targets senior Hezbollah official dubbed 'imminent threat’",
+          "ownHeadline": true,
+          "revised": 5,
+          "looked": [
+            {
+              "say": "Israeli media say the target was the chief of staff of Hezbollah's military wing; that he was killed is not confirmed.",
+              "from": [
+                "https://www.usnews.com/news/world/articles/2026-12-26/israel-targets-hezbollah-military-official-the-first-strike-near-lebanese-capital-in-months",
+                "https://www.jpost.com/israel-news/defense-news/article-919420"
+              ]
+            }
+          ],
+          "ours": "An apartment block was hit, and it is not clear yet how many people were hurt."
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "Israeli strike in Lebanon targets senior Hezbollah official dubbed 'imminent threat’",
+          "story": "Israel strikes near Beirut, the closest to the capital since June’s truce",
           "files": [
             "data/editions/2026-12-26-breaking-2102/world/1/slide-1.jpg",
             "data/editions/2026-12-26-breaking-2102/world/1/slide-2.jpg",
@@ -401,7 +413,7 @@
           ],
           "cover": "data/editions/2026-12-26-breaking-2102/world/1/slide-1.jpg",
           "small": "data/editions/2026-12-26-breaking-2102/world/1/small.jpg",
-          "drawn": "2026-12-26T21:02:26.635Z",
+          "drawn": "2026-12-26T21:04:37.185Z",
           "alts": "data/editions/2026-12-26-breaking-2102/world/1/alt.json",
           "caption": "data/editions/2026-12-26-breaking-2102/caption-world-1.txt",
           "commentOn": "",
@@ -414,5 +426,7 @@
   "warnings": [
     "Feeds that failed: reuters-world: HTTP 429; barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+  ],
+  "revisedAt": "2026-12-26T21:04:32.465Z",
+  "checkedAt": "2026-12-26T21:02:11.333Z"
 }
