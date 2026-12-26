@@ -12527,6 +12527,9 @@ ok('and the word above the headline follows the desk',
     ok('…and one looked up again is told at what it is now', said.stories.some(s => s.headline === 'Peru landslide: at least 61 dead' && s.line === 'It is the second in a week.'));
     const reel = h => ({ kind: 'video', section: 'x', edition: 'another', post: 'india-9-moving', of: 'india-9', title: `${h} (reel)` });
     const out = RU.pick({ editions: [ed([...hard, ...light, ...world])], ledgerRows: light.map(s => reel(s.headline)), day, at });
+    const lebron = mk('LeBron James plays against his own son', 'sports', 5), cup = mk('Two die at a cricket match', 'sports', 50), all = [...hard, ...light, ...world, lebron, cup];
+    const last = rows => RU.pick({ editions: [ed(all)], ledgerRows: rows.map(s => reel(s.headline)), day, at }).stories;
+    ok('…one of them from sport or science, where one went out and nobody died in it, and it is shown last', last([...light, lebron, cup]).at(-1).headline === lebron.headline && last([...light, lebron, cup]).length === 8 && !last([...light, cup]).some(s => s.headline === lebron.headline && s.posted));
     ok('a Reel that went out is the story gone out: five of those at most, and the day\'s biggest beside them', out.posted === 5 && out.stories.length === 8 && out.stories.some(s => s.headline === hard[0].headline) && out.stories.some(s => s.headline === world[0].headline)); }
   { const st = { headline: 'A', display: 'A', tier: 'lead', photo: {}, ours: 'A.', told: ['B.'], hook: 'C?' }, post = { id: 'india-1', kind: 'carousel', story: 'A' }, reel = { id: 'india-1-moving', kind: 'video', of: 'india-1', motion: { pictures: [] } };
     const of = (story, posts) => ({ id: 'e', sections: [{ id: 'india', stories: [story], posts }] });

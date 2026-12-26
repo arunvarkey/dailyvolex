@@ -246,9 +246,14 @@ export function pick({ editions = [], ledgerRows = [], max = ROUNDUP.stories, le
      the channel's day. Then India's places, then the world's — the channel
      is for India first, and the first unattended round-up opened on three
      stories from abroad — and then a place for any other desk. */
-  take(ranked.filter(s => s.posted), true, true, POSTED_MOST);
+  /* …after one of it that is neither India's nor the world's news, where one went out and nobody died in it: "a place for any
+     other desk" had been promised since the first, and India's seven and the world's one left none. The eight of 2026-12-26
+     had no LeBron in them, posted at six. It is shown last, so the day does not end on its dead. */
+  take(ranked.filter(s => s.posted && !DESK_ORDER.includes(s.desk) && !isHard(s)), true, true, 1);
+  take(ranked.filter(s => s.posted), true, true, POSTED_MOST + chosen.length);
   // (One place kept for the world's biggest: a bomb at a funeral that killed 27 had none.)
   for (const desk of DESK_ORDER) take(ranked.filter(s => s.desk === desk && !s.posted), true, true, desk === 'india' ? max - 1 : max);
+  take(ranked.filter(s => !s.posted));     // (filled with what nobody has seen before what they have)
   take(ranked);
   // The day was all one desk's: better eight of those than five of anything.
   take(ranked, false);

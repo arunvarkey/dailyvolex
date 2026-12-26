@@ -4021,6 +4021,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    inside their sentences, the middle one at 204, where that one was at 185. The review said "still to better: a steadier speaking pace" under
    nearly every one, and nobody asked why. `matchedPace` keeps to both now, the slower winning, and a Reel grows by two or three seconds.
    Whether it is watched longer for it is for the Sunday review (`learnt.mjs` keeps each Reel's pace beside its views).
+207. **A place that was promised and never given** (26 December). The round-up's own notes kept "a place for any other desk", and there was
+   none: India may take seven of the eight and the world the last. LeBron against his son had gone out at six and was not in the day's
+   eight. The weightiest story of sport, science or money that was posted, and in which nobody died, is taken first now and shown last;
+   and what is left to fill is filled with what was not posted before what was (`pick`, `lib/roundup.mjs`).
 
 ## What still grows
 
