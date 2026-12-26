@@ -1,0 +1,495 @@
+{
+  "id": "2026-12-26-breaking-0331",
+  "kind": "breaking",
+  "builtAt": "2026-12-26T03:31:38.431Z",
+  "pool": 1936,
+  "feedErrors": [
+    "barandbench: answered, with no stories in it",
+    "newslaundry: answered, with no stories in it",
+    "gnews-newsminute: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1936,
+    "published": 1,
+    "refused": 1763,
+    "consideredNotChosen": 172,
+    "byRule": {
+      "older than the window": {
+        "count": 1692,
+        "samples": [
+          {
+            "title": "China warns of global economic chaos over US chip law",
+            "source": "BBC News"
+          },
+          {
+            "title": "US storms leave thousands without power and travel disrupted on Christmas Day",
+            "source": "BBC News"
+          },
+          {
+            "title": "Pope Leo prays for children in Ukraine, Gaza and Sudan in Christmas blessing",
+            "source": "BBC News"
+          },
+          {
+            "title": "South African influencer Sbahle Mpisane, 33, found dead in Johannesburg",
+            "source": "BBC News"
+          },
+          {
+            "title": "Demand for cash jumps in Canada after cyber-attack warning",
+            "source": "BBC News"
+          },
+          {
+            "title": "As Bangladesh's ousted leader says she'll return any minute, people fear violence",
+            "source": "BBC News"
+          },
+          {
+            "title": "DR Congo floods kill at least 115 in Kinshasa",
+            "source": "BBC News"
+          },
+          {
+            "title": "Christmas Eve spacewalk disrupted by 'finicky' connector on International Space Station",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 36,
+        "samples": [
+          {
+            "title": "Iran designates Australian Navy as terrorist organisation in political retaliation",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Too much cabbage, too few buyers: South Korea’s kimchi industry at a crossroads",
+            "source": "CNA"
+          },
+          {
+            "title": "From Xi-Trump-Putin trilateral to AI in maths: top 10 SCMP expert interviews in 2026",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Christmas mass in Syria’s Idlib signals village’s comeback after years of dispossession",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Members of ‘drinking club with a running problem’ dash for charity in Hong Kong",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Students display AI projects, creative models at Chitral expo",
+            "source": "Dawn"
+          },
+          {
+            "title": "Shorter PSL season, family time lure Marsh away from IPL",
+            "source": "Dawn"
+          },
+          {
+            "title": "Uzbekistan to privatise major banks",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 14,
+        "samples": [
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "Religion",
+            "source": "AP News"
+          },
+          {
+            "title": "Three workers electrocuted",
+            "source": "Dawn"
+          },
+          {
+            "title": "Bitter ground reality",
+            "source": "Dawn"
+          },
+          {
+            "title": "Humane approach",
+            "source": "Dawn"
+          },
+          {
+            "title": "VETO POWER",
+            "source": "Dawn"
+          },
+          {
+            "title": "The other side",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "not news": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "Quiz",
+            "source": "Dawn"
+          },
+          {
+            "title": "Delhi Content Creator Thrashed In Connaught Place, Viral Video Sparks Probe",
+            "source": "NDTV"
+          },
+          {
+            "title": "Chandigarh municipal election results LIVE: Counting for 35 wards to begin at 9 am across 9 centres",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Weekend watch: ‘The Beguiled’ is one of Clint Eastwood’s most beguiling films",
+            "source": "Scroll"
+          },
+          {
+            "title": "WATCH: RCB star Shreyanka Patil smashes 5 consecutive sixes; creates history in women's List A cricket",
+            "source": "Khel Now"
+          },
+          {
+            "title": "SA vs ENG Dream11 Prediction Today 2nd Test, England tour of South Africa 2026-27",
+            "source": "Khel Now"
+          },
+          {
+            "title": "King worldwide box office collection day 2: Christmas cheer eludes Shah Rukh Khan film, yet it outpaces Dhurandhar, Drishyam 3 with ₹188 crore haul",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "From The Past Pages Of Dawn: 1976: Fifty Years Ago: Quaid’s wit & humour",
+            "source": "Dawn"
+          },
+          {
+            "title": "From The Past Pages Of Dawn: 1951: Seventy-five years ago: Action against Talpur",
+            "source": "Dawn"
+          },
+          {
+            "title": "Capital art show: The Indian Express guide to The India Biennale 2026",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Capital art show: The Indian Express guide to The India Biennale 2026",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "The best of Finshots 2026: Economy",
+            "source": "Finshots"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "UPA squandered Vajpayee-era gains, left India among ‘Fragile Five’: Sitharaman",
+            "source": "The New Indian Express"
+          },
+          {
+            "title": "'We won't spare you': Owaisi's AIMIM hits back at Congress's 'Gaddar-e-Azam' jibe",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Congress releases first list of 51 candidates for Punjab Assembly elections",
+            "source": "India Today"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Editorial: Incredible India, indifferent gaze",
+            "source": "DT Next"
+          },
+          {
+            "title": "India's borders need intelligence, not just surveillance",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Twitter founder Jack Dorsey doesn’t want ‘five American labs’ and ‘two significant governments’ controlli",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'We don't have better option than Rohit Sharma right now': Former India pacer on 2027 ODI Word Cup plans",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "How Trump's Move Could Hit 2,500 Offices In India, Threaten 30 Lakh Jobs",
+            "source": "NDTV Profit"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "IMD weather forecast today, December 26: Heavy snowfall, rain and fog predicted; check affected states",
+            "source": "Mint"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 23,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 3,
+    "cna-asia": 18,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 35,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 0,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 9,
+    "gnews-newsminute": 0,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 21,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 22,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 4,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Jammu and Kashmir: 3 killed, seven-year-old missing as avalanche hits Bandipora district",
+          "display": "Jammu and Kashmir: 3 killed, seven-year-old missing as avalanche hits Bandipora district",
+          "original": "Jammu and Kashmir: 3 killed, seven-year-old missing as avalanche hits Bandipora district",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "Jammu and Kashmir: 3 killed, seven-year-old missing as avalanche hits Bandipora district",
+                "link": "https://www.deccanherald.com/india/jammu-and-kashmir/jammu-and-kashmir-3-killed-1-missing-as-avalanche-hits-bandipora-district-4267973",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NDTV",
+                "title": "3 Dead, 1 Missing As Avalanche Hits J&K's Bandipora Amid Heavy Snowfall",
+                "link": "https://www.ndtv.com/india-news/jammu-and-kashmir-avalanche-3-dead-1-missing-as-avalanche-hits-angayikot-village-in-gurez-12513616#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "News18",
+                "title": "3 Killed, Minor Girl Missing As Avalanche Hits J&K's Bandipora Amid Heavy Snowfall",
+                "link": "https://www.news18.com/india/killed-minor-girl-missing-as-avalanche-hits-jks-bandipora-amid-heavy-snowfall-10483718.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · News18 · Deccan Herald",
+          "sourceNames": [
+            "NDTV",
+            "News18",
+            "Deccan Herald"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Reliance Industries",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "it happened where the readers are"
+          ],
+          "passOn": true,
+          "link": "https://www.deccanherald.com/india/jammu-and-kashmir/jammu-and-kashmir-3-killed-1-missing-as-avalanche-hits-bandipora-district-4267973",
+          "summary": "The avalanchehit the Angayikot village in Gurez around 1:40 am.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The avalanchehit the Angayikot village in Gurez around 1:40 am.",
+            "A minor girl remains missing, with search and rescue operations underway.",
+            "Seven to eight houses were also damaged in the incident."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "A senior police officer confirmed the casualties and said rescue teams were making efforts to trace the missing child.",
+              "Deputy Commissioner Bandipora Indu Kanwal Chib convened a midnight meeting with civil administration, police and Army officials to coordinate the response to the disaster.",
+              "Heavy snowfall posed challenges to rescue and relief operations, as well as efforts to restore road connectivity in the affected area."
+            ],
+            [
+              "Authorities are working to expedite rescue and rehabilitation efforts.",
+              "Meanwhile, the Mata Vaishno Devi pilgrimage in Jammu and Kashmir’s Reasi district remained suspended on Saturday due to continuous heavy rainfall and adverse weather conditions.",
+              "The Shri Mata Vaishno Devi Shrine Board suspended the yatra on Friday evening as a precautionary measure and said it would remain suspended until further orders."
+            ]
+          ],
+          "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-26/zthdmiv8/file7zkqvfxpbhc1h0ggxobm.jpg",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/india-news/jammu-and-kashmir-avalanche-3-dead-1-missing-as-avalanche-hits-angayikot-village-in-gurez-12513616#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://i.ndtvimg.com/i/2017-01/kashmir-avalanche_650x400_51485414482.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://www.news18.com/india/killed-minor-girl-missing-as-avalanche-hits-jks-bandipora-amid-heavy-snowfall-10483718.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/jammu-and-kashmir-bandipora-avalanche-Gurez-subdivision-North-Kashmir-news-today-2026-12-f133739447be1b4f0ec9a7dc86917603-1200x800.png"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPZXd1b1lQdDVrM0F2SDVPWlpyUFBTeGxnMEVDZzlsZUhPbkJQcEF4eDJ5V0F2UUN2LWRrNGw0ME5meXNDS0RzamdEbFJYNG9mcXBNM2tsOC1yOXl1dTF3cDdCMmNGQmU0bkRuYlFMMFBSWmtvOUxyMTRfTmp5YUJxQ3NsdGpsRFZnamExdzVVTE5YNGZ6V2dodVhESWtpUmZzbTJVUGhXWTk0WG80MDc0U0FUclprd2NDZ1JveEVQd1JwWE50ZnFlM19n?oc=5",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.deccanherald.com/india/jammu-and-kashmir/jammu-and-kashmir-3-killed-1-missing-as-avalanche-hits-bandipora-district-4267973",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-26/zthdmiv8/file7zkqvfxpbhc1h0ggxobm.jpg"
+            }
+          ],
+          "published": "2026-12-26T03:05:13.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 18.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: News18",
+            "license": "publisher",
+            "pageUrl": "https://www.news18.com/india/killed-minor-girl-missing-as-avalanche-hits-jks-bandipora-amid-heavy-snowfall-10483718.html",
+            "query": "(the feed)",
+            "url": "https://images.news18.com/ibnlive/uploads/2026/12/jammu-and-kashmir-bandipora-avalanche-Gurez-subdivision-North-Kashmir-news-today-2026-12-f133739447be1b4f0ec9a7dc86917603-1200x800.png",
+            "size": "1200×800",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Jammu and Kashmir: 3 killed, seven-year-old missing as avalanche hits Bandipora district”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Jammu and Kashmir: 3 killed, seven-year-old missing as avalanche hits Bandipora district",
+          "files": [
+            "data/editions/2026-12-26-breaking-0331/india/1/slide-1.jpg",
+            "data/editions/2026-12-26-breaking-0331/india/1/slide-2.jpg",
+            "data/editions/2026-12-26-breaking-0331/india/1/slide-3.jpg",
+            "data/editions/2026-12-26-breaking-0331/india/1/slide-4.jpg",
+            "data/editions/2026-12-26-breaking-0331/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-26-breaking-0331/india/1/slide-1.jpg",
+          "small": "data/editions/2026-12-26-breaking-0331/india/1/small.jpg",
+          "drawn": "2026-12-26T03:31:59.982Z",
+          "alts": "data/editions/2026-12-26-breaking-0331/india/1/alt.json",
+          "caption": "data/editions/2026-12-26-breaking-0331/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
