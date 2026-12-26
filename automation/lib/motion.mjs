@@ -497,7 +497,11 @@ export function shotPlan(tl, pictures = 1) {
   const first = Math.max(0, list.findIndex(p => p?.open)), shown = new Set(list[first]?.cue || (list[first]?.open && said[first] != null) ? [] : [first]);
   const waiting = list.map((_, i) => i).filter(i => i !== first && said[i] == null && !list[i]?.scene);
   const pick = (at, now) => {
-    const due = list.map((_, i) => i).filter(i => !shown.has(i) && said[i] != null && said[i] <= at + 1e-6);
+    /* …and never once its sentence is over: "63 brought out" had missed its place, and stood there two sentences later as the voice said
+       that three had died somewhere else (Dras, 2026-12-26). A drawing not shown is a fault that is seen (`neverShown`); a number over
+       the wrong words is a lie. */
+    const past = i => { const sc = list[i]?.scene; return !!sc && at >= (tl.voice?.partsAt?.[sc.say + 1] ?? tl.endAt) - 0.05; };
+    const due = list.map((_, i) => i).filter(i => !shown.has(i) && said[i] != null && said[i] <= at + 1e-6 && !past(i));
     /* A drawing whose own word is being said comes in now, whatever photograph has been waiting longer: Rizwan's 1,326 came
        two shots late, and stood on the screen as the voice said Kishan's 1,343 (2026-12-24). */
     const drawn = due.find(i => list[i]?.scene && said[i] >= at - 0.3);
@@ -537,6 +541,8 @@ export function shotPlan(tl, pictures = 1) {
     /* A drawing set to stay (`stay`) is up until its sentence is over, cut on itself where that is long: with it gone after
        three seconds, Ishan Kishan's face came in as the voice said another batter's name and his runs (2026-12-24). */
     const on = list[cuts[cuts.length - 1].pic]?.scene, over = on?.stay ? tl.voice?.partsAt?.[on.say + 1] ?? tl.endAt : null;
+    // …or until the next drawing of the same sentence is due, whose own word came too soon after for a cut of its own.
+    if (over != null && list.some((p, j) => p?.scene?.say === on.say && !shown.has(j) && said[j] != null && said[j] <= c.at + 1e-6)) { push(c.at); continue; }
     if (over != null && c.at < over - 0.05) continue;
     // A caption a breath early is as good: cuts land on a caption, and they come every second or two.
     const scene = list[cuts[cuts.length - 1].pic]?.scene, hold = scene ? holdOf(scene) : aim, after = (tl.captions || [])[i + 1]?.at ?? tl.endAt;
@@ -544,6 +550,12 @@ export function shotPlan(tl, pictures = 1) {
   }
   return cutIn(cuts, tl, list);
 }
+/* The drawings of a Reel that never came on, from what it showed (`shown`: when each shot began, and of what; the photographs first, then
+   the drawings). Pure. */
+/* …and those that came on once their own sentence was over (a moment early, as the opening line ends, is no harm). `partsAt`: when each
+   sentence begins, the opening line first. Pure. */
+export const outOfPlace = (m, partsAt) => { const n = (m?.pictures || []).length; return !partsAt?.length ? [] : (m?.shown || []).filter(([at, i], k, all) => { const sc = (m.scenes || [])[i - n]; return sc && all[k - 1]?.[1] !== i && at >= (partsAt[sc.say + 1] ?? Infinity) - 0.05; }).map(([, i]) => m.scenes[i - n]); };
+export const neverShown = m => { const n = (m?.pictures || []).length, on = new Set((m?.shown || []).map(x => x[1])); return on.size ? (m?.scenes || []).filter((_, i) => !on.has(n + i)) : []; };
 /* A shot that runs past SHOT_MOST all the same is cut in two on the caption nearest its middle: a photograph to a nearer
    part of itself, a drawing to itself with another photograph behind it (`from`: when it began to be drawn). Pure. */
 export function cutIn(cuts, tl, list = []) {

@@ -4042,6 +4042,11 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    more"; whether it brings answers is for the Sunday review.
 210. **A picture read against the sentence over it, again** (26 December). "Until he slept", said the voice, over a baby wide awake; the
    reports had both. What a photograph shows wins over what a report says of it.
+211. **A number over the wrong words** (26 December). In Ladakh's Reel "63 brought out" had its word a second after "2 dead", too soon for a
+   cut of its own; "2 dead" was set to stay until its sentence was over; and the 63 was then shown when a place was free, two sentences
+   on, as the voice said that three had died in Gurez. `shotPlan` lets the next drawing of the same sentence take over from one that
+   stays, and never brings a drawing on once its sentence is over. `--review` says in red of one that is out of place (`outOfPlace`) or
+   that never came on (`neverShown`). Of 60 Reels looked at, this one alone had it.
 
 
 ## What still grows
