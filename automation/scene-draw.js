@@ -122,15 +122,23 @@
     },
     /* What it opens, who was there: { title: 'An OBC certificate opens', items: [{ icon: 'graduation-cap', label: 'College places' }, …] } */
     list(g, w, h, s, t, kit) {
-      const n = s.items.length, step = Math.min(230, (h * 0.86) / n), top = (h - step * n) / 2;
+      const n = s.items.length, step = Math.min(230, (h * 0.86) / n), top = (h - step * n) / 2, on = i => beat(s, i, 0.2 + i * 0.6);
+      /* The line being said is the one that stands out, the others a step back; and a second after the last of them they all stand
+         out again, to be read together. Four lines of the same weight, and the eye did not know where the voice was (2026-12-26). */
+      const together = clamp((t - on(n - 1) - 1) / 0.35), lit = i => Math.max(together, 1 - clamp((t - (i < n - 1 ? on(i + 1) : Infinity)) / 0.25));
       s.items.forEach((it, i) => {
-        const k = pop((t - beat(s, i, 0.2 + i * 0.6)) / 0.35), y = top + step * i; if (k <= 0) return;
-        g.globalAlpha = clamp(k); const dx = (1 - clamp(k)) * 60;
+        const k = pop((t - on(i)) / 0.35), y = top + step * i; if (k <= 0) return;
+        const dx = (1 - clamp(k)) * 60, up = lit(i), seen = clamp(k);
+        g.globalAlpha = seen;
         // White, and lifted, on a drawn Reel's cream: the cards' edges were lost in it.
-        g.save(); if (kit.plate) { g.shadowColor = 'rgba(22,19,15,0.2)'; g.shadowBlur = 26; g.shadowOffsetY = 8; } g.fillStyle = kit.plate ? '#FFFFFF' : '#F4F1EA'; g.beginPath(); g.roundRect(70 + dx, y + 14, w - 140, step - 28, 18); g.fill(); g.restore();
-        g.fillStyle = RUST; g.beginPath(); g.roundRect(70 + dx, y + 14, 14, step - 28, 7); g.fill();
-        if (it.icon) icon(g, kit.icons?.[it.icon], 120 + dx, y + step / 2 - 48, 96, RUST, 1.8);
-        text(g, it.label, (it.icon ? 256 : 120) + dx, y + step / 2 + 20, { size: 58, weight: 800, most: w - 380 }); g.globalAlpha = 1;
+        g.save(); if (kit.plate) { g.shadowColor = `rgba(22,19,15,${0.08 + 0.14 * up})`; g.shadowBlur = 26; g.shadowOffsetY = 8; } g.fillStyle = kit.plate ? '#FFFFFF' : '#F4F1EA'; g.beginPath(); g.roundRect(70 + dx, y + 14, w - 140, step - 28, 18); g.fill(); g.restore();
+        g.fillStyle = RUST; g.globalAlpha = seen * (0.45 + 0.55 * up); g.beginPath(); g.roundRect(70 + dx, y + 14, 14 + 8 * up, step - 28, 7); g.fill();
+        g.globalAlpha = seen * (0.5 + 0.5 * up);
+        // Things to do one after another are numbered: { steps: true }.
+        if (s.steps) { g.fillStyle = RUST; g.beginPath(); g.arc(168 + dx, y + step / 2, Math.min(48, step * 0.3), 0, 7); g.fill(); text(g, String(i + 1), 168 + dx, y + step / 2 + 20, { size: 56, weight: 800, align: 'center', colour: '#FFFFFF' }); }
+        else if (it.icon) icon(g, kit.icons?.[it.icon], 120 + dx, y + step / 2 - 48, 96, RUST, 1.8);
+        const x = s.steps ? 246 : it.icon ? 256 : 120;
+        text(g, it.label, x + dx, y + step / 2 + 20, { size: 58, weight: 800, most: w - 124 - x }); g.globalAlpha = 1;
       });
     },
     /* Where: { map: 'india', marks: [{ id: 'mp', label: 'Settled here' }, …], journey: true } */

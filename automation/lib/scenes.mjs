@@ -63,6 +63,7 @@ export function whyNotScenes(scenes, story, { maps = null, icons = null } = {}) 
       const sum = (s.parts || []).reduce((a, p) => a + (p.n || 0), 0);
       if (!(s.parts?.length >= 1 && s.parts.length <= 4) || !(sum >= 2) || (s.total && s.total < sum) || (s.total || sum) > 500) why.push(`${at}: one to four parts, no more than their total, 500 people at most`);
     }
+    if (s.steps && s.kind !== 'list') why.push(`${at}: steps are numbered in a list`);
     if (s.kind === 'list' && !(s.items?.length >= 2 && s.items.length <= 4 && s.items.every(x => x.label))) why.push(`${at}: two to four things`);
     for (const x of s.items || []) if (x.icon && icons && !icons[x.icon]) why.push(`${at}: there is no icon “${x.icon}”`);
     if (s.icon && icons && !icons[s.icon]) why.push(`${at}: there is no icon “${s.icon}”`);

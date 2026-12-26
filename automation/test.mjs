@@ -3,7 +3,7 @@
  *   node automation/test.mjs
  */
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -10807,7 +10807,7 @@ ok('and the word above the headline follows the desk',
       const at = busy => new Function('document', code + ';return subjectAt({ width: 960, height: 640 })')({ createElement: () => ({ getContext: () => ({ drawImage() {}, getImageData: (x0, y0, w, h) => {
         const data = new Uint8ClampedArray(w * h * 4); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = busy(x / w) ? ((x + y) % 2 ? 230 : 20) : 90; data.set([v, v, v, 255], (y * w + x) * 4); } return { data }; } }) }) });
       const clock = at(x => x < 0.35), crowd = at(() => true);
-      return clock > 0.1 && clock < 0.25 && crowd === null && at(() => false) === null && /whole\(img, i\) \? null : heldAt\(img\)/.test(src); })());
+      return clock > 0.1 && clock < 0.25 && crowd === null && at(() => false) === null && /whole\(img, i\) \? null : \(S\.faces \|\| \[\]\)\[i\]\?\.at \?\? heldAt\(img\)/.test(src); })());
     ok('ground the colour of skin, beside a batsman, is not taken for the person; a face is', (() => {
       const src = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), code = src.slice(src.indexOf('const PERSON_LEAST'), src.indexOf('const KIT = {}'));
       // A blue batsman, all folds and edges, at the left; and to the right skin's own colour, wide and plain, or close and full of detail.
@@ -10817,9 +10817,9 @@ ok('and the word above the headline follows the desk',
       return ground > 0.2 && ground < 0.45 && face > 0.65 && face < 0.8; })());
     ok('where a picture\'s subject stands can be said by hand, comes before the page\'s own guess, and has the Reel made again', (() => {
       const src = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), h = { pictureHold: [{ match: 'abcdef', at: 0.25 }] };
-      return /\? null : \(S\.holds \|\| \[\]\)\[i\] \?\? \(whole\(img, i\) \? null : heldAt\(img\)/.test(src) && !/files \|\| \[\]\)\[i\] \|\| CLIPS/.test(src) && MO.askedOf(h) !== MO.askedOf({}) && MO.askedOf({}) === '[null,null,null]'
+      return /\? null : \(S\.holds \|\| \[\]\)\[i\] \?\? \(whole\(img, i\) \? null : \(S\.faces/.test(src) && !/files \|\| \[\]\)\[i\] \|\| CLIPS/.test(src) && MO.askedOf(h) !== MO.askedOf({}) && MO.askedOf({}) === '[null,null,null]'
         && MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', holds: [0.25], tops: [0] }).holds[0] === 0.25 && MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', tops: [0] }).tops[0] === 0
-        && /const topOf = pic => \(S\.tops \|\| \[\]\)\[pic\] \?\? S\.focusY/.test(src) && /fy = \(S\.tops \|\| \[\]\)\[OPEN\] \?\?/.test(src); })());
+        && /const topOf = pic => \(S\.tops \|\| \[\]\)\[pic\] \?\? \(S\.faces \|\| \[\]\)\[pic\]\?\.top \?\? S\.focusY/.test(src) && /fy = \(S\.tops \|\| \[\]\)\[OPEN\] \?\?/.test(src); })());
     ok('a story written by hand whose first line says the headline again keeps its other lines on the cards', await (async () => {
       const CM = await import('./lib/compose.mjs'), HM = await import('./lib/handmade.mjs');
       const st = { headline: 'Bank of India stops online transfers after a suspected cyberattack', summary: 'Bank of India on Thursday stopped online transfers after it found a suspected cyberattack.', source: 'The Hindu', sourceNames: ['The Hindu'],
@@ -10840,9 +10840,30 @@ ok('and the word above the headline follows the desk',
       const src = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), made = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8');
       const S = {}, PERSON = [null, 0.3], still = new Function('S', 'PERSON', 'W', 'PHOTO_H', 'clamp', `${src.slice(src.indexOf('function still('), src.indexOf('function shots(t)'))}; return still;`)(S, PERSON, 1080, 890, x => Math.max(0, Math.min(1, x)));
       const img = { width: 1200, height: 630 }, named = still({ move: 'named' }, img, 1, 0, 0.42), set = still({ move: 'set' }, img, 1, 1, 0.1), seen = 1080 / (1200 * (890 / 630) * named.zoom), left = named.fx * (1 - seen);
-      return cuts([{ open: true }, { cue: { say: 1, word: 'boxer' }, once: true, set: true }]).every(c => c.move === 'set') && cuts([{ open: true }, { cue: { say: 1, word: 'boxer' }, once: true }]).every(c => c.move === 'named')
+      return cuts([{ open: true }, { cue: { say: 1, word: 'boxer' }, once: true, set: true }]).every((c, i) => c.move === (i ? 'nearL' : 'set')) && cuts([{ open: true }, { cue: { say: 1, word: 'boxer' }, once: true }]).every(c => c.move === 'named')
         && cuts([{ open: true }, { cue: { say: 1, word: 'boxer' }, once: true, set: true, whole: true }]).every(c => c.move === 'named') && Math.abs(left + seen / 2 - 0.3) < 0.02 && named.still && set.zoom <= 1.1 && !set.still && set.fy === 0.1
         && /p\.who \|\| p\.own \|\| p\.person \|\| face \? \{\} : \{ set: true \}/.test(made); })());
+    ok('a shot is held on the faces found in its picture: one, or two together; none of a crowd, of a row of people or of one too small', (() => {
+      const f = (x, y, h = 0.2, w = 0.12) => ({ x, y, w, h, score: 0.8 }), one = MO.heldOnFaces([f(0.58, 0.28, 0.17, 0.08)]), two = MO.heldOnFaces([f(0.4, 0.3), f(0.6, 0.35)]), low = MO.heldOnFaces([f(0.5, 0.75)]);
+      const src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'), py = readFileSync(join(TEST_ROOT, 'automation/lib/faces.py'), 'utf8'), yml = readFileSync(join(TEST_ROOT, '.github/workflows/motion.yml'), 'utf8');
+      return one.at === 0.58 && one.top < 0.3 && Math.abs(two.at - 0.5) < 0.01 && low.top > 0.42 && MO.heldOnFaces([]) === null && MO.heldOnFaces(null) === null
+        && MO.heldOnFaces([f(0.5, 0.2, 0.08)]) === null && MO.heldOnFaces([f(0.1, 0.3), f(0.9, 0.3)]) === null && MO.heldOnFaces([0.2, 0.35, 0.5, 0.65].map(x => f(x, 0.3))) === null
+        && MO.heldOnFaces([f(0.3, 0.3, 0.3), f(0.9, 0.2, 0.1)]).at === 0.3 && MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', faces: [one] }).faces[0] === one
+        && /faces: facesIn\(r\.pics\.map\(p => \(p\.plate \|\| p\.clip \? null : p\.path\)\)\)/.test(src) && /catch \{ say\('  faces: the finder is not here/.test(src) && /face_detection_full_range\.tflite/.test(py) && existsSync(join(TEST_ROOT, 'automation/models/face_detection_full_range.tflite'))
+        && /DV_FACES=\$HOME\/faces\/bin\/python/.test(yml) && /name: The face finder\n[^\n]*\n\s+continue-on-error: true/.test(yml); })());
+    ok('who is brought in on their own words stays, in a nearer shot, while they are spoken of; and goes with the sentence', (() => {
+      const st = { headline: 'x', ours: 'x', hook: 'On Christmas Day, the King talked about machines.', told: ['He is 78, and on Friday his yearly message came from his own house in the country.', 'His mother, Queen Elizabeth, took these talks to television in 1957, and the whole country watched her read them out.', 'Now he is asking for care with the next wonder, and nobody knows yet what that one will bring.'] };
+      const tl = MO.voicedTimeline(st, { parts: MO.narrationOf(st).map(text => ({ text, seconds: text.split(' ').length / 2.7 })), close: 1.5, pictures: [{ open: true }, {}, {}, {}, { cue: { say: 2, word: 'mother' }, once: true, set: true }] });
+      const hers = tl.cuts.filter(c => c.pic === 4), k = tl.cuts.indexOf(hers[0]), over = tl.voice.partsAt[3];
+      return hers.length === 2 && tl.cuts[k + 1] === hers[1] && hers[0].move === 'set' && hers[1].move === 'nearL' && hers.every(c => c.at < over); })());
+    ok('a drawing stands on the photograph just seen, and cut on itself on the one to come', (() => {
+      const src = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), code = src.slice(src.indexOf('function groundFor(cut)'), src.indexOf('// Each cut lands a little close'));
+      const TL = { cuts: [{ at: 0, pic: 0 }, { at: 3, pic: 1 }, { at: 6, pic: 4 }, { at: 8, pic: 4, from: 6, ground: 1 }, { at: 10, pic: 2 }] }, GROUNDS = ['king', 'george', 'queen', 'door', null], of = new Function('TL', 'GROUNDS', 'KIT', `${code}; return groundFor;`)(TL, GROUNDS, { photo: 'king' });
+      return of(TL.cuts[2]) === 'george' && of(TL.cuts[3]) === 'queen' && new Function('TL', 'GROUNDS', 'KIT', `${code}; return groundFor;`)({ cuts: [{ at: 0, pic: 0 }] }, [null], { photo: 'first' })({ at: 0, pic: 0 }) === 'first'; })());
+    ok('things to do one after another are numbered in a list, and in no other drawing', await (async () => {
+      const { whyNotScenes } = await import('./lib/scenes.mjs'), st = { headline: 'x', hook: 'h', told: ['Open the app and type your address in.', 'y'] }, src = readFileSync(join(TEST_ROOT, 'automation/scene-draw.js'), 'utf8');
+      return !whyNotScenes([{ say: 1, kind: 'list', steps: true, items: [{ label: 'Open the app' }, { label: 'Type your address' }] }], st).length && /numbered in a list/.test(whyNotScenes([{ say: 1, kind: 'number', steps: true, big: 'One', small: 'thing' }], st).join(' '))
+        && /if \(s\.steps\)/.test(src) && /const together = /.test(src); })());
     ok('a photograph set on words of the story is shown as they are said and not again; the one it opens on need not be the first, and the first is still seen', (() => {
       const st = { headline: 'x', ours: 'x', hook: 'One protest over wages, and 11 cases against one activist.', told: ['Thousands of workers came out in April to ask for better pay, and some of it turned violent.', 'The police said an activist, Akriti Chaudhary, and a journalist, Satyam Verma, had stirred it up.', 'But this month the High Court threw out the order and told the state to pay him Rs 10 lakh.'] };
       const pics = [{ name: 'Akriti Chaudhary and Satyam Verma', whole: true, once: false, cue: { say: 2, word: 'Akriti' } }, { open: true }, { cue: { say: 1, word: 'Thousands' }, once: true }, { cue: { say: 1, word: 'violent' }, once: true }];

@@ -120,7 +120,7 @@ sentence that begins with a word the last one ended on.
   it is about: `--set '[{"say":2,"word":"prison","kind":"number","big":"6 years",
   "small":"in prison","icon":"landmark"}]'`. Kinds: `years` (a life in dates),
   `number`, `people` (325 people as 325 figures), `bars` (a record beside the
-  old one), `list` (what a paper opens, each with its icon), `map` (a state or a country; a town in one with its
+  old one), `list` (what a paper opens, each with its icon; things to do in turn are numbered with `"steps": true`), `map` (a state or a country; a town in one with its
   `ll: [latitude, longitude]`; never a disputed border, and no view
   with Jammu and Kashmir in it). `--look work/scene` draws them first: look.
 - **Someone being tested, treated or searched is never on screen as the voice says who was ill or guilty**

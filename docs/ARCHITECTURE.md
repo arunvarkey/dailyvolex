@@ -3902,6 +3902,16 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      site's grey crown, `Default-icon.png`, was shown six times in King Charles's Reel, marked FILE. `FURNITURE` (articleimage.mjs) knew
      *default-image* and *default-thumb*; it knows an icon, a photo and a featured one now. Of all pictures met so far it takes that one.
 
+191. **The camera finds the face** (form 19, 2026-12-26; `lib/faces.py`, `heldOnFaces`, `automation/models/`). A shot was held on what is
+     the colour of skin, and an old wooden spear is: Shah Rukh Khan's Reel opened on the spear, with him off the edge. A small free
+     model (MediaPipe's, Apache 2.0, 1 MB, in the repository) now says where in each photograph a face is, never whose; tried first on the
+     thirty-five picture sheets of three days, it found faces turned aside (the teacher at her wheel, George the Fifth), and nothing in
+     trains, birds or galaxies, where OpenCV's old one found a face in snow. It runs in a place of its own on the film job (`DV_FACES`),
+     and where it is not to be had the film is framed as before. What is said by hand (`--hold`) still comes first. With it, the same day:
+     who is brought in on their own words stays, in a nearer shot, until the sentence is over (`shotPlan`); a drawing stands on the
+     photograph just seen (`groundFor`: "1932" was printed over Charles as the voice told of his great-grandfather); the line of a
+     list that is being said stands out; and things to do in turn are numbered (`"steps": true` in a list).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

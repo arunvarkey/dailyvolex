@@ -316,7 +316,7 @@ export function openingOf(pics, asked = null, who = null) {
   const ok = light.findIndex(x => x >= LIGHT_ENOUGH);
   return ok >= 0 ? ok : Math.max(0, light.indexOf(Math.max(...light, -1)));
 }
-export const FORM = 18;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. 14: figures true from the first, drawings on the words, the line that fills, a last page that says what happened; 15: no picture again before all are seen, an opening that comes closer with each word, drawings on the story's photograph, the words to come lighter, times said; 17: an opening that lands, a second shot inside its line, words that land, the end running into the beginning, sending it on asked for; 18: a taller picture and bigger words, the word that matters jumping as it is said, who to send it to, the opening held on the person, names said by their letters. Another form is made again
+export const FORM = 19;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. 14: figures true from the first, drawings on the words, the line that fills, a last page that says what happened; 15: no picture again before all are seen, an opening that comes closer with each word, drawings on the story's photograph, the words to come lighter, times said; 17: an opening that lands, a second shot inside its line, words that land, the end running into the beginning, sending it on asked for; 18: a taller picture and bigger words, the word that matters jumping as it is said, who to send it to, the opening held on the person, names said by their letters; 19: faces found, turned aside or not (lib/faces.py), who is spoken of kept on, drawings on the picture just seen, the line of a list being said lit, steps numbered. Another form is made again
 /* No line in a rush: a voice left to itself said one line of a Reel at 150 words a minute and the next at 210, and
    the last, where the story lands, at 200. How much a line is slowed, 1 for as it is. Counted as it is said:
    "1963" is two words. Pure. */
@@ -495,6 +495,10 @@ export function shotPlan(tl, pictures = 1) {
     const drawn = due.find(i => list[i]?.scene && said[i] >= at - 0.3);
     if (drawn != null) return drawn;
     if (due.length) return due.sort((x, y) => said[x] - said[y])[0];
+    /* Who was brought in on their own words is still on while they are spoken of, in a nearer shot: the Queen came in as she was
+       named, and her son stood there as the voice said that she took it to television (2026-12-25). Once more, not for ever. */
+    const on = list[now], over = on?.cue && on.set && !on.whole ? tl.voice?.partsAt?.[on.cue.say + 1] ?? tl.endAt : null;
+    if (over != null && at < over - 0.05 && cuts.filter(c => c.pic === now).length < 2) return now;
     if (waiting.length) return waiting.shift();
     // Everything due has been seen: back to one already shown, not the one on screen.
     const seen = [...shown].filter(i => !list[i]?.scene && !list[i]?.once).sort((x, y) => x - y), k = seen.indexOf(now);
@@ -509,7 +513,7 @@ export function shotPlan(tl, pictures = 1) {
     shown.add(pic);
     // One that comes back comes back nearer, on one side and then the other (motion-frame.html, still).
     const moves = n > 1 ? MOVES : ONE_MOVES;
-    cuts.push({ at: r3(at), pic, move: list[pic]?.set && !list[pic]?.whole ? 'set' : list[pic]?.once || list[pic]?.whole ? 'named' : n > 1 && before ? AGAIN[(before - 1) % AGAIN.length] : moves[cuts.length % moves.length] });
+    cuts.push({ at: r3(at), pic, move: list[pic]?.set && !list[pic]?.whole ? (before ? AGAIN[(before - 1) % AGAIN.length] : 'set') : list[pic]?.once || list[pic]?.whole ? 'named' : n > 1 && before ? AGAIN[(before - 1) % AGAIN.length] : moves[cuts.length % moves.length] });
   };
   // The cuts on a name are kept first; an ordinary cut gives way to one that is near.
   const fixed = [...new Set(said.filter(at => at != null && at >= tl.hookEnd + SHOT_LEAST && tl.endAt - at >= SHOT_LEAST))].sort((x, y) => x - y);
@@ -1145,7 +1149,22 @@ export function nextLook(last) {
 }
 
 /* What the page is told to draw. */
-export function spec(story, { scenes = null, desk, photo, photos = null, files = null, straps = null, holds = null, tops = null, timeline: tl = null, look = 'paper', clips = null, where = null, ask = null, open = null, marks = null, checked = 0, calm = false }) {
+/* Where a picture's shots are held, from the faces in it (lib/faces.py): { at, top }, across it and down it, 0 to 1. The colour of skin
+   was all there was to go by, and an old spear is of that colour: Shah Rukh Khan's Reel opened on the spear, and he was off
+   the edge of it (2026-12-25). One face, or two or three close together. null for a crowd, a row of people the width of the picture,
+   and faces too small to be what it is of: the shot is then held as it was before, or free to travel. `top` keeps the hair on
+   the head and the chin in the picture. Pure. */
+export const FACE_LEAST = 0.12, FACE_LIKE = 0.55, FACE_SPAN = 0.5;
+export function heldOnFaces(faces) {
+  const most = Math.max(0, ...(faces || []).map(f => f.h)), near = (faces || []).filter(f => f.h >= FACE_LIKE * most);
+  if (most < FACE_LEAST || near.length > 3) return null;
+  const from = Math.min(...near.map(f => f.x - f.w / 2)), to = Math.max(...near.map(f => f.x + f.w / 2));
+  if (near.length > 1 && to - from > FACE_SPAN) return null;
+  const hair = Math.min(...near.map(f => f.y - f.h * 0.9)), chin = Math.max(...near.map(f => f.y + f.h * 0.6)), in01 = x => Math.max(0, Math.min(1, x));
+  return { at: r3(in01((from + to) / 2)), top: r3(in01(Math.max(Math.min(0.42, (hair - 0.02) / 0.4), (chin + 0.05 - 0.6) / 0.4))) };
+}
+
+export function spec(story, { scenes = null, desk, photo, photos = null, files = null, straps = null, holds = null, tops = null, faces = null, timeline: tl = null, look = 'paper', clips = null, where = null, ask = null, open = null, marks = null, checked = 0, calm = false }) {
   const nums = hookOf(story);
   return {
     // Where it happened, as television puts it on the first shot (motion-frame.html, drawWhere).
@@ -1155,7 +1174,7 @@ export function spec(story, { scenes = null, desk, photo, photos = null, files =
     clips: clips || [], scenes: scenes || [],
     desk: String(desk || '').toUpperCase(),
     headline: story.display || story.headline,
-    numbers: nums, stack: stacked(nums), photo, photos: photos || [photo], files: files || [], straps: straps || [], holds: holds || [], tops: tops || [], focusY: 0.42,
+    numbers: nums, stack: stacked(nums), photo, photos: photos || [photo], files: files || [], straps: straps || [], holds: holds || [], tops: tops || [], faces: faces || [], focusY: 0.42,
     timeline: tl || timeline(story),
   };
 }

@@ -63,6 +63,13 @@ export const BETTER = {
       'The opening stays on the person, not on the ground beside them',
       'A bank or a board known by its letters is said letter by letter',
     ] },
+    19: { on: '2026-12-26', what: [
+      'The camera finds the face, turned aside or not, and never cuts it off',
+      'Who is spoken of stays on the screen while they are spoken of',
+      'A drawing stands on the picture just seen, not always on the first one',
+      'In a list, the line being said is the one that stands out',
+      'Things to do one after another are numbered: one, two, three',
+    ] },
   },
   five: {
     4: { on: '2026-12-22', what: [

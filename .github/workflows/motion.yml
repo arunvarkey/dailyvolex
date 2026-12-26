@@ -139,6 +139,16 @@ jobs:
         if: needs.plan.outputs.make == 'yes'
         with:
           python-version: '3.11'
+      # Where the faces in the photographs are (automation/lib/faces.py), in a place of its own, so that nothing the voice needs is
+      # changed by it. Without it the films are framed as they were.
+      - name: The face finder
+        if: needs.plan.outputs.make == 'yes'
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          python3 -m venv "$HOME/faces"
+          "$HOME/faces/bin/pip" install --quiet ai-edge-litert==2.5.0 numpy pillow
+          echo "DV_FACES=$HOME/faces/bin/python" >> "$GITHUB_ENV"
       - name: Make them in the ElevenLabs voice
         id: eleven
         if: needs.plan.outputs.make == 'yes' && env.DV_VOICE != 'presenter-whole-feel'

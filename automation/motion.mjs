@@ -49,7 +49,7 @@ import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
 import { expired } from './lib/board.mjs';
 import { candidates, stale, bareOf, openingOf, namesThem, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  notFound, isPicture, distinctPictures, samePhoto, passedOver, hadPictures, underTheBlamed, numbersOn, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, ruledOf, isRuled, RULED, RULED_H, borderOf, BORDER_W, BORDER_H, splitOf, isSplit } from './lib/motion.mjs';
+  notFound, isPicture, distinctPictures, samePhoto, passedOver, hadPictures, underTheBlamed, numbersOn, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, ruledOf, isRuled, RULED, RULED_H, borderOf, BORDER_W, BORDER_H, splitOf, isSplit, heldOnFaces } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { whoLeads } from './lib/tags.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
@@ -322,6 +322,19 @@ function lightOf(file, part = null) {
   const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', 'scale=32:20,format=gray', '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 20 });
   if (r.status !== 0 || !r.stdout.length) return 0;
   return part == null ? r.stdout.reduce((a, b) => a + b, 0) / r.stdout.length : [...r.stdout].sort((a, b) => a - b)[Math.min(r.stdout.length - 1, Math.floor(r.stdout.length * part))];
+}
+/* Where each picture's shots are held, from the faces in it (lib/faces.py; lib/motion.mjs, heldOnFaces): one for each, null where
+   there is none to hold, or the finder is not to be had — the film is then framed by the colour of skin, as it was. It says where
+   a face is, and is never asked whose. */
+export function facesIn(paths, python = process.env.DV_FACES || 'python3') {
+  const none = paths.map(() => null), asked = paths.filter(Boolean); if (!asked.length) return none;
+  const r = spawnSync(python, [join(ROOT, 'automation/lib/faces.py'), ...asked], { encoding: 'utf8', timeout: 90000, maxBuffer: 1 << 22 });
+  try {
+    const found = JSON.parse(String(r.stdout || '').trim().split('\n').pop()); let k = 0;
+    const out = paths.map(p => (p ? heldOnFaces(found[k++]) : null));
+    say(`  faces: held on in ${out.filter(Boolean).length} of ${asked.length} pictures`);
+    return out;
+  } catch { say('  faces: the finder is not here; framed by the colour of skin'); return none; }
 }
 /* A dark picture is lifted, so that it can be seen on a phone in daylight (form 16): the bus on Singapore's expressway at
    night, rescuers at a mine's mouth. Only its light, by no more than half a stop or so, and nothing in it is changed. Not one
@@ -992,6 +1005,7 @@ async function makeAll(jobs, outDir) {
         const ours = r.story.scenes || [], where = r.story.where || r.pics.where || null, checked = newsroomsOf(r.story);
         const s = specOf(r.view, { desk, open: opening, photo: web[0], photos: [...web, ...ours.map(() => null)], scenes: [...web.map(() => null), ...ours.map((sc, i) => beating(tl, sc, r.pics.length + i))], files: r.pics.map(p => !!p.file || oldPicture(r.story, p.url)),
           straps: r.pics.map(p => p.who || (p.file && (p.role || p.person) ? { name: p.name, role: p.role || '' } : null)), timeline: tl, look: r.story.plate ? 'frame' : look,
+          faces: facesIn(r.pics.map(p => (p.plate || p.clip ? null : p.path))),
           holds: r.pics.map(p => (r.story.pictureHold || []).find(x => String(p.url || '').includes(x.match))?.at ?? null), tops: r.pics.map(p => (r.story.pictureHold || []).find(x => String(p.url || '').includes(x.match))?.top ?? null),
           clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by, fps: p.fps || 30, own: !!p.own } : null)),
           where, ask: endingOf(r.story), checked, calm: variant === 'sombre', marks: markedAt(wholeOf(r.story), r.told, tl.voice.partsAt) });
