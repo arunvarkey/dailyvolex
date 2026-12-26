@@ -6606,7 +6606,7 @@
             "viewfromthewing.com/wp-content"
           ],
           "moving": {
-            "at": "2026-12-26T16:52:54.278Z",
+            "at": "2026-12-26T17:18:11.783Z",
             "made": "world-11-moving"
           },
           "hadPictures": [
@@ -9115,44 +9115,45 @@
           "caption": "data/editions/2026-12-26-evening/caption-world-11-moving.txt",
           "alts": "",
           "coverKey": "1|The best seat on the plane",
-          "drawn": "2026-12-26T16:52:54.278Z",
+          "drawn": "2026-12-26T17:18:11.783Z",
           "seconds": 41,
           "checked": null,
           "motion": {
-            "made": "2026-12-26T16:52:54.278Z",
+            "made": "2026-12-26T17:18:11.783Z",
             "script": "Jim Schneider was a passenger that night, and took turns with her holding the baby.",
             "headline": "An off duty pilot helps a tired mother and her baby through a late flight",
             "figures": [],
             "voice": "presenter-whole-feel",
             "pace": 1,
             "cut": 3,
-            "form": 19,
-            "asked": "[null,null,null,{\"where\":\"Dallas · December 18\"},{\"only\":[\"viewfromthewing.com/wp-content\"]}]",
+            "form": 20,
+            "signOff": "When did a stranger help you?",
+            "asked": "[null,null,null,[{\"match\":\"American-Airlines-Pilot\",\"at\":0.6,\"top\":0.05}],{\"where\":\"Dallas · December 18\"},{\"only\":[\"viewfromthewing.com/wp-content\"]}]",
             "send": "someone who travels with children",
             "better": [
-              "The camera finds the face, turned aside or not, and never cuts it off",
-              "Who is spoken of stays on the screen while they are spoken of",
-              "A drawing stands on the picture just seen, not always on the first one",
-              "In a list, the line being said is the one that stands out",
-              "Things to do one after another are numbered: one, two, three"
+              "A map fills the screen with the country, then comes in to the place, its name beside it",
+              "The title over a list is large enough to read",
+              "An animal or a thing stays in the shot, as a person does",
+              "A picture with blurred sides is cut to the picture itself",
+              "The voice asks the last question aloud, so that people answer it"
             ],
             "measured": {
-              "shot": 3.6,
+              "shot": 3.52,
               "wpm": 192,
               "sharp": 1232,
               "asks": 2,
-              "mine": 0.43,
+              "mine": 0.42,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
-              "again": 2,
+              "again": 3,
               "blank": 0,
-              "stir": 8.4,
+              "stir": 7.86,
               "quiet": false
             },
             "hook": "He was offered an empty row, and he said no.",
-            "heard": 0.9774603174603174,
-            "look": "frame",
+            "heard": 0.9841269841269842,
+            "look": "paper",
             "mood": "serious",
             "music": "news bed, standard",
             "shown": [
@@ -9169,7 +9170,7 @@
                 0
               ],
               [
-                9.6,
+                9.1,
                 0
               ],
               [
@@ -9201,11 +9202,11 @@
                 0
               ],
               [
-                29.5,
+                30.2,
                 0
               ],
               [
-                31.9,
+                32,
                 4
               ],
               [
@@ -9274,10 +9275,12 @@
               }
             ],
             "ear": {
-              "heard": 1,
-              "bad": []
+              "heard": 0.967,
+              "bad": [
+                "the ending is not clear: “Follow us for more.”"
+              ]
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -11782,6 +11785,6 @@
     "1 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T15:51:04.804Z",
-  "revisedAt": "2026-12-26T16:52:54.278Z",
+  "revisedAt": "2026-12-26T17:18:11.783Z",
   "checkedAt": "2026-12-26T15:51:04.804Z"
 }
