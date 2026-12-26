@@ -5705,7 +5705,7 @@
           ],
           "more": [
             [
-              "He planted only about 80 trees himself."
+              "He weaves the weeds he pulls out into giant nests, and there are more than 200 of them."
             ]
           ],
           "sources": [
@@ -5743,16 +5743,16 @@
           "hook": "This forest is here because one man hated weeds.",
           "told": [
             "His name is Kieran Tapsell, a retired lawyer in Stanwell Park, on the coast of Australia, and they were all around his house.",
-            "So he pulled them out, year after year, and put a tree in some of the gaps, about 80 in all.",
-            "But the rest came by itself, because once the weeds were gone, 53 kinds of native plants grew back.",
+            "So he pulled them out, year after year, and wove them into giant nests, more than 200 of them by now.",
+            "And where the weeds had been, 53 kinds of native plants grew back by themselves.",
             "What stands there now is 4.5 hectares of a rainforest so rare that it is critically endangered.",
             "It took him more than 50 years, and now his neighbours help."
           ],
           "whole": {
-            "news": "But the rest came by itself, because once the weeds were gone, 53 kinds of native plants grew back.",
+            "news": "And where the weeds had been, 53 kinds of native plants grew back by themselves.",
             "matters": "What stands there now is 4.5 hectares of a rainforest so rare that it is critically endangered."
           },
-          "toldAt": "2026-12-26T09:01:28.396Z",
+          "toldAt": "2026-12-26T09:25:21.350Z",
           "looked": [
             {
               "say": "Kieran Tapsell, a retired lawyer in Stanwell Park, on the coast of Australia, has pulled up weeds on a headland there for more than 50 years, 54 by one count; he could not stand the weeds around his house.",
@@ -5762,7 +5762,7 @@
               ]
             },
             {
-              "say": "Once the weeds were gone, 53 kinds of native plants came back by themselves; he planted only about 80 trees.",
+              "say": "Once the weeds were gone, 53 kinds of native plants came back by themselves.",
               "from": [
                 "https://timesofindia.indiatimes.com/world/australia/a-retired-lawyer-began-pulling-weeds-on-a-cleared-headland-near-his-australian-home-over-50-years-ago-and-today-the-4-5-hectare-patch-is-rare-littoral-rainforest-again-with-53-native-species-back-on-their-own/articleshow/137055049.cms",
                 "https://newsdive.net/2026/12/26/half-a-century-of-weeding-helps-bring-a-rare-rainforest-back-to-life/"
@@ -5781,35 +5781,34 @@
                 "https://www.theillawarraflame.com.au/stanwell-parks-banksia-bushcare-wins-award-for-fostering-community-spirit/",
                 "https://ozarab.media/volunteers-restore-stanwell-parks-rare-coastal-rainforest/"
               ]
+            },
+            {
+              "say": "He weaves the weeds he pulls out into giant nests, and more than 200 of them stand among the trees.",
+              "from": [
+                "https://regionillawarra.com.au/from-weeds-to-works-of-art-beauty-conservation-and-community-meet-in-this-stanwell-park-open-air-gallery/6208/",
+                "https://www.abc.net.au/gardening/how-to/art-park/101643728"
+              ]
             }
           ],
           "ask": "What would you grow back where you live?",
           "send": "someone who loves their garden",
           "picturePages": [
-            "now:https://timesofindia.indiatimes.com/world/australia/a-retired-lawyer-began-pulling-weeds-on-a-cleared-headland-near-his-australian-home-over-50-years-ago-and-today-the-4-5-hectare-patch-is-rare-littoral-rainforest-again-with-53-native-species-back-on-their-own/articleshow/137055049.cms",
+            "now:https://www.abc.net.au/news/2026-12-26/rare-littoral-rainforest-restored-at-stanwell-park/106812742",
             "https://www.theillawarraflame.com.au/bush-care-legend-of-stanwell-park-awarded-oam/",
             "https://www.theillawarraflame.com.au/stanwell-parks-banksia-bushcare-wins-award-for-fostering-community-spirit/",
-            "now:https://newsdive.net/2026/12/26/half-a-century-of-weeding-helps-bring-a-rare-rainforest-back-to-life/",
-            "now:https://ozarab.media/volunteers-restore-stanwell-parks-rare-coastal-rainforest/",
-            "now:https://www.airnews.in/articles/038a041f6c-kieran-tapsell-restores-53-native-species-to-stanwell-park-headland-after-five-decades?feed=international"
+            "https://regionillawarra.com.au/from-weeds-to-works-of-art-beauty-conservation-and-community-meet-in-this-stanwell-park-open-air-gallery/6208/",
+            "https://www.theillawarraflame.com.au/news/discover-a-bush-art-gallery",
+            "https://www.theillawarraflame.com.au/artists-of-the-illawarra-kieran-tapsell/",
+            "https://www.abc.net.au/gardening/how-to/art-park/101643728"
           ],
           "scenes": [
-            {
-              "say": 2,
-              "word": "80",
-              "kind": "number",
-              "big": "80 trees",
-              "small": "planted by hand",
-              "icon": "tree-pine"
-            },
             {
               "say": 3,
               "word": "53",
               "kind": "number",
               "big": "53 kinds",
               "small": "of plants came back by themselves",
-              "icon": "sun",
-              "stay": true
+              "icon": "tree-pine"
             },
             {
               "say": 4,
@@ -5866,6 +5865,20 @@
               "url": "https://storage.ghost.io/c/5c/b3/5cb3d866-7e5a-4d8c-8e4a-dde6a51cf4ad/content/images/75SieVjka6hJ540kJUMN.jpg",
               "page": "https://www.theillawarraflame.com.au/stanwell-parks-banksia-bushcare-wins-award-for-fostering-community-spirit/",
               "file": true
+            }
+          ],
+          "revised": 2,
+          "pagesAt": "2026-12-26T09:25:21.434Z",
+          "pictureAt": [
+            {
+              "match": "KeirenBushCare-22",
+              "say": 2,
+              "word": "wove"
+            },
+            {
+              "match": "KeirenBushCare-21-1",
+              "say": 2,
+              "word": "nests"
             }
           ]
         }
@@ -7442,7 +7455,7 @@
           ],
           "cover": "data/editions/2026-12-26-midday/world/11/slide-1.jpg",
           "small": "data/editions/2026-12-26-midday/world/11/small.jpg",
-          "drawn": "2026-12-26T09:01:33.327Z",
+          "drawn": "2026-12-26T09:24:57.460Z",
           "alts": "data/editions/2026-12-26-midday/world/11/alt.json",
           "caption": "data/editions/2026-12-26-midday/caption-world-11.txt",
           "commentOn": "",
@@ -11190,6 +11203,6 @@
     "5 of 25 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T09:21:55.844Z",
-  "revisedAt": "2026-12-26T09:23:37.189Z",
+  "revisedAt": "2026-12-26T09:25:21.350Z",
   "checkedAt": "2026-12-26T09:21:55.844Z"
 }

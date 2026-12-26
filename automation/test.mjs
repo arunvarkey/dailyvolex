@@ -5041,6 +5041,8 @@ await (async () => {
     questionFor(story.display) === questionFor(story.display) && questionFor(story.display) !== '');
   ok('nothing is asked under a story about people being killed or hurt',
     questionFor('Earthquake kills 40 in northern Afghanistan, officials say') === ''
+    && questionFor('A man pulls up weeds for 50 years, and a critically endangered rainforest returns') !== ''   // a garden, not a hospital (26 December)
+    && questionFor('Two boys critically hurt on the way to school') === ''
     && questionFor('Five dead after bus falls into gorge in Himachal') === ''
     && questionFor('Stampede at temple leaves dozens injured') === ''
     && !/comments/.test(buildCaption({ kind: 'story', topic: 'world', desk: 'world',
