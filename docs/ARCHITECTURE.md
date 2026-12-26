@@ -4000,6 +4000,15 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    wide: `biggerVariants` asked for 1200 across and left the height as it was, and the Australian broadcaster's server sent exactly that, a
    photograph pulled a third wider than it is. Four posted Reels had one or more (24 to 26 December). The height goes up with the width now.
    Looking at a whole-picture sheet, look at faces and wheels too: a round thing that is not round is a fault of ours.
+204. **What became of what we posted** (26 December: "Are we learning something from insights and making reels better every time"). Partly,
+   was the true answer. Instagram had refused every morning, because the key that posts may not read insights; and Facebook had refused every
+   Reel, because a Reel there is a video and a video has no `shares`, so the whole question fell with one word. Nobody had read the log.
+   `facebookReelFor` (`insights.mjs`) asks a video for a video's fields and drops one that is refused; the first answer was 46 Reels, 993 views
+   between them, the middle one 3. `publicCountsOf` reads what anybody can see under each Instagram post. And how each Reel was made
+   (`madeOf`, `lib/performance.mjs`: desk, length, opening, photographs or drawn, cuts, pace) is kept beside it in the record, because the lists
+   are gone two days later. `learnt.mjs` reads the two together and says what the most watched have in common, never of fewer than four.
+   The measuring job is still not told the account's id, without which nothing can be posted; its views are asked for by name in the study
+   (`study.mjs --ours`), which has the id and only reads.
 
 ## What still grows
 

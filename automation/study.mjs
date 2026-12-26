@@ -67,6 +67,21 @@ async function main() {
   const key = process.env.IG_STATS_TOKEN || process.env.IG_ACCESS_TOKEN, me = process.env.IG_USER_ID, out = arg('out', 'work/study'), films = Number(arg('films', 4));
   if (!key || !me) throw new Error('needs IG_USER_ID and IG_ACCESS_TOKEN');
   await mkdir(join(out, 'strips'), { recursive: true });
+  /* --ours: only our own page, as anybody sees it, views and all — asked for by its name, the one way they are said to a key that may not
+     read insights (2026-12-26). One line a post; nothing else is looked at, and nothing is kept but those lines. */
+  if (process.argv.includes('--ours')) {
+    const { username } = await ask(me, { fields: 'username' }, key);
+    let after = null, n = 0;
+    for (let i = 0; i < 5; i++) {
+      const b = (await ask(me, { fields: `business_discovery.username(${username}){followers_count,media_count,media${after ? `.after(${after})` : ''}.limit(50){permalink,timestamp,media_product_type,view_count,like_count,comments_count}}` }, key)).business_discovery;
+      if (!i) console.log(`OURS ${b.followers_count} followers, ${b.media_count} posts`);
+      for (const m of b.media?.data || []) { n++; console.log(['OURVIEWS', m.permalink, m.timestamp?.slice(0, 16), m.media_product_type, m.view_count ?? '-', m.like_count ?? '-', m.comments_count ?? '-'].join(' | ')); }
+      after = b.media?.paging?.cursors?.after;
+      if (!after) break;
+    }
+    console.log(`${n} of our own posts read`);
+    return;
+  }
   const base = ['caption', 'like_count', 'comments_count', 'media_type', 'media_product_type', 'timestamp', 'permalink', 'media_url'];
   let fields = [...base, 'view_count'];
   const accounts = [];
