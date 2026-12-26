@@ -1,0 +1,2851 @@
+{
+  "id": "2026-12-26",
+  "kind": "daily",
+  "slot": "morning",
+  "builtAt": "2026-12-26T02:35:53.480Z",
+  "pool": 1986,
+  "feedErrors": [
+    "barandbench: answered, with no stories in it",
+    "newslaundry: answered, with no stories in it",
+    "gnews-newsminute: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 1986,
+    "published": 17,
+    "refused": 1087,
+    "consideredNotChosen": 882,
+    "byRule": {
+      "older than the window": {
+        "count": 648,
+        "samples": [
+          {
+            "title": "Demand for cash jumps in Canada after cyber-attack warning",
+            "source": "BBC News"
+          },
+          {
+            "title": "As Bangladesh's ousted leader says she'll return any minute, people fear violence",
+            "source": "BBC News"
+          },
+          {
+            "title": "DR Congo floods kill at least 115 in Kinshasa",
+            "source": "BBC News"
+          },
+          {
+            "title": "Christmas Eve spacewalk disrupted by 'finicky' connector on International Space Station",
+            "source": "BBC News"
+          },
+          {
+            "title": "Sale of Meta smart glasses banned in Netherlands",
+            "source": "BBC News"
+          },
+          {
+            "title": "Belgium's king uses Christmas message to call for end to political crisis",
+            "source": "BBC News"
+          },
+          {
+            "title": "Australian mainland set for first white Christmas in 20 years",
+            "source": "BBC News"
+          },
+          {
+            "title": "Nasa shares image of 'Christmas Tree' star cluster on holiday eve",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 253,
+        "samples": [
+          {
+            "title": "Pope Leo prays for children in Ukraine, Gaza and Sudan in Christmas blessing",
+            "source": "BBC News"
+          },
+          {
+            "title": "Why are tensions high between the US and Cuba right now?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ukraine truce lets Davyd, 6, marvel at his first big Christmas tree",
+            "source": "Reuters"
+          },
+          {
+            "title": "Sudan's military and rival RSF battle near Ethiopian border",
+            "source": "Reuters"
+          },
+          {
+            "title": "Innovator Equity Dual Drctnl 10 Buffer ETF - Aug (DDTG.N)",
+            "source": "Reuters"
+          },
+          {
+            "title": "Direxion Daily PANW Bull 2X ETF (PALU.O)",
+            "source": "Reuters"
+          },
+          {
+            "title": "North Square Growth Opportunities ETF (NSIG.N)",
+            "source": "Reuters"
+          },
+          {
+            "title": "US artist puts Mary in keffiyeh on Bethlehem barrier for Christmas",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "not news": {
+        "count": 65,
+        "samples": [
+          {
+            "title": "New Zealand win toss, to field in third test v Australia",
+            "source": "Reuters"
+          },
+          {
+            "title": "An Iran-backed militia in Iraq claims it targeted a US base in Kuwait, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "Russia-Ukraine | Breaking News & Live Updates",
+            "source": "AP News"
+          },
+          {
+            "title": "Iran war live: Air strike hits vessel at Yemen’s Houthi-run Ras Isa port",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "News in Pics | December 26, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Video. Latest news bulletin",
+            "source": "Euronews.com"
+          },
+          {
+            "title": "An Iran-backed militia in Iraq claims it targeted a US base in Kuwait, and other Mideast news",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "What to know as ex-PM Hasina defies death sentence to plan return to Bangladesh",
+            "source": "France 24"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 56,
+        "samples": [
+          {
+            "title": "CLYD.OQ",
+            "source": "Reuters"
+          },
+          {
+            "title": "Reuters Misinformation Monitor",
+            "source": "Reuters"
+          },
+          {
+            "title": "Tema Memory ETF (DISK.N)",
+            "source": "Reuters"
+          },
+          {
+            "title": "Sign In",
+            "source": "Reuters"
+          },
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 31,
+        "samples": [
+          {
+            "title": "PM urges nation to rise above petty divisions",
+            "source": "Dawn"
+          },
+          {
+            "title": "India, Nepal committed to taking ties to new heights: Modi",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Entrepreneurs, innovators key to India’s transformation, says Vice-President C.P. Radhakrishnan",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Congress releases first list of 51 candidates for Punjab Assembly polls",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Congress releases first list of 51 candidates for 2027 Punjab polls, largely repeats 2022 candidates",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Punjab polls: Congress releases first list of 51 candidates",
+            "source": "Times of India"
+          },
+          {
+            "title": "Congress announces first list of 51 candidates for Punjab Assembly election 2027",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Punjab Election 2027: Full List Of Congress Candidates And Their Constituencies",
+            "source": "News18"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 9,
+        "samples": [
+          {
+            "title": "An Indian-origin man in Toronto struggled to pay his family's bills in India; Aditya Mhatre co-founded an",
+            "source": "The Times of India"
+          },
+          {
+            "title": "A UK finance worker quit his City job to assemble IKEA furniture full-time; his flat-pack business now ea",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Conservation research in northern Western Ghats uneven, key threats like fires and infra-driven habitat l",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Scientists discover a new bandicoot species in century-old museum specimens; the Australian marsupial had",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Pakistan wicketkeeper who abandoned team, fled to London mid-series due to alleged death threats now reti",
+            "source": "The Times of India"
+          },
+          {
+            "title": "FIDE World Rapid and Blitz Chess Championship: Arjun Erigaisi’s time has come; what about Nihal Sarin and",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Ishan Kishan and Tilak Varma achieve major milestone, join Rohit Sharma and Virat Kohli in elite T20I clu",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Pakistan wicketkeeper who abandoned team, fled to London mid-series due to alleged death threats now reti",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "Analyst criticises closure of Al Jazeera in Pakistan",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Pakistan shuts Al Jazeera bureau in Islamabad",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Al Jazeera ‘strongly condemns’ Pakistan move to close its Islamabad bureau",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live News",
+            "source": "NDTV"
+          },
+          {
+            "title": "LiveLaw High Courts Daily Highlights: December 25, 2026",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "The best of Finshots 2026: Economy",
+            "source": "Finshots"
+          },
+          {
+            "title": "Alchemix | Research Reports | Blockworks Intel",
+            "source": "Blockworks"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "More than 400 US flights canceled, thousands left without power as storms stretch into Christmas Day: Report",
+            "source": "Mint"
+          },
+          {
+            "title": "Carnival in Brazil Faces Mpox Threat Amid Gaps in Vaccine Access",
+            "source": "Mint"
+          },
+          {
+            "title": "Finland’s Airspace Violated After It Says Dec. 23 Missile Was Russian",
+            "source": "Mint"
+          },
+          {
+            "title": "Why are Bengaluru airport posters calling Hampi ‘City of Ruins’ and Kodagu ‘Scotland of India’? Explained",
+            "source": "Mint"
+          },
+          {
+            "title": "Viksit Bharat by 2047 not a pipedream but a ‘realisable milestone’, says Sitharaman",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Aman Bhutani? GoDaddy CEO flags 3 mistakes candidates make during job interviews",
+            "source": "Mint"
+          },
+          {
+            "title": "Poland looks to India for 155 mm ammunition as defence ties deepen",
+            "source": "Mint"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Married persons cannot enter live-in relationships without divorce: Allahabad HC",
+            "source": "India Today"
+          },
+          {
+            "title": "Delhi content creator 'thrashed' in CP; police take cognisance of social media clip",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "CM Abdullah reviews snowfall preparedness, directs vigilance across J&K",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "Pakistan moves to shut Al Jazeera's Islamabad bureau after dispute over militant attack coverage",
+            "source": "The Economic Times"
+          },
+          {
+            "title": "MGIGSS to set up centre for research in Jaipur",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "100g paneer gives you 18–20g protein, but should vegetarians depend on it?",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Rethinking Clinical Trial Endpoints in Bronchiectasis Research - The American Journal of Managed Care",
+            "source": "Google News"
+          },
+          {
+            "title": "Opinion | The Difference Between Health and Healthcare",
+            "source": "WSJ"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "How Trump's Move Could Hit 2,500 Offices In India, Threaten 30 Lakh Jobs",
+            "source": "NDTV Profit"
+          },
+          {
+            "title": "Odisha law commission recommends implementation of UCC",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "BBL16 Match Predictions: Sydney Sixers vs Brisbane Heat & Perth Scorchers vs Melbourne Stars – December 26",
+            "source": "Cricket World"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 23,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 4,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 0,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 8,
+    "gnews-newsminute": 0,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 21,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 22,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 4,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "First time in nearly 40 years, no CRPF jawan killed in a year: Amit Shah",
+          "display": "First time in nearly 40 years, no CRPF jawan killed in a year: Amit Shah",
+          "original": "First time in nearly 40 years, no CRPF jawan killed in a year: Amit Shah",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "India Today",
+                "title": "First time in nearly 40 years, no CRPF jawan killed in a year: Amit Shah",
+                "link": "https://www.indiatoday.in/india/story/amit-shah-no-crpf-deaths-2026-neemuch-centre-renamed-lachit-borphukan-3068936-2026-12-25?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hindu",
+                "title": "For first time in decades, no CRPF personnel was killed this year, says Union Minister Amit Shah",
+                "link": "https://www.thehindu.com/news/national/for-first-time-in-decades-no-crpf-personnel-was-killed-this-year-says-union-minister-amit-shah/article71857024.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · India Today",
+          "sourceNames": [
+            "The Hindu",
+            "India Today"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Living Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "a first, a record or a largest",
+            "it happened where the readers are"
+          ],
+          "passOn": true,
+          "link": "https://www.indiatoday.in/india/story/amit-shah-no-crpf-deaths-2026-neemuch-centre-renamed-lachit-borphukan-3068936-2026-12-25?utm_source=rss",
+          "summary": "Speaking at the Central Reserve Police Force (CRPF) Group Centre in Madhya Pradesh’s Neemuch, the Union Home Minister unveils Ahom commander Lachit Borphukan’s statute",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Speaking at the Central Reserve Police Force (CRPF) Group Centre in Madhya Pradesh’s Neemuch, the Union Home Minister unveils Ahom commander Lachit Borphukan’s statute",
+            "Union Home Minister Amit Shah said on Friday (December 25, 2026) that the country is going to witness a year in which no CRPF personnel in almost four decades has been killed and credited the Central force for its contribution in maintaining peace in the country."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The ceremony was also attended by Madhya Pradesh Chief Minister Mohan Yadav and his Assam counterpart Himanta Biswa Sarma.",
+              "Mr. Shah said while Neemuch is linked with the freedom revolt of 1857 against the British, Borphukan is credited to have stopped the army of Mughal ruler Aurangzeb when it marched on the Ahom Kingdom in the 17th century.",
+              "The Union Minister also praised Mr. Sarma for publishing the biography of Borphukan in 23 languages."
+            ],
+            [
+              "Earlier in the day, Mr. Shah also took part in the 63rd Raising Day celebrations of the Sashastra Seema Bal (SSB) in Bhopal.",
+              "The Home Minister also said that the SSB had made “significant contribution” into making India free from Naxalism by March 31, 2026, and reiterated the government’s mission of making the country drug-free by December 31, 2029.",
+              "Mr. Shah added that the SSB gradually transformed from a cultural organisation working along the borders into a border guarding force."
+            ]
+          ],
+          "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/amit-shah-24035754-16x9_0.png?VersionId=56K4YIcCQhmDg96lPy4TTE74bhZ8RVTf",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/for-first-time-in-decades-no-crpf-personnel-was-killed-this-year-says-union-minister-amit-shah/article71857024.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/62yk46/article71857266.ece/alternates/LANDSCAPE_1200/20261225576L.jpg"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/story/amit-shah-no-crpf-deaths-2026-neemuch-centre-renamed-lachit-borphukan-3068936-2026-12-25?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/amit-shah-24035754-16x9_0.png?VersionId=56K4YIcCQhmDg96lPy4TTE74bhZ8RVTf"
+            }
+          ],
+          "published": "2026-12-25T18:21:56.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 16.75,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/for-first-time-in-decades-no-crpf-personnel-was-killed-this-year-says-union-minister-amit-shah/article71857024.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/62yk46/article71857266.ece/alternates/LANDSCAPE_1200/20261225576L.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “First time in nearly 40 years, no CRPF jawan killed in a year: Amit Shah”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "4 tourists killed as boulder crushes cab on Jammu-Srinagar highway",
+          "display": "4 tourists killed as boulder crushes cab on Jammu-Srinagar highway",
+          "original": "4 tourists killed as boulder crushes cab on Jammu-Srinagar highway",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "4 tourists killed as boulder crushes cab on Jammu-Srinagar highway",
+                "link": "https://www.hindustantimes.com/india-news/j-k-tourists-killed-as-boulder-crushes-cab-on-jammu-srinagar-highway-101798247528272.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "Four tourists killed as boulder crushes cab on Jammu-Srinagar highway",
+                "link": "https://www.deccanherald.com/india/jammu-and-kashmir/four-tourists-killed-as-boulder-crushes-cab-on-jammu-srinagar-highway-4267953",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · Deccan Herald",
+          "sourceNames": [
+            "Hindustan Times",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.hindustantimes.com/india-news/j-k-tourists-killed-as-boulder-crushes-cab-on-jammu-srinagar-highway-101798247528272.html",
+          "summary": "The traffic on the highway was suspended following snowfall and incessant rains but efforts continued throughout the day to clear the stranded vehicles.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The traffic on the highway was suspended following snowfall and incessant rains but efforts continued throughout the day to clear the stranded vehicles.",
+            "The incident occurred at Roam Paddi near Chamalwas as the cab, carrying the tourists from Kashmir, was heading towards Jammu amid heavy rain in the area, the officials said.",
+            "They said the vehicle was crushed under a massive boulder that rolled down a hillock, making rescue operations challenging."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Sub-divisional Magistrate Banihal Mohd Naseeb Bajraan, along with SHO Banihal Ashiq Hussain Lone, rushed to the spot and joined the rescue operation upon receiving the information about the incident.",
+              "After rescue efforts, involving the use of a JCB machine, the injured were shifted to a nearby Banihal hospital and were later referred to Government Medical College Anantnag for specialised treatment, officials said, adding that the condition of two of the injured was stated to be critical."
+            ],
+            [
+              "The deceased were identified as Narayan Jena, Satyasai Patra, Sourav Ranjan Sahoo and Pabitra Nayak.",
+              "In view of the inclement weather conditions forecast by the local weather office, with a likelihood of snowfall and rainfall continuing till December 27, the traffic police have advised the public to avoid journeys without first confirming the latest road status."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/26/1600x900/logo/ANI-20261225224-0_1798247634250_tUVs_1798247640478_MN9A_866439e9-aee2-4d08-b8f7-644346d5359f_KTGO.jpg",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/j-k-tourists-killed-as-boulder-crushes-cab-on-jammu-srinagar-highway-101798247528272.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/26/1600x900/logo/ANI-20261225224-0_1798247634250_tUVs_1798247640478_MN9A_866439e9-aee2-4d08-b8f7-644346d5359f_KTGO.jpg"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/jammu-and-kashmir/four-tourists-killed-as-boulder-crushes-cab-on-jammu-srinagar-highway-4267953",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-26/8ucidg4l/istockphoto-490220492-612x612.jpg"
+            }
+          ],
+          "published": "2026-12-26T01:15:45.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 15.65,
+          "articlePhotoError": "Hindustan Times: the article declares no picture; Deccan Herald: HTTP 403",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “4 tourists killed as boulder crushes cab on Jammu-Srinagar highway”."
+        },
+        {
+          "headline": "JD(S) workers urge Kumaraswamy to accept Shivakumar’s Kanakapura challenge",
+          "display": "JD(S) workers urge Kumaraswamy to accept Shivakumar’s Kanakapura challenge",
+          "original": "JD(S) workers urge Kumaraswamy to accept Shivakumar’s Kanakapura challenge",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "JD(S) workers urge Kumaraswamy to accept Shivakumar’s Kanakapura challenge",
+                "link": "https://www.deccanherald.com/india/karnataka/jds-workers-urge-kumaraswamy-to-accept-shivakumars-kanakapura-challenge-4267882",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hindu",
+                "title": "JD(S) leader H.D. Kumaraswamy accepts Karnataka Chief Minister D.K. Shivakumar’s challenge to contest from Kanakapura, dares him to try contesting from elsewhere",
+                "link": "https://www.thehindu.com/news/national/karnataka/jds-leader-hd-kumaraswamy-accepts-karnataka-chief-minister-dk-shivakumars-challenge-to-contest-from-kanakapura-dares-him-to-try-contesting-from-elsewhere/article71857188.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "ThePrint",
+                "title": "Kumaraswamy says JD(S) will contest all four Ramanagara seats, targets CM for Kanakapura challenge",
+                "link": "https://theprint.in/india/kumaraswamy-says-jds-will-contest-all-four-ramanagara-seats-targets-cm-for-kanakapura-challenge/3136700/",
+                "owner": "Printline Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The second card says “hit back” — a disagreement told as a fight. It is the outlet’s word.",
+              "The headline keeps this as somebody’s account; The Hindu states it as fact: “JD(S) leader H.D. Kumaraswamy accepts Karnataka Chief Minister D.K. Shivakumar’s challenge to contest from…”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · ThePrint · Deccan Herald",
+          "sourceNames": [
+            "The Hindu",
+            "ThePrint",
+            "Deccan Herald"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Printline Media",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.deccanherald.com/india/karnataka/jds-workers-urge-kumaraswamy-to-accept-shivakumars-kanakapura-challenge-4267882",
+          "summary": "“If I don’t accept a challenge, how can I call myself Deve Gowda’s son?” he hit back, while addressing a milk producers’ convention organised by the Tumakuru Milk Union at Benche Gate in Sira of Tumakuru district.",
+          "summaryFrom": "article",
+          "details": [
+            "“If I don’t accept a challenge, how can I call myself Deve Gowda’s son?” he hit back, while addressing a milk producers’ convention organised by the Tumakuru Milk Union at Benche Gate in Sira of Tumakuru district.",
+            "Mr. Kumaraswamy accused the Congress government of deceiving the public with fabricated claims regarding irrigation projects, including Yettinahole."
+          ],
+          "readFrom": "The Hindu",
+          "feedImage": "https://cf-images.assettype.com/deccanherald/import/sites/dh/files/articleimages/2021/12/30/befunky-collage-2021-12-30t020127226-1066042-1640809950.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/karnataka/jds-leader-hd-kumaraswamy-accepts-karnataka-chief-minister-dk-shivakumars-challenge-to-contest-from-kanakapura-dares-him-to-try-contesting-from-elsewhere/article71857188.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/nl0wt0/article71857424.ece/alternates/LANDSCAPE_1200/Budget-answers-GS8FH6OQG.3.jpg.jpg"
+            },
+            {
+              "link": "https://theprint.in/india/kumaraswamy-says-jds-will-contest-all-four-ramanagara-seats-targets-cm-for-kanakapura-challenge/3136700/",
+              "source": "ThePrint",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.deccanherald.com/india/karnataka/jds-workers-urge-kumaraswamy-to-accept-shivakumars-kanakapura-challenge-4267882",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/import/sites/dh/files/articleimages/2021/12/30/befunky-collage-2021-12-30t020127226-1066042-1640809950.jpg"
+            }
+          ],
+          "published": "2026-12-25T23:20:06.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 10.3,
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/karnataka/jds-leader-hd-kumaraswamy-accepts-karnataka-chief-minister-dk-shivakumars-challenge-to-contest-from-kanakapura-dares-him-to-try-contesting-from-elsewhere/article71857188.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/nl0wt0/article71857424.ece/alternates/LANDSCAPE_1200/Budget-answers-GS8FH6OQG.3.jpg.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “JD(S) workers urge Kumaraswamy to accept Shivakumar’s Kanakapura challenge”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Four Pakistan nationals who obtained Indian passports using forged documents held from Delhi airport",
+          "display": "Four Pakistan nationals who obtained Indian passports using forged documents held from Delhi airport",
+          "original": "Four Pakistan nationals who obtained Indian passports using forged documents held from Delhi airport",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "Four Pakistan nationals who obtained Indian passports using forged documents held from Delhi airport",
+                "link": "https://www.deccanherald.com/india/four-pakistan-nationals-who-obtained-indian-passports-using-forged-documents-held-from-delhi-airport-4267820",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Tribune",
+                "title": "4 Pakistan nationals who obtained Indian passports using forged documents held from Delhi airport",
+                "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPd2JLWmVHODZtTGljX0tfNmhzSHJsclR1OFlrZHItcjJnR2U0YU5WYWVMY1JTVUEyMnlidm84ZDNoUVhPM2xJbFY0eFFXSm96bkplSGx0SldYaDFGTzJxT2FVaFhYMGNQb0VrTno0YWV0ejJhU0RYZHdILVNmTDR6cVdOOVd1NHRMWURMUWdQbFhiRkRjZ2RvdWJMRXRXWWpyaTJRS2M4dFl3RGV2ZFA0QWRDb3RmX3A2dzBlSlpXUXlTZHdTSkltMnFmcHhUNU9NclR4U9IB2AFBVV95cUxQSFpFMXdCekswQTltdWktQzBwZENqNkJDcnhHY3VGVnZxcUVodWlNeXA2TkdHa2FPRDlaMExaTjlPZHUyVFA4NDBMblV3eWhFMXhYTkpKYnNzRm1ENWxwaXlZbjY3dWxiVm5ZMHhZanJaM1dIclR2RTNlZFhiUnNZR05hQmxnWlBGZllUd2hUQVNPZXhaS094ekhBd3N5V3VfWWpoR19mcThoRkR1ZURDWDZrLWlSVGt2c0ZWMUhnSWNIZlc5VGxEa3hrWF9QN2pvZTRKeGt6dTg?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Tribune · Deccan Herald",
+          "sourceNames": [
+            "The Tribune",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Tribune Trust",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.deccanherald.com/india/four-pakistan-nationals-who-obtained-indian-passports-using-forged-documents-held-from-delhi-airport-4267820",
+          "summary": "Scrutiny of their travel documents revealed records of previous Indian visas issued to them against Pakistan passports, following which the officials alerted police.",
+          "summaryFrom": "article",
+          "details": [
+            "Scrutiny of their travel documents revealed records of previous Indian visas issued to them against Pakistan passports, following which the officials alerted police.",
+            "The accused have been identified as Iqbalshad Qawwal and his sons Mohammad Dilshad Sabri Qawwal, Mohammad Naushad and Mohammad Irshad.",
+            "An FIR was registered at the IGI Airport police station."
+          ],
+          "readFrom": "The Tribune",
+          "more": [
+            [
+              "During investigation, officials found that an old Indian passport belonging to Iqbalshad carried the name Bachchan Mastan and mentioned his date of birth as June 26, 1957.",
+              "His travel records showed that he had travelled to Pakistan in 1985 and left India for good in 1990.",
+              "Further scrutiny revealed that he had subsequently visited India on Pakistan passports after obtaining Indian visas in 2011, 2013 and 2014."
+            ],
+            [
+              "The photographs submitted with their Pakistan visa applications were matched with those on their Indian passports.",
+              "The verification established a match, sources said.",
+              "The four allegedly failed to produce documents establishing that they had legally acquired Indian citizenship after arriving in the country in 2014."
+            ]
+          ],
+          "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-25/stkhfgsr/iStock-2218350172.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPd2JLWmVHODZtTGljX0tfNmhzSHJsclR1OFlrZHItcjJnR2U0YU5WYWVMY1JTVUEyMnlidm84ZDNoUVhPM2xJbFY0eFFXSm96bkplSGx0SldYaDFGTzJxT2FVaFhYMGNQb0VrTno0YWV0ejJhU0RYZHdILVNmTDR6cVdOOVd1NHRMWURMUWdQbFhiRkRjZ2RvdWJMRXRXWWpyaTJRS2M4dFl3RGV2ZFA0QWRDb3RmX3A2dzBlSlpXUXlTZHdTSkltMnFmcHhUNU9NclR4U9IB2AFBVV95cUxQSFpFMXdCekswQTltdWktQzBwZENqNkJDcnhHY3VGVnZxcUVodWlNeXA2TkdHa2FPRDlaMExaTjlPZHUyVFA4NDBMblV3eWhFMXhYTkpKYnNzRm1ENWxwaXlZbjY3dWxiVm5ZMHhZanJaM1dIclR2RTNlZFhiUnNZR05hQmxnWlBGZllUd2hUQVNPZXhaS094ekhBd3N5V3VfWWpoR19mcThoRkR1ZURDWDZrLWlSVGt2c0ZWMUhnSWNIZlc5VGxEa3hrWF9QN2pvZTRKeGt6dTg?oc=5",
+              "source": "The Tribune",
+              "feedImage": null,
+              "article": "https://www.tribuneindia.com/news/delhi/4-pakistan-nationals-who-obtained-indian-passports-using-forged-documents-held-from-delhi-airport/"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/four-pakistan-nationals-who-obtained-indian-passports-using-forged-documents-held-from-delhi-airport-4267820",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-25/stkhfgsr/iStock-2218350172.jpg"
+            }
+          ],
+          "published": "2026-12-26T01:07:41.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.5,
+          "articlePhotoError": "Deccan Herald: HTTP 403",
+          "photo": {
+            "path": "work/photos/india/photo-india-5.jpg",
+            "credit": "Photo: The Tribune",
+            "license": "publisher",
+            "pageUrl": "https://www.tribuneindia.com/news/delhi/4-pakistan-nationals-who-obtained-indian-passports-using-forged-documents-held-from-delhi-airport/",
+            "query": "(the article)",
+            "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTg4ZjE1YzQwLTAwOGItMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
+            "size": "800×422",
+            "edge": 800,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Four Pakistan nationals who obtained Indian passports using forged documents held from Delhi airport”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Security guard injured in firing outside BJP leader's office in Haryana's Rohtak",
+          "display": "Security guard injured in firing outside BJP leader's office in Haryana's Rohtak",
+          "original": "Security guard injured in firing outside BJP leader's office in Haryana's Rohtak",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Press Trust of India",
+                "title": "Security guard injured in firing outside BJP leader's office in Haryana's Rohtak",
+                "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOMWMtdnFnTTB1bEpEQmFYb0tkYlJ3ZERJTkh0cVNMeHYzV3lRbGFMczZ2VlNLMHB2T0t5MllPM1BXMWxOcFNYY0RzalNFNDRHRlZmbm9EcGlTWUE1NGtwanBJbnJETTQxcGdSWUZucWEwaGhFb1FPaExIZ181WFJZSTNFN2hsZkFhSkN1MHQwWV9KckdtZnUtU0FIWHlQYi1ybEZFb091Mk5nSlNzR3lDMFdnSVNUdVhJVE1Ec1FNU2FDOE0?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "ThePrint",
+                "title": "Security guard injured in firing outside BJP leader’s office in Haryana’s Rohtak",
+                "link": "https://theprint.in/india/security-guard-injured-in-firing-outside-bjp-leaders-office-in-haryanas-rohtak/3136710/",
+                "owner": "Printline Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Shots fired outside BJP leader Rajesh Pradhan's Rohtak office; 22-year-old injured",
+                "link": "https://www.hindustantimes.com/india-news/shots-fired-outside-bjp-leader-rajesh-pradhans-rohtak-office-22-year-old-injured-101798210170965.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; ThePrint states it as fact: “Security guard injured in firing outside BJP leader’s office in Haryana’s Rohtak”.",
+              "Press Trust of India and ThePrint carry the same sentence word for word — probably one agency report, so that is one source, not 2."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · Press Trust of India",
+          "sourceNames": [
+            "Hindustan Times",
+            "Press Trust of India"
+          ],
+          "corroboration": 2,
+          "republishers": [
+            "ThePrint"
+          ],
+          "owners": [
+            "HT Media / KK Birla family",
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOMWMtdnFnTTB1bEpEQmFYb0tkYlJ3ZERJTkh0cVNMeHYzV3lRbGFMczZ2VlNLMHB2T0t5MllPM1BXMWxOcFNYY0RzalNFNDRHRlZmbm9EcGlTWUE1NGtwanBJbnJETTQxcGdSWUZucWEwaGhFb1FPaExIZ181WFJZSTNFN2hsZkFhSkN1MHQwWV9KckdtZnUtU0FIWHlQYi1ybEZFb091Mk5nSlNzR3lDMFdnSVNUdVhJVE1Ec1FNU2FDOE0?oc=5",
+          "summary": "The attackers allegedly targeted Pradhan, who reportedly saved himself by ducking when the firing started, while the youth was hit by a bullet in the face.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The attackers allegedly targeted Pradhan, who reportedly saved himself by ducking when the firing started, while the youth was hit by a bullet in the face.",
+            "Motorcycle-borne assailants reportedly opened fire at BJP leader Rajesh Pradhan's office in Rohtak, Haryana.",
+            "Meanwhile, a bullet hit the youth, identified as Sonu, in the face, leaving him seriously injured, it added."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Sonu was rushed to the trauma centre of PGI, Rohtak, following the firing and is currently undergoing treatment.",
+              "The incident triggered panic in the area.",
+              "Following this, personnel from the IMT police station reached the scene, conducted an inspection, and launched an investigation."
+            ],
+            [
+              "Police are taking further action on the matter based on a complaint filed by Sonu's family.",
+              "According to DCP Rohtak Rishikant, the injured individual sustained a gunshot wound, as a bullet entered through his mouth and cheek, exiting from the back of his neck.",
+              "The official also noted that police forces reached the spot and several CIA teams had been deployed."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/shots-fired-outside-bjp-leader-rajesh-pradhans-rohtak-office-22-year-old-injured-101798210170965.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/25/1600x900/logo/20260710-DGG-PK-MN-Gangstar-03-0_1787976858616_178_1798210235694_AJsy_1798210235921_Er94_bcf6b0a4-f107-4285-8ab6-4e6d3bb2cbee_QqSr.jpg"
+            },
+            {
+              "link": "https://theprint.in/india/security-guard-injured-in-firing-outside-bjp-leaders-office-in-haryanas-rohtak/3136710/",
+              "source": "ThePrint",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOMWMtdnFnTTB1bEpEQmFYb0tkYlJ3ZERJTkh0cVNMeHYzV3lRbGFMczZ2VlNLMHB2T0t5MllPM1BXMWxOcFNYY0RzalNFNDRHRlZmbm9EcGlTWUE1NGtwanBJbnJETTQxcGdSWUZucWEwaGhFb1FPaExIZ181WFJZSTNFN2hsZkFhSkN1MHQwWV9KckdtZnUtU0FIWHlQYi1ybEZFb091Mk5nSlNzR3lDMFdnSVNUdVhJVE1Ec1FNU2FDOE0?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-25T20:09:31.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.05,
+          "articlePhotoError": "Hindustan Times: the article declares no picture; Press Trust of India: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Security guard injured in firing outside BJP leader's office in Haryana's Rohtak”."
+        },
+        {
+          "headline": "Pandit Vishwa Mohan Bhatt, Patla Sathish Shetty selected for Alva’s Virasat awards",
+          "display": "Pandit Vishwa Mohan Bhatt, Patla Sathish Shetty selected for Alva’s Virasat awards",
+          "original": "Pandit Vishwa Mohan Bhatt, Patla Sathish Shetty selected for Alva’s Virasat awards",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "Pandit Vishwa Mohan Bhatt, Patla Sathish Shetty selected for Alva’s Virasat awards",
+                "link": "https://www.deccanherald.com/india/karnataka/pandit-vishwa-mohan-bhatt-patla-sathish-shetty-selected-for-alvas-virasat-awards-4267780",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "Pandit Vishwa Mohan Bhatt, Patla Satish Shetty chosen for Alva’s Virasat Award 2027",
+                "link": "https://www.thehindu.com/news/cities/Mangalore/pandit-vishwa-mohan-bhatt-patla-satish-shetty-chosen-for-alvas-virasat-award-2027/article71856142.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Deccan Herald · The Hindu",
+          "sourceNames": [
+            "Deccan Herald",
+            "The Hindu"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Printers (Mysore)",
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.deccanherald.com/india/karnataka/pandit-vishwa-mohan-bhatt-patla-sathish-shetty-selected-for-alvas-virasat-awards-4267780",
+          "summary": "This award recognises the artists for their contributions to the preservation and growth of Indian art, culture, and traditional art forms",
+          "summaryFrom": "standfirst",
+          "details": [
+            "This award recognises the artists for their contributions to the preservation and growth of Indian art, culture, and traditional art forms",
+            "The award carries ₹1 lakh, a citation, and a memento.",
+            "It will be presented to them during the inaugural ceremony of the 32nd edition of Alva’s Virasat, a cultural festival organised under the aegis of the foundation, which will be held in Moodbidri from January 6 to 10, 2027."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Hailing from Jaipur, Rajasthan, Mr. Bhatt is an internationally acclaimed Mohan Veena player in the field of Hindustani classical music.",
+              "He is credited with creating the ‘Mohan Veena’, a unique fusion of Indian classical music and Western music, and popularising it on a global scale.",
+              "The album ‘A Meeting by the River’, created by him in collaboration with American guitarist Ry Cooder, won a prestigious Grammy Award in 1994."
+            ],
+            [
+              "A recipient of numerous awards, including the Padma Shri, he stands as a prominent artist who has represented the Indian musical tradition on the global stage.",
+              "His achievement in bringing worldwide recognition to Indian classical music through the Mohan Veena is truly unique, the chairman of the foundation M. Mohan Alva said in a release.",
+              "While preserving the traditional essence of Yakshagana, he has added a new dimension to the art form through his own unique vocal style."
+            ]
+          ],
+          "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-25/267g9q2c/collage-a-5.jpg",
+          "sources": [
+            {
+              "link": "https://www.deccanherald.com/india/karnataka/pandit-vishwa-mohan-bhatt-patla-sathish-shetty-selected-for-alvas-virasat-awards-4267780",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-25/267g9q2c/collage-a-5.jpg"
+            },
+            {
+              "link": "https://www.thehindu.com/news/cities/Mangalore/pandit-vishwa-mohan-bhatt-patla-satish-shetty-chosen-for-alvas-virasat-award-2027/article71856142.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/a2go3g/article71856239.ece/alternates/LANDSCAPE_1200/10219_14-2-2019_9-42-50_3_14FEB_03.JPG"
+            }
+          ],
+          "published": "2026-12-25T16:49:07.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 7.6,
+          "photo": {
+            "path": "work/photos/india/photo-india-7.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/cities/Mangalore/pandit-vishwa-mohan-bhatt-patla-satish-shetty-chosen-for-alvas-virasat-award-2027/article71856142.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/a2go3g/article71856239.ece/alternates/LANDSCAPE_1200/10219_14-2-2019_9-42-50_3_14FEB_03.JPG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Pandit Vishwa Mohan Bhatt, Patla Sathish Shetty selected for Alva’s Virasat awards”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Coimbatore techie’s boyfriend detained day after her headless body found",
+          "display": "Coimbatore techie’s boyfriend detained day after her headless body found",
+          "original": "Coimbatore techie’s boyfriend detained day after her headless body found",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Coimbatore techie’s boyfriend detained day after her headless body found",
+                "link": "https://www.hindustantimes.com/india-news/coimbatore-techie-s-boyfriend-arrested-hours-after-woman-s-headless-body-found-101798207345839.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "News18",
+                "title": "Coimbatore Techie Found Beheaded Had Planned To Break Up With Boyfriend, Reveal Chats",
+                "link": "https://www.news18.com/india/coimbatore-techie-found-beheaded-had-planned-to-break-up-with-boyfriend-reveal-chats-10483250.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · News18",
+          "sourceNames": [
+            "Hindustan Times",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.hindustantimes.com/india-news/coimbatore-techie-s-boyfriend-arrested-hours-after-woman-s-headless-body-found-101798207345839.html",
+          "summary": "Despite her decision to separate, the two continued communicating on friendly terms, with no apparent arguments or hostility in their chats, Tamil Nadu police said.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Despite her decision to separate, the two continued communicating on friendly terms, with no apparent arguments or hostility in their chats, Tamil Nadu police said.",
+            "The chats could provide further clues about the possible motive behind the crime.",
+            "The conversations suggest that Swathi wanted to end their relationship, but Sanjay was unwilling to accept the separation."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "Police said Swathi continued sharing routine updates about her life with Sanjay, indicating that she remained comfortable communicating with him.",
+              "Videos from a birthday celebration also show her enjoying the party.",
+              "Sanjay reportedly presented her with gifts resembling Valentine’s Day presents."
+            ],
+            [
+              "After the celebration, the couple left the restaurant together on a two-wheeler, with Swathi riding the vehicle.",
+              "Investigators are trying to determine why they travelled alone after the party and what happened subsequently.",
+              "Sanjay, 26, whose parents are both serving as Special Sub-Inspectors, has been identified as the prime suspect."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/25/1600x900/Image_1798214434375_FfnW_1798214440628_jknP_0f43ece5-96a7-44d3-ac4b-6186cac582a5_3aV4.jpg",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/coimbatore-techie-s-boyfriend-arrested-hours-after-woman-s-headless-body-found-101798207345839.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/25/1600x900/Image_1798214434375_FfnW_1798214440628_jknP_0f43ece5-96a7-44d3-ac4b-6186cac582a5_3aV4.jpg"
+            },
+            {
+              "link": "https://www.news18.com/india/coimbatore-techie-found-beheaded-had-planned-to-break-up-with-boyfriend-reveal-chats-10483250.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1-65-2026-12-24e672b57d25053a78aa66033412ca62-1200x800.png"
+            }
+          ],
+          "published": "2026-12-25T14:06:10.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 7.525,
+          "photo": {
+            "path": "work/photos/india/photo-india-8.jpg",
+            "credit": "Photo: News18",
+            "license": "publisher",
+            "pageUrl": "https://www.news18.com/india/coimbatore-techie-found-beheaded-had-planned-to-break-up-with-boyfriend-reveal-chats-10483250.html",
+            "query": "(the feed)",
+            "url": "https://images.news18.com/ibnlive/uploads/2026/12/1-65-2026-12-24e672b57d25053a78aa66033412ca62.png",
+            "size": "1600×900",
+            "edge": 1600,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Coimbatore techie’s boyfriend detained day after her headless body found”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "First time in nearly 40 years, no CRPF jawan killed in a year: Amit Shah",
+          "files": [
+            "data/editions/2026-12-26/india/1/slide-1.jpg",
+            "data/editions/2026-12-26/india/1/slide-2.jpg",
+            "data/editions/2026-12-26/india/1/slide-3.jpg",
+            "data/editions/2026-12-26/india/1/slide-4.jpg",
+            "data/editions/2026-12-26/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-26/india/1/slide-1.jpg",
+          "small": "data/editions/2026-12-26/india/1/small.jpg",
+          "drawn": "2026-12-26T02:36:12.048Z",
+          "alts": "data/editions/2026-12-26/india/1/alt.json",
+          "caption": "data/editions/2026-12-26/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "4 tourists killed as boulder crushes cab on Jammu-Srinagar highway",
+          "files": [
+            "data/editions/2026-12-26/india/2/slide-1.jpg",
+            "data/editions/2026-12-26/india/2/slide-2.jpg",
+            "data/editions/2026-12-26/india/2/slide-3.jpg",
+            "data/editions/2026-12-26/india/2/slide-4.jpg",
+            "data/editions/2026-12-26/india/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-26/india/2/slide-1.jpg",
+          "small": "data/editions/2026-12-26/india/2/small.jpg",
+          "drawn": "2026-12-26T02:36:17.326Z",
+          "alts": "data/editions/2026-12-26/india/2/alt.json",
+          "caption": "data/editions/2026-12-26/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "JD(S) workers urge Kumaraswamy to accept Shivakumar’s Kanakapura challenge",
+          "files": [
+            "data/editions/2026-12-26/india/3/slide-1.jpg",
+            "data/editions/2026-12-26/india/3/slide-2.jpg",
+            "data/editions/2026-12-26/india/3/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-26/india/3/slide-1.jpg",
+          "small": "data/editions/2026-12-26/india/3/small.jpg",
+          "drawn": "2026-12-26T02:36:20.497Z",
+          "alts": "data/editions/2026-12-26/india/3/alt.json",
+          "caption": "data/editions/2026-12-26/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "Four Pakistan nationals who obtained Indian passports using forged documents held from Delhi airport",
+          "files": [
+            "data/editions/2026-12-26/india/4/slide-1.jpg",
+            "data/editions/2026-12-26/india/4/slide-2.jpg",
+            "data/editions/2026-12-26/india/4/slide-3.jpg",
+            "data/editions/2026-12-26/india/4/slide-4.jpg",
+            "data/editions/2026-12-26/india/4/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-26/india/4/slide-1.jpg",
+          "small": "data/editions/2026-12-26/india/4/small.jpg",
+          "drawn": "2026-12-26T02:36:25.987Z",
+          "alts": "data/editions/2026-12-26/india/4/alt.json",
+          "caption": "data/editions/2026-12-26/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "Security guard injured in firing outside BJP leader's office in Haryana's Rohtak",
+          "files": [
+            "data/editions/2026-12-26/india/5/slide-1.jpg",
+            "data/editions/2026-12-26/india/5/slide-2.jpg",
+            "data/editions/2026-12-26/india/5/slide-3.jpg",
+            "data/editions/2026-12-26/india/5/slide-4.jpg",
+            "data/editions/2026-12-26/india/5/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-26/india/5/slide-1.jpg",
+          "small": "data/editions/2026-12-26/india/5/small.jpg",
+          "drawn": "2026-12-26T02:36:31.545Z",
+          "alts": "data/editions/2026-12-26/india/5/alt.json",
+          "caption": "data/editions/2026-12-26/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-6",
+          "story": "Pandit Vishwa Mohan Bhatt, Patla Sathish Shetty selected for Alva’s Virasat awards",
+          "files": [
+            "data/editions/2026-12-26/india/6/slide-1.jpg",
+            "data/editions/2026-12-26/india/6/slide-2.jpg",
+            "data/editions/2026-12-26/india/6/slide-3.jpg",
+            "data/editions/2026-12-26/india/6/slide-4.jpg",
+            "data/editions/2026-12-26/india/6/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-26/india/6/slide-1.jpg",
+          "small": "data/editions/2026-12-26/india/6/small.jpg",
+          "drawn": "2026-12-26T02:36:36.634Z",
+          "alts": "data/editions/2026-12-26/india/6/alt.json",
+          "caption": "data/editions/2026-12-26/caption-india-6.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-7",
+          "story": "Coimbatore techie’s boyfriend detained day after her headless body found",
+          "files": [
+            "data/editions/2026-12-26/india/7/slide-1.jpg",
+            "data/editions/2026-12-26/india/7/slide-2.jpg",
+            "data/editions/2026-12-26/india/7/slide-3.jpg",
+            "data/editions/2026-12-26/india/7/slide-4.jpg",
+            "data/editions/2026-12-26/india/7/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-26/india/7/slide-1.jpg",
+          "small": "data/editions/2026-12-26/india/7/small.jpg",
+          "drawn": "2026-12-26T02:36:42.323Z",
+          "alts": "data/editions/2026-12-26/india/7/alt.json",
+          "caption": "data/editions/2026-12-26/caption-india-7.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "Death toll in Peru rises to 73 after mudslide triggered by heavy rains, dozens missing",
+          "display": "Death toll in Peru rises to 73 after mudslide triggered by heavy rains, dozens missing",
+          "original": "Death toll in Peru rises to 73 after mudslide triggered by heavy rains, dozens missing",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Death toll in Peru rises to 73 after mudslide triggered by heavy rains, dozens missing",
+                "link": "https://www.straitstimes.com/world/death-toll-in-peru-rises-to-73-after-mudslide-triggered-by-heavy-rains-dozens-missing",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "France 24",
+                "title": "Peru's mudslide death toll rises to more than 70, with scores still missing",
+                "link": "https://www.france24.com/en/americas/20261225-death-toll-in-peru-rises-to-73-after-mudslide-triggered-by-heavy-rains",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "France 24 · The Straits Times",
+          "sourceNames": [
+            "France 24",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of France (France Médias Monde)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "FR",
+            "SG"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/death-toll-in-peru-rises-to-73-after-mudslide-triggered-by-heavy-rains-dozens-missing",
+          "summary": "The death toll from a mudslide linked to the El Nino weather phenomenon in southeastern Peru rose again Friday to 73, a local official said, with dozens still missing.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The death toll from a mudslide linked to the El Nino weather phenomenon in southeastern Peru rose again Friday to 73, a local official said, with dozens still missing.",
+            "The mudslide struck on the night of Dec 21, leaving vehicles crushed, overturned and buried on a highway near San Gaban, a jungle area in the Andean foothills of the Puno region, some 1,400km south-east of Lima.",
+            "Civil defence authorities had reported 61 deaths on Dec 24."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Some 60 people remain missing, according to official reports.",
+              "Videos shared on social media showed soldiers involved in rescue efforts at the disaster site speaking with relatives and local officials.",
+              "An unidentified soldier explained the situation to the group and asked for patience."
+            ],
+            [
+              "The Defence Ministry said in a statement that rescuers would continue making their way to the site of the mudslide, although the area was “impassable due to renewed rainfall” since the night of Dec 24.",
+              "The mudslide affected 2km of highway and destroyed 19 homes.",
+              "Two interprovincial buses were among the vehicles swept away, according to Puno’s Regional Emergency Operations Centre (COER)."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.france24.com/en/americas/20261225-death-toll-in-peru-rises-to-73-after-mudslide-triggered-by-heavy-rains",
+              "source": "France 24",
+              "feedImage": "https://s.france24.com/media/display/60435426-0093-11f2-bb16-c96e65c7c051/w:1024/p:16x9/08b64fcb6d2ec2f7abfcb46217fcd6eaf04d2745.jpg"
+            },
+            {
+              "link": "https://www.straitstimes.com/world/death-toll-in-peru-rises-to-73-after-mudslide-triggered-by-heavy-rains-dozens-missing",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-25T20:17:26.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 14.5,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: France 24",
+            "license": "publisher",
+            "pageUrl": "https://www.france24.com/en/americas/20261225-death-toll-in-peru-rises-to-73-after-mudslide-triggered-by-heavy-rains",
+            "query": "(the feed)",
+            "url": "https://s.france24.com/media/display/60435426-0093-11f2-bb16-c96e65c7c051/w:1024/p:16x9/08b64fcb6d2ec2f7abfcb46217fcd6eaf04d2745.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Death toll in Peru rises to 73 after mudslide triggered by heavy rains, dozens missing”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "North Korea’s Kim opens ski resort, hails it as mark of ‘civilised life’",
+          "display": "North Korea’s Kim opens ski resort, hails it as mark of ‘civilised life’",
+          "original": "North Korea’s Kim opens ski resort, hails it as mark of ‘civilised life’",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "South China Morning Post",
+                "title": "North Korea’s Kim opens ski resort, hails it as mark of ‘civilised life’",
+                "link": "https://www.scmp.com/news/asia/east-asia/article/3379374/north-koreas-kim-opens-ski-resort-hails-it-mark-civilised-life",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Reuters",
+                "title": "North Korea's Kim marks ski resort opening as 'revolutionary' success",
+                "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPNUxnMEt3ckxqUVdZS1h3WWl3STI4MzNYOGpsdU1sTk5teEhEallONno0dU5faERuZmFZYUpPOVFaUUM5YVB4ODhaay1nYkwya0piM3BScEVQOFNOd3Jid3JUSXpDZ0xTbEs1UnhzTHBTM1k5N0ZoVjZ6dVFNUGFPYkJQZnVIZlE4UU0xdzJ2c2l4VFZmczZsdTBiMlJlSnFPbS15LW56YkQ4RVFadFRXUTlkYlpTc3kzdWc?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "U.S. News & World Report",
+                "title": "North Korea's Kim Marks Ski Resort Opening as 'Revolutionary' Success",
+                "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNcDhVbnpjNk5CVzVYQVlkT0IycmY2Q3Yxd0V2R0RFbUpjRVF3SUlGaGJpTEZGbnR5SWlyVVZOMGVRdHhiWURsZ1FiR05qSkJXOHpPM2UzaVR0ZTczWGZGRE5qU2p0TVE3MmFWZ1FQeFgwNUx4RkNJcTZwYmpEeDlOSmxWRnc5UlI2SlNSdzdQU1QtSlVlcEF5ZVNESlJkTE9OdkVLNGpLN2FfVVFGcGRxQWpWbjNQVngwaVJweQ?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": true,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · South China Morning Post",
+          "sourceNames": [
+            "Reuters",
+            "South China Morning Post"
+          ],
+          "corroboration": 2,
+          "republishers": [
+            "U.S. News & World Report"
+          ],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Alibaba Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "HK"
+          ],
+          "fundings": [
+            "trust",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.scmp.com/news/asia/east-asia/article/3379374/north-koreas-kim-opens-ski-resort-hails-it-mark-civilised-life",
+          "summary": "North Korean leader Kim Jong-un attended the grand opening of a ski resort with his family, celebrating what state media said on Saturday was a reminder of the “level of civilised life” he wants to provide for the people.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "North Korean leader Kim Jong-un attended the grand opening of a ski resort with his family, celebrating what state media said on Saturday was a reminder of the “level of civilised life” he wants to provide for the people."
+          ],
+          "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/26/eb17bb24-31aa-4c89-a86d-560ada19dc59_1bc51ec6.jpg?itok=rNuCNG8n&v=1798247447",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPNUxnMEt3ckxqUVdZS1h3WWl3STI4MzNYOGpsdU1sTk5teEhEallONno0dU5faERuZmFZYUpPOVFaUUM5YVB4ODhaay1nYkwya0piM3BScEVQOFNOd3Jid3JUSXpDZ0xTbEs1UnhzTHBTM1k5N0ZoVjZ6dVFNUGFPYkJQZnVIZlE4UU0xdzJ2c2l4VFZmczZsdTBiMlJlSnFPbS15LW56YkQ4RVFadFRXUTlkYlpTc3kzdWc?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNcDhVbnpjNk5CVzVYQVlkT0IycmY2Q3Yxd0V2R0RFbUpjRVF3SUlGaGJpTEZGbnR5SWlyVVZOMGVRdHhiWURsZ1FiR05qSkJXOHpPM2UzaVR0ZTczWGZGRE5qU2p0TVE3MmFWZ1FQeFgwNUx4RkNJcTZwYmpEeDlOSmxWRnc5UlI2SlNSdzdQU1QtSlVlcEF5ZVNESlJkTE9OdkVLNGpLN2FfVVFGcGRxQWpWbjNQVngwaVJweQ?oc=5",
+              "source": "U.S. News & World Report",
+              "feedImage": null,
+              "article": "https://www.usnews.com/news/world/articles/2026-12-25/north-koreas-kim-marks-ski-resort-opening-as-revolutionary-success"
+            },
+            {
+              "link": "https://www.scmp.com/news/asia/east-asia/article/3379374/north-koreas-kim-opens-ski-resort-hails-it-mark-civilised-life",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/26/eb17bb24-31aa-4c89-a86d-560ada19dc59_1bc51ec6.jpg?itok=rNuCNG8n&v=1798247447"
+            }
+          ],
+          "published": "2026-12-26T01:30:11.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.55,
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/news/asia/east-asia/article/3379374/north-koreas-kim-opens-ski-resort-hails-it-mark-civilised-life",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/26/eb17bb24-31aa-4c89-a86d-560ada19dc59_1bc51ec6.jpg?itok=rNuCNG8n&v=1798247447",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “North Korea’s Kim opens ski resort, hails it as mark of ‘civilised life’”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Serbia's presidential frontrunner says blast cause unknown, too soon to blame Russia",
+          "display": "Serbia's presidential frontrunner says blast cause unknown, too soon to blame Russia",
+          "original": "Serbia's presidential frontrunner says blast cause unknown, too soon to blame Russia",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Serbia's presidential frontrunner says blast cause unknown, too soon to blame Russia",
+                "link": "https://www.straitstimes.com/world/europe/serbias-presidential-frontrunner-says-blast-cause-unknown-too-soon-to-blame-russia",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Reuters",
+                "title": "EXCLUSIVE: Serbia's presidential frontrunner says blast cause unknown, too soon to blame Russia",
+                "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOQWliRVlKcWJ6eElleFZEaEVUeWFUYTkzQV82WXV3MzJhaS12Y1lpWmtXY3JXQl9lQlFRVzNWdlg3cFd3VmhJQkZRUUhYa05pSEI1Qk1fUTdMald0RG1DUjBUaUxGc0pxNFBjSDVwZWxiRWo4WmRuNVUzQUV2UFVHUnVkUXhGa25vZ1J0cDloOFhwbVZILWtKVk5hTUFLcUp0U2lFZjdSMVdJdVlEQzFGMmJmWnBkeE9mM09kOUNrMUlHLW9GaHp3?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/europe/serbias-presidential-frontrunner-says-blast-cause-unknown-too-soon-to-blame-russia",
+          "summary": "A professor at Belgrade University, Saicic is the presidential candidate of the Students List, a diverse group of academics and activists that secured a landslide victory in a parliamentary vote in October.",
+          "summaryFrom": "article",
+          "details": [
+            "A professor at Belgrade University, Saicic is the presidential candidate of the Students List, a diverse group of academics and activists that secured a landslide victory in a parliamentary vote in October.",
+            "He is widely forecast to win Sunday's election, replacing Aleksandar Vucic, who resigned as president to stand for prime minister before his party lost the October election, ending more than a decade in power as president or premier."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "Serbia has been rocked since the December 12 blast in a munitions plant outside Belgrade killed 20 people and destroyed much of a town.",
+              "The country's authorities have not publicly identified the cause of the blast at one of Europe's last remaining TNT plants.",
+              "Serbia is a candidate for EU membership with historically close ties to Russia, and has long trod a careful path managing both relationships."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOQWliRVlKcWJ6eElleFZEaEVUeWFUYTkzQV82WXV3MzJhaS12Y1lpWmtXY3JXQl9lQlFRVzNWdlg3cFd3VmhJQkZRUUhYa05pSEI1Qk1fUTdMald0RG1DUjBUaUxGc0pxNFBjSDVwZWxiRWo4WmRuNVUzQUV2UFVHUnVkUXhGa25vZ1J0cDloOFhwbVZILWtKVk5hTUFLcUp0U2lFZjdSMVdJdVlEQzFGMmJmWnBkeE9mM09kOUNrMUlHLW9GaHp3?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/europe/serbias-presidential-frontrunner-says-blast-cause-unknown-too-soon-to-blame-russia",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-25T19:12:19.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.8,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/europe/serbias-presidential-frontrunner-says-blast-cause-unknown-too-soon-to-blame-russia",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/7026b31cce1458c4ddfdfe07904b31bb0201af6e6d81bd52955c799c6c799d09?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Serbia's presidential frontrunner says blast cause unknown, too soon to blame Russia”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "King Charles’s Christmas speech calls for compassion in an age of rapid tech advances",
+          "display": "King Charles’s Christmas speech calls for compassion in an age of rapid tech advances",
+          "original": "King Charles’s Christmas speech calls for compassion in an age of rapid tech advances",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "AP News",
+                "title": "King Charles’s Christmas speech calls for compassion in an age of rapid tech advances",
+                "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPLVNsSC02RkM4TllnaDBlRjBqRGhfN3NKamt1NEVEZDVReVNuNm5NOEdXR1hkbFByMklhTkJIRlBkWGRSYVN3UVN1bEZKR0hqNmc2WHVvM2Z6eXFVMVhRZlpnY3M5ZUlkR2NicUZPYUNiTjdDMjFHZG5ZVkl5bDBabTlIUzlZQ3Y5NjFFQm96WmJmX2NXMXllN2JFLVQ1TEk?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Straits Times",
+                "title": "King Charles’ Christmas speech calls for compassion in an age of rapid tech advances",
+                "link": "https://www.straitstimes.com/king-charles-christmas-speech-calls-for-compassion-in-an-age-of-rapid-tech-advances",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": "King Charles uses his Christmas message to warn about AI (reel)",
+          "source": "AP News · The Straits Times",
+          "sourceNames": [
+            "AP News",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "SG"
+          ],
+          "fundings": [
+            "cooperative",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "x",
+              "by": "realBigBrainAI",
+              "url": "https://x.com/realBigBrainAI/status/2104889019951964624",
+              "page": "The Straits Times",
+              "whose": "other"
+            },
+            {
+              "on": "x",
+              "by": "emilyinpalace",
+              "url": "https://x.com/emilyinpalace/status/2136446383791997109",
+              "page": "The Straits Times",
+              "whose": "other"
+            }
+          ],
+          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPLVNsSC02RkM4TllnaDBlRjBqRGhfN3NKamt1NEVEZDVReVNuNm5NOEdXR1hkbFByMklhTkJIRlBkWGRSYVN3UVN1bEZKR0hqNmc2WHVvM2Z6eXFVMVhRZlpnY3M5ZUlkR2NicUZPYUNiTjdDMjFHZG5ZVkl5bDBabTlIUzlZQ3Y5NjFFQm96WmJmX2NXMXllN2JFLVQ1TEk?oc=5",
+          "summary": "Compassion and selflessness are what sets humans apart from machines, he says in annual message.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Compassion and selflessness are what sets humans apart from machines, he says in annual message.",
+            "Charles, 78, opened by reflecting on a Christmas broadcast made by his great-grandfather, King George V, more than a century ago.",
+            "He spoke of the “almost limitless” potential for both good and harm as technology revolutionises the world."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "While he did not directly refer to artificial intelligence in his speech, Charles has made regulating AI one of his priority interests this year.",
+              "In September and earlier this month, the king used his influence to convene two meetings with executives from Google DeepMind, Nvidia, OpenAI and Anthropic to urge them to ensure that AI is responsibly developed and in the service of people and the planet."
+            ],
+            [
+              "The monarch’s annual holiday message is watched by tens of millions of people in the UK and across the Commonwealth, a voluntary association of 56 independent nations, most of which have historic ties to Britain.",
+              "This year’s festive message saw Charles standing in front of a roaring fire and a Christmas tree at Highgrove, his three-story country mansion in Gloucestershire.",
+              "The speech is one of the rare occasions when Charles is able to voice his own views and doesn’t seek guidance from the government."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPLVNsSC02RkM4TllnaDBlRjBqRGhfN3NKamt1NEVEZDVReVNuNm5NOEdXR1hkbFByMklhTkJIRlBkWGRSYVN3UVN1bEZKR0hqNmc2WHVvM2Z6eXFVMVhRZlpnY3M5ZUlkR2NicUZPYUNiTjdDMjFHZG5ZVkl5bDBabTlIUzlZQ3Y5NjFFQm96WmJmX2NXMXllN2JFLVQ1TEk?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/king-charles-christmas-speech-calls-for-compassion-in-an-age-of-rapid-tech-advances",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-25T16:44:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.8,
+          "articlePhotoError": "AP News: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-5.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/king-charles-christmas-speech-calls-for-compassion-in-an-age-of-rapid-tech-advances",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/39ec70cded7094fdd765101202cd6f98eae6e8ce18552de4d6ce6ed2d8ca7a14?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “King Charles’s Christmas speech calls for compassion in an age of rapid tech advances”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "'Sickos': Trump Targets 'Illegal Immigrants' In Christmas Message",
+          "display": "'Sickos': Trump Targets 'Illegal Immigrants' In Christmas Message",
+          "original": "'Sickos': Trump Targets 'Illegal Immigrants' In Christmas Message",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "'Sickos': Trump Targets 'Illegal Immigrants' In Christmas Message",
+                "link": "https://www.ndtv.com/world-news/sickos-trump-targets-illegal-immigrants-in-christmas-message-12513398#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "'Sickos': Trump's Christmas message targets crime in US cities, illegal immigrants",
+                "link": "https://timesofindia.indiatimes.com/world/us/sickos-trumps-christmas-message-targets-crime-in-us-cities-illegal-immigrants/articleshow/137046350.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Times of India states it as fact: “'Sickos': Trump's Christmas message targets crime in US cities, illegal immigrants”.",
+              "Told only by Indian outlets (NDTV, Times of India) — no outlet from any other country is among the sources."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · Times of India",
+          "sourceNames": [
+            "NDTV",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.ndtv.com/world-news/sickos-trump-targets-illegal-immigrants-in-christmas-message-12513398#publisher=newsstand",
+          "summary": "Trump's latest remark focusses heavily on urban law enforcement and immigration controls.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Trump's latest remark focusses heavily on urban law enforcement and immigration controls."
+          ],
+          "feedImage": "https://c.ndtvimg.com/2026-12/azik10fr4_trump-christmas-eve-afp_625x300_25_December_26.jpeg?im=FaceCrop,algorithm=dnn,width=1280,height=720",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOR3F1M091amxJWERMbkZnVmtkaGZLOXlQT1o1eVNaQ1VNOHByWVN6Y3RiU0s5MWVPRTczeWp6SW4zN2x0T1dtOXpxRXRZeDJ1MFZrMWIxcWV5cnRqampZOHVmVFpiWW9rRG9VRXhGWXhWdGx0R0ZuOEFvWEZrVVB3RC11TXE1NEVBc0hLY2hWaldmT3hENmNDa1lNS1JaMjI1MWs40gGrAUFVX3lxTE1RM2xJa205M3JxWmxXclROSmkwMzN2SGE3a3JrdldKb0xLS0xPQlcyMWRlenVGS0xWZ0d5UlpYYVh5aGEyYS1hUWtBUGdXOEdLNXlMdHlKcUpNYXQzZ0lxT3RoYTRGdDlBSk9NbUJKYjNkaUxqeXZVX0NwbXJ1aDlKb2paUEdLUl9mUEFhTzNKYTEycThxWU1fZFBtTWNjcVB5RWlfR3dicU54cw?oc=5",
+              "source": "NDTV",
+              "feedImage": null,
+              "article": "https://www.ndtv.com/world-news/sickos-trump-targets-illegal-immigrants-in-christmas-message-12513398"
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/sickos-trump-targets-illegal-immigrants-in-christmas-message-12513398#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/azik10fr4_trump-christmas-eve-afp_625x300_25_December_26.jpeg?im=FaceCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/world/us/sickos-trumps-christmas-message-targets-crime-in-us-cities-illegal-immigrants/articleshow/137046350.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-137046376,imgsize-88650.cms"
+            }
+          ],
+          "published": "2026-12-25T18:57:55.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.65,
+          "photo": {
+            "path": "work/photos/world/photo-world-6.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/world-news/sickos-trump-targets-illegal-immigrants-in-christmas-message-12513398#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-12/azik10fr4_trump-christmas-eve-afp_625x300_25_December_26.jpeg?im=FaceCrop,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “'Sickos': Trump Targets 'Illegal Immigrants' In Christmas Message”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "\"Dangerous Escalation\": Kuwait Condemns Drone Attack From Iraqi Territory",
+          "display": "\"Dangerous Escalation\": Kuwait Condemns Drone Attack From Iraqi Territory",
+          "original": "\"Dangerous Escalation\": Kuwait Condemns Drone Attack From Iraqi Territory",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "\"Dangerous Escalation\": Kuwait Condemns Drone Attack From Iraqi Territory",
+                "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNVFNQ3Fhc016RzJzUDNfeWFveVJSelBEQ0JSX2tRdW5qYmhoOGc1elpZUE1zc2tzVkp5eS05aGtZUXN4dmZ4U2luaGRKdGRWeU5BakMzVGY0d0RyTXBnZ1l3WHZldnM4czRINWVPa01zcklJUFpmNXRRbW9yd19WcjU4YTNGV2tDMEpPcFl5OF9mdHBBNmN0cE5JNnVROHhZZGhhQkJIblZNbWR1WXh4RdIBuAFBVV95cUxNcmthQWlVbmJvNmNUQmFVUHo5QTk4dVdscm5QUldZcDl1UEkteDQ2YlRmQk5IeG9KbDd6Yl8tbTdzeXVzc1ZMSHFDNUNHVjY3M0dYVGJSUUpxMkxCc0FOZWxLVzIwR0ttZ2treVpQZFBaTzl5QkRUZF9mTzZYNmhGSnhlTnZJeTRueTdTazd2U1FLOHh4YUZ2M2tJVkptd3NjZEVnb2pkeHk5YU0tX0RkWlBtUjZNLXFi?oc=5",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Dawn",
+                "title": "Thursday drone attacks on Kuwait were launched from Iraqi territory: Kuwaiti foreign ministry",
+                "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPWUQ1OGpZaEVKM0d4aVZHYTZabHg5ZzRHZEU3eDZEdzRNZ3lHVlRJeWRYYkQ5X01LVVR5RGlJbjNVN294dmYzdGhmQTV6T0F4RU1KM042Tlc5VU4yeE9vMzAybVdFOWVHVHlCb3J4cDd0VU9tdDRFaG1iRHk2UjNhbUdBeTJiY051Z3dwb1pvOUQtNmlHVTNpa1YxcVByX0FLUnduemdXRDZDeU5teHhFa2xfY2d6dnBLSWRQRkktU3ByTEY3?oc=5",
+                "owner": "Pakistan Herald Publications",
+                "funding": "commercial",
+                "country": "PK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Dawn states it as fact: “Thursday drone attacks on Kuwait were launched from Iraqi territory: Kuwaiti foreign ministry”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · Dawn",
+          "sourceNames": [
+            "NDTV",
+            "Dawn"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Pakistan Herald Publications"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN",
+            "PK"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNVFNQ3Fhc016RzJzUDNfeWFveVJSelBEQ0JSX2tRdW5qYmhoOGc1elpZUE1zc2tzVkp5eS05aGtZUXN4dmZ4U2luaGRKdGRWeU5BakMzVGY0d0RyTXBnZ1l3WHZldnM4czRINWVPa01zcklJUFpmNXRRbW9yd19WcjU4YTNGV2tDMEpPcFl5OF9mdHBBNmN0cE5JNnVROHhZZGhhQkJIblZNbWR1WXh4RdIBuAFBVV95cUxNcmthQWlVbmJvNmNUQmFVUHo5QTk4dVdscm5QUldZcDl1UEkteDQ2YlRmQk5IeG9KbDd6Yl8tbTdzeXVzc1ZMSHFDNUNHVjY3M0dYVGJSUUpxMkxCc0FOZWxLVzIwR0ttZ2treVpQZFBaTzl5QkRUZF9mTzZYNmhGSnhlTnZJeTRueTdTazd2U1FLOHh4YUZ2M2tJVkptd3NjZEVnb2pkeHk5YU0tX0RkWlBtUjZNLXFi?oc=5",
+          "summary": "The foreign ministry in a statement expressed its \"denunciation, in the strongest terms, of the heinous attacks carried out by factions, militias and armed groups from Iraqi territory against the country\".",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The foreign ministry in a statement expressed its \"denunciation, in the strongest terms, of the heinous attacks carried out by factions, militias and armed groups from Iraqi territory against the country\"."
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPNVFNQ3Fhc016RzJzUDNfeWFveVJSelBEQ0JSX2tRdW5qYmhoOGc1elpZUE1zc2tzVkp5eS05aGtZUXN4dmZ4U2luaGRKdGRWeU5BakMzVGY0d0RyTXBnZ1l3WHZldnM4czRINWVPa01zcklJUFpmNXRRbW9yd19WcjU4YTNGV2tDMEpPcFl5OF9mdHBBNmN0cE5JNnVROHhZZGhhQkJIblZNbWR1WXh4RdIBuAFBVV95cUxNcmthQWlVbmJvNmNUQmFVUHo5QTk4dVdscm5QUldZcDl1UEkteDQ2YlRmQk5IeG9KbDd6Yl8tbTdzeXVzc1ZMSHFDNUNHVjY3M0dYVGJSUUpxMkxCc0FOZWxLVzIwR0ttZ2treVpQZFBaTzl5QkRUZF9mTzZYNmhGSnhlTnZJeTRueTdTazd2U1FLOHh4YUZ2M2tJVkptd3NjZEVnb2pkeHk5YU0tX0RkWlBtUjZNLXFi?oc=5",
+              "source": "NDTV",
+              "feedImage": null,
+              "article": "https://www.ndtv.com/world-news/dangerous-escalation-kuwait-condemns-drone-attack-from-iraqi-territory-12513394"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPWUQ1OGpZaEVKM0d4aVZHYTZabHg5ZzRHZEU3eDZEdzRNZ3lHVlRJeWRYYkQ5X01LVVR5RGlJbjNVN294dmYzdGhmQTV6T0F4RU1KM042Tlc5VU4yeE9vMzAybVdFOWVHVHlCb3J4cDd0VU9tdDRFaG1iRHk2UjNhbUdBeTJiY051Z3dwb1pvOUQtNmlHVTNpa1YxcVByX0FLUnduemdXRDZDeU5teHhFa2xfY2d6dnBLSWRQRkktU3ByTEY3?oc=5",
+              "source": "Dawn",
+              "feedImage": null,
+              "article": "https://www.dawn.com/news/2053740/thursday-drone-attacks-on-kuwait-were-launched-from-iraqi-territory-kuwaiti-foreign-ministry"
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/dangerous-escalation-kuwait-condemns-drone-attack-from-iraqi-territory-12513394#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-07/f654ucus_kuwait_625x300_17_July_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            }
+          ],
+          "published": "2026-12-25T18:44:56.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.65,
+          "articlePhotoError": "NDTV: HTTP 403; Dawn: HTTP 403; NDTV: HTTP 403",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “\"Dangerous Escalation\": Kuwait Condemns Drone Attack From Iraqi Territory”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Death toll in Peru rises to 73 after mudslide triggered by heavy rains, dozens missing",
+          "files": [
+            "data/editions/2026-12-26/world/1/slide-1.jpg",
+            "data/editions/2026-12-26/world/1/slide-2.jpg",
+            "data/editions/2026-12-26/world/1/slide-3.jpg",
+            "data/editions/2026-12-26/world/1/slide-4.jpg",
+            "data/editions/2026-12-26/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-26/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-26/world/1/small.jpg",
+          "drawn": "2026-12-26T02:36:52.144Z",
+          "alts": "data/editions/2026-12-26/world/1/alt.json",
+          "caption": "data/editions/2026-12-26/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "North Korea’s Kim opens ski resort, hails it as mark of ‘civilised life’",
+          "files": [
+            "data/editions/2026-12-26/world/2/slide-1.jpg",
+            "data/editions/2026-12-26/world/2/slide-2.jpg",
+            "data/editions/2026-12-26/world/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-26/world/2/slide-1.jpg",
+          "small": "data/editions/2026-12-26/world/2/small.jpg",
+          "drawn": "2026-12-26T02:36:55.505Z",
+          "alts": "data/editions/2026-12-26/world/2/alt.json",
+          "caption": "data/editions/2026-12-26/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "Serbia's presidential frontrunner says blast cause unknown, too soon to blame Russia",
+          "files": [
+            "data/editions/2026-12-26/world/3/slide-1.jpg",
+            "data/editions/2026-12-26/world/3/slide-2.jpg",
+            "data/editions/2026-12-26/world/3/slide-3.jpg",
+            "data/editions/2026-12-26/world/3/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-26/world/3/slide-1.jpg",
+          "small": "data/editions/2026-12-26/world/3/small.jpg",
+          "drawn": "2026-12-26T02:37:00.084Z",
+          "alts": "data/editions/2026-12-26/world/3/alt.json",
+          "caption": "data/editions/2026-12-26/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-4",
+          "story": "King Charles’s Christmas speech calls for compassion in an age of rapid tech advances",
+          "files": [
+            "data/editions/2026-12-26/world/4/slide-1.jpg",
+            "data/editions/2026-12-26/world/4/slide-2.jpg",
+            "data/editions/2026-12-26/world/4/slide-3.jpg",
+            "data/editions/2026-12-26/world/4/slide-4.jpg",
+            "data/editions/2026-12-26/world/4/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-26/world/4/slide-1.jpg",
+          "small": "data/editions/2026-12-26/world/4/small.jpg",
+          "drawn": "2026-12-26T02:37:05.220Z",
+          "alts": "data/editions/2026-12-26/world/4/alt.json",
+          "caption": "data/editions/2026-12-26/caption-world-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-5",
+          "story": "'Sickos': Trump Targets 'Illegal Immigrants' In Christmas Message",
+          "files": [
+            "data/editions/2026-12-26/world/5/slide-1.jpg",
+            "data/editions/2026-12-26/world/5/slide-2.jpg",
+            "data/editions/2026-12-26/world/5/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-26/world/5/slide-1.jpg",
+          "small": "data/editions/2026-12-26/world/5/small.jpg",
+          "drawn": "2026-12-26T02:37:08.531Z",
+          "alts": "data/editions/2026-12-26/world/5/alt.json",
+          "caption": "data/editions/2026-12-26/caption-world-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-6",
+          "story": "\"Dangerous Escalation\": Kuwait Condemns Drone Attack From Iraqi Territory",
+          "files": [
+            "data/editions/2026-12-26/world/6/slide-1.jpg",
+            "data/editions/2026-12-26/world/6/slide-2.jpg",
+            "data/editions/2026-12-26/world/6/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-26/world/6/slide-1.jpg",
+          "small": "data/editions/2026-12-26/world/6/small.jpg",
+          "drawn": "2026-12-26T02:37:11.556Z",
+          "alts": "data/editions/2026-12-26/world/6/alt.json",
+          "caption": "data/editions/2026-12-26/caption-world-6.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "TECHNOLOGY",
+      "stories": [
+        {
+          "headline": "China warns of 'chaos' if Trump signs AI chip export control Bill",
+          "display": "China warns of 'chaos' if Trump signs AI chip export control Bill",
+          "original": "China warns of 'chaos' if Trump signs AI chip export control Bill",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "desk": "tech",
+          "framing": {
+            "versions": [
+              {
+                "source": "Business Standard",
+                "title": "China warns of 'chaos' if Trump signs AI chip export control Bill",
+                "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOTnR2NWRBaFU1VFFjWXBJQ0NuUGVkWWUyU2pGMVNzSll4S3FkY0FjNzJPbjNhRlR1UzQ2TmlmR09ndlEwTDByZEQ2VlY5STJYcFc2Wkk0WmdPNVJlUmw2UEFHNjhRLVA0UDBlU1VHc3BSTDl6THltWm9razVSS2h0VTNIRmdNU0d6VTdMUl9uOGNBZ3BveU1NcE5zdjdkWENmVWViZ1NpVWt0alZlekxGdFRGNnZMRk1qVGdoc25wQVdFYS0tOUxj0gHMAUFVX3lxTFBlek5sWXZPQmdYazI1NXFWVXUtRmhObU5lWFVhWkxUdjRtNjdSQlBWWXRPOUp4a0dSWUxJTjR2RXhlSkdDelhVaEVMTE9SQ0FYR3p2VFNpVTJtekNEMjM1a19XM25CUW1iNEV5cHEzdE10RFhTVTJxNWNzdXBTRTJNX0xvRnV4M281MmZveE10dlp1OTQ0aU9vZHdzaFFWMDhUMjZ0cVVRWmJPRFhscHAta3hla2d5OFQyVVpiU0xBQndYMWJMUXlSM0dldQ?oc=5",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "BBC News",
+                "title": "China warns of global economic chaos over US chip law",
+                "link": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC News · Business Standard",
+          "sourceNames": [
+            "BBC News",
+            "Business Standard"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)",
+            "Business Standard Pvt Ltd"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOTnR2NWRBaFU1VFFjWXBJQ0NuUGVkWWUyU2pGMVNzSll4S3FkY0FjNzJPbjNhRlR1UzQ2TmlmR09ndlEwTDByZEQ2VlY5STJYcFc2Wkk0WmdPNVJlUmw2UEFHNjhRLVA0UDBlU1VHc3BSTDl6THltWm9razVSS2h0VTNIRmdNU0d6VTdMUl9uOGNBZ3BveU1NcE5zdjdkWENmVWViZ1NpVWt0alZlekxGdFRGNnZMRk1qVGdoc25wQVdFYS0tOUxj0gHMAUFVX3lxTFBlek5sWXZPQmdYazI1NXFWVXUtRmhObU5lWFVhWkxUdjRtNjdSQlBWWXRPOUp4a0dSWUxJTjR2RXhlSkdDelhVaEVMTE9SQ0FYR3p2VFNpVTJtekNEMjM1a19XM25CUW1iNEV5cHEzdE10RFhTVTJxNWNzdXBTRTJNX0xvRnV4M281MmZveE10dlp1OTQ0aU9vZHdzaFFWMDhUMjZ0cVVRWmJPRFhscHAta3hla2d5OFQyVVpiU0xBQndYMWJMUXlSM0dldQ?oc=5",
+          "summary": "Trump has acknowledged that the legislation would \"likely cause a large-scale trade war, and worse\".",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Trump has acknowledged that the legislation would \"likely cause a large-scale trade war, and worse\".",
+            "China has warned that new US controls on chip exports will lead to \"massive disruption and chaos in international supply chains\" if they become law.",
+            "Late on Thursday, President Trump said \"I'll sign it\" after Congress passed the legislation earlier in the week."
+          ],
+          "readFrom": "BBC News",
+          "more": [
+            [
+              "In an unusually strong and direct statement on its website, the Chinese Commerce Ministry said the legislation \"seriously interferes with the sovereignty of other countries\" and \"severely undermines the international economic and trade order\".",
+              "It added that \"China will definitely take resolute countermeasures\" to protect its own interests.",
+              "The raw materials are crucial to much technology manufacturing, including computer chips."
+            ],
+            [
+              "The most advanced technology is crucial to the AI race, and scrutiny over it has increased because of the Nvidia scandal.",
+              "\"If the US legislation is implemented, it will inevitably trigger massive disruption and chaos in international supply chains, and the US should bear full responsibility for this,\" the statement said.",
+              "The strength of the language used in the Chinese statement calls into question the extension to the trade war truce that the world's two biggest economies announced earlier this week."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e9b7/live/60f9b700-006d-11f2-857b-116d6e26972c.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOTnR2NWRBaFU1VFFjWXBJQ0NuUGVkWWUyU2pGMVNzSll4S3FkY0FjNzJPbjNhRlR1UzQ2TmlmR09ndlEwTDByZEQ2VlY5STJYcFc2Wkk0WmdPNVJlUmw2UEFHNjhRLVA0UDBlU1VHc3BSTDl6THltWm9razVSS2h0VTNIRmdNU0d6VTdMUl9uOGNBZ3BveU1NcE5zdjdkWENmVWViZ1NpVWt0alZlekxGdFRGNnZMRk1qVGdoc25wQVdFYS0tOUxj0gHMAUFVX3lxTFBlek5sWXZPQmdYazI1NXFWVXUtRmhObU5lWFVhWkxUdjRtNjdSQlBWWXRPOUp4a0dSWUxJTjR2RXhlSkdDelhVaEVMTE9SQ0FYR3p2VFNpVTJtekNEMjM1a19XM25CUW1iNEV5cHEzdE10RFhTVTJxNWNzdXBTRTJNX0xvRnV4M281MmZveE10dlp1OTQ0aU9vZHdzaFFWMDhUMjZ0cVVRWmJPRFhscHAta3hla2d5OFQyVVpiU0xBQndYMWJMUXlSM0dldQ?oc=5",
+              "source": "Business Standard",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-25T16:58:51.000Z",
+          "topic": "world",
+          "section": "tech",
+          "tier": "significant",
+          "score": 11.1,
+          "photo": {
+            "path": "work/photos/tech/photo-tech-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/e9b7/live/60f9b700-006d-11f2-857b-116d6e26972c.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “China warns of 'chaos' if Trump signs AI chip export control Bill”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "WeWork India signs Rs 464-crore managed office deal with Amgen Technology in Hyderabad",
+          "display": "WeWork India signs Rs 464-crore managed office deal with Amgen Technology in Hyderabad",
+          "original": "WeWork India signs Rs 464-crore managed office deal with Amgen Technology in Hyderabad",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "TECHNOLOGY",
+          "desk": "tech",
+          "framing": {
+            "versions": [
+              {
+                "source": "Moneycontrol.com",
+                "title": "WeWork India signs Rs 464-crore managed office deal with Amgen Technology in Hyderabad",
+                "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPb0RUNWI5WjFlcWUtZE9ocjJPbkl5WWdnejhyM0NWTERJSnFOMTVkRzIzaUpVN0RZTUd3YTVpaFpJRGtQMFRqWThzT3ZLWHZkVm1kdEtOX2otMnMwQzV4ZTFtWFZxU3Q5cnZQZjhhbHpmRy1wSk1OaGRzY1dmLTRsUFFMWTY4OFRKeHVKQjRrMFNTMjgyOGlSZXBrT2EtY0lCRFlic2VSYzMyaVJHOUVRUjB0d3FsUGFWbEhYTkE4UFZGd2NEQjhLbzhtOFBiZ1c5N0pySEhkTUdweE5qVEhCNGpYMm40c2tQUEg3UXE1RUfSAfABQVVfeXFMT29EVDViOVoxZXFlLWRPaHIyT25JeVlnZ3o4cjNDVkxESUpxTjE1ZEcyM2lKVTdEWU1Hd2E1aWhaSURrUDBUalk4c092S1h2ZFZtZHRLTl9qLTJzMEM1eGUxbVhWcVN0OXJ2UGY4YWx6ZkctcEpNTmhkc2NXZi00bFBRTFk2ODhUSnh1SkI0azBTUzI4MjhpUmVwa09hLWNJQkRZYnNlUmMzMmlSRzlFUVIwdHdxbFBhVmxIWE5BOFBWRndjREI4S284bThQYmdXOTdKckhIZE1HcHhOalRIQjRqWDJuNHNrUFBIN1FxNUVH?oc=5",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Moneycontrol.com",
+          "sourceNames": [
+            "Moneycontrol.com"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Reliance Industries"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "says how many people it happened to",
+            "it happened where the readers are"
+          ],
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPb0RUNWI5WjFlcWUtZE9ocjJPbkl5WWdnejhyM0NWTERJSnFOMTVkRzIzaUpVN0RZTUd3YTVpaFpJRGtQMFRqWThzT3ZLWHZkVm1kdEtOX2otMnMwQzV4ZTFtWFZxU3Q5cnZQZjhhbHpmRy1wSk1OaGRzY1dmLTRsUFFMWTY4OFRKeHVKQjRrMFNTMjgyOGlSZXBrT2EtY0lCRFlic2VSYzMyaVJHOUVRUjB0d3FsUGFWbEhYTkE4UFZGd2NEQjhLbzhtOFBiZ1c5N0pySEhkTUdweE5qVEhCNGpYMm40c2tQUEg3UXE1RUfSAfABQVVfeXFMT29EVDViOVoxZXFlLWRPaHIyT25JeVlnZ3o4cjNDVkxESUpxTjE1ZEcyM2lKVTdEWU1Hd2E1aWhaSURrUDBUalk4c092S1h2ZFZtZHRLTl9qLTJzMEM1eGUxbVhWcVN0OXJ2UGY4YWx6ZkctcEpNTmhkc2NXZi00bFBRTFk2ODhUSnh1SkI0azBTUzI4MjhpUmVwa09hLWNJQkRZYnNlUmMzMmlSRzlFUVIwdHdxbFBhVmxIWE5BOFBWRndjREI4S284bThQYmdXOTdKckhIZE1HcHhOalRIQjRqWDJuNHNrUFBIN1FxNUVH?oc=5",
+          "summary": "On November 12, the company had informed about a capacity addition in Hyderabad admeasuring 3,13,633 square feet.",
+          "summaryFrom": "article",
+          "details": [
+            "On November 12, the company had informed about a capacity addition in Hyderabad admeasuring 3,13,633 square feet.",
+            "In a regulatory filing on Friday, the company said it has entered into a membership agreement for a managed office with Amgen Technology Private Limited.",
+            "The agreement has been executed to operationalise and commercialise the leased capacity at Phoenix Equinox, Hyderabad."
+          ],
+          "readFrom": "Moneycontrol.com",
+          "more": [
+            [
+              "The agreement entails the design, development, fit-out, and ongoing management of a dedicated managed office workspace, comprising an area of 3,13,633 sq ft, for Amgen Technology.",
+              "The office space is located in the Phoenix Equinox complex, Hyderabad.",
+              "The agreement has a tenure of 31 months commencing from Phase 1 handover on February 15, 2027."
+            ],
+            [
+              "The size of the contract is Rs 464.20 crore (excluding applicable taxes) for a tenure of 31 months.",
+              "Earlier this week, WeWork India said it will invest Rs 48 crore to set up a co-working centre in Bengaluru, comprising nearly 2,900 desks, as part of its expansion plan amid rising demand for managed workspaces.",
+              "The company had a capacity of 1,45,280 desks at the end of the September quarter."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPb0RUNWI5WjFlcWUtZE9ocjJPbkl5WWdnejhyM0NWTERJSnFOMTVkRzIzaUpVN0RZTUd3YTVpaFpJRGtQMFRqWThzT3ZLWHZkVm1kdEtOX2otMnMwQzV4ZTFtWFZxU3Q5cnZQZjhhbHpmRy1wSk1OaGRzY1dmLTRsUFFMWTY4OFRKeHVKQjRrMFNTMjgyOGlSZXBrT2EtY0lCRFlic2VSYzMyaVJHOUVRUjB0d3FsUGFWbEhYTkE4UFZGd2NEQjhLbzhtOFBiZ1c5N0pySEhkTUdweE5qVEhCNGpYMm40c2tQUEg3UXE1RUfSAfABQVVfeXFMT29EVDViOVoxZXFlLWRPaHIyT25JeVlnZ3o4cjNDVkxESUpxTjE1ZEcyM2lKVTdEWU1Hd2E1aWhaSURrUDBUalk4c092S1h2ZFZtZHRLTl9qLTJzMEM1eGUxbVhWcVN0OXJ2UGY4YWx6ZkctcEpNTmhkc2NXZi00bFBRTFk2ODhUSnh1SkI0azBTUzI4MjhpUmVwa09hLWNJQkRZYnNlUmMzMmlSRzlFUVIwdHdxbFBhVmxIWE5BOFBWRndjREI4S284bThQYmdXOTdKckhIZE1HcHhOalRIQjRqWDJuNHNrUFBIN1FxNUVH?oc=5",
+              "source": "Moneycontrol.com",
+              "feedImage": null,
+              "article": "https://www.moneycontrol.com/news/business/real-estate/wework-india-signs-rs-464-crore-managed-office-deal-with-amgen-technology-in-hyderabad-14111487.html/amp"
+            }
+          ],
+          "published": "2026-12-25T19:09:03.000Z",
+          "topic": "tech",
+          "section": "tech",
+          "tier": "notable",
+          "score": 6.55,
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “WeWork India signs Rs 464-crore managed office deal with Amgen Technology in Hyderabad”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "tech-1",
+          "story": "China warns of 'chaos' if Trump signs AI chip export control Bill",
+          "files": [
+            "data/editions/2026-12-26/tech/1/slide-1.jpg",
+            "data/editions/2026-12-26/tech/1/slide-2.jpg",
+            "data/editions/2026-12-26/tech/1/slide-3.jpg",
+            "data/editions/2026-12-26/tech/1/slide-4.jpg",
+            "data/editions/2026-12-26/tech/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-26/tech/1/slide-1.jpg",
+          "small": "data/editions/2026-12-26/tech/1/small.jpg",
+          "drawn": "2026-12-26T02:37:17.136Z",
+          "alts": "data/editions/2026-12-26/tech/1/alt.json",
+          "caption": "data/editions/2026-12-26/caption-tech-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "tech-2",
+          "story": "WeWork India signs Rs 464-crore managed office deal with Amgen Technology in Hyderabad",
+          "files": [
+            "data/editions/2026-12-26/tech/2/slide-1.jpg",
+            "data/editions/2026-12-26/tech/2/slide-2.jpg",
+            "data/editions/2026-12-26/tech/2/slide-3.jpg",
+            "data/editions/2026-12-26/tech/2/slide-4.jpg",
+            "data/editions/2026-12-26/tech/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-26/tech/2/slide-1.jpg",
+          "small": "data/editions/2026-12-26/tech/2/small.jpg",
+          "drawn": "2026-12-26T02:37:21.908Z",
+          "alts": "data/editions/2026-12-26/tech/2/alt.json",
+          "caption": "data/editions/2026-12-26/caption-tech-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Zaire Franklin says family received threats after Packers LB’s controversial play involving Bears RB Kyle Monangai",
+          "display": "Zaire Franklin says family received threats after Packers LB’s controversial play involving Bears RB Kyle Monangai",
+          "original": "Zaire Franklin says family received threats after Packers LB’s controversial play involving Bears RB Kyle Monangai",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Zaire Franklin says family received threats after Packers LB’s controversial play involving Bears RB Kyle Monangai",
+                "link": "https://www.hindustantimes.com/sports/us-sports/zaire-franklin-says-family-received-threats-after-packers-lb-s-controversial-play-involving-bears-rb-kyle-monangai-101798244540062.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "AP News",
+                "title": "Packers LB Zaire Franklin says his family was threatened after play with Bears RB Kyle Monangai",
+                "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQYkxjUmF5YzZPVkI5clVaLW1VcnlFa2Vmb0ZGLXZjbGdRelpFb3BBajNnQ1hpcE5WRzQ3UklLT2ZBbWdNazJ5cU1tN1piaXRyM2hhRmZzeThJazJiV3pkVzRkSEV2c05VVFhQSk40WlZRaEVQZFdpTGFfQTV4dGxOMnhta293SDl6S3UzUEdVcGpFUEtFeUlzOTRZUnQ?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Reuters",
+                "title": "Bears RB Kyle Monangai hurt, Packers LB Zaire Franklin denies 'dirty' play",
+                "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNRGxjd2EzdUxVZm42d0ZCMHZTS245NWZlVXR1c0YzVjRXQS1ra2VOMUtsT181TFlIN3BzbWh1N3NrYVhkTjIxUUFpek5HQlhXY0ZqZzI2RUZoV2wtd21vSm44b1FsWmxhTzBrNUttaXJBaGJaNzZISVRRcldPU0NpbVN1REV6WldLdUpXUGNQS09iMXJPRlctR2tHZ1FBUjVwV1huZFFkLVZiTHVzUUlMYWFBMnlEaXpMRnFj?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · AP News · Hindustan Times",
+          "sourceNames": [
+            "Reuters",
+            "AP News",
+            "Hindustan Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "AP (member cooperative)",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "US",
+            "IN"
+          ],
+          "fundings": [
+            "trust",
+            "cooperative",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.hindustantimes.com/sports/us-sports/zaire-franklin-says-family-received-threats-after-packers-lb-s-controversial-play-involving-bears-rb-kyle-monangai-101798244540062.html",
+          "summary": "Zaire Franklin held onto Kyle Monangai's left leg after making the tackle, and he pulled up while the running back was standing near the home sideline.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Zaire Franklin held onto Kyle Monangai's left leg after making the tackle, and he pulled up while the running back was standing near the home sideline.",
+            "Franklin was in coverage on a 1-yard reception for Monangai with about three minutes left in Green Bay's 21-19 loss at Soldier Field.",
+            "Monangai then went down, holding his left knee, and the crowd of 60,188 booed as some of the Bears motioned and yelled in Franklin's direction."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "The 30-year-old Franklin was acquired in a March trade with Indianapolis after spending his first eight seasons with the Colts.",
+              "He said he would put his reputation up against anybody in the league.",
+              "The 24-year-old Monangai was carted from the sideline to the locker room."
+            ],
+            [
+              "Bears defensive tackle Jeffery Simmons patted him on the back before he was driven away with a towel draped over his head.",
+              "While Lukas Van Ness was flagged for roughing the passer on the play, Franklin wasn’t called for a penalty.",
+              "“I think it was a little extra,” Simmons said."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/26/1600x900/logo/FBN-SPO-MIAMI-DOLPHINS-V-GREEN-BAY-PACKERS-50_1798_1798244944140_8s3E_1798244944315_53EA_0a0652ec-15fe-4a80-aa9c-7c8b62bf5739_UOLm.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNRGxjd2EzdUxVZm42d0ZCMHZTS245NWZlVXR1c0YzVjRXQS1ra2VOMUtsT181TFlIN3BzbWh1N3NrYVhkTjIxUUFpek5HQlhXY0ZqZzI2RUZoV2wtd21vSm44b1FsWmxhTzBrNUttaXJBaGJaNzZISVRRcldPU0NpbVN1REV6WldLdUpXUGNQS09iMXJPRlctR2tHZ1FBUjVwV1huZFFkLVZiTHVzUUlMYWFBMnlEaXpMRnFj?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQYkxjUmF5YzZPVkI5clVaLW1VcnlFa2Vmb0ZGLXZjbGdRelpFb3BBajNnQ1hpcE5WRzQ3UklLT2ZBbWdNazJ5cU1tN1piaXRyM2hhRmZzeThJazJiV3pkVzRkSEV2c05VVFhQSk40WlZRaEVQZFdpTGFfQTV4dGxOMnhta293SDl6S3UzUEdVcGpFUEtFeUlzOTRZUnQ?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/sports/us-sports/zaire-franklin-says-family-received-threats-after-packers-lb-s-controversial-play-involving-bears-rb-kyle-monangai-101798244540062.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/26/1600x900/logo/FBN-SPO-MIAMI-DOLPHINS-V-GREEN-BAY-PACKERS-50_1798_1798244944140_8s3E_1798244944315_53EA_0a0652ec-15fe-4a80-aa9c-7c8b62bf5739_UOLm.jpg"
+            }
+          ],
+          "published": "2026-12-26T00:37:26.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 10.05,
+          "articlePhotoError": "Reuters: the article declares no picture; AP News: the article declares no picture; Hindustan Times: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Zaire Franklin says family received threats after Packers LB’s controversial play involving Bears RB Kyle Monangai”."
+        },
+        {
+          "headline": "Why December 26 Is Called Boxing Day, And How The Iconic Test Match Tradition Began",
+          "display": "Why December 26 Is Called Boxing Day, And How The Iconic Test Match Tradition Began",
+          "original": "Why December 26 Is Called Boxing Day, And How The Iconic Test Match Tradition Began",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Outlook India",
+                "title": "Why December 26 Is Called Boxing Day, And How The Iconic Test Match Tradition Began",
+                "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNeklOLVBUNkhWTjIzX05aM1ZZX2llQ1J4U3VhakxRMVA1VkZXeXRYbmMtNUhqYWpCQk5vYTFHcFVwZjc4VEJ4UkxuRnUtYVhaT1JROE14c2plSUVkbS1GNWk4TG5nUEw4cjdpQjZWVUxvN1pUcGxDTjdpSVZNMG1CTDhxYldCUmdwMHZvYUhENnVQMmM3TFQyZm11TWktc3ZZVTVIQXQ3cmlvVmxIRHUxb3RPN1BZSEFJVWxWMW43VkRmRldZQS0wbmtn0gHXAUFVX3lxTE5vNEJLQ1pZaThwOUVrdHhCWWc0QlhSb2EyNTFrTGJNajR5SkRYVWo5T1FVVjcxM0dKX0lHVjE5RmY2S0JhcWgzdUZ1aWFMZnUxZHRvdlVzdVlSemNwMG1PT0dVbmFoVnFSdUs0QmR1dDM5Q0tBVG9MM3RDMXdCOHZ5Y0dHTmN5MmlHME40MExxMEdTQ3p2UWhldmN5TkhINVJ6RGFiY0lnbDZSOHVyMDNfQmVuQ0FrOEZFQVFGcTc3a0s5RG9yUFN1M0tVb1JBT09BNml6eFNj?oc=5",
+                "owner": "Rajan Raheja Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "MillenniumPost",
+                "title": "Why it’s called Boxing Day—and why Dec 26 still rules Test cricket",
+                "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOeU9UelFqRXlUamhGYlJqejRsUmNuQmF4VTlKeXRQdHZOTGY2SHRSaWoyRm01elNXd0huUTlrSEcyV0tHekFrYlZlZTZUMUZ5RVNuUEQ2WlhaZExjSW4yVVpDZ0tITlpPOVpTcGtRUEVDTW9lUWtDS3R1T0ZITEx6VGJacWFralJUcllkcm9TSUh1U1poSVF4VmkwUHdyanVrdjVZcE1rN0lrLV9R0gGyAUFVX3lxTFAtck5lTG0tZXZtRVZRa1lnbnBNaExEMWJmWnBrbUhINVlhLU9yMzhQLVZibC1sWk10MmlMbVZlZ3Y5Y1Q0U0QxVGI1X05jZ1ZQYlliQmZuX3VlS2dOMnBFTGdHOWc3bk9pV081elJsU2JiOFplN0wwVk1JcTZTRkl0V2lCVTRVVloweHpWODliQzhmcV9RTlBKNFZESTJWZzRZSk1XU2lUMVNySVJscjN1cXc?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Why is December 26 called Boxing Day? History, origin and scheduled for 2026",
+                "link": "https://timesofindia.indiatimes.com/sports/cricket/news/why-is-december-26-called-boxing-day-history-origin-and-two-big-test-matches-scheduled-for-2026/articleshow/137043918.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · Outlook India · MillenniumPost",
+          "sourceNames": [
+            "Times of India",
+            "Outlook India",
+            "MillenniumPost"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "Rajan Raheja Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "trending": [
+            {
+              "name": "26 december",
+              "on": "Google"
+            }
+          ],
+          "trendPick": true,
+          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNeklOLVBUNkhWTjIzX05aM1ZZX2llQ1J4U3VhakxRMVA1VkZXeXRYbmMtNUhqYWpCQk5vYTFHcFVwZjc4VEJ4UkxuRnUtYVhaT1JROE14c2plSUVkbS1GNWk4TG5nUEw4cjdpQjZWVUxvN1pUcGxDTjdpSVZNMG1CTDhxYldCUmdwMHZvYUhENnVQMmM3TFQyZm11TWktc3ZZVTVIQXQ3cmlvVmxIRHUxb3RPN1BZSEFJVWxWMW43VkRmRldZQS0wbmtn0gHXAUFVX3lxTE5vNEJLQ1pZaThwOUVrdHhCWWc0QlhSb2EyNTFrTGJNajR5SkRYVWo5T1FVVjcxM0dKX0lHVjE5RmY2S0JhcWgzdUZ1aWFMZnUxZHRvdlVzdVlSemNwMG1PT0dVbmFoVnFSdUs0QmR1dDM5Q0tBVG9MM3RDMXdCOHZ5Y0dHTmN5MmlHME40MExxMEdTQ3p2UWhldmN5TkhINVJ6RGFiY0lnbDZSOHVyMDNfQmVuQ0FrOEZFQVFGcTc3a0s5RG9yUFN1M0tVb1JBT09BNml6eFNj?oc=5",
+          "summary": "Once Christmas Day’s lull passes, December 26 turns the sporting calendar on its head.",
+          "summaryFrom": "article",
+          "details": [
+            "Once Christmas Day’s lull passes, December 26 turns the sporting calendar on its head.",
+            "In Australia and South Africa—and across much of the Commonwealth—five-day Test cricket takes over the post-holiday stretch, pairing summer crowds with red-ball drama.",
+            "Despite casual assumptions, the label has nothing to do with gloves or a canvas."
+          ],
+          "readFrom": "MillenniumPost",
+          "more": [
+            [
+              "Boxing Day dates back to 19th-century Britain during Queen Victoria’s reign, rooted in two overlapping customs.",
+              "Under the “Christmas box” tradition, wealthy employers gave servants, tradespeople, and workers a day off on December 26 along with a box of gifts, cash bonuses, or leftover holiday food.",
+              "The date also coincides with the Feast of St. Stephen, long tied to charity, when churches opened Advent and Christmas alms boxes to distribute donations to the poor."
+            ],
+            [
+              "Below the equator, that calendar slot lands in peak summer, turning multi-day outdoor fixtures into a natural centerpiece for families on holiday.",
+              "South Africa and New Zealand have hosted festive December 26 matches of their own, yet the fixture’s global shorthand remains the Melbourne Cricket Ground.",
+              "Tests fighting to avoid a first home series defeat to the visitors since 1985–86, while a draw guarantees the Black Caps cannot lose the series."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/cricket/news/why-is-december-26-called-boxing-day-history-origin-and-two-big-test-matches-scheduled-for-2026/articleshow/137043918.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-137044743,imgsize-245526.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNeklOLVBUNkhWTjIzX05aM1ZZX2llQ1J4U3VhakxRMVA1VkZXeXRYbmMtNUhqYWpCQk5vYTFHcFVwZjc4VEJ4UkxuRnUtYVhaT1JROE14c2plSUVkbS1GNWk4TG5nUEw4cjdpQjZWVUxvN1pUcGxDTjdpSVZNMG1CTDhxYldCUmdwMHZvYUhENnVQMmM3TFQyZm11TWktc3ZZVTVIQXQ3cmlvVmxIRHUxb3RPN1BZSEFJVWxWMW43VkRmRldZQS0wbmtn0gHXAUFVX3lxTE5vNEJLQ1pZaThwOUVrdHhCWWc0QlhSb2EyNTFrTGJNajR5SkRYVWo5T1FVVjcxM0dKX0lHVjE5RmY2S0JhcWgzdUZ1aWFMZnUxZHRvdlVzdVlSemNwMG1PT0dVbmFoVnFSdUs0QmR1dDM5Q0tBVG9MM3RDMXdCOHZ5Y0dHTmN5MmlHME40MExxMEdTQ3p2UWhldmN5TkhINVJ6RGFiY0lnbDZSOHVyMDNfQmVuQ0FrOEZFQVFGcTc3a0s5RG9yUFN1M0tVb1JBT09BNml6eFNj?oc=5",
+              "source": "Outlook India",
+              "feedImage": null,
+              "article": "https://www.outlookindia.com/sports/cricket/why-december-26-called-boxing-day-history-test-match-tradition-2026-fixtures-explainer"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOeU9UelFqRXlUamhGYlJqejRsUmNuQmF4VTlKeXRQdHZOTGY2SHRSaWoyRm01elNXd0huUTlrSEcyV0tHekFrYlZlZTZUMUZ5RVNuUEQ2WlhaZExjSW4yVVpDZ0tITlpPOVpTcGtRUEVDTW9lUWtDS3R1T0ZITEx6VGJacWFralJUcllkcm9TSUh1U1poSVF4VmkwUHdyanVrdjVZcE1rN0lrLV9R0gGyAUFVX3lxTFAtck5lTG0tZXZtRVZRa1lnbnBNaExEMWJmWnBrbUhINVlhLU9yMzhQLVZibC1sWk10MmlMbVZlZ3Y5Y1Q0U0QxVGI1X05jZ1ZQYlliQmZuX3VlS2dOMnBFTGdHOWc3bk9pV081elJsU2JiOFplN0wwVk1JcTZTRkl0V2lCVTRVVloweHpWODliQzhmcV9RTlBKNFZESTJWZzRZSk1XU2lUMVNySVJscjN1cXc?oc=5",
+              "source": "MillenniumPost",
+              "feedImage": null,
+              "article": "https://www.millenniumpost.in/sports/why-its-called-boxing-dayand-why-dec-26-still-rules-test-cricket-688363"
+            }
+          ],
+          "published": "2026-12-26T01:30:00.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 9.3,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-3.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/sports/cricket/news/why-is-december-26-called-boxing-day-history-origin-and-two-big-test-matches-scheduled-for-2026/articleshow/137043918.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-137044743,imgsize-245526.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Why December 26 Is Called Boxing Day, And How The Iconic Test Match Tradition Began”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Zaire Franklin says family received threats after Packers LB’s controversial play involving Bears RB Kyle Monangai",
+          "files": [
+            "data/editions/2026-12-26/sports/1/slide-1.jpg",
+            "data/editions/2026-12-26/sports/1/slide-2.jpg",
+            "data/editions/2026-12-26/sports/1/slide-3.jpg",
+            "data/editions/2026-12-26/sports/1/slide-4.jpg",
+            "data/editions/2026-12-26/sports/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-26/sports/1/slide-1.jpg",
+          "small": "data/editions/2026-12-26/sports/1/small.jpg",
+          "drawn": "2026-12-26T02:37:27.137Z",
+          "alts": "data/editions/2026-12-26/sports/1/alt.json",
+          "caption": "data/editions/2026-12-26/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "sports-2",
+          "story": "Why December 26 Is Called Boxing Day, And How The Iconic Test Match Tradition Began",
+          "files": [
+            "data/editions/2026-12-26/sports/2/slide-1.jpg",
+            "data/editions/2026-12-26/sports/2/slide-2.jpg",
+            "data/editions/2026-12-26/sports/2/slide-3.jpg",
+            "data/editions/2026-12-26/sports/2/slide-4.jpg",
+            "data/editions/2026-12-26/sports/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-26/sports/2/slide-1.jpg",
+          "small": "data/editions/2026-12-26/sports/2/small.jpg",
+          "drawn": "2026-12-26T02:37:32.825Z",
+          "alts": "data/editions/2026-12-26/sports/2/alt.json",
+          "caption": "data/editions/2026-12-26/caption-sports-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: \"JD(S) workers urge Kumaraswamy to accept Shi…\" — The second card says “hit back” — a disagreement told as a fight. It is the outlet’s word.",
+    "INDIA: \"JD(S) workers urge Kumaraswamy to accept Shi…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “JD(S) leader H.D. Kumaraswamy accepts Karnataka Chief Minister D.K. Shivakumar’s challenge to contest from…”.",
+    "INDIA: also carried by ThePrint — not counted as corroboration.",
+    "INDIA: \"Security guard injured in firing outside BJP…\" — The headline keeps this as somebody’s account; ThePrint states it as fact: “Security guard injured in firing outside BJP leader’s office in Haryana’s Rohtak”.",
+    "INDIA: \"Security guard injured in firing outside BJP…\" — Press Trust of India and ThePrint carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INTERNATIONAL: also carried by U.S. News & World Report — not counted as corroboration.",
+    "INTERNATIONAL: \"King Charles’s Christmas speech calls for co…\" looks like a story you already posted today (“King Charles uses his Christmas message to warn about AI (reel)”). Posting it would be a second post about the same thing.",
+    "INTERNATIONAL: \"'Sickos': Trump Targets 'Illegal Immigrants'…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “'Sickos': Trump's Christmas message targets crime in US cities, illegal immigrants”.",
+    "INTERNATIONAL: \"'Sickos': Trump Targets 'Illegal Immigrants'…\" — Told only by Indian outlets (NDTV, Times of India) — no outlet from any other country is among the sources.",
+    "INTERNATIONAL: \"\"Dangerous Escalation\": Kuwait Condemns Dron…\" — The headline keeps this as somebody’s account; Dawn states it as fact: “Thursday drone attacks on Kuwait were launched from Iraqi territory: Kuwaiti foreign ministry”.",
+    "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "TECHNOLOGY: \"WeWork India signs Rs 464-crore managed offi…\" has only ONE newsroom behind it.",
+    "TECHNOLOGY: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "SPORTS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
+    "12 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
