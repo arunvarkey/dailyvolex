@@ -1615,20 +1615,20 @@
           "alt": "A news card from @dailyvolex, headed INDIA. It reads: “From January 1, people cheated online in India may get some money back”.",
           "ours": "It covers losses of up to 50,000 rupees, and only for those who report within five days.",
           "ownHeadline": true,
-          "coverLine": "Cheated online",
-          "hook": "If you are cheated online, you may soon get money back.",
+          "coverLine": "Five days to save it",
+          "hook": "Lose money to a fraud, and you have five days.",
           "told": [
-            "A new rule of the Reserve Bank of India starts on January 1, for anybody who loses up to 50,000 rupees to a fraud, even by being tricked into giving a code.",
-            "What comes back is 85 percent of the loss, so for 10,000 rupees gone you would get 8,500, and nobody gets more than 25,000.",
-            "But there is a clock on it, because you have to tell your bank, and also the helpline on 1930, within five days.",
-            "And you can claim it only once in your life, for a fraud in the year 2027.",
-            "So keep that number in your phone now, before you need it."
+            "From January 1, anybody in India who loses up to 50,000 rupees that way can claim some of it back, even if they were tricked into giving a code.",
+            "It is a new rule of the Reserve Bank, and it returns 85 percent, so for 10,000 rupees gone you would get 8,500, though never more than 25,000.",
+            "But your bank and the helpline, 1930, both have to hear about it inside those five days.",
+            "And it works just once in a lifetime, for a fraud in the year 2027.",
+            "So put that number in your phone now, before you need it."
           ],
           "whole": {
-            "news": "A new rule of the Reserve Bank of India starts on January 1, for anybody who loses up to 50,000 rupees to a fraud, even by being tricked into giving a code.",
-            "matters": "But there is a clock on it, because you have to tell your bank, and also the helpline on 1930, within five days."
+            "news": "From January 1, anybody in India who loses up to 50,000 rupees that way can claim some of it back, even if they were tricked into giving a code.",
+            "matters": "But your bank and the helpline, 1930, both have to hear about it inside those five days."
           },
-          "toldAt": "2026-12-26T12:12:48.519Z",
+          "toldAt": "2026-12-26T12:25:00.333Z",
           "looked": [
             {
               "say": "Under a new rule of the Reserve Bank of India, anybody who loses up to 50,000 rupees to a fraud in an electronic payment from January 1, 2027, can claim money back, even one who was tricked into giving a code (OTP).",
@@ -1671,38 +1671,46 @@
             {
               "say": 1,
               "word": "50,000",
-              "kind": "list",
-              "title": "Who it is for",
-              "items": [
-                {
-                  "label": "Lost up to ₹50,000",
-                  "icon": "indian-rupee"
-                },
-                {
-                  "label": "Even if tricked into a code",
-                  "icon": "smartphone"
-                }
-              ]
+              "kind": "number",
+              "big": "Up to ₹50,000",
+              "small": "lost to a fraud online",
+              "icon": "indian-rupee"
+            },
+            {
+              "say": 1,
+              "word": "tricked",
+              "kind": "number",
+              "big": "Even if tricked",
+              "small": "into giving a code",
+              "icon": "smartphone"
             },
             {
               "say": 2,
               "word": "85",
-              "kind": "list",
+              "kind": "number",
+              "big": "85 percent back",
+              "small": "and ₹25,000 at most",
+              "icon": "hand-coins"
+            },
+            {
+              "say": 2,
+              "word": "10,000",
+              "kind": "bars",
               "title": "What comes back",
               "items": [
                 {
-                  "label": "₹10,000 lost: ₹8,500 back",
-                  "icon": "receipt"
+                  "n": 10000,
+                  "label": "Lost"
                 },
                 {
-                  "label": "Never more than ₹25,000",
-                  "icon": "lock"
+                  "n": 8500,
+                  "label": "Returned"
                 }
               ]
             },
             {
               "say": 3,
-              "word": "bank,",
+              "word": "bank",
               "kind": "list",
               "title": "Within five days, tell",
               "items": [
@@ -1720,7 +1728,7 @@
               "say": 4,
               "word": "once",
               "kind": "number",
-              "big": "Once in a life",
+              "big": "Once in a lifetime",
               "small": "for a fraud in the year 2027",
               "icon": "calendar"
             },
@@ -1729,7 +1737,7 @@
               "word": "number",
               "kind": "number",
               "big": "1930",
-              "small": "keep it in your phone now",
+              "small": "put it in your phone now",
               "icon": "smartphone",
               "stay": true
             }
@@ -1748,7 +1756,10 @@
           "moving": {
             "at": "2026-12-26T12:24:26.122Z",
             "made": "india-7-moving"
-          }
+          },
+          "ask": "Would you know whom to call first?",
+          "revised": 1,
+          "where": "India · January 1"
         }
       ],
       "posts": [
@@ -7424,6 +7435,6 @@
     "1 of 16 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T12:12:48.519Z",
-  "revisedAt": "2026-12-26T12:24:26.122Z",
+  "revisedAt": "2026-12-26T12:25:00.333Z",
   "checkedAt": "2026-12-26T12:12:48.519Z"
 }
