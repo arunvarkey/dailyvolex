@@ -10968,6 +10968,29 @@ ok('and the word above the headline follows the desk',
       const high = async picture => { const at = await C.fetchCoverPicture(dir, picture, join(dir, 'c', 'p.jpg'), { fetchImpl }); return at && spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', join(dir, at)], { encoding: 'utf8' }).stdout.trim(); };
       const got = [await high(C.coverPicture(reel, st)), await high(C.coverPicture(reel, {}))]; rmSync(dir, { recursive: true, force: true });
       return C.cutFilter(null) === '' && got[0] === '1200,800' && got[1] === '1200,1600'; })());
+    ok('a map is framed on the land the place is on, not on every rock a country owns, and comes in to the place with its name beside it', (() => {
+      const src = readFileSync(join(TEST_ROOT, 'automation/scene-draw.js'), 'utf8'), code = src.slice(src.indexOf('  function landPieces'), src.indexOf('  function text(g, s, x, y'));
+      const [pieces, frame] = new Function(code + ';return [landPieces, landFrame]')(), w = JSON.parse(readFileSync(join(TEST_ROOT, 'automation/explain/maps.json'), 'utf8')).world.regions;
+      const za = frame(w.za.d, [555.4, 557.4]), us = frame(w.us.d, [256.9, 349.5]), all = (d, k) => { const p = pieces(d); return Math.max(...p.map(q => q[k + '2'])) - Math.min(...p.map(q => q[k + '1'])); };
+      return pieces('m 0,0 10,0 0,10 -10,0 z m 100,100 1,0 0,1 z').length === 2 && frame('m 0,0 10,0 0,10 -10,0 z m 100,100 1,0 0,1 z').width === 10 && frame('m 0,0 10,0 0,10 -10,0 z m 100,100 1,0 0,1 z', [101, 101]).width === 1
+        && za.height < 0.7 * all(w.za.d, 'y') && us.width < 0.75 * all(w.us.d, 'x') && ['in', 'np', 'lk', 'jp', 'id', 'my', 'mv', 'gb', 'ru', 'sg'].every(id => frame(w[id].d)?.width > 0)
+        && /k\.spot \|\|= spots\.map/.test(src) && /size: 68, weight: 700, family: SERIF, align: 'center', most: w - 120 \}\); g\.translate\(0, 124\)/.test(src); })());
+    ok('a tall photograph with its own blur on either side is cut to the photograph; one that is soft at the edges, or plain, is not', (() => {
+      const W = MO.STRIPS_W, H = MO.STRIPS_H, make = f => Uint8Array.from({ length: W * H }, (_, i) => f(i % W, Math.floor(i / W))), grain = (x, y) => 90 + ((x * 37 + y * 91 + x * y * 7) % 120);
+      const wide = MO.stripsOf(make((x, y) => (x >= 54 && x < 186 ? grain(x, y) : 40 + 0.2 * y))), real = MO.stripsOf(make(grain)), soft = MO.stripsOf(make((x, y) => { const k = Math.max(0, 1 - Math.abs(x - 120) / 90); return 90 + k * ((x * 37 + y * 91) % 120); }));
+      const src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8');
+      return wide && Math.abs(wide[0] - 54 / W) < 0.02 && Math.abs(wide[1] - 186 / W) < 0.02 && real === null && soft === null && MO.stripsOf(null) === null && MO.stripsOf(make(() => 200)) === null && /wide = g\.status === 0 \? stripsOf\(g\.stdout\) : null/.test(src); })());
+    ok('what stands out by its colour is kept in the shot, where there is no face and the detail is all round it', (() => {
+      const src = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), code = src.slice(src.indexOf('const TOGETHER'), src.indexOf('const KIT = {}'));
+      const at = f => new Function('document', code + ';return standsOut({ width: 960, height: 640 })')({ createElement: () => ({ getContext: () => ({ drawImage() {}, getImageData: (x0, y0, w, h) => { const data = new Uint8ClampedArray(w * h * 4); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) data.set([...f(x / w, y / h, (x + y) % 2), 255], (y * w + x) * 4); return { data }; } }) }) });
+      const straw = o => (o ? [200, 175, 120] : [170, 145, 95]), hippo = at((u, v, o) => (Math.hypot(u - 0.34, (v - 0.55) * 0.8) < 0.14 ? [55, 45, 48] : straw(o)));
+      return hippo > 0.28 && hippo < 0.42 && at((u, v, o) => straw(o)) === null && /\?\? heldAt\(img\) \?\? standsOut\(img\)\)\)\);/.test(src); })());
+    ok('the voice asks the last question aloud, where the last page asks it; and says “Follow us” where nothing may be asked', await (async () => {
+      const MOT = await import('./motion.mjs'), st = { ask: 'What would you name him?' }, src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'), kept = { voice: 'v', pace: 1, cut: 3, told: ['One.'], variant: 'standard', parts: [{ seconds: 2 }], close: 1 }, is = (k, signOff) => MOT.sameVoice(k, { told: ['One.'], voice: 'v', variant: 'standard', ...(signOff ? { signOff } : {}) });
+      return MO.signOffOf(st, st.ask) === st.ask && MO.signOffOf(st, null) === MO.SIGN_OFF && MO.signOffOf({}, 'Did this happen near you?') === MO.SIGN_OFF
+        && is(kept) && !is(kept, st.ask) && is({ ...kept, signOff: st.ask }, st.ask) && !is({ ...kept, signOff: st.ask })
+        && (src.match(/signOffOf\(at\.story, endingOf\(at\.story\)\)/g) || []).length === 2 && /signOff: p\.motion \? p\.motion\.signOff \|\| SIGN_OFF : null/.test(src)
+        && MO.earOf({ told: ['He is a hippo.'], signOff: st.ask, heard: [['he', 0.3], ['is', 0.5], ['a', 0.6], ['hippo', 0.7], ['what', 1.5], ['would', 1.7], ['you', 1.8], ['name', 1.9], ['him', 2.1]], seconds: 3 }).bad.length === 0; })());
     ok('a story written by hand asks nothing under somebody hurt, as one from a list does not', await (async () => {
       const HM = await import('./lib/handmade.mjs'), of = (h, told) => HM.whyNotFit({ headline: h, ours: 'x', told, hook: 'x', cover: 'x', ask: 'Has a dog ever helped you?', news: 1, matters: 1 }, { headline: h, display: h, original: h, told, details: [] }).join('|');
       return /nothing is asked under it/.test(of('A police dog finds a missing girl', ['She was taken to a hospital, and two others were killed.'])) && !/nothing is asked under it/.test(of('A dog learns to count to ten', ['It took a year, and now it counts every sheep.'])); })());

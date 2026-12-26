@@ -64,7 +64,7 @@ import { isPng, pngsLast, PNG_WHILE, coverageFeeds, otherReports, isStockish, fi
 import { downloadImage } from './lib/imagery.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
-import { cutFor, faceIn, askedOf, oldPicture, fromOlderPage, markedAt, newsroomsOf, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
+import { stripsOf, STRIPS_W, STRIPS_H, signOffOf, cutFor, faceIn, askedOf, oldPicture, fromOlderPage, markedAt, newsroomsOf, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
 import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiveStale, fiveIdOf, isFive,
   FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { groupOf } from './lib/timing.mjs';
@@ -375,6 +375,12 @@ function normalise(from, to, part = null) {
   if (b) {
     const cut = to.replace(/\.jpg$/, '-cut.jpg'), crop = `crop=iw*${(1 - b.left - b.right).toFixed(4)}:ih*${(1 - b.top - b.bottom).toFixed(4)}:iw*${b.left}:ih*${b.top}`;
     if (ff(['-i', to, '-vf', `${crop},scale=trunc(iw/2)*2:trunc(ih/2)*2`, '-frames:v', '1', '-q:v', '3', cut]).status === 0 && existsSync(cut)) { renameSync(cut, to); say(`  a border printed round a picture cut off: ${Object.entries(b).filter(([, v]) => v).map(([k, v]) => `${k} ${Math.round(v * 100)}%`).join(', ')}`); }
+  }
+  // …and a newsroom's own blurred copy of it on either side (lib/motion.mjs, stripsOf).
+  const g = spawnSync('ffmpeg', ['-v', 'error', '-i', to, '-vf', `scale=${STRIPS_W}:${STRIPS_H}:flags=area,format=gray`, '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 20 }), wide = g.status === 0 ? stripsOf(g.stdout) : null;
+  if (wide) {
+    const cut = to.replace(/\.jpg$/, '-wide.jpg');
+    if (ff(['-i', to, '-vf', `crop=iw*${(wide[1] - wide[0]).toFixed(4)}:ih:iw*${wide[0]}:0,scale=trunc(iw/2)*2:trunc(ih/2)*2`, '-frames:v', '1', '-q:v', '3', cut]).status === 0 && existsSync(cut)) { renameSync(cut, to); say(`  a blurred copy of a picture on either side of it cut off: ${wide.map(x => `${Math.round(x * 100)}%`).join(' to ')} kept`); }
   }
   return true;
 }
@@ -943,16 +949,16 @@ export function keepSound(film, { run = spawnSync } = {}) {
   const p = run('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', film, '-vn', '-c:a', 'copy', sound], { encoding: 'utf8' });
   return p.status === 0 && existsSync(sound);
 }
-export function sameVoice(kept, { told, voice, variant = null }) {
-  return !!kept && kept.voice === voice && kept.pace === PACE && kept.cut === CUT && JSON.stringify(kept.told) === JSON.stringify(told) && (!variant || kept.variant === variant)
+export function sameVoice(kept, { told, voice, variant = null, signOff = SIGN_OFF }) {
+  return !!kept && (kept.signOff || SIGN_OFF) === signOff && kept.voice === voice && kept.pace === PACE && kept.cut === CUT && JSON.stringify(kept.told) === JSON.stringify(told) && (!variant || kept.variant === variant)
     && (kept.parts || []).length === told.length && kept.parts.every(p => p.seconds > 0) && kept.close > 0;
 }
-async function keptVoice(at, told, key, variant) {
+async function keptVoice(at, told, key, variant, signOff) {
   const dir = join(ROOT, dirname(at.post.files[0])), film = join(dir, 'moving.mp4');
   const kept = await readJson(join(dir, VOICE_FILE), null);
   // The film's own sound; or, for one taken off for a picture, the sound put by as its film went (keepSound).
   const from = [film, join(dir, SOUND_FILE)].find(f => existsSync(f));
-  if (!sameVoice(kept, { told, voice: VOICE, variant }) || !from) return null;
+  if (!sameVoice(kept, { told, voice: VOICE, variant, signOff }) || !from) return null;
   const sound = join(WORK, `${key}-kept.wav`);
   const p = spawnSync('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', from, '-vn', '-c:a', 'pcm_s16le', sound], { encoding: 'utf8' });
   return p.status === 0 && existsSync(sound) ? { ...kept, sound } : null;
@@ -983,25 +989,26 @@ async function makeAll(jobs, outDir) {
     const view = { ...at.story, ours: told.join(' '), line: at.story.ours };
     // (A voice with something wrong in it is not kept.)
     const was = (at.section.posts || []).find(p => p.id === movingIdOf(at.post.id))?.motion;
-    const kept = j.fresh || badlySaid(was) ? null : await keptVoice(at, told, key, variantFor(moodOf(at.story, at.section.id), { breaking: edition.kind === 'breaking' }));
+    const kept = j.fresh || badlySaid(was) ? null : await keptVoice(at, told, key, variantFor(moodOf(at.story, at.section.id), { breaking: edition.kind === 'breaking' }), signOffOf(at.story, endingOf(at.story)));
     if (kept) say(`  ${j.post}: its voice is kept; only the pictures are new`);
     ready.push({ ...j, ...at, edition, key, pics, view, kept, ...(kept ? { heard: kept.heard } : {}),
       // A hook is a better opening than being told that it is breaking news; the strap says so.
       open: edition.kind === 'breaking' && !at.story.hook ? join(WORK, `${key}-open.wav`) : null,
-      told, parts: told.map((_, i) => join(WORK, `${key}-p${i}.wav`)) });
+      told, parts: told.map((_, i) => join(WORK, `${key}-p${i}.wav`)), signOff: signOffOf(at.story, endingOf(at.story)), close: join(WORK, `${key}-close.wav`) });
   }
   if (!ready.length) return [];
   // The headline is not read: it is written for the eye (lib/motion.mjs, voicedTimeline).
-  const close = join(WORK, 'sign-off.wav');
   const fresh = ready.filter(r => !r.kept);
   const lines = [...fresh.flatMap(r => [
     ...(r.open ? [{ text: OPENER, voice: VOICE, out: r.open }] : []),
-    ...r.told.map((text, i) => ({ text: forSpeech(text), voice: VOICE, out: r.parts[i] }))]),
-    { text: SIGN_OFF, voice: VOICE, out: close }];
+    ...r.told.map((text, i) => ({ text: forSpeech(text), voice: VOICE, out: r.parts[i] })),
+    { text: forSpeech(r.signOff), voice: VOICE, out: r.close }])];
   /* Listened to (the owner, 2026-12-20: "i want improvement in everything"):
      the captions are put on the words as they are said, and a Reel whose
      voice garbled or cut short a line is said again (sayWell). */
   const { secs, heard } = fresh.length ? await sayWell(fresh.map(r => ({ r, texts: r.told, outs: r.parts })), lines) : { secs: {}, heard: null };
+  // The question at the end at the pace of the rest: by itself a model hurries a short line.
+  for (const r of fresh) { const [pace] = matchedPace([r.signOff], [secs[r.close] || 0]); if (pace === 1 || !existsSync(r.close)) continue; const to = r.close.replace(/\.wav$/, '-arc.wav'); ffOk(['-i', r.close, '-af', `atempo=${pace}`, '-ar', '24000', '-ac', '1', to]); await copyFile(to, r.close); secs[r.close] /= pace; }
   const made = [];
   /* Eight builders, a Reel each, all took the look after the last one made: seven in a row alike (2026-12-24). Each begins
      as many looks on as its place among them. */
@@ -1013,7 +1020,7 @@ async function makeAll(jobs, outDir) {
     for (const r of ready) {
       try {
         const said = r.kept ? { open: r.kept.open, close: r.kept.close, parts: r.kept.parts }
-          : { open: r.open ? secs[r.open] || 0 : 0, close: secs[close] || 0, parts: r.told.map((text, i) => ({ seconds: secs[r.parts[i]] || 0,
+          : { open: r.open ? secs[r.open] || 0 : 0, close: secs[r.close] || 0, parts: r.told.map((text, i) => ({ seconds: secs[r.parts[i]] || 0,
             ...(heard?.[r.parts[i]] ? { times: alignWords(pieces(text).flat(), heard[r.parts[i]], secs[r.parts[i]]).times } : {}) })) };
         const people = titlesFor(r.told, { desk: r.section?.id }), opening = openingOf(r.pics.map(p => ({ own: p.own, file: p.file, url: p.url, light: lightOf(p.path) })), r.story.openWith, whoLeads(r.story.display || r.story.headline));
         const tl = voicedTimeline(r.view, { open: said.open, close: said.close,
@@ -1025,7 +1032,7 @@ async function makeAll(jobs, outDir) {
         const mood = moodOf(r.story, r.section.id);
         const variant = variantFor(mood, { breaking: r.edition.kind === 'breaking' });
         const audio = r.kept ? r.kept.sound : join(WORK, `${r.key}-mix.wav`);
-        if (!r.kept) await mix({ open: r.open, parts: r.parts, close, tl, variant, into: audio, key: r.key });
+        if (!r.kept) await mix({ open: r.open, parts: r.parts, close: r.close, tl, variant, into: audio, key: r.key });
         const web = r.pics.map(p => `/${p.path.slice(ROOT.length + 1)}`);
         const desk = r.edition.kind === 'breaking' ? 'BREAKING NEWS' : r.story.category || r.section.label;
         // (A drawn Reel is a card on its own colour, whatever the turn: its colours are what differ from one to the next.)
@@ -1042,11 +1049,11 @@ async function makeAll(jobs, outDir) {
         const face = await coverFor(chrome, port, { story: r.story, desk, pics: r.pics });
         const seconds = await draw(chrome, port, s, dir.film, dir.cover, { audio, first: face.bytes });
         const sheet = dir.film.replace(/moving\.mp4$/, WHOLE_FILE), sheeted = r.story.plate ? false : await wholeSheet(r.pics.map(p => p.path), sheet).catch(() => false);
-        made.push({ ...(sheeted ? { sheet } : {}), coverKey: face.key, said: { voice: VOICE, pace: PACE, cut: CUT, told: r.told, variant, heard: r.heard ?? null, ...said },
+        made.push({ ...(sheeted ? { sheet } : {}), coverKey: face.key, said: { voice: VOICE, pace: PACE, cut: CUT, told: r.told, signOff: r.signOff, variant, heard: r.heard ?? null, ...said },
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
-                    voice: VOICE, pace: PACE, cut: CUT, form: FORM, asked: askedOf(r.story), ...(r.story.pagesAt ? { pagesAt: r.story.pagesAt } : {}), ...(r.story.send ? { send: r.story.send } : {}), better: betterOf('news', FORM), measured: { ...measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story), where, checked, drawn: !!r.story.plate, ours: [...r.pics.map((p, i) => (p.own || p.plate ? i : -1)), ...ours.map((_, i) => r.pics.length + i)].filter(i => i >= 0) }), stir: stirOf(dir.film), quiet: variant === 'sombre' }, hook: r.story.hook || null, heard: r.heard ?? null, look: r.story.plate ? 'frame' : look, mood, music: `news bed, ${variant}`, shown: (tl.cuts || []).map(c => [Math.round(c.at * 10) / 10, c.pic]), narration: r.told.join(' '), ...(ours.length ? { scenes: ours } : {}), ...(r.story.plate ? { plate: r.story.plate } : {}),
+                    voice: VOICE, pace: PACE, cut: CUT, form: FORM, signOff: r.signOff, asked: askedOf(r.story), ...(r.story.pagesAt ? { pagesAt: r.story.pagesAt } : {}), ...(r.story.send ? { send: r.story.send } : {}), better: betterOf('news', FORM), measured: { ...measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story), where, checked, drawn: !!r.story.plate, ours: [...r.pics.map((p, i) => (p.own || p.plate ? i : -1)), ...ours.map((_, i) => r.pics.length + i)].filter(i => i >= 0) }), stir: stirOf(dir.film), quiet: variant === 'sombre' }, hook: r.story.hook || null, heard: r.heard ?? null, look: r.story.plate ? 'frame' : look, mood, music: `news bed, ${variant}`, shown: (tl.cuts || []).map(c => [Math.round(c.at * 10) / 10, c.pic]), narration: r.told.join(' '), ...(ours.length ? { scenes: ours } : {}), ...(r.story.plate ? { plate: r.story.plate } : {}),
                     pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file || oldPicture(r.story, p.url) ? { file: true, name: p.name } : {}), ...(p.who ? { who: p.who.name, whoAt: p.who.at } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}, the ${look} look`);
@@ -1453,7 +1460,7 @@ async function listenHere(posts) {
   for (const p of posts) {
     const v = p.motion ? await readJson(join(ROOT, dirname(p.files[0]), VOICE_FILE), null) : null, m = p.motion || p.explain;
     const told = v?.told || String(m.narration || '').split(/(?<=[.?!])\s+(?=[\p{Lu}\d£₹$])/u);
-    m.ear = earOf({ told, parts: v?.parts || null, signOff: p.motion ? SIGN_OFF : null, heard: heard[join(ROOT, p.files[0])], seconds: p.seconds });
+    m.ear = earOf({ told, parts: v?.parts || null, signOff: p.motion ? p.motion.signOff || SIGN_OFF : null, heard: heard[join(ROOT, p.files[0])], seconds: p.seconds });
   }
 }
 /* Everything about a Reel in one look, before it is passed or not. Nothing is passed here. */

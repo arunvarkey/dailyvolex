@@ -119,6 +119,22 @@ function heldAt(img) {
   const col = detailOf(img), near = m => col.reduce((n, e, x) => n + (Math.abs((x + 0.5) / col.length - m) < 0.13 ? e : 0), 0);
   return near(who) < PLAINER * near(what) ? what : who;
 }
+/* …and what has neither a face nor all the detail to itself, but stands out by its colour: a small dark hippo on straw, a brown dog
+   in the grass. The straw had more to see in it than the hippo, and the shot went off to the straw (26 December 2026). What differs most
+   from the rim of the picture, the middle of it counting for more; where it lies, when it lies together. Tried on 303 of our
+   photographs. */
+const TOGETHER = 0.12;
+function standsOut(img) {
+  const w = 72, h = Math.max(12, Math.round(72 * img.height / img.width)), c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.filter = 'blur(1px)'; g.drawImage(img, 0, 0, w, h);
+  const d = g.getImageData(0, 0, w, h).data, px = [], rim = [];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4, r = d[i], e = d[i + 1], b = d[i + 2], p = [0.3 * r + 0.59 * e + 0.11 * b, r - e, 0.5 * (r + e) - b]; px.push(p); if (x < w * 0.09 || x >= w * 0.91 || y < h * 0.1) rim.push(p); }
+  const mid = [0, 1, 2].map(k => rim.map(p => p[k]).sort((a, b) => a - b)[rim.length >> 1]);
+  const s = px.map((p, i) => { const u = (i % w + 0.5) / w - 0.5, v = (Math.floor(i / w) + 0.5) / h - 0.5; return Math.hypot((p[0] - mid[0]) * 0.7, (p[1] - mid[1]) * 1.4, (p[2] - mid[2]) * 1.2) * Math.exp(-(u * u + v * v) / 0.2312); });
+  const mean = s.reduce((a, b) => a + b, 0) / s.length; let all = 0, m = 0, q = 0;
+  s.forEach((v, i) => { if (v <= 2 * mean) return; const x = (i % w + 0.5) / w; all += v; m += v * x; q += v * x * x; });
+  if (!all) return null; m /= all; return Math.sqrt(Math.max(0, q / all - m * m)) <= TOGETHER ? m : null;
+}
 const KIT = {};
 let BACK = null;    // a drawn Reel's own ground, where a photograph's would be blurred (automation/scene-draw.js, plateGround)
 let GROUNDS = [];   // the story's photographs, soft, for its drawings to stand on, each in its own place (groundFor)
@@ -768,7 +784,7 @@ window.dvLoad = async (spec) => {
      is: only the narrow ones are shown whole, and need no holding. A stranger stood at a dead man's shoulder for four
      seconds, twice, because a FILE picture was not held at all (Mahmood Habibi, 2026-12-23). */
   const whole = (img, i) => (S.files || [])[i] && (img.height > img.width * 0.9 || img.width < 900);
-  PERSON = IMGS.map((img, i) => (S.plate || CLIPS[i] || (S.scenes || [])[i] ? null : (S.holds || [])[i] ?? (whole(img, i) ? null : (S.faces || [])[i]?.at ?? heldAt(img))));
+  PERSON = IMGS.map((img, i) => (S.plate || CLIPS[i] || (S.scenes || [])[i] ? null : (S.holds || [])[i] ?? (whole(img, i) ? null : (S.faces || [])[i]?.at ?? heldAt(img) ?? standsOut(img))));
   FACE = (S.faces || [])[OPEN] != null || !!IMGS[OPEN] && !CLIPS[OPEN] && !(S.scenes || [])[OPEN] && personAt(IMGS[OPEN]) != null && heldAt(IMGS[OPEN]) === personAt(IMGS[OPEN]);
   HEAD = fit(S.headline, 700, SERIF, [66, 62, 58, 54, 50, 46, 42], W - 2 * PAD, 146, 1.06);
   LAST = fit(S.ask || S.headline, 700, SERIF, [96, 90, 84, 78, 72, 66], W - 2 * PAD, 330, 1.08);

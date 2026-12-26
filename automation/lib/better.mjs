@@ -70,6 +70,13 @@ export const BETTER = {
       'In a list, the line being said is the one that stands out',
       'Things to do one after another are numbered: one, two, three',
     ] },
+    20: { on: '2026-12-27', what: [
+      'A map fills the screen with the country, then comes in to the place, its name beside it',
+      'The title over a list is large enough to read',
+      'An animal or a thing stays in the shot, as a person does',
+      'A picture with blurred sides is cut to the picture itself',
+      'The voice asks the last question aloud, so that people answer it',
+    ] },
   },
   five: {
     4: { on: '2026-12-22', what: [

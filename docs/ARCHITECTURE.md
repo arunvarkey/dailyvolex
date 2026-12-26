@@ -4031,6 +4031,17 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    fetched, so nothing after that has the rest of it. It needs `--only`: the same photograph from another newsroom would come in whole.
    A cover drawn again for new words fetches the picture by itself, so it is cut there too (`cutFilter`, `coverPicture`).
    Never to take a mark off a picture. And a story written by hand is held to the rule a list's is: nothing is asked under somebody hurt.
+209. **Five for 27 December, from what was wrong on the 26th** (form 20). Each was seen in a Reel of that day before it was a rule.
+   *The map*: South Africa stood in a corner of its own map because two rocks far down in the ocean are its too, America beside all of
+   Alaska, and the name lay over the country it named. The map is framed on the piece of land the place is on (`landPieces`, `landFrame`
+   in `scene-draw.js`), comes in to the place, and puts the name where it covers least land. *Titles over a list* were 46 high and are
+   68, in our headline face. *What stands out by its colour* is kept in the shot where there is no face (`standsOut`,
+   `motion-frame.html`): the straw round a small hippo had more detail in it than the hippo. Tried on 303 of our photographs. *A tall
+   photograph with its own blur on either side* is cut to the photograph (`stripsOf`): ten of 239 had it, and none of the others is
+   taken for one. *The last question is said aloud* (`signOffOf`) where the story has one of its own, in place of "Follow us for
+   more"; whether it brings answers is for the Sunday review.
+210. **A picture read against the sentence over it, again** (26 December). "Until he slept", said the voice, over a baby wide awake; the
+   reports had both. What a photograph shows wins over what a report says of it.
 
 
 ## What still grows

@@ -101,7 +101,8 @@ export const onIndia = ([lat, lon]) => [+(20.937 * lon - 1427.64).toFixed(1), +(
 export const onWorld = ([lat, lon]) => [+((lon + 169.110266) / 359.596545 * 1009.6727).toFixed(1), +((mercator(83.600842) - mercator(lat)) / (mercator(83.600842) - mercator(-58.508473)) * 665.963).toFixed(1)];
 const townIn = label => TOWNS[Object.keys(TOWNS).find(t => new RegExp(`\\b${t}\\b`).test(String(label || '')))] || null;
 export function pinned(scene) {
-  if (scene?.kind === 'map' && scene.map === 'world') return { ...scene, marks: (scene.marks || []).map(m => (m.ll ? { ...m, xy: onWorld(m.ll) } : m)) };
+  // America named by itself: with Alaska counted in, its middle was on the border of Canada (2026-12-26).
+  if (scene?.kind === 'map' && scene.map === 'world') return { ...scene, marks: (scene.marks || []).map(m => { const ll = m.ll || (m.id === 'us' ? [39.8, -98.6] : null); return ll ? { ...m, xy: onWorld(ll) } : m; }) };
   if (scene?.kind !== 'map' || scene.map !== 'india') return scene;
   return { ...scene, marks: (scene.marks || []).map(m => { const ll = m.ll || townIn(m.label); return ll ? { ...m, xy: onIndia(ll) } : m; }) };
 }

@@ -16,7 +16,7 @@
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const out = x => 1 - Math.pow(1 - clamp(x), 3);
   const pop = x => { x = clamp(x); const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
-  const SERIF = "'Newsreader'", SANS = "'Inter'", CLOSER = 0.045;
+  const SERIF = "'Newsreader'", SANS = "'Inter'", CLOSER = 0.045, LEAST_MAP = 30;
   /* The middle of a country's land: of its box, Spain's was in the Atlantic, half way to the Canaries (2026-12-23).
      The middle of the points that are on land, and then the point on land nearest to it. */
   function landMiddle(g, r) {
@@ -25,6 +25,29 @@
     g.restore(); if (!on.length) return [b.x + b.width / 2, b.y + b.height / 2];
     const mx = on.reduce((a, p) => a + p[0], 0) / on.length, my = on.reduce((a, p) => a + p[1], 0) / on.length;
     return on.reduce((a, p) => ((p[0] - mx) ** 2 + (p[1] - my) ** 2 < (a[0] - mx) ** 2 + (a[1] - my) ** 2 ? p : a));
+  }
+  /* The pieces a country's outline is made of, each with its box and its size. South Africa's box held two specks of rock far down
+     in the ocean, and America's all of Alaska: the country stood in a corner of its own map (27 December 2026). Pure. */
+  function landPieces(d) {
+    const out = [], tok = String(d).match(/[a-df-z]|-?\d*\.?\d+(?:e[-+]?\d+)?/gi) || []; let i = 0, c = 'm', x = 0, y = 0, x0 = 0, y0 = 0, pts = [];
+    const shut = () => { if (pts.length > 2) { let a = 0; pts.forEach(([px, py], k) => { const [qx, qy] = pts[(k + 1) % pts.length]; a += px * qy - qx * py; }); const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]); out.push({ x1: Math.min(...xs), y1: Math.min(...ys), x2: Math.max(...xs), y2: Math.max(...ys), area: Math.abs(a) / 2 }); } pts = []; };
+    while (i < tok.length) {
+      if (/[a-z]/i.test(tok[i][0])) { c = tok[i++]; if (/z/i.test(c)) { shut(); x = x0; y = y0; continue; } }
+      const n = () => Number(tok[i++]), by = c === c.toLowerCase(), k = c.toLowerCase();
+      if (k === 'h') x = n() + (by ? x : 0); else if (k === 'v') y = n() + (by ? y : 0);
+      else { if (k === 'c') i += 4; else if (k === 's' || k === 'q') i += 2; const nx = n(), ny = n(); x = nx + (by ? x : 0); y = ny + (by ? y : 0); }
+      if (k === 'm') { shut(); x0 = x; y0 = y; c = by ? 'l' : 'L'; }
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return []; pts.push([x, y]);
+    }
+    shut(); return out;
+  }
+  /* What of it the map is framed on: the piece the place is on; with no place named, every piece two fifths as large as the largest. */
+  function landFrame(d, at = null) {
+    const all = landPieces(d); if (!all.length) return null;
+    const most = Math.max(...all.map(q => q.area)), away = q => Math.hypot(Math.max(q.x1 - at[0], 0, at[0] - q.x2), Math.max(q.y1 - at[1], 0, at[1] - q.y2));
+    const on = at ? [all.reduce((a, q) => (away(q) < away(a) - 0.01 || (Math.abs(away(q) - away(a)) <= 0.01 && q.area > a.area) ? q : a))] : all.filter(q => q.area >= 0.4 * most);
+    const x1 = Math.min(...on.map(q => q.x1)), y1 = Math.min(...on.map(q => q.y1)), x2 = Math.max(...on.map(q => q.x2)), y2 = Math.max(...on.map(q => q.y2));
+    return { x: x1, y: y1, width: x2 - x1, height: y2 - y1 };
   }
   function text(g, s, x, y, { size, weight = 800, family = SANS, colour = INK, align = 'left', most = 0 }) {
     g.fillStyle = colour; g.textAlign = align; g.textBaseline = 'alphabetic';
@@ -144,16 +167,20 @@
     /* Where: { map: 'india', marks: [{ id: 'mp', label: 'Settled here' }, …], journey: true } */
     map(g, w, h, s, t, kit) {
       const m = kit.maps?.[s.map]; if (!m) return;
-      const boxes = s.marks.map(k => kit.box(s.map, k.id)), x1 = Math.min(...boxes.map(b => b.x)), y1 = Math.min(...boxes.map(b => b.y)), x2 = Math.max(...boxes.map(b => b.x + b.width)), y2 = Math.max(...boxes.map(b => b.y + b.height));
-      const mw = Math.max(x2 - x1, (y2 - y1) * w / h) * 1.5, z = (w / mw) * (0.94 + 0.06 * out(t / 2.5));
+      const boxes = s.marks.map(k => (k.frame ||= landFrame(m.regions[k.id].d, k.xy) || kit.box(s.map, k.id))), x1 = Math.min(...boxes.map(b => b.x)), y1 = Math.min(...boxes.map(b => b.y)), x2 = Math.max(...boxes.map(b => b.x + b.width)), y2 = Math.max(...boxes.map(b => b.y + b.height));
+      // Wide enough to know where in the world it is, for an island too.
+      const mw = Math.max(x2 - x1, (y2 - y1) * w / h, LEAST_MAP) * 1.5, one = s.marks.length === 1 ? s.marks[0].xy : null;
+      /* First the country, and then in to the place itself: it was one still map, with a small dot in it, for as long as it was on. */
+      const view = u => { const q = clamp((u - 0.7) / 1.7), near = one ? q * q * (3 - 2 * q) : 0, mx = (x1 + x2) / 2, my = (y1 + y2) / 2; return { z: (w / mw) * (0.94 + 0.06 * out(u / 2.5)) * (1 + 0.45 * near), cx: mx + (one ? (one[0] - mx) * 0.6 * near : 0), cy: my + (one ? (one[1] - my) * 0.6 * near : 0) }; };
+      const { z, cx, cy } = view(t);
       // Kept to its own place: the countries were painted over the title above them.
       g.save(); g.beginPath(); g.rect(0, 0, w, h); g.clip(); g.fillStyle = '#C8D5D3'; g.fillRect(0, 0, w, h);
-      g.translate(w / 2, h / 2); g.scale(z, z); g.translate(-(x1 + x2) / 2, -(y1 + y2) / 2);
+      g.translate(w / 2, h / 2); g.scale(z, z); g.translate(-cx, -cy);
       g.lineWidth = 1.6 / z; g.strokeStyle = '#B7AA8E'; g.fillStyle = SAND;
       for (const r of Object.values(m.regions)) { const p = r.path || (r.path = new Path2D(r.d)); g.fill(p); g.stroke(p); }
       s.marks.forEach((k, i) => { const a = out((t - beat(s, i, 0.4 + i) + 0.15) / 0.5); if (a > 0) { g.globalAlpha = a; g.fillStyle = s.journey && i < s.marks.length - 1 ? '#DDA58E' : RUST; g.fill(m.regions[k.id].path); g.strokeStyle = SAND; g.stroke(m.regions[k.id].path); g.globalAlpha = 1; } });   // one colour, the start of a journey paler: they were black beside red (the owner: "we certainly dont need this colour black and red")
       g.restore();
-      const at = b => [w / 2 + (b.x + b.width / 2 - (x1 + x2) / 2) * z, h / 2 + (b.y + b.height / 2 - (y1 + y2) / 2) * z], pts = boxes.map((b, i) => { const p = s.marks[i].xy || (r => (r.mid ||= landMiddle(g, { path: r.path, box: b })))(m.regions[s.marks[i].id]); return at({ x: p[0], y: p[1], width: 0, height: 0 }); });   // xy: a town, where it is (lib/scenes.mjs, pinned)
+      const at = p => [w / 2 + (p[0] - cx) * z, h / 2 + (p[1] - cy) * z], pts = boxes.map((b, i) => at(s.marks[i].xy || (r => (r.mid ||= landMiddle(g, { path: r.path, box: b })))(m.regions[s.marks[i].id])));   // xy: a town, where it is (lib/scenes.mjs, pinned)
       if (s.journey && pts.length > 1) {
         const k = out((t - Math.max(0.5, beat(s, 1, 1.4) - 0.7)) / 1), [a, b] = [pts[0], pts[1]], c = [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - 130];
         g.strokeStyle = RUST; g.lineWidth = 9; g.lineCap = 'round'; g.setLineDash([4, 22]); g.beginPath(); g.moveTo(...a);
@@ -161,18 +188,23 @@
       }
       s.marks.forEach((k, i) => {
         const a = pop((t - beat(s, i, 0.4 + i)) / 0.35); if (a <= 0) return;
-        let size = 42; g.font = `800 ${size}px ${SANS}`; const tw = Math.min(g.measureText(k.label).width, w - 120), bw = tw + 48, [px, py] = pts[i];
-        const bx = clamp(px - bw / 2, 24, w - bw - 24), by = clamp(py + (i % 2 ? 46 : -128), 24, h - 110);
-        g.fillStyle = 'rgba(22,19,15,0.92)'; g.globalAlpha = clamp(a); g.beginPath(); g.roundRect(bx, by, bw, 78, 12); g.fill();
-        text(g, k.label, bx + 24, by + 54, { size, colour: '#F4F1EA', most: w - 120 });
-        g.fillStyle = '#F7C948'; g.beginPath(); g.arc(px, py, 15 * clamp(a, 0, 1.1), 0, 7); g.fill(); g.globalAlpha = 1;
+        const size = 50, tall = 90; g.font = `800 ${size}px ${SANS}`; const bw = Math.min(g.measureText(k.label).width, w - 120) + 48, [px, py] = pts[i];
+        /* Beside the land and not on it: the name stood over the very country it named. Where it covers least of it, once the map is still. */
+        const v = view(9), spots = [[-bw / 2, -tall - 44], [-bw / 2, 44], [44, -tall / 2], [-bw - 44, -tall / 2]], put = ([dx, dy], x, y) => [clamp(x + dx, 24, w - bw - 24), clamp(y + dy, 24, h - tall - 24)];
+        const spot = s.marks.length > 1 ? spots[i % 2] : (k.spot ||= spots.map((q, n) => { const [fx, fy] = [w / 2 + ((one || [v.cx])[0] - v.cx) * v.z, h / 2 + ((one || [0, v.cy])[1] - v.cy) * v.z], [ax, ay] = one ? put(q, fx, fy) : put(q, px, py); let on = 0; g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+          for (let u = 0; u < 12; u++) for (let e = 0; e < 4; e++) if (g.isPointInPath(m.regions[k.id].path, v.cx + (ax + bw * (u + 0.5) / 12 - w / 2) / v.z, v.cy + (ay + tall * (e + 0.5) / 4 - h / 2) / v.z)) on++; g.restore();
+          const over = one && fx > ax - 24 && fx < ax + bw + 24 && fy > ay - 24 && fy < ay + tall + 24; return { q, cost: on + n * 0.5 + (over ? 99 : 0) }; }).sort((a, b) => a.cost - b.cost)[0].q);
+        const [bx, by] = put(spot, px, py);
+        g.fillStyle = 'rgba(22,19,15,0.92)'; g.globalAlpha = clamp(a); g.beginPath(); g.roundRect(bx, by, bw, tall, 14); g.fill();
+        text(g, k.label, bx + 24, by + 62, { size, colour: '#F4F1EA', most: w - 120 });
+        g.fillStyle = '#F7C948'; g.beginPath(); g.arc(px, py, 20 * clamp(a, 0, 1.1), 0, 7); g.fill(); g.lineWidth = 6; g.strokeStyle = 'rgba(22,19,15,0.92)'; g.stroke(); g.globalAlpha = 1;
       });
     },
   };
   window.drawScene = (g, w, h, s, t, kit = {}) => { g.save(); ground(g, w, h, t, kit.photo, !!kit.plate);
     // It moves closer while it is read, as a photograph does: a drawing stood still.
     const z = 1 + CLOSER * clamp(t / 5); g.translate(w / 2, h / 2); g.scale(z, z); g.translate(-w / 2, -h / 2);
-    if (s.title) { text(g, s.title, w / 2, 76, { size: 46, weight: 800, align: 'center', most: w - 100 }); g.translate(0, 90); h -= 90; } DRAW[s.kind]?.(g, w, h, s, t, kit); g.restore(); };
+    if (s.title) { text(g, s.title, w / 2, 104, { size: 68, weight: 700, family: SERIF, align: 'center', most: w - 120 }); g.translate(0, 124); h -= 124; } DRAW[s.kind]?.(g, w, h, s, t, kit); g.restore(); };
   /* The picture a drawn Reel opens on (2026-12-24). Eight stories of one day were told in words alone because no honest
      photograph of them was to be had: an exam's dates, what a bank must pay back, sirens off ministers' cars. This is ours,
      as a poster is: the thing it is about as large as the page holds, printed in two colours a little out of register, over

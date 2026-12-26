@@ -290,6 +290,10 @@ export function timeline(story) {
    (`open` 0 when there is none). Pure. */
 export const LEAD = 0.25, GAP = 0.35, TAIL = 0.6, END_SECONDS = 2.4, VOICE_AT = 0.45;
 export const OPENER = 'Breaking news.';
+/* What the voice ends on: the question on the last page, where the story has one of its own, said aloud. It said "Follow us for
+   more" over a question that only those who read saw; and an answer is what a question is for (26 December 2026). Our name and
+   "Follow" stand on the page all the while. `ending`: what that page asks (caption.mjs, endingOf), nothing where people were hurt. Pure. */
+export const signOffOf = (story, ending) => (story?.ask && ending === story.ask ? String(story.ask).trim() : SIGN_OFF);
 export const SIGN_OFF = 'Follow us for more.';   // shorter since 2026-12-22: three seconds of goodbye is three seconds people leave in; and with no name in it a model says oddly — the name is on the screen
 export const HOOK_AT = 0.35, HOOK_REST = 0.2, HOOK_PAUSE = 0.55, HOOK_LIFT = 0.35;             // a Reel with a hook speaks at once — after the opening hit, not under it
 /* The picture a Reel opens on: the owner's own film, however dark the night; then the one asked for by whoever looked at
@@ -316,7 +320,7 @@ export function openingOf(pics, asked = null, who = null) {
   const ok = light.findIndex(x => x >= LIGHT_ENOUGH);
   return ok >= 0 ? ok : Math.max(0, light.indexOf(Math.max(...light, -1)));
 }
-export const FORM = 19;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. 14: figures true from the first, drawings on the words, the line that fills, a last page that says what happened; 15: no picture again before all are seen, an opening that comes closer with each word, drawings on the story's photograph, the words to come lighter, times said; 17: an opening that lands, a second shot inside its line, words that land, the end running into the beginning, sending it on asked for; 18: a taller picture and bigger words, the word that matters jumping as it is said, who to send it to, the opening held on the person, names said by their letters; 19: faces found, turned aside or not (lib/faces.py), who is spoken of kept on, drawings on the picture just seen, the line of a list being said lit, steps numbered. Another form is made again
+export const FORM = 20;                 // 2: the open and close; 3: told in sentences (narrationOf); 4: file pictures; 5: the strap gone by the end card; 6: three looks, close shots of one picture, our own end slate; 7: pictures of the places named; 8: captions on the words as heard; 9: the news's own pictures — every newsroom's article opened, the other newsrooms reporting it, no place's picture. 14: figures true from the first, drawings on the words, the line that fills, a last page that says what happened; 15: no picture again before all are seen, an opening that comes closer with each word, drawings on the story's photograph, the words to come lighter, times said; 17: an opening that lands, a second shot inside its line, words that land, the end running into the beginning, sending it on asked for; 18: a taller picture and bigger words, the word that matters jumping as it is said, who to send it to, the opening held on the person, names said by their letters; 19: faces found, turned aside or not (lib/faces.py), who is spoken of kept on, drawings on the picture just seen, the line of a list being said lit, steps numbered; 20: a map that comes in to the place, titles to be read, whatever stands out kept in the shot, blurred sides cut off, the question said aloud. Another form is made again
 /* No line in a rush: a voice left to itself said one line of a Reel at 150 words a minute and the next at 210, and
    the last, where the story lands, at 200. How much a line is slowed, 1 for as it is. Counted as it is said:
    "1963" is two words. Pure. */
@@ -863,6 +867,28 @@ export function borderOf(rgb, w = BORDER_W, h = BORDER_H) {
   };
   const cut = { top: side(h, w, (i, k, c) => px(k, i, c)), bottom: side(h, w, (i, k, c) => px(k, h - 1 - i, c)), left: side(w, h, (i, k, c) => px(i, k, c)), right: side(w, h, (i, k, c) => px(w - 1 - i, k, c)) };
   return Object.values(cut).some(Boolean) ? cut : null;
+}
+/* A tall photograph set in a wide frame by a newsroom, its own picture blurred on either side of it to fill the room: the man of 81
+   beside his cheque, a bowler, the pilot with the baby on his shoulder. The blur is not the news, and a shot that travelled went out
+   into it. Two upright seams, as far from one edge as from the other, sharp between them and soft outside. Of 239 photographs shown in
+   our Reels of December eight have it and no other is taken for one (26 December 2026). `gray`: the picture at STRIPS_W by STRIPS_H.
+   Where the photograph itself begins and ends, across: [0.22, 0.79]; or null. Pure. */
+export const STRIPS_W = 240, STRIPS_H = 150;
+export function stripsOf(gray, w = STRIPS_W, h = STRIPS_H) {
+  if (!gray || gray.length < w * h) return null;
+  const at = (x, y) => gray[y * w + x], fine = new Float64Array(w), step = new Float64Array(w);
+  for (let x = 1; x < w - 1; x++) {
+    let f = 0, d = 0;
+    for (let y = 1; y < h - 1; y++) { f += Math.abs(4 * at(x, y) - at(x - 1, y) - at(x + 1, y) - at(x, y - 1) - at(x, y + 1)); d += Math.abs(at(x, y) - at(x - 1, y)); }
+    fine[x] = f / (h - 2); step[x] = d / (h - 2);
+  }
+  const mean = (list, a, b) => { let t = 0; for (let x = a; x < b; x++) t += list[x]; return t / Math.max(1, b - a); }, peak = x => Math.max(step[x - 1] || 0, step[x] || 0, step[x + 1] || 0);
+  let best = null;
+  for (let a = Math.round(w * 0.06); a <= w * 0.36; a++) for (const d of [0, -1, 1, -2, 2]) {
+    const b = w - a + d, seam = Math.min(peak(a) / (mean(step, 2, a - 2) + 1), peak(b) / (mean(step, b + 2, w - 2) + 1)), sharp = mean(fine, a + 2, b - 2) / (Math.max(mean(fine, 2, a - 2), mean(fine, b + 2, w - 2)) + 0.6);
+    if (!best || seam * sharp > best.seam * best.sharp) best = { a, b, seam, sharp };
+  }
+  return best && best.seam >= 5 && best.sharp >= 2.2 && best.seam * best.sharp >= 15 ? [+(best.a / w + 0.008).toFixed(4), +(best.b / w - 0.008).toFixed(4)] : null;
 }
 export const isRuled = r => !!r && (r.down >= 0.7 || r.across >= 0.8);
 /* A picture with nothing to see in it: a night sky and the back of a lorry stood for three seconds of Iran's Reel
