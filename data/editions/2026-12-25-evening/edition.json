@@ -3131,7 +3131,7 @@
             "id": "ml"
           },
           "moving": {
-            "at": "2026-12-25T15:42:00.809Z",
+            "at": "2026-12-26T03:15:45.089Z",
             "made": "india-17-moving"
           },
           "revised": 5
@@ -5175,11 +5175,11 @@
           "caption": "data/editions/2026-12-25-evening/caption-india-17-moving.txt",
           "alts": "",
           "coverKey": "1|Trapped in a banned mine",
-          "drawn": "2026-12-25T15:42:00.809Z",
-          "seconds": 38,
-          "checked": "2026-12-25T15:42:39.598Z",
+          "drawn": "2026-12-26T03:15:45.089Z",
+          "seconds": 36,
+          "checked": null,
           "motion": {
-            "made": "2026-12-25T15:42:00.809Z",
+            "made": "2026-12-26T03:15:45.089Z",
             "script": "At least 30 workers died in the same hills in February, in a mine that was illegal too.",
             "headline": "Workers feared trapped after a blast in a banned kind of mine in Meghalaya",
             "figures": [
@@ -5188,19 +5188,19 @@
             "voice": "presenter-whole-feel",
             "pace": 1,
             "cut": 3,
-            "form": 18,
+            "form": 19,
             "asked": "[null,null,null]",
             "send": "someone in Assam or Meghalaya",
             "better": [
-              "More picture, up into empty space, and bigger words under it",
-              "The word that matters jumps as the voice says it",
-              "The last page says who to send it to, by the story",
-              "The opening stays on the person, not on the ground beside them",
-              "A bank or a board known by its letters is said letter by letter"
+              "The camera finds the face, turned aside or not, and never cuts it off",
+              "Who is spoken of stays on the screen while they are spoken of",
+              "A drawing stands on the picture just seen, not always on the first one",
+              "In a list, the line being said is the one that stands out",
+              "Things to do one after another are numbered: one, two, three"
             ],
             "measured": {
-              "shot": 3.58,
-              "wpm": 197,
+              "shot": 3.38,
+              "wpm": 200,
               "sharp": 1440,
               "asks": 2,
               "mine": 1,
@@ -5209,11 +5209,11 @@
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 3.65,
+              "stir": 3.66,
               "quiet": true
             },
             "hook": "Nobody can say how many men are still in this mine.",
-            "heard": 0.9696342305037957,
+            "heard": 0.9616977225672878,
             "look": "frame",
             "mood": "grief",
             "music": "news bed, sombre",
@@ -5223,15 +5223,15 @@
                 0
               ],
               [
-                3.1,
+                3.2,
                 1
               ],
               [
-                6,
+                6.1,
                 1
               ],
               [
-                9.3,
+                8.2,
                 1
               ],
               [
@@ -5239,39 +5239,35 @@
                 2
               ],
               [
-                15.1,
+                13.8,
                 2
               ],
               [
-                18.2,
+                15.6,
                 3
               ],
               [
-                20.3,
+                18.8,
                 4
               ],
               [
-                22.7,
+                21,
                 5
               ],
               [
-                25.9,
+                23.8,
                 0
               ],
               [
-                29.1,
+                27.2,
                 6
               ],
               [
-                31.6,
-                7
-              ],
-              [
-                33.7,
+                30.6,
                 7
               ]
             ],
-            "narration": "Nobody can say how many men are still in this mine. It blew up on Thursday, in the East Jaintia Hills of Meghalaya, at a place so remote that vehicles can hardly reach it. Many of the workers had come from Assam, and police there say five of them are dead, but other reports say more, and the district has given no count. This is rat-hole mining, where men crawl down narrow tunnels for coal, and it has been banned in Meghalaya since 2014. Yet it goes on, and in February a blast in the same hills killed at least 30. Rescue teams are to start searching on Saturday morning, while their families wait.",
+            "narration": "Nobody can say how many men are still in this mine. It blew up on Thursday, in the East Jaintia Hills of Meghalaya, at a place so remote that vehicles can hardly reach it. By Friday night at least eight workers were known to be dead, all of them from Assam, and some reports say nine. This is rat-hole mining, where men crawl down narrow tunnels for coal, and it has been banned in Meghalaya since 2014. Yet it goes on, and in February a blast in the same hills killed at least 30. The search for the others was due to begin on Saturday morning, while their families wait.",
             "scenes": [
               {
                 "say": 1,
@@ -5291,26 +5287,18 @@
               },
               {
                 "say": 2,
-                "word": "Assam",
-                "kind": "map",
-                "map": "india",
-                "marks": [
-                  {
-                    "id": "as",
-                    "label": "Assam, where many came from",
-                    "ll": [
-                      26.2,
-                      92.9
-                    ]
-                  }
-                ]
+                "word": "eight",
+                "kind": "number",
+                "big": "8 or more dead",
+                "small": "all of them from Assam",
+                "icon": "triangle-alert"
               },
               {
                 "say": 2,
-                "word": "five",
+                "word": "nine",
                 "kind": "number",
-                "big": "5 dead",
-                "small": "say police in Assam; maybe more",
+                "big": "Or nine",
+                "small": "in some reports",
                 "icon": "triangle-alert",
                 "stay": true
               },
@@ -5342,10 +5330,10 @@
               },
               {
                 "say": 5,
-                "word": "searching",
+                "word": "search",
                 "kind": "number",
                 "big": "Saturday morning",
-                "small": "when the search is to begin",
+                "small": "when the search was to begin",
                 "icon": "search",
                 "stay": true
               }
@@ -5369,11 +5357,10 @@
               }
             ],
             "ear": {
-              "heard": 0.991,
+              "heard": 1,
               "bad": []
             },
-            "tries": 1,
-            "whole": true
+            "tries": 1
           },
           "against": {
             "better": [
@@ -16680,6 +16667,6 @@
     "4 of 32 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-25T21:38:45.160Z",
-  "revisedAt": "2026-12-26T03:05:46.788Z",
+  "revisedAt": "2026-12-26T03:15:45.089Z",
   "checkedAt": "2026-12-25T21:38:45.160Z"
 }
