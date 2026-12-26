@@ -1958,8 +1958,16 @@
           },
           "scenes": [
             {
+              "say": 1,
+              "word": "one",
+              "kind": "number",
+              "big": "One fight",
+              "small": "set at a Durga Puja",
+              "icon": "video"
+            },
+            {
               "say": 2,
-              "word": "seven",
+              "word": "lawyer",
               "kind": "list",
               "title": "The legal notice",
               "items": [
@@ -1971,8 +1979,15 @@
                   "label": "Within seven days",
                   "icon": "calendar"
                 }
-              ],
-              "stay": true
+              ]
+            },
+            {
+              "say": 3,
+              "word": "gone",
+              "kind": "number",
+              "big": "The fight is out",
+              "small": "the director said on Saturday",
+              "icon": "ban"
             },
             {
               "say": 4,
@@ -1981,6 +1996,22 @@
               "big": "8 parts cut",
               "small": "almost nine minutes in all",
               "icon": "camera"
+            },
+            {
+              "say": 4,
+              "word": "17",
+              "kind": "bars",
+              "title": "How long it is, in minutes",
+              "items": [
+                {
+                  "n": 197,
+                  "label": "Before"
+                },
+                {
+                  "n": 188,
+                  "label": "Now"
+                }
+              ]
             },
             {
               "say": 5,
@@ -2019,7 +2050,28 @@
               "url": "https://thenewsmill.com/wp-content/uploads/2026/12/siddharth-anand-confirms-durga-puja-scene-removed-from-king.jpg",
               "page": "https://thenewsmill.com/2026/12/siddharth-anand-confirms-durga-puja-scene-removed-from-king/"
             }
-          ]
+          ],
+          "photoPassed": [
+            "https://thenewsmill.com/wp-content/uploads/2026/12/siddharth-anand-confirms-durga-puja-scene-removed-from-king.jpg",
+            "https://wpmedia.prabhatkhabar.com/uploads/2026/12/23/1798043246448/sizes/shah-rukh-khan-king-movie-2a1f26-hero.webp",
+            "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTE2YmMxYmUwLTAxMWUtMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5wbmc="
+          ],
+          "photoPassedLooks": [
+            "bd98da8ac264a482",
+            "7e5a594d896626a2",
+            "7a38d9d37135e5e9",
+            "585a2c6c6573cbc9",
+            "3f1fcfcddcda4f5d",
+            "3f1d8f8f9e1c0e3e"
+          ],
+          "plate": {
+            "icons": [
+              "camera",
+              "scroll-text",
+              "tickets"
+            ],
+            "tone": "plum"
+          }
         },
         {
           "headline": "Andhra Pradesh constitutes panels to strengthen critical minerals research and technology",
