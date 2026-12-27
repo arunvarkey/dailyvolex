@@ -4102,6 +4102,12 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      to end had half a photographed one's on Threads and a fifteenth of it on Facebook; several at once or apart made no difference on any of the three.
      Instagram's own views cannot be read yet: only its likes (the middle Reel has 3).
 
+220. **Somebody else's name on the picture** (27 December). Sahaja Yamalapalli's Reel had a picture called "vaidehi-chaudhari" over
+     "a first tennis title": a page about the tournament named both players, and its picture was of the other. Whoever looked had
+     only the address to go by, in a list of five. `namesAnother` (lib/motion.mjs) finds two words side by side in the file's name
+     and in its page's address that the story never says, and the review says so in orange. Over the 190 pictures of these days it
+     speaks up a handful of times, mostly for a place in another language. It only tells; the picture is taken out by hand.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

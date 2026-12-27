@@ -12808,5 +12808,14 @@ ok('and the word above the headline follows the desk',
     && ['By Monday Singapore was under water.', 'By New Year Singapore will have charged two people.', 'By Christmas Eve Singapore had charged them.', 'By order of the court Singapore is to pay.', 'By Gao Yuan and others.'].every(x => w(x) === x));
 }
 
+/* Vaidehee Chaudhari's picture over Sahaja Yamalapalli's title, off a page that named them both (2026-12-27). */
+{
+  const { namesAnother } = await import('./lib/motion.mjs'), page = 'https://www.indiasportshub.com/articles/vaidehee-chaudhari-sahaja-yamalapalli-lead-18-strong-indian-challenge-at-pune-itf-w35';
+  const story = { headline: 'Sahaja Yamalapalli wins in Pune, her first tennis title since 2024', told: ['She is Sahaja Yamalapalli of India.'], details: ['She beat Victoria Milovanova of Russia.'] };
+  ok('a picture whose own name is somebody the story does not speak of is told of', namesAnother('https://d.net/website-cms/18015-vaidehi-chaudhari-source-ht-1797588135786-large.webp', page, story) === 'vaidehi chaudhari'
+    && !namesAnother('https://d.net/sahaja-yamalapalli-large.webp', page, story) && !namesAnother('https://d.net/victoria-milovanova.jpg', 'https://a.com/victoria-milovanova-loses', story) && !namesAnother('https://d.net/21_TENNIS_10_04_DELHI.jpg', page, story) && !namesAnother('https://d.net/x.jpg', null, story)
+    && /its own name says “\$\{other\}”/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

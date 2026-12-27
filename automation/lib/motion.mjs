@@ -310,6 +310,21 @@ export function namesThem(url, who) {
   const slug = `-${slugOf(at)}-`;
   return slug.includes(`-${slugOf(who.name)}-`) && !/-(?:squads?|teams?|announce\w*|vs|versus|and|with|collage)-/.test(slug) && !(who.others || []).some(o => slugOf(o).length > 3 && slug.includes(`-${slugOf(o)}-`));
 }
+/* A picture whose own name is somebody the story does not speak of: "18015-vaidehi-chaudhari-source-ht.webp" stood over
+   "a first tennis title", Sahaja Yamalapalli's, because the page it was on named them both (2026-12-27). Two words side by
+   side in the file's name and in its page's address, neither of them in the story. Told to whoever looks. Pure. */
+export function namesAnother(url, page, story) {
+  let file = String(url || '').split(/[?#]/)[0].split('/').pop() || '', on = String(page || '');
+  try { file = decodeURIComponent(file); on = decodeURIComponent(on); } catch {}
+  const words = s => slugOf(s).split('-').filter(Boolean), stem = words(file.replace(/\.[a-z]{3,4}$/i, '')), slug = words(on);
+  const told = new Set(words([story?.display, story?.headline, story?.hook, story?.ours, ...(story?.told || []), ...(story?.details || []), ...(story?.more || []).flat(), ...(story?.looked || []).map(f => f?.say || '')].join(' ')));
+  const like = (a, b) => a.length > 3 && b.length > 3 && a.slice(0, 4) === b.slice(0, 4), known = w => told.has(w) || [...told].some(x => like(x, w));
+  for (let i = 0; i + 1 < stem.length; i++) {
+    const [a, b] = [stem[i], stem[i + 1]]; if (![a, b].every(w => /^[a-z]{4,}$/.test(w)) || known(a) || known(b)) continue;
+    if (slug.some((w, j) => like(w, a) && like(slug[j + 1] || '', b))) return `${a} ${b}`;
+  }
+  return null;
+}
 export function openingOf(pics, asked = null, who = null) {
   const list = pics || [], light = list.map(p => (p?.file ? -1 : p?.light ?? 0));
   if (list[0]?.own) return 0;
