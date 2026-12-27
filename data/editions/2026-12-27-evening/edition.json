@@ -6108,7 +6108,27 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-27T13:55:30.133Z",
+            "made": "sports-3-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://ss-i.thgim.com/public/incoming/1bd6tj/article71861792.ece/alternates/LANDSCAPE_1200/21_TENNIS_10_04_DELHI.jpg",
+              "page": "https://kiosknews.app/article/9df08ee220cc35aa"
+            },
+            {
+              "url": "https://www.tennismajors.com/app/uploads/2024/02/Sahaja-Yamalapalli.jpg",
+              "page": "https://www.tennismajors.com/people/sahaja-yamalapalli",
+              "file": true
+            },
+            {
+              "url": "https://photoresources.wtatennis.com/photo-resources/2025/05/06/837e6f32-a9b9-42e2-b3a8-057f37846755/Home-Share_1200x630.png?width=1200&height=600",
+              "page": "https://www.wtatennis.com/players/331152/sahaja-yamalapalli/stats",
+              "file": true
+            }
+          ]
         }
       ],
       "posts": [
@@ -6407,6 +6427,206 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "sports-3-moving",
+          "of": "sports-3",
+          "story": "Sahaja Yamalapalli wins in Pune, her first tennis title since 2024",
+          "files": [
+            "data/editions/2026-12-27-evening/sports/3/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-27-evening/sports/3/moving-cover.jpg",
+          "poster": "data/editions/2026-12-27-evening/sports/3/moving-cover.jpg",
+          "small": "data/editions/2026-12-27-evening/sports/3/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-27-evening/caption-sports-3-moving.txt",
+          "alts": "",
+          "coverKey": "1|6-0 when it mattered",
+          "drawn": "2026-12-27T13:55:30.133Z",
+          "seconds": 43,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-27T13:55:30.133Z",
+            "script": "It is the fifth of her career, and she won the last set 6-0.",
+            "headline": "Sahaja Yamalapalli wins in Pune, her first tennis title since 2024",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 20,
+            "signOff": "What did you win after losing first?",
+            "asked": "[null,null,null]",
+            "send": "someone who never gives up",
+            "better": [
+              "A map fills the screen with the country, then comes in to the place, its name beside it",
+              "The title over a list is large enough to read",
+              "An animal or a thing stays in the shot, as a person does",
+              "A picture with blurred sides is cut to the picture itself",
+              "The voice asks the last question aloud, so that people answer it"
+            ],
+            "measured": {
+              "shot": 3.31,
+              "wpm": 165,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.45,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 7.14,
+              "quiet": false
+            },
+            "hook": "She lost the second set, then did not lose another game.",
+            "heard": 0.943939393939394,
+            "look": "top",
+            "mood": "sport",
+            "music": "news bed, light",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.2,
+                1
+              ],
+              [
+                6.9,
+                2
+              ],
+              [
+                9.3,
+                0
+              ],
+              [
+                12.2,
+                3
+              ],
+              [
+                15.3,
+                3
+              ],
+              [
+                17.5,
+                3
+              ],
+              [
+                20.6,
+                1
+              ],
+              [
+                23.9,
+                4
+              ],
+              [
+                26.6,
+                5
+              ],
+              [
+                29.9,
+                5
+              ],
+              [
+                33.3,
+                2
+              ],
+              [
+                36,
+                0
+              ],
+              [
+                37.8,
+                0
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.5,
+              12.2,
+              20.6,
+              25.9,
+              33.3
+            ],
+            "narration": "She lost the second set, then did not lose another game. She is Sahaja Yamalapalli of India, and in Pune on Sunday that gave her a first tennis title since 2024. The first set of the final was hers, 6-3, but Victoria Milovanova of Russia took the second 6-2, and then nothing more. It lasted two hours and 55 minutes, and it is the fifth title of her career. Two years ago she stood 284th in the world, and before this week she had slipped to 425th. So this is how a player climbs back, one small tournament at a time, and this one was at home.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "first",
+                "kind": "list",
+                "title": "The final, set by set",
+                "items": [
+                  {
+                    "label": "Won the first, 6-3",
+                    "icon": "trophy"
+                  },
+                  {
+                    "label": "Lost the second, 2-6",
+                    "icon": "trending-down"
+                  },
+                  {
+                    "label": "Won the last, 6-0",
+                    "icon": "medal"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 3,
+                "word": "fifth",
+                "kind": "number",
+                "big": "Fifth title",
+                "small": "the first since 2024",
+                "icon": "trophy"
+              },
+              {
+                "say": 4,
+                "word": "284th",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "2024",
+                    "t": "284th in the world"
+                  },
+                  {
+                    "y": "2026",
+                    "t": "425th before this week"
+                  }
+                ],
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://ss-i.thgim.com/public/incoming/1bd6tj/article71861792.ece/alternates/LANDSCAPE_1200/21_TENNIS_10_04_DELHI.jpg",
+                "pageUrl": "https://kiosknews.app/article/9df08ee220cc35aa",
+                "look": "36373331b4668f19",
+                "middle": "3333717063650c18"
+              },
+              {
+                "url": "https://www.tennismajors.com/app/uploads/2024/02/Sahaja-Yamalapalli.jpg",
+                "pageUrl": "https://www.tennismajors.com/people/sahaja-yamalapalli",
+                "look": "076e6a4b4a4e0a03",
+                "middle": "829b9cdd9c8f4801",
+                "file": true
+              },
+              {
+                "url": "https://photoresources.wtatennis.com/photo-resources/2025/05/06/837e6f32-a9b9-42e2-b3a8-057f37846755/Home-Share_1200x630.png?width=1200&height=600",
+                "pageUrl": "https://www.wtatennis.com/players/331152/sahaja-yamalapalli/stats",
+                "look": "86b6969696d07859",
+                "middle": "996327355559b839",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 0.96,
+              "bad": [
+                "the ending is not clear: “Follow us for more.”"
+              ]
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -7821,218 +8041,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "science-3-moving",
-          "of": "science-3",
-          "story": "Cuba approves its own nose drops for Alzheimer’s, the disease of memory",
-          "files": [
-            "data/editions/2026-12-27-evening/science/3/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-27-evening/science/3/moving-cover.jpg",
-          "poster": "data/editions/2026-12-27-evening/science/3/moving-cover.jpg",
-          "small": "data/editions/2026-12-27-evening/science/3/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-27-evening/caption-science-3-moving.txt",
-          "alts": "",
-          "coverKey": "1|Nose drops for memory",
-          "drawn": "2026-12-27T13:52:56.664Z",
-          "seconds": 43,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-27T13:52:56.664Z",
-            "script": "It is not a cure, and the approval counts only in Cuba.",
-            "headline": "Cuba approves its own nose drops for Alzheimer’s, the disease of memory",
-            "figures": [],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 20,
-            "signOff": "Who has the best memory in your family?",
-            "asked": "[null,[{\"match\":\"neuro-epo\",\"say\":2,\"word\":\"trial\"}],null,[{\"match\":\"s1-1798365412\",\"at\":0.32,\"top\":0}]]",
-            "pagesAt": "2026-12-27T12:53:23.982Z",
-            "send": "someone who cares for a parent",
-            "better": [
-              "A map fills the screen with the country, then comes in to the place, its name beside it",
-              "The title over a list is large enough to read",
-              "An animal or a thing stays in the shot, as a person does",
-              "A picture with blurred sides is cut to the picture itself",
-              "The voice asks the last question aloud, so that people answer it"
-            ],
-            "measured": {
-              "shot": 3.36,
-              "wpm": 175,
-              "sharp": 700,
-              "asks": 2,
-              "mine": 0.42,
-              "twoshot": 1,
-              "dated": 0,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 6.18,
-              "quiet": false
-            },
-            "hook": "This tiny bottle is meant to slow down forgetting.",
-            "heard": 1,
-            "look": "paper",
-            "mood": "science",
-            "music": "news bed, standard",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                3.2,
-                2
-              ],
-              [
-                6.2,
-                0
-              ],
-              [
-                9,
-                3
-              ],
-              [
-                12.2,
-                1
-              ],
-              [
-                14.9,
-                4
-              ],
-              [
-                17.9,
-                2
-              ],
-              [
-                20.3,
-                5
-              ],
-              [
-                23.2,
-                5
-              ],
-              [
-                26.6,
-                0
-              ],
-              [
-                29.2,
-                2
-              ],
-              [
-                31.9,
-                0
-              ],
-              [
-                33.6,
-                0
-              ],
-              [
-                35.7,
-                6
-              ],
-              [
-                37.7,
-                6
-              ]
-            ],
-            "partsAt": [
-              0.4,
-              3.6,
-              12.2,
-              19.9,
-              26.6,
-              31.5
-            ],
-            "narration": "This tiny bottle is meant to slow down forgetting. It holds nose drops for Alzheimer's, the disease that slowly takes a person's memory, and now Cuba has given them its final approval. In a trial in Havana, those who took them did better in thinking tests after 48 weeks, while those on a dummy got worse. But they are not a cure, the approval counts only there, and the scientists themselves say larger trials are needed. And they come from an island so short of fuel that its own hospitals are struggling. If the next results agree, it will matter far away, because in India alone about 88 lakh older people live with dementia.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "Cuba",
-                "kind": "map",
-                "map": "world",
-                "marks": [
-                  {
-                    "id": "cu",
-                    "label": "Cuba",
-                    "ll": [
-                      22,
-                      -79.5
-                    ]
-                  }
-                ]
-              },
-              {
-                "say": 2,
-                "word": "tests",
-                "kind": "number",
-                "big": "48 weeks",
-                "small": "of drops, or of a dummy",
-                "icon": "droplets"
-              },
-              {
-                "say": 3,
-                "word": "cure",
-                "kind": "list",
-                "title": "What to know first",
-                "items": [
-                  {
-                    "label": "It is not a cure",
-                    "icon": "pill"
-                  },
-                  {
-                    "label": "Approved only in Cuba",
-                    "icon": "map-pin"
-                  },
-                  {
-                    "label": "Larger trials are needed",
-                    "icon": "users"
-                  }
-                ],
-                "stay": true
-              },
-              {
-                "say": 5,
-                "word": "88",
-                "kind": "number",
-                "big": "88 lakh",
-                "small": "older Indians live with dementia",
-                "icon": "heart-pulse",
-                "stay": true
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/s1-1798365412.jpg",
-                "pageUrl": "https://www.aljazeera.com/news/2026/12/27/cuba-approves-homegrown-alzheimers-drug?traffic_source=rss",
-                "look": "2c6c5cdc8c090d8c",
-                "middle": "4fcf9f1a1e4c862e"
-              },
-              {
-                "url": "https://oncubanews.com/en/wp-content/uploads/2026/12/neuro-epo.jpg",
-                "pageUrl": "https://oncubanews.com/en/cuba/neuralcim-granted-full-marketing-authorization-in-cuba-for-alzheimers-treatment/",
-                "look": "af9f0e904a0ac4c4",
-                "middle": "a71564340c262626"
-              },
-              {
-                "url": "https://www.acn.cu/images/2026/12/24/0-24-medicamento.jpg",
-                "pageUrl": "https://www.acn.cu/salud/otorgan-registro-sanitario-a-medicamento-neuralcim-contra-el-alzheimer",
-                "look": "7863063c59b0ce9f",
-                "middle": "f8c0077e9c31c71b"
-              }
-            ],
-            "ear": {
-              "heard": 0.965,
-              "bad": [
-                "the ending is not clear: “Follow us for more.”"
-              ]
-            },
-            "tries": 4
-          }
         }
       ]
     },
@@ -8533,6 +8541,6 @@
     "5 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T13:26:13.000Z",
-  "revisedAt": "2026-12-27T13:52:56.664Z",
+  "revisedAt": "2026-12-27T13:55:30.133Z",
   "checkedAt": "2026-12-27T13:26:13.000Z"
 }
