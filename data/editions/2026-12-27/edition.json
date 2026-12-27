@@ -3499,7 +3499,11 @@
           },
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-27T06:22:52.082Z",
+            "made": "india-19-moving"
+          }
         }
       ],
       "posts": [
@@ -4501,6 +4505,224 @@
               "A steadier speaking pace",
               "Where and when, on the first picture"
             ]
+          }
+        },
+        {
+          "kind": "video",
+          "id": "india-19-moving",
+          "of": "india-19",
+          "story": "Ten Christian communities in Tamil Nadu lose their share of state jobs",
+          "files": [
+            "data/editions/2026-12-27/india/19/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-27/india/19/moving-cover.jpg",
+          "poster": "data/editions/2026-12-27/india/19/moving-cover.jpg",
+          "small": "data/editions/2026-12-27/india/19/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-27/caption-india-19-moving.txt",
+          "alts": "",
+          "coverKey": "1|Ten communities off the list",
+          "drawn": "2026-12-27T06:22:52.082Z",
+          "seconds": 39,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-27T06:22:52.082Z",
+            "script": "The state says it will ask the Supreme Court to give it back.",
+            "headline": "Ten Christian communities in Tamil Nadu lose their share of state jobs",
+            "figures": [
+              "10"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 20,
+            "signOff": "Follow us for more.",
+            "asked": "[null,null,null]",
+            "send": "someone from Tamil Nadu",
+            "better": [
+              "A map fills the screen with the country, then comes in to the place, its name beside it",
+              "The title over a list is large enough to read",
+              "An animal or a thing stays in the shot, as a person does",
+              "A picture with blurred sides is cut to the picture itself",
+              "The voice asks the last question aloud, so that people answer it"
+            ],
+            "measured": {
+              "shot": 3.41,
+              "wpm": 180,
+              "sharp": 1440,
+              "asks": 1,
+              "mine": 1,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 5.74,
+              "quiet": false
+            },
+            "hook": "Ten communities had a place kept for them, and lost it.",
+            "heard": 0.9663299663299663,
+            "look": "frame",
+            "mood": "justice",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.3,
+                1
+              ],
+              [
+                7.7,
+                1
+              ],
+              [
+                9.7,
+                1
+              ],
+              [
+                11.8,
+                2
+              ],
+              [
+                13.8,
+                3
+              ],
+              [
+                16.5,
+                3
+              ],
+              [
+                19.8,
+                4
+              ],
+              [
+                22.8,
+                5
+              ],
+              [
+                24.9,
+                5
+              ],
+              [
+                27.5,
+                6
+              ],
+              [
+                29.3,
+                6
+              ],
+              [
+                32.6,
+                7
+              ],
+              [
+                34.4,
+                7
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.7,
+              13.8,
+              22.3,
+              27.5,
+              31
+            ],
+            "narration": "Ten communities had a place kept for them, and lost it. They are Christian groups in Tamil Nadu, Nadars and fishing families among them, and a share of the state's jobs was theirs. But on December 22 the Madras High Court took all ten off the list, because it said there were no figures to show they were held back. Those already in a job through it will keep it, but nobody new can come in that way. On the central government's own list, nothing has changed. And the state says it will go to the Supreme Court, so this may not be the last word.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Christian",
+                "kind": "number",
+                "big": "10 communities",
+                "small": "in Tamil Nadu, all Christian",
+                "icon": "users"
+              },
+              {
+                "say": 1,
+                "word": "jobs",
+                "kind": "number",
+                "big": "A share of jobs",
+                "small": "with the state, kept for them",
+                "icon": "briefcase",
+                "stay": true
+              },
+              {
+                "say": 2,
+                "word": "December",
+                "kind": "number",
+                "big": "December 22",
+                "small": "the High Court's judgment",
+                "icon": "scale"
+              },
+              {
+                "say": 2,
+                "word": "figures",
+                "kind": "number",
+                "big": "No figures",
+                "small": "to show it, the court said",
+                "icon": "chart-column",
+                "stay": true
+              },
+              {
+                "say": 3,
+                "word": "job",
+                "kind": "list",
+                "title": "Who it touches",
+                "items": [
+                  {
+                    "label": "Already in: keep the job",
+                    "icon": "briefcase"
+                  },
+                  {
+                    "label": "New: no share now",
+                    "icon": "door-open"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 4,
+                "word": "central",
+                "kind": "number",
+                "big": "Not changed",
+                "small": "the central government's list",
+                "icon": "landmark",
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "Supreme",
+                "kind": "number",
+                "big": "Supreme Court",
+                "small": "where the state says it will go",
+                "icon": "scale",
+                "stay": true
+              }
+            ],
+            "plate": {
+              "icons": [
+                "scale",
+                "briefcase",
+                "users"
+              ],
+              "tone": "clay"
+            },
+            "pictures": [
+              {
+                "url": "drawn:scale+briefcase+users",
+                "pageUrl": null,
+                "look": "4d0f336931964dd4",
+                "middle": "4d17336931964dd4"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
           }
         }
       ]
@@ -10964,7 +11186,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "3 of 25 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-27T06:19:16.414Z",
+  "revisedAt": "2026-12-27T06:22:52.082Z",
   "checkedAt": "2026-12-27T05:34:52.177Z",
   "toppedAt": "2026-12-27T05:34:52.177Z"
 }
