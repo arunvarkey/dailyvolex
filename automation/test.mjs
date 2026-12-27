@@ -10732,6 +10732,12 @@ ok('and the word above the headline follows the desk',
     && MO.clipForShot({}) === null
     && MO.spec({ display: 'x' }, { photo: 'a', clips: [null, { frames: ['f1'], by: 'e' }] }).clips[1].by === 'e'
     && /CLIPS\[pic\]/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8')));
+  ok('the place and the day are never on an old picture: they wait for the first photograph of the day, and where there is none are not shown', (() => {
+    const page = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), code = page.slice(page.indexOf('function whereFrom()'), page.indexOf('function drawWhere(t)'));
+    const from = (cuts, files, scenes = []) => new Function('TL', 'S', 'LIFT', `${code}; return whereFrom();`)({ hook: { until: 4 }, cuts: cuts.map(([at, pic]) => ({ at, pic })) }, { files, scenes }, 0.4);
+    return from([[0, 0], [4, 1], [7, 2]], [false, false, false]) === 4.2 && from([[0, 0], [4, 1], [7, 2]], [false, true, false]) === 7.2
+      && from([[0, 0], [4, 1], [7, 2]], [false, true, false], [null, null, { kind: 'number' }]) === null && from([[0, 0], [4, 1]], [false, true]) === null
+      && /asks: asksOf\(r\.story\), where: whereShown,/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')); })());
   ok('the place a story happened is on its first shot, as television puts it, when a place is known',
     MO.spec({ display: 'x' }, { photo: 'a', where: 'Kangpokpi' }).where === 'KANGPOKPI' && MO.spec({ display: 'x' }, { photo: 'a' }).where === null
     && /function drawWhere\(t\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'))
@@ -10849,7 +10855,7 @@ ok('and the word above the headline follows the desk',
       return m.length === 2 && m[0].at === 3 && /NEW/.test(m[0].text) && m[1].at === 9 && /MATTERS/.test(m[1].text) && !MO.markedAt(null, told, [0, 3]).length && MO.markedAt({ news: 'The news.', matters: 'The news.' }, told, [0, 3]).length === 1
         && MO.newsroomsOf(st) === 3 && MO.newsroomsOf({}) === 0 && MO.spec({ display: 'x' }, { photo: 'a', checked: 1 }).checked === 0 && MO.spec({ display: 'x' }, { photo: 'a', checked: 4 }).checked === 4
         && !SC.whyNotWhere('Kuwait City · Wednesday', st).length && SC.whyNotWhere('Paris · Wednesday', st).length && SC.whyNotWhere('Kuwait City', st).length && SC.whyNotWhere('Kuwait City · soon', st).length && MO.askedOf({ where: 'x' }) !== MO.askedOf({})
-        && /TL\.hook\.until/.test(page.slice(page.indexOf('function drawWhere'), page.indexOf('function draw(t)'))) && /Checked against \$\{S\.checked\} newsrooms/.test(page);
+        && /TL\.hook\.until/.test(page.slice(page.indexOf('function whereFrom'), page.indexOf('function draw(t)'))) && /Checked against \$\{S\.checked\} newsrooms/.test(page);
     })());
     ok('a dark picture is lifted a little, and one that is light enough is left', MB.liftFor(40) > 1.3 && MB.liftFor(40) <= MB.MOST_LIFT && MB.liftFor(60) > 1.1 && MB.liftFor(60) < MB.liftFor(40) && MB.liftFor(90) === 1 && MB.liftFor(2) === 1
       && MB.liftFor(40, 90) > 1.3 && MB.liftFor(58, 179) === 1 && MB.liftFor(62, 150) === 1);

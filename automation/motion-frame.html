@@ -603,11 +603,19 @@ function drawLast(e, out) {
 /* Where it happened, on the first shot, as television puts it: a dot and the
    place, sliding in at the top of the picture and gone before the second
    shot (the owner, 2026-12-20: "i want improvement in everything"). */
+/* Never on an old picture: "Bangkok · Saturday" stood on Kothari with his world cup of April, beside the word FILE (2026-12-27).
+   It waits for the first photograph of the day, and where there is none it is not shown. */
+function whereFrom() {
+  const start = TL.hook ? TL.hook.until + LIFT * 0.5 : 0.35, cuts = TL.cuts || [], old = c => c && (S.files || [])[c.pic];
+  if (!old(cuts.filter(c => c.at <= start).pop())) return start;
+  const next = cuts.find(c => c.at > start && !old(c) && !(S.scenes || [])[c.pic]);
+  return next ? next.at + 0.2 : null;
+}
 function drawWhere(t) {
   /* On the first picture after the opening line: it was drawn in the first three seconds, and since 2026-12-22 the
      opening line has covered those — nobody had seen it since. And the day with it (scenes.mjs --where). */
-  const from = TL.hook ? TL.hook.until + LIFT * 0.5 : 0.35, to = from + 3.05;
-  if (!S.where || t < from || t > to) return;
+  const from = whereFrom(), to = from + 3.05;
+  if (!S.where || from == null || t < from || t > to) return;
   const on = (TL.cuts || []).filter(c => c.at <= t).pop();
   const sc = on && (S.scenes || [])[on.pic];
   // Never over a drawing's own words; a figure's page has room above it, and in a drawn Reel there is no photograph to stand on.

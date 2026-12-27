@@ -4065,6 +4065,11 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      A join that is weaker but stands out far more than what is beside it now counts. Measured on 226 pictures from 52 Reels before it was
      drawn: it takes those two and nothing else. Asked across the half as well, it took a man on his lawn, so it is not.
 
+214. **Three things that were true one by one and not together** (27 December). A photograph marked FILE with "Bangkok · Saturday" across it: the
+     place and the day now wait for the first photograph that is not old, and are not shown where there is none (`whereFrom`), nor counted. The
+     word FILE over an astronaut's chin: where the picture runs to the top of the screen it stands at the foot (`tagLow`). And a father named
+     while his son was on the screen, a helicopter under a bomb: those are looked for by eye, in every Reel, before it is passed.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
