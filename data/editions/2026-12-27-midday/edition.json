@@ -3894,7 +3894,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Coimbatore techie likely killed by boyfriend over ‘differences, misunderstandings’: Police”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Coimbatore techie likely killed by boyfriend over ‘differences, misunderstandings’: Police”. The card carries the photograph published with the report.",
+          "withdrawn": "A brutal killing told in the police's words, with somebody accused; two earlier versions of it were taken off too"
         },
         {
           "headline": "Realme's Indian distributors flag uncertainty over Rs 8,000 crore investment, 17,000 jobs",
@@ -4022,7 +4023,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Realme's Indian distributors flag uncertainty over Rs 8,000 crore investment, 17,000 jobs”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Realme's Indian distributors flag uncertainty over Rs 8,000 crore investment, 17,000 jobs”. The card carries the photograph published with the report.",
+          "withdrawn": "One side of a quarrel between a company and its traders, and its picture is made by a computer"
         },
         {
           "headline": "Akhilesh Yadav Alleges Two Companies Working For BJP, UP Government And Election Authorities",
@@ -4144,11 +4146,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Akhilesh Yadav Alleges Two Companies Working For BJP, UP Government And Election Authorities”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Akhilesh Yadav Alleges Two Companies Working For BJP, UP Government And Election Authorities”. The card carries the photograph published with the report.",
+          "withdrawn": "A party leader's attack on the other party and on the Election Commission: talk"
         },
         {
           "headline": "Bengal dancer arrested after Pak flag displayed alongside Tricolour at show in Malda",
-          "display": "Bengal dancer arrested after Pak flag displayed alongside Tricolour at show in Malda",
+          "display": "Bengal dancer is arrested after dancing with the flags of India and Pakistan",
           "original": "Bengal dancer arrested after Pak flag displayed alongside Tricolour at show in Malda",
           "truncated": false,
           "lostAttribution": false,
@@ -4213,23 +4216,18 @@
           "sharePick": true,
           "passOn": true,
           "link": "https://www.hindustantimes.com/india-news/bengal-dancer-arrested-after-pak-flag-displayed-alongside-tricolour-at-show-in-malda-101798368555543.html",
-          "summary": "This controversial incident took place on Saturday night, when a dancer danced with the national flag of India in one hand and the Pakistani flag in the other.",
+          "summary": "The dancer held India's flag in one hand and Pakistan's in the other, on a stage at a food festival in Malda.",
           "summaryFrom": "standfirst",
           "details": [
-            "This controversial incident took place on Saturday night, when a dancer danced with the national flag of India in one hand and the Pakistani flag in the other.",
-            "The dancer, Debraj Bhattacharya, a resident of Malda town, maintained that the performance was choreographed to promote peace and harmony between the two countries.",
-            "Police arrested Bhattacharya following a complaint by local Bharatiya Janata Party (BJP) leaders."
+            "The dancer held India's flag in one hand and Pakistan's in the other, on a stage at a food festival in Malda.",
+            "Police arrested the dancer on Sunday, after local BJP leaders complained.",
+            "The dancer has said sorry in a video, and says the flags and a dove stood for peace."
           ],
           "readFrom": "Hindustan Times",
           "more": [
             [
               "Police said the performance was held at the Kalichak High School grounds as part of cultural events during an ongoing food festival.",
-              "They had not disclosed the sections of the Bharatiya Nyaya Sanhita (BNS) invoked in the case till Sunday afternoon.",
-              "The BJP leaders alleged that Bhattacharya waved an Indian flag and a Pakistani flag during the performance triggering a furor in the audience."
-            ],
-            [
-              "Malda district has West Bengal’s second-highest Muslim population at 51.27% according to the last 2011 decadal census after adjoining Murshidabad district (66.27%).",
-              "Raju Karmakar, the BJP MLA from Malda district’s Baishnabnagar said Pakistan’s flag cannot be displayed or waved in India."
+              "They had not disclosed the sections of the Bharatiya Nyaya Sanhita (BNS) invoked in the case till Sunday afternoon."
             ]
           ],
           "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/27/1600x900/logo/Bhattacharya-said-after-his-arrest-that-he--too--u_1798368548428_08T9.jpg",
@@ -4252,7 +4250,7 @@
           "score": 9.3,
           "addedAt": "2026-12-27T11:33:10.131Z",
           "photo": {
-            "path": "work/photos/india/photo-india-23.jpg",
+            "path": "work/photos/india/own-2026-12-27-midday-india-22.jpg",
             "credit": "Photo: NDTV",
             "license": "publisher",
             "pageUrl": "https://www.ndtv.com/india-news/dancer-debraj-arrested-for-performing-with-pakistani-flag-in-bengal-apologises-kaliachak-12517560#publisher=newsstand",
@@ -4265,7 +4263,34 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bengal dancer arrested after Pak flag displayed alongside Tricolour at show in Malda”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bengal dancer is arrested after dancing with the flags of India and Pakistan”. The card carries the photograph published with the report.",
+          "ours": "The dancer says it was a dance for peace between the two countries.",
+          "revised": 5,
+          "theirHeadline": "Bengal dancer arrested after Pak flag displayed alongside Tricolour at show in Malda",
+          "ownHeadline": true,
+          "looked": [
+            {
+              "say": "The dancer held India's flag in one hand and Pakistan's in the other, on a stage at a food festival in Malda.",
+              "from": [
+                "https://www.hindustantimes.com/india-news/bengal-dancer-arrested-after-pak-flag-displayed-alongside-tricolour-at-show-in-malda-101798368555543.html",
+                "https://kalingatv.com/nation/west-bengal-dancer-arrested-pakistani-flag-performance/"
+              ]
+            },
+            {
+              "say": "Police arrested the dancer on Sunday, after local BJP leaders complained.",
+              "from": [
+                "https://www.hindustantimes.com/india-news/bengal-dancer-arrested-after-pak-flag-displayed-alongside-tricolour-at-show-in-malda-101798368555543.html",
+                "https://kalingatv.com/nation/west-bengal-dancer-arrested-pakistani-flag-performance/"
+              ]
+            },
+            {
+              "say": "The dancer has said sorry in a video, and says the flags and a dove stood for peace.",
+              "from": [
+                "https://www.freepressjournal.in/india/malda-dancer-debraj-bhattacharya-detained-after-india-pakistan-flag-performance-issues-apology-video",
+                "https://kalingatv.com/nation/west-bengal-dancer-arrested-pakistani-flag-performance/"
+              ]
+            }
+          ]
         }
       ],
       "posts": [
@@ -6365,78 +6390,17 @@
         },
         {
           "kind": "carousel",
-          "id": "india-19",
-          "story": "Coimbatore techie likely killed by boyfriend over ‘differences, misunderstandings’: Police",
-          "files": [
-            "data/editions/2026-12-27-midday/india/19/slide-1.jpg",
-            "data/editions/2026-12-27-midday/india/19/slide-2.jpg",
-            "data/editions/2026-12-27-midday/india/19/slide-3.jpg",
-            "data/editions/2026-12-27-midday/india/19/slide-4.jpg",
-            "data/editions/2026-12-27-midday/india/19/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-27-midday/india/19/slide-1.jpg",
-          "small": "data/editions/2026-12-27-midday/india/19/small.jpg",
-          "drawn": "2026-12-27T11:33:20.264Z",
-          "alts": "data/editions/2026-12-27-midday/india/19/alt.json",
-          "caption": "data/editions/2026-12-27-midday/caption-india-19.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-20",
-          "story": "Realme's Indian distributors flag uncertainty over Rs 8,000 crore investment, 17,000 jobs",
-          "files": [
-            "data/editions/2026-12-27-midday/india/20/slide-1.jpg",
-            "data/editions/2026-12-27-midday/india/20/slide-2.jpg",
-            "data/editions/2026-12-27-midday/india/20/slide-3.jpg",
-            "data/editions/2026-12-27-midday/india/20/slide-4.jpg",
-            "data/editions/2026-12-27-midday/india/20/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-27-midday/india/20/slide-1.jpg",
-          "small": "data/editions/2026-12-27-midday/india/20/small.jpg",
-          "drawn": "2026-12-27T11:33:25.927Z",
-          "alts": "data/editions/2026-12-27-midday/india/20/alt.json",
-          "caption": "data/editions/2026-12-27-midday/caption-india-20.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-21",
-          "story": "Akhilesh Yadav Alleges Two Companies Working For BJP, UP Government And Election Authorities",
-          "files": [
-            "data/editions/2026-12-27-midday/india/21/slide-1.jpg",
-            "data/editions/2026-12-27-midday/india/21/slide-2.jpg",
-            "data/editions/2026-12-27-midday/india/21/slide-3.jpg",
-            "data/editions/2026-12-27-midday/india/21/slide-4.jpg",
-            "data/editions/2026-12-27-midday/india/21/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-27-midday/india/21/slide-1.jpg",
-          "small": "data/editions/2026-12-27-midday/india/21/small.jpg",
-          "drawn": "2026-12-27T11:33:31.633Z",
-          "alts": "data/editions/2026-12-27-midday/india/21/alt.json",
-          "caption": "data/editions/2026-12-27-midday/caption-india-21.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-22",
-          "story": "Bengal dancer arrested after Pak flag displayed alongside Tricolour at show in Malda",
+          "story": "Bengal dancer is arrested after dancing with the flags of India and Pakistan",
           "files": [
             "data/editions/2026-12-27-midday/india/22/slide-1.jpg",
             "data/editions/2026-12-27-midday/india/22/slide-2.jpg",
             "data/editions/2026-12-27-midday/india/22/slide-3.jpg",
-            "data/editions/2026-12-27-midday/india/22/slide-4.jpg",
-            "data/editions/2026-12-27-midday/india/22/slide-5.jpg"
+            "data/editions/2026-12-27-midday/india/22/slide-4.jpg"
           ],
           "cover": "data/editions/2026-12-27-midday/india/22/slide-1.jpg",
           "small": "data/editions/2026-12-27-midday/india/22/small.jpg",
-          "drawn": "2026-12-27T11:33:37.261Z",
+          "drawn": "2026-12-27T11:40:43.436Z",
           "alts": "data/editions/2026-12-27-midday/india/22/alt.json",
           "caption": "data/editions/2026-12-27-midday/caption-india-22.txt",
           "commentOn": "",
@@ -8225,7 +8189,7 @@
         },
         {
           "headline": "Fire in Japan’s Hokkaido leaves 3 dead, others missing",
-          "display": "Fire in Japan’s Hokkaido leaves 3 dead, others missing",
+          "display": "At least three people die in a night fire in a town in northern Japan",
           "original": "Fire in Japan’s Hokkaido leaves 3 dead, others missing",
           "truncated": false,
           "lostAttribution": false,
@@ -8318,7 +8282,7 @@
           "score": 16.35,
           "addedAt": "2026-12-27T11:33:10.131Z",
           "photo": {
-            "path": "work/photos/world/photo-world-14.jpg",
+            "path": "work/photos/world/own-2026-12-27-midday-world-13.jpg",
             "credit": "Photo: South China Morning Post",
             "license": "publisher",
             "pageUrl": "https://www.scmp.com/news/asia/east-asia/article/3379454/fire-japans-hokkaido-leaves-3-dead-others-missing",
@@ -8331,7 +8295,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Fire in Japan’s Hokkaido leaves 3 dead, others missing”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “At least three people die in a night fire in a town in northern Japan”. The card carries the photograph published with the report.",
+          "theirHeadline": "Fire in Japan’s Hokkaido leaves 3 dead, others missing",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "Five buildings burned down, and one man was brought out alive."
         },
         {
           "headline": "China AI cyberattacks hit over 50 payment firms, one company loses millions of yuan in reported breach",
@@ -8447,7 +8415,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “China AI cyberattacks hit over 50 payment firms, one company loses millions of yuan in reported breach”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “China AI cyberattacks hit over 50 payment firms, one company loses millions of yuan in reported breach”.",
+          "withdrawn": "One magazine's report, repeated by the others; nobody has confirmed it"
         }
       ],
       "posts": [
@@ -9069,7 +9038,7 @@
         {
           "kind": "carousel",
           "id": "world-13",
-          "story": "Fire in Japan’s Hokkaido leaves 3 dead, others missing",
+          "story": "At least three people die in a night fire in a town in northern Japan",
           "files": [
             "data/editions/2026-12-27-midday/world/13/slide-1.jpg",
             "data/editions/2026-12-27-midday/world/13/slide-2.jpg",
@@ -9077,29 +9046,9 @@
           ],
           "cover": "data/editions/2026-12-27-midday/world/13/slide-1.jpg",
           "small": "data/editions/2026-12-27-midday/world/13/small.jpg",
-          "drawn": "2026-12-27T11:33:41.070Z",
+          "drawn": "2026-12-27T11:39:44.232Z",
           "alts": "data/editions/2026-12-27-midday/world/13/alt.json",
           "caption": "data/editions/2026-12-27-midday/caption-world-13.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-14",
-          "story": "China AI cyberattacks hit over 50 payment firms, one company loses millions of yuan in reported breach",
-          "files": [
-            "data/editions/2026-12-27-midday/world/14/slide-1.jpg",
-            "data/editions/2026-12-27-midday/world/14/slide-2.jpg",
-            "data/editions/2026-12-27-midday/world/14/slide-3.jpg",
-            "data/editions/2026-12-27-midday/world/14/slide-4.jpg",
-            "data/editions/2026-12-27-midday/world/14/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-27-midday/world/14/slide-1.jpg",
-          "small": "data/editions/2026-12-27-midday/world/14/small.jpg",
-          "drawn": "2026-12-27T11:33:46.567Z",
-          "alts": "data/editions/2026-12-27-midday/world/14/alt.json",
-          "caption": "data/editions/2026-12-27-midday/caption-world-14.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -11108,7 +11057,7 @@
         },
         {
           "headline": "Cuba approves homegrown Alzheimer’s drug",
-          "display": "Cuba approves homegrown Alzheimer’s drug",
+          "display": "Cuba approves its own nose drops for Alzheimer’s, the disease of memory",
           "original": "Cuba approves homegrown Alzheimer’s drug",
           "truncated": false,
           "lostAttribution": false,
@@ -11154,12 +11103,11 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNU0ZrY29mLTI4aU9scUpzVUxPd1E3dF9FLUV2OWpNaW81dk5qZ0J0NVdxbDBSdlp3SXduY25jd1g5X0NKWFBDWFMwOWZNdkhDRDBRWnVrdUVqa3I4Qi1GZ3pwTkZPdllOdE1ET0hJaUNmTmdaWWdRbVY1N3drRDI0VFdvNlg0X1FO0gGOAUFVX3lxTE9HNE9uS2NYcEt0dGtsbVVKR2Q0eVVNenY3UHlvdnliNHRnUTcxY21UVmx3cWYxa2cwMV9FeHZ3WHNiLUpjdGJETlF4QWY0UWNCODVralBhNlh1d1p5cEc0YkdBdjY0Ul9hbzk4TmtKZkwxVDRlZWhGN1o5Tm0tZWJFMk4wLWxkX2t5S3BpQ2c?oc=5",
-          "summary": "NeuralCIM is approved as health system struggles under US fuel blockade.",
+          "summary": "Cuba’s medicines regulator has granted definitive registration to NeuralCIM, a treatment for mild to moderate Alzheimer’s disease developed by Havana’s Center of Molecular Immunology (CIM).",
           "summaryFrom": "standfirst",
           "details": [
-            "NeuralCIM is approved as health system struggles under US fuel blockade.",
             "Cuba’s medicines regulator has granted definitive registration to NeuralCIM, a treatment for mild to moderate Alzheimer’s disease developed by Havana’s Center of Molecular Immunology (CIM).",
-            "In a post on X, it said the drug had stabilised the disease in most patients and credited researchers, including Dr Teresita Rodriguez Obaya."
+            "In a trial of 174 people in Havana, those on the drops did better in memory and thinking tests after 48 weeks. Those on a dummy got worse."
           ],
           "readFrom": "Al Jazeera",
           "feedImage": null,
@@ -11183,7 +11131,7 @@
           "addedAt": "2026-12-27T11:33:10.131Z",
           "articlePhotoError": "Al Jazeera: the article declares no picture",
           "photo": {
-            "path": "work/photos/science/photo-science-6.jpg",
+            "path": "work/photos/science/own-2026-12-27-midday-science-5.jpg",
             "credit": "Photo: Al Jazeera",
             "license": "publisher",
             "pageUrl": "https://www.aljazeera.com/news/2026/12/27/cuba-approves-homegrown-alzheimers-drug?traffic_source=rss",
@@ -11196,7 +11144,124 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Cuba approves homegrown Alzheimer’s drug”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Cuba approves its own nose drops for Alzheimer’s, the disease of memory”. The card carries the photograph published with the report.",
+          "looked": [
+            {
+              "say": "In a trial of 174 people in Havana, those on the drops did better in memory and thinking tests after 48 weeks. Those on a dummy got worse.",
+              "from": [
+                "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10716956/",
+                "https://x.com/DropSiteNews/status/2136740128038977998"
+              ]
+            },
+            {
+              "say": "The medicine is drops for the nose, given three times a week, for people with mild or moderate Alzheimer's.",
+              "from": [
+                "https://hoydiario.es/noticias/internacional/cuba/cuba-aprueba-neuralcim-alzheimer-gotas-nasales.html",
+                "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10716956/"
+              ]
+            },
+            {
+              "say": "It is not a cure, the approval counts only in Cuba, and the scientists who tested it say larger trials are needed.",
+              "from": [
+                "https://hoydiario.es/noticias/internacional/cuba/cuba-aprueba-neuralcim-alzheimer-gotas-nasales.html",
+                "https://cubaeconomica.com/noticia/sanidad/cuba-acusa-a-eeuu-de-bloquear-neuralcim-su-tratamiento-contra-el-alzheimer.html",
+                "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10716956/"
+              ]
+            },
+            {
+              "say": "About 88 lakh people over 60 in India live with dementia.",
+              "from": [
+                "https://www.fic.nih.gov/News/GlobalHealthMatters/march-april-2023/Pages/new-estimate-dementia-prevalence-magnitude-india-challenge.aspx",
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC10338640/"
+              ]
+            }
+          ],
+          "theirHeadline": "Cuba approves homegrown Alzheimer’s drug",
+          "ownHeadline": true,
+          "revised": 9,
+          "ours": "It is not a cure, and the approval counts only in Cuba.",
+          "coverLine": "Nose drops for memory",
+          "hook": "This tiny bottle is meant to slow down forgetting.",
+          "ask": "Who has the best memory in your family?",
+          "send": "someone who cares for a parent",
+          "told": [
+            "It holds nose drops for Alzheimer's, the disease that slowly takes a person's memory, and now Cuba has given them its final approval.",
+            "In a trial in Havana, those who took them did better in thinking tests after 48 weeks, while those on a dummy got worse.",
+            "But they are not a cure, the approval counts only there, and the scientists themselves say larger trials are needed.",
+            "And they come from an island so short of fuel that its own hospitals are struggling.",
+            "If the next results agree, it will matter far away, because in India alone about 88 lakh older people live with dementia."
+          ],
+          "toldAt": "2026-12-27T11:40:11.378Z",
+          "whole": {
+            "news": "It holds nose drops for Alzheimer's, the disease that slowly takes a person's memory, and now Cuba has given them its final approval.",
+            "matters": "If the next results agree, it will matter far away, because in India alone about 88 lakh older people live with dementia."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "Cuba",
+              "kind": "map",
+              "map": "world",
+              "marks": [
+                {
+                  "id": "cu",
+                  "label": "Cuba",
+                  "ll": [
+                    22,
+                    -79.5
+                  ]
+                }
+              ]
+            },
+            {
+              "say": 2,
+              "word": "tests",
+              "kind": "number",
+              "big": "48 weeks",
+              "small": "of drops, or of a dummy",
+              "icon": "droplets"
+            },
+            {
+              "say": 3,
+              "word": "cure",
+              "kind": "list",
+              "title": "What to know first",
+              "items": [
+                {
+                  "label": "It is not a cure",
+                  "icon": "pill"
+                },
+                {
+                  "label": "Approved only in Cuba",
+                  "icon": "map-pin"
+                },
+                {
+                  "label": "Larger trials are needed",
+                  "icon": "users"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 5,
+              "word": "88",
+              "kind": "number",
+              "big": "88 lakh",
+              "small": "older Indians live with dementia",
+              "icon": "heart-pulse",
+              "stay": true
+            }
+          ],
+          "pagesAt": "2026-12-27T11:40:11.519Z",
+          "picturePages": [
+            "now:https://hoydiario.es/noticias/internacional/cuba/cuba-aprueba-neuralcim-alzheimer-gotas-nasales.html",
+            "now:https://www.infobae.com/america/agencias/2026/12/26/medicamento-cubano-neuralcim-obtiene-registro-sanitario-para-tratar-el-alzheimer/",
+            "now:https://www.acn.cu/salud/otorgan-registro-sanitario-a-medicamento-neuralcim-contra-el-alzheimer",
+            "now:https://oncubanews.com/cuba/ciencia/salud-en-cuba/neuralcim-obtiene-el-registro-sanitario-definitivo-en-cuba-para-el-tratamiento-del-alzheimer/",
+            "now:https://www.telesurenglish.net/cubas-cecmed-approves-havana-developed-alzheimers-drug-neuralcim/",
+            "https://www.cubadebate.cu/especiales/2025/03/08/teresita-rodriguez-obaya-una-vida-por-la-ciencia/",
+            "https://www.cubadebate.cu/especiales/2026/08/27/en-cuba-busco-lo-que-eeuu-le-niega-a-mi-madre-esperanza-contra-el-alzheimer/"
+          ]
         }
       ],
       "posts": [
@@ -11757,7 +11822,7 @@
         {
           "kind": "carousel",
           "id": "science-5",
-          "story": "Cuba approves homegrown Alzheimer’s drug",
+          "story": "Cuba approves its own nose drops for Alzheimer’s, the disease of memory",
           "files": [
             "data/editions/2026-12-27-midday/science/5/slide-1.jpg",
             "data/editions/2026-12-27-midday/science/5/slide-2.jpg",
@@ -11765,7 +11830,7 @@
           ],
           "cover": "data/editions/2026-12-27-midday/science/5/slide-1.jpg",
           "small": "data/editions/2026-12-27-midday/science/5/small.jpg",
-          "drawn": "2026-12-27T11:33:50.274Z",
+          "drawn": "2026-12-27T11:38:57.777Z",
           "alts": "data/editions/2026-12-27-midday/science/5/alt.json",
           "caption": "data/editions/2026-12-27-midday/caption-science-5.txt",
           "commentOn": "",
@@ -12965,8 +13030,6 @@
     "INDIA: no photo — every candidate failed to download (not an image (application/octet-stream, image/webp))",
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — no picture — the owner’s choice",
-    "INDIA: \"Coimbatore techie likely killed by boyfriend…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Coimbatore techie murder: Police bring back suspect arrested in Goa; interrogation likely today”.",
-    "INDIA: the only picture any outlet offered is 600×338 — smaller than the card, so it will look soft.",
     "INTERNATIONAL: \"At least 20 are killed as a Christmas gift c…\" — The headline keeps this as somebody’s account; BBC News states it as fact: “Crowd crush kills 21 people waiting for food and Christmas gifts in Nigeria”.",
     "INTERNATIONAL: \"At least 20 are killed as a Christmas gift c…\" — The headline says 20 killed; BBC News says 21. Figures like this move — check which is latest.",
     "INTERNATIONAL: \"Four die as a helicopter taking equipment to…\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “Chopper carrying construction materials crashes in Nepal’s Dolakha, 3 dead”.",
@@ -12976,21 +13039,19 @@
     "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INTERNATIONAL: \"Pakistan’s farmers give the government 20 da…\" — The headline keeps this as somebody’s account; Dawn states it as fact: “Farmers threaten nationwide protests, hunger strikes”.",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
-    "INTERNATIONAL: \"Fire in Japan’s Hokkaido leaves 3 dead, othe…\" — The headline says 3 killed; AP News says 2. Figures like this move — check which is latest.",
-    "INTERNATIONAL: \"China AI cyberattacks hit over 50 payment fi…\" — Told only by Indian outlets (Hindustan Times, Business Standard) — no outlet from any other country is among the sources.",
-    "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INTERNATIONAL: \"At least three people die in a night fire in…\" — The headline says 3 killed; AP News says 2. Figures like this move — check which is latest.",
     "SPORTS: \"Shafali Verma is the first woman to score 1,…\" — The headline states this as fact; Awaz The Voice reports it as somebody’s claim: “Women's T20: Shafali's unbeaten 61 anchors India's five-wicket win over S Africa”.",
     "SPORTS: no photo — no picture — the owner’s choice",
     "SPORTS: the only picture any outlet offered is 750×500 — smaller than the card, so it will look soft.",
     "SCIENCE & HEALTH: \"Curiosity takes its first selfie in five yea…\" has only ONE newsroom behind it.",
     "SCIENCE & HEALTH: \"A five-minute chat with an AI changed the mi…\" has only ONE newsroom behind it.",
     "SCIENCE & HEALTH: no photo — no picture — the owner’s choice",
-    "SCIENCE & HEALTH: \"Cuba approves homegrown Alzheimer’s drug…\" has only ONE newsroom behind it.",
+    "SCIENCE & HEALTH: \"Cuba approves its own nose drops for Alzheim…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: \"A photo from Apollo 8 may show a Chinese nuc…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: no photo — no picture — the owner’s choice",
-    "11 of 30 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "8 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T11:33:10.131Z",
-  "revisedAt": "2026-12-27T11:20:59.340Z",
-  "checkedAt": "2026-12-27T10:33:44.094Z"
+  "revisedAt": "2026-12-27T11:40:39.122Z",
+  "checkedAt": "2026-12-27T11:33:10.131Z"
 }
