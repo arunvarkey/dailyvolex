@@ -6022,12 +6022,65 @@
           "where": "Apollo 8 · December 27",
           "openWith": "a2e74706-da8f-41ad-9711-3a7a982f2bbc",
           "pictureOld": [
-            "d91dfcb6-4922-404f-b295-71a09e5ea79d"
+            "d91dfcb6-4922-404f-b295-71a09e5ea79d",
+            "6972225"
           ],
           "moving": {
             "at": "2026-12-27T04:39:28.228Z",
             "made": "tech-1-moving"
-          }
+          },
+          "onlyPictures": [
+            "d91dfcb6-4922-404f-b295-71a09e5ea79d",
+            "a2e74706-da8f-41ad-9711-3a7a982f2bbc",
+            "f2650.jpg",
+            "f2653.jpg",
+            "6972225"
+          ],
+          "pictureCut": [
+            {
+              "match": "6972225",
+              "box": [
+                0,
+                0.38,
+                1,
+                0.46
+              ]
+            }
+          ],
+          "pictureAt": [
+            {
+              "match": "6972225",
+              "say": 1,
+              "word": "three"
+            },
+            {
+              "match": "d91dfcb6-4922-404f-b295-71a09e5ea79d",
+              "say": 1,
+              "word": "photographs"
+            },
+            {
+              "match": "f2650.jpg",
+              "say": 2,
+              "word": "three"
+            },
+            {
+              "match": "f2653.jpg",
+              "say": 3,
+              "word": "researcher"
+            },
+            {
+              "match": "a2e74706-da8f-41ad-9711-3a7a982f2bbc",
+              "say": 3,
+              "word": "photographs",
+              "again": true
+            },
+            {
+              "match": "f2650.jpg",
+              "say": 4,
+              "word": "China",
+              "again": true
+            }
+          ]
         }
       ],
       "posts": [
@@ -6268,10 +6321,8 @@
               }
             ],
             "ear": {
-              "heard": 0.958,
-              "bad": [
-                "the ending is not clear: “Follow us for more.”"
-              ]
+              "heard": 1,
+              "bad": []
             },
             "tries": 1
           }
