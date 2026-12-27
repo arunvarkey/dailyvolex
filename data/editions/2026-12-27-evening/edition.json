@@ -9461,7 +9461,7 @@
           "openWith": "Peacock-Pottery",
           "where": "Tenkasi · This month",
           "moving": {
-            "at": "2026-12-27T16:28:47.635Z",
+            "at": "2026-12-27T16:40:06.400Z",
             "made": "science-4-moving"
           }
         }
@@ -10127,11 +10127,11 @@
           "caption": "data/editions/2026-12-27-evening/caption-science-4-moving.txt",
           "alts": "",
           "coverKey": "1|The buried stairs",
-          "drawn": "2026-12-27T16:28:47.635Z",
+          "drawn": "2026-12-27T16:40:06.400Z",
           "seconds": 45,
           "checked": null,
           "motion": {
-            "made": "2026-12-27T16:28:47.635Z",
+            "made": "2026-12-27T16:40:06.400Z",
             "script": "More than 5,000 finds so far, and the diggers have asked for another year.",
             "headline": "A dig in Tamil Nadu finds a brick stepwell and a pot painted with peacocks",
             "figures": [
@@ -10142,7 +10142,7 @@
             "cut": 3,
             "form": 20,
             "signOff": "What would you leave for someone to find?",
-            "asked": "[\"Peacock-Pottery\",[{\"match\":\"burial_urn\",\"say\":2,\"word\":\"red\"},{\"match\":\"Peacock-Pottery\",\"say\":3,\"word\":\"burial\"},{\"match\":\"elumbu\",\"say\":3,\"word\":\"laid\"},{\"match\":\"stepwell\",\"say\":4,\"word\":\"Samples\"},{\"match\":\"stepwell\",\"say\":5,\"word\":\"ground\"},{\"match\":\"burial_urn\",\"say\":5,\"word\":\"because\"}],null,{\"where\":\"Tenkasi · This month\"}]",
+            "asked": "[\"Peacock-Pottery\",[{\"match\":\"burial_urn\",\"say\":2,\"word\":\"red\"},{\"match\":\"Peacock-Pottery\",\"say\":3,\"word\":\"burial\"},{\"match\":\"elumbu\",\"say\":3,\"word\":\"laid\"},{\"match\":\"stepwell\",\"say\":4,\"word\":\"Samples\"},{\"match\":\"stepwell\",\"say\":5,\"word\":\"ground\"},{\"match\":\"burial_urn\",\"say\":5,\"word\":\"believe\"}],null,{\"where\":\"Tenkasi · This month\"}]",
             "pagesAt": "2026-12-27T15:38:40.113Z",
             "send": "someone who loves old things",
             "better": [
@@ -10153,17 +10153,17 @@
               "The voice asks the last question aloud, so that people answer it"
             ],
             "measured": {
-              "shot": 3,
+              "shot": 3.08,
               "wpm": 169,
               "sharp": 820,
               "asks": 2,
-              "mine": 0.34,
+              "mine": 0.35,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
-              "again": 1,
+              "again": 0,
               "blank": 0,
-              "stir": 6.92,
+              "stir": 5.8,
               "quiet": false
             },
             "hook": "They dug in Tamil Nadu, and found stairs going down.",
@@ -10174,23 +10174,23 @@
             "shown": [
               [
                 0,
-                1
+                2
               ],
               [
                 4.2,
-                1
+                2
               ],
               [
                 6,
-                1
+                2
               ],
               [
                 7.9,
-                2
+                4
               ],
               [
                 9.8,
-                2
+                4
               ],
               [
                 12.7,
@@ -10202,19 +10202,15 @@
               ],
               [
                 16.4,
-                3
+                5
               ],
               [
-                18.3,
-                3
+                19.2,
+                5
               ],
               [
-                20.4,
-                1
-              ],
-              [
-                22.5,
-                1
+                22,
+                2
               ],
               [
                 24.3,
@@ -10222,23 +10218,23 @@
               ],
               [
                 26.2,
-                0
-              ],
-              [
-                29.2,
                 1
               ],
               [
+                28.4,
+                3
+              ],
+              [
                 31.2,
-                4
+                6
               ],
               [
                 33.4,
-                5
+                7
               ],
               [
-                36.4,
-                0
+                35.3,
+                3
               ],
               [
                 38.3,
@@ -10329,13 +10325,25 @@
                 "pageUrl": "https://thesouthfirst.com/tamilnadu/two-male-skeletons-with-folded-legs-unearthed-at-iron-age-site-in-tamil-nadu/",
                 "look": "89806923a7ce2526",
                 "middle": "1c00cce56b8f6665"
+              },
+              {
+                "url": "https://indiawest.com/wp-content/uploads/2026/12/Peacock-Pottery.jpg",
+                "pageUrl": "https://indiawest.com/peacock-pottery-burial-urns-old-coins-point-to-ancient-civilization-in-tamil-nadu/",
+                "look": "76f4fe9e8e8fcce8",
+                "middle": "b2d26b2fdf8586ce"
+              },
+              {
+                "url": "https://www.newshubonline.com/wp-content/uploads/2026/12/2-500-year-old-stepwell-unearthed-in-tamil-nadu-two-6-foot-long-skeletons-found-nearby-1550778969.webp",
+                "pageUrl": "https://www.newshubonline.com/2500-year-old-stepwell-unearthed-in-tamil-nadu-two-6-foot-long-skeletons-found-nearby/",
+                "look": "4e4745494d480f1d",
+                "middle": "9b078686868c051e"
               }
             ],
             "ear": {
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -10837,6 +10845,6 @@
     "5 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T15:12:10.056Z",
-  "revisedAt": "2026-12-27T16:30:53.204Z",
+  "revisedAt": "2026-12-27T16:40:06.400Z",
   "checkedAt": "2026-12-27T15:12:10.056Z"
 }
