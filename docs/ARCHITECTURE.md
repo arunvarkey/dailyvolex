@@ -4123,6 +4123,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 224. **A headline in Hindi is not a repeat of an English one** (27 December). A Baiga village's first electricity was refused as a repeat of the
      Santas of Thessaloniki: with the Hindi words gone both had only a 40 left. `similarity` compares nothing it cannot read.
 
+225. **Listened to for the words it ends on** (27 December). A Reel ends on its own question since 24 December, and the last listen on the
+     builder still waited for "Follow us for more." So the ending was "not clear" in every one, and each was said and drawn a second time,
+     eight minutes, never the better for it. `endedOn` gives the ear the film's own last words.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

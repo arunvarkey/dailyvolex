@@ -817,10 +817,13 @@ async function listenTo(films) {
 }
 /* What was made, listened to; one with something wrong in it is said and made again once, from another take, and the
    better of the two is kept, with what is still wrong written on it (badlySaid: it is not offered, and is made again). */
+/* What a film says last: its own question, not "Follow us for more." Listened for the wrong words, every one with a question was said
+   and made a second time, eight minutes each, and none was better for it (seven of seven on 2026-12-27). Pure. */
+export const endedOn = m => (m?.explain ? null : m?.said?.signOff || SIGN_OFF);
 async function lastListen(made, again) {
   const hear = async ms => {
     const heard = await listenTo(ms.map(m => m.film));
-    if (heard) for (const m of ms) (m.motion || m.explain).ear = earOf({ told: m.said.told, parts: m.said.parts, ...(m.explain ? { signOff: null } : {}), heard: heard[m.film], seconds: m.seconds });
+    if (heard) for (const m of ms) (m.motion || m.explain).ear = earOf({ told: m.said.told, parts: m.said.parts, signOff: endedOn(m), heard: heard[m.film], seconds: m.seconds });
     return !!heard;
   };
   if (!made.length || !await hear(made)) return made;

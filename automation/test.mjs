@@ -12839,5 +12839,12 @@ ok('and the word above the headline follows the desk',
   ok('a headline in Hindi is not a repeat of an English one with the same figure in it', sim(hindi, santas) === 0 && !told(hindi, [{ title: santas }]) && sim(hindi, hindi) === 1 && told(santas, [{ title: '40 Santas cross a bay in Greece on paddleboards' }]));
 }
 
+/* Every Reel that ends on a question was made twice: the ear waited for "Follow us for more." (2026-12-27). */
+{
+  const { endedOn } = await import('./motion.mjs');
+  ok('a film is listened to for the words it ends on', endedOn({ said: { signOff: 'How did you get to school?' } }) === 'How did you get to school?' && /follow/i.test(endedOn({ said: {} })) && endedOn({ explain: {}, said: { signOff: 'x' } }) === null
+    && /signOff: endedOn\(m\)/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
