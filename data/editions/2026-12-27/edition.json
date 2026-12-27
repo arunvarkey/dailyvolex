@@ -4173,6 +4173,24 @@
             "now:https://time.news/anthropic-researcher-finds-nuclear-test-apollo-8-photos/",
             "now:https://news.jkn.co.kr/editions/english/post/1199028",
             "now:https://aroundprague.cz/en/news/science/apollo-8-photos-may-show-a-chinese-nuclear-test-flash-seen-from-space"
+          ],
+          "moving": {
+            "at": "2026-12-27T03:23:25.034Z",
+            "made": "tech-1-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://app.theprimary.com/objects/article-slot-images/d91dfcb6-4922-404f-b295-71a09e5ea79d-slot_image.jpg",
+              "page": "https://theprimary.com/science/2026-12-26/apollo-8-captured-chinese-nuclear-test"
+            },
+            {
+              "url": "https://imagedelivery.net/qIvImu8MgTZD-kGvW-i83w/production.gdh/uploads/news/a2e74706-da8f-41ad-9711-3a7a982f2bbc.jpg/w=1200,h=630,fit=cover,gravity=auto,quality=85",
+              "page": "https://clashreport.com/world/articles/apollo-8-photo-from-1968-likely-shows-chinese-h-bomb-test-researcher-says-vzrm85gf6ir"
+            },
+            {
+              "url": "https://images.jkn.co.kr/data/images/full/118/30/1183029.jpg?v=1798295239&width=1200&aspect_ratio=40:21",
+              "page": "https://news.jkn.co.kr/editions/english/post/1199028"
+            }
           ]
         }
       ],
@@ -4194,6 +4212,197 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "tech-1-moving",
+          "of": "tech-1",
+          "story": "A photo from Apollo 8 may show a Chinese nuclear test, 58 years on",
+          "files": [
+            "data/editions/2026-12-27/tech/1/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-27/tech/1/moving-cover.jpg",
+          "poster": "data/editions/2026-12-27/tech/1/moving-cover.jpg",
+          "small": "data/editions/2026-12-27/tech/1/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-27/caption-tech-1-moving.txt",
+          "alts": "",
+          "coverKey": "1|The flash nobody noticed",
+          "drawn": "2026-12-27T03:23:25.034Z",
+          "seconds": 42,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-27T03:23:25.034Z",
+            "script": "An AI found the flash, and the match is not proven yet.",
+            "headline": "A photo from Apollo 8 may show a Chinese nuclear test, 58 years on",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 20,
+            "signOff": "What is the oldest photograph you have at home?",
+            "asked": "[null,null,null]",
+            "pagesAt": "2026-12-27T02:49:16.602Z",
+            "send": "someone who loves space",
+            "better": [
+              "A map fills the screen with the country, then comes in to the place, its name beside it",
+              "The title over a list is large enough to read",
+              "An animal or a thing stays in the shot, as a person does",
+              "A picture with blurred sides is cut to the picture itself",
+              "The voice asks the last question aloud, so that people answer it"
+            ],
+            "measured": {
+              "shot": 3.52,
+              "wpm": 178,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.33,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 6.54,
+              "quiet": false
+            },
+            "hook": "They were flying home from the Moon, and caught this.",
+            "heard": 0.962121212121212,
+            "look": "top",
+            "mood": "conflict",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                1
+              ],
+              [
+                3.5,
+                3
+              ],
+              [
+                6.3,
+                0
+              ],
+              [
+                8.9,
+                2
+              ],
+              [
+                10.9,
+                2
+              ],
+              [
+                12.8,
+                4
+              ],
+              [
+                16.3,
+                1
+              ],
+              [
+                19.1,
+                2
+              ],
+              [
+                21.5,
+                0
+              ],
+              [
+                24.9,
+                1
+              ],
+              [
+                28.2,
+                5
+              ],
+              [
+                31.4,
+                6
+              ],
+              [
+                34.5,
+                2
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              3.9,
+              11.7,
+              19.1,
+              24.9,
+              31.4
+            ],
+            "narration": "They were flying home from the Moon, and caught this. It was December 27, 1968, and the three men on Apollo 8 were taking photographs of the Earth as it came closer. In three of them there is a tiny flash over the west of China, which nobody had noticed for 58 years. Then a researcher asked an AI to search old photographs, and it picked out those three. China had set off a hydrogen bomb there that same day, and experts say the place and the hour match. But the film does not say when each picture was taken, so it is very likely, and not yet proven.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "1968",
+                "kind": "number",
+                "big": "1968",
+                "small": "Apollo 8, on its way home",
+                "icon": "rocket"
+              },
+              {
+                "say": 2,
+                "word": "flash",
+                "kind": "number",
+                "big": "3 photographs",
+                "small": "with the same tiny flash in them",
+                "icon": "camera"
+              },
+              {
+                "say": 4,
+                "word": "experts",
+                "kind": "list",
+                "title": "What matches",
+                "items": [
+                  {
+                    "label": "The place, in west China",
+                    "icon": "map-pin"
+                  },
+                  {
+                    "label": "The hour of the test",
+                    "icon": "clock"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "film",
+                "kind": "number",
+                "big": "Not proven yet",
+                "small": "the film has no clock on it",
+                "icon": "search"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://app.theprimary.com/objects/article-slot-images/d91dfcb6-4922-404f-b295-71a09e5ea79d-slot_image.jpg",
+                "pageUrl": "https://theprimary.com/science/2026-12-26/apollo-8-captured-chinese-nuclear-test",
+                "look": "000000040480ff03",
+                "middle": "000000040480ff03"
+              },
+              {
+                "url": "https://imagedelivery.net/qIvImu8MgTZD-kGvW-i83w/production.gdh/uploads/news/a2e74706-da8f-41ad-9711-3a7a982f2bbc.jpg/w=1200,h=630,fit=cover,gravity=auto,quality=85",
+                "pageUrl": "https://clashreport.com/world/articles/apollo-8-photo-from-1968-likely-shows-chinese-h-bomb-test-researcher-says-vzrm85gf6ir",
+                "look": "5a4c4c4ccccd4c49",
+                "middle": "988c968686868e9c"
+              },
+              {
+                "url": "https://images.jkn.co.kr/data/images/full/118/30/1183029.jpg?v=1798295239&width=1200&aspect_ratio=40:21",
+                "pageUrl": "https://news.jkn.co.kr/editions/english/post/1199028",
+                "look": "0818183220220223",
+                "middle": "081838f0c0404041"
+              }
+            ],
+            "ear": {
+              "heard": 0.962,
+              "bad": [
+                "the ending is not clear: “Follow us for more.”"
+              ]
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -4721,6 +4930,6 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "1 of 11 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-27T03:21:13.812Z",
+  "revisedAt": "2026-12-27T03:23:25.034Z",
   "checkedAt": "2026-12-27T02:33:49.553Z"
 }
