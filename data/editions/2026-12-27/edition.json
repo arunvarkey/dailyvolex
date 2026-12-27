@@ -1039,12 +1039,21 @@
           },
           "scenes": [
             {
-              "say": 1,
-              "word": "safe",
-              "kind": "number",
-              "big": "Not safe",
-              "small": "is how the drivers say they feel",
-              "icon": "truck"
+              "say": 2,
+              "word": "pupils",
+              "kind": "list",
+              "title": "The crash in Nadia",
+              "items": [
+                {
+                  "label": "Two pupils died",
+                  "icon": "school"
+                },
+                {
+                  "label": "The van driver died",
+                  "icon": "bus"
+                }
+              ],
+              "stay": true
             },
             {
               "say": 3,
@@ -1082,11 +1091,11 @@
             },
             {
               "say": 5,
-              "word": "buses",
+              "word": "inquiry",
               "kind": "number",
-              "big": "Buses stood still",
-              "small": "in many districts of Bengal",
-              "icon": "bus"
+              "big": "An inquiry",
+              "small": "by somebody independent",
+              "icon": "scale"
             }
           ],
           "pagesAt": "2026-12-27T02:45:30.912Z",
@@ -1115,6 +1124,30 @@
               "url": "https://www.indiablooms.com/storage/assets/n/2026/1798266377294501054.png",
               "page": "https://www.indiablooms.com/news/how-can-we-drive-if-our-lives-are-unsafe-rubel-sheikh-encounter-sparks-bus-strike-in-bengal-commuters-stranded-across-districts/details"
             }
+          ],
+          "pictureAt": [
+            {
+              "match": "28440608-96-28440608",
+              "say": 1,
+              "word": "They"
+            },
+            {
+              "match": "3c2e837fed9d0c8eca7e80ce67ac3fbe",
+              "say": 1,
+              "word": "since",
+              "again": true
+            },
+            {
+              "match": "1798266377294501054",
+              "say": 5,
+              "word": "buses"
+            }
+          ],
+          "openWith": "3c2e837fed9d0c8eca7e80ce67ac3fbe",
+          "onlyPictures": [
+            "28440608-96-28440608",
+            "3c2e837fed9d0c8eca7e80ce67ac3fbe",
+            "1798266377294501054"
           ]
         },
         {
