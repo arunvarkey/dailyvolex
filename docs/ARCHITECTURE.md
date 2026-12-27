@@ -4108,6 +4108,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      and in its page's address that the story never says, and the review says so in orange. Over the 190 pictures of these days it
      speaks up a handful of times, mostly for a place in another language. It only tells; the picture is taken out by hand.
 
+221. **A Reel already passed is not judged twice** (27 December). The dead in a Reel waiting for the owner are looked up again every three
+     hours, and it is passed again to say so. That weighed the same film beside whatever had been posted since, and Nigeria's, true in
+     every count, was refused. `passedBefore` keeps what it was passed on. A film made again is a new one, and is weighed.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

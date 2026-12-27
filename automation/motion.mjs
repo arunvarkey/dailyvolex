@@ -1551,6 +1551,8 @@ async function markAlone(yes) {
   }
   await saveInPlace(ROOT, edition);
 }
+/* The same film, already passed: a film made again is a new post, and carries neither. Pure. */
+export const passedBefore = p => Boolean(p?.checked && p.against?.better);
 async function checkedReels() {
   const edition = await load(ROOT, arg('edition'));
   const ids = String(arg('reels') || '').split(',').map(x => x.trim()).filter(Boolean);
@@ -1577,7 +1579,9 @@ async function checkedReels() {
       p.motion.whole = true;
       say(`${id}: the news — “${whole.news}”; why it matters — “${whole.matters}”. Would somebody who has never heard of it know what happened, who they are, why now, and why it matters?`);
     }
-    const side = await besideTheLast(p);
+    // Passed before, and only looked up again (its dead are counted every three hours): it keeps what it was passed on. Nigeria's
+    // was refused for being set beside a Reel that went out after it had been passed (2026-12-27).
+    const again = passedBefore(p), side = again ? { ok: true, ...p.against } : await besideTheLast(p);
     if (!side.ok && !arg('anyway')) throw new Error(`${id} is better than the last one posted in ${side.better.length} point(s) (${side.better.join(', ') || 'none'}); five are wanted, or every point at its best. Still to better: ${side.behind.join(', ')}`);
     p.against = { better: side.better, best: side.best, behind: side.behind };
     say(`${id}: better than the last one posted in ${side.better.length} — ${side.better.join(', ')}${side.best.length ? `; at its best in ${side.best.join(', ')}` : ''}${side.behind.length ? `; still to better: ${side.behind.join(', ')}` : ''}`);

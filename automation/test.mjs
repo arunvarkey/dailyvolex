@@ -12817,5 +12817,11 @@ ok('and the word above the headline follows the desk',
     && /its own name says “\$\{other\}”/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')));
 }
 
+/* Nigeria's Reel, its dead looked up again and unchanged, was refused beside a Reel posted after it had been passed (2026-12-27). */
+{
+  const { passedBefore } = await import('./motion.mjs');
+  ok('a Reel passed before and only looked up again keeps what it was passed on; a new film is weighed', passedBefore({ checked: '2026-12-27T10:54:00Z', against: { better: ['a'], best: [], behind: [] } }) && !passedBefore({}) && !passedBefore({ checked: 'x' }) && !passedBefore(null));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
