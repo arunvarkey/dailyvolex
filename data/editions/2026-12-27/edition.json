@@ -5006,7 +5006,7 @@
             "https://images.jkn.co.kr/data/images/full/118/30/1183029.jpg?v=1798295239&width=1200&aspect_ratio=40:21"
           ],
           "photoError": "no picture — the owner’s choice",
-          "revised": 9,
+          "revised": 10,
           "ours": "An AI found the flash, and the match is not proven yet.",
           "theirHeadline": "58 years later, AI uncovers Chinese nuclear test flash in Apollo 8 photo",
           "ownHeadline": true,
@@ -5047,21 +5047,21 @@
               ]
             }
           ],
-          "coverLine": "The flash nobody noticed",
-          "hook": "They were flying home from the Moon, and caught this.",
+          "coverLine": "The 58-year-old flash",
+          "hook": "A flash is hiding in this 1968 photograph.",
           "ask": "What is the oldest photograph you have at home?",
           "send": "someone who loves space",
           "told": [
-            "It was December 27, 1968, and the three men on Apollo 8 were taking photographs of the Earth as it came closer.",
-            "In three of them there is a tiny flash over the west of China, which nobody had noticed for 58 years.",
-            "Then a researcher asked an AI to search old photographs, and it picked out those three.",
-            "China had set off a hydrogen bomb there that same day, and experts say the place and the hour match.",
+            "It was December 1968, and the three men on Apollo 8 were taking photographs of the Earth.",
+            "In three of them there is a tiny flash over the west of China.",
+            "Now, 58 years later, a researcher asked an AI to search old photographs, and it picked out those three.",
+            "China had set off a hydrogen bomb there on December 27, 1968, and experts say the place matches and the time is close.",
             "But the film does not say when each picture was taken, so it is very likely, and not yet proven."
           ],
-          "toldAt": "2026-12-27T02:49:16.503Z",
+          "toldAt": "2026-12-27T03:44:25.161Z",
           "whole": {
-            "news": "Then a researcher asked an AI to search old photographs, and it picked out those three.",
-            "matters": "China had set off a hydrogen bomb there that same day, and experts say the place and the hour match."
+            "news": "Now, 58 years later, a researcher asked an AI to search old photographs, and it picked out those three.",
+            "matters": "China had set off a hydrogen bomb there on December 27, 1968, and experts say the place matches and the time is close."
           },
           "scenes": [
             {
@@ -5069,7 +5069,7 @@
               "word": "1968",
               "kind": "number",
               "big": "1968",
-              "small": "Apollo 8, on its way home",
+              "small": "three men, one camera, one Moon",
               "icon": "rocket"
             },
             {
@@ -5078,8 +5078,7 @@
               "kind": "number",
               "big": "3 photographs",
               "small": "with the same tiny flash in them",
-              "icon": "camera",
-              "stay": true
+              "icon": "camera"
             },
             {
               "say": 4,
@@ -5092,7 +5091,7 @@
                   "icon": "map-pin"
                 },
                 {
-                  "label": "The hour of the test",
+                  "label": "The time, within minutes",
                   "icon": "clock"
                 }
               ],
@@ -5108,16 +5107,14 @@
               "stay": true
             }
           ],
-          "pagesAt": "2026-12-27T03:24:10.605Z",
+          "pagesAt": "2026-12-27T03:44:38.141Z",
           "picturePages": [
             "now:https://rh.deese.org/posts/apollo-8-flash/",
-            "now:https://gizmodo.com/did-ai-just-help-find-a-chinese-nuclear-bomb-test-in-apollo-8-photos-from-1968-2000856729",
-            "now:https://www.nacionale.com/en/articles/did-apollo-8-photograph-chinese-nuclear-test-1968-h-bomb-flash-lop-nur-ai",
-            "now:https://morningbeat.net/article/science/4847348/a-flash-in-a-1968-apollo-8-photo-appears-to-be-a-chinese-hydrogen-bomb-test",
+            "now:https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS08&roll=16&frame=2650",
+            "now:https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS08&roll=16&frame=2652",
             "now:https://clashreport.com/world/articles/apollo-8-photo-from-1968-likely-shows-chinese-h-bomb-test-researcher-says-vzrm85gf6ir",
             "now:https://theprimary.com/science/2026-12-26/apollo-8-captured-chinese-nuclear-test",
-            "now:https://news.quantosei.com/2026/12/26/apollo-8-photo-may-show-a-chinese-nuclear-test-flash/",
-            "now:https://aroundprague.cz/en/news/science/apollo-8-photos-may-show-a-chinese-nuclear-test-flash-seen-from-space"
+            "https://moon.nasa.gov/resources/253/saturn-apollo-program/"
           ],
           "hadPictures": [
             {
@@ -5149,12 +5146,15 @@
             "0818183220220223",
             "081838f0c0404041"
           ],
-          "where": "West China · December 27",
+          "where": "Apollo 8 · December 27",
           "openWith": "a2e74706-da8f-41ad-9711-3a7a982f2bbc",
           "moving": {
             "at": "2026-12-27T03:40:17.340Z",
             "made": "tech-1-moving"
-          }
+          },
+          "pictureOld": [
+            "d91dfcb6-4922-404f-b295-71a09e5ea79d"
+          ]
         }
       ],
       "posts": [
@@ -5379,10 +5379,8 @@
               }
             ],
             "ear": {
-              "heard": 0.962,
-              "bad": [
-                "the ending is not clear: “Follow us for more.”"
-              ]
+              "heard": 1,
+              "bad": []
             },
             "tries": 1
           }
@@ -6234,7 +6232,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "1 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-27T03:40:17.340Z",
+  "revisedAt": "2026-12-27T03:44:25.163Z",
   "checkedAt": "2026-12-27T03:33:44.111Z",
   "toppedAt": "2026-12-27T03:33:44.111Z"
 }
