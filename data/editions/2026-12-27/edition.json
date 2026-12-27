@@ -1108,7 +1108,7 @@
           ],
           "where": "West Bengal · Saturday",
           "moving": {
-            "at": "2026-12-27T03:21:13.812Z",
+            "at": "2026-12-27T03:36:29.377Z",
             "made": "india-3-moving"
           },
           "hadPictures": [
@@ -2805,11 +2805,11 @@
           "caption": "data/editions/2026-12-27/caption-india-3-moving.txt",
           "alts": "",
           "coverKey": "1|Drivers who stopped driving",
-          "drawn": "2026-12-27T03:21:13.812Z",
+          "drawn": "2026-12-27T03:36:29.377Z",
           "seconds": 41,
           "checked": null,
           "motion": {
-            "made": "2026-12-27T03:21:13.812Z",
+            "made": "2026-12-27T03:36:29.377Z",
             "script": "His family will not bury him until his body is examined again.",
             "headline": "Bengal’s drivers stop work after police shoot dead a driver they had arrested",
             "figures": [],
@@ -2818,7 +2818,7 @@
             "cut": 3,
             "form": 20,
             "signOff": "Follow us for more.",
-            "asked": "[null,null,null,{\"where\":\"West Bengal · Saturday\"}]",
+            "asked": "[\"3c2e837fed9d0c8eca7e80ce67ac3fbe\",[{\"match\":\"28440608-96-28440608\",\"say\":1,\"word\":\"They\"},{\"match\":\"3c2e837fed9d0c8eca7e80ce67ac3fbe\",\"say\":1,\"word\":\"since\",\"again\":true},{\"match\":\"1798266377294501054\",\"say\":5,\"word\":\"buses\"}],null,{\"where\":\"West Bengal · Saturday\"},{\"only\":[\"28440608-96-28440608\",\"3c2e837fed9d0c8eca7e80ce67ac3fbe\",\"1798266377294501054\"]}]",
             "pagesAt": "2026-12-27T02:45:30.912Z",
             "send": "someone who drives for a living",
             "better": [
@@ -2829,11 +2829,11 @@
               "The voice asks the last question aloud, so that people answer it"
             ],
             "measured": {
-              "shot": 3.44,
+              "shot": 3.37,
               "wpm": 175,
               "sharp": 800,
               "asks": 2,
-              "mine": 0.5,
+              "mine": 0.48,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
@@ -2844,7 +2844,7 @@
             },
             "hook": "Thousands of drivers in Bengal have stopped driving.",
             "heard": 0.9794202898550725,
-            "look": "paper",
+            "look": "top",
             "mood": "grief",
             "music": "news bed, sombre",
             "shown": [
@@ -2854,27 +2854,31 @@
               ],
               [
                 3.6,
-                3
-              ],
-              [
-                6.9,
                 1
               ],
               [
-                9.5,
-                2
+                5.5,
+                0
               ],
               [
-                12.1,
+                8,
+                0
+              ],
+              [
+                10.3,
+                0
+              ],
+              [
+                12.9,
                 0
               ],
               [
                 15.4,
-                1
+                3
               ],
               [
                 17.4,
-                1
+                3
               ],
               [
                 19.4,
@@ -2898,11 +2902,15 @@
               ],
               [
                 31.9,
-                6
+                2
               ],
               [
-                35.4,
+                33.8,
                 2
+              ],
+              [
+                36.4,
+                6
               ]
             ],
             "partsAt": [
@@ -2916,12 +2924,21 @@
             "narration": "Thousands of drivers in Bengal have stopped driving. They say they are not safe, since Rubel Sheikh, a truck driver held by the police, was shot dead by them before dawn on Friday. He had been arrested after his truck hit a school van in Nadia, and two pupils and the driver of the van died. Police say he snatched an officer's revolver on the way to a hospital, ran, and fired first. But his family say he was tortured in custody, and they will not bury him until his body is examined again. So buses stood still in many districts on Saturday, and the drivers want an independent inquiry.",
             "scenes": [
               {
-                "say": 1,
-                "word": "safe",
-                "kind": "number",
-                "big": "Not safe",
-                "small": "is how the drivers say they feel",
-                "icon": "truck"
+                "say": 2,
+                "word": "pupils",
+                "kind": "list",
+                "title": "The crash in Nadia",
+                "items": [
+                  {
+                    "label": "Two pupils died",
+                    "icon": "school"
+                  },
+                  {
+                    "label": "The van driver died",
+                    "icon": "bus"
+                  }
+                ],
+                "stay": true
               },
               {
                 "say": 3,
@@ -2959,11 +2976,11 @@
               },
               {
                 "say": 5,
-                "word": "buses",
+                "word": "inquiry",
                 "kind": "number",
-                "big": "Buses stood still",
-                "small": "in many districts of Bengal",
-                "icon": "bus"
+                "big": "An inquiry",
+                "small": "by somebody independent",
+                "icon": "scale"
               }
             ],
             "pictures": [
@@ -2990,7 +3007,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         },
         {
@@ -5724,7 +5741,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "5 of 18 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-27T03:28:41.215Z",
+  "revisedAt": "2026-12-27T03:36:29.377Z",
   "checkedAt": "2026-12-27T02:33:49.553Z",
   "toppedAt": "2026-12-27T03:32:18.316Z"
 }
