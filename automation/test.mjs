@@ -12856,5 +12856,15 @@ ok('and the word above the headline follows the desk',
   ok('a picture a Reel had before is asked for three times, and a new one once', third === 'here' && waits.length === 2 && gave === 'gone' && once === 1);
 }
 
+/* A photograph whose server called it an octet-stream was turned away (Sooryavanshi, 2026-12-27). */
+{
+  const { downloadImage: get, pictureIn } = await import('./lib/imagery.mjs'), { tmpdir } = await import('node:os'), to = join(tmpdir(), `dv-octet-${process.pid}`);
+  const from = (bytes, type) => async () => ({ ok: true, headers: new Headers(type ? { 'content-type': type } : {}), arrayBuffer: async () => Uint8Array.from(bytes).buffer });
+  const jpg = [0xff, 0xd8, 0xff, 0xe0, 1, 2, 3], page = [...'<!doctype html>'].map(c => c.charCodeAt(0));
+  const tried = async (b, t) => get('https://a.com/x.jpg', to, { fetchImpl: from(b, t) }).then(() => 'taken', e => e.message);
+  ok('a picture its server gives no name to is known by its first bytes, and a page is not one', await tried(jpg, 'application/octet-stream') === 'taken' && await tried(jpg, null) === 'taken' && /not an image/.test(await tried(page, 'application/octet-stream'))
+    && /not an image/.test(await tried(jpg, 'text/html')) && pictureIn(Uint8Array.from([0x89, 0x50, 0x4e, 0x47])) === 'png' && pictureIn(null) === null);
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

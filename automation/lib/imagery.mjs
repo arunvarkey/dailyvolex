@@ -468,6 +468,10 @@ export async function findImage(headline, { fetchImpl = fetch, timeoutMs = 20000
 
 /* Fetch the file itself. Refuses anything that is not actually an image, and
    anything implausibly large, since this runs unattended. */
+/* What a file is by how it begins: JPEG, PNG or WebP, or null. The one photograph of Sooryavanshi's 33-run over came from a server that
+   called it an octet-stream, and was turned away (2026-12-27). Pure. */
+export const pictureIn = b => (b?.[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff ? 'jpeg' : b?.[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47 ? 'png'
+  : b?.length > 12 && String.fromCharCode(...b.subarray(0, 4)) === 'RIFF' && String.fromCharCode(...b.subarray(8, 12)) === 'WEBP' ? 'webp' : null);
 export async function downloadImage(url, destPath, {
   fetchImpl = fetch, maxBytes = 30_000_000, publisher = false, referer = null,
 } = {}) {
@@ -487,10 +491,13 @@ export async function downloadImage(url, destPath, {
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
   const type = (res.headers.get('content-type') || '').toLowerCase();
-  if (!/^image\/(jpe?g|png|webp)/.test(type)) throw new Error(`not an image (${type || 'no type'})`);
+  // Some servers name nothing they send ("application/octet-stream"): then its own first bytes say what it is.
+  const unnamed = !type || /^(?:application|binary)\/octet-stream/.test(type);
+  if (!unnamed && !/^image\/(jpe?g|png|webp)/.test(type)) throw new Error(`not an image (${type})`);
 
   const buf = Buffer.from(await res.arrayBuffer());
   if (!buf.length) throw new Error('empty file');
+  if (unnamed && !pictureIn(buf)) throw new Error(`not an image (${type || 'no type'})`);
   if (buf.length > maxBytes) throw new Error(`too large (${(buf.length / 1048576).toFixed(1)} MB)`);
 
   await writeFile(destPath, buf);

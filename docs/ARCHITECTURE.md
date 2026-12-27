@@ -4130,6 +4130,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 226. **A picture had before is asked for three times** (27 December). A Reel made again fetches its photographs again, and one slow answer lost
      one for good: the dig at Malaiyadipatti went from five photographs to two. `askedThrice`, six and twelve seconds apart, for those only.
 
+227. **A picture known by its first bytes** (27 December). The one photograph of Sooryavanshi's 33-run over came from a server that calls
+     whatever it sends an octet-stream, and was turned away as "not an image". `pictureIn` reads how the file begins; a page, or a file
+     with another name, is still refused.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
