@@ -3100,7 +3100,7 @@
         },
         {
           "headline": "18 sixes in 107-ball 196! LSG's ₹6.4 cr buy Uday Saharan enters VHT record books despite missing on double hundred",
-          "display": "Uday Saharan hits 18 sixes, a record that had stood for only three days",
+          "display": "Uday Saharan hits a record 18 sixes and outscores the whole Goa team",
           "original": "18 sixes in 107-ball 196! LSG's ₹6.4 cr buy Uday Saharan enters VHT record books despite missing on double hundred",
           "truncated": false,
           "lostAttribution": false,
@@ -3183,12 +3183,12 @@
           "summaryFrom": "standfirst",
           "details": [
             "Nobody has hit more sixes in one innings of the Vijay Hazare Trophy; the 17 he passed had been hit three days before.",
-            "He made 196 from 107 balls for Punjab against Goa, and got out four runs short of 200."
+            "He made 196 from 107 balls for Punjab against Goa, and got out four runs short of 200.",
+            "Goa were all out for 133, and Punjab won by 277 runs."
           ],
           "readFrom": "Livemint",
           "more": [
             [
-              "In the process, the Punjab captain went past Uttar Pradesh's Sameer Rizvi, who hit 17 sixes against Assam in a Elite Group D clash in Ranchi three days before.",
               "Before his 196-run knock, Saharan had scores of 85 against Himachal Pradesh, 117 against Delhi, 162 against Maharashtra, 58 against Chhattisgarh and 92 against Chandigarh.",
               "Saharan has steadily emerged as an all-format batting prospect for Punjab, with impressive performances across domestic competitions."
             ],
@@ -3222,10 +3222,10 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Uday Saharan hits 18 sixes, a record that had stood for only three days”.",
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Uday Saharan hits a record 18 sixes and outscores the whole Goa team”.",
           "theirHeadline": "18 sixes in 107-ball 196! LSG's ₹6.4 cr buy Uday Saharan enters VHT record books despite missing on double hundred",
           "ownHeadline": true,
-          "revised": 10,
+          "revised": 14,
           "looked": [
             {
               "say": "Nobody has hit more sixes in one innings of the Vijay Hazare Trophy; the 17 he passed had been hit three days before.",
@@ -3262,6 +3262,13 @@
                 "https://www.freepressjournal.in/sports/lsgs-640-cr-bet-explodes-uday-saharan-smashes-record-18-sixes-in-vijay-hazare-trophy",
                 "https://www.mykhel.com/cricket/uday-saharan-and-his-purple-patch-85-117-162-58-92-196-punjab-captain-continues-merry-way-in-463179.html"
               ]
+            },
+            {
+              "say": "Goa were all out for 133, and Punjab won by 277 runs.",
+              "from": [
+                "https://thesportstak.com/cricket/match/pun-vs-goa-match-107-vijay-hazare-trophy-27-december-2026-273122/highlights",
+                "https://www.cricinfo.com/auction/ipl-2027-auction-1565567"
+              ]
             }
           ],
           "ours": "In his five innings before it, he never made fewer than 58.",
@@ -3270,7 +3277,91 @@
             "https://www.livemint.com/sports/cricket-news/18-sixes-in-107-ball-196-lsgs-rs-6-4-cr-buy-uday-saharan-enters-vht-record-books-despite-missing-on-double-hundred-11798362830250.html",
             "https://www.livemint.com/lm-img/img/2026/12/27/1600x900/Uday_Saharan_1798366723143_AsuI_1798366723314_UgJS_60eca424-7038-4b0e-9c85-a0c2177dd271_1M6j.jpg"
           ],
-          "photoError": "no picture — the owner’s choice"
+          "photoError": "no picture — the owner’s choice",
+          "coverLine": "196 beats 133",
+          "hook": "One batter made more runs than the whole other team.",
+          "send": "someone who loves cricket",
+          "told": [
+            "He is Uday Saharan, the captain of Punjab, and on Sunday he hit 18 sixes in one innings against Goa, in Ahmedabad.",
+            "Nobody had ever hit more in the Vijay Hazare Trophy, the one-day cup that India's states play for, and the 17 he passed had been hit on Thursday.",
+            "He got out four short of 200, but all eleven of Goa's batters made only 133, and Punjab won by 277 runs.",
+            "It was not luck, because his five innings before it were 85, 117, 162, 58 and 92.",
+            "Next year he will play in the IPL for Lucknow, who have paid ₹6.4 crore for him."
+          ],
+          "toldAt": "2026-12-27T12:11:51.934Z",
+          "whole": {
+            "news": "He is Uday Saharan, the captain of Punjab, and on Sunday he hit 18 sixes in one innings against Goa, in Ahmedabad.",
+            "matters": "Next year he will play in the IPL for Lucknow, who have paid ₹6.4 crore for him."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "18",
+              "kind": "number",
+              "big": "18 sixes",
+              "small": "in one innings",
+              "icon": "trophy"
+            },
+            {
+              "say": 3,
+              "word": "eleven",
+              "kind": "bars",
+              "items": [
+                {
+                  "n": 196,
+                  "label": "Uday Saharan, alone"
+                },
+                {
+                  "n": 133,
+                  "label": "The whole Goa team"
+                }
+              ],
+              "unit": "runs",
+              "stay": true
+            },
+            {
+              "say": 4,
+              "word": "85",
+              "kind": "list",
+              "title": "His five innings before it",
+              "items": [
+                {
+                  "label": "85 and 117",
+                  "icon": "trending-up"
+                },
+                {
+                  "label": "162",
+                  "icon": "trophy"
+                },
+                {
+                  "label": "58 and 92",
+                  "icon": "medal"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 5,
+              "word": "6.4",
+              "kind": "number",
+              "big": "₹6.4 crore",
+              "small": "what Lucknow paid for him",
+              "icon": "indian-rupee"
+            }
+          ],
+          "pagesAt": "2026-12-27T12:11:52.047Z",
+          "picturePages": [
+            "now:https://crex.com/cricket-records/18-sixes-in-an-innings-uday-saharan-breaks-vht-record-that-stood-for-just-3-days-6b30c059db854581341afa29",
+            "now:https://cricketaddictor.com/cricket-news/uday-saharan-smashes-record-18-sixes-in-vijay-hazare-trophy-breaks-sameer-rizvi-and-ruturaj-gaikwads-mark-467497/",
+            "now:https://ianslive.in/uday-saharan-smashes-record-breaking-196-in-vht-as-rich-vein-of-form-continues--20261227153718",
+            "now:https://www.mykhel.com/cricket/uday-saharan-and-his-purple-patch-85-117-162-58-92-196-punjab-captain-continues-merry-way-in-463179.html",
+            "now:https://www.freepressjournal.in/sports/lsgs-640-cr-bet-explodes-uday-saharan-smashes-record-18-sixes-in-vijay-hazare-trophy",
+            "now:https://www.nationpress.com/sports/saharans-record-18-sixes-power-punjab-to-410",
+            "now:https://www.wisden.com/series/vijay-hazare-trophy-2026-27/cricket-news/lsg-recruit-uday-saharan-breaks-vijay-hazare-trophy-record-with-whirlwind-196-off-107",
+            "now:https://www.aajtak.in/sports/cricket/story/punjab-captain-uday-saharan-hits-record-breaking-18-sixes-in-a-vijay-hazare-trophy-match-aksp-dskc-2732248-2026-12-27",
+            "now:https://goachronicle.com/punjab-captain-uday-saharan-hits-record-18-sixes-in-196-against-goa-in-vijay-hazare-trophy/"
+          ],
+          "where": "Ahmedabad · Sunday"
         },
         {
           "headline": "Keralam CM V.D. Satheesan under fire from Congress workers for attending family wedding of lawyer accused of hatemongering",
@@ -5521,7 +5612,7 @@
         {
           "kind": "carousel",
           "id": "india-14",
-          "story": "Uday Saharan hits 18 sixes, a record that had stood for only three days",
+          "story": "Uday Saharan hits a record 18 sixes and outscores the whole Goa team",
           "files": [
             "data/editions/2026-12-27-midday/india/14/slide-1.jpg",
             "data/editions/2026-12-27-midday/india/14/slide-2.jpg",
@@ -5531,7 +5622,7 @@
           ],
           "cover": "data/editions/2026-12-27-midday/india/14/slide-1.jpg",
           "small": "data/editions/2026-12-27-midday/india/14/small.jpg",
-          "drawn": "2026-12-27T10:37:42.662Z",
+          "drawn": "2026-12-27T12:11:46.893Z",
           "alts": "data/editions/2026-12-27-midday/india/14/alt.json",
           "caption": "data/editions/2026-12-27-midday/caption-india-14.txt",
           "commentOn": "",
@@ -10802,6 +10893,6 @@
     "3 of 16 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T11:33:10.131Z",
-  "revisedAt": "2026-12-27T11:57:47.455Z",
+  "revisedAt": "2026-12-27T12:11:51.934Z",
   "checkedAt": "2026-12-27T11:33:10.131Z"
 }
