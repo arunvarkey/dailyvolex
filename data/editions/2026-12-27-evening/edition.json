@@ -624,7 +624,8 @@
             "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/elephant-dead-272344983-16x9_0.jpg?VersionId=O95umvv17e_UCJDLFlSYZG3.GEPqot8I",
             "https://akm-img-a-in.tosshub.com/aajtak/images/story/202612/6b30c7716cbf0-elephant-killed-270816107-16x9.jpg",
             "https://www.joharlive.com/wp-content/uploads/2026/12/Train-Accident-Hajaribagh.jpeg",
-            "https://cf-images.assettype.com/deccanherald/2026-12-27/dihzy47q/Elephant-train-collision"
+            "https://cf-images.assettype.com/deccanherald/2026-12-27/dihzy47q/Elephant-train-collision",
+            "https://www.newsaroma.com/wp-content/uploads/2026/12/Train-Collision-Aftermath-in-Hazaribagh.jpg"
           ],
           "photoError": "no picture — the owner’s choice",
           "revised": 9,
@@ -778,7 +779,9 @@
             "0b9a922a832561e7",
             "9cb912c40943c0c3",
             "d6585a34acd89898",
-            "b3ba98f3ce585239"
+            "b3ba98f3ce585239",
+            "1c64923af9d99ddc",
+            "aa5554ec6c2abe5e"
           ],
           "pictureOld": [
             "1200-675-28446258"
@@ -786,7 +789,29 @@
           "moving": {
             "at": "2026-12-27T12:51:46.401Z",
             "made": "india-1-moving"
-          }
+          },
+          "pictureAt": [
+            {
+              "match": "image-42d1f9a0",
+              "say": 1,
+              "word": "They"
+            },
+            {
+              "match": "IMG-20261227-WA0116",
+              "say": 1,
+              "word": "killed"
+            },
+            {
+              "match": "1200-675-28446258",
+              "say": 2,
+              "word": "rest"
+            },
+            {
+              "match": "wildlife-sos-5",
+              "say": 2,
+              "word": "track"
+            }
+          ]
         },
         {
           "headline": "Bengal: The six police ‘gunfight’ killings before protests over truck driver’s death",
@@ -5978,7 +6003,8 @@
             "https://astrobiology.com/wp-content/uploads/2026/12/NAS-mtg.jpg",
             "https://s.yimg.com/en/images/1574a80b96a9fe539115c8759e59eafd4644512c68fea51a79a75f650ad62509.png",
             "https://www.jpl.nasa.gov/img/og.png",
-            "https://www.nasa.gov/wp-content/uploads/2023/03/pia17956.jpg"
+            "https://www.nasa.gov/wp-content/uploads/2023/03/pia17956.jpg",
+            "https://www.nasa.gov/wp-content/uploads/2023/03/63206main_image_feature_200_jwfull.jpg"
           ],
           "photoPassedLooks": [
             "703f0f0743336367",
@@ -5987,7 +6013,9 @@
             "609415a5b98d8b64",
             "80a8a88098d8a8b8",
             "00ea4812323eee7a",
-            "0f0f67611c5e0e0c"
+            "0f0f67611c5e0e0c",
+            "0f0f13314e4eab11",
+            "0f0f13314e4e8b11"
           ],
           "pictureAt": [
             {
@@ -6004,11 +6032,6 @@
               "match": "wheels-destination",
               "say": 3,
               "word": "That"
-            },
-            {
-              "match": "opportunity-me-my-shadow",
-              "say": 3,
-              "word": "dust"
             },
             {
               "match": "curiositys-selfie-mont-mercou",
@@ -6438,16 +6461,14 @@
               "stay": true
             }
           ],
-          "pagesAt": "2026-12-27T12:23:09.914Z",
+          "pagesAt": "2026-12-27T12:53:23.982Z",
           "picturePages": [
             "now:https://oncubanews.com/en/cuba/neuralcim-granted-full-marketing-authorization-in-cuba-for-alzheimers-treatment/",
-            "now:https://oncubanews.com/cuba/ciencia/salud-en-cuba/neuralcim-obtiene-el-registro-sanitario-definitivo-en-cuba-para-el-tratamiento-del-alzheimer/",
             "now:https://www.acn.cu/salud/otorgan-registro-sanitario-a-medicamento-neuralcim-contra-el-alzheimer",
             "now:https://www.infobae.com/america/agencias/2026/12/26/medicamento-cubano-neuralcim-obtiene-registro-sanitario-para-tratar-el-alzheimer/",
-            "https://peoplesdispatch.org/2022/08/16/cuba-strides-ahead-in-research-of-new-alzheimers-treatment/",
-            "https://www.cubadebate.cu/especiales/2025/03/08/teresita-rodriguez-obaya-una-vida-por-la-ciencia/",
-            "https://en.wikipedia.org/wiki/Center_of_Molecular_Immunology",
-            "https://www.peoplesworld.org/article/u-s-blockade-targets-cubas-belief-that-everyone-deserves-to-be-healthy/"
+            "now:https://www.24horas.cl/internacional/noticias/medicamento-cubano-neuralcim-alzheimer-registro-sanitario",
+            "now:https://elfolio.es/neuralcim-medicamento-alzheimer/",
+            "https://en.wikipedia.org/wiki/Center_of_Molecular_Immunology"
           ],
           "carriedFrom": "2026-12-27-midday science-5",
           "moving": {
@@ -6485,9 +6506,9 @@
           ],
           "pictureAt": [
             {
-              "match": "0-24-medicamento",
-              "say": 1,
-              "word": "holds"
+              "match": "neuro-epo",
+              "say": 2,
+              "word": "trial"
             }
           ],
           "pictureHold": [
@@ -6496,6 +6517,19 @@
               "at": 0.32,
               "top": 0
             }
+          ],
+          "photoPassed": [
+            "https://www.peoplesworld.org/wp-content/uploads/2026/02/Cuban-doctors-dark.png",
+            "https://www.peoplesworld.org/wp-content/uploads/2026/11/Nueralcim-Cuba.jpg",
+            "https://www.peoplesworld.org/wp-content/uploads/2025/11/Cuban-Doctors-Return.jpg"
+          ],
+          "photoPassedLooks": [
+            "732f2b0e1e0f091b",
+            "b4accc9f170f0c5a",
+            "3a3a1a3a22430d01",
+            "5a793959580d2e00",
+            "376383d16d64a693",
+            "378998b2a3c7417a"
           ]
         }
       ],
