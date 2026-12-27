@@ -6914,7 +6914,25 @@
             "now:https://thebostonreport.com/2026/12/26/curiosity-rover-longest-operating-mars-surface-mission-record"
           ],
           "where": "Mars · December 23",
-          "carriedFrom": "2026-12-27 science-2"
+          "carriedFrom": "2026-12-27 science-2",
+          "moving": {
+            "at": "2026-12-27T07:10:49.562Z",
+            "made": "science-2-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://static.toiimg.com/photo/msid-137048811,imgsize-177124.cms",
+              "page": "https://timesofindia.indiatimes.com/science/space/nasas-curiosity-rover-had-gone-five-years-without-taking-a-selfie-to-limit-wear-on-its-robotic-arm-engineers-adapted-its-movements-to-capture-57-images-ahead-of-a-record-5112-martian-days-on-the-planet/articleshow/137048805.cms"
+            },
+            {
+              "url": "https://astrobiology.com/wp-content/uploads/2026/12/NAS-mtg.jpg",
+              "page": "https://astrobiology.com/2026/12/24/curiosity-mars-rover-becomes-longest-operating-surface-mission/"
+            },
+            {
+              "url": "https://s.yimg.com/en/images/1574a80b96a9fe539115c8759e59eafd4644512c68fea51a79a75f650ad62509.png",
+              "page": "https://tech.yahoo.com/science/articles/nasa-curiosity-rover-sets-martian-200000146.html"
+            }
+          ]
         }
       ],
       "posts": [
@@ -6935,6 +6953,208 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "science-2-moving",
+          "of": "science-2",
+          "story": "Curiosity takes its first selfie in five years, and breaks a record on Mars",
+          "files": [
+            "data/editions/2026-12-27-midday/science/2/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-27-midday/science/2/moving-cover.jpg",
+          "poster": "data/editions/2026-12-27-midday/science/2/moving-cover.jpg",
+          "small": "data/editions/2026-12-27-midday/science/2/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-27-midday/caption-science-2-moving.txt",
+          "alts": "",
+          "coverKey": "1|Curiosity's new selfie",
+          "drawn": "2026-12-27T07:10:49.562Z",
+          "seconds": 41,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-27T07:10:49.562Z",
+            "script": "It had stopped taking them to save its robotic arm.",
+            "headline": "Curiosity takes its first selfie in five years, and breaks a record on Mars",
+            "figures": [
+              "5"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 20,
+            "signOff": "Where was your best selfie taken?",
+            "asked": "[null,null,null,{\"where\":\"Mars · December 23\"}]",
+            "pagesAt": "2026-12-27T06:38:03.156Z",
+            "send": "someone who loves space",
+            "better": [
+              "A map fills the screen with the country, then comes in to the place, its name beside it",
+              "The title over a list is large enough to read",
+              "An animal or a thing stays in the shot, as a person does",
+              "A picture with blurred sides is cut to the picture itself",
+              "The voice asks the last question aloud, so that people answer it"
+            ],
+            "measured": {
+              "shot": 3.12,
+              "wpm": 166,
+              "sharp": 600,
+              "asks": 2,
+              "mine": 0.54,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 1,
+              "blank": 0,
+              "stir": 10.1,
+              "quiet": false
+            },
+            "hook": "It was not allowed to take pictures of itself.",
+            "heard": 0.9537532184591008,
+            "look": "frame",
+            "mood": "science",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                2.9,
+                1
+              ],
+              [
+                5.8,
+                2
+              ],
+              [
+                8.6,
+                0
+              ],
+              [
+                10.8,
+                3
+              ],
+              [
+                13.8,
+                1
+              ],
+              [
+                16.1,
+                2
+              ],
+              [
+                18.4,
+                4
+              ],
+              [
+                20.8,
+                4
+              ],
+              [
+                23.2,
+                4
+              ],
+              [
+                25.8,
+                0
+              ],
+              [
+                27.9,
+                5
+              ],
+              [
+                30.6,
+                5
+              ],
+              [
+                33.7,
+                6
+              ],
+              [
+                36.1,
+                6
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              3.3,
+              10.8,
+              18,
+              25.8,
+              32.7
+            ],
+            "narration": "It was not allowed to take pictures of itself. It is Curiosity, NASA's robot on Mars, and for five years its team wanted to spare its arm. But on December 23 it had something to mark, because no other machine had ever worked for so long on another world. That was its 5,112th day there, one more than Opportunity, which a dust storm silenced in 2018. So the arm held out its camera and took 57 pictures of the robot, and people on Earth put them together. And the man at the controls was the same one who took its first selfie, in 2012.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "December",
+                "kind": "number",
+                "big": "December 23",
+                "small": "a record on Mars",
+                "icon": "trophy"
+              },
+              {
+                "say": 3,
+                "word": "5,112th",
+                "kind": "number",
+                "big": "5,112 days",
+                "small": "one more than Opportunity",
+                "icon": "calendar",
+                "stay": true
+              },
+              {
+                "say": 4,
+                "word": "57",
+                "kind": "number",
+                "big": "57 pictures",
+                "small": "put together into one selfie",
+                "icon": "camera",
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "same",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "2012",
+                    "t": "Its first selfie"
+                  },
+                  {
+                    "y": "2026",
+                    "t": "The same man at the controls"
+                  }
+                ],
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://static.toiimg.com/photo/msid-137048811,imgsize-177124.cms",
+                "pageUrl": "https://timesofindia.indiatimes.com/science/space/nasas-curiosity-rover-had-gone-five-years-without-taking-a-selfie-to-limit-wear-on-its-robotic-arm-engineers-adapted-its-movements-to-capture-57-images-ahead-of-a-record-5112-martian-days-on-the-planet/articleshow/137048805.cms",
+                "look": "45e5e668ec6174f0",
+                "middle": "06d2d3999a8ad2da"
+              },
+              {
+                "url": "https://astrobiology.com/wp-content/uploads/2026/12/NAS-mtg.jpg",
+                "pageUrl": "https://astrobiology.com/2026/12/24/curiosity-mars-rover-becomes-longest-operating-surface-mission/",
+                "look": "703f0f0743336367",
+                "middle": "b027072701e0d1e3"
+              },
+              {
+                "url": "https://s.yimg.com/en/images/1574a80b96a9fe539115c8759e59eafd4644512c68fea51a79a75f650ad62509.png",
+                "pageUrl": "https://tech.yahoo.com/science/articles/nasa-curiosity-rover-sets-martian-200000146.html",
+                "look": "00aa1595990b7000",
+                "middle": "609415a5b98d8b64"
+              }
+            ],
+            "ear": {
+              "heard": 0.96,
+              "bad": [
+                "the ending is not clear: “Follow us for more.”"
+              ]
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -7555,10 +7775,13 @@
     "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INTERNATIONAL: \"At least 20 are killed as a Christmas gift c…\" — The headline keeps this as somebody’s account; BBC News states it as fact: “Crowd crush kills 21 people waiting for food and Christmas gifts in Nigeria”.",
     "INTERNATIONAL: \"At least 20 are killed as a Christmas gift c…\" — The headline says 20 killed; BBC News says 21. Figures like this move — check which is latest.",
+    "SPORTS: \"Shafali Verma is the first woman to score 1,…\" — The headline states this as fact; Awaz The Voice reports it as somebody’s claim: “Women's T20: Shafali's unbeaten 61 anchors India's five-wicket win over S Africa”.",
+    "SPORTS: no photo — no picture — the owner’s choice",
+    "SPORTS: the only picture any outlet offered is 750×500 — smaller than the card, so it will look soft.",
     "SCIENCE & HEALTH: \"Curiosity takes its first selfie in five yea…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: \"A photo from Apollo 8 may show a Chinese nuc…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: no photo — no picture — the owner’s choice",
-    "5 of 14 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "5 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T07:06:46.620Z",
   "revisedAt": "2026-12-27T07:11:30.449Z"
