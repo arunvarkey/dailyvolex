@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-27T13:02:15.976Z",
+  "at": "2026-12-27T13:05:39.898Z",
   "errors": [],
   "x": [
     {
@@ -22,9 +22,15 @@
       "name": "#MonsterSalmanKhan",
       "on": "X",
       "rank": 3,
-      "state": "reported",
+      "state": "on offer",
       "newsrooms": 4,
-      "onOffer": []
+      "onOffer": [
+        {
+          "edition": "2026-12-27-evening",
+          "post": "entertainment-1",
+          "headline": "'Monster' teaser: Salman Khan treats fans on birthday with violent avatar and 'Kalyug hai' dialogue"
+        }
+      ]
     },
     {
       "name": "#KaranSinghUchiyarda",
@@ -68,9 +74,15 @@
       "name": "Frank Ocean",
       "on": "X",
       "rank": 8,
-      "state": "not reported",
-      "newsrooms": 0,
-      "onOffer": []
+      "state": "on offer",
+      "newsrooms": 24,
+      "onOffer": [
+        {
+          "edition": "2026-12-27-evening",
+          "post": "tech-1",
+          "headline": "Frank Ocean's 'Christmas gift' sparks frenzy as new Instagram-only song leaves fans in tears: 'We've waited so long for this'"
+        }
+      ]
     },
     {
       "name": "London",
@@ -140,8 +152,8 @@
       "name": "Abhishek Bachchan",
       "on": "X",
       "rank": 17,
-      "state": "not reported",
-      "newsrooms": 0,
+      "state": "reported",
+      "newsrooms": 4,
       "onOffer": []
     },
     {
@@ -171,27 +183,63 @@
   ],
   "google": [
     {
-      "name": "earthquake",
+      "name": "ind vs sl",
       "on": "Google",
       "rank": 1,
-      "traffic": "500+",
+      "traffic": "100000+",
       "state": "reported",
-      "newsrooms": 1,
+      "newsrooms": 14,
+      "onOffer": []
+    },
+    {
+      "name": "शाहबाज अहमद",
+      "on": "Google",
+      "rank": 2,
+      "traffic": "200+",
+      "state": "reported",
+      "newsrooms": 9,
+      "onOffer": []
+    },
+    {
+      "name": "গ্রেফতার",
+      "on": "Google",
+      "rank": 3,
+      "traffic": "100+",
+      "state": "not reported",
+      "newsrooms": 0,
+      "onOffer": []
+    },
+    {
+      "name": "nishant sindhu",
+      "on": "Google",
+      "rank": 4,
+      "traffic": "100+",
+      "state": "reported",
+      "newsrooms": 4,
+      "onOffer": []
+    },
+    {
+      "name": "earthquake",
+      "on": "Google",
+      "rank": 5,
+      "traffic": "1000+",
+      "state": "reported",
+      "newsrooms": 2,
       "onOffer": []
     },
     {
       "name": "assam cricket team vs pondicherry cricket team",
       "on": "Google",
-      "rank": 2,
-      "traffic": "200+",
+      "rank": 6,
+      "traffic": "500+",
       "state": "reported",
-      "newsrooms": 3,
+      "newsrooms": 4,
       "onOffer": []
     },
     {
       "name": "సల్మాన్ ఖాన్",
       "on": "Google",
-      "rank": 3,
+      "rank": 7,
       "traffic": "200+",
       "state": "not reported",
       "newsrooms": 0,
@@ -200,7 +248,7 @@
     {
       "name": "come",
       "on": "Google",
-      "rank": 4,
+      "rank": 8,
       "traffic": "500+",
       "state": "reported",
       "newsrooms": 4,
@@ -209,7 +257,7 @@
     {
       "name": "হাসনাত আবদুল্লাহ",
       "on": "Google",
-      "rank": 5,
+      "rank": 9,
       "traffic": "200+",
       "state": "not reported",
       "newsrooms": 0,
@@ -218,46 +266,10 @@
     {
       "name": "jharkhand vs hyderabad",
       "on": "Google",
-      "rank": 6,
+      "rank": 10,
       "traffic": "200+",
       "state": "reported",
       "newsrooms": 8,
-      "onOffer": []
-    },
-    {
-      "name": "వడ్డీ రేటు",
-      "on": "Google",
-      "rank": 7,
-      "traffic": "200+",
-      "state": "unmatched",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "गेहूँ",
-      "on": "Google",
-      "rank": 8,
-      "traffic": "200+",
-      "state": "not reported",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "ఓటీటీ",
-      "on": "Google",
-      "rank": 9,
-      "traffic": "2000+",
-      "state": "reported",
-      "newsrooms": 3,
-      "onOffer": []
-    },
-    {
-      "name": "సంక్రాంతి",
-      "on": "Google",
-      "rank": 10,
-      "traffic": "500+",
-      "state": "not reported",
-      "newsrooms": 0,
       "onOffer": []
     }
   ]
