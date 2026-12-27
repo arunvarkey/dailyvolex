@@ -3154,8 +3154,8 @@
           "stat": null,
           "backdrop": null,
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Israelis march against the new government, and police use stun grenades”. The card carries the photograph published with the report.",
-          "ours": "Police say 31 of their officers were hurt and 29 people were arrested.",
-          "revised": 3,
+          "ours": "Police say hundreds broke through barricades onto the main road.",
+          "revised": 4,
           "theirHeadline": "Israeli police report 'severe violence' in clashes with pro-Netanyahu protesters",
           "ownHeadline": true
         },
@@ -3699,7 +3699,7 @@
           ],
           "cover": "data/editions/2026-12-27/world/4/slide-1.jpg",
           "small": "data/editions/2026-12-27/world/4/small.jpg",
-          "drawn": "2026-12-27T02:47:07.070Z",
+          "drawn": "2026-12-27T02:49:27.673Z",
           "alts": "data/editions/2026-12-27/world/4/alt.json",
           "caption": "data/editions/2026-12-27/caption-world-4.txt",
           "commentOn": "",
@@ -3794,10 +3794,117 @@
             "https://static.toiimg.com/photo/msid-137063031,imgsize-41442.cms"
           ],
           "photoError": "no picture — the owner’s choice",
-          "revised": 3,
+          "revised": 9,
           "ours": "An AI found the flash, and the match is not proven yet.",
           "theirHeadline": "58 years later, AI uncovers Chinese nuclear test flash in Apollo 8 photo",
-          "ownHeadline": true
+          "ownHeadline": true,
+          "looked": [
+            {
+              "say": "On December 27, 1968, the three men on Apollo 8 were on their way home from the Moon, taking photographs of the Earth.",
+              "from": [
+                "https://gizmodo.com/did-ai-just-help-find-a-chinese-nuclear-bomb-test-in-apollo-8-photos-from-1968-2000856729",
+                "https://www.nacionale.com/en/articles/did-apollo-8-photograph-chinese-nuclear-test-1968-h-bomb-flash-lop-nur-ai"
+              ]
+            },
+            {
+              "say": "In three photographs there is a tiny flash over the west of China, which nobody had noticed for 58 years.",
+              "from": [
+                "https://gizmodo.com/did-ai-just-help-find-a-chinese-nuclear-bomb-test-in-apollo-8-photos-from-1968-2000856729",
+                "https://www.nacionale.com/en/articles/did-apollo-8-photograph-chinese-nuclear-test-1968-h-bomb-flash-lop-nur-ai"
+              ]
+            },
+            {
+              "say": "A researcher asked an AI to search old photographs for nuclear tests, and it picked out those three.",
+              "from": [
+                "https://gizmodo.com/did-ai-just-help-find-a-chinese-nuclear-bomb-test-in-apollo-8-photos-from-1968-2000856729",
+                "https://www.nacionale.com/en/articles/did-apollo-8-photograph-chinese-nuclear-test-1968-h-bomb-flash-lop-nur-ai"
+              ]
+            },
+            {
+              "say": "China set off a hydrogen bomb there that same day, and experts say the place and the hour match.",
+              "from": [
+                "https://gizmodo.com/did-ai-just-help-find-a-chinese-nuclear-bomb-test-in-apollo-8-photos-from-1968-2000856729",
+                "https://theprimary.com/science/2026-12-26/apollo-8-captured-chinese-nuclear-test"
+              ]
+            },
+            {
+              "say": "The film does not say when each picture was taken, so it is very likely and not yet proven.",
+              "from": [
+                "https://www.techtimes.co.uk/apollo-8-photos-china-nuclear-test-flash-1811467",
+                "https://www.nacionale.com/en/articles/did-apollo-8-photograph-chinese-nuclear-test-1968-h-bomb-flash-lop-nur-ai"
+              ]
+            }
+          ],
+          "coverLine": "The flash nobody noticed",
+          "hook": "They were flying home from the Moon, and caught this.",
+          "ask": "What is the oldest photograph you have at home?",
+          "send": "someone who loves space",
+          "told": [
+            "It was December 27, 1968, and the three men on Apollo 8 were taking photographs of the Earth as it came closer.",
+            "In three of them there is a tiny flash over the west of China, which nobody had noticed for 58 years.",
+            "Then a researcher asked an AI to search old photographs, and it picked out those three.",
+            "China had set off a hydrogen bomb there that same day, and experts say the place and the hour match.",
+            "But the film does not say when each picture was taken, so it is very likely, and not yet proven."
+          ],
+          "toldAt": "2026-12-27T02:49:16.503Z",
+          "whole": {
+            "news": "Then a researcher asked an AI to search old photographs, and it picked out those three.",
+            "matters": "China had set off a hydrogen bomb there that same day, and experts say the place and the hour match."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "1968",
+              "kind": "number",
+              "big": "1968",
+              "small": "Apollo 8, on its way home",
+              "icon": "rocket"
+            },
+            {
+              "say": 2,
+              "word": "flash",
+              "kind": "number",
+              "big": "3 photographs",
+              "small": "with the same tiny flash in them",
+              "icon": "camera"
+            },
+            {
+              "say": 4,
+              "word": "experts",
+              "kind": "list",
+              "title": "What matches",
+              "items": [
+                {
+                  "label": "The place, in west China",
+                  "icon": "map-pin"
+                },
+                {
+                  "label": "The hour of the test",
+                  "icon": "clock"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 5,
+              "word": "film",
+              "kind": "number",
+              "big": "Not proven yet",
+              "small": "the film has no clock on it",
+              "icon": "search"
+            }
+          ],
+          "pagesAt": "2026-12-27T02:49:16.602Z",
+          "picturePages": [
+            "now:https://gizmodo.com/did-ai-just-help-find-a-chinese-nuclear-bomb-test-in-apollo-8-photos-from-1968-2000856729",
+            "now:https://www.nacionale.com/en/articles/did-apollo-8-photograph-chinese-nuclear-test-1968-h-bomb-flash-lop-nur-ai",
+            "now:https://www.techtimes.co.uk/apollo-8-photos-china-nuclear-test-flash-1811467",
+            "now:https://theprimary.com/science/2026-12-26/apollo-8-captured-chinese-nuclear-test",
+            "now:https://clashreport.com/world/articles/apollo-8-photo-from-1968-likely-shows-chinese-h-bomb-test-researcher-says-vzrm85gf6ir",
+            "now:https://time.news/anthropic-researcher-finds-nuclear-test-apollo-8-photos/",
+            "now:https://news.jkn.co.kr/editions/english/post/1199028",
+            "now:https://aroundprague.cz/en/news/science/apollo-8-photos-may-show-a-chinese-nuclear-test-flash-seen-from-space"
+          ]
         }
       ],
       "posts": [
@@ -4305,6 +4412,6 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "2 of 11 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-27T02:47:45.389Z",
+  "revisedAt": "2026-12-27T02:49:22.349Z",
   "checkedAt": "2026-12-27T02:33:49.553Z"
 }
