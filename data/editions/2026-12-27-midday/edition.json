@@ -9061,7 +9061,7 @@
             "https://static.toiimg.com/photo/msid-137037595,imgsize-919194.cms"
           ],
           "photoError": "no picture — the owner’s choice",
-          "revised": 9,
+          "revised": 10,
           "theirHeadline": "5-minute AI chat led 29% of people to abandon a false belief, study finds",
           "ownHeadline": true,
           "ours": "It worked best on people who had been told it was an expert.",
@@ -9070,16 +9070,16 @@
           "ask": "Has an AI ever changed your mind?",
           "send": "someone who argues with ChatGPT",
           "told": [
-            "For a study out this month, 1,730 Americans were found who each believed something untrue, and people were given a short chat about it with an AI.",
+            "For a study out this month, 1,730 Americans were found who each believed something untrue, and were given a short chat about it with an AI.",
             "When it was over, 29% of them had switched to what is true.",
             "But not all of them knew it was a machine, because some were told they were talking to an expert, and some to a person like them.",
-            "It was the same AI every time, and yet it changed the most minds when people took it for an expert.",
+            "It was the same AI every time, and yet it won over the most of them when it was taken for an expert.",
             "They were only asked straight after the chat, though, so it is not known whether the change lasts."
           ],
-          "toldAt": "2026-12-27T09:50:24.336Z",
+          "toldAt": "2026-12-27T09:50:36.590Z",
           "whole": {
             "news": "When it was over, 29% of them had switched to what is true.",
-            "matters": "It was the same AI every time, and yet it changed the most minds when people took it for an expert."
+            "matters": "It was the same AI every time, and yet it won over the most of them when it was taken for an expert."
           },
           "looked": [
             {
@@ -9115,11 +9115,20 @@
           "scenes": [
             {
               "say": 1,
-              "word": "untrue",
+              "word": "1,730",
+              "kind": "number",
+              "big": "1,730 people",
+              "small": "each sure of something untrue",
+              "icon": "users"
+            },
+            {
+              "say": 1,
+              "word": "short",
               "kind": "number",
               "big": "5 minutes",
-              "small": "with an AI, about a wrong belief",
-              "icon": "clock"
+              "small": "with an AI, about that belief",
+              "icon": "clock",
+              "stay": true
             },
             {
               "say": 2,
@@ -9132,7 +9141,7 @@
             },
             {
               "say": 3,
-              "word": "told",
+              "word": "machine",
               "kind": "list",
               "title": "Who they were told it was",
               "items": [
@@ -9153,6 +9162,14 @@
             },
             {
               "say": 4,
+              "word": "same",
+              "kind": "number",
+              "big": "The same AI",
+              "small": "every single time",
+              "icon": "cpu"
+            },
+            {
+              "say": 4,
               "word": "most",
               "kind": "number",
               "big": "The expert",
@@ -9162,10 +9179,18 @@
             },
             {
               "say": 5,
-              "word": "lasts",
+              "word": "straight",
+              "kind": "number",
+              "big": "Right after",
+              "small": "was the only time they were asked",
+              "icon": "clock"
+            },
+            {
+              "say": 5,
+              "word": "known",
               "kind": "number",
               "big": "Will it last?",
-              "small": "nobody has checked yet",
+              "small": "that is not known yet",
               "icon": "search",
               "stay": true
             }
@@ -10762,6 +10787,6 @@
     "5 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T09:18:41.635Z",
-  "revisedAt": "2026-12-27T09:50:24.338Z",
+  "revisedAt": "2026-12-27T09:50:36.590Z",
   "checkedAt": "2026-12-27T09:18:41.635Z"
 }
