@@ -6409,15 +6409,17 @@
               "kind": "number",
               "big": "At least 20",
               "small": "were killed at the gate",
-              "icon": "users"
+              "icon": "users",
+              "stay": true
             },
             {
               "say": 3,
-              "word": "19",
+              "word": "day",
               "kind": "number",
               "big": "19 more",
               "small": "in Calabar, the day before",
-              "icon": "users"
+              "icon": "users",
+              "stay": true
             },
             {
               "say": 4,
@@ -6485,6 +6487,55 @@
             {
               "url": "https://cdn.legit.ng/images/1200x675/e23416170ada0f96.jpeg?v=1",
               "page": "https://www.legit.ng/nigeria/1748672-christmas-rice-tragedy-stampede-kills-19-injures-12/"
+            }
+          ],
+          "onlyPictures": [
+            "b306f180-0143",
+            "eb838b90-0143",
+            "d307bbd0-0144",
+            "46c44b20-0144",
+            "4a67e3fb-2230"
+          ],
+          "openWith": "d307bbd0-0144",
+          "photoPassed": [
+            "https://cdn.legit.ng/images/1200x675/e23416170ada0f96.jpeg?v=1",
+            "https://www.okaynews.com/wp-content/uploads/okaynews-media/2026/12/bauchi-government-house-christmas-crowd-crush-december-2026-featured-9e9311ee77.webp",
+            "https://s.yimg.com/lo/mysterio/api/a0a46fe15cfd90f994152b29a706d6714c81a2c6812aa8224fd63137527c666d/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fal_jazeera_289%2F6c06aa8866318689c4b935c17cdcca12.jpg",
+            "https://s.yimg.com/lo/mysterio/api/c1ea2fa8481e3330bebbea794844eccc3c40c89fef38238b06c6701a55a05860/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fal_jazeera_289%2F6bd605bc81157d4b1c7f95dea3e4c721.jpg",
+            "https://s.yimg.com/lo/mysterio/api/19a2b9224b5aaab5af73dbec519e02bea4225a62d2891b9d2b977ebb659f08ea/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fal_jazeera_289%2F99a8cdd74e119fb2b43974174c1db7b2.jpg_up.jpg"
+          ],
+          "photoPassedLooks": [
+            "a56cecac0ccc8e8f",
+            "478fcf8f8cce0e0e",
+            "6c4cc5a18b839901",
+            "ce8e83600d082400",
+            "145e9a7273124f4c",
+            "d2bbb8b17331878f",
+            "6c6878f9c9e1c681",
+            "858db8981c702122",
+            "138f8cecb0d3a195",
+            "8f8d8cc820d043a1"
+          ],
+          "pictureAt": [
+            {
+              "match": "46c44b20-0144",
+              "say": 2,
+              "word": "crowd"
+            },
+            {
+              "match": "eb838b90-0143",
+              "say": 2,
+              "word": "gate"
+            },
+            {
+              "match": "4a67e3fb-2230",
+              "say": 5,
+              "word": "mourning"
+            },
+            {
+              "match": "b306f180-0143",
+              "say": 5,
+              "word": "panel"
             }
           ]
         },
