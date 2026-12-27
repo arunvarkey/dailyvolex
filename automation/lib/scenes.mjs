@@ -59,6 +59,8 @@ export function whyNotScenes(scenes, story, { maps = null, icons = null } = {}) 
     if (s.kind === 'years' && !(s.items?.length >= 2 && s.items.length <= 5)) why.push(`${at}: two to five years`);
     // Named anything else, they are drawn as the word "undefined" (the shrew of Colorado, 2026-12-26: seen on the sheet, not here).
     if (s.kind === 'years' && (s.items || []).some(x => !String(x?.y ?? '').trim() || !String(x?.t ?? '').trim())) why.push(`${at}: each year is { y: its year, t: what happened }`);
+    // As wide as the drawing is: "45 million+ years ago" lost its last letter at the edge (Rajouri's animal, 2026-12-27).
+    if (s.kind === 'years') for (const x of s.items || []) if (String(x?.y ?? '').length > 20) why.push(`${at}: “${x.y}” is ${String(x.y).length} characters; 20 at most, or its end is cut off`);
     if (s.kind === 'bars' && !(s.items?.length >= 2 && s.items.length <= 3 && s.items.every(x => x.n > 0 && x.label))) why.push(`${at}: two or three bars, each a number and what it is`);
     if (s.kind === 'number' && !(s.big && s.small)) why.push(`${at}: the figure (big) and what it is (small)`);
     if (s.kind === 'people') {

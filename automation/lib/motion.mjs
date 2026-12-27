@@ -970,11 +970,12 @@ export function nothingToSee(gray, { width = 0, height = 0, across = 0 } = {}) {
   let flat = 0, at = 0; for (let i = 1; i < 257; i++) { const f = h[i - 1] + h[i] + h[i + 1]; if (f > flat) { flat = f; at = i; } }
   if (flat / n > 0.86) return 'a mark on a plain ground, or nothing at all';
   /* Big letters on a plain ground: a website's name, white on purple, stood for "NASA's robot on Mars" (2026-12-27). Two greys, far
-     apart, and next to nothing between them; of 193 photographs shown in our Reels it is the only one. */
+     apart, and next to nothing between them. An agency's mark in red dots on white was softer: 50 parts in a hundred one grey, 11 the other (Punjab's
+     hockey champions, the same day). Of 207 photographs shown in our Reels nothing else comes near: the nearest, a real one, has 39 and 10. */
   let two = 0; for (let i = 1; i < 257; i++) if (Math.abs(i - at) >= 60) two = Math.max(two, h[i - 1] + h[i] + h[i + 1]);
-  return flat / n > 0.5 && two / n > 0.08 && (flat + two) / n > TWO_GREYS ? 'a name in big letters on a plain ground' : null;
+  return flat / n > 0.44 && two / n > 0.08 && (flat + two) / n > TWO_GREYS ? 'a name in big letters on a plain ground' : null;
 }
-export const TWO_GREYS = 0.78;
+export const TWO_GREYS = 0.56;
 
 export function distinctPictures(found, { most = MOST_PICTURES } = {}) {
   const kept = [];

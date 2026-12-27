@@ -10421,13 +10421,14 @@
           "send": "someone from Punjab",
           "picturePages": [
             "now:https://www.tribuneindia.com/news/jalandhar/punjab-edge-odisha-to-lift-senior-womens-national-hockey-championship-title",
-            "now:https://ianslive.in/punjab-crowned-champions-of-16th-hockey-india-sr-women-national-cship-2026--20261227215639",
             "now:https://www.thehansindia.com/sports/punjab-crowned-champions-of-16th-hockey-india-sr-women-national-cship-2026-1156502",
+            "now:https://www.thehawk.in/news/sports/hockey/punjab-crowned-champions-of-16th-hockey-india-sr-women-national-cship-2026",
+            "now:https://ommcomnews.com/sports-news/punjab-crowned-champions-of-16th-hockey-india-sr-women-national-cship-2026/",
+            "now:https://sambadenglish.com/sports/punjab-clinch-16th-hockey-india-senior-women-national-championship-2026-title-12954651",
             "now:https://odishabytes.com/odisha-settle-for-silver-as-punjab-clinch-maiden-hockey-india-womens-national-crown/",
             "now:https://www.nationpress.com/sports/rajwinder-strike-seals-punjabs-national-title",
-            "now:https://www.varta24live.com/india-news/-1-0--737112",
-            "now:https://www.sports-now.com/hockey/punjab-wins-national-womens-hockey-championship-over-odisha-article-156731178",
-            "now:https://ianslive.in/16th-hockey-india-sr-women-national-cship-2026-punjab-and-odisha-reach-final--20261225204122"
+            "https://www.indiasportshub.com/articles/punjab-and-odisha-set-up-senior-women-s-hockey-national-championship-final-after-contrasting-semi-final-wins",
+            "https://dailypioneer.com/sports/punjab-odisha-womens-hockey-nationals-final"
           ],
           "scenes": [
             {
@@ -10447,12 +10448,30 @@
               ]
             },
             {
+              "say": 2,
+              "word": "half-time",
+              "kind": "list",
+              "title": "How the final went",
+              "items": [
+                {
+                  "label": "Half-time: 0-0",
+                  "icon": "clock"
+                },
+                {
+                  "label": "38th minute: Rajwinder scores",
+                  "icon": "trophy"
+                }
+              ],
+              "stay": true
+            },
+            {
               "say": 3,
               "word": "22",
               "kind": "number",
               "big": "22 minutes",
               "small": "left to hold on",
-              "icon": "clock"
+              "icon": "clock",
+              "stay": true
             },
             {
               "say": 5,
@@ -10495,7 +10514,36 @@
               "url": "https://images.sports-now.com/thumb/msid-156731178,width-1280,height-720,resizemode-75/156731178.jpg",
               "page": "https://www.sports-now.com/hockey/punjab-wins-national-womens-hockey-championship-over-odisha-article-156731178"
             }
-          ]
+          ],
+          "photoPassed": [
+            "https://images.sports-now.com/thumb/msid-156731178,width-1280,height-720,resizemode-75/156731178.jpg",
+            "https://www.varta24live.com/h-upload/2026/12/27/619757-pti.jpg"
+          ],
+          "photoPassedLooks": [
+            "3f3f773616191919",
+            "7ff6babb2b2c1818",
+            "9a596b4bcb1b1b1b",
+            "b95d594959191915"
+          ],
+          "pagesAt": "2026-12-27T18:14:51.028Z",
+          "pictureAt": [
+            {
+              "match": "1740404-champions",
+              "say": 1,
+              "word": "championship"
+            },
+            {
+              "match": "sortd-service",
+              "say": 4,
+              "word": "hold"
+            },
+            {
+              "match": "1740404-champions",
+              "say": 5,
+              "word": "state"
+            }
+          ],
+          "openWith": "sortd-service"
         }
       ],
       "posts": [
@@ -13155,7 +13203,7 @@
               "kind": "years",
               "items": [
                 {
-                  "y": "45 million+ years ago",
+                  "y": "45 million years ago",
                   "t": "it lived in what is now Rajouri"
                 },
                 {

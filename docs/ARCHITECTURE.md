@@ -4137,7 +4137,8 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 228. **An advert, a plate and an animal** (27 December). The Reel of a hoofed animal from Rajouri opened on two strangers at a laptop: the
      card a library shares its pages with. A name like that is refused now (`STAND_IN`). A geologist's map and a family tree from the paper
      stood under a mouse-deer: a journal's plate is passed over (`isPlate`) unless it is named with `--only` or `--crop`. And an animal, a
-     building or a thing can be shown: an article of Wikipedia among `--pages` gives its lead photograph (`leadOf`), marked FILE.
+     building or a thing can be shown: an article of Wikipedia among `--pages` gives its lead photograph (`leadOf`), marked FILE. The same evening an agency's own mark, red dots on white, stood twice in the hockey
+     champions' Reel: `nothingToSee` knows two greys with little between them at half the picture now, not only at three quarters. And a year too wide for its drawing lost its last letter: twenty characters at most.
 
 ## What still grows
 

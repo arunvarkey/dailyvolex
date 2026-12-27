@@ -12836,8 +12836,13 @@ ok('and the word above the headline follows the desk',
   ok('a card a page is shared with is no picture of its news, and a journal\'s plate is one only where it is named',
     NP.isStockish(pmc + 'cms/images/pmc-card-share.jpg?_=0') && NP.isStockish('https://x.example/img/share-card.png') && !NP.isStockish('https://x.example/2026/12/farmers-share-land.jpg')
       && NP.isPlate(pmc + 'blobs/51d2/13847681/4916c31f7c90/rspb.2026.2269.f004.webp') && NP.isPlate('https://media.springernature.com/lw685/41586_2026_1_Fig2_HTML.png')
+      && !NP.isStockish('https://thefederal.com/h-upload/2026/12/26/641949-ani.jpg')
       && !NP.isPlate('https://x.example/uploads/2026/12/figure-skater-delhi.jpg') && !NP.isPlate('https://x.example/2026/12/1816013-hajo-eviction.jpg')
       && NP.plateAsked({ onlyPictures: ['2269.f002'] }, pmc + 'a/rspb.2026.2269.f002.webp') && NP.plateAsked({ pictureCut: [{ match: '2269.f002', box: [0, 0, 1, 1] }] }, pmc + 'a/rspb.2026.2269.f002.webp') && !NP.plateAsked({ onlyPictures: ['2269.f002'] }, pmc + 'a/rspb.2026.2269.f004.webp'));
+  const { nothingToSee: nts } = await import('./lib/motion.mjs'), shades = (flat, two) => Uint8Array.from({ length: 160 * 90 }, (_, i) => { const k = (i * 7919) % 1000; return k < flat * 1000 ? 252 : k < (flat + two) * 1000 ? 90 : 95 + ((i * 37) % 150); });
+  ok('an agency\'s mark in dots on white is passed over, and a photograph with a white wall in it is not', /big letters/.test(nts(shades(0.5, 0.11), { width: 1200, height: 675, across: 160 }) || '') && nts(shades(0.39, 0.1), { width: 1200, height: 675, across: 160 }) === null);
+  const { whyNotScenes: wns } = await import('./lib/scenes.mjs'), yrs = y => wns([{ say: 1, kind: 'years', items: [{ y, t: 'it lived' }, { y: '2026', t: 'it is named' }] }], { hook: 'It lived 45 million years ago.', told: ['It was named in 2026, 45 million years after.'], published: '2026-12-27' }).join(' ');
+  ok('a year in a drawing is no wider than the drawing', /cut off/.test(yrs('45 million+ years ago')) && !/cut off/.test(yrs('45 million years ago')));
   ok('an article of Wikipedia named for a Reel gives its lead photograph: an animal too, and never a map or a small one',
     FP.wikiTitle('https://en.wikipedia.org/wiki/Java_mouse-deer') === 'Java mouse-deer' && FP.wikiTitle('https://en.wikipedia.org/wiki/File:X.jpg') === null && FP.wikiTitle('https://x.example/wiki/Java') === null
       && FP.leadOf({ query: { pages: [{ title: 'Java mouse-deer', pageimage: 'Mouse-deer.jpg', thumbnail: { source: 'https://u/m.jpg', width: 1600, height: 1000 } }] } })?.url === 'https://u/m.jpg'
