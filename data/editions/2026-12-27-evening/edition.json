@@ -13087,19 +13087,19 @@
           "ours": "It is named after the herders who live where it was found, and a book about tiny people.",
           "ownHeadline": true,
           "coverLine": "Hooves, half a kilo",
-          "hook": "It had hooves, and it weighed half a kilo at most.",
+          "hook": "This little jaw belonged to something with hooves.",
           "told": [
-            "This animal lived in what is now Rajouri, in Jammu and Kashmir, more than 45 million years ago, and has only now been named.",
-            "All that is left is pieces of jaw with teeth in them, and from those scientists worked out how heavy it was.",
+            "It lived in what is now Rajouri, in Jammu and Kashmir, more than 45 million years ago, and has only now been named.",
+            "From its jaws and teeth, scientists worked out that it weighed 300 to 500 grams.",
             "Even the smallest hoofed animal alive today, the Java mouse-deer, weighs a kilo or two.",
             "So they called it Lilliputia, after the land of tiny people in Gulliver's Travels, and gujjarorum, after Rajouri's Gujjar herders.",
-            "Its family did not stay small: deer, pigs, hippos and even whales belong to it."
+            "And the family did not stay small: deer, pigs, hippos and even whales belong to it."
           ],
           "whole": {
-            "news": "This animal lived in what is now Rajouri, in Jammu and Kashmir, more than 45 million years ago, and has only now been named.",
-            "matters": "Its family did not stay small: deer, pigs, hippos and even whales belong to it."
+            "news": "It lived in what is now Rajouri, in Jammu and Kashmir, more than 45 million years ago, and has only now been named.",
+            "matters": "And the family did not stay small: deer, pigs, hippos and even whales belong to it."
           },
-          "toldAt": "2026-12-27T17:56:16.057Z",
+          "toldAt": "2026-12-27T18:14:16.078Z",
           "looked": [
             {
               "say": "Lilliputia gujjarorum was a hoofed mammal that lived about 45 to 48 million years ago in what is now Rajouri in Jammu and Kashmir, and it was described in December 2026.",
@@ -13140,18 +13140,33 @@
           "ask": "What would you have called it?",
           "send": "someone who loves small animals",
           "picturePages": [
+            "https://en.wikipedia.org/wiki/Java_mouse-deer",
+            "https://en.wikipedia.org/wiki/Hippopotamus",
+            "now:https://pmc.ncbi.nlm.nih.gov/articles/PMC13847681",
             "now:https://phys.org/news/2026-12-fossils-reveal-tiny-hoofed-mammal.html",
             "now:https://researchmatters.in/news/hamster-sized-ancestor-of-giraffes-and-hippos-unearthed-in-jammu-and-kashmir",
-            "now:https://pmc.ncbi.nlm.nih.gov/articles/PMC13847681",
-            "now:https://fossiling.com/meet-lilliputia-gujjarorum/",
             "now:https://www.geologypage.com/2026/12/lilliputia-gujjarorum-tiny-eocene-hoofed-mammal.html",
-            "https://en.wikipedia.org/wiki/Lilliputia_gujjarorum",
-            "https://en.wikipedia.org/wiki/Java_mouse-deer"
+            "now:https://fossiling.com/meet-lilliputia-gujjarorum/"
           ],
           "scenes": [
             {
+              "say": 1,
+              "word": "45",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "45 million+ years ago",
+                  "t": "it lived in what is now Rajouri"
+                },
+                {
+                  "y": "2026",
+                  "t": "it gets a name"
+                }
+              ]
+            },
+            {
               "say": 2,
-              "word": "heavy",
+              "word": "300",
               "kind": "number",
               "big": "300–500 g",
               "small": "all it weighed",
@@ -13172,12 +13187,33 @@
                   "icon": "users"
                 }
               ]
+            },
+            {
+              "say": 5,
+              "word": "deer",
+              "kind": "list",
+              "title": "The same big family",
+              "items": [
+                {
+                  "label": "Deer"
+                },
+                {
+                  "label": "Pigs"
+                },
+                {
+                  "label": "Hippos"
+                },
+                {
+                  "label": "Whales"
+                }
+              ],
+              "stay": true
             }
           ],
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "revised": 1,
+          "revised": 3,
           "moving": {
             "at": "2026-12-27T18:10:15.025Z",
             "made": "science-6-moving"
@@ -13198,6 +13234,48 @@
             {
               "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/51d2/13847681/4916c31f7c90/rspb.2026.2269.f004.webp",
               "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847681"
+            }
+          ],
+          "photoPassed": [
+            "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/51d2/13847681/4916c31f7c90/rspb.2026.2269.f004.webp",
+            "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/51d2/13847681/614c008851ba/rspb.2026.2269.f001.webp",
+            "https://cdn.ncbi.nlm.nih.gov/pmc/cms/images/pmc-card-share.jpg?_=0"
+          ],
+          "photoPassedLooks": [
+            "1090d2d270723010",
+            "b090d2f270723230",
+            "b482ce466268484a",
+            "d91834062c8c0c8c",
+            "0532321173776761",
+            "43f0b03059e3c3c0"
+          ],
+          "pagesAt": "2026-12-27T18:14:07.417Z",
+          "pictureAt": [
+            {
+              "match": "Java_mouse-deer",
+              "say": 3,
+              "word": "Even"
+            },
+            {
+              "match": "Hippopotamus",
+              "say": 5,
+              "word": "family"
+            }
+          ],
+          "openWith": "2269.f002",
+          "onlyPictures": [
+            "2269.f002",
+            "upload.wikimedia"
+          ],
+          "pictureCut": [
+            {
+              "match": "2269.f002",
+              "box": [
+                0.04,
+                0.19,
+                0.54,
+                0.35
+              ]
             }
           ]
         }
@@ -15104,6 +15182,6 @@
     "7 of 29 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T17:56:16.057Z",
-  "revisedAt": "2026-12-27T18:12:28.511Z",
+  "revisedAt": "2026-12-27T18:14:16.078Z",
   "checkedAt": "2026-12-27T17:56:16.057Z"
 }

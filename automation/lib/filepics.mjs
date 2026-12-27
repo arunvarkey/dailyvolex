@@ -86,6 +86,16 @@ export function wikiQuery(titles) {
   return `${WIKI_API}?${q}`;
 }
 
+/* An article of Wikipedia named by hand (scenes.mjs --pages): its lead picture is asked for by its title. Its page, opened as a newsroom's is,
+   gave nothing, and an animal is neither a person nor a place, so no telling was ever given one: the Java mouse-deer (27 December). Pure. */
+export function wikiTitle(link) {
+  try { const u = new URL(link), m = /^en\.(?:m\.)?wikipedia\.org$/.test(u.hostname) && u.pathname.match(/^\/wiki\/([^:]+)$/); return m ? decodeURIComponent(m[1]).replace(/_/g, ' ') : null; } catch { return null; }
+}
+export function leadOf(answer, { least = LEAST_FILE } = {}) {
+  const p = (answer?.query?.pages || []).find(x => !x.missing && !x.invalid && x.pageprops?.disambiguation === undefined), t = p?.thumbnail;
+  return t?.source && p.pageimage && !NOT_A_PICTURE.test(p.pageimage) && Math.max(t.width || 0, t.height || 0) >= least ? { url: t.source, title: p.title, file: p.pageimage } : null;
+}
+
 /* Not a picture of anything that happens: a flag, a map, a logo, a seal, an
    emblem, a coat of arms, a signature, a diagram — or a drawing. */
 const NOT_A_PICTURE = /(?:^|[_\s(-])(?:flag|map|maps|locator|location|logo|seal|emblem|coat[_\s]of[_\s]arms|insignia|signature|diagram|chart|graph|icon|symbol|badge|crest|banner|collage|montage|composite|mosaic)(?:[_\s).-]|$)|\.svg$|\.gif$/i;

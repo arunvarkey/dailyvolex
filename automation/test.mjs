@@ -12831,6 +12831,20 @@ ok('and the word above the headline follows the desk',
 
 /* KERALA on Tamil Nadu's team, whose final was in Indore (2026-12-27). */
 {
+  // Rajouri's hoofed animal (2026-12-27): a library's advert opened its Reel, a geologist's map stood under a mouse-deer, and no animal could be asked for.
+  const NP = await import('./lib/newspics.mjs'), FP = await import('./lib/filepics.mjs'), pmc = 'https://cdn.ncbi.nlm.nih.gov/pmc/';
+  ok('a card a page is shared with is no picture of its news, and a journal\'s plate is one only where it is named',
+    NP.isStockish(pmc + 'cms/images/pmc-card-share.jpg?_=0') && NP.isStockish('https://x.example/img/share-card.png') && !NP.isStockish('https://x.example/2026/12/farmers-share-land.jpg')
+      && NP.isPlate(pmc + 'blobs/51d2/13847681/4916c31f7c90/rspb.2026.2269.f004.webp') && NP.isPlate('https://media.springernature.com/lw685/41586_2026_1_Fig2_HTML.png')
+      && !NP.isPlate('https://x.example/uploads/2026/12/figure-skater-delhi.jpg') && !NP.isPlate('https://x.example/2026/12/1816013-hajo-eviction.jpg')
+      && NP.plateAsked({ onlyPictures: ['2269.f002'] }, pmc + 'a/rspb.2026.2269.f002.webp') && NP.plateAsked({ pictureCut: [{ match: '2269.f002', box: [0, 0, 1, 1] }] }, pmc + 'a/rspb.2026.2269.f002.webp') && !NP.plateAsked({ onlyPictures: ['2269.f002'] }, pmc + 'a/rspb.2026.2269.f004.webp'));
+  ok('an article of Wikipedia named for a Reel gives its lead photograph: an animal too, and never a map or a small one',
+    FP.wikiTitle('https://en.wikipedia.org/wiki/Java_mouse-deer') === 'Java mouse-deer' && FP.wikiTitle('https://en.wikipedia.org/wiki/File:X.jpg') === null && FP.wikiTitle('https://x.example/wiki/Java') === null
+      && FP.leadOf({ query: { pages: [{ title: 'Java mouse-deer', pageimage: 'Mouse-deer.jpg', thumbnail: { source: 'https://u/m.jpg', width: 1600, height: 1000 } }] } })?.url === 'https://u/m.jpg'
+      && !FP.leadOf({ query: { pages: [{ title: 'Rajouri', pageimage: 'Rajouri_map.png', thumbnail: { source: 'https://u/r.png', width: 1600, height: 1000 } }] } })
+      && !FP.leadOf({ query: { pages: [{ title: 'X', pageimage: 'X.jpg', thumbnail: { source: 'https://u/x.jpg', width: 220, height: 200 } }] } }) && !FP.leadOf({ query: { pages: [{ title: 'X', missing: true }] } }) && !FP.leadOf(null));
+}
+{
   const { placeSaid } = await import('./lib/filepics.mjs'), at = name => ({ place: true, name }), kerala = { section: 'sports', hook: 'In January she won with the Railways, in December against them.', told: ['She scored 29 points.', 'Then came Kerala, who had crushed them by 29 earlier, and this one ended 71-61 to Tamil Nadu.'], details: ['Tamil Nadu beat Kerala 71-61 in the final in Indore on Sunday.'] };
   ok('a side in a match is not where the picture was taken', placeSaid(kerala, [at('Kerala')]) === null && placeSaid(kerala, [at('Indore')]) === 'Indore' && placeSaid({ ...kerala, section: 'india', hook: 'Kerala votes.', told: ['Kerala went to the polls.'] }, [at('Kerala')]) === 'Kerala');
 }

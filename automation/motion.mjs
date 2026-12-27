@@ -53,14 +53,14 @@ import { candidates, stale, bareOf, openingOf, namesThem, namesAnother, spec as 
 import { moodOf } from './lib/mood.mjs';
 import { whoLeads } from './lib/tags.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
-import { placeSaid, MOST_FILE, titlesFor, wikiQuery, filePictures, withNamesakes, galleryQuery, galleryPick } from './lib/filepics.mjs';
+import { placeSaid, MOST_FILE, wikiTitle, leadOf, titlesFor, wikiQuery, filePictures, withNamesakes, galleryQuery, galleryPick } from './lib/filepics.mjs';
 import { BOT_AGENT } from './lib/agent.mjs';
 import { score, wav } from './lib/score.mjs';
 import { imagesFromArticle, isFurniture, biggerVariants } from './lib/articleimage.mjs';
 import { waitsFor, toMind, nextAt, sayTime, asTold } from './lib/auto.mjs';
 import { finder, nameIn, willNotBeRead } from './lib/roundabout.mjs';
 import { fetchFeed } from './lib/rss.mjs';
-import { isPng, pngsLast, PNG_WHILE, coverageFeeds, otherReports, isStockish, fileWanted, fileByAddress } from './lib/newspics.mjs';
+import { isPng, pngsLast, PNG_WHILE, coverageFeeds, otherReports, isStockish, isPlate, plateAsked, fileWanted, fileByAddress } from './lib/newspics.mjs';
 import { downloadImage } from './lib/imagery.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
@@ -441,6 +441,14 @@ const MARKED = /watermark|(?:play|video)[-_](?:icon|button|play)|l_text:|overlay
 // The same for blogs that draw their own: a poster with the blog's name on it, an engraving of an airport, planes nobody flew (Air India's fourteen cities, 2026-12-24).
 const OFTEN_MARKED = /\/\/(?:[^/]*\.)?(?:onmanorama|manoramaonline|onlinekhabar|livefromalounge|insideflyer|lapaasvoice|ommcomnews|newindiaabroad|news24online)\.com\/|\/\/(?:www\.)?theopinion\.gr\/|\/\/nia-media[^/]*\.amazonaws\.com\//i;
 
+/* The lead picture of an article of Wikipedia named by hand (lib/filepics.mjs, wikiTitle). */
+async function wikiLead(title) {
+  try {
+    const r = await askedThrice(() => fetch(wikiQuery([title]), { headers: { 'user-agent': BOT_AGENT }, signal: AbortSignal.timeout(20000) }), 2);
+    return r.ok ? leadOf(await r.json()) : null;
+  } catch { return null; }
+}
+
 /* Up to four different photographs of the story: its own first, then each
    newsroom's — the picture its feed named, and every one its article
    declares or sets in a captioned figure (lib/articleimage.mjs, imagesFrom).
@@ -568,6 +576,8 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     if (isPicture(link)) { groups.push({ tries: [link], pageUrl: link, who: new URL(link).hostname, file: !now, had: true }); continue; }
     if (again) continue;
     const shown = await imagesFromArticle(link, { source: null, gallery: p.startsWith('gallery:') });
+    const title = !shown.length && wikiTitle(link), lead = title ? await wikiLead(title) : null;
+    if (lead) { say(`  pictures: ${title} — ${lead.file}, its article's lead picture`); groups.push({ tries: [lead.url], pageUrl: link, who: title, file: true }); continue; }
     if (!shown.length) say(`  pictures: ${new URL(link).hostname} — the page named for it gave none`);
     for (const im of shown.slice(0, 5)) groups.push({ tries: [...biggerVariants(im.url), im.url], pageUrl: link, who: new URL(link).hostname, file: !now });
   }
@@ -583,6 +593,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     if (!tries.length) continue;
     tries.forEach(u => seen.add(u));
     if (tries.some(isStockish)) { say(`  pictures: ${g.who || 'a newsroom'} — a stock or library picture, passed over`); continue; }
+    if (tries.some(u => isPlate(u) && !plateAsked(story, u))) { say(`  pictures: ${g.who || 'a page'} — a journal's plate, with letters on it: passed over (scenes.mjs --only or --crop names one that shows the thing)`); continue; }
     // (Not the news's own of today, but its page may be one asked for as a file picture, further on: a frog found in April, 2026-12-25.)
     if (!g.file && tries.some(u => fileByAddress(u, story.published))) { tries.forEach(u => seen.delete(u)); say(`  pictures: ${g.who || 'a newsroom'} — put up a week or more before the story, a file picture: passed over`); continue; }
     for (const url of tries) {

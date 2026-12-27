@@ -165,7 +165,7 @@ const MADE_UP = /collage|fotojet|^interactive[-_]|montage|composite|split-?scree
 /* …and a card its page is shared with, or a graphic made for the day's weather, by the folder it is kept in. */
 const MADE_FOLDER = /\/(?:template\/images?|og(?:-images?)?|opengraph(?:-image)?|social-cards?|share-cards?|_share(?:s|d)?|share-images?)\//i;   // "…/_share/ai_df2f69…_en.jpg": a drawing with the page's title on it, in the robots' Reel (26 December)
 const DRAWN_BY_AI = /^ai[-_][0-9a-f]{8,}|(?:^|[-_ ])(?:ai[-_ ]?generated|chatgpt[-_ ]?image|gemini[-_ ]?generated|midjourney|dall[-_]?e)(?:[-_. \d]|$)/i;
-const STAND_IN = /news[-_]?default|(?:^|[-_])default[-_](?:image|img|thumb|og|share|social|logo|\d{3,4}x\d{3,4})|place-?holder|fall-?back|no[-_]?image|(?:^|[-_])(?:site|share|social|og)[-_](?:logo|image|default)/i;
+const STAND_IN = /news[-_]?default|(?:^|[-_])default[-_](?:image|img|thumb|og|share|social|logo|\d{3,4}x\d{3,4})|place-?holder|fall-?back|no[-_]?image|(?:^|[-_])(?:site|share|social|og)[-_](?:logo|image|default)|(?:^|[-_])(?:card|link|page)[-_]share(?:[-_.]|$)|(?:^|[-_])share[-_]card/i;   // …and a library's advert for itself: "pmc-card-share.jpg", two strangers at a laptop, opened the Reel of a hoofed animal 45 million years old (27 December, seen before it was sent)
 export const isStockish = url => STOCKISH.test(String(url || '')) || isGenericName(url) || MADE_FOLDER.test(String(url || '').split('?')[0]) || [MADE_UP, STAND_IN, DRAWN_BY_AI].some(x => x.test(String(url || '').split('?')[0].split('/').pop() || ''));
 
 /* A picture its newsroom put up a week or more before the story: a file
@@ -232,3 +232,9 @@ export function fileWanted(f, story) {
 }
 
 export { hostOf };
+
+/* A plate out of a science journal: "rspb.2026.2269.f004.webp", "41586_2026_1_Fig2_HTML.png". Small letters, scale bars and several
+   things side by side, a map or a family tree as often as a photograph: a geologist's map stood under "weighs a kilo or two" (27 December).
+   Where one of them does show the thing, it is named (scenes.mjs --only or --crop, the part of it that shows). Pure. */
+export const isPlate = url => /(?:\.[fg]\d{3,4}|[._-]fig(?:ure)?[-_]?\d{1,2}(?:[-_]html)?)(?:[-_](?:lg|large|full|o))?\.(?:webp|jpe?g|png|gif)$/i.test(String(url || '').split('?')[0]);
+export const plateAsked = (story, url) => [...(story?.onlyPictures || []), ...(story?.pictureCut || []).map(x => x.match)].some(x => x && String(url || '').includes(x));
