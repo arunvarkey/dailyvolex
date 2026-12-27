@@ -6126,7 +6126,21 @@
             "https://www.cubadebate.cu/especiales/2025/03/08/teresita-rodriguez-obaya-una-vida-por-la-ciencia/",
             "https://www.cubadebate.cu/especiales/2026/08/27/en-cuba-busco-lo-que-eeuu-le-niega-a-mi-madre-esperanza-contra-el-alzheimer/"
           ],
-          "carriedFrom": "2026-12-27-midday science-5"
+          "carriedFrom": "2026-12-27-midday science-5",
+          "moving": {
+            "at": "2026-12-27T12:22:30.689Z",
+            "made": "science-3-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/s1-1798365412.jpg",
+              "page": "https://www.aljazeera.com/news/2026/12/27/cuba-approves-homegrown-alzheimers-drug?traffic_source=rss"
+            },
+            {
+              "url": "https://www.acn.cu/images/2026/12/24/0-24-medicamento.jpg",
+              "page": "https://www.acn.cu/salud/otorgan-registro-sanitario-a-medicamento-neuralcim-contra-el-alzheimer"
+            }
+          ]
         }
       ],
       "posts": [
@@ -6708,6 +6722,212 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "science-3-moving",
+          "of": "science-3",
+          "story": "Cuba approves its own nose drops for Alzheimer’s, the disease of memory",
+          "files": [
+            "data/editions/2026-12-27-evening/science/3/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-27-evening/science/3/moving-cover.jpg",
+          "poster": "data/editions/2026-12-27-evening/science/3/moving-cover.jpg",
+          "small": "data/editions/2026-12-27-evening/science/3/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-27-evening/caption-science-3-moving.txt",
+          "alts": "",
+          "coverKey": "1|Nose drops for memory",
+          "drawn": "2026-12-27T12:22:30.689Z",
+          "seconds": 44,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-27T12:22:30.689Z",
+            "script": "It is not a cure, and the approval counts only in Cuba.",
+            "headline": "Cuba approves its own nose drops for Alzheimer’s, the disease of memory",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 20,
+            "signOff": "Who has the best memory in your family?",
+            "asked": "[null,null,null]",
+            "pagesAt": "2026-12-27T11:40:11.519Z",
+            "send": "someone who cares for a parent",
+            "better": [
+              "A map fills the screen with the country, then comes in to the place, its name beside it",
+              "The title over a list is large enough to read",
+              "An animal or a thing stays in the shot, as a person does",
+              "A picture with blurred sides is cut to the picture itself",
+              "The voice asks the last question aloud, so that people answer it"
+            ],
+            "measured": {
+              "shot": 3.4,
+              "wpm": 175,
+              "sharp": 700,
+              "asks": 2,
+              "mine": 0.42,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 5.47,
+              "quiet": false
+            },
+            "hook": "This tiny bottle is meant to slow down forgetting.",
+            "heard": 1,
+            "look": "paper",
+            "mood": "science",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                5.6,
+                0
+              ],
+              [
+                8.2,
+                2
+              ],
+              [
+                11.1,
+                1
+              ],
+              [
+                14,
+                3
+              ],
+              [
+                17,
+                0
+              ],
+              [
+                19.4,
+                4
+              ],
+              [
+                22.8,
+                4
+              ],
+              [
+                26.2,
+                1
+              ],
+              [
+                29.2,
+                0
+              ],
+              [
+                31.6,
+                1
+              ],
+              [
+                33.7,
+                1
+              ],
+              [
+                35.6,
+                5
+              ],
+              [
+                37.5,
+                5
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              3.3,
+              11.1,
+              19.1,
+              26.2,
+              31.6
+            ],
+            "narration": "This tiny bottle is meant to slow down forgetting. It holds nose drops for Alzheimer's, the disease that slowly takes a person's memory, and now Cuba has given them its final approval. In a trial in Havana, those who took them did better in thinking tests after 48 weeks, while those on a dummy got worse. But they are not a cure, the approval counts only there, and the scientists themselves say larger trials are needed. And they come from an island so short of fuel that its own hospitals are struggling. If the next results agree, it will matter far away, because in India alone about 88 lakh older people live with dementia.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Cuba",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "cu",
+                    "label": "Cuba",
+                    "ll": [
+                      22,
+                      -79.5
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "tests",
+                "kind": "number",
+                "big": "48 weeks",
+                "small": "of drops, or of a dummy",
+                "icon": "droplets"
+              },
+              {
+                "say": 3,
+                "word": "cure",
+                "kind": "list",
+                "title": "What to know first",
+                "items": [
+                  {
+                    "label": "It is not a cure",
+                    "icon": "pill"
+                  },
+                  {
+                    "label": "Approved only in Cuba",
+                    "icon": "map-pin"
+                  },
+                  {
+                    "label": "Larger trials are needed",
+                    "icon": "users"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "88",
+                "kind": "number",
+                "big": "88 lakh",
+                "small": "older Indians live with dementia",
+                "icon": "heart-pulse",
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/s1-1798365412.jpg",
+                "pageUrl": "https://www.aljazeera.com/news/2026/12/27/cuba-approves-homegrown-alzheimers-drug?traffic_source=rss",
+                "look": "2c6c5cdc8c090d8c",
+                "middle": "4fcf9f1a1e4c862e"
+              },
+              {
+                "url": "https://www.acn.cu/images/2026/12/24/0-24-medicamento.jpg",
+                "pageUrl": "https://www.acn.cu/salud/otorgan-registro-sanitario-a-medicamento-neuralcim-contra-el-alzheimer",
+                "look": "7863063c59b0ce9f",
+                "middle": "f8c0077e9c31c71b"
+              }
+            ],
+            "ear": {
+              "heard": 0.965,
+              "bad": [
+                "the ending is not clear: “Follow us for more.”"
+              ]
+            },
+            "tries": 1
+          }
         }
       ]
     }
@@ -6730,6 +6950,6 @@
     "5 of 13 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T12:06:10.420Z",
-  "revisedAt": "2026-12-27T12:16:51.156Z",
+  "revisedAt": "2026-12-27T12:22:30.689Z",
   "checkedAt": "2026-12-27T12:06:10.420Z"
 }
