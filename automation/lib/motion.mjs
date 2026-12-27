@@ -692,6 +692,17 @@ export function hadPictures(story, post = null) {
   return [...mine, ...(story?.hadPictures || [])].filter(p => p?.url && !seen.has(p.url) && seen.add(p.url) && !passedOver(story, p.url, p.page)).slice(0, HAD_MOST);
 }
 
+/* The pictures somebody looked at when a Reel was passed. It is made again from these and no others: the man of 81's was made
+   again for a better drawing alone, opened its pages afresh and came back with Serena Williams as the voice said his name, and
+   Brazil's fire with a pile of newspapers and then with another city's fire (2026-12-27). Not where the pictures were chosen by hand
+   (--only), nor where new pages were given since (scenes.mjs --pages, which forgets these), nor with fewer than two left. Pure. */
+export function keptPictures(story, post = null) {
+  if ((story?.onlyPictures || []).length) return [];
+  const passed = new Set([...(story?.picturesKept || []), ...(post?.checked ? (post.motion?.pictures || []).map(x => x.url) : [])]);
+  const urls = hadPictures(story, post).map(p => p.url).filter(u => passed.has(u));
+  return urls.length >= (story?.photo?.url ? 1 : 2) ? urls : [];
+}
+
 /* Has this picture been passed over for the story — by its address, the page
    it came from, or the name its newsroom gives the file whatever is asked of
    it (2026-12-20: the Renfe logo passed over as "…/<id>?t=og" came back as

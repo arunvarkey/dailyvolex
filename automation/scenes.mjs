@@ -84,6 +84,7 @@ export async function main() {
     for (const u of urls) if (!/^(?:(?:now|gallery):)?https:\/\//.test(u)) throw new Error(`${u} is not an address`);
     if (JSON.stringify(urls) !== JSON.stringify(story.picturePages || [])) story.pagesAt = new Date().toISOString(); // and the Reel is made again with what stands there
     if (urls.length) story.picturePages = urls; else delete story.picturePages;
+    delete story.picturesKept;   // more are wanted than the ones its Reel was passed with (lib/motion.mjs, keptPictures)
   }
   if (who) {
     const [match, name, role, across] = who.split('|').map(x => x.trim()), told = [story.hook, ...(story.told || [])].join(' ');
@@ -130,7 +131,7 @@ export async function main() {
     if (story.pictureCut.length && !(story.onlyPictures || []).length) throw new Error('--crop needs --only as well: another newsroom\'s copy of the picture would be shown whole');
     if (!story.pictureCut.length) delete story.pictureCut;
   }
-  if (clear) { delete story.scenes; delete story.picturePages; delete story.pictureWho; delete story.openWith; delete story.onlyPictures; delete story.pictureAt; delete story.filesAlso; delete story.pictureHold; delete story.pictureOld; delete story.pictureCut; delete story.where; delete story.plate; }
+  if (clear) { delete story.scenes; delete story.picturePages; delete story.pictureWho; delete story.openWith; delete story.onlyPictures; delete story.picturesKept; delete story.pictureAt; delete story.filesAlso; delete story.pictureHold; delete story.pictureOld; delete story.pictureCut; delete story.where; delete story.plate; }
   if (set || pages != null || who || open || only || cues != null || files != null || holds != null || old != null || where != null || crop != null || plate != null || clear) {
     delete story.movingTried;   // looked for once in twelve hours — but not when what it is made of has just been put right
     await saveInPlace(ROOT, edition);

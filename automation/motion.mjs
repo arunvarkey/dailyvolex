@@ -49,7 +49,7 @@ import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
 import { expired } from './lib/board.mjs';
 import { candidates, stale, bareOf, openingOf, namesThem, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  notFound, isPicture, distinctPictures, samePhoto, shownBefore, bitsOf, passedOver, hadPictures, underTheBlamed, numbersOn, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, ruledOf, isRuled, RULED, RULED_H, borderOf, BORDER_W, BORDER_H, splitOf, isSplit, heldOnFaces } from './lib/motion.mjs';
+  notFound, isPicture, distinctPictures, samePhoto, shownBefore, bitsOf, passedOver, hadPictures, keptPictures, underTheBlamed, numbersOn, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, ruledOf, isRuled, RULED, RULED_H, borderOf, BORDER_W, BORDER_H, splitOf, isSplit, heldOnFaces } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { whoLeads } from './lib/tags.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
@@ -507,7 +507,10 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   const groups = [];
   // What its last Reel showed, first: a remake never has fewer (lib/motion.mjs, hadPictures).
   const reelBefore = edition.sections?.flatMap(x => x.posts || []).find(p => p.id === movingIdOf(post.id));
-  for (const p of hadPictures(story, reelBefore)) groups.push({ tries: [...biggerVariants(p.url), p.url], pageUrl: p.page, who: `had before, ${p.page ? new URL(p.page).hostname : 'its page not known'}`, file: !!p.file, had: true });
+  // …and nothing else, where they were looked at and passed (lib/motion.mjs, keptPictures).
+  const keep = keptPictures(story, reelBefore), again = keep.length > 0;
+  if (again) say(`  pictures: made again from the ${keep.length} looked at before, and no others`);
+  for (const p of hadPictures(story, reelBefore).filter(p => !again || keep.includes(p.url))) groups.push({ tries: [...biggerVariants(p.url), p.url], pageUrl: p.page, who: `had before, ${p.page ? new URL(p.page).hostname : 'its page not known'}`, file: !!p.file, had: true });
   /* Each newsroom's article opened — through the aggregator's address too
      (lib/newspics.mjs says why) — and then the other newsrooms reporting the
      same event. */
@@ -518,7 +521,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     if (!got.url) say(`  pictures: ${source} — the aggregator did not say where (${got.why})`);
     return got.url;
   };
-  for (const c of story.sources?.length ? story.sources : [{ link: story.link, source: story.source, feedImage: story.feedImage }]) {
+  for (const c of again ? [] : story.sources?.length ? story.sources : [{ link: story.link, source: story.source, feedImage: story.feedImage }]) {
     if (isVideoPage(c.link) || isVideoPage(c.article)) continue;      // frames of a newscast
     if (c.feedImage && !isFurniture(c.feedImage)) groups.push({ tries: [...biggerVariants(c.feedImage), c.feedImage], pageUrl: c.link || null, who: c.source });
     const link = c.article || await articleOf(c.link, c.source);
@@ -527,7 +530,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     for (const im of ims) groups.push({ tries: [...biggerVariants(im.url), im.url], pageUrl: im.pageUrl, who: c.source });
   }
   const items = [];
-  for (const f of coverageFeeds(story)) {
+  for (const f of again ? [] : coverageFeeds(story)) {
     const r = await fetchFeed(f, { timeoutMs: 12000 });
     if (r.error) say(`  pictures: the search "${decodeURIComponent(f.url.split('q=')[1].split('+when')[0]).replace(/\+/g, ' ')}" — ${r.error}`);
     items.push(...r.items);
@@ -545,6 +548,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   for (const p of story.picturePages || []) {
     const now = /^(?:now|gallery):/.test(p), link = p.replace(/^(?:now|gallery):/, '');
     if (isPicture(link)) { groups.push({ tries: [link], pageUrl: link, who: new URL(link).hostname, file: !now, had: true }); continue; }
+    if (again) continue;
     const shown = await imagesFromArticle(link, { source: null, gallery: p.startsWith('gallery:') });
     if (!shown.length) say(`  pictures: ${new URL(link).hostname} — the page named for it gave none`);
     for (const im of shown.slice(0, 5)) groups.push({ tries: [...biggerVariants(im.url), im.url], pageUrl: link, who: new URL(link).hostname, file: !now });
@@ -1563,6 +1567,8 @@ async function checkedReels() {
     p.against = { better: side.better, best: side.best, behind: side.behind };
     say(`${id}: better than the last one posted in ${side.better.length} — ${side.better.join(', ')}${side.best.length ? `; at its best in ${side.best.join(', ')}` : ''}${side.behind.length ? `; still to better: ${side.behind.join(', ')}` : ''}`);
     p.checked = now;
+    // Made again, it is made from these (keptPictures).
+    { const st = p.motion && find(edition, p.of)?.story, its = (p.motion?.pictures || []).map(x => x.url).filter(u => /^https?:/.test(String(u || ''))); if (st && its.length) st.picturesKept = [...new Set(its)]; }
     aloneOrNot(edition, p, flag('alone'), now); goBy(edition, p);
   }
   await saveInPlace(ROOT, edition);

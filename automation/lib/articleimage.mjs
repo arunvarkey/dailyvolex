@@ -463,6 +463,13 @@ export function biggerVariants(url) {
   // gives 1600 (a nurse's hands in Congo's Reel, 2026-12-26). The height, where it is said, goes up with it.
   const said = /\/(?:image\/)?upload\/[^/]*?\bw_(\d{2,4})\b/i.exec(u);
   if (said && +said[1] < 1200) out.push(u.replace(/\/upload\/[^/]+/i, m => m.replace(/\bw_\d+/, 'w_1600').replace(/\bh_(\d+)/, (_, h) => 'h_' + Math.round(h * 1600 / said[1]))));
+  // Australia's local papers: ".../transform/v1/crop/frm/…/r0_72_3840_2088_w1200_h630_fmax.jpg" is a piece 3,840 across sent at 1,200. The
+  // piece says its own size: ask for it at up to 2,400 (the cheque of the man of 81, 720 across once its blurred sides were cut, 2026-12-27).
+  const piece = /(\/transform\/v1\/crop\/frm\/.*\/r(\d+)_(\d+)_(\d+)_(\d+))_w(\d{2,4})_h\d{2,4}(?=_)/i.exec(u);
+  if (piece) {
+    const across = piece[4] - piece[2], down = piece[5] - piece[3], w = Math.min(2400, across);
+    if (w > +piece[6] && down > 0) out.push(u.replace(piece[0], `${piece[1]}_w${w}_h${Math.round(w * down / across)}`));
+  }
   // WordPress and friends: name-150x150.jpg is a generated thumbnail and the
   // original sits beside it without the suffix.
   if (/-\d{2,4}x\d{2,4}\.(jpe?g|png|webp)$/i.test(u))

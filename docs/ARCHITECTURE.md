@@ -4049,6 +4049,14 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    that never came on (`neverShown`). Of 60 Reels looked at, this one alone had it.
 
 
+212. **Made again from the pictures that were looked at** (27 December). The man of 81's Reel had been passed with three photographs of him.
+   It was made again only because a drawing was to say something else, opened its pages afresh, and came back with Serena Williams as the
+   voice said his name: one page told what her old coach had said of him. The same hour Brazil's fire, made again for one sentence, came
+   back with a pile of newspapers, and then with firemen in another city. `keptPictures` (`lib/motion.mjs`): what a Reel was passed with is
+   written on its story (`picturesKept`, by `--checked`), and made again it is made from those and no others, with nothing else opened.
+   New `--pages` ask for more and forget them; `--only` goes before them. The first look at a remade Reel is still at every picture whole.
+   And a local newspaper's photograph 3,840 across came at 1,200, because its address says both: `biggerVariants` asks for it at 2,400.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

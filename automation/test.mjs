@@ -11349,7 +11349,9 @@ ok('and the word above the headline follows the desk',
         && biggerVariants('https://x.example/a.jpg?w=240&h=135&fit=crop').includes('https://x.example/a.jpg?w=1200&h=675&fit=crop')
         && biggerVariants('https://x.example/a.jpg?w=240').includes('https://x.example/a.jpg?w=1200')
         && biggerVariants('https://bc.x.example/image/upload/c_thumb,q_auto,w_700,f_jpg/media/gmg/2XN.jpg?api_key=a').includes('https://bc.x.example/image/upload/c_thumb,q_auto,w_1600,f_jpg/media/gmg/2XN.jpg?api_key=a')
-        && biggerVariants('https://x.example/image/upload/w_700,h_350/a.jpg').includes('https://x.example/image/upload/w_1600,h_800/a.jpg');
+        && biggerVariants('https://x.example/image/upload/w_700,h_350/a.jpg').includes('https://x.example/image/upload/w_1600,h_800/a.jpg')
+        && biggerVariants('https://x.example/images/transform/v1/crop/frm/2333/9d10.png/r0_72_3840_2088_w1200_h630_fmax.jpg').includes('https://x.example/images/transform/v1/crop/frm/2333/9d10.png/r0_72_3840_2088_w2400_h1260_fmax.jpg')
+        && biggerVariants('https://x.example/images/transform/v1/crop/frm/2333/9d10.png/r1_0_3839_2159_w3840_h2160_fmax.jpg').length === 0;
     })());
     ok('the snow of one valley is not the snow of another across the line', await (async () => {
       const { sameStory, differentStates } = await import('./lib/select.mjs');
@@ -11633,7 +11635,7 @@ ok('and the word above the headline follows the desk',
       && AI.imagesFrom(wall, 'https://p.cn/n3/c1.html').length === 0
       && /imagesFromArticle\(link, \{ source: null, gallery: p\.startsWith\('gallery:'\) \}\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')) && !/gallery: true/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')) && /\(\?:now\|gallery\)/.test(readFileSync(join(TEST_ROOT, 'automation/scenes.mjs'), 'utf8')),
     JSON.stringify(AI.imagesFrom(wall, 'https://p.cn/n3/c1.html', { gallery: true })));
-  ok('a photograph shown before is asked for at its full size too when its Reel is made again', /hadPictures\(story, reelBefore\)\) groups\.push\(\{ tries: \[\.\.\.biggerVariants\(p\.url\), p\.url\]/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
+  ok('a photograph shown before is asked for at its full size too when its Reel is made again', /hadPictures\(story, reelBefore\)\.filter\(p => !again \|\| keep\.includes\(p\.url\)\)\) groups\.push\(\{ tries: \[\.\.\.biggerVariants\(p\.url\), p\.url\]/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
 }
 
 /* 2026-12-20: the 04:33 top-up's copy of the list took off the Manipur Reel
@@ -12599,6 +12601,19 @@ ok('and the word above the headline follows the desk',
   ok('a Reel made again starts from the pictures it had, but for a portrait, a place, a film and one passed over', JSON.stringify(had.map(x => x.url)) === JSON.stringify(['https://a.com/1.jpg', 'https://b.com/2.jpg', 'https://d.com/3.jpg'])
     && had[0].file === true && had[0].page === 'https://a.com/n' && !had[1].file && MO.hadPictures({}, null).length === 0
     && MO.hadPictures({ hadPictures: Array.from({ length: 30 }, (_, i) => ({ url: `https://a.com/${i}.jpg` })) }).length === MO.HAD_MOST, JSON.stringify(had));
+  /* A Reel passed and made again is made from the pictures that were looked at: Serena Williams came into the man of 81's as the voice said his name (2026-12-27). */
+  {
+    const pic = n => ({ url: `https://a.com/${n}.jpg`, pageUrl: 'https://a.com/n' }), films = { checked: '2026-12-26T13:37:09Z', motion: { pictures: [pic(1), pic(2), { ...pic(3), who: 'Somebody' }] } };
+    const passedOne = MO.keptPictures({}, films), later = MO.keptPictures({ picturesKept: [pic(1).url, pic(2).url], hadPictures: [pic(9), pic(1), pic(2)] }, { motion: { pictures: [pic(9)] } });
+    ok('a Reel made again is made from the pictures looked at when it was passed, and no others',
+      passedOne.join() === [pic(1).url, pic(2).url].join() && later.join() === [pic(1).url, pic(2).url].join()
+        && MO.keptPictures({}, { motion: films.motion }).length === 0 && MO.keptPictures({ onlyPictures: ['a.com/1'] }, films).length === 0
+        && MO.keptPictures({ photoPassed: [pic(2).url] }, films).length === 0 && MO.keptPictures({ photo: { url: 'https://b.com/own.jpg' }, photoPassed: [pic(2).url] }, films).join() === pic(1).url, JSON.stringify([passedOne, later]));
+    const made = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'), given = readFileSync(join(TEST_ROOT, 'automation/scenes.mjs'), 'utf8');
+    ok('…they are kept as it is passed, nothing else is opened for them, and new pages ask for more',
+      /st\.picturesKept = \[\.\.\.new Set\(its\)\]/.test(made) && /of again \? \[\] : story\.sources/.test(made) && /of again \? \[\] : coverageFeeds\(story\)/.test(made) && /if \(again\) continue;/.test(made)
+        && /else delete story\.picturePages;\n    delete story\.picturesKept;/.test(given));
+  }
 }
 
 /* Lakshadweep's own story was "told already" by a card of MPs protesting about it, taken back as party talk (2026-12-24). */
