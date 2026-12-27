@@ -153,6 +153,9 @@ The rules below win over them, and nothing is ever made up.
   "please clear everything everyday and bring the new ones"). Each shows when it came in, the newest is first, and one not
   posted a day later is deleted (`lib/board.mjs`, `expired`; `motion.mjs --expired`). New ones are always being made: a
   place left empty is filled with today's news, never with yesterday's.
+- **One sports Reel every day, a result or a record** (the Sunday review of 27 December; one thing is changed a week). On Threads
+  the middle sports Reel had 42 views (12 of them), every other desk's 7 or 8; one where somebody died had 3, the rest 10. Few
+  Reels, so it is looked at again on 3 January. (Facebook's best were five posted within an hour on the 24th: not a pattern yet.)
 - **Post now, Schedule, Delete** on every post in the app (the same day). A delete
   carries its reason: `feedback.mjs --waiting` prints it. Answer each one with what
   was changed so it does not happen again — a rule and a test, not only that post —
