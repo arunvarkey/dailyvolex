@@ -36,11 +36,12 @@
  * is published to GitHub Pages first.
  */
 
+import { execFileSync } from 'node:child_process';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
 import { sleepUntil } from './lib/wait.mjs';
-import { ALSO_ON_FACEBOOK, findPage, postToPage, whatGoes, redact as withoutSecrets } from './lib/facebook.mjs';
+import { ALSO_ON_FACEBOOK, REELS_A_DAY, findPage, pageIsFull, postToPage, whatGoes, redact as withoutSecrets } from './lib/facebook.mjs';
 import { ALSO_ON_THREADS, postToThreads, whatGoes as whatGoesToThreads } from './lib/threads.mjs';
 const GRAPH = 'https://graph.facebook.com/v21.0';
 // Threads is another service at another address, with a key of its own
@@ -90,6 +91,7 @@ async function graph(path, params, method = 'POST', { base = GRAPH, name = 'Inst
  * and no more is asked. What Meta says back is printed without the
  * credential in it.
  */
+let reelsOnPage = 0;  // put on the Page by this run, not in the record yet
 let thePage;          // undefined: not looked for yet · null: none to post to
 // (The clock is stopped when the answer comes: left running, it would keep
 // the publisher alive for three minutes after every post.)
@@ -108,10 +110,23 @@ async function coverBytes(url) {
     return b?.length && b.length < 10_000_000 ? b : null;
   } catch { return null; }
 }
+/* What has gone out, as it is now: this run may have waited half an hour since it was handed its copy. */
+async function outAlready() {
+  let text = null;
+  try {
+    execFileSync('git', ['fetch', '-q', 'origin', 'main'], { timeout: 30000, stdio: 'ignore' });
+    text = execFileSync('git', ['show', 'FETCH_HEAD:data/ledger.json'], { timeout: 30000, encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] });
+  } catch { /* its own copy, then */ }
+  try { return JSON.parse(text ?? await readFile('data/ledger.json', 'utf8')).posted || []; } catch { return []; }
+}
 async function alsoOnFacebook(spec, { userId, token, mediaId }) {
   if (!ALSO_ON_FACEBOOK) return;
   const goes = whatGoes(spec);
   if (!goes.kind) { console.log(`Facebook: not put there — ${goes.why}`); return; }
+  // The day's Reels for the Page are out (lib/facebook.mjs, REELS_A_DAY): this one is on Instagram and Threads. A record that cannot be read holds nothing back.
+  if (goes.kind === 'video' && REELS_A_DAY) {
+    if (pageIsFull({ rows: await outAlready(), here: reelsOnPage })) { console.log(`Facebook: not put there — its ${REELS_A_DAY} Reels of the day are out`); return; }
+  }
   const get = (path, params) => graph(path, params, 'GET');
   const post = (path, params) => graph(path, params);
   /* The Page has a key of its own where one is set (FB_ACCESS_TOKEN), and
@@ -136,6 +151,7 @@ async function alsoOnFacebook(spec, { userId, token, mediaId }) {
     const postFile = (path, params, files) => graph(path, params, 'POST', { files });
     const done = await within(postToPage(thePage, spec, { get, post, video, cover, postFile }), 180000, 'posting to the Page');
     if (done.skipped) { console.log(`Facebook: not put there — ${done.skipped}`); return; }
+    if (goes.kind === 'video') reelsOnPage++;
     console.log(`Facebook: posted — ${done.permalink || done.id}`);
     await amendPublished(mediaId, { facebook: { id: done.id, permalink: done.permalink || null, postedAt: new Date().toISOString() } });
   } catch (e) {

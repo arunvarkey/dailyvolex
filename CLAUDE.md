@@ -153,9 +153,14 @@ The rules below win over them, and nothing is ever made up.
   "please clear everything everyday and bring the new ones"). Each shows when it came in, the newest is first, and one not
   posted a day later is deleted (`lib/board.mjs`, `expired`; `motion.mjs --expired`). New ones are always being made: a
   place left empty is filled with today's news, never with yesterday's.
-- **One sports Reel every day, a result or a record** (the Sunday review of 27 December; one thing is changed a week). On Threads
-  the middle sports Reel had 42 views (12 of them), every other desk's 7 or 8; one where somebody died had 3, the rest 10. Few
-  Reels, so it is looked at again on 3 January. (Facebook's best were five posted within an hour on the 24th: not a pattern yet.)
+- **What our numbers say** (27 December 2026: "we are not getting view now we need to learn form insights"; again on 3 January):
+  - **Facebook shows the first six Reels of a day**, counted from 1:30 pm India: about 200 views for the first two, 20 to 45 for
+    the next four, 0 to 3 for the twenty-odd after them, three days running. So the day's best six go first, from then on: a
+    result or a record, an animal, a big event with one clear photograph. Holding the rest back from Facebook waits for the owner's word (`REELS_A_DAY`).
+  - **Two sports Reels every day, one of them India's**: on Threads the middle one had 40 views (15 of them), every other desk's 7 or 8.
+  - **Photographs before drawings**: a Reel drawn from end to end had 1 view on Facebook where a photographed one had 15, and half as
+    many on Threads. One a day at most, and only for what costs or saves everybody money.
+  - Sent all at once or apart: no difference on any of the three.
 - **Post now, Schedule, Delete** on every post in the app (the same day). A delete
   carries its reason: `feedback.mjs --waiting` prints it. Answer each one with what
   was changed so it does not happen again — a rule and a test, not only that post —

@@ -5634,6 +5634,11 @@ await (async () => {
   const made = madeOf({ sections: [{ id: 'world', posts: [{ id: 'world-1' }, { id: 'world-1-moving', seconds: 33, motion: { hook: 'This forest is here because one man hated weeds.', pictures: [{ url: 'a' }, { url: 'a' }, { url: 'b' }], measured: { shot: 2.9, wpm: 180 }, form: 19 } }] }] }, 'world-1-moving');
   ok('how a Reel was made is kept in a line', made.desk === 'world' && made.seconds === 33 && made.hook === 9 && made.pictures === 2 && made.drawn === false && made.wpm === 180 && madeOf({ sections: [] }, 'x') === null, JSON.stringify(made));
   const row = (desk, views) => ({ made: { desk, seconds: 33, hook: 9, words: 'x' }, v: views, posted: '2026-12-26T03:30:00Z' });
+  ok('which Reel of the day it was is told apart: the first six, and those after them', (() => {
+    const l = [...Array(12)].map((_, i) => ({ posted: `2026-12-26T${String(9 + i).padStart(2, '0')}:00:00Z`, made: { desk: 'india', drawn: false }, v: i < 6 ? 100 : 1 }));
+    const w = commonOf(l, r => r.v).ways.place;
+    return w.length === 2 && /first six/.test(w[0].is) && w[0].middle === 100 && w[0].n === 6 && w[1].middle === 1;
+  })());
   const c = commonOf([row('sports', 90), row('sports', 60), row('sports', 80), row('sports', 70), row('india', 5), row('india', 7), row('india', 6), row('india', 200), row('tech', 999)], r => r.v);
   ok('kinds are set side by side by the middle one, and a kind with too few is not spoken of', c.ways.desk.length === 2 && c.ways.desk[0].is === 'sports' && c.ways.desk[0].middle === 75 && c.ways.desk[1].middle === 6.5 && c.of === 9, JSON.stringify(c.ways.desk));
 })();
@@ -9250,6 +9255,17 @@ ok('and the word above the headline follows the desk',
     whatGoes({ kind: 'carousel', urls: ['a', 'b'] }).kind === 'photos' && whatGoes({ kind: 'video', urls: ['a'] }).kind === 'video'
     && whatGoes({ kind: 'reel', urls: ['a'] }).kind === 'video' && whatGoes({ kind: 'carousel', as: 'story', urls: ['a'] }).kind === null
     && /Stories/.test(whatGoes({ kind: 'video', as: 'story', urls: ['a'] }).why));
+  {
+    const { pageIsFull, REELS_A_DAY } = await import('./lib/facebook.mjs');
+    const reel = (posted, more = {}) => ({ kind: 'video', fbId: '1', posted, ...more }), now = Date.parse('2026-12-27T12:00:00Z');
+    const six = [1, 2, 3, 4, 5, 6].map(m => reel(`2026-12-27T09:0${m}:00Z`)), before = [1, 2, 3, 4, 5, 6, 7].map(m => reel(`2026-12-27T07:0${m}:00Z`));
+    ok('the Page takes a day’s six Reels and no more, a day beginning at 1:30 pm India',
+      pageIsFull({ rows: six, now, most: 6 }) && !pageIsFull({ rows: six.slice(1), now, most: 6 }) && pageIsFull({ rows: six.slice(1), here: 1, now, most: 6 })
+      && !pageIsFull({ rows: before, now, most: 6 }) && !pageIsFull({ rows: six, now: now + 24 * 3600e3, most: 6 }));
+    ok('photo posts, and Reels that never reached the Page, do not use one up',
+      !pageIsFull({ rows: six.map(r => ({ ...r, kind: 'carousel' })), now, most: 6 }) && !pageIsFull({ rows: six.map(r => ({ ...r, fbId: null })), now, most: 6 }));
+    ok('no number set: every Reel goes to the Page', !pageIsFull({ rows: six, now, most: null }) && (REELS_A_DAY === null || REELS_A_DAY >= 1));
+  }
   ok('a post is put on the Page as its cards together, each with its description', await (async () => {
     const sent = [];
     const post = async (path, params) => { sent.push({ path, params }); return { id: path.endsWith('/photos') ? `ph${sent.length}` : 'page1_post9' }; };

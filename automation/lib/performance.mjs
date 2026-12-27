@@ -166,7 +166,10 @@ export function commonOf(rows, views, { least = 4 } = {}) {
   const got = (rows || []).filter(r => r.made && Number.isFinite(views(r)));
   const mid = l => { const v = l.map(views).sort((a, b) => a - b); return v.length % 2 ? v[v.length >> 1] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2; };
   const hour = r => new Date(Date.parse(r.posted) + 5.5 * 3600e3).getUTCHours();
-  const ways = { desk: r => r.made.desk, picture: r => (r.made.drawn ? 'drawn by us' : 'photographs'), length: r => (r.made.seconds == null ? null : r.made.seconds <= 30 ? '30 seconds or less' : r.made.seconds <= 38 ? '31 to 38 seconds' : 'over 38 seconds'),
+  // Which Reel of the day it was, a day beginning at 1:30 pm India: Facebook showed our first six and no more (lib/facebook.mjs, REELS_A_DAY).
+  const place = new Map(), day = {};
+  for (const r of (rows || []).filter(x => Date.parse(x.posted)).sort((a, b) => Date.parse(a.posted) - Date.parse(b.posted))) { const d = new Date(r.posted).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' }); place.set(r, day[d] = (day[d] || 0) + 1); }
+  const ways = { place: r => (!place.has(r) ? null : place.get(r) <= 6 ? 'one of the day’s first six' : 'the seventh or later'), desk: r => r.made.desk, picture: r => (r.made.drawn ? 'drawn by us' : 'photographs'), length: r => (r.made.seconds == null ? null : r.made.seconds <= 30 ? '30 seconds or less' : r.made.seconds <= 38 ? '31 to 38 seconds' : 'over 38 seconds'),
     opening: r => (r.made.hook == null ? null : r.made.hook <= 8 ? 'opening of 8 words or fewer' : 'opening of 9 or more'), numbers: r => (r.made.words == null ? null : /\d/.test(r.made.words) ? 'a number in the opening' : 'no number in it'),
     hour: r => (Number.isFinite(hour(r)) ? hour(r) < 12 ? 'morning, India' : hour(r) < 17 ? 'afternoon' : 'evening' : null) };
   return { of: got.length, middle: got.length ? mid(got) : null, ways: Object.fromEntries(Object.entries(ways).map(([k, f]) => {

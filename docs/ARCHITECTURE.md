@@ -4093,6 +4093,15 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      over 3.42 is now cut when the film is made, in as many as it takes, on a caption, a word or in the middle; a drawing cut twice
      stands on a third photograph, where it went back to the first.
 
+219. **Facebook shows our first six (27 December 2026).** The owner: "we are not getting view now we need to learn form insights".
+     Set in the order they went out, a day counted from midnight in California (1:30 pm India), the first two Reels of a day had about
+     200 views on the Page, the third to the sixth 20 to 45, and the 48 after them 0 to 3, on each of three days; between twenty and thirty a day
+     were being sent there. `pageIsFull` (lib/facebook.mjs) can keep the Page to its first six: `REELS_A_DAY`, null until the owner
+     says so. A photo post does not count, and a record that cannot be read holds nothing back. `learnt.mjs` tells the first six from
+     the rest from now on. In the same numbers: a sports Reel had 40 views on Threads and every other desk 7 or 8; one drawn from end
+     to end had half a photographed one's on Threads and a fifteenth of it on Facebook; several at once or apart made no difference on any of the three.
+     Instagram's own views cannot be read yet: only its likes (the middle Reel has 3).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
