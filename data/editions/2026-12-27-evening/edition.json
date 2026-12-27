@@ -3495,7 +3495,21 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "revised": 3
+          "revised": 3,
+          "moving": {
+            "at": "2026-12-27T15:40:06.771Z",
+            "made": "india-16-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://lalluram.com/wp-content/uploads/2026/12/WA_1797179637731.jpeg",
+              "page": "https://lalluram.com/keradih-village-gets-electricity-balaghat-news/"
+            },
+            {
+              "url": "https://www.mpbreakingnews.in/wp-content/uploads/2026/12/mpbn-20261214-b6af94.jpg",
+              "page": "https://www.mpbreakingnews.in/balaghat/balaghat-keradih-village-electricity-first-time-after-independence-mohan-government-946776"
+            }
+          ]
         }
       ],
       "posts": [
@@ -5276,6 +5290,223 @@
                 "pageUrl": "https://english.tupaki.com/andhra-pradesh/ap-government-restores-bus-service-to-tribal-village-1520951",
                 "look": "3155c5ebcbb9b9f1",
                 "middle": "7933aadb99daacb8"
+              }
+            ],
+            "ear": {
+              "heard": 0.964,
+              "bad": [
+                "the ending is not clear: “Follow us for more.”"
+              ]
+            },
+            "tries": 1
+          }
+        },
+        {
+          "kind": "video",
+          "id": "india-16-moving",
+          "of": "india-16",
+          "story": "A forest village in Madhya Pradesh gets electricity for the first time",
+          "files": [
+            "data/editions/2026-12-27-evening/india/16/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-27-evening/india/16/moving-cover.jpg",
+          "poster": "data/editions/2026-12-27-evening/india/16/moving-cover.jpg",
+          "small": "data/editions/2026-12-27-evening/india/16/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-27-evening/caption-india-16-moving.txt",
+          "alts": "",
+          "coverKey": "1|The first light",
+          "drawn": "2026-12-27T15:40:06.771Z",
+          "seconds": 43,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-27T15:40:06.771Z",
+            "script": "Forty homes lit up, and people beat drums and danced.",
+            "headline": "A forest village in Madhya Pradesh gets electricity for the first time",
+            "figures": [
+              "40"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 20,
+            "signOff": "What would you switch on first?",
+            "asked": "[null,null,null]",
+            "send": "someone who remembers power cuts",
+            "better": [
+              "A map fills the screen with the country, then comes in to the place, its name beside it",
+              "The title over a list is large enough to read",
+              "An animal or a thing stays in the shot, as a person does",
+              "A picture with blurred sides is cut to the picture itself",
+              "The voice asks the last question aloud, so that people answer it"
+            ],
+            "measured": {
+              "shot": 3.33,
+              "wpm": 173,
+              "sharp": 1080,
+              "asks": 2,
+              "mine": 0.41,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 9.33,
+              "quiet": false
+            },
+            "hook": "Forty homes switched on a light for the first time.",
+            "heard": 0.9163817663817664,
+            "look": "top",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.8,
+                1
+              ],
+              [
+                5.6,
+                1
+              ],
+              [
+                7.8,
+                2
+              ],
+              [
+                10.9,
+                0
+              ],
+              [
+                12.6,
+                0
+              ],
+              [
+                14.3,
+                3
+              ],
+              [
+                17.6,
+                3
+              ],
+              [
+                21,
+                1
+              ],
+              [
+                23.5,
+                0
+              ],
+              [
+                26.7,
+                4
+              ],
+              [
+                28.7,
+                4
+              ],
+              [
+                30.5,
+                1
+              ],
+              [
+                32.4,
+                0
+              ],
+              [
+                34.9,
+                0
+              ],
+              [
+                37.1,
+                5
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.2,
+              13.7,
+              21,
+              26.7,
+              33.9
+            ],
+            "narration": "Forty homes switched on a light for the first time. They are in Keradih, a village of the Baiga tribe deep in the forests of Balaghat, in Madhya Pradesh, and the power came on December 13. India has been free since 1947, but no line had ever been brought this far, because the forest around it is so thick. When the bulbs came on, people lit lamps as though it were Diwali, beat their drums and danced. About 200 of them can now charge a phone in their own home, and have a fan turning when the summer comes. And all those years, the wire they needed was only five kilometres long.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Balaghat",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "mp",
+                    "label": "Keradih, Madhya Pradesh",
+                    "ll": [
+                      21.55,
+                      80.65
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "1947",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "1947",
+                    "t": "India becomes free"
+                  },
+                  {
+                    "y": "2026",
+                    "t": "the first bulb in Keradih"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 4,
+                "word": "200",
+                "kind": "list",
+                "title": "At home, from now on",
+                "items": [
+                  {
+                    "label": "A light at night",
+                    "icon": "zap"
+                  },
+                  {
+                    "label": "A charged phone",
+                    "icon": "smartphone"
+                  },
+                  {
+                    "label": "A fan in summer",
+                    "icon": "wind"
+                  }
+                ]
+              },
+              {
+                "say": 5,
+                "word": "five",
+                "kind": "number",
+                "big": "5 km",
+                "small": "of wire was all it needed",
+                "icon": "zap"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://lalluram.com/wp-content/uploads/2026/12/WA_1797179637731.jpeg",
+                "pageUrl": "https://lalluram.com/keradih-village-gets-electricity-balaghat-news/",
+                "look": "6bcf8d342cac1c31",
+                "middle": "e84697a667673e60"
+              },
+              {
+                "url": "https://www.mpbreakingnews.in/wp-content/uploads/2026/12/mpbn-20261214-b6af94.jpg",
+                "pageUrl": "https://www.mpbreakingnews.in/balaghat/balaghat-keradih-village-electricity-first-time-after-independence-mohan-government-946776",
+                "look": "b394393d34b591d3",
+                "middle": "6033f9e573725a38"
               }
             ],
             "ear": {
@@ -10637,6 +10868,6 @@
     "5 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T15:12:10.056Z",
-  "revisedAt": "2026-12-27T15:39:38.468Z",
+  "revisedAt": "2026-12-27T15:40:06.771Z",
   "checkedAt": "2026-12-27T15:12:10.056Z"
 }
