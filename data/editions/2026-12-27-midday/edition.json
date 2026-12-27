@@ -10110,7 +10110,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-27T10:22:40.357Z",
+            "at": "2026-12-27T10:39:03.297Z",
             "made": "science-3-moving"
           }
         },
@@ -10476,11 +10476,11 @@
           "caption": "data/editions/2026-12-27-midday/caption-science-3-moving.txt",
           "alts": "",
           "coverKey": "1|Five minutes with an AI",
-          "drawn": "2026-12-27T10:22:40.357Z",
+          "drawn": "2026-12-27T10:39:03.297Z",
           "seconds": 43,
           "checked": null,
           "motion": {
-            "made": "2026-12-27T10:22:40.357Z",
+            "made": "2026-12-27T10:39:03.297Z",
             "script": "It worked best on people who had been told it was an expert.",
             "headline": "A five-minute chat with an AI changed the minds of 29% of people in a study",
             "figures": [
@@ -10501,7 +10501,7 @@
               "The voice asks the last question aloud, so that people answer it"
             ],
             "measured": {
-              "shot": 3.66,
+              "shot": 3.35,
               "wpm": 172,
               "sharp": 1440,
               "asks": 2,
@@ -10511,7 +10511,7 @@
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 4.91,
+              "stir": 4.62,
               "quiet": false
             },
             "hook": "Five minutes were enough to change their minds.",
@@ -10557,7 +10557,11 @@
                 4
               ],
               [
-                25.1,
+                24,
+                4
+              ],
+              [
+                26.1,
                 4
               ],
               [
@@ -10672,24 +10676,26 @@
             "plate": {
               "icons": [
                 "message-square",
-                "smartphone",
+                "cpu",
                 "graduation-cap"
               ],
-              "tone": "indigo"
+              "tone": "clay"
             },
             "pictures": [
               {
-                "url": "drawn:message-square+smartphone+graduation-cap",
+                "url": "drawn:message-square+cpu+graduation-cap",
                 "pageUrl": null,
-                "look": "cd0f2b2d2b8f0c52",
-                "middle": "4e172b2d2b8f0d52"
+                "look": "8e0f2b4d2b0f8e2b",
+                "middle": "ce172b4d6b0f8e2a"
               }
             ],
             "ear": {
-              "heard": 1,
-              "bad": []
+              "heard": 0.964,
+              "bad": [
+                "the ending is not clear: “Follow us for more.”"
+              ]
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -11905,6 +11911,6 @@
     "5 of 23 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T10:33:44.094Z",
-  "revisedAt": "2026-12-27T10:37:37.699Z",
+  "revisedAt": "2026-12-27T10:39:03.297Z",
   "checkedAt": "2026-12-27T10:33:44.094Z"
 }
