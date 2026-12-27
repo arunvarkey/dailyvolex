@@ -11519,6 +11519,10 @@ ok('and the word above the headline follows the desk',
       for (let i = 0; i < n; i++) { if (i % 160 > 70 && i % 160 < 84 && i > 7000 && i < 12000) mark[i] = 255; sky[i] = i % 160 > 40 && i % 160 < 90 && i > 6000 && i < 11000 ? 90 : 205 + Math.round(i / n * 24); }
       return /plain ground/.test(MO.nothingToSee(mark, { width: 1200, height: 630 }) || '') && MO.nothingToSee(sky, { width: 1200, height: 630 }) === null
         && AI.isFurniture('https://static.internazionale.it/assets/img/home-summary-img-substitute.png') && !AI.isFurniture('https://a.com/2026/12/jet.jpg'); })());
+    ok('a website\'s name in big letters on a plain ground is no picture; a dark sky over the Earth, two greys too, is one', (() => {
+      const n = 160 * 120, name = new Uint8Array(n), earth = new Uint8Array(n);
+      for (let i = 0; i < n; i++) { const x = i % 160, y = Math.floor(i / 160); name[i] = y > 20 && y < 110 && x % 16 < 5 ? 254 : 84 + (i % 2); earth[i] = y < 90 ? i % 3 : 40 + ((x * 7 + y * 3) % 150); }
+      return /big letters/.test(MO.nothingToSee(name, { width: 560, height: 1000 }) || '') && MO.nothingToSee(earth, { width: 1200, height: 900 }) === null; })());
     ok('a namesake is never shown: the film star is not the prime minister, and one known by a shared name is shown only when the story calls them what they are', (() => {
       const who = (title, description) => ({ title, description, pageimage: `${title}.jpg`, thumbnail: { source: `https://upload.wikimedia.org/a/${title.length}.jpg`, width: 1200, height: 1600 } });
       const ask = [{ title: 'Imran Khan', name: 'Imran Khan' }], page = { query: { pages: [who('Imran Khan', 'Prime Minister of Pakistan from 2018 to 2022'), { title: 'Imran Khan (disambiguation)', pageprops: { disambiguation: '' } }] } };

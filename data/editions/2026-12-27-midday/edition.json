@@ -2747,7 +2747,7 @@
           "coverKey": "1|The visa they stopped asking for",
           "drawn": "2026-12-27T06:10:52.290Z",
           "seconds": 48,
-          "checked": "2026-12-27T06:11:21.980Z",
+          "checked": "2026-12-27T07:14:44.547Z",
           "motion": {
             "made": "2026-12-27T06:10:52.290Z",
             "script": "TCS put in 5,955 names in the year before, and only 284 this time.",
@@ -3014,7 +3014,8 @@
               "A steadier speaking pace",
               "Where and when, on the first picture"
             ]
-          }
+          },
+          "alone": "2026-12-27T07:14:44.547Z"
         },
         {
           "kind": "carousel",
@@ -6810,7 +6811,7 @@
           "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “Curiosity takes its first selfie in five years, and breaks a record on Mars”. The card carries the photograph published with the report.",
           "theirHeadline": "Nasa's Curiosity rover takes first selfie in five years ahead of 5,112th Martian day",
           "ownHeadline": true,
-          "revised": 10,
+          "revised": 13,
           "ours": "It had stopped taking them to save its robotic arm.",
           "looked": [
             {
@@ -6841,6 +6842,20 @@
                 "https://astrobiology.com/2026/12/24/curiosity-mars-rover-becomes-longest-operating-surface-mission/",
                 "https://www.jalopnik.com/2355926/nasa-curiosity-mars-rover-sets-record-longest-operating-robot-another-planet/"
               ]
+            },
+            {
+              "say": "The arm took its 57 pictures on December 11, and the camera on its mast added the sky and the hills on December 17, ready for the day of the record.",
+              "from": [
+                "https://www.jpl.nasa.gov/news/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
+                "https://www.popsci.com/science/nasa-curiosity-mars-rover-longest-mission/"
+              ]
+            },
+            {
+              "say": "Joseph Carsten planned the arm's moves for its first selfie, in 2012, and again for this one, so that they would wear it less.",
+              "from": [
+                "https://www.jpl.nasa.gov/news/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
+                "https://www.popsci.com/science/nasa-curiosity-mars-rover-longest-mission/"
+              ]
             }
           ],
           "coverLine": "Curiosity's new selfie",
@@ -6851,10 +6866,10 @@
             "It is Curiosity, NASA's robot on Mars, and for five years its team wanted to spare its arm.",
             "But on December 23 it had something to mark, because no other machine had ever worked for so long on another world.",
             "That was its 5,112th day there, one more than Opportunity, which a dust storm silenced in 2018.",
-            "So the arm held out its camera and took 57 pictures of the robot, and people on Earth put them together.",
-            "And the man at the controls was the same one who took its first selfie, in 2012."
+            "So, ready for the day, its arm had held out a camera and taken 57 pictures, and people on Earth put them together.",
+            "And the man who planned the arm's moves had also planned them for its first selfie, in 2012."
           ],
-          "toldAt": "2026-12-27T06:38:16.590Z",
+          "toldAt": "2026-12-27T07:13:11.128Z",
           "whole": {
             "news": "But on December 23 it had something to mark, because no other machine had ever worked for so long on another world.",
             "matters": "That was its 5,112th day there, one more than Opportunity, which a dust storm silenced in 2018."
@@ -6874,8 +6889,7 @@
               "kind": "number",
               "big": "5,112 days",
               "small": "one more than Opportunity",
-              "icon": "calendar",
-              "stay": true
+              "icon": "calendar"
             },
             {
               "say": 4,
@@ -6883,35 +6897,19 @@
               "kind": "number",
               "big": "57 pictures",
               "small": "put together into one selfie",
-              "icon": "camera",
-              "stay": true
-            },
-            {
-              "say": 5,
-              "word": "same",
-              "kind": "years",
-              "items": [
-                {
-                  "y": "2012",
-                  "t": "Its first selfie"
-                },
-                {
-                  "y": "2026",
-                  "t": "The same man at the controls"
-                }
-              ],
-              "stay": true
+              "icon": "camera"
             }
           ],
-          "pagesAt": "2026-12-27T06:38:03.156Z",
+          "pagesAt": "2026-12-27T07:13:23.945Z",
           "picturePages": [
-            "now:https://astrobiology.com/2026/12/24/curiosity-mars-rover-becomes-longest-operating-surface-mission/",
+            "now:https://www.jpl.nasa.gov/news/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
+            "now:https://www.popsci.com/science/nasa-curiosity-mars-rover-longest-mission/",
+            "now:https://phys.org/news/2026-12-nasa-curiosity-mars-rover-longest.html",
             "now:https://www.jalopnik.com/2355926/nasa-curiosity-mars-rover-sets-record-longest-operating-robot-another-planet/",
-            "now:https://tech.yahoo.com/science/articles/nasa-curiosity-rover-sets-martian-200000146.html",
-            "now:https://curiosmos.com/curiosity-rover-longest-mars-surface-mission/",
-            "now:https://www.pttl.gr/en/curiosity-longest-operating-surface-mission/",
-            "now:https://storyfromspace.com/news/nasa-curiosity-longest-operating-mars-surface-mission/",
-            "now:https://thebostonreport.com/2026/12/26/curiosity-rover-longest-operating-mars-surface-mission-record"
+            "now:https://universemagazine.com/en/curiosity-set-a-record-for-the-longest-duration-of-operation-on-the-surface-of-mars",
+            "https://www.jpl.nasa.gov/images/pia16239-high-resolution-self-portrait-by-curiosity-rover-arm-camera/",
+            "https://www.jpl.nasa.gov/images/pia17759-self-portrait-by-opportunity-mars-rover-in-january-2014/",
+            "https://www.jpl.nasa.gov/images/curiosity-self-portrait-at-murray-buttes"
           ],
           "where": "Mars · December 23",
           "carriedFrom": "2026-12-27 science-2",
@@ -6931,6 +6929,33 @@
             {
               "url": "https://s.yimg.com/en/images/1574a80b96a9fe539115c8759e59eafd4644512c68fea51a79a75f650ad62509.png",
               "page": "https://tech.yahoo.com/science/articles/nasa-curiosity-rover-sets-martian-200000146.html"
+            }
+          ],
+          "photoPassed": [
+            "https://astrobiology.com/wp-content/uploads/2026/12/NAS-mtg.jpg",
+            "https://s.yimg.com/en/images/1574a80b96a9fe539115c8759e59eafd4644512c68fea51a79a75f650ad62509.png"
+          ],
+          "photoPassedLooks": [
+            "703f0f0743336367",
+            "b027072701e0d1e3",
+            "00aa1595990b7000",
+            "609415a5b98d8b64"
+          ],
+          "pictureAt": [
+            {
+              "match": "PIA17759",
+              "say": 3,
+              "word": "Opportunity"
+            },
+            {
+              "match": "PIA17759",
+              "say": 3,
+              "word": "storm"
+            },
+            {
+              "match": "PIA16239",
+              "say": 5,
+              "word": "first"
             }
           ]
         }
@@ -7148,10 +7173,8 @@
               }
             ],
             "ear": {
-              "heard": 0.96,
-              "bad": [
-                "the ending is not clear: “Follow us for more.”"
-              ]
+              "heard": 1,
+              "bad": []
             },
             "tries": 1
           }
@@ -7784,5 +7807,5 @@
     "5 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T07:06:46.620Z",
-  "revisedAt": "2026-12-27T07:11:30.449Z"
+  "revisedAt": "2026-12-27T07:13:11.128Z"
 }

@@ -942,9 +942,14 @@ export function nothingToSee(gray, { width = 0, height = 0, across = 0 } = {}) {
     const down = n / across, rim = Math.max(2, Math.round(across / 16)), cap = Math.max(1, Math.round(down / 15)), white = (x0, x1, y0, y1) => { let w = 0, all = 0; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { all++; if (gray[y * across + x] >= 250) w++; } return w / all; };
     if (Math.min(white(0, rim, 0, down), white(across - rim, across, 0, down), white(0, across, 0, cap)) >= 0.7) return 'cut out and set on white';
   }
-  let flat = 0; for (let i = 1; i < 257; i++) flat = Math.max(flat, h[i - 1] + h[i] + h[i + 1]);
-  return flat / n > 0.86 ? 'a mark on a plain ground, or nothing at all' : null;
+  let flat = 0, at = 0; for (let i = 1; i < 257; i++) { const f = h[i - 1] + h[i] + h[i + 1]; if (f > flat) { flat = f; at = i; } }
+  if (flat / n > 0.86) return 'a mark on a plain ground, or nothing at all';
+  /* Big letters on a plain ground: a website's name, white on purple, stood for "NASA's robot on Mars" (2026-12-27). Two greys, far
+     apart, and next to nothing between them; of 193 photographs shown in our Reels it is the only one. */
+  let two = 0; for (let i = 1; i < 257; i++) if (Math.abs(i - at) >= 60) two = Math.max(two, h[i - 1] + h[i] + h[i + 1]);
+  return flat / n > 0.5 && two / n > 0.08 && (flat + two) / n > TWO_GREYS ? 'a name in big letters on a plain ground' : null;
 }
+export const TWO_GREYS = 0.78;
 
 export function distinctPictures(found, { most = MOST_PICTURES } = {}) {
   const kept = [];

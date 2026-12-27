@@ -4070,6 +4070,12 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      word FILE over an astronaut's chin: where the picture runs to the top of the screen it stands at the foot (`tagLow`). And a father named
      while his son was on the screen, a helicopter under a bomb: those are looked for by eye, in every Reel, before it is passed.
 
+215. **A website's name is not a picture (27 December 2026).** The first cut of the Mars Reel said "NASA's robot on Mars" over a
+     website's own name, white on purple, and "no other machine" over the poster of a meeting. The flat-ground test wanted 86 parts
+     in a hundred of one grey, and big letters leave only 75. `nothingToSee` now also asks for two greys, far apart, with next to
+     nothing between them (`TWO_GREYS`): of 193 photographs shown in our Reels this is the only one that has it. A lettered poster
+     from another page of the same site still gets through, and is taken out by eye (`motion.mjs --drop`).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
