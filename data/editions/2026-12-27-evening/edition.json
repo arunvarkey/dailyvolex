@@ -7278,7 +7278,7 @@
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Paris’s BHV, the shop that sold everything, closes after 170 years”. The card carries the photograph published with the report.",
           "theirHeadline": "Historic Paris BHV department store closes after 170 years",
           "ownHeadline": true,
-          "revised": 8,
+          "revised": 9,
           "ours": "It opened in 1856, and no buyer could be found to save it.",
           "looked": [
             {
@@ -7328,12 +7328,36 @@
             "One buyer did want to save it, until he could not agree terms with the owners of the building.",
             "So more than 600 people are losing their jobs, just as the year ends."
           ],
-          "toldAt": "2026-12-27T16:47:02.362Z",
+          "toldAt": "2026-12-27T17:06:09.620Z",
           "whole": {
             "news": "It was the BHV, opposite the city hall, which had sold the city everything from tools to luxury pens since 1856, and on Sunday evening it closed for good.",
             "matters": "So more than 600 people are losing their jobs, just as the year ends."
           },
           "scenes": [
+            {
+              "say": 1,
+              "word": "everything",
+              "kind": "list",
+              "title": "All under one roof",
+              "items": [
+                {
+                  "label": "Tools",
+                  "icon": "hammer"
+                },
+                {
+                  "label": "Furniture and lamps",
+                  "icon": "house"
+                },
+                {
+                  "label": "Clothes",
+                  "icon": "store"
+                },
+                {
+                  "label": "Luxury pens",
+                  "icon": "scroll-text"
+                }
+              ]
+            },
             {
               "say": 2,
               "word": "Eiffel",
@@ -7440,6 +7464,17 @@
               "url": "https://www.letribunaldunet.fr/wp-content/uploads/2026/12/bhv-660-salaries-apprennent-a-noel-que-le-magasin-du-marai-2.jpg",
               "page": "https://www.letribunaldunet.fr/argent/bhv-fermeture-definitive-dimanche-660-salaries.html"
             }
+          ],
+          "photoPassed": [
+            "https://www.letribunaldunet.fr/wp-content/uploads/2026/12/bhv-660-salaries-apprennent-a-noel-que-le-magasin-du-marai-2.jpg"
+          ],
+          "photoPassedLooks": [
+            "990c95c1d1d5a5a1",
+            "39843284b0b7e2e0"
+          ],
+          "pictureOld": [
+            "rue-de-rivoli-2014",
+            "lettering-2010"
           ]
         },
         {
@@ -13263,6 +13298,6 @@
     "7 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T16:40:29.717Z",
-  "revisedAt": "2026-12-27T17:04:44.960Z",
+  "revisedAt": "2026-12-27T17:06:09.622Z",
   "checkedAt": "2026-12-27T16:40:29.717Z"
 }
