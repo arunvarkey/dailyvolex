@@ -12969,7 +12969,29 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "revised": 1
+          "revised": 1,
+          "moving": {
+            "at": "2026-12-27T18:10:15.025Z",
+            "made": "science-6-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://cdn.ncbi.nlm.nih.gov/pmc/cms/images/pmc-card-share.jpg?_=0",
+              "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847681"
+            },
+            {
+              "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/51d2/13847681/614c008851ba/rspb.2026.2269.f001.webp",
+              "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847681"
+            },
+            {
+              "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/51d2/13847681/60fafebeb032/rspb.2026.2269.f002.webp",
+              "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847681"
+            },
+            {
+              "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/51d2/13847681/4916c31f7c90/rspb.2026.2269.f004.webp",
+              "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847681"
+            }
+          ]
         }
       ],
       "posts": [
@@ -13926,6 +13948,191 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "science-6-moving",
+          "of": "science-6",
+          "story": "A tiny animal from Rajouri’s distant past is named after its Gujjar herders",
+          "files": [
+            "data/editions/2026-12-27-evening/science/6/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-27-evening/science/6/moving-cover.jpg",
+          "poster": "data/editions/2026-12-27-evening/science/6/moving-cover.jpg",
+          "small": "data/editions/2026-12-27-evening/science/6/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-27-evening/caption-science-6-moving.txt",
+          "alts": "",
+          "coverKey": "1|Hooves, half a kilo",
+          "drawn": "2026-12-27T18:10:15.025Z",
+          "seconds": 40,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-27T18:10:15.025Z",
+            "script": "It is named after the herders who live where it was found, and a book about tiny people.",
+            "headline": "A tiny animal from Rajouri’s distant past is named after its Gujjar herders",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 20,
+            "signOff": "What would you have called it?",
+            "asked": "[null,null,null]",
+            "send": "someone who loves small animals",
+            "better": [
+              "A map fills the screen with the country, then comes in to the place, its name beside it",
+              "The title over a list is large enough to read",
+              "An animal or a thing stays in the shot, as a person does",
+              "A picture with blurred sides is cut to the picture itself",
+              "The voice asks the last question aloud, so that people answer it"
+            ],
+            "measured": {
+              "shot": 3.18,
+              "wpm": 175,
+              "sharp": 1188,
+              "asks": 2,
+              "mine": 0.22,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 10.5,
+              "quiet": false
+            },
+            "hook": "It had hooves, and it weighed half a kilo at most.",
+            "heard": 0.9305555555555555,
+            "look": "paper",
+            "mood": "science",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.7,
+                1
+              ],
+              [
+                6.6,
+                2
+              ],
+              [
+                9.4,
+                3
+              ],
+              [
+                12.2,
+                0
+              ],
+              [
+                14.1,
+                0
+              ],
+              [
+                17,
+                4
+              ],
+              [
+                19.2,
+                4
+              ],
+              [
+                20.9,
+                1
+              ],
+              [
+                22.7,
+                1
+              ],
+              [
+                24.4,
+                5
+              ],
+              [
+                26.3,
+                5
+              ],
+              [
+                28.7,
+                2
+              ],
+              [
+                31.8,
+                3
+              ],
+              [
+                34.7,
+                0
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.1,
+              12.2,
+              18.5,
+              23.9,
+              31.8
+            ],
+            "narration": "It had hooves, and it weighed half a kilo at most. This animal lived in what is now Rajouri, in Jammu and Kashmir, more than 45 million years ago, and has only now been named. All that is left is pieces of jaw with teeth in them, and from those scientists worked out how heavy it was. Even the smallest hoofed animal alive today, the Java mouse-deer, weighs a kilo or two. So they called it Lilliputia, after the land of tiny people in Gulliver's Travels, and gujjarorum, after Rajouri's Gujjar herders. Its family did not stay small: deer, pigs, hippos and even whales belong to it.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "heavy",
+                "kind": "number",
+                "big": "300–500 g",
+                "small": "all it weighed",
+                "icon": "scale"
+              },
+              {
+                "say": 4,
+                "word": "Lilliputia",
+                "kind": "list",
+                "title": "How it got its name",
+                "items": [
+                  {
+                    "label": "Lilliput, land of tiny people",
+                    "icon": "book-open"
+                  },
+                  {
+                    "label": "Gujjar herders of Rajouri",
+                    "icon": "users"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://cdn.ncbi.nlm.nih.gov/pmc/cms/images/pmc-card-share.jpg?_=0",
+                "pageUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847681",
+                "look": "0532321173776761",
+                "middle": "43f0b03059e3c3c0"
+              },
+              {
+                "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/51d2/13847681/614c008851ba/rspb.2026.2269.f001.webp",
+                "pageUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847681",
+                "look": "b482ce466268484a",
+                "middle": "d91834062c8c0c8c"
+              },
+              {
+                "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/51d2/13847681/60fafebeb032/rspb.2026.2269.f002.webp",
+                "pageUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847681",
+                "look": "c5b6f7868626e6e6",
+                "middle": "85b5f5860626e6c6"
+              },
+              {
+                "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/51d2/13847681/4916c31f7c90/rspb.2026.2269.f004.webp",
+                "pageUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847681",
+                "look": "1090d2d270723010",
+                "middle": "b090d2f270723230"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -14689,6 +14896,6 @@
     "7 of 29 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T17:56:16.057Z",
-  "revisedAt": "2026-12-27T18:04:30.866Z",
+  "revisedAt": "2026-12-27T18:10:15.025Z",
   "checkedAt": "2026-12-27T17:56:16.057Z"
 }
