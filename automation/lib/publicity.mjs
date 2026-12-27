@@ -162,10 +162,14 @@ const ON_THE_RECORD = /\b(?:tells?|told|informs?|informed|submits?|assures?)\s+(
    other. Pure. */
 const PARTY = `(?:(?:Congress|BJP|TMC|AAP|SP|BSP|RJD|JDU|JD\\(U\\)|DMK|AIADMK|CPI\\(M\\)|CPM|Shiv Sena|NCP|AIMIM|BRS|TDP|YSRCP|JMM|SAD|Left|INDIA bloc|Opposition|Oppn)(?:['’]s)?(?:\\s+(?:chief|leader|president|MPs?|MLAs?|spokesperson|general secretary))?(?:\\s+[A-Z][\\w.]+){0,3}|(?:Rahul|Priyanka|Sonia)(?:\\s+Gandhi)?(?:\\s+Vadra)?|(?:Mallikarjun\\s+)?Kharge|Jairam Ramesh|Pawan Khera|(?:Shashi )?Tharoor|KC Venugopal|(?:Akhilesh|Tejashwi)(?:\\s+Yadav)?|(?:Mamata|Abhishek)\\s+Banerjee|Mamata|(?:Arvind\\s+)?Kejriwal|Atishi|(?:Asaduddin\\s+)?Owaisi|Mayawati|(?:Uddhav|Aaditya|Raj)\\s+Thackeray|(?:Sharad\\s+)?Pawar|Supriya Sule|(?:MK\\s+|M\\s?K\\s+)?Stalin|Udhayanidhi|(?:KT Rama Rao|KTR|KCR)|Revanth Reddy|Siddaramaiah|DK Shivakumar|(?:Suvendu\\s+)?Adhikari|(?:Sanjay\\s+)?Raut|(?:Sukhbir\\s+)?Badal|Bhagwant Mann)`;
 const PARTY_ATTACKS = new RegExp(`^${PARTY}\\b[^;:]{0,40}?\\b(?:slams?|attacks?|targets?|hits\\s+out|hits\\s+back|lashes\\s+out|mocks?|blames?|accuses?|tears\\s+into|rips\\s+into|corners?|takes?\\s+(?:a\\s+)?(?:\\w+\\s+)?(?:dig|jibe|swipe|potshot|aim)|calls\\s+out|dares?|taunts?|trains\\s+guns)\\b[^;:]{0,45}?\\b(?:BJP|Congress|Centre|Union (?:government|govt)|(?:Modi|state|central|NDA|TMC|AAP|DMK|Yogi)\\s+(?:government|govt)|govt|government|PM|Modi|Amit Shah|Shah|RSS|TMC|AAP|SP|RJD|DMK|NDA|INDIA bloc|Opposition|CM|Chief Minister|Rahul|Gandhi|Kejriwal|Mamata|Yogi|EC|Election Commission|rivals?|JDU|Nitish)\\b`);
+/* Or on a judge, by name or not: "Judges turning into politicians not good for country: DMK leader slams HC judge" was a breaking story on
+   2026-12-27, let by as a thing said to a court. What a court decides is news; what a party thinks of the judge is its talk. */
+const PARTY_ON_A_JUDGE = new RegExp(`^${PARTY}\\b[^;:]{0,40}?\\b(?:slams?|attacks?|targets?|hits\\s+out\\s+at|lashes\\s+out\\s+at|mocks?|blames?|tears\\s+into|rips\\s+into|criticises|criticizes|calls\\s+out|takes\\s+(?:a\\s+)?(?:dig|jibe|swipe|potshot|aim)\\s+at)\\b[^;:]{0,45}?\\b(?:[Jj]udges?|Justice|CJI|[Jj]udiciary)\\b`);
 const QUOTED_FIRST = /^\s*[‘'"“](?:[^’'"”]|[’'](?=[A-Za-z])){2,90}[’'"”]\s*[:,]?\s*/;
 const COURT_OR_COMPLAINT = /\b(?:Supreme Court|High Court|SC|HC|FIR|complaint|petition)\b/;
 export function isPartyAttack(title) {
   const t = String(title || '').trim();
+  if ([t, t.replace(OPENING, ''), t.replace(QUOTED_FIRST, ''), t.slice(t.indexOf(':') + 1).trim()].some(o => PARTY_ON_A_JUDGE.test(o))) return true;
   return [t, t.replace(OPENING, ''), t.replace(QUOTED_FIRST, '')].some(o => PARTY_ATTACKS.test(o)) && !SOMETHING_HAPPENED.test(t.replace(/\battack(?:s|ed)?\b/gi, '')) && !COURT_OR_COMPLAINT.test(t);
 }
 
