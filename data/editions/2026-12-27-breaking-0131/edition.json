@@ -1,0 +1,430 @@
+{
+  "id": "2026-12-27-breaking-0131",
+  "kind": "breaking",
+  "builtAt": "2026-12-27T01:31:46.993Z",
+  "pool": 2054,
+  "feedErrors": [
+    "barandbench: answered, with no stories in it",
+    "newslaundry: answered, with no stories in it",
+    "gnews-newsminute: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2054,
+    "published": 1,
+    "refused": 1979,
+    "consideredNotChosen": 74,
+    "byRule": {
+      "older than the window": {
+        "count": 1924,
+        "samples": [
+          {
+            "title": "Zelensky warns of potential 'massive' Russian strikes ahead of next ceasefire",
+            "source": "BBC News"
+          },
+          {
+            "title": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
+            "source": "BBC News"
+          },
+          {
+            "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
+            "source": "BBC News"
+          },
+          {
+            "title": "Beirut suspends all flights as protests block roads again after Christmas pause",
+            "source": "BBC News"
+          },
+          {
+            "title": "Unrest grows in Bangladesh border town ahead of Sheikh Hasina's planned return",
+            "source": "BBC News"
+          },
+          {
+            "title": "Crowd crush kills 21 people waiting for food and Christmas gifts in Nigeria",
+            "source": "BBC News"
+          },
+          {
+            "title": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
+            "source": "BBC News"
+          },
+          {
+            "title": "At least 14 elderly people killed in retirement home fire in Brazil",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 23,
+        "samples": [
+          {
+            "title": "Iraq puts security forces on highest alert after militia threat",
+            "source": "Reuters"
+          },
+          {
+            "title": "Local 10 World News @6:30 PM",
+            "source": "WPLG Local 10"
+          },
+          {
+            "title": "Iraq puts security forces on highest alert after militia threat",
+            "source": "Reuters"
+          },
+          {
+            "title": "‘Too much trouble’: why Japan is walking away from its new year traditions",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "In a first, Karachi Port berths vessel with deepest-draft",
+            "source": "Dawn"
+          },
+          {
+            "title": "Can starving guards provide security?",
+            "source": "Dawn"
+          },
+          {
+            "title": "Easy loans, endless debt for Odisha women",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Intelligence, now at a premium: Why AI companies are reserving their best models for select customers",
+            "source": "The Indian Express"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 15,
+        "samples": [
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "Democrats sweep KPC elections",
+            "source": "Dawn"
+          },
+          {
+            "title": "Sohail Zia Butt passes away",
+            "source": "Dawn"
+          },
+          {
+            "title": "Man shot dead",
+            "source": "Dawn"
+          },
+          {
+            "title": "Currency smuggling",
+            "source": "Dawn"
+          },
+          {
+            "title": "OVERHEARD",
+            "source": "Dawn"
+          },
+          {
+            "title": "Indian fears",
+            "source": "Dawn"
+          },
+          {
+            "title": "Private sector borrowing doubles",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "not news": {
+        "count": 11,
+        "samples": [
+          {
+            "title": "Iran war live: Israel claims killing Hezbollah official; Iraq on high alert",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Iraq deploys forces, Kataib Hezbollah issues US embassy alert: What we know",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "News in Pics | December 27, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "US-Iran War Live Updates: Israel’s latest anti-government protest turns violent as new leader warns against incitement",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Quiz of the Year 2026, Part 3: Who asked Taylor Swift and Travis Kelce to say 'I do'?",
+            "source": "BBC"
+          },
+          {
+            "title": "Horoscope Today: December 27, 2026",
+            "source": "Vogue India"
+          },
+          {
+            "title": "Gemini Horoscope Today: December 27, 2026",
+            "source": "Vogue India"
+          },
+          {
+            "title": "News in Pics | December 27, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "From The Past Pages Of Dawn: 1951: Seventy-five years ago: Khuhro walks out",
+            "source": "Dawn"
+          },
+          {
+            "title": "From The Past Pages Of Dawn: 1976: Fifty Years Ago: Education and uplift",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "India’s Rs 69,725 cr push to become a top 10 shipbuilder by 2030. Two PSU stocks to watch",
+            "source": "The Financial Express"
+          },
+          {
+            "title": "BUSINESS HEADLINES (Sunday, December 27, 2026) Subscribe to the paper: https://philstarsubscribe.com/ How energy costs made life more expensive for Pinoys http://tiny.cc/pomf101 Philippines secures $1.85 billion in World Bank loans http://tiny.cc/somf101 Food service sales may reach $14 billion in 2027 http://tiny.cc/tomf101 Pre-loved, pocket-friendly: The uniform resale boom http://tiny.cc/uomf10",
+            "source": "Google News"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "American schools have long rewarded children for knowing the right answers; new research says that intell",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "‘Ancient India Knew About Global Warming’: Education Minister Pralhad Joshi Urges Students To Read Gita, Ramayana",
+            "source": "News18"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 31,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 30,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 5,
+    "cna-asia": 14,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 0,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 5,
+    "gnews-newsminute": 0,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 36,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 21,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 24,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 6,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Dominican Republic says it seized diesel fuel headed for Cuba",
+          "display": "Dominican Republic says it seized diesel fuel headed for Cuba",
+          "original": "Dominican Republic says it seized diesel fuel headed for Cuba",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Dominican Republic says it seized diesel fuel headed for Cuba",
+                "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOWS1QYmhHQzIzTHlBM0Y0NXdWUVNCc0FTa3ZQRHhUa0VZTDhsTFNETTc1STUxTjFHWDZwVjNXM3c0N1VYWWxaRm1ieUx5dTlfNHAzczUxNG5teGgwaE1Td0V3T29qd1RuTThwc1BSUU12TmZ1NXJITFVxYVhrYVc1dUNBVkhCbFhKbUxDLVMtRWcyOTJ0MDRPMi1pZV9OWDZxcW9kc2UtUmh5ZDNzbGRjOG9QTDJaX2NaQmJJR2RTbFV5d2tjSjdUckNta3TSAdIBQVVfeXFMTkdwai1WNmw1bmc0aHdXZVc2NjkxalhQcmlCV3FPRlJjS0FiQlZaZGFwSDJORjlMOERwNS02STZJSTFxWDROVjQ1VTd4ajJydzNyR1ZicGVZclQzekhyck5PdV9xS2xrdm90cnUtRDh1R25wV0lkNjdKMmZSUmtBa29wc29raWdSWEI0UE5jbEUzbFA4VHg0YkhwZENSV1R6azRWUjlXUnVwOW5ETURWLVNOQk4zTkdnUk13V3V2Nmg5Z2YxeHUtYzFKa0dCeXYtSEFn?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "Dominican Republic seizes Cuba-bound diesel shipment as Trump turns up pressure on Havana",
+                "link": "https://timesofindia.indiatimes.com/world/rest-of-world/dominican-republic-seizes-cuba-bound-diesel-shipment-as-trump-turns-up-pressure-on-havana/articleshow/137073424.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "Dominican Republic seizes Cuba-bound fuel shipment",
+                "link": "https://www.aljazeera.com/news/2026/12/27/dominican-republic-seizes-cuba-bound-fuel-shipment?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Times of India states it as fact: “Dominican Republic seizes Cuba-bound diesel shipment as Trump turns up pressure on Havana”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Al Jazeera · Hindustan Times · Times of India",
+          "sourceNames": [
+            "Al Jazeera",
+            "Hindustan Times",
+            "Times of India"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar",
+            "HT Media / KK Birla family",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "QA",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOWS1QYmhHQzIzTHlBM0Y0NXdWUVNCc0FTa3ZQRHhUa0VZTDhsTFNETTc1STUxTjFHWDZwVjNXM3c0N1VYWWxaRm1ieUx5dTlfNHAzczUxNG5teGgwaE1Td0V3T29qd1RuTThwc1BSUU12TmZ1NXJITFVxYVhrYVc1dUNBVkhCbFhKbUxDLVMtRWcyOTJ0MDRPMi1pZV9OWDZxcW9kc2UtUmh5ZDNzbGRjOG9QTDJaX2NaQmJJR2RTbFV5d2tjSjdUckNta3TSAdIBQVVfeXFMTkdwai1WNmw1bmc0aHdXZVc2NjkxalhQcmlCV3FPRlJjS0FiQlZaZGFwSDJORjlMOERwNS02STZJSTFxWDROVjQ1VTd4ajJydzNyR1ZicGVZclQzekhyck5PdV9xS2xrdm90cnUtRDh1R25wV0lkNjdKMmZSUmtBa29wc29raWdSWEI0UE5jbEUzbFA4VHg0YkhwZENSV1R6azRWUjlXUnVwOW5ETURWLVNOQk4zTkdnUk13V3V2Nmg5Z2YxeHUtYzFKa0dCeXYtSEFn?oc=5",
+          "summary": "Dominican authorities confiscate diesel from Comoros-flagged vessel with help from two US government agencies.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Dominican authorities confiscate diesel from Comoros-flagged vessel with help from two US government agencies."
+          ],
+          "readFrom": "Al Jazeera",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/27/dominican-republic-seizes-cuba-bound-fuel-shipment?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOWS1QYmhHQzIzTHlBM0Y0NXdWUVNCc0FTa3ZQRHhUa0VZTDhsTFNETTc1STUxTjFHWDZwVjNXM3c0N1VYWWxaRm1ieUx5dTlfNHAzczUxNG5teGgwaE1Td0V3T29qd1RuTThwc1BSUU12TmZ1NXJITFVxYVhrYVc1dUNBVkhCbFhKbUxDLVMtRWcyOTJ0MDRPMi1pZV9OWDZxcW9kc2UtUmh5ZDNzbGRjOG9QTDJaX2NaQmJJR2RTbFV5d2tjSjdUckNta3TSAdIBQVVfeXFMTkdwai1WNmw1bmc0aHdXZVc2NjkxalhQcmlCV3FPRlJjS0FiQlZaZGFwSDJORjlMOERwNS02STZJSTFxWDROVjQ1VTd4ajJydzNyR1ZicGVZclQzekhyck5PdV9xS2xrdm90cnUtRDh1R25wV0lkNjdKMmZSUmtBa29wc29raWdSWEI0UE5jbEUzbFA4VHg0YkhwZENSV1R6azRWUjlXUnVwOW5ETURWLVNOQk4zTkdnUk13V3V2Nmg5Z2YxeHUtYzFKa0dCeXYtSEFn?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/world/rest-of-world/dominican-republic-seizes-cuba-bound-diesel-shipment-as-trump-turns-up-pressure-on-havana/articleshow/137073424.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-137073447,imgsize-27168.cms"
+            }
+          ],
+          "published": "2026-12-27T01:16:07.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 9.9,
+          "photoError": "every candidate failed to download (only 11 KB — furniture, not a photograph)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Dominican Republic says it seized diesel fuel headed for Cuba”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Dominican Republic says it seized diesel fuel headed for Cuba",
+          "files": [
+            "data/editions/2026-12-27-breaking-0131/world/1/slide-1.jpg",
+            "data/editions/2026-12-27-breaking-0131/world/1/slide-2.jpg",
+            "data/editions/2026-12-27-breaking-0131/world/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-27-breaking-0131/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-27-breaking-0131/world/1/small.jpg",
+          "drawn": "2026-12-27T01:31:53.233Z",
+          "alts": "data/editions/2026-12-27-breaking-0131/world/1/alt.json",
+          "caption": "data/editions/2026-12-27-breaking-0131/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Dominican Republic says it seized diesel fue…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Dominican Republic seizes Cuba-bound diesel shipment as Trump turns up pressure on Havana”.",
+    "no photo — every candidate failed to download (only 11 KB — furniture, not a photograph)",
+    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it"
+  ]
+}
