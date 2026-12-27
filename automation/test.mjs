@@ -12829,5 +12829,11 @@ ok('and the word above the headline follows the desk',
   ok('a side in a match is not where the picture was taken', placeSaid(kerala, [at('Kerala')]) === null && placeSaid(kerala, [at('Indore')]) === 'Indore' && placeSaid({ ...kerala, section: 'india', hook: 'Kerala votes.', told: ['Kerala went to the polls.'] }, [at('Kerala')]) === 'Kerala');
 }
 
+/* A Baiga village's first electricity was refused as the Santas of Thessaloniki, told already: both had a 40 (2026-12-27). */
+{
+  const { similarity: sim, toldAlready: told } = await import('./lib/select.mjs'), hindi = 'केराडीह गांव में आजादी के बाद पहली बार पहुंची बिजली, बल्ब से रोशन हुए 40 बैगा परिवारों के घर', santas = 'About 40 Santas cross a bay in Greece on paddleboards, for people with no home';
+  ok('a headline in Hindi is not a repeat of an English one with the same figure in it', sim(hindi, santas) === 0 && !told(hindi, [{ title: santas }]) && sim(hindi, hindi) === 1 && told(santas, [{ title: '40 Santas cross a bay in Greece on paddleboards' }]));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

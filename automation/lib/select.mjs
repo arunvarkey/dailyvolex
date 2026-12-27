@@ -476,7 +476,11 @@ export function keyWords(title) {
   );
 }
 
+/* A Hindi headline has no words here but its figures: "40 बैगा परिवारों के घर" was a village's first light, and matched "About 40 Santas
+   cross a bay in Greece" on the 40 alone (2026-12-27). Two that cannot be read word by word are alike only if they are one. */
+const readable = t => { const s = String(t || ''), all = (s.match(/\p{L}/gu) || []).length; return !all || (s.match(/\p{Script=Latin}/gu) || []).length >= all / 2; };
 export function similarity(a, b) {
+  if (!readable(a) || !readable(b)) return a === b ? 1 : 0;
   const A = keyWords(a), B = keyWords(b);
   if (!A.size || !B.size) return 0;
   let shared = 0;
