@@ -532,7 +532,7 @@
           "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Two weeks on, water still blocks the search in Bengal’s coal mine”.",
           "theirHeadline": "Water Inside Bengal Mine Making Rescue Tough, 20 Still Feared Trapped",
           "ownHeadline": true,
-          "revised": 7,
+          "revised": 8,
           "ours": "Six of the 42 known dead are still below, and around 20 more are feared trapped.",
           "looked": [
             {
@@ -557,13 +557,13 @@
           "told": [
             "It is Chinakuri in West Bengal, where an explosion tore through a coal mine on December 13.",
             "42 workers are known to be dead, but six of them are still down there, and around 20 more are feared trapped.",
-            "Water fills the deepest part, and the first pump broke down and had to be mended, so a second is being put in.",
-            "On Saturday the families argued with police at the gate, because they say nobody gives them a clear picture of what is happening below.",
+            "About six million gallons of water stand in the way, and the first pump broke down, so a second is being put in.",
+            "On Saturday the families argued with police at the gate, because they say they are not given a clear picture of what is happening below.",
             "And now, in the cold, some say they no longer have the strength to protest."
           ],
-          "toldAt": "2026-12-27T07:16:27.644Z",
+          "toldAt": "2026-12-27T08:24:33.676Z",
           "whole": {
-            "news": "On Saturday the families argued with police at the gate, because they say nobody gives them a clear picture of what is happening below.",
+            "news": "On Saturday the families argued with police at the gate, because they say they are not given a clear picture of what is happening below.",
             "matters": "42 workers are known to be dead, but six of them are still down there, and around 20 more are feared trapped."
           },
           "noPhoto": true,
@@ -614,20 +614,11 @@
             },
             {
               "say": 3,
-              "word": "Water",
-              "kind": "list",
-              "title": "Why it takes so long",
-              "items": [
-                {
-                  "label": "Water in the deepest part",
-                  "icon": "droplets"
-                },
-                {
-                  "label": "The first pump broke down",
-                  "icon": "hammer"
-                }
-              ],
-              "stay": true
+              "word": "million",
+              "kind": "number",
+              "big": "6 million gallons",
+              "small": "of water in the mine",
+              "icon": "droplets"
             },
             {
               "say": 5,
@@ -639,18 +630,16 @@
               "stay": true
             }
           ],
-          "pagesAt": "2026-12-27T07:58:16.186Z",
+          "pagesAt": "2026-12-27T08:24:33.784Z",
           "picturePages": [
-            "now:https://www.freepressjournal.in/india/asansol-coal-mine-blast-grieving-families-clash-with-police-demand-answers-as-20-workers-remain-feared-trapped-watch",
-            "now:https://www.thedailyjagran.com/india/news/asansol-coal-mine-blast-families-protest-question-rescue-efforts-as-workers-remain-still-missing-10341424",
             "now:https://newsable.asianetnews.com/india/families-of-trapped-miners-protest-as-rescue-operations-continue-articleshow-fra9p3z",
             "now:https://www.thewall.in/west-bengal/chinakuri-mine-disaster-day-9-rescue-power-restoration-pump-installation/tid/212469",
-            "now:https://www.etvbharat.com/bn/state/chinakuri-mine-accident-no-pump-installed-yet-uncertainty-over-draining-water-workers-still-missing-wbs26122404408",
             "now:https://bangla.asianetnews.com/west-bengal/asansol-chinakuri-mine-rescue-pumps-operational-to-drain-flooded-shaft-as-death-toll-hits-36/articleshow-hos6bdi",
-            "now:https://www.aajkaal.in/west-bengal/chinakuri-coal-mine-tragedy-update-rescue-and-recovery-operation-continuing-525345",
-            "now:https://www.outlookindia.com/national/asansol-mine-rescue-borewells-planned-to-detect-toxic-gases-and-reach-trapped-workers-in-chinakuri-3",
-            "now:https://www.deccanherald.com/india/west-bengal/chinakuri-coal-mine-blast-army-divers-join-rescue-35-bodies-recovered-4261127",
-            "now:https://bartamanpatrika.com/news/rescue-operations-continue-at-the-mine-a-pump-with-a-capacity-of-500-gpm-has-been-lowered-underground"
+            "https://www.koreatimes.co.kr/world/20261220/army-divers-join-rescue-at-india-coal-mine-after-blast-kills-42",
+            "https://dailypioneer.com/india/waterlogging-hampers-chinakuri-mine-rescue-army-divers-deployed-to-aid-operation",
+            "https://www.deccanchronicle.com/nation/waterlogging-hampers-chinakuri-rescue-army-divers-deployed-2015645",
+            "https://english.varthabharati.in/india/waterlogging-hampers-chinakuri-mine-rescue-army-divers-deployed-to-aid-operation-2299938",
+            "https://www.outlookindia.com/national/chinakuri-no-3-colliery-blast-34-bodies-recovered-army-divers-join-rescue"
           ],
           "where": "Asansol · December 26",
           "hadPictures": [
@@ -680,7 +669,24 @@
           "moving": {
             "at": "2026-12-27T08:22:51.809Z",
             "made": "india-1-moving"
-          }
+          },
+          "pictureAt": [
+            {
+              "match": "chinakuri%20",
+              "say": 1,
+              "word": "explosion"
+            },
+            {
+              "match": "01m9sf2tjywdwh43zxs53tb8vx",
+              "say": 3,
+              "word": "pump"
+            },
+            {
+              "match": "f1b892d2",
+              "say": 4,
+              "word": "families"
+            }
+          ]
         },
         {
           "headline": "7 Encounters In 5 Months: Dilip Ghosh Breaks Ranks With BJP Leaders, Questions Bengal Police Action",
@@ -8800,6 +8806,6 @@
     "3 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T07:38:12.513Z",
-  "revisedAt": "2026-12-27T08:22:51.809Z",
+  "revisedAt": "2026-12-27T08:24:33.676Z",
   "checkedAt": "2026-12-27T07:38:12.513Z"
 }
