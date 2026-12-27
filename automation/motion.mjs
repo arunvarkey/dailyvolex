@@ -605,7 +605,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
       n++;
       const raw = join(dir, `${key}-c${n}.raw`), out = join(dir, `${key}-c${n}.jpg`);
       try {
-        const { bytes } = await askedThrice(() => downloadImage(url, raw, { publisher: true, referer: g.pageUrl }), g.had ? 3 : 1);
+        const { bytes } = await askedThrice(() => downloadImage(url, raw, { publisher: true, referer: g.pageUrl }), g.had || g.named ? 3 : 1);
         if (bytes < 12_000 || !normalise(raw, out, cutFor(story, url))) continue;
         const before = distinctPictures(found).length;
         take(out, url, g.pageUrl);
