@@ -2929,11 +2929,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Karnataka: 9 pilgrims returning from Tirupati killed in road accident”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Karnataka: 9 pilgrims returning from Tirupati killed in road accident”. The card carries the photograph published with the report.",
+          "withdrawn": "The same accident as 'Nine die on the way home from Tirupati', already on this list; and it names the children"
         },
         {
           "headline": "Infosys and TCS win more H-1B approvals, but registrations fall by over 90%",
-          "display": "Infosys and TCS win more H-1B approvals, but registrations fall by over 90%",
+          "display": "TCS and Infosys ask for over 90% fewer new H-1B visas for America",
           "original": "Infosys and TCS win more H-1B approvals, but registrations fall by over 90%",
           "truncated": false,
           "lostAttribution": false,
@@ -2995,16 +2996,16 @@
             "it happened where the readers are"
           ],
           "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQRnhsZnRremUySmRjOVloeVdOdzJKYTFERTRsUVdiUlQ0UjBjX09qaC16bjVna3dKYXhqeVRnSEdESmJSMU96LW51SjE4bzZ6SXhpVTVGVHhPdUlWa0dPTGhZak9RNmlrcnZZb2pIYVhTQWJTY1ZfZUFaSjRmNUc0Z2dUcThESWtvbFFzN215c2M3b0pHSmo2Qk1xR2F4V09GMldZN1dYYmdvWndPZk84Q1gxamxpa3FhYlk5QdIBwwFBVV95cUxPOGJzbUd4bmd3bThYSG9DTnlJRUNZWEhUekRRNGdmUmx3SmRWMnJRRlItd19wZklOUHJyV0FGSFB3c3VqZ2JhYUs1Qlk5bTdIRnVNbWNXcnZvRUk1S1l2UEVGVXBnRDhRdklHbGw5TnMtcWVLTUR2QjhNS1B3RV9IeFhwZ2tmMldneDdyN3ZlUHoxVk1QZkFXWkMtdk9McVlYVGRZSjR0ajFfaFpjeHo1MzdRU2xFSlhobmZTYzFkOUxtZWM?oc=5",
-          "summary": "These numbers do not represent individual employees, as a visa holder may be approved multiple times in a year if they change locations",
+          "summary": "Approvals still rose this year, to 2,108 for Infosys, but most of them were old cases.",
           "summaryFrom": "standfirst",
           "details": [
-            "These numbers do not represent individual employees, as a visa holder may be approved multiple times in a year if they change locations",
-            "\"The data indicate Indian-based company approvals of H-1B petitions for initial employment in FY 2026 were largely cases filed in FY 2025 that experienced long processing times,\" the research organisation said."
+            "Approvals still rose this year, to 2,108 for Infosys, but most of them were old cases.",
+            "Infosys went from 8,886 names to 759.",
+            "It came after America put a fee of $100,000 on some new ones, in September 2025."
           ],
           "readFrom": "The Hindu",
           "more": [
             [
-              "Citing attorneys, NFAP said this was when employers who picked in the FY27 lottery that had not opted for premium processing would expect approvals.",
               "Among other Indian firms, HCL America received 500 approvals for initial employment, up from 379, while LTI Mindtree's fell to 309 from 401.",
               "Both were well below their FY24 levels of 1,248 and 798, respectively."
             ],
@@ -3039,7 +3040,151 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Infosys and TCS win more H-1B approvals, but registrations fall by over 90%”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “TCS and Infosys ask for over 90% fewer new H-1B visas for America”.",
+          "theirHeadline": "Infosys and TCS win more H-1B approvals, but registrations fall by over 90%",
+          "ownHeadline": true,
+          "revised": 11,
+          "looked": [
+            {
+              "say": "TCS put in 5,955 names in the year before and 284 this time, and Infosys went from 8,886 names to 759.",
+              "from": [
+                "https://telanganatoday.com/tcs-infosys-see-sharp-decline-in-h-1b-visa-registrations-for-fy27",
+                "https://www.orissapost.com/h-1b-registrations-plunge-95-for-tcs-91-for-infosys/"
+              ]
+            },
+            {
+              "say": "Approvals still rose this year, to 2,108 for Infosys, but most of them were old cases.",
+              "from": [
+                "https://southasianherald.com/h-1b-squeeze-hits-indian-it-majors-as-registrations-plunge/",
+                "https://www.orissapost.com/h-1b-registrations-plunge-95-for-tcs-91-for-infosys/"
+              ]
+            },
+            {
+              "say": "Infosys went from 8,886 names to 759.",
+              "from": [
+                "https://telanganatoday.com/tcs-infosys-see-sharp-decline-in-h-1b-visa-registrations-for-fy27",
+                "https://www.orissapost.com/h-1b-registrations-plunge-95-for-tcs-91-for-infosys/"
+              ]
+            },
+            {
+              "say": "It came after America put a fee of $100,000 on some new ones, in September 2025.",
+              "from": [
+                "https://www.orissapost.com/h-1b-registrations-plunge-95-for-tcs-91-for-infosys/",
+                "https://www.nationpress.com/business/tcs-infosys-slash-h-1b-bids-by-over-90percent"
+              ]
+            },
+            {
+              "say": "The H-1B is a visa that lets a company in America hire a skilled worker from another country.",
+              "from": [
+                "https://telanganatoday.com/tcs-infosys-see-sharp-decline-in-h-1b-visa-registrations-for-fy27",
+                "https://southasianherald.com/h-1b-squeeze-hits-indian-it-majors-as-registrations-plunge/"
+              ]
+            }
+          ],
+          "ours": "TCS put in 5,955 names in the year before, and only 284 this time.",
+          "plate": {
+            "icons": [
+              "id-card",
+              "plane-takeoff",
+              "building-2"
+            ],
+            "tone": "indigo"
+          },
+          "coverLine": "The visa they stopped asking for",
+          "hook": "India's biggest IT firms have almost stopped asking for this visa.",
+          "ask": "Would you still go to work in America?",
+          "send": "someone who works in software",
+          "told": [
+            "It is the H-1B, which lets a company in America hire a skilled worker from another country.",
+            "TCS had put in 5,955 names for it the year before, and this time it put in 284.",
+            "Infosys went from 8,886 names to 759, after America put a fee of $100,000 on some new ones.",
+            "Approvals still rose this year, but largely because old cases that had waited a long time were being decided.",
+            "So the drop is still on its way, and it may mean far fewer people going from India to work there for these two."
+          ],
+          "toldAt": "2026-12-27T05:13:38.292Z",
+          "whole": {
+            "news": "TCS had put in 5,955 names for it the year before, and this time it put in 284.",
+            "matters": "So the drop is still on its way, and it may mean far fewer people going from India to work there for these two."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "H-1B",
+              "kind": "number",
+              "big": "H-1B",
+              "small": "a visa for skilled work in America",
+              "icon": "id-card",
+              "stay": true
+            },
+            {
+              "say": 2,
+              "word": "TCS",
+              "kind": "bars",
+              "title": "Names from TCS",
+              "items": [
+                {
+                  "label": "The year before",
+                  "n": 5955
+                },
+                {
+                  "label": "This time",
+                  "n": 284
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 3,
+              "word": "Infosys",
+              "kind": "bars",
+              "title": "Names from Infosys",
+              "items": [
+                {
+                  "label": "The year before",
+                  "n": 8886
+                },
+                {
+                  "label": "This time",
+                  "n": 759
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "fee",
+              "kind": "number",
+              "big": "$100,000",
+              "small": "the fee on some new ones",
+              "icon": "banknote",
+              "stay": true
+            },
+            {
+              "say": 4,
+              "word": "Approvals",
+              "kind": "list",
+              "title": "Approvals this year",
+              "items": [
+                {
+                  "label": "Up, for old cases",
+                  "icon": "trending-up"
+                },
+                {
+                  "label": "The new names come next",
+                  "icon": "clock"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 5,
+              "word": "drop",
+              "kind": "number",
+              "big": "Over 90% down",
+              "small": "in new names from both",
+              "icon": "trending-down",
+              "stay": true
+            }
+          ]
         },
         {
           "headline": "BSF tightens security at Petrapole border amid Sheikh Hasina return speculation on December 28",
@@ -3151,7 +3296,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “BSF tightens security at Petrapole border amid Sheikh Hasina return speculation on December 28”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “BSF tightens security at Petrapole border amid Sheikh Hasina return speculation on December 28”.",
+          "withdrawn": "A preview: what may happen at the border on Monday; it is told when it happens"
         }
       ],
       "posts": [
@@ -3833,28 +3979,8 @@
         },
         {
           "kind": "carousel",
-          "id": "india-16",
-          "story": "Karnataka: 9 pilgrims returning from Tirupati killed in road accident",
-          "files": [
-            "data/editions/2026-12-27/india/16/slide-1.jpg",
-            "data/editions/2026-12-27/india/16/slide-2.jpg",
-            "data/editions/2026-12-27/india/16/slide-3.jpg",
-            "data/editions/2026-12-27/india/16/slide-4.jpg",
-            "data/editions/2026-12-27/india/16/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-27/india/16/slide-1.jpg",
-          "small": "data/editions/2026-12-27/india/16/small.jpg",
-          "drawn": "2026-12-27T05:04:08.298Z",
-          "alts": "data/editions/2026-12-27/india/16/alt.json",
-          "caption": "data/editions/2026-12-27/caption-india-16.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-17",
-          "story": "Infosys and TCS win more H-1B approvals, but registrations fall by over 90%",
+          "story": "TCS and Infosys ask for over 90% fewer new H-1B visas for America",
           "files": [
             "data/editions/2026-12-27/india/17/slide-1.jpg",
             "data/editions/2026-12-27/india/17/slide-2.jpg",
@@ -3864,29 +3990,9 @@
           ],
           "cover": "data/editions/2026-12-27/india/17/slide-1.jpg",
           "small": "data/editions/2026-12-27/india/17/small.jpg",
-          "drawn": "2026-12-27T05:04:13.224Z",
+          "drawn": "2026-12-27T05:12:32.707Z",
           "alts": "data/editions/2026-12-27/india/17/alt.json",
           "caption": "data/editions/2026-12-27/caption-india-17.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-18",
-          "story": "BSF tightens security at Petrapole border amid Sheikh Hasina return speculation on December 28",
-          "files": [
-            "data/editions/2026-12-27/india/18/slide-1.jpg",
-            "data/editions/2026-12-27/india/18/slide-2.jpg",
-            "data/editions/2026-12-27/india/18/slide-3.jpg",
-            "data/editions/2026-12-27/india/18/slide-4.jpg",
-            "data/editions/2026-12-27/india/18/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-27/india/18/slide-1.jpg",
-          "small": "data/editions/2026-12-27/india/18/small.jpg",
-          "drawn": "2026-12-27T05:04:18.601Z",
-          "alts": "data/editions/2026-12-27/india/18/alt.json",
-          "caption": "data/editions/2026-12-27/caption-india-18.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -5855,7 +5961,7 @@
         },
         {
           "headline": "Christmas crowd crush kills at least 20 in northern Nigeria, governor says",
-          "display": "Christmas crowd crush kills at least 20 in northern Nigeria, governor says",
+          "display": "At least 20 are killed as a Christmas gift crowd breaks a gate in Nigeria",
           "original": "Christmas crowd crush kills at least 20 in northern Nigeria, governor says",
           "truncated": false,
           "lostAttribution": false,
@@ -5934,10 +6040,11 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSm5ScldKSHRnRzVaLUZRV2MyQ2xXcHlMa2k5Y3p5YjE0TTg3UHVCcktzZm05SGNDX3lfVmZSYTExV2FKMkN3clJTcFBwZ0xJUTRBck40cGlqWHF6NVpQcDQ1M1RkOGRhaGlSQTNST3NxelRiSkJGX25SNXNzMjZHOW5zdVcxRGY4cUdVSUNyNG16MG5semQxVUUyMldnNzdGSl9peElVdVZ3WGZkV05iX01UbEQzd1E?oc=5",
-          "summary": "Bala Mohammed told reporters that mostly Christian women had gathered at Government House for the annual Christmas celebration when the crowd surged and broke through the main gate, triggering the crush.",
+          "summary": "In Calabar there was no rice at all: false word of it had brought people out.",
           "summaryFrom": "article",
           "details": [
-            "Bala Mohammed told reporters that mostly Christian women had gathered at Government House for the annual Christmas celebration when the crowd surged and broke through the main gate, triggering the crush."
+            "In Calabar there was no rice at all: false word of it had brought people out.",
+            "Most of them were Christian women who had come to Government House in Bauchi, and the crowd broke through its main gate."
           ],
           "readFrom": "CBC",
           "more": [
@@ -5978,7 +6085,7 @@
           "score": 16.6,
           "addedAt": "2026-12-27T05:04:01.185Z",
           "photo": {
-            "path": "work/photos/world/photo-world-14.jpg",
+            "path": "work/photos/world/own-2026-12-27-world-13.jpg",
             "credit": "Photo: BBC News",
             "license": "publisher",
             "pageUrl": "https://www.bbc.co.uk/news/articles/cwp883p2qeg5o?at_medium=RSS&at_campaign=rss",
@@ -5991,7 +6098,132 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Christmas crowd crush kills at least 20 in northern Nigeria, governor says”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “At least 20 are killed as a Christmas gift crowd breaks a gate in Nigeria”. The card carries the photograph published with the report.",
+          "theirHeadline": "Christmas crowd crush kills at least 20 in northern Nigeria, governor says",
+          "ownHeadline": true,
+          "revised": 11,
+          "looked": [
+            {
+              "say": "Only the day before, 19 people were killed in a crush in Calabar, in the south of Nigeria, where false word of free rice had drawn a crowd.",
+              "from": [
+                "https://www.legit.ng/nigeria/1748672-christmas-rice-tragedy-stampede-kills-19-injures-12/",
+                "https://mlq.ai/news/christmas-gift-crush-at-bauchi-government-house-kills-at-least-20/"
+              ]
+            },
+            {
+              "say": "In Calabar there was no rice at all: false word of it had brought people out.",
+              "from": [
+                "https://www.legit.ng/nigeria/1748672-christmas-rice-tragedy-stampede-kills-19-injures-12/",
+                "https://www.okaynews.com/calabar-christmas-rice-stampede-december-25-2026/"
+              ]
+            },
+            {
+              "say": "The day before, on Christmas Day, 19 people were killed in a crush in Calabar, in the south, where false word of free rice had brought people out.",
+              "from": [
+                "https://www.legit.ng/nigeria/1748672-christmas-rice-tragedy-stampede-kills-19-injures-12/",
+                "https://www.okaynews.com/calabar-christmas-rice-stampede-december-25-2026/"
+              ]
+            },
+            {
+              "say": "That makes at least 39 people in two days.",
+              "from": [
+                "https://www.cameroon-concord.com/headlines/bauchi-christmas-crush-20-killed-calabar-19-nigeria",
+                "https://www.world-today-news.com/20-killed-bauchi-christmas-gift-crush-nigeria-records-second/"
+              ]
+            },
+            {
+              "say": "Bauchi has called three days of mourning, and a panel will look at how the day was planned.",
+              "from": [
+                "https://newsghana.com.gh/bauchi-declares-three-days-of-mourning-after-deadly-christmas-crowd-crush/",
+                "https://www.okaynews.com/bauchi-government-house-christmas-crowd-crush-december-2026/"
+              ]
+            },
+            {
+              "say": "On Saturday at least 20 people were killed at Government House in Bauchi, in the north-east of Nigeria, as a crowd that had come for a Christmas gift, most of them Christian women, broke through the main gate.",
+              "from": [
+                "https://www.yahoo.com/news/world/articles/least-20-dead-nigeria-suffers-154343086.html",
+                "https://mlq.ai/news/christmas-gift-crush-at-bauchi-government-house-kills-at-least-20/"
+              ]
+            },
+            {
+              "say": "Most of them were Christian women who had come to Government House in Bauchi, and the crowd broke through its main gate.",
+              "from": [
+                "https://www.yahoo.com/news/world/articles/least-20-dead-nigeria-suffers-154343086.html",
+                "https://mlq.ai/news/christmas-gift-crush-at-bauchi-government-house-kills-at-least-20/"
+              ]
+            }
+          ],
+          "ours": "Only the day before, 19 people were killed in a crush in Calabar, in the south of the country.",
+          "coverLine": "Two crushes in two days",
+          "hook": "It has happened twice in two days.",
+          "told": [
+            "On Saturday it was in Bauchi, in the north-east of Nigeria, where the state gives out food and gifts every Christmas.",
+            "The crowd, most of them Christian women, broke through the main gate, and at least 20 people were killed.",
+            "But the day before it was Calabar, in the south, where 19 died, because false word of free rice had brought them out.",
+            "That makes at least 39, who had only come for a gift or some rice.",
+            "Bauchi has called three days of mourning, and a panel will look at how the day was planned."
+          ],
+          "toldAt": "2026-12-27T05:13:10.761Z",
+          "whole": {
+            "news": "The crowd, most of them Christian women, broke through the main gate, and at least 20 people were killed.",
+            "matters": "That makes at least 39, who had only come for a gift or some rice."
+          },
+          "send": "someone who runs big events",
+          "scenes": [
+            {
+              "say": 1,
+              "word": "Bauchi",
+              "kind": "map",
+              "map": "world",
+              "marks": [
+                {
+                  "id": "ng",
+                  "label": "Bauchi, Nigeria",
+                  "ll": [
+                    10.31,
+                    9.84
+                  ]
+                }
+              ]
+            },
+            {
+              "say": 2,
+              "word": "20",
+              "kind": "number",
+              "big": "At least 20",
+              "small": "were killed at the gate",
+              "icon": "users"
+            },
+            {
+              "say": 3,
+              "word": "19",
+              "kind": "number",
+              "big": "19 more",
+              "small": "in Calabar, the day before",
+              "icon": "users"
+            },
+            {
+              "say": 4,
+              "word": "39",
+              "kind": "number",
+              "big": "At least 39",
+              "small": "in two days",
+              "icon": "calendar",
+              "stay": true
+            }
+          ],
+          "pagesAt": "2026-12-27T05:13:28.224Z",
+          "picturePages": [
+            "now:https://www.yahoo.com/news/world/articles/least-20-dead-nigeria-suffers-154343086.html",
+            "now:https://qncnews.com/2026/12/26/crowd-crush-at-bauchi-christmas-gift-event-leaves-at-least-20-dead-as-gate-gives-way/",
+            "now:https://www.okaynews.com/bauchi-government-house-christmas-crowd-crush-december-2026/",
+            "now:https://nilepost.co.ug/news/396998/crowd-crush-kills-21-people-waiting-for-food-and-christmas-gifts-in-nigeria",
+            "now:https://newsghana.com.gh/bauchi-declares-three-days-of-mourning-after-deadly-christmas-crowd-crush/",
+            "now:https://www.cameroon-concord.com/headlines/bauchi-christmas-crush-20-killed-calabar-19-nigeria",
+            "now:https://www.legit.ng/nigeria/1748672-christmas-rice-tragedy-stampede-kills-19-injures-12/",
+            "now:https://www.okaynews.com/calabar-christmas-rice-stampede-december-25-2026/"
+          ],
+          "where": "Bauchi · Saturday"
         },
         {
           "headline": "Kwanzaa celebrations begin across US as cultural holiday marks 60 years",
@@ -6106,11 +6338,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Kwanzaa celebrations begin across US as cultural holiday marks 60 years”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Kwanzaa celebrations begin across US as cultural holiday marks 60 years”.",
+          "withdrawn": "A calendar piece about a holiday, not news"
         },
         {
           "headline": "3 Members Of Sheikh Hasina's Awami League Return To Bangladesh, Arrested",
-          "display": "3 Members Of Sheikh Hasina's Awami League Return To Bangladesh, Arrested",
+          "display": "Three members of Sheikh Hasina’s party are arrested as they land in Dhaka",
           "original": "3 Members Of Sheikh Hasina's Awami League Return To Bangladesh, Arrested",
           "truncated": false,
           "lostAttribution": false,
@@ -6199,20 +6432,13 @@
           "summaryFrom": "standfirst",
           "details": [
             "The arrests came as authorities stepped up security at Dhaka's main airport on Friday amid reports that senior Awami League leaders could return from abroad.",
-            "Bangladesh's banned Awami League has questioned whether the government's latest crackdown order gives security forces a “license to kill”.",
-            "The ruling Tarique Rahman-led Bangladesh Nationalist Party (BNP), meanwhile, has dismissed Hasina's proposed return as a “political stunt”."
+            "They had flown in from Kolkata on Friday evening, and police say there are cases against them at several police stations."
           ],
           "readFrom": "Hindustan Times",
           "more": [
             [
-              "The directive covers all law enforcement agencies, including the police, Border Guard Bangladesh (BGB) and Special Response Battalion (SRB).",
               "The home minister said instructions had been issued on how to handle the situation.",
               "The meeting decided that Awami League leaders and activists would under no circumstances be allowed into Jessore, the district where Benapole is located, the reports said."
-            ],
-            [
-              "Alongside security arrangements, political preparations are also being made to prevent their entry.",
-              "Leaders and activists of the Bangladesh Nationalist Party (BNP) and Jamaat-e-Islami are expected to take positions at border areas and other entry points into Jessore, according to the two newspapers.",
-              "Depending on how the situation develops, special plans are reportedly also being drawn up for Gopalganj, Faridpur, Madaripur and Shariatpur."
             ]
           ],
           "feedImage": "https://c.ndtvimg.com/2026-12/1zops5kza_awami-league_625x300_27_December_26.jpeg",
@@ -6235,21 +6461,30 @@
           "tier": "notable",
           "score": 8.9,
           "addedAt": "2026-12-27T05:04:01.185Z",
-          "photo": {
-            "path": "work/photos/world/photo-world-16.jpg",
-            "credit": "Photo: NDTV",
-            "license": "publisher",
-            "pageUrl": "https://www.ndtv.com/world-news/3-members-of-sheikh-hasinas-awami-league-return-to-bangladesh-arrested-12515948#publisher=newsstand",
-            "query": "(the feed)",
-            "url": "https://c.ndtvimg.com/2026-12/1zops5kza_awami-league_625x300_27_December_26.jpeg",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “3 Members Of Sheikh Hasina's Awami League Return To Bangladesh, Arrested”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Three members of Sheikh Hasina’s party are arrested as they land in Dhaka”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.ndtv.com/world-news/3-members-of-sheikh-hasinas-awami-league-return-to-bangladesh-arrested-12515948#publisher=newsstand",
+            "https://c.ndtvimg.com/2026-12/1zops5kza_awami-league_625x300_27_December_26.jpeg"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 9,
+          "theirHeadline": "3 Members Of Sheikh Hasina's Awami League Return To Bangladesh, Arrested",
+          "ownHeadline": true,
+          "ours": "Her party says she will try to go back herself on Monday, by land.",
+          "looked": [
+            {
+              "say": "They had flown in from Kolkata on Friday evening, and police say there are cases against them at several police stations.",
+              "from": [
+                "https://bdnews24.com/bangladesh/fw8rhmi3i0",
+                "https://newagebd.net/post/law-order/328708/3-al-activists-arrested-at-dhaka-airport-after-arriving-from-kolkata"
+              ]
+            }
+          ]
         }
       ],
       "posts": [
@@ -6882,7 +7117,7 @@
         {
           "kind": "carousel",
           "id": "world-13",
-          "story": "Christmas crowd crush kills at least 20 in northern Nigeria, governor says",
+          "story": "At least 20 are killed as a Christmas gift crowd breaks a gate in Nigeria",
           "files": [
             "data/editions/2026-12-27/world/13/slide-1.jpg",
             "data/editions/2026-12-27/world/13/slide-2.jpg",
@@ -6891,7 +7126,7 @@
           ],
           "cover": "data/editions/2026-12-27/world/13/slide-1.jpg",
           "small": "data/editions/2026-12-27/world/13/small.jpg",
-          "drawn": "2026-12-27T05:04:24.108Z",
+          "drawn": "2026-12-27T05:14:00.930Z",
           "alts": "data/editions/2026-12-27/world/13/alt.json",
           "caption": "data/editions/2026-12-27/caption-world-13.txt",
           "commentOn": "",
@@ -6900,38 +7135,17 @@
         },
         {
           "kind": "carousel",
-          "id": "world-14",
-          "story": "Kwanzaa celebrations begin across US as cultural holiday marks 60 years",
-          "files": [
-            "data/editions/2026-12-27/world/14/slide-1.jpg",
-            "data/editions/2026-12-27/world/14/slide-2.jpg",
-            "data/editions/2026-12-27/world/14/slide-3.jpg",
-            "data/editions/2026-12-27/world/14/slide-4.jpg",
-            "data/editions/2026-12-27/world/14/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-27/world/14/slide-1.jpg",
-          "small": "data/editions/2026-12-27/world/14/small.jpg",
-          "drawn": "2026-12-27T05:04:28.907Z",
-          "alts": "data/editions/2026-12-27/world/14/alt.json",
-          "caption": "data/editions/2026-12-27/caption-world-14.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "world-15",
-          "story": "3 Members Of Sheikh Hasina's Awami League Return To Bangladesh, Arrested",
+          "story": "Three members of Sheikh Hasina’s party are arrested as they land in Dhaka",
           "files": [
             "data/editions/2026-12-27/world/15/slide-1.jpg",
             "data/editions/2026-12-27/world/15/slide-2.jpg",
             "data/editions/2026-12-27/world/15/slide-3.jpg",
-            "data/editions/2026-12-27/world/15/slide-4.jpg",
-            "data/editions/2026-12-27/world/15/slide-5.jpg"
+            "data/editions/2026-12-27/world/15/slide-4.jpg"
           ],
           "cover": "data/editions/2026-12-27/world/15/slide-1.jpg",
           "small": "data/editions/2026-12-27/world/15/small.jpg",
-          "drawn": "2026-12-27T05:04:33.851Z",
+          "drawn": "2026-12-27T05:11:02.509Z",
           "alts": "data/editions/2026-12-27/world/15/alt.json",
           "caption": "data/editions/2026-12-27/caption-world-15.txt",
           "commentOn": "",
@@ -8096,7 +8310,7 @@
         },
         {
           "headline": "India’s Sourav Kothari beat Min Sithu Tun of Myanmar 4-2 to clinch Asian billiards title in Bangkok",
-          "display": "India’s Sourav Kothari beat Min Sithu Tun of Myanmar 4-2 to clinch Asian billiards title in Bangkok",
+          "display": "Sourav Kothari wins India’s, the world’s and Asia’s billiards titles in a year",
           "original": "India’s Sourav Kothari beat Min Sithu Tun of Myanmar 4-2 to clinch Asian billiards title in Bangkok",
           "truncated": false,
           "lostAttribution": false,
@@ -8161,12 +8375,12 @@
           ],
           "passOn": true,
           "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxORmtJQ1VaeExzX0xQS3hMN09TQjBaMHUzMzNaSHNNRDF4Smtma1VpM0FmU09WZEhMUXBRcnl5U0NlZ1VDZmUwSDY5SmdNZ2NkVnAyNGJPeTlOakk0MHVyQ3J3X1JEODJwX1ZUT1haN19FbG43eTlReGlabVhHeUIzOVhCNVlIRUNVVFRqV2MwNDFUdUhfQm55WnVTZDF5SnVxMlBsZ0JuT2s3SkJrdWVoYVZuNDFVaGZuVFZHc2hsaDdTUQ?oc=5",
-          "summary": "The 42-year-old from Kolkata became the second Indian after Pankaj Advani to hold the triple crown of World, Asian and National titles in the same year.",
+          "summary": "The 42-year-old had won the Nationals back in January and then retained the IBSF World billiards crown in April.",
           "summaryFrom": "article",
           "details": [
-            "The 42-year-old from Kolkata became the second Indian after Pankaj Advani to hold the triple crown of World, Asian and National titles in the same year.",
             "The 42-year-old had won the Nationals back in January and then retained the IBSF World billiards crown in April.",
-            "Elsewhere, in the team snooker event, defending champion India-A defeated Pakistan-B 3-1 to make the last eight."
+            "His father, Manoj Kothari, the world champion of 1990, died a week before he won the national title in January.",
+            "He beat Min Sithu Tun of Myanmar 4-2 in the final in Bangkok, in about four and a half hours."
           ],
           "readFrom": "The Hindu",
           "feedImage": null,
@@ -8190,7 +8404,7 @@
           "score": 8.7,
           "addedAt": "2026-12-27T05:04:01.185Z",
           "photo": {
-            "path": "work/photos/sports/photo-sports-5.jpg",
+            "path": "work/photos/sports/own-2026-12-27-sports-4.jpg",
             "credit": "Photo: The Hindu",
             "license": "publisher",
             "pageUrl": "https://www.thehindu.com/sport/sourav-kothari-edges-min-sithu-tun-for-asian-billiards-title-in-bangkok/article71859550.ece",
@@ -8203,7 +8417,124 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “India’s Sourav Kothari beat Min Sithu Tun of Myanmar 4-2 to clinch Asian billiards title in Bangkok”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Sourav Kothari wins India’s, the world’s and Asia’s billiards titles in a year”. The card carries the photograph published with the report.",
+          "theirHeadline": "India’s Sourav Kothari beat Min Sithu Tun of Myanmar 4-2 to clinch Asian billiards title in Bangkok",
+          "ownHeadline": true,
+          "revised": 9,
+          "looked": [
+            {
+              "say": "Only one Indian, Pankaj Advani, had won all three in the same year before him.",
+              "from": [
+                "https://theprint.in/sport/kothari-completes-billiards-grand-slam-adds-asian-crown-to-world-and-national-titles/3137300/",
+                "https://telanganatoday.com/sourav-kothari-wins-asian-title"
+              ]
+            },
+            {
+              "say": "His father, Manoj Kothari, the world champion of 1990, died a week before he won the national title in January.",
+              "from": [
+                "https://www.nationalheraldindia.com/sports/how-sourav-kothari-overcame-a-family-tragedy-to-stay-the-worldbeater",
+                "https://www.newsonair.gov.in/former-world-billiards-champion-manoj-kothari-passes-away-at-67"
+              ]
+            },
+            {
+              "say": "He beat Min Sithu Tun of Myanmar 4-2 in the final in Bangkok, in about four and a half hours.",
+              "from": [
+                "https://theprint.in/sport/kothari-completes-billiards-grand-slam-adds-asian-crown-to-world-and-national-titles/3137300/",
+                "https://goachronicle.com/sourav-kothari-wins-asian-billiards-title-to-complete-rare-grand-slam/"
+              ]
+            },
+            {
+              "say": "His father, Manoj Kothari, was the world champion at billiards in 1990 and died in January; a week after losing him Sourav, who is 42 and from Kolkata, was playing again and won the national title of India.",
+              "from": [
+                "https://www.nationalheraldindia.com/sports/how-sourav-kothari-overcame-a-family-tragedy-to-stay-the-worldbeater",
+                "https://www.newsonair.gov.in/former-world-billiards-champion-manoj-kothari-passes-away-at-67"
+              ]
+            },
+            {
+              "say": "He gave the national title, the first of the three, to his father.",
+              "from": [
+                "https://www.devdiscourse.com/article/sports-games/3781569-emotional-victory-sourav-kotharis-inspiring-triumph-at-national-billiards-championships",
+                "https://www.nationalheraldindia.com/sports/how-sourav-kothari-overcame-a-family-tragedy-to-stay-the-worldbeater"
+              ]
+            }
+          ],
+          "ours": "Only one Indian had done it before him: Pankaj Advani.",
+          "coverLine": "Three titles, one year",
+          "hook": "A week after losing his father, he was playing again.",
+          "send": "someone taught by their father",
+          "told": [
+            "His father, Manoj Kothari, was a world champion at billiards, and so is Sourav, who is 42 and from Kolkata.",
+            "In January he won India's title, in April the world's, and now in Bangkok he has won Asia's as well.",
+            "It took him about four and a half hours to beat Min Sithu Tun of Myanmar, 4-2.",
+            "Only one Indian had won all three in the same year before him, and that was Pankaj Advani.",
+            "And the first of the three, the one he won that January, he gave to his father."
+          ],
+          "toldAt": "2026-12-27T05:13:27.854Z",
+          "whole": {
+            "news": "In January he won India's title, in April the world's, and now in Bangkok he has won Asia's as well.",
+            "matters": "Only one Indian had won all three in the same year before him, and that was Pankaj Advani."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "January",
+              "kind": "list",
+              "title": "One year, three titles",
+              "items": [
+                {
+                  "label": "January: India",
+                  "icon": "trophy"
+                },
+                {
+                  "label": "April: the world",
+                  "icon": "trophy"
+                },
+                {
+                  "label": "December: Asia",
+                  "icon": "trophy"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 3,
+              "word": "four",
+              "kind": "number",
+              "big": "4-2",
+              "small": "after about four and a half hours",
+              "icon": "clock"
+            },
+            {
+              "say": 4,
+              "word": "one",
+              "kind": "number",
+              "big": "Only 2 Indians",
+              "small": "have won all three in one year",
+              "icon": "medal",
+              "stay": true
+            },
+            {
+              "say": 5,
+              "word": "first",
+              "kind": "number",
+              "big": "For his father",
+              "small": "the title he won in January",
+              "icon": "trophy"
+            }
+          ],
+          "pagesAt": "2026-12-27T05:13:28.307Z",
+          "picturePages": [
+            "now:https://theprint.in/sport/kothari-completes-billiards-grand-slam-adds-asian-crown-to-world-and-national-titles/3137300/",
+            "now:https://telanganatoday.com/sourav-kothari-wins-asian-title",
+            "now:https://goachronicle.com/sourav-kothari-wins-asian-billiards-title-to-complete-rare-grand-slam/",
+            "now:https://daijiworld.com/news/newsDisplay?newsID=1340066",
+            "now:https://web.matrixnews.in/news/li5vnq7qpbw3k/sourav-kothari-wins-asian-title-to-complete-billiards-grand-slam",
+            "https://www.nationalheraldindia.com/sports/how-sourav-kothari-overcame-a-family-tragedy-to-stay-the-worldbeater",
+            "https://www.devdiscourse.com/article/sports-games/3781569-emotional-victory-sourav-kotharis-inspiring-triumph-at-national-billiards-championships",
+            "https://www.newsonair.gov.in/former-world-billiards-champion-manoj-kothari-passes-away-at-67",
+            "https://world-billiards.com/sourav-kothari-profile/"
+          ],
+          "where": "Bangkok · Saturday"
         }
       ],
       "posts": [
@@ -8546,7 +8877,7 @@
         {
           "kind": "carousel",
           "id": "sports-4",
-          "story": "India’s Sourav Kothari beat Min Sithu Tun of Myanmar 4-2 to clinch Asian billiards title in Bangkok",
+          "story": "Sourav Kothari wins India’s, the world’s and Asia’s billiards titles in a year",
           "files": [
             "data/editions/2026-12-27/sports/4/slide-1.jpg",
             "data/editions/2026-12-27/sports/4/slide-2.jpg",
@@ -8554,7 +8885,7 @@
           ],
           "cover": "data/editions/2026-12-27/sports/4/slide-1.jpg",
           "small": "data/editions/2026-12-27/sports/4/small.jpg",
-          "drawn": "2026-12-27T05:04:36.960Z",
+          "drawn": "2026-12-27T05:14:09.178Z",
           "alts": "data/editions/2026-12-27/sports/4/alt.json",
           "caption": "data/editions/2026-12-27/caption-sports-4.txt",
           "commentOn": "",
@@ -8908,7 +9239,7 @@
         },
         {
           "headline": "Crypto firm Coinbase hacked, attackers steal 'corporate cash' by exploiting system bug",
-          "display": "Crypto firm Coinbase hacked, attackers steal 'corporate cash' by exploiting system bug",
+          "display": "Coinbase says thieves used a bug to take some of its own money",
           "original": "Crypto firm Coinbase hacked, attackers steal 'corporate cash' by exploiting system bug",
           "truncated": false,
           "lostAttribution": false,
@@ -8985,12 +9316,11 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://timesofindia.indiatimes.com/business/international-business/crypto-exchange-coinbase-hacked-attackers-steal-corporate-cash-by-exploiting-system-bug/articleshow/137074577.cms",
-          "summary": "Coinbase said attackers exploited a deposit bug to steal corporate funds, without affecting customers or operations.",
+          "summary": "Those who track the coins put the loss near $86 million, which Coinbase has not confirmed.",
           "summaryFrom": "standfirst",
           "details": [
-            "Coinbase said attackers exploited a deposit bug to steal corporate funds, without affecting customers or operations.",
-            "Jeff Lunglhofer said the vulnerability was fixed, and Coinbase pursued the attackers while seeking recovery.",
-            "Reports cited USDC and cbBTC withdrawals, but Coinbase withheld total losses."
+            "Those who track the coins put the loss near $86 million, which Coinbase has not confirmed.",
+            "The thieves went in through a bug in how the site handles deposits, on Christmas Day, and it has been mended."
           ],
           "readFrom": "Business Standard",
           "feedImage": "https://static.toiimg.com/photo/msid-137074617,imgsize-55060.cms",
@@ -9018,21 +9348,37 @@
           "tier": "notable",
           "score": 10.05,
           "addedAt": "2026-12-27T05:04:01.185Z",
-          "photo": {
-            "path": "work/photos/business/photo-business-4.jpg",
-            "credit": "Photo: Times of India",
-            "license": "publisher",
-            "pageUrl": "https://timesofindia.indiatimes.com/business/international-business/crypto-exchange-coinbase-hacked-attackers-steal-corporate-cash-by-exploiting-system-bug/articleshow/137074577.cms",
-            "query": "(the feed)",
-            "url": "https://static.toiimg.com/photo/msid-137074617,imgsize-55060.cms",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Crypto firm Coinbase hacked, attackers steal 'corporate cash' by exploiting system bug”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Coinbase says thieves used a bug to take some of its own money”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://timesofindia.indiatimes.com/business/international-business/crypto-exchange-coinbase-hacked-attackers-steal-corporate-cash-by-exploiting-system-bug/articleshow/137074577.cms",
+            "https://static.toiimg.com/photo/msid-137074617,imgsize-55060.cms"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 6,
+          "theirHeadline": "Crypto firm Coinbase hacked, attackers steal 'corporate cash' by exploiting system bug",
+          "ownHeadline": true,
+          "ours": "It says its customers' money was not touched.",
+          "looked": [
+            {
+              "say": "Those who track the coins put the loss near $86 million, which Coinbase has not confirmed.",
+              "from": [
+                "https://en.sedaily.com/finance/2026/12/27/coinbase-loses-86-million-in-company-funds-to-attackers",
+                "https://www.analyticsinsight.net/news/coinbase-reports-us86m-exploit-after-deposit-processing-bug"
+              ]
+            },
+            {
+              "say": "The thieves went in through a bug in how the site handles deposits, on Christmas Day, and it has been mended.",
+              "from": [
+                "https://finance.yahoo.com/markets/crypto/articles/coinbase-says-christmas-day-bug-151230321.html",
+                "https://www.foxbusiness.com/technology/hackers-exploit-coinbase-platform-bug-steal-small-amount-corporate-cash-exchange-says"
+              ]
+            }
+          ]
         }
       ],
       "posts": [
@@ -9359,7 +9705,7 @@
         {
           "kind": "carousel",
           "id": "business-3",
-          "story": "Crypto firm Coinbase hacked, attackers steal 'corporate cash' by exploiting system bug",
+          "story": "Coinbase says thieves used a bug to take some of its own money",
           "files": [
             "data/editions/2026-12-27/business/3/slide-1.jpg",
             "data/editions/2026-12-27/business/3/slide-2.jpg",
@@ -9367,7 +9713,7 @@
           ],
           "cover": "data/editions/2026-12-27/business/3/slide-1.jpg",
           "small": "data/editions/2026-12-27/business/3/small.jpg",
-          "drawn": "2026-12-27T05:04:40.118Z",
+          "drawn": "2026-12-27T05:11:34.286Z",
           "alts": "data/editions/2026-12-27/business/3/alt.json",
           "caption": "data/editions/2026-12-27/caption-business-3.txt",
           "commentOn": "",
@@ -9465,29 +9811,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “India sees surge in research paper retractions since 2020, data shows”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “India sees surge in research paper retractions since 2020, data shows”. The card carries the photograph published with the report.",
+          "withdrawn": "One newsroom only, and other counts of the same thing differ"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "science-1",
-          "story": "India sees surge in research paper retractions since 2020, data shows",
-          "files": [
-            "data/editions/2026-12-27/science/1/slide-1.jpg",
-            "data/editions/2026-12-27/science/1/slide-2.jpg",
-            "data/editions/2026-12-27/science/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-27/science/1/slide-1.jpg",
-          "small": "data/editions/2026-12-27/science/1/small.jpg",
-          "drawn": "2026-12-27T05:04:44.013Z",
-          "alts": "data/editions/2026-12-27/science/1/alt.json",
-          "caption": "data/editions/2026-12-27/caption-science-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
@@ -9505,8 +9833,6 @@
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: \"Karnataka: 9 pilgrims returning from Tirupat…\" — The headline keeps this as somebody’s account; The Indian Express states it as fact: “9 pilgrims killed in road accident in Karnataka on Bengaluru-Mysuru highway”.",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INTERNATIONAL: also carried by The Straits Times, South China Morning Post — not counted as corroboration.",
     "INTERNATIONAL: \"Poland says a Russian drone came down on its…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Russian drone violates Polish airspace, crashes near Ukraine border”.",
@@ -9515,11 +9841,11 @@
     "INTERNATIONAL: \"Israelis march against the new government, a…\" — The headline keeps this as somebody’s account; BBC News states it as fact: “Scores injured as Pro-Netanyahu protesters clash with Israeli police”.",
     "INTERNATIONAL: \"Pakistan bans Al Jazeera from operating in c…\" — The headline keeps this as somebody’s account; BBC News states it as fact: “Al Jazeera network banned from operating in Pakistan”.",
     "INTERNATIONAL: no photo — every candidate failed to download (only 10 KB — furniture, not a photograph)",
-    "INTERNATIONAL: \"Christmas crowd crush kills at least 20 in n…\" — The headline keeps this as somebody’s account; BBC News states it as fact: “Crowd crush kills 21 people waiting for food and Christmas gifts in Nigeria”.",
-    "INTERNATIONAL: \"Christmas crowd crush kills at least 20 in n…\" — The headline says 20 killed; BBC News says 21. Figures like this move — check which is latest.",
-    "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INTERNATIONAL: \"3 Members Of Sheikh Hasina's Awami League Re…\" — The headline states this as fact; Hindustan Times reports it as somebody’s claim: “‘Licence to kill?’: Awami League slams Bangladesh crackdown order; BNP says Sheikh Hasina fomenting unrest”.",
-    "INTERNATIONAL: \"3 Members Of Sheikh Hasina's Awami League Re…\" — Told only by Indian outlets (NDTV, Hindustan Times) — no outlet from any other country is among the sources.",
+    "INTERNATIONAL: \"At least 20 are killed as a Christmas gift c…\" — The headline keeps this as somebody’s account; BBC News states it as fact: “Crowd crush kills 21 people waiting for food and Christmas gifts in Nigeria”.",
+    "INTERNATIONAL: \"At least 20 are killed as a Christmas gift c…\" — The headline says 20 killed; BBC News says 21. Figures like this move — check which is latest.",
+    "INTERNATIONAL: \"Three members of Sheikh Hasina’s party are a…\" — The headline states this as fact; Hindustan Times reports it as somebody’s claim: “‘Licence to kill?’: Awami League slams Bangladesh crackdown order; BNP says Sheikh Hasina fomenting unrest”.",
+    "INTERNATIONAL: \"Three members of Sheikh Hasina’s party are a…\" — Told only by Indian outlets (NDTV, Hindustan Times) — no outlet from any other country is among the sources.",
+    "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "TECHNOLOGY: \"A photo from Apollo 8 may show a Chinese nuc…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: no photo — no picture — the owner’s choice",
     "SPORTS: \"Shafali Verma is the first woman to score 1,…\" — The headline states this as fact; Awaz The Voice reports it as somebody’s claim: “Women's T20: Shafali's unbeaten 61 anchors India's five-wicket win over S Africa”.",
@@ -9532,11 +9858,11 @@
     "BUSINESS: \"At least nine workers are dead after the bla…\" looks like a story you already posted today (“Workers feared trapped after a blast in a banned kind of mine in Meghalaya (reel)”). Posting it would be a second post about the same thing.",
     "BUSINESS: no photo — no picture — the owner’s choice",
     "BUSINESS: the only picture any outlet offered is 686×386 — smaller than the card, so it will look soft.",
-    "SCIENCE & HEALTH: \"India sees surge in research paper retractio…\" has only ONE newsroom behind it.",
+    "BUSINESS: no photo — no picture — the owner’s choice",
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
-    "7 of 28 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "3 of 24 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-27T05:02:36.370Z",
-  "checkedAt": "2026-12-27T03:48:20.466Z",
+  "revisedAt": "2026-12-27T05:14:06.084Z",
+  "checkedAt": "2026-12-27T05:04:01.185Z",
   "toppedAt": "2026-12-27T05:04:01.185Z"
 }

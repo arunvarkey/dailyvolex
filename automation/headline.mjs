@@ -52,8 +52,11 @@ export function retitle(section, story, line) {
    it (2026-12-22: Aston Villa's five cards became two). Null when none is
    left: another headline is wanted. */
 export function linesUnder(story) {
-  const lines = (story.details || []).filter(l => detailLinesOf({ ...story, details: [l], summary: l }).length);
-  return (story.details || []).length && !lines.length ? null : lines;
+  const all = story.details || [], lead = all.find(l => detailLinesOf({ ...story, details: [l], summary: l }).length);
+  if (!lead) return all.length ? null : [];
+  /* Only the first has to stand by itself. "Infosys went from 8,886 names to 759." and "It came after America put a fee on…" cannot open a
+     card, and each was asked to: two of the three lines looked up for the visa post were gone, and nothing said so (2026-12-27). */
+  return [lead, ...all.filter(l => l !== lead && detailLinesOf({ ...story, details: [lead, l], summary: lead }).includes(l))];
 }
 
 /* A line that is wrong, or one side's, is left off the cards ("at least 19 people", which was Pakistan's count of
@@ -103,6 +106,7 @@ async function main() {
   const now0 = story.display || story.headline, { was, now } = say || clear ? retitle(section, story, line) : { was: now0, now: now0 };
   const lines = linesUnder(story);
   if (!lines) throw new Error(`not set on ${postId}: every line of its second card says this headline again; say another part of the story`);
+  for (const l of (story.details || []).filter(x => !lines.includes(x))) console.log(`🟠 ${postId}: left off, it says again what is said: “${l}”`);
   if (lines.length) { story.details = lines; story.summary = lines[0]; }
   stamp(edition, story);
   const { server, port } = await serve(ROOT);

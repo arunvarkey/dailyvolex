@@ -12079,6 +12079,10 @@ ok('and the word above the headline follows the desk',
       const H = await import('./headline.mjs'), l1 = 'Alysson scores twice as ten-man Aston Villa win at Chelsea', l2 = 'The home side twice had goals ruled out by VAR in the second half.';
       return H.linesUnder({ headline: 'x', display: 'Aston Villa win at Chelsea with ten men, Alysson scoring twice', details: [l1, l2] }).join() === l2
         && H.linesUnder({ headline: 'x', display: 'Aston Villa win at Chelsea with ten men, Alysson scoring twice', details: [l1] }) === null; })());
+    ok('only the first line of a card has to stand by itself: those after it are not lost for beginning with "It"', await (async () => {
+      const H = await import('./headline.mjs'), d = ['Approvals still rose this year, to 2,108 for Infosys, but most of them were old cases.', 'It came after America put a fee of $100,000 on some new ones, in September 2025.', 'TCS and Infosys ask for over 90% fewer new H-1B visas for America.'];
+      const got = H.linesUnder({ headline: 'x', display: 'TCS and Infosys ask for over 90% fewer new H-1B visas for America', details: d });
+      return got.length === 2 && got[0] === d[0] && got[1] === d[1]; })());
     ok('a line that is wrong is left off the cards by its own words, never the wrong one and never the last', await (async () => {
       const { leaveOff } = await import('./headline.mjs'), of = () => ({ details: ['The strikes killed at least 19 people.', 'The strikes were on Wednesday.'] }), no = f => { try { f(); return false; } catch { return true; } };
       const st = of(); leaveOff(st, ['at least 19 people']);
