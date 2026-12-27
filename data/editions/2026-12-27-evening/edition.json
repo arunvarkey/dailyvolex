@@ -6116,15 +6116,16 @@
               "stay": true
             }
           ],
-          "pagesAt": "2026-12-27T11:40:11.519Z",
+          "pagesAt": "2026-12-27T12:23:09.914Z",
           "picturePages": [
-            "now:https://hoydiario.es/noticias/internacional/cuba/cuba-aprueba-neuralcim-alzheimer-gotas-nasales.html",
-            "now:https://www.infobae.com/america/agencias/2026/12/26/medicamento-cubano-neuralcim-obtiene-registro-sanitario-para-tratar-el-alzheimer/",
-            "now:https://www.acn.cu/salud/otorgan-registro-sanitario-a-medicamento-neuralcim-contra-el-alzheimer",
+            "now:https://oncubanews.com/en/cuba/neuralcim-granted-full-marketing-authorization-in-cuba-for-alzheimers-treatment/",
             "now:https://oncubanews.com/cuba/ciencia/salud-en-cuba/neuralcim-obtiene-el-registro-sanitario-definitivo-en-cuba-para-el-tratamiento-del-alzheimer/",
-            "now:https://www.telesurenglish.net/cubas-cecmed-approves-havana-developed-alzheimers-drug-neuralcim/",
+            "now:https://www.acn.cu/salud/otorgan-registro-sanitario-a-medicamento-neuralcim-contra-el-alzheimer",
+            "now:https://www.infobae.com/america/agencias/2026/12/26/medicamento-cubano-neuralcim-obtiene-registro-sanitario-para-tratar-el-alzheimer/",
+            "https://peoplesdispatch.org/2022/08/16/cuba-strides-ahead-in-research-of-new-alzheimers-treatment/",
             "https://www.cubadebate.cu/especiales/2025/03/08/teresita-rodriguez-obaya-una-vida-por-la-ciencia/",
-            "https://www.cubadebate.cu/especiales/2026/08/27/en-cuba-busco-lo-que-eeuu-le-niega-a-mi-madre-esperanza-contra-el-alzheimer/"
+            "https://en.wikipedia.org/wiki/Center_of_Molecular_Immunology",
+            "https://www.peoplesworld.org/article/u-s-blockade-targets-cubas-belief-that-everyone-deserves-to-be-healthy/"
           ],
           "carriedFrom": "2026-12-27-midday science-5",
           "moving": {
@@ -6139,6 +6140,20 @@
             {
               "url": "https://www.acn.cu/images/2026/12/24/0-24-medicamento.jpg",
               "page": "https://www.acn.cu/salud/otorgan-registro-sanitario-a-medicamento-neuralcim-contra-el-alzheimer"
+            }
+          ],
+          "pictureAt": [
+            {
+              "match": "0-24-medicamento",
+              "say": 1,
+              "word": "holds"
+            }
+          ],
+          "pictureHold": [
+            {
+              "match": "s1-1798365412",
+              "at": 0.32,
+              "top": 0
             }
           ]
         }
@@ -6921,10 +6936,8 @@
               }
             ],
             "ear": {
-              "heard": 0.965,
-              "bad": [
-                "the ending is not clear: “Follow us for more.”"
-              ]
+              "heard": 0.992,
+              "bad": []
             },
             "tries": 1
           }
