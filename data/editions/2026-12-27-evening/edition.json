@@ -7669,7 +7669,7 @@
           ],
           "where": "Paris · Sunday",
           "moving": {
-            "at": "2026-12-27T17:04:44.960Z",
+            "at": "2026-12-27T17:18:25.215Z",
             "made": "world-6-moving"
           },
           "hadPictures": [
@@ -7703,15 +7703,17 @@
             },
             {
               "url": "https://gazetmagazine.com/_next/image?url=%2Fmedia%2Fbhv-marais-dome-rue-de-rivoli-2014-rymb.jpg&w=1200&q=90",
-              "page": "https://gazetmagazine.com/stories/bhv-marais-closing-paris-department-store-170-years-shein-liquidation"
+              "page": "https://gazetmagazine.com/stories/bhv-marais-closing-paris-department-store-170-years-shein-liquidation",
+              "file": true
             },
             {
               "url": "https://gazetmagazine.com/_next/image?url=%2Fmedia%2Fbhv-bazar-de-l-hotel-de-ville-lettering-2010.jpg&w=1200&q=90",
-              "page": "https://gazetmagazine.com/stories/bhv-marais-closing-paris-department-store-170-years-shein-liquidation"
+              "page": "https://gazetmagazine.com/stories/bhv-marais-closing-paris-department-store-170-years-shein-liquidation",
+              "file": true
             },
             {
-              "url": "https://www.letribunaldunet.fr/wp-content/uploads/2026/12/bhv-660-salaries-apprennent-a-noel-que-le-magasin-du-marai-2.jpg",
-              "page": "https://www.letribunaldunet.fr/argent/bhv-fermeture-definitive-dimanche-660-salaries.html"
+              "url": "https://www.franceinfo.fr/pictures/sVDn77uTP5bPy0cHqPwcNFkb_Ts/1200x1200/2026/12/27/6b30c16d0d2b7033693027.jpg",
+              "page": "https://franceinfo.fr/economie/commerce/reportage-c-est-la-chute-totale-on-est-tous-tristes-apres-170-ans-d-existence-le-bhv-vit-ses-dernieres-heures_8345768.html"
             }
           ],
           "photoPassed": [
@@ -8478,11 +8480,11 @@
           "caption": "data/editions/2026-12-27-evening/caption-world-6-moving.txt",
           "alts": "",
           "coverKey": "1|Goodbye to a shop",
-          "drawn": "2026-12-27T17:04:44.960Z",
+          "drawn": "2026-12-27T17:18:25.215Z",
           "seconds": 41,
           "checked": null,
           "motion": {
-            "made": "2026-12-27T17:04:44.960Z",
+            "made": "2026-12-27T17:18:25.215Z",
             "script": "It opened in 1856, and no buyer could be found to save it.",
             "headline": "Paris’s BHV, the shop that sold everything, closes after 170 years",
             "figures": [
@@ -8493,7 +8495,7 @@
             "cut": 3,
             "form": 20,
             "signOff": "Which shop would you miss most?",
-            "asked": "[null,null,null,{\"where\":\"Paris · Sunday\"}]",
+            "asked": "[null,null,null,{\"old\":[\"rue-de-rivoli-2014\",\"lettering-2010\"]},{\"where\":\"Paris · Sunday\"}]",
             "pagesAt": "2026-12-27T16:47:02.478Z",
             "send": "someone who loves old shops",
             "better": [
@@ -8508,7 +8510,7 @@
               "wpm": 168,
               "sharp": 1024,
               "asks": 2,
-              "mine": 0.28,
+              "mine": 0.39,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
@@ -8532,52 +8534,56 @@
                 1
               ],
               [
-                6.4,
-                2
+                5.2,
+                1
               ],
               [
-                8.7,
-                3
+                7.6,
+                10
+              ],
+              [
+                9.9,
+                10
               ],
               [
                 11.9,
-                4
+                2
               ],
               [
                 14.8,
-                10
-              ],
-              [
-                17.2,
-                10
-              ],
-              [
-                19.1,
                 11
               ],
               [
-                22.1,
-                5
+                17.2,
+                11
               ],
               [
-                24.5,
-                6
-              ],
-              [
-                27.1,
-                7
-              ],
-              [
-                30,
-                8
-              ],
-              [
-                33.2,
+                19.1,
                 12
               ],
               [
+                22.1,
+                3
+              ],
+              [
+                24.5,
+                4
+              ],
+              [
+                27.1,
+                5
+              ],
+              [
+                30,
+                6
+              ],
+              [
+                33.2,
+                13
+              ],
+              [
                 36.5,
-                9
+                7
               ]
             ],
             "partsAt": [
@@ -8590,6 +8596,30 @@
             ],
             "narration": "They queued in Paris to say goodbye to a shop. It was the BHV, opposite the city hall, which had sold the city everything from tools to luxury pens since 1856, and on Sunday evening it closed for good. The Eiffel Tower is 33 years younger. But it had been in trouble for a long time, and a deal with Shein, the Chinese fashion site, caused a row that hurt it more. One buyer did want to save it, until he could not agree terms with the owners of the building. So more than 600 people are losing their jobs, just as the year ends.",
             "scenes": [
+              {
+                "say": 1,
+                "word": "everything",
+                "kind": "list",
+                "title": "All under one roof",
+                "items": [
+                  {
+                    "label": "Tools",
+                    "icon": "hammer"
+                  },
+                  {
+                    "label": "Furniture and lamps",
+                    "icon": "house"
+                  },
+                  {
+                    "label": "Clothes",
+                    "icon": "store"
+                  },
+                  {
+                    "label": "Luxury pens",
+                    "icon": "scroll-text"
+                  }
+                ]
+              },
               {
                 "say": 2,
                 "word": "Eiffel",
@@ -8686,26 +8716,28 @@
                 "url": "https://gazetmagazine.com/_next/image?url=%2Fmedia%2Fbhv-marais-dome-rue-de-rivoli-2014-rymb.jpg&w=1200&q=90",
                 "pageUrl": "https://gazetmagazine.com/stories/bhv-marais-closing-paris-department-store-170-years-shein-liquidation",
                 "look": "96c8b12929293b59",
-                "middle": "139cb86c4c68a998"
+                "middle": "139cb86c4c68a998",
+                "file": true
               },
               {
                 "url": "https://gazetmagazine.com/_next/image?url=%2Fmedia%2Fbhv-bazar-de-l-hotel-de-ville-lettering-2010.jpg&w=1200&q=90",
                 "pageUrl": "https://gazetmagazine.com/stories/bhv-marais-closing-paris-department-store-170-years-shein-liquidation",
                 "look": "3676e73932cdccb2",
-                "middle": "63e34778304e8e70"
+                "middle": "63e34778304e8e70",
+                "file": true
               },
               {
-                "url": "https://www.letribunaldunet.fr/wp-content/uploads/2026/12/bhv-660-salaries-apprennent-a-noel-que-le-magasin-du-marai-2.jpg",
-                "pageUrl": "https://www.letribunaldunet.fr/argent/bhv-fermeture-definitive-dimanche-660-salaries.html",
-                "look": "990c95c1d1d5a5a1",
-                "middle": "39843284b0b7e2e0"
+                "url": "https://www.franceinfo.fr/pictures/sVDn77uTP5bPy0cHqPwcNFkb_Ts/1200x1200/2026/12/27/6b30c16d0d2b7033693027.jpg",
+                "pageUrl": "https://franceinfo.fr/economie/commerce/reportage-c-est-la-chute-totale-on-est-tous-tristes-apres-170-ans-d-existence-le-bhv-vit-ses-dernieres-heures_8345768.html",
+                "look": "0d654a187c7c7e9e",
+                "middle": "0d654a187c7c7e9e"
               }
             ],
             "ear": {
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -13745,6 +13777,6 @@
     "7 of 27 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T17:07:33.736Z",
-  "revisedAt": "2026-12-27T17:09:00.565Z",
+  "revisedAt": "2026-12-27T17:18:25.215Z",
   "checkedAt": "2026-12-27T17:07:33.736Z"
 }
