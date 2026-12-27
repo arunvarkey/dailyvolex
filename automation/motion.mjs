@@ -576,10 +576,11 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     if (isPicture(link)) { groups.push({ tries: [link], pageUrl: link, who: new URL(link).hostname, file: !now, had: true }); continue; }
     if (again) continue;
     const shown = await imagesFromArticle(link, { source: null, gallery: p.startsWith('gallery:') });
-    const title = !shown.length && wikiTitle(link), lead = title ? await wikiLead(title) : null;
-    if (lead) { say(`  pictures: ${title} — ${lead.file}, its article's lead picture`); groups.push({ tries: [lead.url], pageUrl: link, who: title, file: true }); continue; }
+    // Wikipedia is asked for the lead picture itself: its page opened as a newsroom's gave a hippopotamus's Reel none (2026-12-27).
+    const title = wikiTitle(link), lead = title ? await wikiLead(title) : null;
+    if (title) { say(`  pictures: ${title} — ${lead ? `${lead.file}, its article's lead picture` : 'its article leads with no photograph'}`); shown.unshift(...(lead ? [{ url: lead.url }] : [])); }
     if (!shown.length) say(`  pictures: ${new URL(link).hostname} — the page named for it gave none`);
-    for (const im of shown.slice(0, 5)) groups.push({ tries: [...biggerVariants(im.url), im.url], pageUrl: link, who: new URL(link).hostname, file: !now });
+    for (const im of shown.slice(0, 5)) groups.push({ tries: [...biggerVariants(im.url), im.url], pageUrl: link, who: new URL(link).hostname, file: !now, named: true });
   }
   const seen = new Set([story.photo?.url].filter(Boolean));
   let n = 0;
@@ -590,7 +591,11 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     /* Where only some are to be shown (scenes.mjs --only), another is not even fetched. It was, and left out by `take`; and when it was then
        found to be two pictures in one, the last good one was thrown away for it: both astronauts' portraits, the same hour (2026-12-24). */
     const tries = g.tries.filter(u => (!only.length || only.some(x => String(u).includes(x))) && !seen.has(u) && !passedOver(story, u, g.pageUrl) && !others.has(u) && !MARKED.test(u) && !madeUp(u) && (!OFTEN_MARKED.test(u) || g.had || (story.onlyPictures || []).some(x => u.includes(x))));
-    if (!tries.length) continue;
+    if (!tries.length) {
+      // Said, for a page named by hand: a picture asked for went missing without a word.
+      const u = g.tries.at(-1); if (g.named && !seen.has(u)) say(`  pictures: ${g.who} — ${String(u).slice(0, 120)}: ${only.length && !only.some(x => String(u).includes(x)) ? 'not among the ones asked for (--only)' : passedOver(story, u, g.pageUrl) ? 'passed over before' : others.has(u) ? 'in another Reel' : 'marked, or made up of several'}`);
+      continue;
+    }
     tries.forEach(u => seen.add(u));
     if (tries.some(isStockish)) { say(`  pictures: ${g.who || 'a newsroom'} — a stock or library picture, passed over`); continue; }
     if (tries.some(u => isPlate(u) && !plateAsked(story, u))) { say(`  pictures: ${g.who || 'a page'} — a journal's plate, with letters on it: passed over (scenes.mjs --only or --crop names one that shows the thing)`); continue; }

@@ -88,7 +88,7 @@
         g.fillStyle = i === n - 1 ? RUST : INK; g.beginPath(); g.arc(x, y, 22 * k, 0, 7); g.fill();
         g.globalAlpha = clamp(k); const dx = (1 - clamp(k)) * 40;
         const size = n > 4 ? 70 : 84;
-        text(g, it.y, x + 64 + dx, y + (it.t ? -2 : size * 0.36), { size, family: SERIF, weight: 700, colour: i === n - 1 ? RUST : INK });
+        text(g, it.y, x + 64 + dx, y + (it.t ? -2 : size * 0.36), { size, family: SERIF, weight: 700, colour: i === n - 1 ? RUST : INK, most: w - x - 110 });   // smaller, never cut: "45 million+ years ago" lost its end at the edge (2026-12-27)
         if (it.t) text(g, it.t, x + 66 + dx, y + 48, { size: 42, weight: 700, colour: INK, most: w - x - 110 });
         g.globalAlpha = 1;
       });
