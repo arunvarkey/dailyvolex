@@ -515,7 +515,7 @@
       "stories": [
         {
           "headline": "Elephant killed as train hits herd fighting on tracks in Jharkhand",
-          "display": "Elephant killed as train hits herd fighting on tracks in Jharkhand",
+          "display": "Elephants gather around one of their own, killed by a train in Jharkhand",
           "original": "Elephant killed as train hits herd fighting on tracks in Jharkhand",
           "truncated": false,
           "lostAttribution": false,
@@ -592,8 +592,6 @@
               "The presence of the remaining elephants near the accident site has added to the challenges facing rescue and restoration teams."
             ],
             [
-              "Officials need to ensure that the derailed train is safely brought back onto the tracks while also preventing further harm to the elephants.",
-              "The movement of the herd is being treated as a key concern during the restoration work, as the animals could pose a risk to personnel working at the site.",
               "The incident has also brought attention to the risks faced by elephants while crossing railway tracks in forested areas."
             ]
           ],
@@ -615,21 +613,132 @@
           "section": "india",
           "tier": "lead",
           "score": 15.5,
-          "photo": {
-            "path": "work/photos/india/photo-india-2.jpg",
-            "credit": "Photo: India Today",
-            "license": "publisher",
-            "pageUrl": "https://www.indiatoday.in/india/story/jharkhand-elephant-collision-derails-koderma-barkakana-passenger-train-wheel-3069508-2026-12-27?utm_source=rss",
-            "query": "(the feed)",
-            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/elephant-dead-272344983-16x9_0.jpg?VersionId=O95umvv17e_UCJDLFlSYZG3.GEPqot8I",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Elephant killed as train hits herd fighting on tracks in Jharkhand”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Elephants gather around one of their own, killed by a train in Jharkhand”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.indiatoday.in/india/story/jharkhand-elephant-collision-derails-koderma-barkakana-passenger-train-wheel-3069508-2026-12-27?utm_source=rss",
+            "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/elephant-dead-272344983-16x9_0.jpg?VersionId=O95umvv17e_UCJDLFlSYZG3.GEPqot8I"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 9,
+          "theirHeadline": "Elephant killed as train hits herd fighting on tracks in Jharkhand",
+          "ownHeadline": true,
+          "ours": "The rest of the herd stayed by the track, and the train could not be moved safely.",
+          "looked": [
+            {
+              "say": "At least 79 elephants were killed by trains in India in the five years to 2025.",
+              "from": [
+                "https://www.theweek.in/wire-updates/national/2025/08/18/del73-lsq-env-elephants.html",
+                "https://www.millenniumpost.in/nation/environment-ministry-informs-parl-79-elephants-died-in-train-collisions-in-last-5-years-623586"
+              ]
+            },
+            {
+              "say": "The herd of about 30 wild elephants gathered around the body, close to the track, and it was not safe to move the train.",
+              "from": [
+                "https://www.etvbharat.com/en/state/elephant-dies-after-koderma-barkakana-passenger-train-hits-herd-of-tuskers-in-hazaribag-enn26122701565",
+                "https://newsd.in/koderma-barkakana-train-hits-elephant-herd-in-hazaribagh-one-dead/"
+              ]
+            },
+            {
+              "say": "Nobody on the train was hurt, and its passengers were sent on by bus.",
+              "from": [
+                "https://odishabytes.com/elephant-killed-as-koderma-barkakana-train-hits-herd-in-jharkhand-services-affected/",
+                "https://www.uniindia.com/east-india/accident-jharkhand-elephant-train/291017"
+              ]
+            },
+            {
+              "say": "A cable laid along the rails can hear elephants coming and warns the driver: by February it worked on 141 kilometres, and 981 more had been ordered.",
+              "from": [
+                "https://ddnews.gov.in/en/indian-railways-deploys-ai-based-intrusion-detection-system-to-prevent-elephant-deaths-on-tracks/",
+                "https://thenewsmill.com/2026/02/indian-railways-introduces-ai-system-to-prevent-elephant-train-collisions/",
+                "https://thebetterindia.com/wildlife/gajraj-ai-indian-railways-elephant-detection-forest-tracks-12256162"
+              ]
+            }
+          ],
+          "coverLine": "The herd that stayed",
+          "hook": "After the train hit it, the others would not leave.",
+          "send": "someone who loves elephants",
+          "told": [
+            "They are wild elephants, a herd of about 30 in Hazaribagh, Jharkhand, and early on Sunday a passenger train killed one of them.",
+            "The rest gathered around the body, so close to the track that it was not safe to move the train.",
+            "Nobody on board was hurt, and the passengers were sent on by bus.",
+            "But at least 79 elephants were killed by trains in India in five years, even though there is a cable that can hear them coming.",
+            "It is laid along the rails and warns the driver, and by February it worked on 141 kilometres, with 981 more ordered."
+          ],
+          "toldAt": "2026-12-27T12:09:48.212Z",
+          "whole": {
+            "news": "They are wild elephants, a herd of about 30 in Hazaribagh, Jharkhand, and early on Sunday a passenger train killed one of them.",
+            "matters": "But at least 79 elephants were killed by trains in India in five years, even though there is a cable that can hear them coming."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "Hazaribagh",
+              "kind": "map",
+              "map": "india",
+              "marks": [
+                {
+                  "id": "jh",
+                  "label": "Hazaribagh, Jharkhand",
+                  "ll": [
+                    23.99,
+                    85.36
+                  ]
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "hurt",
+              "kind": "number",
+              "big": "Nobody hurt",
+              "small": "on board the train",
+              "icon": "train-front"
+            },
+            {
+              "say": 4,
+              "word": "79",
+              "kind": "number",
+              "big": "79 elephants",
+              "small": "killed by trains in five years",
+              "icon": "paw-print"
+            },
+            {
+              "say": 5,
+              "word": "141",
+              "kind": "bars",
+              "items": [
+                {
+                  "n": 141,
+                  "label": "Kilometres working by February"
+                },
+                {
+                  "n": 981,
+                  "label": "Kilometres ordered"
+                }
+              ],
+              "unit": "km",
+              "stay": true
+            }
+          ],
+          "pagesAt": "2026-12-27T12:09:48.312Z",
+          "picturePages": [
+            "now:https://www.etvbharat.com/en/state/elephant-dies-after-koderma-barkakana-passenger-train-hits-herd-of-tuskers-in-hazaribag-enn26122701565",
+            "now:https://www.deccanherald.com/india/train-hits-elephant-in-jharkhands-hazaribag-derails-after-collision-4269050",
+            "now:https://odishabytes.com/elephant-killed-as-koderma-barkakana-train-hits-herd-in-jharkhand-services-affected/",
+            "now:https://www.joharlive.com/news/major-train-accident-in-hazaribagh-passenger-train-hits-a-herd-of-elephants-one-elephant-killed-front-wheel-derails/",
+            "now:https://newsd.in/koderma-barkakana-train-hits-elephant-herd-in-hazaribagh-one-dead/",
+            "now:https://www.aajtak.in/india/jharkhand/story/elephant-killed-collides-koderma-barkakana-passenger-train-hazaribagh-ntc-rmxk-rptc-2732232-2026-12-27",
+            "now:https://www.prabhatkhabar.com/state/jharkhand/hazaribagh/hazaribagh-charhi-elephant-train-accident",
+            "now:https://azadsipahi.in/hazaribagh-koderma-barkakana-passenger-train-elephant-collision/12/2026/",
+            "now:https://www.uniindia.com/east-india/accident-jharkhand-elephant-train/291017",
+            "https://thebetterindia.com/wildlife/gajraj-ai-indian-railways-elephant-detection-forest-tracks-12256162"
+          ],
+          "where": "Hazaribagh · Sunday"
         },
         {
           "headline": "Bengal: The six police ‘gunfight’ killings before protests over truck driver’s death",
@@ -744,11 +853,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bengal: The six police ‘gunfight’ killings before protests over truck driver’s death”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bengal: The six police ‘gunfight’ killings before protests over truck driver’s death”.",
+          "withdrawn": "The same story as our Bengal drivers post, which already says how many the police have shot"
         },
         {
           "headline": "RTI activist shot dead by three motorcycle-borne men in Delhi's Dwarka",
-          "display": "RTI activist shot dead by three motorcycle-borne men in Delhi's Dwarka",
+          "display": "RTI activist who complained of illegal buildings is shot dead in Delhi",
           "original": "RTI activist shot dead by three motorcycle-borne men in Delhi's Dwarka",
           "truncated": false,
           "lostAttribution": false,
@@ -829,8 +939,6 @@
               "The attackers reportedly fired three rounds at Jha."
             ],
             [
-              "Preliminary findings also revealed that a case had been registered against Jha in 2008 under Section 308 of the Indian Penal Code (IPC).",
-              "Jha reportedly identified himself as an RTI activist.",
               "Recently, a building comprising 18 flats was demolished following bulldozer action, allegedly after he filed an RTI application."
             ]
           ],
@@ -852,25 +960,25 @@
           "section": "india",
           "tier": "lead",
           "score": 15.35,
-          "photo": {
-            "path": "work/photos/india/photo-india-4.jpg",
-            "credit": "Photo: Deccan Herald",
-            "license": "publisher",
-            "pageUrl": "https://www.deccanherald.com/india/rti-activist-shot-dead-by-three-motorcycle-borne-men-in-delhis-dwarka-4269062",
-            "query": "(the feed)",
-            "url": "https://cf-images.assettype.com/deccanherald/2026-12-25/zra71ero/v.avif",
-            "size": "900×506",
-            "edge": 900,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “RTI activist shot dead by three motorcycle-borne men in Delhi's Dwarka”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “RTI activist who complained of illegal buildings is shot dead in Delhi”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.deccanherald.com/india/rti-activist-shot-dead-by-three-motorcycle-borne-men-in-delhis-dwarka-4269062",
+            "https://cf-images.assettype.com/deccanherald/2026-12-25/zra71ero/v.avif"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 3,
+          "ours": "A building of 18 flats was pulled down, reportedly after he asked about it.",
+          "theirHeadline": "RTI activist shot dead by three motorcycle-borne men in Delhi's Dwarka",
+          "ownHeadline": true
         },
         {
           "headline": "Odisha hooch tragedy: Prime accused arrested in Ranchi",
-          "display": "Odisha hooch tragedy: Prime accused arrested in Ranchi",
+          "display": "Prime accused in Odisha’s illegal liquor deaths is arrested in Ranchi",
           "original": "Odisha hooch tragedy: Prime accused arrested in Ranchi",
           "truncated": false,
           "lostAttribution": false,
@@ -936,17 +1044,15 @@
           "sharePick": true,
           "passOn": true,
           "link": "https://www.deccanherald.com/india/odisha-hooch-tragedy-prime-accused-arrested-in-ranchi-4269070",
-          "summary": "According to police, Bihar native Indrajit Gupta was the kingpin of a syndicate that supplied illicit liquor in the northern region of Odisha.",
+          "summary": "Police had visited Chhattisgarh, Jharkhand, Uttar Pradesh and Bihar in search of him following the deaths.",
           "summaryFrom": "article",
           "details": [
-            "According to police, Bihar native Indrajit Gupta was the kingpin of a syndicate that supplied illicit liquor in the northern region of Odisha.",
             "Police had visited Chhattisgarh, Jharkhand, Uttar Pradesh and Bihar in search of him following the deaths.",
-            "Investigations revealed that Gupta supplied spurious liquor to Gobinda Chandra Nayak of Ada village, under Simulia Police Station."
+            "At least 36 people died after drinking illegal liquor in Balasore, Odisha."
           ],
           "readFrom": "Hindustan Times",
           "more": [
             [
-              "Nayak then distributed the liquor through a network of local retailers.",
               "The police had earlier arrested 27 accused people in connection with the case, the police chief said.",
               "The Crime Branch took over the investigation of the case on December 4 and registered a case under relevant sections of the Bharatiya Nyaya Sanhita, the Odisha Excise Act, and the Food Safety and Standards Act."
             ],
@@ -980,7 +1086,21 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Odisha hooch tragedy: Prime accused arrested in Ranchi”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Prime accused in Odisha’s illegal liquor deaths is arrested in Ranchi”.",
+          "ours": "27 other people had been arrested before him.",
+          "revised": 2,
+          "looked": [
+            {
+              "say": "At least 36 people died after drinking illegal liquor in Balasore, Odisha.",
+              "from": [
+                "https://odishatv.in/odisha/simulia-hooch-tragedy-mastermind-ranjit-bihari-arrested-in-ranchi-network-under-scanner-12953549",
+                "https://odishabytes.com/simulia-hooch-tragedy-prime-accused-arrested-from-ranchi-with-female-associate/",
+                "https://kalingatv.com/odisha/simulia-liquor-deaths-key-accused-ranjit-gupta-arrested-in-ranchi"
+              ]
+            }
+          ],
+          "theirHeadline": "Odisha hooch tragedy: Prime accused arrested in Ranchi",
+          "ownHeadline": true
         },
         {
           "headline": "AIADMK general council adopts 19 resolutions targeting TVK government, reaffirms faith in Palaniswami",
@@ -1097,7 +1217,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “AIADMK general council adopts 19 resolutions targeting TVK government, reaffirms faith in Palaniswami”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “AIADMK general council adopts 19 resolutions targeting TVK government, reaffirms faith in Palaniswami”. The card carries the photograph published with the report.",
+          "withdrawn": "A party's resolutions against the government: talk"
         },
         {
           "headline": "'Won't Kill You, I'm A Comedy Piece': How Brutal Killing Of Coimbatore Techie Unfolded",
@@ -1215,7 +1336,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Won't Kill You, I'm A Comedy Piece': How Brutal Killing Of Coimbatore Techie Unfolded”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Won't Kill You, I'm A Comedy Piece': How Brutal Killing Of Coimbatore Techie Unfolded”. The card carries the photograph published with the report.",
+          "withdrawn": "A brutal killing told in the accused's words, from police sources"
         },
         {
           "headline": "Amazon, Google, Infosys Got Most H-1B Visa Approvals In Fiscal Year 2026: Report",
@@ -1328,7 +1450,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Amazon, Google, Infosys Got Most H-1B Visa Approvals In Fiscal Year 2026: Report”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Amazon, Google, Infosys Got Most H-1B Visa Approvals In Fiscal Year 2026: Report”. The card carries the photograph published with the report.",
+          "withdrawn": "The same subject as the American visa Reel posted today, in one line, with a computer-made picture of logos"
         },
         {
           "headline": "Sheikh Hasina likely to arrive in Kolkata today, security tightened along India-Bangladesh border",
@@ -1445,7 +1568,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sheikh Hasina likely to arrive in Kolkata today, security tightened along India-Bangladesh border”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sheikh Hasina likely to arrive in Kolkata today, security tightened along India-Bangladesh border”. The card carries the photograph published with the report.",
+          "withdrawn": "Her party says she is coming today; nobody has confirmed it. It is told when she arrives, or crosses"
         },
         {
           "headline": "Driver Rubel Sheikh's Death In 'Police Encounter' In Bengal Sparks Statewide Protest",
@@ -2425,7 +2549,7 @@
         {
           "kind": "carousel",
           "id": "india-1",
-          "story": "Elephant killed as train hits herd fighting on tracks in Jharkhand",
+          "story": "Elephants gather around one of their own, killed by a train in Jharkhand",
           "files": [
             "data/editions/2026-12-27-evening/india/1/slide-1.jpg",
             "data/editions/2026-12-27-evening/india/1/slide-2.jpg",
@@ -2435,7 +2559,7 @@
           ],
           "cover": "data/editions/2026-12-27-evening/india/1/slide-1.jpg",
           "small": "data/editions/2026-12-27-evening/india/1/small.jpg",
-          "drawn": "2026-12-27T12:04:23.498Z",
+          "drawn": "2026-12-27T12:09:34.760Z",
           "alts": "data/editions/2026-12-27-evening/india/1/alt.json",
           "caption": "data/editions/2026-12-27-evening/caption-india-1.txt",
           "commentOn": "",
@@ -2444,28 +2568,8 @@
         },
         {
           "kind": "carousel",
-          "id": "india-2",
-          "story": "Bengal: The six police ‘gunfight’ killings before protests over truck driver’s death",
-          "files": [
-            "data/editions/2026-12-27-evening/india/2/slide-1.jpg",
-            "data/editions/2026-12-27-evening/india/2/slide-2.jpg",
-            "data/editions/2026-12-27-evening/india/2/slide-3.jpg",
-            "data/editions/2026-12-27-evening/india/2/slide-4.jpg",
-            "data/editions/2026-12-27-evening/india/2/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-27-evening/india/2/slide-1.jpg",
-          "small": "data/editions/2026-12-27-evening/india/2/small.jpg",
-          "drawn": "2026-12-27T12:04:28.481Z",
-          "alts": "data/editions/2026-12-27-evening/india/2/alt.json",
-          "caption": "data/editions/2026-12-27-evening/caption-india-2.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-3",
-          "story": "RTI activist shot dead by three motorcycle-borne men in Delhi's Dwarka",
+          "story": "RTI activist who complained of illegal buildings is shot dead in Delhi",
           "files": [
             "data/editions/2026-12-27-evening/india/3/slide-1.jpg",
             "data/editions/2026-12-27-evening/india/3/slide-2.jpg",
@@ -2475,7 +2579,7 @@
           ],
           "cover": "data/editions/2026-12-27-evening/india/3/slide-1.jpg",
           "small": "data/editions/2026-12-27-evening/india/3/small.jpg",
-          "drawn": "2026-12-27T12:04:33.811Z",
+          "drawn": "2026-12-27T12:10:30.179Z",
           "alts": "data/editions/2026-12-27-evening/india/3/alt.json",
           "caption": "data/editions/2026-12-27-evening/caption-india-3.txt",
           "commentOn": "",
@@ -2485,7 +2589,7 @@
         {
           "kind": "carousel",
           "id": "india-4",
-          "story": "Odisha hooch tragedy: Prime accused arrested in Ranchi",
+          "story": "Prime accused in Odisha’s illegal liquor deaths is arrested in Ranchi",
           "files": [
             "data/editions/2026-12-27-evening/india/4/slide-1.jpg",
             "data/editions/2026-12-27-evening/india/4/slide-2.jpg",
@@ -2495,87 +2599,9 @@
           ],
           "cover": "data/editions/2026-12-27-evening/india/4/slide-1.jpg",
           "small": "data/editions/2026-12-27-evening/india/4/small.jpg",
-          "drawn": "2026-12-27T12:04:38.588Z",
+          "drawn": "2026-12-27T12:10:47.905Z",
           "alts": "data/editions/2026-12-27-evening/india/4/alt.json",
           "caption": "data/editions/2026-12-27-evening/caption-india-4.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-5",
-          "story": "AIADMK general council adopts 19 resolutions targeting TVK government, reaffirms faith in Palaniswami",
-          "files": [
-            "data/editions/2026-12-27-evening/india/5/slide-1.jpg",
-            "data/editions/2026-12-27-evening/india/5/slide-2.jpg",
-            "data/editions/2026-12-27-evening/india/5/slide-3.jpg",
-            "data/editions/2026-12-27-evening/india/5/slide-4.jpg",
-            "data/editions/2026-12-27-evening/india/5/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-27-evening/india/5/slide-1.jpg",
-          "small": "data/editions/2026-12-27-evening/india/5/small.jpg",
-          "drawn": "2026-12-27T12:04:44.474Z",
-          "alts": "data/editions/2026-12-27-evening/india/5/alt.json",
-          "caption": "data/editions/2026-12-27-evening/caption-india-5.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-6",
-          "story": "'Won't Kill You, I'm A Comedy Piece': How Brutal Killing Of Coimbatore Techie Unfolded",
-          "files": [
-            "data/editions/2026-12-27-evening/india/6/slide-1.jpg",
-            "data/editions/2026-12-27-evening/india/6/slide-2.jpg",
-            "data/editions/2026-12-27-evening/india/6/slide-3.jpg",
-            "data/editions/2026-12-27-evening/india/6/slide-4.jpg",
-            "data/editions/2026-12-27-evening/india/6/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-27-evening/india/6/slide-1.jpg",
-          "small": "data/editions/2026-12-27-evening/india/6/small.jpg",
-          "drawn": "2026-12-27T12:04:49.935Z",
-          "alts": "data/editions/2026-12-27-evening/india/6/alt.json",
-          "caption": "data/editions/2026-12-27-evening/caption-india-6.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-7",
-          "story": "Amazon, Google, Infosys Got Most H-1B Visa Approvals In Fiscal Year 2026: Report",
-          "files": [
-            "data/editions/2026-12-27-evening/india/7/slide-1.jpg",
-            "data/editions/2026-12-27-evening/india/7/slide-2.jpg",
-            "data/editions/2026-12-27-evening/india/7/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-27-evening/india/7/slide-1.jpg",
-          "small": "data/editions/2026-12-27-evening/india/7/small.jpg",
-          "drawn": "2026-12-27T12:04:52.816Z",
-          "alts": "data/editions/2026-12-27-evening/india/7/alt.json",
-          "caption": "data/editions/2026-12-27-evening/caption-india-7.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-8",
-          "story": "Sheikh Hasina likely to arrive in Kolkata today, security tightened along India-Bangladesh border",
-          "files": [
-            "data/editions/2026-12-27-evening/india/8/slide-1.jpg",
-            "data/editions/2026-12-27-evening/india/8/slide-2.jpg",
-            "data/editions/2026-12-27-evening/india/8/slide-3.jpg",
-            "data/editions/2026-12-27-evening/india/8/slide-4.jpg",
-            "data/editions/2026-12-27-evening/india/8/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-27-evening/india/8/slide-1.jpg",
-          "small": "data/editions/2026-12-27-evening/india/8/small.jpg",
-          "drawn": "2026-12-27T12:04:58.257Z",
-          "alts": "data/editions/2026-12-27-evening/india/8/alt.json",
-          "caption": "data/editions/2026-12-27-evening/caption-india-8.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -3563,7 +3589,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Crowd crushes at Christmas charity events kill dozens in Nigeria”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Crowd crushes at Christmas charity events kill dozens in Nigeria”. The card carries the photograph published with the report.",
+          "withdrawn": "The same crushes as our own Nigeria post"
         },
         {
           "headline": "A small stone face from Roman times comes out of the ground in Turkey",
@@ -4138,26 +4165,6 @@
         }
       ],
       "posts": [
-        {
-          "kind": "carousel",
-          "id": "world-1",
-          "story": "Crowd crushes at Christmas charity events kill dozens in Nigeria",
-          "files": [
-            "data/editions/2026-12-27-evening/world/1/slide-1.jpg",
-            "data/editions/2026-12-27-evening/world/1/slide-2.jpg",
-            "data/editions/2026-12-27-evening/world/1/slide-3.jpg",
-            "data/editions/2026-12-27-evening/world/1/slide-4.jpg",
-            "data/editions/2026-12-27-evening/world/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-27-evening/world/1/slide-1.jpg",
-          "small": "data/editions/2026-12-27-evening/world/1/small.jpg",
-          "drawn": "2026-12-27T12:05:04.286Z",
-          "alts": "data/editions/2026-12-27-evening/world/1/alt.json",
-          "caption": "data/editions/2026-12-27-evening/caption-world-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
         {
           "kind": "carousel",
           "id": "world-2",
@@ -4824,7 +4831,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “‘Our kids were scared’: Virat Kohli, Anushka Sharma mobbed during Karnataka trip, says fans banged on car windows”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “‘Our kids were scared’: Virat Kohli, Anushka Sharma mobbed during Karnataka trip, says fans banged on car windows”. The card carries the photograph published with the report.",
+          "withdrawn": "The same story as our Kohli post"
         },
         {
           "headline": "India’s Sourav Kothari beat Min Sithu Tun of Myanmar 4-2 to clinch Asian billiards title in Bangkok",
@@ -5123,24 +5131,6 @@
         }
       ],
       "posts": [
-        {
-          "kind": "carousel",
-          "id": "sports-1",
-          "story": "‘Our kids were scared’: Virat Kohli, Anushka Sharma mobbed during Karnataka trip, says fans banged on car windows",
-          "files": [
-            "data/editions/2026-12-27-evening/sports/1/slide-1.jpg",
-            "data/editions/2026-12-27-evening/sports/1/slide-2.jpg",
-            "data/editions/2026-12-27-evening/sports/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-27-evening/sports/1/slide-1.jpg",
-          "small": "data/editions/2026-12-27-evening/sports/1/small.jpg",
-          "drawn": "2026-12-27T12:05:07.383Z",
-          "alts": "data/editions/2026-12-27-evening/sports/1/alt.json",
-          "caption": "data/editions/2026-12-27-evening/caption-sports-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
         {
           "kind": "carousel",
           "id": "sports-2",
@@ -6732,10 +6722,9 @@
     }
   ],
   "warnings": [
-    "INDIA: \"Bengal: The six police ‘gunfight’ killings b…\" — The second card says “encounter” — the authorities’ own word for it. It is the outlet’s word.",
-    "INDIA: no photo — every candidate failed to download (not an image (binary/octet-stream))",
+    "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: \"Amazon, Google, Infosys Got Most H-1B Visa A…\" — The headline keeps this as somebody’s account; Press Trust of India states it as fact: “Amazon, Google, Infosys get most H-1B visa approvals in FY 2026: report”.",
     "INDIA: \"Bengal’s drivers stop work after police shoo…\" — The headline says “encounter” — the authorities’ own word for it. Every outlet carrying it uses wording like this.",
     "INDIA: \"Bengal’s drivers stop work after police shoo…\" — The second card says “encounter” — the authorities’ own word for it. It is the outlet’s word.",
     "INDIA: \"Bengal’s drivers stop work after police shoo…\" — The headline keeps this as somebody’s account; News18 states it as fact: “Bengal Bus Strike After Nadia Encounter: Rubel Sheikh's Family Refuses Burial, Govt Orders Statewide Driver…”.",
@@ -6747,8 +6736,9 @@
     "SCIENCE & HEALTH: no photo — no picture — the owner’s choice",
     "SCIENCE & HEALTH: \"Cuba approves its own nose drops for Alzheim…\" has only ONE newsroom behind it.",
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
-    "13 of 20 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "5 of 13 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T12:06:10.420Z",
-  "revisedAt": "2026-12-27T12:06:10.469Z"
+  "revisedAt": "2026-12-27T12:10:42.781Z",
+  "checkedAt": "2026-12-27T12:06:10.420Z"
 }
