@@ -348,6 +348,8 @@ export function facesIn(paths, python = process.env.DV_FACES || 'python3') {
 }
 /* The words a picture belongs to (scenes.mjs --at): by a part of its own address, or of the page it was found on, for a museum's or an
    agency's photograph whose file is called anything at all (Opportunity's shadow, 2026-12-27). Pure. */
+/* Every one asked for a picture, in the order it is said: the first is its cue, the rest bring it back (shotPlan, `more`). */
+export const cuesFor = (asked, p) => { const by = k => (asked || []).filter(x => String(p?.[k] || '').includes(x.match)), mine = by('url'); return (mine.length ? mine : by('pageUrl')).filter((x, i, all) => all.findIndex(y => y.say === x.say && y.word === x.word) === i); };
 export const cueFor = (asked, p) => (asked || []).find(x => String(p?.url || '').includes(x.match)) || (asked || []).find(x => String(p?.pageUrl || '').includes(x.match));
 /* A dark picture is lifted, so that it can be seen on a phone in daylight (form 16): the bus on Singapore's expressway at
    night, rescuers at a mine's mouth. Only its light, by no more than half a stop or so, and nothing in it is changed. Not one
@@ -1041,8 +1043,8 @@ async function makeAll(jobs, outDir) {
         const people = titlesFor(r.told, { desk: r.section?.id }), opening = openingOf(r.pics.map(p => ({ own: p.own, file: p.file, url: p.url, light: lightOf(p.path) })), r.story.openWith, whoLeads(r.story.display || r.story.headline));
         const tl = voicedTimeline(r.view, { open: said.open, close: said.close,
           ...(TOLD ? { rests: arcOf(r.told).map(a => a.rest) } : {}),
-          pictures: [...r.pics.map((p, i) => { const face = i && !p.who && !p.file && !p.own ? faceIn(p.url, people) : null, cue = cueFor(r.story.pictureAt, p);
-            return { name: p.who?.name || (p.file ? p.name : face), once: cue ? !cue.again : !!(p.who || p.own || p.person || face), ...(cue ? { cue: { say: cue.say, word: cue.word }, ...(p.who || p.own || p.person || face ? {} : { set: true }) } : {}),
+          pictures: [...r.pics.map((p, i) => { const face = i && !p.who && !p.file && !p.own ? faceIn(p.url, people) : null, cue = cueFor(r.story.pictureAt, p), more = cuesFor(r.story.pictureAt, p).filter(x => x !== cue);
+            return { name: p.who?.name || (p.file ? p.name : face), once: cue ? !cue.again : !!(p.who || p.own || p.person || face), ...(more.length ? { more: more.map(x => ({ say: x.say, word: x.word })) } : {}), ...(cue ? { cue: { say: cue.say, word: cue.word }, ...(p.who || p.own || p.person || face ? {} : { set: true }) } : {}),
               ...(p.who ? { whole: true } : {}), ...(i === opening ? { open: true } : {}) }; }), ...(r.story.scenes || []).map(scene => ({ scene: r.story.plate ? { ...scene, stay: true } : scene }))],
           parts: r.told.map((text, i) => ({ text, ...said.parts[i] })) });
         const mood = moodOf(r.story, r.section.id);

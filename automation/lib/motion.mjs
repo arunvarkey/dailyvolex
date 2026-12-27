@@ -508,6 +508,10 @@ export function shotPlan(tl, pictures = 1) {
     const c = (tl.captions || []).find(k => k.words.some(w => clean(w) === last));
     return c ? c.at : null;
   });
+  /* One picture set on words more than once (`more`): Tamil Nadu's team at the news and again at the last words. Only the first was
+     heard, and the Railways stood under "now belongs to her home state" in three films running (Pushpa Senthilkumar, 2026-12-27). */
+  const again = list.flatMap((p, i) => (p?.more || []).map(cue => ({ pic: i, say: cue.say, at: sceneAt(tl, cue) }))).filter(x => x.at != null), overAt = say => tl.voice?.partsAt?.[say + 1] ?? tl.endAt;
+  let held = null;
   // The one it opens on, which need not be the first: it was, and the first was then never seen where another was asked for.
   const first = Math.max(0, list.findIndex(p => p?.open)), shown = new Set(list[first]?.cue || (list[first]?.open && said[first] != null) ? [] : [first]);
   const waiting = list.map((_, i) => i).filter(i => i !== first && said[i] == null && !list[i]?.scene);
@@ -521,11 +525,13 @@ export function shotPlan(tl, pictures = 1) {
        two shots late, and stood on the screen as the voice said Kishan's 1,343 (2026-12-24). */
     const drawn = due.find(i => list[i]?.scene && said[i] >= at - 0.3);
     if (drawn != null) return drawn;
-    if (due.length) return due.sort((x, y) => said[x] - said[y])[0];
+    const back = again.filter(x => !x.done && x.at <= at + 1e-6 && at < overAt(x.say) - 0.05).sort((x, y) => y.at - x.at)[0], first1 = due.sort((x, y) => said[x] - said[y])[0];
+    if (back && !(first1 != null && list[first1]?.cue && said[first1] >= back.at)) { for (const x of again) if (x.at <= back.at) x.done = true; held = back; return back.pic; }
+    if (due.length) return first1;
     /* Who was brought in on their own words is still on while they are spoken of, in a nearer shot: the Queen came in as she was
        named, and her son stood there as the voice said that she took it to television (2026-12-25). Once more, not for ever. */
-    const on = list[now], over = on?.cue && on.set && !on.whole ? tl.voice?.partsAt?.[on.cue.say + 1] ?? tl.endAt : null;
-    if (over != null && at < over - 0.05 && cuts.filter(c => c.pic === now).length < 2) return now;
+    const on = list[now], over = on?.cue && on.set && !on.whole ? overAt(held?.pic === now ? held.say : on.cue.say) : null, run = cuts.length - 1 - cuts.findLastIndex(c => c.pic !== now);
+    if (over != null && at < over - 0.05 && run < 2) return now;
     if (waiting.length) return waiting.shift();
     // Everything due has been seen: back to one already shown, not the one on screen.
     const seen = [...shown].filter(i => !list[i]?.scene && !list[i]?.once).sort((x, y) => x - y), k = seen.indexOf(now);
@@ -543,7 +549,7 @@ export function shotPlan(tl, pictures = 1) {
     cuts.push({ at: r3(at), pic, move: list[pic]?.set && !list[pic]?.whole ? (before ? AGAIN[(before - 1) % AGAIN.length] : 'set') : list[pic]?.once || list[pic]?.whole ? 'named' : n > 1 && before ? AGAIN[(before - 1) % AGAIN.length] : moves[cuts.length % moves.length] });
   };
   // The cuts on a name are kept first; an ordinary cut gives way to one that is near.
-  const fixed = [...new Set(said.filter(at => at != null && at >= tl.hookEnd + SHOT_LEAST && tl.endAt - at >= SHOT_LEAST))].sort((x, y) => x - y);
+  const fixed = [...new Set([...said, ...again.map(x => x.at)].filter(at => at != null && at >= tl.hookEnd + SHOT_LEAST && tl.endAt - at >= SHOT_LEAST))].sort((x, y) => x - y);
   // One named in the first words after the hook comes in with them: too near for a cut of its own, it had waited six seconds, for the
   // next (Aditya Mittal under "Who now owns the team …? Aditya Mittal does", 2026-12-24).
   if (tl.endAt - tl.hookEnd >= SHOT_LEAST) push(tl.hookEnd, SHOT_LEAST);

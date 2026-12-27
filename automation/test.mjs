@@ -12653,6 +12653,10 @@ ok('and the word above the headline follows the desk',
   ok('a picture tied to the first words after the hook comes in with them', cuts[0].pic === 0 && cuts.find(c => c.at >= 3 - 1e-6)?.pic === 2 && cuts.find(c => c.at >= 3 - 1e-6).at < 3.3, JSON.stringify(cuts));
   const later = MO.shotPlan(tl, [{ open: true }, {}, { cue: { say: 2, word: 'he' } }, {}]);
   ok('and one tied to later words waits for them', later.filter(c => c.pic === 2).every(c => c.at >= 11.9) && later.some(c => c.pic === 2), JSON.stringify(later));
+  // The Railways' team stood under "belongs to her home state": her own was asked for twice, and only the first was heard (Pushpa Senthilkumar, 2026-12-27).
+  const M2 = await import('./motion.mjs'), asked = [{ match: 'a.jpg', say: 1, word: 'Aditya' }, { match: 'b.jpg', say: 1, word: 'steel' }, { match: 'a.jpg', say: 2, word: 'Now' }], her = { url: 'https://x.com/a.jpg' };
+  const twice = MO.shotPlan(tl, [{ open: true }, { cue: { say: 1, word: 'Aditya' }, set: true, more: [{ say: 2, word: 'Now' }] }, { cue: { say: 1, word: 'steel' }, set: true }]);
+  ok('a picture set on words twice comes in both times', M2.cuesFor(asked, her).map(x => x.say).join() === '1,2' && M2.cueFor(asked, her).say === 1 && twice.find(c => c.at >= 12)?.pic === 1 && twice.filter(c => c.at >= 12 && c.at < 16).every(c => c.pic === 1) && twice.some(c => c.pic === 2 && c.at < 12), JSON.stringify(twice));
 }
 
 /* Hasina's Reel came back with three photographs of the six it had: the aggregator had been asked enough (2026-12-24). */

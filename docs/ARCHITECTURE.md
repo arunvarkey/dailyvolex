@@ -4116,6 +4116,13 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      Nadu's team, whose final was in Indore. In sport a place is said on a picture only where the telling or the lines say in, at or near
      it (`placeSaid`, lib/filepics.mjs). `scenes.mjs --where "Indore · Sunday"` still says it by hand.
 
+223. **A picture asked for twice comes in twice** (27 December). `scenes.mjs --at` took "her own team at the news, and again at the last
+     words", and the film knew of the first only: the Railways' team stood under "now belongs to her home state" in three films of
+     twenty minutes each. `cuesFor` gives every one, `shotPlan` brings the picture back on its later words (`more`). The timing is all in the
+     voice kept with a Reel, so which picture stands under which words can be read before a film is made again (work/preview.mjs).
+224. **A headline in Hindi is not a repeat of an English one** (27 December). A Baiga village's first electricity was refused as a repeat of the
+     Santas of Thessaloniki: with the Hindi words gone both had only a 40 left. `similarity` compares nothing it cannot read.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
