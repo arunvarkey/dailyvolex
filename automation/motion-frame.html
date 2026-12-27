@@ -612,10 +612,15 @@ function whereFrom() {
   const next = cuts.find(c => c.at > start && !old(c) && !(S.scenes || [])[c.pic]);
   return next ? next.at + 0.2 : null;
 }
+/* …and it goes with that photograph: "Hazaribagh · Sunday" stood two seconds longer, on a herd of some other year (2026-12-27). */
+function whereTo(from) {
+  const old = from == null ? null : (TL.cuts || []).find(c => c.at > from && (S.files || [])[c.pic]);
+  return Math.min(from + 3.05, old ? old.at : Infinity);
+}
 function drawWhere(t) {
   /* On the first picture after the opening line: it was drawn in the first three seconds, and since 2026-12-22 the
      opening line has covered those — nobody had seen it since. And the day with it (scenes.mjs --where). */
-  const from = whereFrom(), to = from + 3.05;
+  const from = whereFrom(), to = whereTo(from);
   if (!S.where || from == null || t < from || t > to) return;
   const on = (TL.cuts || []).filter(c => c.at <= t).pop();
   const sc = on && (S.scenes || [])[on.pic];

@@ -10782,6 +10782,11 @@ ok('and the word above the headline follows the desk',
   ok('the place and the day are never on an old picture: they wait for the first photograph of the day, and where there is none are not shown', (() => {
     const page = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), code = page.slice(page.indexOf('function whereFrom()'), page.indexOf('function drawWhere(t)'));
     const from = (cuts, files, scenes = []) => new Function('TL', 'S', 'LIFT', `${code}; return whereFrom();`)({ hook: { until: 4 }, cuts: cuts.map(([at, pic]) => ({ at, pic })) }, { files, scenes }, 0.4);
+    const to = (cuts, files) => new Function('TL', 'S', 'LIFT', `${code}; const f = whereFrom(); return [f, whereTo(f)];`)({ hook: { until: 4 }, cuts: cuts.map(([at, pic]) => ({ at, pic })) }, { files }, 0.4);
+    ok('the day and place go with the photograph of the day, and do not stay on for an old one', (() => {
+      const [a, b] = to([[0, 0], [3, 0], [5, 1]], [false, true]), [c, d] = to([[0, 0], [3, 0], [5, 1]], [false, false]);
+      return a < 5 && b === 5 && Math.abs(d - c - 3.05) < 0.01;
+    })());
     return from([[0, 0], [4, 1], [7, 2]], [false, false, false]) === 4.2 && from([[0, 0], [4, 1], [7, 2]], [false, true, false]) === 7.2
       && from([[0, 0], [4, 1], [7, 2]], [false, true, false], [null, null, { kind: 'number' }]) === null && from([[0, 0], [4, 1]], [false, true]) === null
       && /asks: asksOf\(r\.story\), where: whereShown,/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')); })());
