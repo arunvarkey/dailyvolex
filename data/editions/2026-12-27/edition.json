@@ -7410,7 +7410,7 @@
             "6972225"
           ],
           "moving": {
-            "at": "2026-12-27T05:02:36.370Z",
+            "at": "2026-12-27T05:30:11.322Z",
             "made": "tech-1-moving"
           },
           "onlyPictures": [
@@ -7500,11 +7500,11 @@
           "caption": "data/editions/2026-12-27/caption-tech-1-moving.txt",
           "alts": "",
           "coverKey": "1|The 58-year-old flash",
-          "drawn": "2026-12-27T05:02:36.370Z",
+          "drawn": "2026-12-27T05:30:11.322Z",
           "seconds": 41,
           "checked": null,
           "motion": {
-            "made": "2026-12-27T05:02:36.370Z",
+            "made": "2026-12-27T05:30:11.322Z",
             "script": "An AI found the flash, and the match is not proven yet.",
             "headline": "A photo from Apollo 8 may show a Chinese nuclear test, 58 years on",
             "figures": [],
@@ -7513,7 +7513,7 @@
             "cut": 3,
             "form": 20,
             "signOff": "What is the oldest photograph you have at home?",
-            "asked": "[\"a2e74706-da8f-41ad-9711-3a7a982f2bbc\",[{\"match\":\"6972225\",\"say\":1,\"word\":\"three\"},{\"match\":\"d91dfcb6-4922-404f-b295-71a09e5ea79d\",\"say\":1,\"word\":\"photographs\"},{\"match\":\"f2650.jpg\",\"say\":2,\"word\":\"three\"},{\"match\":\"f2653.jpg\",\"say\":3,\"word\":\"researcher\"},{\"match\":\"a2e74706-da8f-41ad-9711-3a7a982f2bbc\",\"say\":3,\"word\":\"photographs\",\"again\":true},{\"match\":\"f2650.jpg\",\"say\":4,\"word\":\"China\",\"again\":true}],null,{\"old\":[\"d91dfcb6-4922-404f-b295-71a09e5ea79d\",\"6972225\"]},{\"where\":\"Apollo 8 · December 27\"},{\"cut\":[{\"match\":\"6972225\",\"box\":[0,0.38,1,0.46]}]},{\"only\":[\"d91dfcb6-4922-404f-b295-71a09e5ea79d\",\"a2e74706-da8f-41ad-9711-3a7a982f2bbc\",\"f2650.jpg\",\"f2653.jpg\",\"6972225\"]}]",
+            "asked": "[\"a2e74706-da8f-41ad-9711-3a7a982f2bbc\",[{\"match\":\"6972225\",\"say\":1,\"word\":\"three\"},{\"match\":\"d91dfcb6-4922-404f-b295-71a09e5ea79d\",\"say\":1,\"word\":\"photographs\"},{\"match\":\"f2650.jpg\",\"say\":2,\"word\":\"three\"},{\"match\":\"f2653.jpg\",\"say\":3,\"word\":\"researcher\"},{\"match\":\"a2e74706-da8f-41ad-9711-3a7a982f2bbc\",\"say\":3,\"word\":\"picked\",\"again\":true},{\"match\":\"f2650.jpg\",\"say\":4,\"word\":\"hydrogen\",\"again\":true}],null,{\"old\":[\"d91dfcb6-4922-404f-b295-71a09e5ea79d\",\"6972225\"]},{\"where\":\"Apollo 8 · December 27\"},{\"cut\":[{\"match\":\"6972225\",\"box\":[0,0.38,1,0.46]}]},{\"only\":[\"d91dfcb6-4922-404f-b295-71a09e5ea79d\",\"a2e74706-da8f-41ad-9711-3a7a982f2bbc\",\"f2650.jpg\",\"f2653.jpg\",\"6972225\"]}]",
             "pagesAt": "2026-12-27T04:19:50.924Z",
             "send": "someone who loves space",
             "better": [
@@ -7534,12 +7534,12 @@
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 6.11,
+              "stir": 6.12,
               "quiet": false
             },
             "hook": "A flash is hiding in this 1968 photograph.",
             "heard": 0.9912280701754387,
-            "look": "top",
+            "look": "frame",
             "mood": "conflict",
             "music": "news bed, urgent",
             "shown": [
@@ -7688,10 +7688,12 @@
               }
             ],
             "ear": {
-              "heard": 1,
-              "bad": []
+              "heard": 0.958,
+              "bad": [
+                "the ending is not clear: “Follow us for more.”"
+              ]
             },
-            "tries": 2
+            "tries": 3
           }
         }
       ]
@@ -9862,7 +9864,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "3 of 24 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-27T05:14:23.796Z",
+  "revisedAt": "2026-12-27T05:30:11.322Z",
   "checkedAt": "2026-12-27T05:04:01.185Z",
   "toppedAt": "2026-12-27T05:04:01.185Z"
 }
