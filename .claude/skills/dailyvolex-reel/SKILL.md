@@ -98,6 +98,9 @@ sentence that begins with a word the last one ended on.
   newscast frame, watermark, advert, rally, collage, mugshot, landmark, map of
   somewhere, too dark to see, a thin strip, or an old file picture. Four at least; none twice in two posts.
 - Judge them on the frame sheet, **whole** on `moving-pictures.jpg` beside the film (a mark hides along an edge), **and** by the page each came from.
+  Then look at the **close-up** of each, small, as a phone shows it, with the words over it: at the Bengal mine a guard in the fog, cut
+  close beside a tree, looked like somebody hanged, under "36 families were given a body" (2026-12-27). The whole photograph was fine.
+  And whoever is on screen as the voice says who told nobody anything is taken for the one who did not: drop him, or put him elsewhere (`--at`).
 - A story told whole needs eight or more shots. Not enough photographs: name
   pages of the news, or older ones of the same people (shown as FILE):
   `scenes.mjs --edition E --post P --pages "now:https://…,https://…"`.
