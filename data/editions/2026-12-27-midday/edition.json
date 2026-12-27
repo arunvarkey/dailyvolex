@@ -2233,7 +2233,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-27T07:02:09.773Z",
+            "at": "2026-12-27T07:57:40.568Z",
             "made": "india-8-moving"
           },
           "carriedFrom": "2026-12-27 india-24"
@@ -3632,22 +3632,23 @@
           "small": "data/editions/2026-12-27-midday/india/8/moving-cover-small.jpg",
           "caption": "data/editions/2026-12-27-midday/caption-india-8-moving.txt",
           "alts": "",
-          "coverKey": "1|₹92 crore gone",
-          "drawn": "2026-12-27T07:02:09.773Z",
-          "seconds": 41,
+          "coverKey": "1|₹92 crore in four days",
+          "drawn": "2026-12-27T07:57:40.568Z",
+          "seconds": 42,
           "checked": null,
           "motion": {
-            "made": "2026-12-27T07:02:09.773Z",
-            "script": "It hit the accounts of 34 district councils in Maharashtra.",
-            "headline": "₹92 crore is taken from a Pune bank, and village road payments are held up",
+            "made": "2026-12-27T07:57:40.568Z",
+            "script": "The bank has paid back ₹90 crore itself, but most of the stolen money is still missing.",
+            "headline": "Two are arrested after ₹92 crore is taken from a bank in Pune",
             "figures": [
+              "2",
               "₹92"
             ],
             "voice": "presenter-whole-feel",
             "pace": 1,
             "cut": 3,
             "form": 20,
-            "signOff": "Do you check your bank balance every day?",
+            "signOff": "Follow us for more.",
             "asked": "[null,null,null]",
             "send": "someone with a bank account",
             "better": [
@@ -3658,7 +3659,7 @@
               "The voice asks the last question aloud, so that people answer it"
             ],
             "measured": {
-              "shot": 3.35,
+              "shot": 4.25,
               "wpm": 158,
               "sharp": 1440,
               "asks": 2,
@@ -3668,85 +3669,81 @@
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 5.64,
+              "stir": 5.19,
               "quiet": false
             },
             "hook": "₹92 crore left one bank in four days.",
-            "heard": 0.946422558922559,
+            "heard": 0.9834943639291466,
             "look": "frame",
-            "mood": "economy",
-            "music": "news bed, standard",
+            "mood": "sport",
+            "music": "news bed, light",
             "shown": [
               [
                 0,
                 0
               ],
               [
-                4.2,
+                4.6,
                 0
               ],
               [
-                6.5,
+                6.9,
                 1
               ],
               [
-                8.5,
+                8.9,
                 1
               ],
               [
-                10.3,
+                11,
                 2
               ],
               [
-                12.2,
+                12.8,
                 2
               ],
               [
-                15.6,
+                14.7,
                 3
               ],
               [
-                18.3,
+                17.2,
                 3
               ],
               [
-                20.5,
+                19.7,
                 4
               ],
               [
-                23.4,
+                22.7,
                 4
               ],
               [
-                26.2,
+                26.1,
                 5
               ],
               [
-                28.1,
+                29.5,
                 5
               ],
               [
-                29.9,
+                32.5,
                 6
               ],
               [
-                33,
+                35.3,
                 6
-              ],
-              [
-                35.1,
-                7
               ]
             ],
             "partsAt": [
               0.4,
-              4.5,
-              13.9,
-              20,
-              27.8,
-              34.7
+              5,
+              14.1,
+              19.3,
+              24.9,
+              32.5
             ],
-            "narration": "₹92 crore left one bank in four days. It is the Bank of Maharashtra, in Pune, and police say the money went out through its MahaPay system, in 1,113 transfers. And villages felt it, because accounts of 34 district councils were hit, and payments for roads were held up. The trail runs through 57 banks and over 65,000 accounts, but only about ₹21 crore has been frozen so far. Two people were arrested on Sunday, and police say more than ₹1.3 crore had come into their accounts. So most of the money is still to be found.",
+            "narration": "₹92 crore left one bank in four days. It is the Bank of Maharashtra, in Pune, and police say somebody got past its checks and sent it out in 1,113 transfers. Nearly all of it was meant for village roads, and some of it was the cricket board's. But the bank has paid back ₹90 crore itself, so the roads still have their money. Most of what was taken is still missing, though, because only about ₹21 crore has been frozen, across 57 banks. Two people were arrested on Sunday, and police say more than ₹1.3 crore had come into their accounts.",
             "scenes": [
               {
                 "say": 1,
@@ -3767,54 +3764,46 @@
               },
               {
                 "say": 2,
-                "word": "34",
-                "kind": "number",
-                "big": "34 councils",
-                "small": "and the payments for their roads",
-                "icon": "route",
+                "word": "meant",
+                "kind": "list",
+                "title": "Whose money it was",
+                "items": [
+                  {
+                    "label": "Village roads",
+                    "icon": "route"
+                  },
+                  {
+                    "label": "The cricket board",
+                    "icon": "trophy"
+                  }
+                ],
                 "stay": true
               },
               {
                 "say": 3,
-                "word": "57",
-                "kind": "list",
-                "title": "Where it went",
-                "items": [
-                  {
-                    "label": "57 banks",
-                    "icon": "landmark"
-                  },
-                  {
-                    "label": "Over 65,000 accounts",
-                    "icon": "users"
-                  }
-                ]
-              },
-              {
-                "say": 3,
-                "word": "frozen",
+                "word": "paid",
                 "kind": "number",
-                "big": "₹21 crore",
-                "small": "frozen so far",
-                "icon": "lock",
+                "big": "₹90 crore",
+                "small": "paid back by the bank itself",
+                "icon": "landmark",
                 "stay": true
               },
               {
                 "say": 4,
-                "word": "Two",
+                "word": "missing",
                 "kind": "number",
-                "big": "2 arrested",
-                "small": "on Sunday, in Pune",
-                "icon": "user",
+                "big": "₹21 crore",
+                "small": "is all that has been frozen",
+                "icon": "lock",
                 "stay": true
               },
               {
                 "say": 5,
-                "word": "money",
+                "word": "Two",
                 "kind": "number",
-                "big": "Still to be found",
-                "small": "most of the money",
-                "icon": "search",
+                "big": "2 arrested",
+                "small": "on Sunday",
+                "icon": "user",
                 "stay": true
               }
             ],
@@ -3835,10 +3824,8 @@
               }
             ],
             "ear": {
-              "heard": 0.955,
-              "bad": [
-                "the ending is not clear: “Follow us for more.”"
-              ]
+              "heard": 1,
+              "bad": []
             },
             "tries": 1
           }
@@ -8502,6 +8489,6 @@
     "3 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T07:38:12.513Z",
-  "revisedAt": "2026-12-27T07:57:12.175Z",
+  "revisedAt": "2026-12-27T07:57:40.568Z",
   "checkedAt": "2026-12-27T07:38:12.513Z"
 }
