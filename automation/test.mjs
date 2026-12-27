@@ -5631,6 +5631,14 @@ await (async () => {
   const no = await publicCountsOf(['17'], 'secretkey', { fetchImpl: async () => ({ json: async () => ({ error: { message: 'no permission access_token=secretkey' } }) }) });
   ok('refused, it says why, and never the key', !Object.keys(no.counts).length && /permission/.test(no.why) && !/secretkey/.test(no.why));
   const { madeOf, commonOf } = await import('./lib/performance.mjs');
+  {
+    const { insightsFor } = await import('./insights.mjs'), asked = [];
+    const say = (name, value) => ({ data: [{ name, values: [{ value }] }] });
+    const fetchImpl = async u => { const m = new URL(u).searchParams.get('metric'); asked.push(m); return { json: async () => (m === 'ig_reels_avg_watch_time' ? say(m, 8940) : m === 'reels_skip_rate' ? { error: { message: 'no such metric' } } : say('views', 1201)) }; };
+    const a = await insightsFor('1', 'KEY-0123456789', { fetchImpl, reel: true }), n = asked.length, b = await insightsFor('1', 'KEY-0123456789', { fetchImpl });
+    ok('a Reel is asked how long it was watched, in seconds; a card is not, and a no to one number costs none of the others',
+      a.insights.views === 1201 && a.insights.watched === 8.9 && !('skipped' in a.insights) && n === 3 && asked.length === 4 && !('watched' in b.insights));
+  }
   const made = madeOf({ sections: [{ id: 'world', posts: [{ id: 'world-1' }, { id: 'world-1-moving', seconds: 33, motion: { hook: 'This forest is here because one man hated weeds.', pictures: [{ url: 'a' }, { url: 'a' }, { url: 'b' }], measured: { shot: 2.9, wpm: 180 }, form: 19 } }] }] }, 'world-1-moving');
   ok('how a Reel was made is kept in a line', made.desk === 'world' && made.seconds === 33 && made.hook === 9 && made.pictures === 2 && made.drawn === false && made.wpm === 180 && madeOf({ sections: [] }, 'x') === null, JSON.stringify(made));
   const row = (desk, views) => ({ made: { desk, seconds: 33, hook: 9, words: 'x' }, v: views, posted: '2026-12-26T03:30:00Z' });

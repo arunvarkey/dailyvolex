@@ -15,5 +15,5 @@ for (const [name, views] of [['Instagram', r => r.insights?.views ?? r.public?.v
   const c = commonOf(rows, views), seen = rows.filter(r => Number.isFinite(views(r)));
   console.log(`\n${name}: ${seen.length} Reel(s) with views${c.of ? `, ${c.of} of them with how they were made; the middle one has ${c.middle}` : ''}`);
   for (const [k, l] of Object.entries(c.ways)) if (l.length > 1) console.log(`  ${k}: ${l.map(x => `${x.is} ${x.middle} (${x.n})`).join(' · ')}`);
-  for (const r of [...seen].sort((a, b) => views(b) - views(a)).slice(0, best)) console.log(`  ${String(views(r)).padStart(6)}  ${r.edition} ${r.post} — ${String(r.title).slice(0, 80)}`);
+  for (const r of [...seen].sort((a, b) => views(b) - views(a)).slice(0, best)) console.log(`  ${String(views(r)).padStart(6)}${name === 'Instagram' && r.insights?.watched ? ` (${r.insights.watched} s)` : ''}  ${r.edition} ${r.post} — ${String(r.title).slice(0, 80)}`);
 }

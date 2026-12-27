@@ -50,7 +50,8 @@ function redact(s, token) {
  * The metric names differ by media type and Instagram returns an error for
  * one it does not have rather than omitting it, so they are asked for one
  * call at a time and a missing one is simply absent. */
-export async function insightsFor(mediaId, token, { fetchImpl = fetch } = {}) {
+const OF_A_REEL = { ig_reels_avg_watch_time: ['watched', ms => +(ms / 1000).toFixed(1)], reels_skip_rate: ['skipped', x => x] };
+export async function insightsFor(mediaId, token, { fetchImpl = fetch, reel = false } = {}) {
   const out = {};
   const wanted = ['reach', 'shares', 'saved', 'likes', 'comments', 'views'];
   const url = `${GRAPH}/${encodeURIComponent(mediaId)}/insights`
@@ -77,6 +78,14 @@ export async function insightsFor(mediaId, token, { fetchImpl = fetch } = {}) {
     }
     if (!Object.keys(out).length)
       return { insights: null, error: redact(json?.error?.message || 'no metrics returned', token) };
+    // How long a Reel is watched, in seconds, and how many went past it in the first three: asked for by themselves, so that a no costs nothing.
+    if (reel) for (const [m, [as, say]] of Object.entries(OF_A_REEL)) {
+      try {
+        const j = await (await fetchImpl(`${GRAPH}/${encodeURIComponent(mediaId)}/insights?metric=${m}&access_token=${encodeURIComponent(token)}`)).json();
+        const v = j?.data?.[0]?.values?.[0]?.value;
+        if (v != null && Number.isFinite(Number(v))) out[as] = say(Number(v));
+      } catch { /* one missing metric is not a failure */ }
+    }
     return { insights: { ...out, at: new Date().toISOString() }, error: null };
   } catch (e) {
     return { insights: null, error: redact(e?.message || String(e), token) };
@@ -288,7 +297,7 @@ async function main() {
     console.log(`Asking Instagram about ${due.length} post(s)…`);
     let got = 0;
     for (const entry of due) {
-      const { insights, error } = await insightsFor(entry.mediaId, token);
+      const { insights, error } = await insightsFor(entry.mediaId, token, { reel: entry.kind === 'video' });
       if (insights) {
         entry.insights = insights;
         got++;
