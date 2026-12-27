@@ -11543,7 +11543,8 @@ ok('and the word above the headline follows the desk',
         && /if \(teamNews\(titles\)\)/.test(src); })());
     ok('no shot waits longer than the comparison lets pass: one of 3.6 seconds is cut in two, one of 3.4 is left', (() => {
       const cut = end => MO.cutIn([{ at: 0, pic: 0 }, { at: 3, pic: 1, move: 'in' }], { captions: [{ at: 3 }, { at: 4.8 }], endAt: end }, [{}, {}]);
-      return cut(6.6).length === 3 && cut(6.4).length === 2 && cut(6.6).every((c, i, all) => (all[i + 1]?.at ?? 6.6) - c.at <= MO.SHOT_MOST + 0.021); })());
+      const list = MO.cutIn([{ at: 0, pic: 0 }, { at: 3, pic: 1, move: 'across' }], { captions: [{ at: 3 }, { at: 6.68 }], endAt: 9.96 }, [{}, { scene: { items: [1, 2, 3] } }]);
+      return list.every((c, i) => (list[i + 1]?.at ?? 9.96) - c.at <= MO.SHOT_MOST + 0.021) && cut(6.6).length === 3 && cut(6.4).length === 2 && cut(6.6).every((c, i, all) => (all[i + 1]?.at ?? 6.6) - c.at <= MO.SHOT_MOST + 0.021); })());
     ok('a namesake is never shown: the film star is not the prime minister, and one known by a shared name is shown only when the story calls them what they are', (() => {
       const who = (title, description) => ({ title, description, pageimage: `${title}.jpg`, thumbnail: { source: `https://upload.wikimedia.org/a/${title.length}.jpg`, width: 1200, height: 1600 } });
       const ask = [{ title: 'Imran Khan', name: 'Imran Khan' }], page = { query: { pages: [who('Imran Khan', 'Prime Minister of Pakistan from 2018 to 2022'), { title: 'Imran Khan (disambiguation)', pageprops: { disambiguation: '' } }] } };
@@ -12736,7 +12737,9 @@ ok('and the word above the headline follows the desk',
     && /has a scene already; a second/.test(SC.whyNotScenes([scenes[0], { ...scenes[1], word: undefined }], full).join(' ')) && /has a scene already; a second/.test(SC.whyNotScenes([scenes[0], scenes[1], { ...scenes[1], word: 'back' }], full).join(' ')));
   const tl = MO.voicedTimeline({ ...full }, { open: 0, close: 1.5, pictures: [{ open: true }, ...scenes.map(scene => ({ scene: { ...scene, stay: true } }))], parts: MO.narrationOf(full).map(text => ({ text, seconds: text.split(' ').length / 2.8 })) });
   { const B = await import('./lib/better.mjs'), long = { ...tl, cuts: [{ at: 0, pic: 0, move: 'in' }, { at: tl.hookEnd, pic: 1, move: 'across' }, { at: tl.hookEnd + 2, pic: 1, move: 'behind', ground: 1 }, { at: tl.hookEnd + 4, pic: 1, move: 'behind', ground: 2 }] };
-    ok('…its page on another ground is another shot, and a photograph framed the same way twice is not', B.measure('news', { tl: long, words: 20, drawn: true }).again === 0 && B.measure('news', { tl: long, words: 20 }).again === 1); }
+    ok('…its page on another ground is another shot, and a photograph framed the same way twice is not', B.measure('news', { tl: long, words: 20, drawn: true }).again === 0 && B.measure('news', { tl: long, words: 20 }).again === 1);
+    const on = n => B.measure('news', { tl: { ...long, cuts: [...long.cuts, ...Array.from({ length: n }, (_, i) => ({ at: tl.hookEnd + 6 + i * 2, pic: 2 + i, move: 'in' }))].filter(c => c.at < tl.endAt) }, words: 20, ours: [1] }).again;
+    ok('…so is a drawing of ours over a third photograph; with two photographs only it is the first page again', on(0) === 1 && on(2) === 0 && /on\[\(cut\.ground \|\| 0\) % on\.length\]/.test(src('motion-frame.html'))); }
   ok('…and nothing else is on between its opening line and its last page', tl.cuts.filter(c => c.at >= tl.hookEnd - 0.01 && c.at < tl.endAt).every(c => c.pic > 0) && new Set(tl.cuts.map(c => c.pic)).size === 4, JSON.stringify(tl.cuts));
   const post = { id: 'india-1', kind: 'carousel', story: st.headline }, of = s => ({ id: 'e', sections: [{ id: 'india', stories: [{ ...s, tier: 'lead' }], posts: [post] }] });
   ok('it is made though its story has no picture, and made again when its poster is changed', MO.candidates(of(full), { told: true }).length === 1 && MO.candidates(of({ ...full, plate: null }), { told: true }).length === 0

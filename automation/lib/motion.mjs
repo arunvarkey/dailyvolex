@@ -571,10 +571,11 @@ export function cutIn(cuts, tl, list = []) {
     if (!k || long <= SHOT_MOST + 0.02 || long < 2 * LEAST || (held && !p.scene)) return;
     /* In as many as leave none of them longer than SHOT_MOST: a drawing that stays for a long sentence was cut once, and one
        half of it waited 4.3 seconds. On a caption, as every cut is, where that does it; or else on a word. */
-    const parts = Math.max(2, Math.ceil(long / (SHOT_MOST + 0.2))), caps = (tl.captions || []).map(x => x.at), words = (tl.captions || []).flatMap(x => (x.words || []).map((_, w) => x.at + w * (x.step || 0))), scene = !!list[c.pic]?.scene;
+    const most = SHOT_MOST + 0.02, parts = Math.max(2, Math.min(Math.floor(long / LEAST), Math.ceil(long / most))), caps = (tl.captions || []).map(x => x.at), words = (tl.captions || []).flatMap(x => (x.words || []).map((_, w) => x.at + w * (x.step || 0))), scene = !!list[c.pic]?.scene;
     for (let n = 1, from = c.at; n < parts; n++) {
       const aim = c.at + long * n / parts, left = parts - n, near = xs => xs.filter(x => x - from >= LEAST && end - x >= LEAST * left).sort((a, b) => Math.abs(a - aim) - Math.abs(b - aim))[0];
-      const fits = x => x != null && x - from <= SHOT_MOST + 0.2 && end - x <= (SHOT_MOST + 0.2) * left, cap = near(caps), word = near(words), at = fits(cap) ? cap : fits(word) ? word : cap ?? word ?? aim;
+      // …or in the very middle, where no word leaves both halves short enough: a list of ours stood for 3.7 seconds (2026-12-27).
+      const fits = x => x != null && x - from <= most && end - x <= most * left, cap = near(caps), word = near(words), at = fits(cap) ? cap : fits(word) ? word : fits(aim) && aim - from >= LEAST ? aim : cap ?? word ?? aim;
       const used = new Set([...cuts, ...out].filter(x => x.pic === c.pic).map(x => x.move));
       out.push({ at: r3(at), pic: c.pic, move: scene ? 'behind' : AGAIN.find(m => !used.has(m)) || 'closer', ...(scene ? { from: c.at, ground: n } : {}) });
       from = at;

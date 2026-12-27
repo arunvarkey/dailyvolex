@@ -249,7 +249,9 @@ export function measure(kind, { tl, words, widths = [], asks = 1, where = null, 
     const at = [...tl.cuts.map(c => c.at).filter(x => x < tl.endAt), tl.endAt];
     shots = at.slice(1).map((x, i) => x - at[i]).slice(1); spoken = tl.endAt - (tl.voice?.lineAt || 0) - 0.45;
     // The shots a viewer sees: not the one under the opening line. The same picture framed the same way is the same shot.
-    const seen = tl.cuts.filter(c => c.at >= tl.hookEnd - 1e-6 && c.at < tl.endAt).map(c => `${c.pic} ${c.move}${drawn && c.ground ? ' ' + c.ground : ''}`);   // (a drawn Reel's page changes its ground at every cut: it is not the same shot)
+    // A drawing of ours stands on another photograph at each cut, as long as there are so many (motion-frame.html, groundFor).
+    const others = new Set(tl.cuts.map(c => c.pic).filter(x => ![...(ours || [])].includes(x))).size;
+    const seen = tl.cuts.filter(c => c.at >= tl.hookEnd - 1e-6 && c.at < tl.endAt).map(c => `${c.pic} ${c.move}${(drawn || (ours && others > c.ground)) && c.ground ? ' ' + c.ground : ''}`);   // (a drawn Reel's page changes its ground at every cut: it is not the same shot)
     more = { ...(ours ? { mine: mineOf(tl, ours) } : {}), ...(tl.hook?.cut != null ? { twoshot: 1 } : {}), dated: where ? 1 : 0, vouched: checked >= 2 ? 1 : 0, again: seen.length - new Set(seen).size, ...(tl.hook && tl.captions[0] ? { blank: +Math.max(0, tl.captions[0].at - tl.hookEnd - 0.35).toFixed(2) } : {}) };
   }
   return { shot: +Math.max(0, ...shots).toFixed(2), wpm: Math.round(words / Math.max(1, spoken) * 60),

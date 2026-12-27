@@ -169,8 +169,9 @@ const XF = 0.1;
    Fifth, whose photograph had been there a moment before (2026-12-25). */
 function groundFor(cut) {
   const from = cut.from ?? cut.at, photos = (TL.cuts || []).filter(c => GROUNDS[c.pic]), before = photos.filter(c => c.at < from - 1e-6).pop(), after = photos.find(c => c.at > from);
-  const two = [...new Set([before?.pic, after?.pic].filter(x => x != null))];
-  return two.length ? GROUNDS[two[(cut.ground || 0) % two.length]] : KIT.photo;
+  // …and on another of the story's, where it is cut twice: it went back to the first (2026-12-27).
+  const on = [...new Set([before?.pic, after?.pic, ...photos.map(c => c.pic)].filter(x => x != null))];
+  return on.length ? GROUNDS[on[(cut.ground || 0) % on.length]] : KIT.photo;
 }
 // How far down a picture it is held: said by hand where a head would be cut off (scenes.mjs --hold "part|0.42|0"; Jaiswal's, in the opening's near shot, 2026-12-24).
 const topOf = pic => (S.tops || [])[pic] ?? (S.faces || [])[pic]?.top ?? S.focusY ?? 0.42;
