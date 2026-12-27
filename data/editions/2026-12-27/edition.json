@@ -4060,7 +4060,8 @@
           "noPhoto": true,
           "photoPassed": [
             "https://timesofindia.indiatimes.com/technology/tech-news/claude-spots-likely-chinese-nuclear-test-in-58-year-old-apollo-8-photo-anthropic-researcher-nitarshan-rajkumar-says-this-may-be-the-only-public-photo-of-a/articleshow/137063007.cms",
-            "https://static.toiimg.com/photo/msid-137063031,imgsize-41442.cms"
+            "https://static.toiimg.com/photo/msid-137063031,imgsize-41442.cms",
+            "https://images.jkn.co.kr/data/images/full/118/30/1183029.jpg?v=1798295239&width=1200&aspect_ratio=40:21"
           ],
           "photoError": "no picture — the owner’s choice",
           "revised": 9,
@@ -4135,7 +4136,8 @@
               "kind": "number",
               "big": "3 photographs",
               "small": "with the same tiny flash in them",
-              "icon": "camera"
+              "icon": "camera",
+              "stay": true
             },
             {
               "say": 4,
@@ -4160,18 +4162,19 @@
               "kind": "number",
               "big": "Not proven yet",
               "small": "the film has no clock on it",
-              "icon": "search"
+              "icon": "search",
+              "stay": true
             }
           ],
-          "pagesAt": "2026-12-27T02:49:16.602Z",
+          "pagesAt": "2026-12-27T03:24:10.605Z",
           "picturePages": [
+            "now:https://rh.deese.org/posts/apollo-8-flash/",
             "now:https://gizmodo.com/did-ai-just-help-find-a-chinese-nuclear-bomb-test-in-apollo-8-photos-from-1968-2000856729",
             "now:https://www.nacionale.com/en/articles/did-apollo-8-photograph-chinese-nuclear-test-1968-h-bomb-flash-lop-nur-ai",
-            "now:https://www.techtimes.co.uk/apollo-8-photos-china-nuclear-test-flash-1811467",
-            "now:https://theprimary.com/science/2026-12-26/apollo-8-captured-chinese-nuclear-test",
+            "now:https://morningbeat.net/article/science/4847348/a-flash-in-a-1968-apollo-8-photo-appears-to-be-a-chinese-hydrogen-bomb-test",
             "now:https://clashreport.com/world/articles/apollo-8-photo-from-1968-likely-shows-chinese-h-bomb-test-researcher-says-vzrm85gf6ir",
-            "now:https://time.news/anthropic-researcher-finds-nuclear-test-apollo-8-photos/",
-            "now:https://news.jkn.co.kr/editions/english/post/1199028",
+            "now:https://theprimary.com/science/2026-12-26/apollo-8-captured-chinese-nuclear-test",
+            "now:https://news.quantosei.com/2026/12/26/apollo-8-photo-may-show-a-chinese-nuclear-test-flash/",
             "now:https://aroundprague.cz/en/news/science/apollo-8-photos-may-show-a-chinese-nuclear-test-flash-seen-from-space"
           ],
           "moving": {
@@ -4191,7 +4194,13 @@
               "url": "https://images.jkn.co.kr/data/images/full/118/30/1183029.jpg?v=1798295239&width=1200&aspect_ratio=40:21",
               "page": "https://news.jkn.co.kr/editions/english/post/1199028"
             }
-          ]
+          ],
+          "photoPassedLooks": [
+            "0818183220220223",
+            "081838f0c0404041"
+          ],
+          "where": "West China · December 27",
+          "openWith": "a2e74706-da8f-41ad-9711-3a7a982f2bbc"
         }
       ],
       "posts": [
@@ -4396,10 +4405,8 @@
               }
             ],
             "ear": {
-              "heard": 0.962,
-              "bad": [
-                "the ending is not clear: “Follow us for more.”"
-              ]
+              "heard": 1,
+              "bad": []
             },
             "tries": 1
           }
