@@ -107,7 +107,8 @@
     people(g, w, h, s, t) {
       const total = s.total || s.parts.reduce((a, p) => a + p.n, 0), few = total <= 12;
       const areaW = w - 120, areaH = h * (few ? 0.42 : 0.6);
-      let cols = 1; for (let c = 1; c <= total; c++) { const u = areaW / c; if (Math.ceil(total / c) * u * 1.55 <= areaH) { cols = c; break; } }
+      // (Each as wide as it is drawn, 190 at most: three voters stood one above another and off the bottom of the page, 2026-12-27.)
+      let cols = 1; for (let c = 1; c <= total; c++) { const u = Math.min(areaW / c, 190); if (Math.ceil(total / c) * u * 1.55 <= areaH) { cols = c; break; } }
       const u = Math.min(areaW / cols, 190), rows = Math.ceil(total / cols), x0 = (w - cols * u) / 2, y0 = (few ? h * 0.2 : 54);
       const each = 0.75, on = j => beat(s, j, 0.6 + j * each), shown = out(t / 0.6) * total, of = i => { let a = 0; for (const [j, p] of s.parts.entries()) { if (i < a + p.n) return j; a += p.n; } return -1; };
       for (let i = 0; i < total; i++) {

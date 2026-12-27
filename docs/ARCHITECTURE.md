@@ -4144,6 +4144,9 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 229. **Kerala by its new name** (27 December). The death of the man who ran Sabarimala's temple board was broken as WORLD NEWS: the headline named
      the temple and no state, and its reports say Keralam. The new spelling and the great places of pilgrimage are home now (`AT_HOME`).
 
+230. **Three people in a row** (27 December). One voter in three was to be drawn, and the three stood one above another, the last cut off and the words
+     under them gone: any count of one to four did. Each is as wide as it is drawn now. And Serbia's outline is a claim about Kosovo: not drawn.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

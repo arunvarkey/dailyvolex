@@ -174,7 +174,7 @@ export function whyNotFive(five, story, { reports = null, on = null, maps = null
 /* Maps whose borders are disputed are not drawn: a country's outline is a
    claim, and India's own (with Jammu and Kashmir and Ladakh) is one the law
    there says how to draw. */
-export const NO_MAP = new Set(['world:in', 'world:pk', 'world:cn', 'world:ps', 'world:il', 'world:eh', 'world:tw', 'india:jk']);
+export const NO_MAP = new Set(['world:in', 'world:pk', 'world:cn', 'world:ps', 'world:il', 'world:eh', 'world:tw', 'india:jk', 'world:rs', 'world:xk']);
 const WORD_COUNTS = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
   thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20 };
 export function countIn(n, text) {
