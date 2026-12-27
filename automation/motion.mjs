@@ -590,7 +590,8 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
         if (twice) { found.pop(); say(`  pictures: ${g.who || 'a newsroom'} — shown before, in ${twice.at}: passed over`); break; }
         if (passedLook(story, found[found.length - 1])) { found.pop(); say(`  pictures: ${g.who || 'a newsroom'} — a picture passed over before, from another newsroom`); break; }
         const seam = seamOf(out);
-        if (seam?.bare) { found.pop(); say(`  pictures: ${g.who || 'a newsroom'} — ${seam.bare}: passed over`); continue; }
+        // (Not one named by hand: a fossil is photographed on white, and the skull of Gokak was passed over for it, 2026-12-27.)
+        if (seam?.bare && !only.length) { found.pop(); say(`  pictures: ${g.who || 'a newsroom'} — ${seam.bare}: passed over`); continue; }
         if (seam?.joined) { found.pop(); say(`  pictures: ${g.who || 'a newsroom'} — two pictures made into one (a join at ${seam.at}, ${seam.score}× · ${seam.strong}): passed over`); break; }
         if (seam) say(`  pictures: ${g.who || 'a newsroom'} — its middle: ${seam.score}× · ${seam.strong} at ${seam.at}`);
         say(`  pictures: ${g.who || 'a newsroom'} — ${distinctPictures(found).length > before ? 'taken' : 'the same photograph as one taken, or too small'}`);
