@@ -7569,7 +7569,7 @@
           "backdrop": "editorial",
           "revised": 1,
           "moving": {
-            "at": "2026-12-27T04:20:22.215Z",
+            "at": "2026-12-27T04:39:49.757Z",
             "made": "business-2-moving"
           }
         }
@@ -7626,11 +7626,11 @@
           "caption": "data/editions/2026-12-27/caption-business-2-moving.txt",
           "alts": "",
           "coverKey": "1|The real old price",
-          "drawn": "2026-12-27T04:20:22.215Z",
-          "seconds": 44,
+          "drawn": "2026-12-27T04:39:49.757Z",
+          "seconds": 45,
           "checked": null,
           "motion": {
-            "made": "2026-12-27T04:20:22.215Z",
+            "made": "2026-12-27T04:39:49.757Z",
             "script": "It has to be the lowest price of the 30 days before, and not any price the shop picks.",
             "headline": "From January, online shops have to show the real old price beside a discount",
             "figures": [
@@ -7651,8 +7651,8 @@
               "The voice asks the last question aloud, so that people answer it"
             ],
             "measured": {
-              "shot": 3.56,
-              "wpm": 157,
+              "shot": 3.48,
+              "wpm": 156,
               "sharp": 1440,
               "asks": 2,
               "mine": 1,
@@ -7661,11 +7661,11 @@
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 5.31,
+              "stir": 5.1,
               "quiet": false
             },
             "hook": "You will soon see if that discount is real.",
-            "heard": 0.9735449735449736,
+            "heard": 0.9369952659426345,
             "look": "frame",
             "mood": "economy",
             "music": "news bed, standard",
@@ -7683,53 +7683,61 @@
                 1
               ],
               [
-                8.7,
+                8.4,
                 2
               ],
               [
-                11.3,
+                11,
                 2
               ],
               [
-                13.8,
+                13.5,
                 3
               ],
               [
-                16.8,
+                16.2,
                 4
               ],
               [
-                20.3,
+                19.2,
                 4
               ],
               [
-                23.8,
+                22.6,
                 4
               ],
               [
-                27.2,
+                25.8,
                 5
               ],
               [
-                30.6,
+                28.6,
                 5
               ],
               [
-                34.1,
+                30.8,
+                5
+              ],
+              [
+                33.5,
                 6
               ],
               [
-                37.4,
+                36.4,
+                6
+              ],
+              [
+                38.7,
                 6
               ]
             ],
             "partsAt": [
               0.4,
-              3.4,
-              10.8,
-              16.8,
-              27.2,
-              34.1
+              3.5,
+              10.5,
+              16.2,
+              25.8,
+              33.5
             ],
             "narration": "You will soon see if that discount is real. From January 1, an online shop in India that cuts a price has to put the earlier price next to it. And not just any old price, because it has to be the lowest one of the last 30 days. Say a shirt cost ₹799 last week, went up to ₹999, and is now on offer at ₹849. Then ₹799 is the number you have to be shown, and you know it is no bargain at all. The top of your search changes too, because anything somebody paid to put there has to be marked.",
             "scenes": [
@@ -7767,21 +7775,19 @@
                 "items": [
                   {
                     "label": "Last week",
-                    "n": 799,
-                    "show": "₹799"
+                    "n": 799
                   },
                   {
                     "label": "Then",
-                    "n": 999,
-                    "show": "₹999"
+                    "n": 999
                   },
                   {
                     "label": "On offer",
-                    "n": 849,
-                    "show": "₹849"
+                    "n": 849
                   }
                 ],
-                "stay": true
+                "stay": true,
+                "unit": "₹"
               },
               {
                 "say": 4,
@@ -7827,10 +7833,12 @@
               }
             ],
             "ear": {
-              "heard": 0.99,
-              "bad": []
+              "heard": 0.96,
+              "bad": [
+                "the ending is not clear: “Follow us for more.”"
+              ]
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -7873,7 +7881,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "1 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-27T04:39:28.228Z",
+  "revisedAt": "2026-12-27T04:39:49.757Z",
   "checkedAt": "2026-12-27T03:48:20.466Z",
   "toppedAt": "2026-12-27T03:48:20.466Z"
 }
