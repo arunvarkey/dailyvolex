@@ -10579,8 +10579,9 @@ ok('and the word above the headline follows the desk',
   ok('with three pictures the Reel opens on the story\'s own, cuts as the line starts, shows each before any comes back, and no shot is a flash',
     vt3.cuts[0].at === 0 && vt3.cuts[0].pic === 0 && vt3.cuts[1].at === vt3.hookEnd
     && JSON.stringify(vt3.cuts.slice(0, 3).map(c => c.pic)) === '[0,1,2]'
-    && vt3.cuts.slice(2).every(c => vt3.captions.some(k => k.at === c.at))
-    && lens.every(l => l >= MO.SHOT_LEAST - 1e-9) && vt3.shots.length === vt3.cuts.length
+    // …on a caption, or inside one long shot, to a nearer part of the same picture.
+    && vt3.cuts.slice(2).every((c, i) => vt3.captions.some(k => k.at === c.at) || c.pic === vt3.cuts[i + 1].pic)
+    && lens.every(l => l >= MO.SHOT_LEAST - 1e-9 && l <= MO.SHOT_MOST + 0.021) && vt3.shots.length === vt3.cuts.length
     && new Set(vt3.cuts.map(c => c.move)).size >= 3, JSON.stringify(vt3.cuts));
   const vt1 = MO.voicedTimeline(story, { line: 14, close: 2.6, pictures: 1 });
   /* 2026-12-20: "the audio has to improve it clearly looks like ai … improve it to eleven labs". */
@@ -11540,6 +11541,9 @@ ok('and the word above the headline follows the desk',
       return teamNews(['Sri Lanka dealt double injury blow ahead of final T20I against India', "Sri Lanka's Chameera, Binura Fernando ruled out of final T20I against India due to injuries", 'Injured Chameera and Fernando ruled out of final T20I against India'])
         && !teamNews(['India beat Sri Lanka by 40 runs in final T20I']) && !teamNews(['Dozens of fans hurt as stand collapses at T20 match', 'Bumrah ruled out of T20 series']) && !teamNews(['Rohit Sharma retires from ODIs']) && !teamNews(['Minister ruled out of the race']) && !teamNews([])
         && /if \(teamNews\(titles\)\)/.test(src); })());
+    ok('no shot waits longer than the comparison lets pass: one of 3.6 seconds is cut in two, one of 3.4 is left', (() => {
+      const cut = end => MO.cutIn([{ at: 0, pic: 0 }, { at: 3, pic: 1, move: 'in' }], { captions: [{ at: 3 }, { at: 4.8 }], endAt: end }, [{}, {}]);
+      return cut(6.6).length === 3 && cut(6.4).length === 2 && cut(6.6).every((c, i, all) => (all[i + 1]?.at ?? 6.6) - c.at <= MO.SHOT_MOST + 0.021); })());
     ok('a namesake is never shown: the film star is not the prime minister, and one known by a shared name is shown only when the story calls them what they are', (() => {
       const who = (title, description) => ({ title, description, pageimage: `${title}.jpg`, thumbnail: { source: `https://upload.wikimedia.org/a/${title.length}.jpg`, width: 1200, height: 1600 } });
       const ask = [{ title: 'Imran Khan', name: 'Imran Khan' }], page = { query: { pages: [who('Imran Khan', 'Prime Minister of Pakistan from 2018 to 2022'), { title: 'Imran Khan (disambiguation)', pageprops: { disambiguation: '' } }] } };

@@ -4088,6 +4088,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      The same day: a picture may be put at its words by the page it was found on (`cueFor`), phys.org is asked for the whole
      photograph, and a builder that hangs is given up on after fifty minutes.
 
+218. **The film-maker and the judge agree (27 December 2026).** `cutIn` let a shot of 3.6 seconds stand and `lib/better.mjs` wanted 3.4:
+     the Reels of the mine, of Mars and of the AI study were each made again for a fifth of a second, twenty minutes a time. A shot
+     over 3.42 is now cut in two when the film is made, on a caption or a word, to a nearer part of the same picture.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

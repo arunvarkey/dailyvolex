@@ -566,7 +566,9 @@ export function cutIn(cuts, tl, list = []) {
     /* Somebody named is held on: their name stands under them. A picture of nobody named, set on words of the story (`set`), was
        held as they are, and a cheque waited 3.9 seconds; it comes nearer like any other (2026-12-26). */
     const p = list[c.pic] || {}, held = (p.once && !p.set) || p.whole;
-    if (!k || long <= SHOT_MOST + 0.2 || long < 2 * LEAST || (held && !p.scene)) return;
+    /* What the comparison wants (lib/better.mjs, `shot`) and no more: a fifth of a second was let pass here that was held against the
+       Reel there, and three were made again for a shot of 3.5 or 3.6 (Mars, the mine, the AI study, 2026-12-27). */
+    if (!k || long <= SHOT_MOST + 0.02 || long < 2 * LEAST || (held && !p.scene)) return;
     /* In as many as leave none of them longer than SHOT_MOST: a drawing that stays for a long sentence was cut once, and one
        half of it waited 4.3 seconds. On a caption, as every cut is, where that does it; or else on a word. */
     const parts = Math.max(2, Math.ceil(long / (SHOT_MOST + 0.2))), caps = (tl.captions || []).map(x => x.at), words = (tl.captions || []).flatMap(x => (x.words || []).map((_, w) => x.at + w * (x.step || 0))), scene = !!list[c.pic]?.scene;
