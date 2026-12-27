@@ -12834,6 +12834,7 @@ ok('and the word above the headline follows the desk',
   const SEC = await import('./lib/sections.mjs');
   ok('three voters stand side by side, not off the bottom of the page; and Serbia, whose border is disputed, is not drawn',
     /for \(let c = 1; c <= total; c\+\+\) \{ const u = Math\.min\(areaW \/ c, 190\)/.test(readFileSync(join(TEST_ROOT, 'automation/scene-draw.js'), 'utf8')) && (await import('./lib/explain.mjs')).NO_MAP.has('world:rs'));
+  ok('a face under the word “convicted” is told of, the president who had just been elected most of all', (await import('./lib/motion.mjs')).underTheBlamed({ open: 0, told: ['It began.', 'Two years on, nobody had been convicted over it.'], parts: [{ seconds: 2, times: [0, 1] }, { seconds: 4, times: [0, 0.4, 0.8, 1.2, 1.6, 2, 2.4, 3, 3.4] }] }, [[0, 1], [3, 0]], 2).map(b => b.pictures.join()).join() === '0');
   ok('a story of Sabarimala is home, whatever its state is called; one of a temple abroad is not',
     SEC.namesHome('TDB Board chief K Jayakumar, who made mark in world of film & books, dies while reviewing Sabarimala preparation') && SEC.namesHome('Keralam CM condoles death of poet') && !SEC.namesHome('Fire damages ancient temple in Kyoto'));
   // Rajouri's hoofed animal (2026-12-27): a library's advert opened its Reel, a geologist's map stood under a mouse-deer, and no animal could be asked for.

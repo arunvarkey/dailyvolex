@@ -689,7 +689,7 @@ export function numbersOn(shown = [], photographs = 0, seconds = 0) {
    said over the faces of mourners outside a hospital (Khyber, 2026-12-24, seen before it was sent). For whoever looks at
    the Reel: the words, and the photographs up from them to the end of their sentence. `voice` is its moving-voice.json (the
    words' own times), `shown` its cuts; the pauses between sentences are about a third of a second. Pure. */
-const BLAMED = /^(?:taliban|militants?|terrorists?|extremists?|insurgents?|rebels?|fighters?|gunm[ae]n|attackers?|bombers?|killers?|murderers?|rapists?|suspects?|accused|kidnappers?|smugglers?|robbers?|thie(?:f|ves)|gang|gangs|fraudsters?|scammers?)$/i;
+const BLAMED = /^(?:taliban|militants?|terrorists?|extremists?|insurgents?|rebels?|fighters?|gunm[ae]n|attackers?|bombers?|killers?|murderers?|rapists?|suspects?|accused|kidnappers?|smugglers?|robbers?|thie(?:f|ves)|gang|gangs|fraudsters?|scammers?|criminals?|convicted|guilty|arrested|jailed|sentenced|blamed)$/i;   // the new president of Serbia stood over "nobody had been convicted over it" (2026-12-27, seen before it was sent)
 export function underTheBlamed(voice, shown = [], photographs = 0) {
   const out = []; let at = Number(voice?.open) || 0;
   for (const [i, said] of (voice?.told || []).entries()) {
