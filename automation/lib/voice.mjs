@@ -278,7 +278,9 @@ const CITED = ['Xinhua', 'Reuters', 'AFP', 'Agence France-Presse', 'Associated P
   'Ars Technica', 'ArsTechnica', 'ARSTechnica', 'The Verge', 'TechCrunch', 'Engadget', '404 Media',
   'Business Insider', 'Gizmodo', 'ZDNet', 'CNET', 'The Hollywood Reporter', 'ESPNcricinfo', 'Cricbuzz', 'TMZ',
   // A newspaper's initials are its name: "…confirmed the development to HT."
-  'HT', 'TOI', 'TNIE', 'TOISA'];
+  'HT', 'TOI', 'TNIE', 'TOISA',
+  // …and abroad: "told FT that divers had observed oil pollution" was on a card of 27 December 2026.
+  'FT', 'WSJ', 'NYT', 'WaPo'];
 const CITED_RE = new RegExp(`(^|[^A-Za-z0-9])(${CITED
   .map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})([^A-Za-z0-9]|$)`);
 /* The agencies whose names are also something else — PTI is a party in

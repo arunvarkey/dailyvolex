@@ -7791,7 +7791,7 @@ ok('and the word above the headline follows the desk',
       return cardFor({ lead, items: [lead, early], sourceNames: ['News18', 'The Indian Express'] }, head).summary === null;
     })());
   ok('a newspaper’s initials are its name', cites('Advocate Namit Saxena, Azad\'s counsel, confirmed the development to HT.')
-    && cites('The minister told TOI that the order would be reviewed.') && !cites('The HTML standard was updated on Friday.'));
+    && cites('The minister told TOI that the order would be reviewed.') && cites('Omid Sedighi told FT that divers had observed oil pollution.') && cites('Officials told the WSJ that talks go on.') && !cites('The wall is 12 ft high.') && !cites('The HTML standard was updated on Friday.'));
   ok('the first line on a card leans on nothing', (() => {
     const head = 'Diljit Dosanjh supports Sunidhi Chauhan on \'concert rules\'';
     const body = { whole: true, sure: true, paragraphs: ['Diljit Dosanjh has supported Sunidhi Chauhan on the concert rules for Indian artists.',
