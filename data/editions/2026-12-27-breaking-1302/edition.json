@@ -429,35 +429,16 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Nepal helicopter crash kills four, including pilot, in eastern Dolakha district”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Nepal helicopter crash kills four, including pilot, in eastern Dolakha district”. The card carries the photograph published with the report.",
+          "withdrawn": "The app has this story already, from the midday list"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "world-1",
-          "story": "Nepal helicopter crash kills four, including pilot, in eastern Dolakha district",
-          "files": [
-            "data/editions/2026-12-27-breaking-1302/world/1/slide-1.jpg",
-            "data/editions/2026-12-27-breaking-1302/world/1/slide-2.jpg",
-            "data/editions/2026-12-27-breaking-1302/world/1/slide-3.jpg",
-            "data/editions/2026-12-27-breaking-1302/world/1/slide-4.jpg",
-            "data/editions/2026-12-27-breaking-1302/world/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-27-breaking-1302/world/1/slide-1.jpg",
-          "small": "data/editions/2026-12-27-breaking-1302/world/1/small.jpg",
-          "drawn": "2026-12-27T13:02:36.743Z",
-          "alts": "data/editions/2026-12-27-breaking-1302/world/1/alt.json",
-          "caption": "data/editions/2026-12-27-breaking-1302/caption-world-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
-    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
-    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it"
+  ],
+  "revisedAt": "2026-12-27T13:03:48.576Z",
+  "checkedAt": "2026-12-27T13:02:15.033Z"
 }
