@@ -453,6 +453,8 @@ export function biggerVariants(url) {
   // Phys.org sends 800 across from its first shelf and keeps the whole photograph on another (Curiosity's selfie, 2026-12-27).
   const phys = /^https?:\/\/scx\d\.b-cdn\.net\/csz\/news\/\w+\/(\d{4}\/[^/?]+)$/i.exec(u);
   if (phys) out.push(`https://scx2.b-cdn.net/gfx/news/hires/${phys[1]}`);
+  // Crex (cricket) asks its shelf for a middling copy, ?type=mq; the photograph itself is at the address without it (Uday Saharan, 2026-12-27).
+  if (/^https?:\/\/onecricketnews\.akamaized\.net\/[^?]+\?type=mq$/i.test(u)) out.push(u.replace(/\?.*$/, ''));
   // WordPress again: ?resize=770,433 is a card cut from the whole photograph, which is at the address without it. The first pictures of
   // NASA's Roman telescope came at 770 across when the newsroom held them whole (2026-12-25).
   if (/\/wp-content\/uploads\/[^?]+\.(?:jpe?g|webp)\?(?:.*&)?(?:resize|fit|crop)=/i.test(u)) out.push(u.replace(/\?.*$/, ''));

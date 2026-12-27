@@ -3762,6 +3762,8 @@ ok('the feed picture reaches the item',
    thing. The size is in the URL, as it is for most news CDNs. */
 ok('a local paper\'s photograph is taken whole, not the card cut from it',
   biggerVariants('https://bloximages.chicago2.vip.townnews.com/x.com/content/tncms/6b2a.image.jpg?crop=1763%2C926%2C0%2C124&resize=1200%2C630')[0] === 'https://bloximages.chicago2.vip.townnews.com/x.com/content/tncms/6b2a.image.jpg');
+ok('a middling copy of a cricketer is asked for whole',
+  biggerVariants('https://onecricketnews.akamaized.net/parth-editor/oc-dashboard/news-images-prod/17_uday%20(1).jpg?type=mq')[0] === 'https://onecricketnews.akamaized.net/parth-editor/oc-dashboard/news-images-prod/17_uday%20(1).jpg');
 ok('a BBC thumbnail is asked for at a usable size',
   biggerVariants('https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/808c/live/f04.jpg')[0]
   === 'https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/808c/live/f04.jpg');
