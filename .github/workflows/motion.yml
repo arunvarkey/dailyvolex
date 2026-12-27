@@ -103,7 +103,7 @@ jobs:
       matrix:
         builder: ${{ fromJSON(needs.plan.outputs.builders) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 90
     env:
       DV_VOICE: ${{ secrets.ELEVENLABS_API_KEY != '' && 'eleven-daniel' || 'presenter-whole-feel' }}
       DV_PLAN: ${{ needs.plan.outputs.plan }}
@@ -169,7 +169,8 @@ jobs:
       # left, the key taken back) — a Reel in it rather than none; it is made again in the ElevenLabs voice once that works.
       - name: Make them in the presenter's voice
         if: needs.plan.outputs.make == 'yes' && (env.DV_VOICE == 'presenter-whole-feel' || steps.eleven.outcome == 'failure')
-        timeout-minutes: 120
+        # The next run waits for the slowest builder: of 52 in December the longest took 37 minutes, the rest 26 or fewer. One that hangs is given up on; its Reel is planned again.
+        timeout-minutes: 50
         env:
           DV_SAY: python3 automation/lib/open_say.py presenter-whole-feel work/voice
           DV_HEAR: python3 automation/lib/heard.py
@@ -178,7 +179,9 @@ jobs:
         run: |
           automation/voice-setup.sh
           DV_VOICE=presenter-whole-feel node automation/motion.mjs --make
+      # …and what it had made before it was given up on is put in all the same.
       - name: Put them in the newest lists
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "dailyvolex-bot"
           git config user.email "noreply@github.com"

@@ -308,6 +308,10 @@ ok('the build makes Reels of the videos going round in one step, which alone rea
       && /checkout/.test(b?.uses || '') && b.if === "steps.files.outcome != 'success'" && b['timeout-minutes'] > 6 && !b['continue-on-error'] && b.with?.ref === 'main';
   }));
 }
+ok('one Reel that hangs is given up on within the hour, and what its builder had made goes in all the same', (() => { /* 2026-12-27: 36 minutes, and two Reels behind it. */
+  const j = docs['motion.yml']?.jobs?.motion, make = (j?.steps || []).find(x => /open_say/.test(x.env?.DV_SAY || '')), put = (j?.steps || []).find(x => /motion\.mjs --attach/.test(x.run || ''));
+  return make?.['timeout-minutes'] <= 50 && j['timeout-minutes'] <= 90 && put?.if === '${{ !cancelled() }}';
+})());
 /* 2026-12-19: moving Reels with a voice ("Use Onyx"), made by their own job
    after a list is read, never by a build or the watch — a voice reads only
    what has been read — never posting, holding no key, and putting each Reel
