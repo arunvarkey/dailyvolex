@@ -4112,6 +4112,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      hours, and it is passed again to say so. That weighed the same film beside whatever had been posted since, and Nigeria's, true in
      every count, was refused. `passedBefore` keeps what it was passed on. A film made again is a new one, and is weighed.
 
+222. **A side in a match is not a place** (27 December). "Then came Kerala, who had crushed them" put KERALA on a photograph of Tamil
+     Nadu's team, whose final was in Indore. In sport a place is said on a picture only where the telling or the lines say in, at or near
+     it (`placeSaid`, lib/filepics.mjs). `scenes.mjs --where "Indore · Sunday"` still says it by hand.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -161,7 +161,10 @@ export function filePictures(asked, answer, { least = LEAST_FILE, most = MOST_FI
 export function placeSaid(story, files = []) {
   // Not one that somebody is called: "two of them, called Mako and Lome" are baboons, and LOME stood on the picture, Togo's capital (2026-12-26).
   const told = [story?.hook, ...(story?.told || [])].filter(Boolean).join(' '), isCalled = n => new RegExp(`(?<!\\b(?:village|town|city|place|island|hamlet|suburb|district|port|state|country)\\s)\\b(?:called|named|nicknamed)\\s+(?:\\p{Lu}[\\p{L}'’-]*(?:,\\s+|\\s+and\\s+))*${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'u').test(told);
-  const named = [...new Set(files.filter(f => f?.place && f.name).map(f => f.name))].filter(n => !isCalled(n));
+  // In sport a state or a country is mostly a side: "Then came Kerala, who had crushed them" put KERALA on Tamil Nadu's team, in Indore (2026-12-27).
+  const words = [told, ...(story?.details || []), ...(story?.more || []).flat()].join(' '), sport = /^sports?$/i.test(String(story?.section || story?.category || ''));
+  const isWhere = n => !sport || new RegExp(`\\b(?:in|at|near|outside|inside|around|across|reached|into)\\s+(?:the\\s+)?${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b(?!['’]s\\s+(?:win|defeat|team|side|innings))`, 'u').test(words);
+  const named = [...new Set(files.filter(f => f?.place && f.name).map(f => f.name))].filter(n => !isCalled(n) && isWhere(n));
   if (!named.length) return null;
   const marks = (story?.scenes || []).flatMap(s => (s.marks || []).map(m => String(m.label || '').split(',')[0].trim())).filter(Boolean);
   const all = [...new Set([...named, ...marks])];

@@ -12823,5 +12823,11 @@ ok('and the word above the headline follows the desk',
   ok('a Reel passed before and only looked up again keeps what it was passed on; a new film is weighed', passedBefore({ checked: '2026-12-27T10:54:00Z', against: { better: ['a'], best: [], behind: [] } }) && !passedBefore({}) && !passedBefore({ checked: 'x' }) && !passedBefore(null));
 }
 
+/* KERALA on Tamil Nadu's team, whose final was in Indore (2026-12-27). */
+{
+  const { placeSaid } = await import('./lib/filepics.mjs'), at = name => ({ place: true, name }), kerala = { section: 'sports', hook: 'In January she won with the Railways, in December against them.', told: ['She scored 29 points.', 'Then came Kerala, who had crushed them by 29 earlier, and this one ended 71-61 to Tamil Nadu.'], details: ['Tamil Nadu beat Kerala 71-61 in the final in Indore on Sunday.'] };
+  ok('a side in a match is not where the picture was taken', placeSaid(kerala, [at('Kerala')]) === null && placeSaid(kerala, [at('Indore')]) === 'Indore' && placeSaid({ ...kerala, section: 'india', hook: 'Kerala votes.', told: ['Kerala went to the polls.'] }, [at('Kerala')]) === 'Kerala');
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
