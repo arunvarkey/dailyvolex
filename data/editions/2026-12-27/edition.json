@@ -3184,7 +3184,11 @@
               "icon": "trending-down",
               "stay": true
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-27T06:10:52.290Z",
+            "made": "india-17-moving"
+          }
         },
         {
           "headline": "BSF tightens security at Petrapole border amid Sheikh Hasina return speculation on December 28",
@@ -4213,6 +4217,238 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-17-moving",
+          "of": "india-17",
+          "story": "TCS and Infosys ask for over 90% fewer new H-1B visas for America",
+          "files": [
+            "data/editions/2026-12-27/india/17/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-27/india/17/moving-cover.jpg",
+          "poster": "data/editions/2026-12-27/india/17/moving-cover.jpg",
+          "small": "data/editions/2026-12-27/india/17/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-27/caption-india-17-moving.txt",
+          "alts": "",
+          "coverKey": "1|The visa they stopped asking for",
+          "drawn": "2026-12-27T06:10:52.290Z",
+          "seconds": 48,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-27T06:10:52.290Z",
+            "script": "TCS put in 5,955 names in the year before, and only 284 this time.",
+            "headline": "TCS and Infosys ask for over 90% fewer new H-1B visas for America",
+            "figures": [
+              "90%"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 20,
+            "signOff": "Would you still go to work in America?",
+            "asked": "[null,null,null]",
+            "send": "someone who works in software",
+            "better": [
+              "A map fills the screen with the country, then comes in to the place, its name beside it",
+              "The title over a list is large enough to read",
+              "An animal or a thing stays in the shot, as a person does",
+              "A picture with blurred sides is cut to the picture itself",
+              "The voice asks the last question aloud, so that people answer it"
+            ],
+            "measured": {
+              "shot": 3.56,
+              "wpm": 146,
+              "sharp": 1440,
+              "asks": 2,
+              "mine": 1,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 6.26,
+              "quiet": false
+            },
+            "hook": "India's biggest IT firms have almost stopped asking for this visa.",
+            "heard": 0.9624183006535948,
+            "look": "frame",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.9,
+                1
+              ],
+              [
+                8.1,
+                1
+              ],
+              [
+                11.5,
+                2
+              ],
+              [
+                14.9,
+                2
+              ],
+              [
+                17.4,
+                2
+              ],
+              [
+                20,
+                3
+              ],
+              [
+                23.1,
+                3
+              ],
+              [
+                26.6,
+                4
+              ],
+              [
+                30.2,
+                5
+              ],
+              [
+                32.5,
+                5
+              ],
+              [
+                34.9,
+                5
+              ],
+              [
+                37.5,
+                6
+              ],
+              [
+                40,
+                6
+              ],
+              [
+                42.9,
+                6
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              5.2,
+              11.5,
+              20,
+              30.2,
+              37.5
+            ],
+            "narration": "India's biggest IT firms have almost stopped asking for this visa. It is the H-1B, which lets a company in America hire a skilled worker from another country. TCS had put in 5,955 names for it the year before, and this time it put in 284. Infosys went from 8,886 names to 759, after America put a fee of $100,000 on some new ones. Approvals still rose this year, but largely because old cases that had waited a long time were being decided. So the drop is still on its way, and it may mean far fewer people going from India to work there for these two.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "H-1B",
+                "kind": "number",
+                "big": "H-1B",
+                "small": "a visa for skilled work in America",
+                "icon": "id-card",
+                "stay": true
+              },
+              {
+                "say": 2,
+                "word": "TCS",
+                "kind": "bars",
+                "title": "Names from TCS",
+                "items": [
+                  {
+                    "label": "The year before",
+                    "n": 5955
+                  },
+                  {
+                    "label": "This time",
+                    "n": 284
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 3,
+                "word": "Infosys",
+                "kind": "bars",
+                "title": "Names from Infosys",
+                "items": [
+                  {
+                    "label": "The year before",
+                    "n": 8886
+                  },
+                  {
+                    "label": "This time",
+                    "n": 759
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "fee",
+                "kind": "number",
+                "big": "$100,000",
+                "small": "the fee on some new ones",
+                "icon": "banknote",
+                "stay": true
+              },
+              {
+                "say": 4,
+                "word": "Approvals",
+                "kind": "list",
+                "title": "Approvals this year",
+                "items": [
+                  {
+                    "label": "Up, for old cases",
+                    "icon": "trending-up"
+                  },
+                  {
+                    "label": "The new names come next",
+                    "icon": "clock"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "drop",
+                "kind": "number",
+                "big": "Over 90% down",
+                "small": "in new names from both",
+                "icon": "trending-down",
+                "stay": true
+              }
+            ],
+            "plate": {
+              "icons": [
+                "id-card",
+                "plane-takeoff",
+                "building-2"
+              ],
+              "tone": "indigo"
+            },
+            "pictures": [
+              {
+                "url": "drawn:id-card+plane-takeoff+building-2",
+                "pageUrl": null,
+                "look": "4c8f2325218ecfb5",
+                "middle": "0d0f2325218e4eb5"
+              }
+            ],
+            "ear": {
+              "heard": 0.962,
+              "bad": [
+                "the ending is not clear: “Follow us for more.”"
+              ]
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -10734,7 +10970,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "3 of 25 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-27T05:44:27.862Z",
+  "revisedAt": "2026-12-27T06:10:52.290Z",
   "checkedAt": "2026-12-27T05:34:52.177Z",
   "toppedAt": "2026-12-27T05:34:52.177Z"
 }
