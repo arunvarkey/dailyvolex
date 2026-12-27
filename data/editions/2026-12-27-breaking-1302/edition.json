@@ -1,0 +1,463 @@
+{
+  "id": "2026-12-27-breaking-1302",
+  "kind": "breaking",
+  "builtAt": "2026-12-27T13:02:15.033Z",
+  "pool": 2080,
+  "feedErrors": [
+    "barandbench: answered, with no stories in it",
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2080,
+    "published": 1,
+    "refused": 1899,
+    "consideredNotChosen": 180,
+    "byRule": {
+      "older than the window": {
+        "count": 1839,
+        "samples": [
+          {
+            "title": "Scores injured as pro-Netanyahu protesters clash with Israeli police",
+            "source": "BBC News"
+          },
+          {
+            "title": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
+            "source": "BBC News"
+          },
+          {
+            "title": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
+            "source": "BBC News"
+          },
+          {
+            "title": "Beirut flights to resume after street protests stopped air travel",
+            "source": "BBC News"
+          },
+          {
+            "title": "Nine people killed in crush at Cameroon stadium before Tiakola concert",
+            "source": "BBC News"
+          },
+          {
+            "title": "Crowd crush kills 21 people waiting for food and Christmas gifts in Nigeria",
+            "source": "BBC News"
+          },
+          {
+            "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
+            "source": "BBC News"
+          },
+          {
+            "title": "Unrest grows in Bangladesh border town ahead of Sheikh Hasina's planned return",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 39,
+        "samples": [
+          {
+            "title": "Trabzonspor and Salah: Can the team and its city harness his star power?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Five reasons to be cheerful about a UK economy defying the pessimists",
+            "source": "The Guardian"
+          },
+          {
+            "title": "A year of expansion: The world's largest tanker owners in 2026",
+            "source": "Riviera Maritime Media"
+          },
+          {
+            "title": "Could Sudan’s eastern front draw Ethiopia into a wider conflict?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Could Sudan’s eastern front draw Ethiopia into a wider conflict?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "El Nino to persist well into 2027",
+            "source": "France 24"
+          },
+          {
+            "title": "Serbia to choose a president",
+            "source": "France 24"
+          },
+          {
+            "title": "Wave of US military aircraft positioning near Cuba: analysis",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "not news": {
+        "count": 9,
+        "samples": [
+          {
+            "title": "Sheikh Hasina Return Live Updates: Posters Of Sheikh Hasina Put Up At Bengal Border Ahead Of Her Return Plan",
+            "source": "NDTV"
+          },
+          {
+            "title": "EXPLAINED | China’s Cheap Lab-Grown Diamonds Are Shaking De Beers’ Empire. What Happens to India?",
+            "source": "Open Magazine"
+          },
+          {
+            "title": "Dushmantha Chameera, Binura Fernando ruled out of India vs Sri Lanka third T20I",
+            "source": "Sportstar"
+          },
+          {
+            "title": "Parliamentary panel suggest railways of 10% discount on tickets bought through vending machines",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "AUS vs NZ, 3rd Test: Test hangs in balance after Rachin gets four, Aussies take early wickets",
+            "source": "ANI News"
+          },
+          {
+            "title": "IND vs SL Live streaming details, where & how to watch 3rd T20I of Sri Lanka tour of India 2026",
+            "source": "Khel Now"
+          },
+          {
+            "title": "Will result of SA vs ENG Test affect India’s chances in reaching ICC WTC 2025-27 final?",
+            "source": "Khel Now"
+          },
+          {
+            "title": "Reality Box Office Collection Day 3",
+            "source": "Sacnilk"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "India’s economy grows at nearly 8%, country free from Naxalism, says PM Modi in 'Mann Ki Baat'",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Governor launches four diabetes drugs, nationwide screening drive",
+            "source": "The Hindu"
+          },
+          {
+            "title": "PM Modi urges people to visit India Biennale in Delhi, says event has drawn over 8 lakh visitors",
+            "source": "DD India"
+          },
+          {
+            "title": "Congress mantra is 'to oppose everything', people won't bring them to power for 30 years: Amit Shah",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Citizens must have right to raise online grievances, safety above business interests: Ashwini Vaishnaw",
+            "source": "MorungExpress"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Bengal CM Suvendu says ‘King’ scene hurt Hindu sentiments; opposes vandalism, protests in cinemas",
+            "source": "The Hindu"
+          },
+          {
+            "title": "CNN-News18 Exclusive: Hasan Mahmud Confirms Sheikh Hasina Is In Kolkata, Bangladesh Return Tomorrow",
+            "source": "News18"
+          },
+          {
+            "title": "CNN-News18 Exclusive: Sheikh Hasina Reportedly In West Bengal? Top Sources Reveal Exclusive Details",
+            "source": "News18"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Basketball",
+            "source": "AP News"
+          },
+          {
+            "title": "England",
+            "source": "AP News"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "How AI Can Help Grow Your Small Business In 2027",
+            "source": "Forbes"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Playing football, badminton or cricket only on weekends? Doctors warn that sudden bursts of intense activ",
+            "source": "The Times of India"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 33,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 28,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 2,
+    "cna-asia": 15,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 0,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 25,
+    "gnews-newsminute": 8,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 17,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 25,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 5,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Nepal helicopter crash kills four, including pilot, in eastern Dolakha district",
+          "display": "Nepal helicopter crash kills four, including pilot, in eastern Dolakha district",
+          "original": "Nepal helicopter crash kills four, including pilot, in eastern Dolakha district",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Nepal helicopter crash kills four, including pilot, in eastern Dolakha district",
+                "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNZFZlUFYtME1XX0NYMFhhWnJJT2VQOVQtbWdkSlk2MmdMbHhSU2ZnWE9KRGN3M20yUTFCdFJnb0xOOFRRY3JDcDQ1STZhSkZWU3RXZmxEMThvRXdnanJmSE1ySUQtX3pkWWFNR1FRT3JGdU1JMm44UjRMeHpZaTJENkpLSWpILTl5V19RRy1KMFRZaUxycFJES0tPQWhoWjgtN1ZOdDctYThGaGpDV1ZFOTRwVEhYZWNYYTQ5MjFzMUhvWE04NWZrTlZLSVB1azZZWldhTTVlZ9IB3AFBVV95cUxNUnp3WENvYVNrOFZfa0dBRGgtanNyRHItUld0cHcyRGVSUUZaMlJibTZvLTRqRGFSWnNMbGhKZm5mODZieEo4Tm5xNU1OVlpwVWJWOEp1aTdYemJwR0daVExlZDBzT2g2ZmRUNG1fN3VCbXRXYk9RMUZTZkhFRzM4cXdlWUxiVm51MzBUakR5N2lYZldoY3RkRGptQ25vUmliWlJqTVFCYnFIUm03U3lJN1cwaDdyTmRUcnVDRjVpcXB6R3M5SWt0TW1CN2k2OE5WV19rdV9uMmlTQXY5?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "South China Morning Post",
+                "title": "Nepal helicopter crash kills 4",
+                "link": "https://www.scmp.com/news/asia/south-asia/article/3379459/nepal-helicopter-crash-kills-4",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Business Standard",
+                "title": "Four killed as Simrik Air helicopter crashes in Nepal's Dolakha district",
+                "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNWU5NNUluU3Bsck5NeEZDOHJMMmR5Xy13NE5RVDFrWTBVbExfVmxVU2E1QkFqV2dhaDhRTW9JMXFlVmZrZ2xuMUdQVF9MbUUxUWh6M3FvR1JLMlVUVlFhQm0zZlp4cFZDSHU5eXc4VkszZjB2VmZrUDJZc0lkaHB0N29lWVZOWHZqaHdrTkhYVEtrTFZ3SWdSUXN3YldtU1psS3RNQlhmcWNOU0UyS0R5QXhpZVg3Wk84WTlBanFCTVNqejJBZFJGVEZfNS1hUmU1eXp30gHYAUFVX3lxTE5wQjMyUTMzLWhHMUg4NkFRa00zX2NNUEpMWkF3SHJwS01sY2tVV2lmMUJ2S0R1RDl3eGUtaFhkWEowQ0NaUjRKbGRqMW1KcnE3bTlSNVdJMjNnVWVWbWVQZmUwNUR4QlpfSnk4RzluUTVWOXFCNURiVEk5M292WnFDT0JHMUZTR09GdjFCNm5Id0FyMTdIRjRIWENlME45UF9QVm5MMUpiNjNleG9vcUJFSnpjWmZyZkQ3aWVYYjR0d0ZTaWdnZXluOFJ0ZUtDcFBZNTZGZGxoMA?oc=5",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Four killed in Nepal helicopter crash",
+                "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNVW1Vc1VaN09BMG9MVXpaZDBSTk1sR0hpeUJKcWtqRnZ6MG1VNXhUYzdIazQ3SG05aWdiRGxVOGhnYVE2OVFIQ2EzUktNU1Fub1Rla040S1RzaEhSREJWWFc2TGV1RVhJSjBreGYxUkVMVkVnRUtrTklXNGpzRHNjUENVMFIzRVVBUlRqeU9PT25fVzA?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Business Standard · Hindustan Times",
+          "sourceNames": [
+            "Reuters",
+            "Business Standard",
+            "Hindustan Times",
+            "South China Morning Post"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Business Standard Pvt Ltd",
+            "HT Media / KK Birla family",
+            "Alibaba Group"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "GB",
+            "IN",
+            "HK"
+          ],
+          "fundings": [
+            "trust",
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNZFZlUFYtME1XX0NYMFhhWnJJT2VQOVQtbWdkSlk2MmdMbHhSU2ZnWE9KRGN3M20yUTFCdFJnb0xOOFRRY3JDcDQ1STZhSkZWU3RXZmxEMThvRXdnanJmSE1ySUQtX3pkWWFNR1FRT3JGdU1JMm44UjRMeHpZaTJENkpLSWpILTl5V19RRy1KMFRZaUxycFJES0tPQWhoWjgtN1ZOdDctYThGaGpDV1ZFOTRwVEhYZWNYYTQ5MjFzMUhvWE04NWZrTlZLSVB1azZZWldhTTVlZ9IB3AFBVV95cUxNUnp3WENvYVNrOFZfa0dBRGgtanNyRHItUld0cHcyRGVSUUZaMlJibTZvLTRqRGFSWnNMbGhKZm5mODZieEo4Tm5xNU1OVlpwVWJWOEp1aTdYemJwR0daVExlZDBzT2g2ZmRUNG1fN3VCbXRXYk9RMUZTZkhFRzM4cXdlWUxiVm51MzBUakR5N2lYZldoY3RkRGptQ25vUmliWlJqTVFCYnFIUm03U3lJN1cwaDdyTmRUcnVDRjVpcXB6R3M5SWt0TW1CN2k2OE5WV19rdV9uMmlTQXY5?oc=5",
+          "summary": "A helicopter crashed in eastern Nepal on Sunday, killing all four people aboard, including the pilot, police said.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "A helicopter crashed in eastern Nepal on Sunday, killing all four people aboard, including the pilot, police said.",
+            "Nepal has a woeful track record on aviation safety and the Himalayan republic has suffered a spate of deadly light plane and helicopter crashes over the decades.",
+            "The helicopter, operated by the private Simrik Air, was heading to a hydropower plant in Dolakha district from the capital Kathmandu when it crashed."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Nepal's air industry has boomed in recent years, carrying goods and people between hard-to-reach areas as well as foreign trekkers and climbers.",
+              "But it has been plagued by poor safety due to insufficient training and maintenance, issues compounded by mountainous Nepal's treacherous geography.",
+              "The country has some of the world's most remote and tricky runways, flanked by snow-capped peaks with approaches that pose a challenge even for accomplished pilots."
+            ],
+            [
+              "Sunday's incident comes after a tourist from India was killed last month when two helicopters collided and crashed while attempting to land in the Everest region."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNVW1Vc1VaN09BMG9MVXpaZDBSTk1sR0hpeUJKcWtqRnZ6MG1VNXhUYzdIazQ3SG05aWdiRGxVOGhnYVE2OVFIQ2EzUktNU1Fub1Rla040S1RzaEhSREJWWFc2TGV1RVhJSjBreGYxUkVMVkVnRUtrTklXNGpzRHNjUENVMFIzRVVBUlRqeU9PT25fVzA?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNWU5NNUluU3Bsck5NeEZDOHJMMmR5Xy13NE5RVDFrWTBVbExfVmxVU2E1QkFqV2dhaDhRTW9JMXFlVmZrZ2xuMUdQVF9MbUUxUWh6M3FvR1JLMlVUVlFhQm0zZlp4cFZDSHU5eXc4VkszZjB2VmZrUDJZc0lkaHB0N29lWVZOWHZqaHdrTkhYVEtrTFZ3SWdSUXN3YldtU1psS3RNQlhmcWNOU0UyS0R5QXhpZVg3Wk84WTlBanFCTVNqejJBZFJGVEZfNS1hUmU1eXp30gHYAUFVX3lxTE5wQjMyUTMzLWhHMUg4NkFRa00zX2NNUEpMWkF3SHJwS01sY2tVV2lmMUJ2S0R1RDl3eGUtaFhkWEowQ0NaUjRKbGRqMW1KcnE3bTlSNVdJMjNnVWVWbWVQZmUwNUR4QlpfSnk4RzluUTVWOXFCNURiVEk5M292WnFDT0JHMUZTR09GdjFCNm5Id0FyMTdIRjRIWENlME45UF9QVm5MMUpiNjNleG9vcUJFSnpjWmZyZkQ3aWVYYjR0d0ZTaWdnZXluOFJ0ZUtDcFBZNTZGZGxoMA?oc=5",
+              "source": "Business Standard",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNZFZlUFYtME1XX0NYMFhhWnJJT2VQOVQtbWdkSlk2MmdMbHhSU2ZnWE9KRGN3M20yUTFCdFJnb0xOOFRRY3JDcDQ1STZhSkZWU3RXZmxEMThvRXdnanJmSE1ySUQtX3pkWWFNR1FRT3JGdU1JMm44UjRMeHpZaTJENkpLSWpILTl5V19RRy1KMFRZaUxycFJES0tPQWhoWjgtN1ZOdDctYThGaGpDV1ZFOTRwVEhYZWNYYTQ5MjFzMUhvWE04NWZrTlZLSVB1azZZWldhTTVlZ9IB3AFBVV95cUxNUnp3WENvYVNrOFZfa0dBRGgtanNyRHItUld0cHcyRGVSUUZaMlJibTZvLTRqRGFSWnNMbGhKZm5mODZieEo4Tm5xNU1OVlpwVWJWOEp1aTdYemJwR0daVExlZDBzT2g2ZmRUNG1fN3VCbXRXYk9RMUZTZkhFRzM4cXdlWUxiVm51MzBUakR5N2lYZldoY3RkRGptQ25vUmliWlJqTVFCYnFIUm03U3lJN1cwaDdyTmRUcnVDRjVpcXB6R3M5SWt0TW1CN2k2OE5WV19rdV9uMmlTQXY5?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null,
+              "article": "https://www.hindustantimes.com/world-news/nepal-helicopter-crash-kills-four-including-pilot-in-eastern-dolakha-district-101798372850861.html"
+            },
+            {
+              "link": "https://www.scmp.com/news/asia/south-asia/article/3379459/nepal-helicopter-crash-kills-4",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/27/1f8fe1d7-0995-4f32-983e-5ff015ebe0c3_bdb8f382.jpg?itok=V_tGRrK2&v=1798373222"
+            }
+          ],
+          "published": "2026-12-27T12:17:35.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 18.55,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/news/asia/south-asia/article/3379459/nepal-helicopter-crash-kills-4",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/27/1f8fe1d7-0995-4f32-983e-5ff015ebe0c3_bdb8f382.jpg?itok=V_tGRrK2&v=1798373222",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Nepal helicopter crash kills four, including pilot, in eastern Dolakha district”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Nepal helicopter crash kills four, including pilot, in eastern Dolakha district",
+          "files": [
+            "data/editions/2026-12-27-breaking-1302/world/1/slide-1.jpg",
+            "data/editions/2026-12-27-breaking-1302/world/1/slide-2.jpg",
+            "data/editions/2026-12-27-breaking-1302/world/1/slide-3.jpg",
+            "data/editions/2026-12-27-breaking-1302/world/1/slide-4.jpg",
+            "data/editions/2026-12-27-breaking-1302/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-27-breaking-1302/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-27-breaking-1302/world/1/small.jpg",
+          "drawn": "2026-12-27T13:02:36.743Z",
+          "alts": "data/editions/2026-12-27-breaking-1302/world/1/alt.json",
+          "caption": "data/editions/2026-12-27-breaking-1302/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
