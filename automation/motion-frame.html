@@ -29,7 +29,7 @@ const LOOKS = {
   // (Form 18: the picture taller, up into the head's room; the words under it are bigger, and two lines of them still end above
   // the bottom fifth, where Instagram lays its own.)
   paper: { photoY: 372, photoH: 890, capY: 1283, strapY: 1112, tagY: 400, whereY: 400, rule: 'above' },
-  top:   { photoY: 0, photoH: 980, capY: 1283, strapY: 830, tagY: 240, whereY: 892, rule: 'below' },
+  top:   { photoY: 0, photoH: 980, capY: 1283, strapY: 830, tagY: 240, tagLow: 892, whereY: 892, rule: 'below' },
   frame: { photoY: 372, photoH: 880, capY: 1283, strapY: 1102, tagY: 400, whereY: 400, card: { x: 36, w: W - 72, r: 28 } },
 };
 /* The picture is most of the screen since 2026-12-22 — it was a third of it,
@@ -290,8 +290,12 @@ function drawPhoto(t) {
     ctx.globalAlpha = clamp(top.a);
     ctx.font = `600 28px ${MONO}`;
     const w = ctx.measureText(tag).width + 36;
-    ctx.fillStyle = 'rgba(22,19,15,0.62)'; round(x0 + w0 - PAD - w, L.tagY, w, 46, 8); ctx.fill();
-    ctx.fillStyle = '#FFFFFF'; ctx.fillText(tag, x0 + w0 - PAD - w + 18, L.tagY + 33);
+    /* Where the picture runs up to the top of the screen, the tag had to stand a quarter of the way down it, under Instagram's own
+       buttons, and that is where faces are: over the chin of an astronaut (2026-12-27). There it goes to the foot, across from the
+       place; not while a name stands there. */
+    const ty = L.tagLow && !(S.straps || [])[top.pic] ? L.tagLow : L.tagY;
+    ctx.fillStyle = 'rgba(22,19,15,0.62)'; round(x0 + w0 - PAD - w, ty, w, 46, 8); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; ctx.fillText(tag, x0 + w0 - PAD - w + 18, ty + 33);
   }
   /* Who it is, as a newsroom's strap: the name, and the line under it —
      sliding in at the foot of the picture as the cut lands, never over its middle. */

@@ -11066,6 +11066,9 @@ ok('and the word above the headline follows the desk',
       return MO.oldPicture(st, 'https://x.in/lastyears-snow.jpg') && !MO.oldPicture(st, 'https://x.in/today.jpg') && MO.oldPicture({ pictureOld: ['all'] }, 'https://x.in/today.jpg') && !MO.oldPicture({}, 'https://x.in/today.jpg')
         && MO.askedOf(st) !== MO.askedOf({}) && MO.askedOf({ pictureOld: [] }) === MO.askedOf({})
         && /\(S\.files \|\| \[\]\)\[OPEN\]\) \{[\s\S]{0,200}'FILE'/.test(frame) && /if \(s\.file\) \{[\s\S]{0,200}'FILE'/.test(cover) && /Math\.abs\(L\.whereY - L\.strapY\) < 130 \? L\.tagY/.test(frame); })());
+    ok('FILE never stands over a face where the picture runs to the top of the screen: at its foot, and out of a name\'s way', (() => {
+      const frame = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), top = frame.match(/top: +\{ photoY: 0, photoH: (\d+)[^}]*tagLow: (\d+)/);
+      return !!top && +top[2] + 46 < +top[1] && +top[2] > top[1] * 0.85 && /L\.tagLow && !\(S\.straps \|\| \[\]\)\[top\.pic\] \? L\.tagLow : L\.tagY/.test(frame); })());
     ok('an older picture says FILE on the last page too, as on the opening and the cover', (() => {
       const frame = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), last = frame.slice(frame.indexOf('function drawLast('), frame.indexOf('const { font, size, lines, lh } = LAST;'));
       return /cover\(IMGS\[OPEN\][\s\S]*if \(\(S\.files \|\| \[\]\)\[OPEN\]\) \{[\s\S]*fillText\('FILE'/.test(last); })());
