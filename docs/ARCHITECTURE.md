@@ -4082,6 +4082,12 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      `checked.mjs` now compares each carried story with the one it came from (`leftBehind`), says in red which is older, and does not
      mark the list as read until it is put right.
 
+217. **Who is playing is not breaking news (27 December 2026).** A cricket board's note on two injured players reached three newsrooms
+     within the hour, and the watch sent it to the owner as breaking. `teamNews` (lib/select.mjs) keeps such a story for the day's list:
+     by most of its headlines, and never where somebody in the ground was hurt. Of 457 titles kept it takes seven, all of them such.
+     The same day: a picture may be put at its words by the page it was found on (`cueFor`), phys.org is asked for the whole
+     photograph, and a builder that hangs is given up on after fifty minutes.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
