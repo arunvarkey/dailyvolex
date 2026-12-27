@@ -6293,7 +6293,7 @@
             "6972225"
           ],
           "moving": {
-            "at": "2026-12-27T04:39:28.228Z",
+            "at": "2026-12-27T05:02:36.370Z",
             "made": "tech-1-moving"
           },
           "onlyPictures": [
@@ -6383,11 +6383,11 @@
           "caption": "data/editions/2026-12-27/caption-tech-1-moving.txt",
           "alts": "",
           "coverKey": "1|The 58-year-old flash",
-          "drawn": "2026-12-27T04:39:28.228Z",
+          "drawn": "2026-12-27T05:02:36.370Z",
           "seconds": 41,
           "checked": null,
           "motion": {
-            "made": "2026-12-27T04:39:28.228Z",
+            "made": "2026-12-27T05:02:36.370Z",
             "script": "An AI found the flash, and the match is not proven yet.",
             "headline": "A photo from Apollo 8 may show a Chinese nuclear test, 58 years on",
             "figures": [],
@@ -6396,7 +6396,7 @@
             "cut": 3,
             "form": 20,
             "signOff": "What is the oldest photograph you have at home?",
-            "asked": "[\"a2e74706-da8f-41ad-9711-3a7a982f2bbc\",null,null,{\"old\":[\"d91dfcb6-4922-404f-b295-71a09e5ea79d\"]},{\"where\":\"Apollo 8 · December 27\"}]",
+            "asked": "[\"a2e74706-da8f-41ad-9711-3a7a982f2bbc\",[{\"match\":\"6972225\",\"say\":1,\"word\":\"three\"},{\"match\":\"d91dfcb6-4922-404f-b295-71a09e5ea79d\",\"say\":1,\"word\":\"photographs\"},{\"match\":\"f2650.jpg\",\"say\":2,\"word\":\"three\"},{\"match\":\"f2653.jpg\",\"say\":3,\"word\":\"researcher\"},{\"match\":\"a2e74706-da8f-41ad-9711-3a7a982f2bbc\",\"say\":3,\"word\":\"photographs\",\"again\":true},{\"match\":\"f2650.jpg\",\"say\":4,\"word\":\"China\",\"again\":true}],null,{\"old\":[\"d91dfcb6-4922-404f-b295-71a09e5ea79d\",\"6972225\"]},{\"where\":\"Apollo 8 · December 27\"},{\"cut\":[{\"match\":\"6972225\",\"box\":[0,0.38,1,0.46]}]},{\"only\":[\"d91dfcb6-4922-404f-b295-71a09e5ea79d\",\"a2e74706-da8f-41ad-9711-3a7a982f2bbc\",\"f2650.jpg\",\"f2653.jpg\",\"6972225\"]}]",
             "pagesAt": "2026-12-27T04:19:50.924Z",
             "send": "someone who loves space",
             "better": [
@@ -6411,7 +6411,7 @@
               "wpm": 167,
               "sharp": 800,
               "asks": 2,
-              "mine": 0.47,
+              "mine": 0.45,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
@@ -6422,7 +6422,7 @@
             },
             "hook": "A flash is hiding in this 1968 photograph.",
             "heard": 0.9912280701754387,
-            "look": "frame",
+            "look": "top",
             "mood": "conflict",
             "music": "news bed, urgent",
             "shown": [
@@ -6432,51 +6432,55 @@
               ],
               [
                 3.9,
-                8
-              ],
-              [
-                7.2,
-                0
-              ],
-              [
-                9.7,
-                2
-              ],
-              [
-                12,
-                9
-              ],
-              [
-                15.3,
-                3
-              ],
-              [
-                17.9,
-                4
-              ],
-              [
-                20.2,
                 5
               ],
               [
-                22.8,
+                6.7,
+                4
+              ],
+              [
+                8.8,
+                0
+              ],
+              [
+                10.6,
+                2
+              ],
+              [
+                13.4,
                 6
               ],
               [
+                16.4,
+                3
+              ],
+              [
+                19.8,
+                1
+              ],
+              [
+                22.2,
+                1
+              ],
+              [
+                24.1,
+                1
+              ],
+              [
                 26.3,
-                10
+                7
               ],
               [
                 28.3,
-                10
+                7
               ],
               [
                 30.2,
-                11
+                8
               ],
               [
                 33.6,
-                11
+                8
               ]
             ],
             "partsAt": [
@@ -6561,37 +6565,18 @@
               {
                 "url": "https://images-assets.nasa.gov/image/6972225/6972225~large.jpg",
                 "pageUrl": "https://www.nasa.gov/?p=294270",
-                "look": "014f2d059b0d0303",
-                "middle": "4f6d294593090d03",
-                "file": true
-              },
-              {
-                "url": "https://www.nasa.gov/wp-content/uploads/2023/03/206907main_GPN-2000-001504_full.jpg",
-                "pageUrl": "https://www.nasa.gov/image-article/greetings-from-apollo-8/",
-                "look": "007b793973c6c76d",
-                "middle": "007b793973c6c76d",
-                "file": true
-              },
-              {
-                "url": "https://images-assets.nasa.gov/image/S68-53223/S68-53223~large.jpg",
-                "pageUrl": "https://www.nasa.gov/?p=294288",
-                "look": "071363a76766631b",
-                "middle": "07254563cbcbc595",
-                "file": true
-              },
-              {
-                "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/lunar-science/2023/08/6972185.jpg?w=1200&h=843&fit=clip",
-                "pageUrl": "https://science.nasa.gov/resource/apollo-8-first-humans-to-leave-earth-orbit/",
-                "look": "2e4c0e0e4e4f6f6e",
-                "middle": "c7a4a54f5fdfcfcf",
+                "look": "2d471399010d1103",
+                "middle": "c68329696d0e3521",
                 "file": true
               }
             ],
             "ear": {
-              "heard": 1,
-              "bad": []
+              "heard": 0.958,
+              "bad": [
+                "the ending is not clear: “Follow us for more.”"
+              ]
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -8253,7 +8238,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "1 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-27T04:56:11.722Z",
+  "revisedAt": "2026-12-27T05:02:36.370Z",
   "checkedAt": "2026-12-27T03:48:20.466Z",
   "toppedAt": "2026-12-27T03:48:20.466Z"
 }
