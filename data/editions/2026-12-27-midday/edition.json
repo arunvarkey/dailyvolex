@@ -9169,7 +9169,11 @@
               "icon": "search",
               "stay": true
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-27T09:49:44.241Z",
+            "made": "science-3-moving"
+          }
         }
       ],
       "posts": [
@@ -9421,6 +9425,221 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "science-3-moving",
+          "of": "science-3",
+          "story": "A five-minute chat with an AI changed the minds of 29% of people in a study",
+          "files": [
+            "data/editions/2026-12-27-midday/science/3/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-27-midday/science/3/moving-cover.jpg",
+          "poster": "data/editions/2026-12-27-midday/science/3/moving-cover.jpg",
+          "small": "data/editions/2026-12-27-midday/science/3/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-27-midday/caption-science-3-moving.txt",
+          "alts": "",
+          "coverKey": "1|Five minutes with an AI",
+          "drawn": "2026-12-27T09:49:44.241Z",
+          "seconds": 43,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-27T09:49:44.241Z",
+            "script": "It worked best on people who had been told it was an expert.",
+            "headline": "A five-minute chat with an AI changed the minds of 29% of people in a study",
+            "figures": [
+              "29%"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 20,
+            "signOff": "Has an AI ever changed your mind?",
+            "asked": "[null,null,null]",
+            "send": "someone who argues with ChatGPT",
+            "better": [
+              "A map fills the screen with the country, then comes in to the place, its name beside it",
+              "The title over a list is large enough to read",
+              "An animal or a thing stays in the shot, as a person does",
+              "A picture with blurred sides is cut to the picture itself",
+              "The voice asks the last question aloud, so that people answer it"
+            ],
+            "measured": {
+              "shot": 3.52,
+              "wpm": 170,
+              "sharp": 1440,
+              "asks": 2,
+              "mine": 1,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 1,
+              "blank": 0,
+              "stir": 5,
+              "quiet": false
+            },
+            "hook": "Five minutes were enough to change their minds.",
+            "heard": 0.9791666666666666,
+            "look": "frame",
+            "mood": "science",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.8,
+                0
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                10.6,
+                1
+              ],
+              [
+                13.2,
+                2
+              ],
+              [
+                15,
+                2
+              ],
+              [
+                16.8,
+                0
+              ],
+              [
+                20.2,
+                3
+              ],
+              [
+                22.5,
+                3
+              ],
+              [
+                24.8,
+                0
+              ],
+              [
+                26.7,
+                0
+              ],
+              [
+                28.6,
+                4
+              ],
+              [
+                30.5,
+                4
+              ],
+              [
+                32.3,
+                0
+              ],
+              [
+                34.3,
+                0
+              ],
+              [
+                37,
+                5
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.2,
+              12.2,
+              16.8,
+              24.8,
+              32.3
+            ],
+            "narration": "Five minutes were enough to change their minds. In a study out this month, Americans who each believed something untrue were given a short chat about it with an AI. When it was over, 29% of them had switched to what is true. But not all of them knew it was a machine, because some were told they were talking to an expert, and some to a person like them. It was the same AI every time, and yet it changed the most minds when people took it for an expert. They were only asked straight after the chat, though, so it is not known whether the change lasts.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "untrue",
+                "kind": "number",
+                "big": "5 minutes",
+                "small": "with an AI, about a wrong belief",
+                "icon": "clock"
+              },
+              {
+                "say": 2,
+                "word": "29%",
+                "kind": "number",
+                "big": "29%",
+                "small": "changed their minds",
+                "icon": "percent",
+                "stay": true
+              },
+              {
+                "say": 3,
+                "word": "told",
+                "kind": "list",
+                "title": "Who they were told it was",
+                "items": [
+                  {
+                    "label": "An AI",
+                    "icon": "cpu"
+                  },
+                  {
+                    "label": "An expert",
+                    "icon": "graduation-cap"
+                  },
+                  {
+                    "label": "A person like them",
+                    "icon": "user"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 4,
+                "word": "most",
+                "kind": "number",
+                "big": "The expert",
+                "small": "changed the most minds",
+                "icon": "trophy",
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "lasts",
+                "kind": "number",
+                "big": "Will it last?",
+                "small": "nobody has checked yet",
+                "icon": "search",
+                "stay": true
+              }
+            ],
+            "plate": {
+              "icons": [
+                "message-square",
+                "smartphone",
+                "graduation-cap"
+              ],
+              "tone": "indigo"
+            },
+            "pictures": [
+              {
+                "url": "drawn:message-square+smartphone+graduation-cap",
+                "pageUrl": null,
+                "look": "cd0f2b2d2b8f0c52",
+                "middle": "4e172b2d2b8f0d52"
+              }
+            ],
+            "ear": {
+              "heard": 0.964,
+              "bad": [
+                "the ending is not clear: “Follow us for more.”"
+              ]
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -10543,6 +10762,6 @@
     "5 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T09:18:41.635Z",
-  "revisedAt": "2026-12-27T09:47:00.441Z",
+  "revisedAt": "2026-12-27T09:49:44.241Z",
   "checkedAt": "2026-12-27T09:18:41.635Z"
 }
