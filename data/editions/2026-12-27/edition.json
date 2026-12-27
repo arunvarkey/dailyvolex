@@ -5270,22 +5270,10 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "moving": {
-            "at": "2026-12-27T04:15:10.620Z",
-            "made": "world-12-moving"
-          },
           "hadPictures": [
-            {
-              "url": "https://cdn.karar.com/news/1956146.jpg",
-              "page": "https://www.karar.com/kultur-sanat-haberleri/perre-antik-kentinde-roma-donemine-ait-erkek-portresi-bulundu-2092152"
-            },
             {
               "url": "https://cdn.gezelim.com/2026/12/PERRE-ANTIK-KENTINDE-ROMA-DONEMINE-AIT_1673878_497734.jpg",
               "page": "https://www.gezelim.com/perre-antik-kentinde-2-bin-yillik-erkek-portresi-gun-yuzune-cikarildi-177458.html"
-            },
-            {
-              "url": "https://adiyamanekspres.com.tr/resimler/2026-12/21/74484328751301.webp",
-              "page": "https://adiyamanekspres.com.tr/haber/perre-antik-kentinde-roma-donemine-ait-erkek-portresi-bulundu-72988"
             }
           ],
           "photoPassed": [
@@ -5399,206 +5387,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "world-12-moving",
-          "of": "world-12",
-          "story": "A small stone face from Roman times comes out of the ground in Turkey",
-          "files": [
-            "data/editions/2026-12-27/world/12/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-27/world/12/moving-cover.jpg",
-          "poster": "data/editions/2026-12-27/world/12/moving-cover.jpg",
-          "small": "data/editions/2026-12-27/world/12/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-27/caption-world-12-moving.txt",
-          "alts": "",
-          "coverKey": "1|The face without a name",
-          "drawn": "2026-12-27T04:15:10.620Z",
-          "seconds": 39,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-27T04:15:10.620Z",
-            "script": "Experts say it is a real man and not a god, but not yet who he was, or when it was made.",
-            "headline": "A small stone face from Roman times comes out of the ground in Turkey",
-            "figures": [],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 20,
-            "signOff": "Whose face from history would you like to see?",
-            "asked": "[null,null,null]",
-            "send": "someone who loves history",
-            "better": [
-              "A map fills the screen with the country, then comes in to the place, its name beside it",
-              "The title over a list is large enough to read",
-              "An animal or a thing stays in the shot, as a person does",
-              "A picture with blurred sides is cut to the picture itself",
-              "The voice asks the last question aloud, so that people answer it"
-            ],
-            "measured": {
-              "shot": 3.52,
-              "wpm": 179,
-              "sharp": 762,
-              "asks": 2,
-              "mine": 0.51,
-              "twoshot": 1,
-              "dated": 1,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 7.37,
-              "quiet": false
-            },
-            "hook": "Nobody knows who this man was.",
-            "heard": 0.9750131936832704,
-            "look": "paper",
-            "mood": "serious",
-            "music": "news bed, standard",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                2.8,
-                1
-              ],
-              [
-                6.1,
-                3
-              ],
-              [
-                8.3,
-                3
-              ],
-              [
-                11.1,
-                4
-              ],
-              [
-                14.5,
-                2
-              ],
-              [
-                17.6,
-                5
-              ],
-              [
-                21.1,
-                5
-              ],
-              [
-                24.3,
-                0
-              ],
-              [
-                26.2,
-                1
-              ],
-              [
-                28.8,
-                6
-              ],
-              [
-                31.7,
-                2
-              ],
-              [
-                33.5,
-                2
-              ]
-            ],
-            "partsAt": [
-              0.4,
-              3.1,
-              10.1,
-              15.9,
-              24.3,
-              28.1
-            ],
-            "narration": "Nobody knows who this man was. His face is cut in limestone, and it came out of the ground at Perre, an old city in the south-east of Turkey. It is small, about 15 by 20 centimetres, and it is from the time of the Romans. Experts say he is not a god, because the short hair, the strong jaw and the bare chin look like one real person. But they have not said when it was made, or who he was. Perre was one of the five big cities of a kingdom called Commagene, and the digging there is not over yet.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "Perre",
-                "kind": "map",
-                "map": "world",
-                "marks": [
-                  {
-                    "id": "tr",
-                    "label": "Perre, Turkey",
-                    "ll": [
-                      37.79,
-                      38.28
-                    ]
-                  }
-                ]
-              },
-              {
-                "say": 2,
-                "word": "15",
-                "kind": "number",
-                "big": "15 by 20 cm",
-                "small": "about the size of an open hand",
-                "icon": "user"
-              },
-              {
-                "say": 3,
-                "word": "short",
-                "kind": "list",
-                "title": "Why he is not a god",
-                "items": [
-                  {
-                    "label": "Short hair",
-                    "icon": "user"
-                  },
-                  {
-                    "label": "A strong jaw",
-                    "icon": "user"
-                  },
-                  {
-                    "label": "A bare chin",
-                    "icon": "user"
-                  }
-                ],
-                "stay": true
-              },
-              {
-                "say": 5,
-                "word": "five",
-                "kind": "number",
-                "big": "5 big cities",
-                "small": "in the kingdom of Commagene",
-                "icon": "landmark"
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://cdn.karar.com/news/1956146.jpg",
-                "pageUrl": "https://www.karar.com/kultur-sanat-haberleri/perre-antik-kentinde-roma-donemine-ait-erkek-portresi-bulundu-2092152",
-                "look": "f48c8ccccccccc84",
-                "middle": "e7361e9e960e0e27"
-              },
-              {
-                "url": "https://cdn.gezelim.com/2026/12/PERRE-ANTIK-KENTINDE-ROMA-DONEMINE-AIT_1673878_497734.jpg",
-                "pageUrl": "https://www.gezelim.com/perre-antik-kentinde-2-bin-yillik-erkek-portresi-gun-yuzune-cikarildi-177458.html",
-                "look": "ff33e3e1e1f0f0f0",
-                "middle": "7f33e1e1e1f0f0f0"
-              },
-              {
-                "url": "https://adiyamanekspres.com.tr/resimler/2026-12/21/74484328751301.webp",
-                "pageUrl": "https://adiyamanekspres.com.tr/haber/perre-antik-kentinde-roma-donemine-ait-erkek-portresi-bulundu-72988",
-                "look": "edecedecbd92b6b6",
-                "middle": "c64ecece6c333333"
-              }
-            ],
-            "ear": {
-              "heard": 0.981,
-              "bad": []
-            },
-            "tries": 1
-          }
         }
       ]
     },
@@ -5802,7 +5590,8 @@
           "hadPictures": [
             {
               "url": "https://app.theprimary.com/objects/article-slot-images/d91dfcb6-4922-404f-b295-71a09e5ea79d-slot_image.jpg",
-              "page": "https://theprimary.com/science/2026-12-26/apollo-8-captured-chinese-nuclear-test"
+              "page": "https://theprimary.com/science/2026-12-26/apollo-8-captured-chinese-nuclear-test",
+              "file": true
             },
             {
               "url": "https://imagedelivery.net/qIvImu8MgTZD-kGvW-i83w/production.gdh/uploads/news/a2e74706-da8f-41ad-9711-3a7a982f2bbc.jpg/w=1200,h=630,fit=cover,gravity=auto,quality=85",
@@ -5832,7 +5621,7 @@
           "where": "Apollo 8 · December 27",
           "openWith": "a2e74706-da8f-41ad-9711-3a7a982f2bbc",
           "moving": {
-            "at": "2026-12-27T03:40:17.340Z",
+            "at": "2026-12-27T04:18:47.347Z",
             "made": "tech-1-moving"
           },
           "pictureOld": [
@@ -5872,12 +5661,12 @@
           "small": "data/editions/2026-12-27/tech/1/moving-cover-small.jpg",
           "caption": "data/editions/2026-12-27/caption-tech-1-moving.txt",
           "alts": "",
-          "coverKey": "1|The flash nobody noticed",
-          "drawn": "2026-12-27T03:40:17.340Z",
-          "seconds": 42,
+          "coverKey": "1|The 58-year-old flash",
+          "drawn": "2026-12-27T04:18:47.347Z",
+          "seconds": 41,
           "checked": null,
           "motion": {
-            "made": "2026-12-27T03:40:17.340Z",
+            "made": "2026-12-27T04:18:47.347Z",
             "script": "An AI found the flash, and the match is not proven yet.",
             "headline": "A photo from Apollo 8 may show a Chinese nuclear test, 58 years on",
             "figures": [],
@@ -5886,8 +5675,8 @@
             "cut": 3,
             "form": 20,
             "signOff": "What is the oldest photograph you have at home?",
-            "asked": "[\"a2e74706-da8f-41ad-9711-3a7a982f2bbc\",null,null,{\"where\":\"West China · December 27\"}]",
-            "pagesAt": "2026-12-27T03:24:10.605Z",
+            "asked": "[\"a2e74706-da8f-41ad-9711-3a7a982f2bbc\",null,null,{\"old\":[\"d91dfcb6-4922-404f-b295-71a09e5ea79d\"]},{\"where\":\"Apollo 8 · December 27\"}]",
+            "pagesAt": "2026-12-27T03:44:38.141Z",
             "send": "someone who loves space",
             "better": [
               "A map fills the screen with the country, then comes in to the place, its name beside it",
@@ -5897,22 +5686,22 @@
               "The voice asks the last question aloud, so that people answer it"
             ],
             "measured": {
-              "shot": 3.52,
-              "wpm": 178,
+              "shot": 3.54,
+              "wpm": 167,
               "sharp": 800,
               "asks": 2,
-              "mine": 0.49,
+              "mine": 0.47,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 6.53,
+              "stir": 6.11,
               "quiet": false
             },
-            "hook": "They were flying home from the Moon, and caught this.",
-            "heard": 0.962121212121212,
-            "look": "top",
+            "hook": "A flash is hiding in this 1968 photograph.",
+            "heard": 0.9912280701754387,
+            "look": "frame",
             "mood": "conflict",
             "music": "news bed, urgent",
             "shown": [
@@ -5921,70 +5710,70 @@
                 1
               ],
               [
-                3.5,
+                3.9,
                 6
               ],
               [
-                6.3,
+                7.2,
                 0
               ],
               [
-                8.9,
+                9.7,
                 2
               ],
               [
-                10.9,
-                2
-              ],
-              [
-                12.8,
+                12,
                 7
               ],
               [
-                16.3,
-                7
-              ],
-              [
-                19.1,
+                15.3,
                 3
               ],
               [
-                21.5,
+                17.9,
                 4
               ],
               [
-                24.9,
+                20.2,
                 5
               ],
               [
-                28.2,
+                22.8,
+                0
+              ],
+              [
+                26.3,
                 8
               ],
               [
-                31.4,
+                28.3,
+                8
+              ],
+              [
+                30.2,
                 9
               ],
               [
-                34.5,
+                33.6,
                 9
               ]
             ],
             "partsAt": [
               0.4,
-              3.9,
-              11.7,
-              19.1,
-              24.9,
-              31.4
+              4.3,
+              10.6,
+              14.9,
+              21.6,
+              30.2
             ],
-            "narration": "They were flying home from the Moon, and caught this. It was December 27, 1968, and the three men on Apollo 8 were taking photographs of the Earth as it came closer. In three of them there is a tiny flash over the west of China, which nobody had noticed for 58 years. Then a researcher asked an AI to search old photographs, and it picked out those three. China had set off a hydrogen bomb there that same day, and experts say the place and the hour match. But the film does not say when each picture was taken, so it is very likely, and not yet proven.",
+            "narration": "A flash is hiding in this 1968 photograph. It was December 1968, and the three men on Apollo 8 were taking photographs of the Earth. In three of them there is a tiny flash over the west of China. Now, 58 years later, a researcher asked an AI to search old photographs, and it picked out those three. China had set off a hydrogen bomb there on December 27, 1968, and experts say the place matches and the time is close. But the film does not say when each picture was taken, so it is very likely, and not yet proven.",
             "scenes": [
               {
                 "say": 1,
                 "word": "1968",
                 "kind": "number",
                 "big": "1968",
-                "small": "Apollo 8, on its way home",
+                "small": "three men, one camera, one Moon",
                 "icon": "rocket"
               },
               {
@@ -5993,8 +5782,7 @@
                 "kind": "number",
                 "big": "3 photographs",
                 "small": "with the same tiny flash in them",
-                "icon": "camera",
-                "stay": true
+                "icon": "camera"
               },
               {
                 "say": 4,
@@ -6007,7 +5795,7 @@
                     "icon": "map-pin"
                   },
                   {
-                    "label": "The hour of the test",
+                    "label": "The time, within minutes",
                     "icon": "clock"
                   }
                 ],
@@ -6028,7 +5816,8 @@
                 "url": "https://app.theprimary.com/objects/article-slot-images/d91dfcb6-4922-404f-b295-71a09e5ea79d-slot_image.jpg",
                 "pageUrl": "https://theprimary.com/science/2026-12-26/apollo-8-captured-chinese-nuclear-test",
                 "look": "000000040480ff03",
-                "middle": "000000040480ff03"
+                "middle": "000000040480ff03",
+                "file": true
               },
               {
                 "url": "https://imagedelivery.net/qIvImu8MgTZD-kGvW-i83w/production.gdh/uploads/news/a2e74706-da8f-41ad-9711-3a7a982f2bbc.jpg/w=1200,h=630,fit=cover,gravity=auto,quality=85",
@@ -6062,8 +5851,10 @@
               }
             ],
             "ear": {
-              "heard": 1,
-              "bad": []
+              "heard": 0.958,
+              "bad": [
+                "the ending is not clear: “Follow us for more.”"
+              ]
             },
             "tries": 1
           }
@@ -7440,7 +7231,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "1 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-27T04:15:10.620Z",
+  "revisedAt": "2026-12-27T04:18:47.347Z",
   "checkedAt": "2026-12-27T03:48:20.466Z",
   "toppedAt": "2026-12-27T03:48:20.466Z"
 }
