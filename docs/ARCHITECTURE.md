@@ -4141,6 +4141,9 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      champions' Reel: `nothingToSee` knows two greys with little between them at half the picture now, not only at three quarters. And a year too wide for its drawing lost its last letter: it is made smaller now.
      A picture asked for by its page and not used says why in the builder's log; a hippopotamus had gone missing without a word.
 
+229. **Kerala by its new name** (27 December). The death of the man who ran Sabarimala's temple board was broken as WORLD NEWS: the headline named
+     the temple and no state, and its reports say Keralam. The new spelling and the great places of pilgrimage are home now (`AT_HOME`).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

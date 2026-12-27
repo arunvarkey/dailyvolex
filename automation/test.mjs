@@ -12831,6 +12831,9 @@ ok('and the word above the headline follows the desk',
 
 /* KERALA on Tamil Nadu's team, whose final was in Indore (2026-12-27). */
 {
+  const SEC = await import('./lib/sections.mjs');
+  ok('a story of Sabarimala is home, whatever its state is called; one of a temple abroad is not',
+    SEC.namesHome('TDB Board chief K Jayakumar, who made mark in world of film & books, dies while reviewing Sabarimala preparation') && SEC.namesHome('Keralam CM condoles death of poet') && !SEC.namesHome('Fire damages ancient temple in Kyoto'));
   // Rajouri's hoofed animal (2026-12-27): a library's advert opened its Reel, a geologist's map stood under a mouse-deer, and no animal could be asked for.
   const NP = await import('./lib/newspics.mjs'), FP = await import('./lib/filepics.mjs'), pmc = 'https://cdn.ncbi.nlm.nih.gov/pmc/';
   ok('a card a page is shared with is no picture of its news, and a journal\'s plate is one only where it is named',

@@ -121,6 +121,9 @@ const AT_HOME = [
   'visakhapatnam', 'guwahati', 'chandigarh', 'srinagar', 'noida', 'gurugram', 'gurgaon',
   'varanasi', 'ayodhya', 'amritsar', 'ranchi', 'raipur', 'bhubaneswar', 'dehradun',
   'shimla', 'mangaluru', 'mysuru', 'nashik', 'prayagraj',
+  /* The state's new spelling, and the places of pilgrimage a headline names without a state: "TDB Board chief K Jayakumar … dies while
+     reviewing Sabarimala preparation" was broken as WORLD NEWS (2026-12-27). */
+  'keralam', 'malayalam', 'sabarimala', 'devaswom', 'tirupati', 'tirumala', 'vaishno devi', 'kedarnath', 'badrinath', 'kumbh mela', 'puri jagannath',
   // the names its courts still go by
   'bombay', 'madras', 'calcutta', 'allahabad',
   // parliament, government, courts
