@@ -184,6 +184,10 @@ export function offeredTitles(stories) {
 
 /* The headline, from the last day's record, that this one is the same story
    as — or null. Exported for the tests. */
+/* One word for a thing newsrooms give two: a chopper that “crashes” and a helicopter “crash” were two stories to the count of words below, and the
+ * owner was woken for the crash in Dolakha hours after it was in the app (2026-12-27). Killed and dead are left out, for they are in every such headline, and so are slides: Peru had two in a week. Of 2,000 titles offered it takes this one more. */
+const ONE_WORD = { chopper: 'helicopter', choppers: 'helicopter', helicopters: 'helicopter', copter: 'helicopter', crashes: 'crash', crashed: 'crash', quake: 'earthquake', quakes: 'earthquake', tremor: 'earthquake', blaze: 'fire', blazes: 'fire', fires: 'fire', explosion: 'blast', explosions: 'blast', blasts: 'blast', aircraft: 'plane', aeroplane: 'plane' };
+const wordsOfIt = t => new Set([...keyWords(t)].map(w => ONE_WORD[w] || w));
 export function alreadyTold(title, history, dayTitles = [], now = Date.now()) {
   const recent = (history || []).filter(h => {
     const at = Date.parse(h.posted || h.offeredAt || '');
@@ -198,9 +202,9 @@ export function alreadyTold(title, history, dayTitles = [], now = Date.now()) {
      Three words in common, of the ones the day's headlines do not all use,
      is enough: "tiger escapes … rescue centre" said twice. */
   const ceiling = Math.max(6, Math.round((df.total || 0) * 0.08));
-  const mine = new Set([...keyWords(title)].filter(w => !/^\d+$/.test(w) && (df.get(w) || 0) <= ceiling));
+  const mine = new Set([...wordsOfIt(title)].filter(w => !/^\d+$/.test(w) && (df.get(w) || 0) <= ceiling));
   return recent.find(t => sharesSubject(title, t, df)
-    || [...keyWords(t)].filter(w => mine.has(w)).length >= 3) || null;
+    || [...wordsOfIt(t)].filter(w => mine.has(w)).length >= 3) || null;
 }
 
 /* The lists of the last three days, with what was taken back from them and why. */

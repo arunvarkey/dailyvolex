@@ -6255,6 +6255,11 @@ ok('and the word above the headline follows the desk',
   ok('a story this channel posted an hour ago is not breaking under another headline',
     alreadyTold('Man-eating tiger escapes from rescue centre at Vandalur zoo', told, day, now)
       === told[0].title);
+  ok('a chopper that crashes is the helicopter crash of this morning, and a second slide in a week is a new one', (() => {
+    const at = new Date(now - 3 * 3600e3).toISOString(), was = title => [{ title, offeredAt: at }];
+    return !!alreadyTold('Nepal helicopter crash kills four, including pilot, in eastern Dolakha district', was('Nepal: Chopper carrying construction equipment crashes after hitting zipline; 4 killed'), [], now)
+      && !alreadyTold('Dozens killed in second deadly mudslide in Peru in a week', was('At least 23 killed after a landslide in Peru sweeps vehicles into a river'), [], now);
+  })());
   ok('something else is', alreadyTold('Earthquake of magnitude 6.1 strikes off Sumatra', told, day, now) === null);
   ok('and what was told more than a day ago does not stop it',
     alreadyTold('Man-eating tiger escapes from rescue centre at Vandalur zoo',
