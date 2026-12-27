@@ -7464,6 +7464,13 @@
               "word": "hydrogen",
               "again": true
             }
+          ],
+          "picturesKept": [
+            "https://app.theprimary.com/objects/article-slot-images/d91dfcb6-4922-404f-b295-71a09e5ea79d-slot_image.jpg",
+            "https://imagedelivery.net/qIvImu8MgTZD-kGvW-i83w/production.gdh/uploads/news/a2e74706-da8f-41ad-9711-3a7a982f2bbc.jpg/w=1200,h=630,fit=cover,gravity=auto,quality=85",
+            "https://rh.deese.org/posts/apollo-8-flash/apollo8/f2650.jpg",
+            "https://rh.deese.org/posts/apollo-8-flash/apollo8/f2653.jpg",
+            "https://images-assets.nasa.gov/image/6972225/6972225~large.jpg"
           ]
         }
       ],
@@ -7502,7 +7509,7 @@
           "coverKey": "1|The 58-year-old flash",
           "drawn": "2026-12-27T05:30:11.322Z",
           "seconds": 41,
-          "checked": null,
+          "checked": "2026-12-27T05:30:40.653Z",
           "motion": {
             "made": "2026-12-27T05:30:11.322Z",
             "script": "An AI found the flash, and the match is not proven yet.",
@@ -7688,12 +7695,65 @@
               }
             ],
             "ear": {
-              "heard": 0.958,
-              "bad": [
-                "the ending is not clear: “Follow us for more.”"
-              ]
+              "heard": 1,
+              "bad": []
             },
-            "tries": 3
+            "tries": 3,
+            "whole": true
+          },
+          "against": {
+            "better": [
+              "Shorter",
+              "A quicker opening line",
+              "More pictures",
+              "Nothing too long for one breath",
+              "Where and when, on the first picture"
+            ],
+            "best": [
+              "Bigger pictures",
+              "Bigger words",
+              "A clearer voice",
+              "A steadier speaking pace",
+              "Fewer words on the cover",
+              "A better ending",
+              "Told as a story, one thing running into the next",
+              "Plainer words",
+              "An opening line that is not the headline again",
+              "An opening that fills the screen",
+              "No empty moment after the opening line",
+              "Numbers that stand out",
+              "No shot seen twice",
+              "The person stays in the picture",
+              "A whole story: what is new, and why it matters",
+              "Numbers right from the moment they show",
+              "Drawings that come in as they are said",
+              "A line that shows how little is left",
+              "Drawings that move",
+              "A last page that says what happened",
+              "Every picture seen before one comes back",
+              "An opening that comes closer with each word",
+              "Drawings on the story's own photograph",
+              "Words you can read ahead of the voice",
+              "Times said as people say them",
+              "No shot that waits",
+              "What is new and why it matters, marked",
+              "No picture too dark to see",
+              "How many newsrooms it was checked against",
+              "A first second that moves",
+              "A second, closer shot in the opening",
+              "Opening words that land as they are said",
+              "An end that runs into the beginning",
+              "Asked for to be sent on",
+              "The word that matters jumps as it is said",
+              "Who to send it to, by the story",
+              "An opening held on the person",
+              "More of it our own work"
+            ],
+            "behind": [
+              "Sharper pictures",
+              "Quicker cuts",
+              "Nothing said twice"
+            ]
           }
         }
       ]
