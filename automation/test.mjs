@@ -12370,6 +12370,7 @@ ok('and the word above the headline follows the desk',
   ok('the opening picture can be chosen, and one not among those found leaves the choice to the light as before', s(3) === 3 && s(-1) === null && s(null) === null
     && /Number\.isInteger\(S\.open\)/.test(read('automation/motion-frame.html')) && /story\.onlyPictures/.test(read('automation/motion.mjs')) && /story\.openWith/.test(read('automation/scenes.mjs')));
   ok('a short bar\'s figure stands beside it, whole', /const fits = bw > g\.measureText\(v\)\.width/.test(read('automation/scene-draw.js')));
+  ok('money on a bar has its sign before it: ₹799, not 799 ₹', /s\.unit === '₹' \? '₹' : ''/.test(read('automation/scene-draw.js')) && /s\.unit && s\.unit !== '₹' \? ' ' \+ s\.unit/.test(read('automation/scene-draw.js')));
 }
 
 /* Auto-post (the owner, 2026-12-23: "can you start posting by yourself", "Build auto-post switch"). */

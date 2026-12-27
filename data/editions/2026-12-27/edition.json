@@ -5904,7 +5904,15 @@
           "moving": {
             "at": "2026-12-27T03:48:32.012Z",
             "made": "sports-1-moving"
-          }
+          },
+          "picturesKept": [
+            "https://thenewsmill.com/wp-content/uploads/2026/12/shafali-verma-first-woman-to-score-1000-t20-runs-in-a-year.jpg",
+            "https://images.news18.com/ibnlive/uploads/2026/12/Shafali-Verma-2026-12-7e2ad6769429e6dc3d7bd636538f0fce.jpg",
+            "https://cf-img-a-in.tosshub.com/lingo/stak/images/story/202612/6b2f9024dd134-shafali-verma-260003944-16x9.jpg",
+            "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/shafali-verma-26274218-16x9_0.jpg?VersionId=hrXWoHYpQEprZ4xsO_TF4g.6EgGTLubw",
+            "https://d199tu0k5bsq7o.cloudfront.net/website-cms/415865-6-1798336157813-large.webp",
+            "https://assets.thehansindia.com/h-upload/2026/12/26/1740093-shafali.jpg"
+          ]
         },
         {
           "headline": "Manchester City beat Newcastle despite Donnarumma gaff, Brighton flying",
@@ -6272,7 +6280,7 @@
           "coverKey": "1|The first to 1,000",
           "drawn": "2026-12-27T03:48:32.012Z",
           "seconds": 41,
-          "checked": null,
+          "checked": "2026-12-27T03:49:34.679Z",
           "motion": {
             "made": "2026-12-27T03:48:32.012Z",
             "script": "Shafali Verma needed nine runs for it, and she stayed to the end.",
@@ -6470,13 +6478,67 @@
               }
             ],
             "ear": {
-              "heard": 0.955,
-              "bad": [
-                "the ending is not clear: “Follow us for more.”"
-              ]
+              "heard": 1,
+              "bad": []
             },
-            "tries": 1
-          }
+            "tries": 1,
+            "whole": true
+          },
+          "against": {
+            "better": [
+              "Shorter",
+              "More pictures",
+              "Nothing too long for one breath",
+              "Plainer words",
+              "Where and when, on the first picture",
+              "More of it our own work"
+            ],
+            "best": [
+              "A quicker opening line",
+              "Bigger pictures",
+              "Bigger words",
+              "A clearer voice",
+              "A steadier speaking pace",
+              "Fewer words on the cover",
+              "A better ending",
+              "Told as a story, one thing running into the next",
+              "An opening line that is not the headline again",
+              "Nothing said twice",
+              "An opening that fills the screen",
+              "No empty moment after the opening line",
+              "Numbers that stand out",
+              "No shot seen twice",
+              "The person stays in the picture",
+              "A whole story: what is new, and why it matters",
+              "Numbers right from the moment they show",
+              "Drawings that come in as they are said",
+              "A line that shows how little is left",
+              "Drawings that move",
+              "A last page that says what happened",
+              "Every picture seen before one comes back",
+              "An opening that comes closer with each word",
+              "Drawings on the story's own photograph",
+              "Words you can read ahead of the voice",
+              "Times said as people say them",
+              "What is new and why it matters, marked",
+              "No picture too dark to see",
+              "How many newsrooms it was checked against",
+              "A first second that moves",
+              "A second, closer shot in the opening",
+              "Opening words that land as they are said",
+              "An end that runs into the beginning",
+              "Asked for to be sent on",
+              "The word that matters jumps as it is said",
+              "Who to send it to, by the story",
+              "An opening held on the person"
+            ],
+            "behind": [
+              "Sharper pictures",
+              "Quicker cuts",
+              "No shot that waits"
+            ]
+          },
+          "alone": "2026-12-27T03:49:34.679Z"
         }
       ]
     },
@@ -6631,7 +6693,7 @@
           "details": [
             "The new e-commerce rules start on January 1, 2027, for online shops and marketplaces in India.",
             "With every price cut, the shop has to show the lowest price of the 30 days before it.",
-            "A result that is at the top because somebody paid for it has to be marked as one."
+            "Results somebody paid to put at the top of a search have to be marked."
           ],
           "more": [
             [
@@ -6719,6 +6781,13 @@
                 "https://www.theweek.in/news/biz-tech/2026/09/12/new-indian-e-commerce-transparency-rules.html",
                 "https://lawbeat.in/news-updates/consumer-protection-e-commerce-rules-2026-govt-mandates-annual-dark-pattern-audits-prior-price-disclosures-1630683"
               ]
+            },
+            {
+              "say": "Results somebody paid to put at the top of a search have to be marked.",
+              "from": [
+                "https://www.theweek.in/news/biz-tech/2026/09/12/new-indian-e-commerce-transparency-rules.html",
+                "https://bestmediainfo.com/mediainfo/mediainfo-digital/govt-tightens-e-commerce-rules-on-search-results-sponsored-listings-and-dark-patterns-12518011"
+              ]
             }
           ],
           "ask": "Which discount turned out not to be one?",
@@ -6758,21 +6827,19 @@
               "items": [
                 {
                   "label": "Last week",
-                  "n": 799,
-                  "show": "₹799"
+                  "n": 799
                 },
                 {
                   "label": "Then",
-                  "n": 999,
-                  "show": "₹999"
+                  "n": 999
                 },
                 {
                   "label": "On offer",
-                  "n": 849,
-                  "show": "₹849"
+                  "n": 849
                 }
               ],
-              "stay": true
+              "stay": true,
+              "unit": "₹"
             },
             {
               "say": 4,
@@ -6811,7 +6878,8 @@
           },
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "revised": 1
         }
       ],
       "posts": [
@@ -6845,7 +6913,7 @@
           ],
           "cover": "data/editions/2026-12-27/business/2/slide-1.jpg",
           "small": "data/editions/2026-12-27/business/2/small.jpg",
-          "drawn": "2026-12-27T03:48:25.745Z",
+          "drawn": "2026-12-27T03:49:11.074Z",
           "alts": "data/editions/2026-12-27/business/2/alt.json",
           "caption": "data/editions/2026-12-27/caption-business-2.txt",
           "commentOn": "",
@@ -6892,7 +6960,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "1 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-27T03:48:32.012Z",
+  "revisedAt": "2026-12-27T03:49:06.319Z",
   "checkedAt": "2026-12-27T03:48:20.466Z",
   "toppedAt": "2026-12-27T03:48:20.466Z"
 }

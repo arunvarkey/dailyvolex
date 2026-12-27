@@ -135,7 +135,7 @@
         text(g, it.label, 80, y + 44, { size: 48, weight: 800, colour: INK, most: room });
         const bh = Math.min(150, step - 110); g.fillStyle = DEEP; g.beginPath(); g.roundRect(80, y + 70, room, bh, 14); g.fill();
         const bw = Math.max(40, room * (it.n / most) * k); g.fillStyle = last ? RUST : INK; g.beginPath(); g.roundRect(80, y + 70, bw, bh, 14); g.fill();
-        const v = `${it.n >= 1000 ? it.n.toLocaleString('en-US') : it.n}${s.unit ? ' ' + s.unit : ''}`;   // "400,000", not "400000"
+        const v = `${s.unit === '₹' ? '₹' : ''}${it.n >= 1000 ? it.n.toLocaleString('en-US') : it.n}${s.unit && s.unit !== '₹' ? ' ' + s.unit : ''}`;   // "400,000", not "400000"; and "₹799", the sign before the money
         g.font = `800 ${Math.round(bh * 0.5)}px ${SANS}`;
         // …and never off the edge: "50 square metres" beside a third of a bar touched it (2026-12-24).
         { let z = Math.round(bh * 0.5); while (z > 26 && g.measureText(v).width > Math.max(bw - 56, room - bw - 34)) { z -= 2; g.font = `800 ${z}px ${SANS}`; } }
