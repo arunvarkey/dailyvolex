@@ -10670,7 +10670,7 @@
           "where": "Mars · December 23",
           "carriedFrom": "2026-12-27 science-2",
           "moving": {
-            "at": "2026-12-27T11:00:21.368Z",
+            "at": "2026-12-27T11:57:47.455Z",
             "made": "science-2-moving"
           },
           "hadPictures": [
@@ -10701,6 +10701,11 @@
             {
               "url": "https://www.nasa.gov/wp-content/uploads/2023/03/pia19807_flat-horizon-monday.jpg",
               "page": "https://www.nasa.gov/image-article/curiosity-low-angle-self-portrait-buckskin-drilling-site-mount-sharp",
+              "file": true
+            },
+            {
+              "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia13/pia13388/PIA13388.jpg?w=1200&h=888&fit=clip",
+              "page": "https://science.nasa.gov/photojournal/curiosity-mars-rover-flexes-its-robotic-arm/",
               "file": true
             },
             {
@@ -11297,11 +11302,11 @@
           "caption": "data/editions/2026-12-27-midday/caption-science-2-moving.txt",
           "alts": "",
           "coverKey": "1|Curiosity's new selfie",
-          "drawn": "2026-12-27T11:00:21.368Z",
+          "drawn": "2026-12-27T11:57:47.455Z",
           "seconds": 42,
           "checked": null,
           "motion": {
-            "made": "2026-12-27T11:00:21.368Z",
+            "made": "2026-12-27T11:57:47.455Z",
             "script": "It had stopped taking them to save its robotic arm.",
             "headline": "Curiosity takes its first selfie in five years, and breaks a record on Mars",
             "figures": [
@@ -11312,8 +11317,8 @@
             "cut": 3,
             "form": 20,
             "signOff": "Where was your best selfie taken?",
-            "asked": "[null,[{\"match\":\"opportunity-me-my-shadow\",\"say\":3,\"word\":\"Opportunity\"},{\"match\":\"shadow-portrait-of-nasa-rover\",\"say\":3,\"word\":\"storm\"},{\"match\":\"PIA16239\",\"say\":5,\"word\":\"first\"},{\"match\":\"curiositys-selfie-mont-mercou\",\"say\":1,\"word\":\"for\"},{\"match\":\"curiosity-low-angle\",\"say\":2,\"word\":\"because\"}],null,{\"where\":\"Mars · December 23\"}]",
-            "pagesAt": "2026-12-27T09:20:43.024Z",
+            "asked": "[null,[{\"match\":\"curiositys-selfie-mont-mercou\",\"say\":1,\"word\":\"for\"},{\"match\":\"curiosity-low-angle\",\"say\":2,\"word\":\"because\"},{\"match\":\"opportunity-me-my-shadow\",\"say\":3,\"word\":\"dust\"},{\"match\":\"pia15699\",\"say\":4,\"word\":\"arm\"},{\"match\":\"PIA16239\",\"say\":5,\"word\":\"first\"}],null,{\"where\":\"Mars · December 23\"}]",
+            "pagesAt": "2026-12-27T11:01:32.432Z",
             "send": "someone who loves space",
             "better": [
               "A map fills the screen with the country, then comes in to the place, its name beside it",
@@ -11323,13 +11328,13 @@
               "The voice asks the last question aloud, so that people answer it"
             ],
             "measured": {
-              "shot": 3.28,
+              "shot": 3.12,
               "wpm": 167,
               "sharp": 1024,
               "asks": 2,
-              "mine": 0.37,
+              "mine": 0.33,
               "twoshot": 1,
-              "dated": 1,
+              "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
@@ -11338,7 +11343,7 @@
             },
             "hook": "It was not allowed to take pictures of itself.",
             "heard": 0.9237967914438503,
-            "look": "paper",
+            "look": "frame",
             "mood": "science",
             "music": "news bed, standard",
             "shown": [
@@ -11348,11 +11353,11 @@
               ],
               [
                 2.9,
-                0
+                3
               ],
               [
                 4.7,
-                0
+                3
               ],
               [
                 6.6,
@@ -11364,7 +11369,7 @@
               ],
               [
                 10.4,
-                6
+                7
               ],
               [
                 13.4,
@@ -11375,16 +11380,16 @@
                 5
               ],
               [
-                17.5,
-                3
+                17.8,
+                8
               ],
               [
                 20.8,
-                7
+                6
               ],
               [
                 22.6,
-                7
+                6
               ],
               [
                 25.2,
@@ -11396,15 +11401,15 @@
               ],
               [
                 29.2,
-                8
+                9
               ],
               [
                 31.3,
-                8
+                9
               ],
               [
                 33.3,
-                9
+                10
               ],
               [
                 36.2,
@@ -11503,13 +11508,22 @@
                 "look": "e0e0f0303c9e3737",
                 "middle": "c0c0f0306f7f77bb",
                 "file": true
+              },
+              {
+                "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia13/pia13388/PIA13388.jpg?w=1200&h=888&fit=clip",
+                "pageUrl": "https://science.nasa.gov/photojournal/curiosity-mars-rover-flexes-its-robotic-arm/",
+                "look": "375646e3d151110d",
+                "middle": "3393c7e1b091300e",
+                "file": true
               }
             ],
             "ear": {
-              "heard": 1,
-              "bad": []
+              "heard": 0.962,
+              "bad": [
+                "the ending is not clear: “Follow us for more.”"
+              ]
             },
-            "tries": 5
+            "tries": 6
           }
         },
         {
@@ -13052,6 +13066,6 @@
     "8 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T11:33:10.131Z",
-  "revisedAt": "2026-12-27T11:40:39.122Z",
+  "revisedAt": "2026-12-27T11:57:47.455Z",
   "checkedAt": "2026-12-27T11:33:10.131Z"
 }
