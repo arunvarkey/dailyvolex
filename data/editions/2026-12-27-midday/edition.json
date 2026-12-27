@@ -7507,7 +7507,7 @@
           "where": "Mars · December 23",
           "carriedFrom": "2026-12-27 science-2",
           "moving": {
-            "at": "2026-12-27T08:50:17.767Z",
+            "at": "2026-12-27T09:19:48.407Z",
             "made": "science-2-moving"
           },
           "hadPictures": [
@@ -7516,13 +7516,23 @@
               "page": "https://timesofindia.indiatimes.com/science/space/nasas-curiosity-rover-had-gone-five-years-without-taking-a-selfie-to-limit-wear-on-its-robotic-arm-engineers-adapted-its-movements-to-capture-57-images-ahead-of-a-record-5112-martian-days-on-the-planet/articleshow/137048805.cms"
             },
             {
-              "url": "https://scx1.b-cdn.net/csz/news/800a/2026/nasas-curiosity-rover-2.jpg",
-              "page": "https://phys.org/news/2026-12-nasa-curiosity-mars-rover-longest.html"
-            },
-            {
               "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/PIA16239_High-Resolution_Self-Portrait_by_Curiosity_Rover_Arm_Camera.jpg",
               "page": "https://upload.wikimedia.org/wikipedia/commons/d/dc/PIA16239_High-Resolution_Self-Portrait_by_Curiosity_Rover_Arm_Camera.jpg",
               "file": true
+            },
+            {
+              "url": "https://www.nasa.gov/wp-content/uploads/2023/03/63206main_image_feature_200_jwfull.jpg",
+              "page": "https://www.nasa.gov/image-article/opportunity-me-my-shadow/",
+              "file": true
+            },
+            {
+              "url": "https://www.nasa.gov/wp-content/uploads/2023/03/pia17956.jpg",
+              "page": "https://www.nasa.gov/image-article/shadow-portrait-of-nasa-rover-opportunity-martian-slope/",
+              "file": true
+            },
+            {
+              "url": "https://scx1.b-cdn.net/csz/news/800a/2026/nasas-curiosity-rover-2.jpg",
+              "page": "https://phys.org/news/2026-12-nasa-curiosity-mars-rover-longest.html"
             }
           ],
           "photoPassed": [
@@ -7590,11 +7600,11 @@
           "caption": "data/editions/2026-12-27-midday/caption-science-2-moving.txt",
           "alts": "",
           "coverKey": "1|Curiosity's new selfie",
-          "drawn": "2026-12-27T08:50:17.767Z",
+          "drawn": "2026-12-27T09:19:48.407Z",
           "seconds": 42,
           "checked": null,
           "motion": {
-            "made": "2026-12-27T08:50:17.767Z",
+            "made": "2026-12-27T09:19:48.407Z",
             "script": "It had stopped taking them to save its robotic arm.",
             "headline": "Curiosity takes its first selfie in five years, and breaks a record on Mars",
             "figures": [
@@ -7605,8 +7615,8 @@
             "cut": 3,
             "form": 20,
             "signOff": "Where was your best selfie taken?",
-            "asked": "[null,[{\"match\":\"PIA06739\",\"say\":3,\"word\":\"storm\"},{\"match\":\"PIA17759\",\"say\":3,\"word\":\"Opportunity\"},{\"match\":\"PIA16239\",\"say\":5,\"word\":\"first\"}],null,{\"where\":\"Mars · December 23\"}]",
-            "pagesAt": "2026-12-27T08:14:14.897Z",
+            "asked": "[null,[{\"match\":\"opportunity-me-my-shadow\",\"say\":3,\"word\":\"Opportunity\"},{\"match\":\"shadow-portrait-of-nasa-rover\",\"say\":3,\"word\":\"storm\"},{\"match\":\"PIA16239\",\"say\":5,\"word\":\"first\"}],null,{\"where\":\"Mars · December 23\"}]",
+            "pagesAt": "2026-12-27T08:51:33.280Z",
             "send": "someone who loves space",
             "better": [
               "A map fills the screen with the country, then comes in to the place, its name beside it",
@@ -7618,20 +7628,20 @@
             "measured": {
               "shot": 3.32,
               "wpm": 167,
-              "sharp": 800,
+              "sharp": 1024,
               "asks": 2,
-              "mine": 0.29,
+              "mine": 0.33,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
-              "again": 0,
+              "again": 2,
               "blank": 0,
               "stir": 10.08,
               "quiet": false
             },
             "hook": "It was not allowed to take pictures of itself.",
             "heard": 0.9728163992869875,
-            "look": "paper",
+            "look": "frame",
             "mood": "science",
             "music": "news bed, standard",
             "shown": [
@@ -7641,7 +7651,7 @@
               ],
               [
                 2.9,
-                1
+                0
               ],
               [
                 5.6,
@@ -7649,11 +7659,11 @@
               ],
               [
                 8.2,
-                1
+                0
               ],
               [
                 10.2,
-                3
+                4
               ],
               [
                 13.3,
@@ -7661,43 +7671,43 @@
               ],
               [
                 15.7,
-                1
+                0
               ],
               [
                 18,
-                4
+                5
               ],
               [
-                20,
-                4
+                20.7,
+                2
               ],
               [
-                22,
-                0
+                22.5,
+                3
               ],
               [
                 25,
-                1
-              ],
-              [
-                27,
-                1
-              ],
-              [
-                28.8,
-                5
-              ],
-              [
-                30.9,
-                5
-              ],
-              [
-                32.9,
                 0
               ],
               [
+                27,
+                0
+              ],
+              [
+                28.8,
+                6
+              ],
+              [
+                30.9,
+                6
+              ],
+              [
+                32.9,
+                7
+              ],
+              [
                 35.9,
-                2
+                1
               ]
             ],
             "partsAt": [
@@ -7737,7 +7747,7 @@
               },
               {
                 "say": 5,
-                "word": "2012",
+                "word": "man",
                 "kind": "years",
                 "items": [
                   {
@@ -7748,8 +7758,7 @@
                     "y": "2026",
                     "t": "The same man plans it"
                   }
-                ],
-                "stay": true
+                ]
               }
             ],
             "pictures": [
@@ -7760,24 +7769,34 @@
                 "middle": "06d2d3999a8ad2da"
               },
               {
-                "url": "https://scx1.b-cdn.net/csz/news/800a/2026/nasas-curiosity-rover-2.jpg",
-                "pageUrl": "https://phys.org/news/2026-12-nasa-curiosity-mars-rover-longest.html",
-                "look": "e5e6e861f0787071",
-                "middle": "c6c3cac872d8f0da"
-              },
-              {
                 "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/PIA16239_High-Resolution_Self-Portrait_by_Curiosity_Rover_Arm_Camera.jpg",
                 "pageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dc/PIA16239_High-Resolution_Self-Portrait_by_Curiosity_Rover_Arm_Camera.jpg",
                 "look": "008f9c98e3e7cd8f",
                 "middle": "878c98986a67e7dd",
                 "file": true
+              },
+              {
+                "url": "https://www.nasa.gov/wp-content/uploads/2023/03/63206main_image_feature_200_jwfull.jpg",
+                "pageUrl": "https://www.nasa.gov/image-article/opportunity-me-my-shadow/",
+                "look": "0f0f13314e4eab11",
+                "middle": "0f0f13314e4e8b11",
+                "file": true
+              },
+              {
+                "url": "https://www.nasa.gov/wp-content/uploads/2023/03/pia17956.jpg",
+                "pageUrl": "https://www.nasa.gov/image-article/shadow-portrait-of-nasa-rover-opportunity-martian-slope/",
+                "look": "0f0f67611c5e0e0c",
+                "middle": "0f0f67611c5e0e0c",
+                "file": true
               }
             ],
             "ear": {
-              "heard": 1,
-              "bad": []
+              "heard": 0.962,
+              "bad": [
+                "the ending is not clear: “Follow us for more.”"
+              ]
             },
-            "tries": 2
+            "tries": 3
           }
         }
       ]
@@ -8893,6 +8912,6 @@
     "3 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T07:38:12.513Z",
-  "revisedAt": "2026-12-27T09:07:15.211Z",
+  "revisedAt": "2026-12-27T09:19:48.407Z",
   "checkedAt": "2026-12-27T07:38:12.513Z"
 }
