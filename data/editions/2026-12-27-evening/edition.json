@@ -4075,7 +4075,7 @@
           "where": "Hajo · Sunday",
           "ask": "How long until a place is your home?",
           "moving": {
-            "at": "2026-12-27T17:09:00.565Z",
+            "at": "2026-12-27T17:38:58.743Z",
             "made": "india-19-moving"
           },
           "hadPictures": [
@@ -4086,6 +4086,22 @@
             {
               "url": "https://assamtribune.com/h-upload/2026/12/27/1816013-hajo-eviction.jpg",
               "page": "https://assamtribune.com/assam/8000-bighas-of-land-targeted-in-eviction-drive-at-hajos-dokoniya-grazing-reserve-1624414"
+            },
+            {
+              "url": "https://assets.thehansindia.com/h-upload/2026/12/27/1740346-massive.jpg",
+              "page": "https://www.thehansindia.com/news/national/massive-eviction-drive-launched-in-assams-hajo-to-clear-8000-bighas-of-encroachment-1156446"
+            },
+            {
+              "url": "https://www.internationalnewsandviews.com/wp-content/uploads/2026/12/photo-cb01501cd199890bae6e.jpg",
+              "page": "https://www.internationalnewsandviews.com/assam-starts-eviction-drive-on-8000-bighas-of-grazing-reserve-land-in-hajo-63ca6a4ea62c0f3e27f4/"
+            },
+            {
+              "url": "https://indianopinion.org/wp-content/uploads/2026/12/1731319-krishenendu-paul.webp",
+              "page": "https://indianopinion.org/assam-begins-hajo-eviction-drive-across-8000-bighas"
+            },
+            {
+              "url": "https://img.etimg.com/photo/msid-137081786,imgsize-233249.cms",
+              "page": "https://dailynews.us/massive-eviction-drive-launched-in-assams-hajo-to-clear-2650-acres-of-encroachment-dn/"
             }
           ]
         },
@@ -6253,11 +6269,11 @@
           "caption": "data/editions/2026-12-27-evening/caption-india-19-moving.txt",
           "alts": "",
           "coverKey": "1|The fourth time",
-          "drawn": "2026-12-27T17:09:00.565Z",
+          "drawn": "2026-12-27T17:38:58.743Z",
           "seconds": 47,
           "checked": null,
           "motion": {
-            "made": "2026-12-27T17:09:00.565Z",
+            "made": "2026-12-27T17:38:58.743Z",
             "script": "Several families took their own houses down before the machines came.",
             "headline": "Hundreds of families lose their homes as Assam clears land in Hajo",
             "figures": [],
@@ -6267,7 +6283,7 @@
             "form": 20,
             "signOff": "How long until a place is your home?",
             "asked": "[null,null,null,{\"where\":\"Hajo · Sunday\"}]",
-            "pagesAt": "2026-12-27T16:48:04.559Z",
+            "pagesAt": "2026-12-27T17:10:17.309Z",
             "send": "someone who cares about Assam",
             "better": [
               "A map fills the screen with the country, then comes in to the place, its name beside it",
@@ -6277,22 +6293,22 @@
               "The voice asks the last question aloud, so that people answer it"
             ],
             "measured": {
-              "shot": 3.42,
+              "shot": 3.25,
               "wpm": 164,
               "sharp": 900,
               "asks": 2,
-              "mine": 0.3,
+              "mine": 0.41,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
-              "again": 1,
+              "again": 0,
               "blank": 0,
               "stir": 8.37,
               "quiet": false
             },
             "hook": "Some had lived there 30 years when 22 excavators came.",
             "heard": 0.9933333333333333,
-            "look": "frame",
+            "look": "top",
             "mood": "justice",
             "music": "news bed, standard",
             "shown": [
@@ -6306,43 +6322,47 @@
               ],
               [
                 7.3,
-                2
+                6
               ],
               [
                 9.8,
-                0
+                2
               ],
               [
                 11.8,
-                0
+                2
               ],
               [
                 14.1,
-                1
-              ],
-              [
-                16.9,
-                0
-              ],
-              [
-                18.9,
-                1
-              ],
-              [
-                21.4,
-                0
-              ],
-              [
-                24.2,
-                1
-              ],
-              [
-                26.2,
-                1
-              ],
-              [
-                28.1,
                 3
+              ],
+              [
+                16,
+                3
+              ],
+              [
+                18.5,
+                7
+              ],
+              [
+                20.5,
+                7
+              ],
+              [
+                22.5,
+                4
+              ],
+              [
+                25.7,
+                5
+              ],
+              [
+                27.6,
+                8
+              ],
+              [
+                29.4,
+                8
               ],
               [
                 31.6,
@@ -6354,15 +6374,15 @@
               ],
               [
                 35.9,
-                4
+                9
               ],
               [
                 38.1,
-                4
+                9
               ],
               [
                 40.5,
-                4
+                9
               ]
             ],
             "partsAt": [
@@ -6392,16 +6412,38 @@
                 ]
               },
               {
-                "say": 3,
-                "word": "papers",
+                "say": 2,
+                "word": "reserve",
                 "kind": "list",
-                "title": "What each side says",
+                "title": "The government says",
                 "items": [
                   {
-                    "label": "Officials: it is a grazing reserve"
+                    "label": "The land is for grazing cattle",
+                    "icon": "wheat"
                   },
                   {
-                    "label": "Families: some hold papers"
+                    "label": "They had no right to settle",
+                    "icon": "ban"
+                  },
+                  {
+                    "label": "They were given notice",
+                    "icon": "file-text"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "others",
+                "kind": "list",
+                "title": "The families say",
+                "items": [
+                  {
+                    "label": "Some lived here for decades",
+                    "icon": "house"
+                  },
+                  {
+                    "label": "Some hold papers for the land",
+                    "icon": "scroll-text"
                   }
                 ]
               },
@@ -6442,13 +6484,37 @@
                 "pageUrl": "https://assamtribune.com/assam/8000-bighas-of-land-targeted-in-eviction-drive-at-hajos-dokoniya-grazing-reserve-1624414",
                 "look": "0004584e6cc4c13e",
                 "middle": "00419d8ea69200ff"
+              },
+              {
+                "url": "https://assets.thehansindia.com/h-upload/2026/12/27/1740346-massive.jpg",
+                "pageUrl": "https://www.thehansindia.com/news/national/massive-eviction-drive-launched-in-assams-hajo-to-clear-8000-bighas-of-encroachment-1156446",
+                "look": "0d19134d4d5d6c57",
+                "middle": "0f6c1a9a0e3ee6b7"
+              },
+              {
+                "url": "https://www.internationalnewsandviews.com/wp-content/uploads/2026/12/photo-cb01501cd199890bae6e.jpg",
+                "pageUrl": "https://www.internationalnewsandviews.com/assam-starts-eviction-drive-on-8000-bighas-of-grazing-reserve-land-in-hajo-63ca6a4ea62c0f3e27f4/",
+                "look": "6660dcdc98b4b089",
+                "middle": "a3933b0d7c76380c"
+              },
+              {
+                "url": "https://indianopinion.org/wp-content/uploads/2026/12/1731319-krishenendu-paul.webp",
+                "pageUrl": "https://indianopinion.org/assam-begins-hajo-eviction-drive-across-8000-bighas",
+                "look": "b1b3b1b9b141519f",
+                "middle": "74636a6c7290b02f"
+              },
+              {
+                "url": "https://img.etimg.com/photo/msid-137081786,imgsize-233249.cms",
+                "pageUrl": "https://dailynews.us/massive-eviction-drive-launched-in-assams-hajo-to-clear-2650-acres-of-encroachment-dn/",
+                "look": "ced6e379ec949898",
+                "middle": "cdb5a1d8acacbc58"
               }
             ],
             "ear": {
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -10103,10 +10169,6 @@
           "backdrop": "editorial",
           "where": "Pune · Sunday",
           "revised": 1,
-          "moving": {
-            "at": "2026-12-27T17:31:28.866Z",
-            "made": "sports-6-moving"
-          },
           "hadPictures": [
             {
               "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTU4M2JjNTIwLTAyMDktMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
@@ -11030,202 +11092,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "sports-6-moving",
-          "of": "sports-6",
-          "story": "Sooryavanshi, 15, hits 66 from 25 balls as India beat Sri Lanka 3-0",
-          "files": [
-            "data/editions/2026-12-27-evening/sports/6/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-27-evening/sports/6/moving-cover.jpg",
-          "poster": "data/editions/2026-12-27-evening/sports/6/moving-cover.jpg",
-          "small": "data/editions/2026-12-27-evening/sports/6/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-27-evening/caption-sports-6-moving.txt",
-          "alts": "",
-          "coverKey": "1|33 off one over",
-          "drawn": "2026-12-27T17:31:28.866Z",
-          "seconds": 45,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-27T17:31:28.866Z",
-            "script": "He is the youngest ever to hit 100 sixes in a year of T20 cricket.",
-            "headline": "Sooryavanshi, 15, hits 66 from 25 balls as India beat Sri Lanka 3-0",
-            "figures": [
-              "15",
-              "66"
-            ],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 20,
-            "signOff": "What were you doing at 15?",
-            "asked": "[null,null,null,{\"where\":\"Pune · Sunday\"}]",
-            "send": "someone who stops for every six",
-            "better": [
-              "A map fills the screen with the country, then comes in to the place, its name beside it",
-              "The title over a list is large enough to read",
-              "An animal or a thing stays in the shot, as a person does",
-              "A picture with blurred sides is cut to the picture itself",
-              "The voice asks the last question aloud, so that people answer it"
-            ],
-            "measured": {
-              "shot": 3.39,
-              "wpm": 168,
-              "sharp": 407,
-              "asks": 2,
-              "mine": 0.25,
-              "twoshot": 1,
-              "dated": 1,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 5.33,
-              "quiet": false
-            },
-            "hook": "He is 15, and one over to him cost 33 runs.",
-            "heard": 0.9246176046176048,
-            "look": "paper",
-            "mood": "sport",
-            "music": "news bed, light",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                4.4,
-                2
-              ],
-              [
-                7,
-                1
-              ],
-              [
-                8.9,
-                3
-              ],
-              [
-                12.1,
-                0
-              ],
-              [
-                14.6,
-                1
-              ],
-              [
-                17.9,
-                0
-              ],
-              [
-                21.3,
-                1
-              ],
-              [
-                24.2,
-                4
-              ],
-              [
-                25.9,
-                4
-              ],
-              [
-                27.8,
-                0
-              ],
-              [
-                30.2,
-                1
-              ],
-              [
-                32.5,
-                0
-              ],
-              [
-                35.1,
-                5
-              ],
-              [
-                36.8,
-                5
-              ],
-              [
-                38.6,
-                1
-              ]
-            ],
-            "partsAt": [
-              0.4,
-              4.8,
-              11.9,
-              21.3,
-              27.8,
-              32.3
-            ],
-            "narration": "He is 15, and one over to him cost 33 runs. Vaibhav Sooryavanshi opened for India in Pune on Sunday, and that was only the second over of the match against Sri Lanka. He had his fifty in 17 balls, and by the time he was out, for 66 from 25, India were on the way to 259. But Sri Lanka did not lie down, and their captain, Dasun Shanaka, made 76 from 29. They fell only 17 short, so the series ended 3-0 to India. And with the very first ball he faced, he had already hit his 100th six of the year in T20 cricket, which nobody so young had ever managed.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "second",
-                "kind": "number",
-                "big": "33 runs",
-                "small": "off the second over of the match",
-                "icon": "trending-up"
-              },
-              {
-                "say": 3,
-                "word": "Shanaka",
-                "kind": "bars",
-                "title": "Runs from very few balls",
-                "items": [
-                  {
-                    "n": 66,
-                    "label": "Sooryavanshi, 25 balls"
-                  },
-                  {
-                    "n": 76,
-                    "label": "Shanaka, 29 balls"
-                  }
-                ]
-              },
-              {
-                "say": 5,
-                "word": "100",
-                "kind": "number",
-                "big": "100 sixes",
-                "small": "in one year, at 15",
-                "icon": "trophy"
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTU4M2JjNTIwLTAyMDktMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
-                "pageUrl": "https://www.tribuneindia.com/news/sports/ind-vs-sl-3rd-t20i-sooryavanshi-tilak-shreyas-fifties-take-india-to-259-6-against-sri-lanka",
-                "look": "2d2d2f1933335355",
-                "middle": "6e6d6e18716191b6"
-              },
-              {
-                "url": "https://www.rajasthanroyals.com/static-assets/waf-images/9d/71/ff/16-9/6MAZfEZa1y.jpg",
-                "pageUrl": "https://www.rajasthanroyals.com/latest-news/india-vs-sri-lanka-3rd-t20i-2026-vaibhav-sooryavanshi-66-pune-report",
-                "look": "c9959696b6a1888f",
-                "middle": "99b3337373c4ad2f"
-              },
-              {
-                "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Vaibhav_Suryavanshi_meets_PM_Modi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-                "pageUrl": "https://en.wikipedia.org/wiki/Vaibhav_Sooryavanshi",
-                "look": "e8c8c6c0d2d1e1e8",
-                "middle": "ccc4c4c1c651c1e1",
-                "file": true,
-                "name": "Vaibhav Sooryavanshi"
-              }
-            ],
-            "ear": {
-              "heard": 0.99,
-              "bad": []
-            },
-            "tries": 1
-          }
         }
       ]
     },
@@ -14097,6 +13963,6 @@
     "7 of 27 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T17:07:33.736Z",
-  "revisedAt": "2026-12-27T17:31:28.866Z",
+  "revisedAt": "2026-12-27T17:38:58.743Z",
   "checkedAt": "2026-12-27T17:07:33.736Z"
 }
