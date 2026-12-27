@@ -657,7 +657,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “7 Encounters In 5 Months: Dilip Ghosh Breaks Ranks With BJP Leaders, Questions Bengal Police Action”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “7 Encounters In 5 Months: Dilip Ghosh Breaks Ranks With BJP Leaders, Questions Bengal Police Action”.",
+          "withdrawn": "A politician's remark about the police, not a news event; the shooting itself is told in our post on Bengal's drivers"
         },
         {
           "headline": "Mohammed Shami likely to join RLD during Jayant Chaudhary's visit to his native village",
@@ -775,7 +776,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Mohammed Shami likely to join RLD during Jayant Chaudhary's visit to his native village”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Mohammed Shami likely to join RLD during Jayant Chaudhary's visit to his native village”. The card carries the photograph published with the report.",
+          "withdrawn": "A preview of a politician joining a party"
         },
         {
           "headline": "Driver Rubel Sheikh's Death In 'Police Encounter' In Bengal Sparks Statewide Protest",
@@ -1854,7 +1856,7 @@
         },
         {
           "headline": "Bank of Maharashtra cyber fraud: Couple arrested in Pune; cash, bank cards seized in raids",
-          "display": "₹92 crore is taken from a Pune bank, and village road payments are held up",
+          "display": "Two are arrested after ₹92 crore is taken from a bank in Pune",
           "original": "Bank of Maharashtra cyber fraud: Couple arrested in Pune; cash, bank cards seized in raids",
           "truncated": false,
           "lostAttribution": false,
@@ -1920,20 +1922,16 @@
           "sharePick": true,
           "passOn": true,
           "link": "https://www.deccanherald.com/india/maharashtra/bank-of-maharashtra-cyber-fraud-couple-arrested-in-pune-cash-bank-cards-seized-in-raids-4268871",
-          "summary": "The case involves the alleged siphoning off of ₹92.54 crore from the Bank of Maharashtra through unauthorised transactions from institutional accounts.",
+          "summary": "The bank has paid back ₹90 crore of it itself, so the village roads and the cricket board it was taken from did not lose it.",
           "summaryFrom": "standfirst",
           "details": [
-            "The case involves the alleged siphoning off of ₹92.54 crore from the Bank of Maharashtra through unauthorised transactions from institutional accounts."
+            "The bank has paid back ₹90 crore of it itself, so the village roads and the cricket board it was taken from did not lose it.",
+            "The money went through 57 banks and over 65,000 accounts, police say, and about ₹21 crore has been frozen so far."
           ],
           "readFrom": "Hindustan Times",
           "more": [
             [
-              "According to police, the accused allegedly tampered with the bank's 'maker-checker' system and OTP facility to gain unauthorised access to corporate customers' accounts.",
-              "The attack affected transactions involving accounts of 34 Zilla Parishads in Maharashtra, delaying payments to contractors and other agencies involved in rural road development projects."
-            ],
-            [
-              "Chandrakant Pulkundwar, secretary of the state's Rural Development and Panchayat Raj Department, confirmed that transactions linked to the Mukhyamantri Gram Sadak Yojana had been affected following the cyberattack on the Pune-headquartered public sector bank.",
-              "He said the department was in discussions with the bank to restore normal operations and facilitate the release of the pending funds."
+              "According to police, the accused allegedly tampered with the bank's 'maker-checker' system and OTP facility to gain unauthorised access to corporate customers' accounts."
             ]
           ],
           "feedImage": "https://cf-images.assettype.com/deccanherald/2023-08/4ce2b52a-aff0-4816-a9c9-9423845b63ba/arrest_istock.jpg",
@@ -1964,9 +1962,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “₹92 crore is taken from a Pune bank, and village road payments are held up”.",
-          "ours": "It hit the accounts of 34 district councils in Maharashtra.",
-          "revised": 9,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Two are arrested after ₹92 crore is taken from a bank in Pune”.",
+          "ours": "The bank has paid back ₹90 crore itself, but most of the stolen money is still missing.",
+          "revised": 17,
           "theirHeadline": "Bank of Maharashtra cyber fraud: Couple arrested in Pune; cash, bank cards seized in raids",
           "ownHeadline": true,
           "looked": [
@@ -1997,22 +1995,43 @@
                 "https://www.deccanherald.com/india/maharashtra/bank-of-maharashtra-cyber-fraud-couple-arrested-in-pune-cash-bank-cards-seized-in-raids-4268871",
                 "https://www.newsbytesapp.com/news/india/pune-police-arrest-couple-in-bank-of-maharashtra-cyber-heist/tldr"
               ]
+            },
+            {
+              "say": "The bank has paid back ₹90 crore of it itself, so the village roads and the cricket board it was taken from did not lose it.",
+              "from": [
+                "https://www.freepressjournal.in/pune/bank-of-maharashtra-restores-9006-crore-to-maharashtra-rural-development-department-and-bcci-after-9254-crore-cyber-fraud",
+                "https://inshorts.com/en/news/bank-of-maharashtra-refunds--90-crore-after-cyberattack-1797822971128"
+              ]
+            },
+            {
+              "say": "The money went through 57 banks and over 65,000 accounts, police say, and about ₹21 crore has been frozen so far.",
+              "from": [
+                "https://www.freepressjournal.in/pune/pune-couple-arrested-in-9254-crore-bank-of-maharashtra-cyber-fraud-case",
+                "https://businessupturn.com/nation/bank-of-maharashtra-cyber-fraud-pune-police-arrest-couple-in-rs92-54-crore-heist/"
+              ]
+            },
+            {
+              "say": "Nearly all of it was meant for village roads in Maharashtra, and some of it was the cricket board's; somebody got past the bank's checks.",
+              "from": [
+                "https://navhindtimes.in/national-news/rs-92-54-cr-cyber-fraud-hits-bcci-govt-accounts-at-bank/",
+                "https://www.etvbharat.com/mr/state/cybercriminals-siphon-off-rs-92-cr-from-bank-of-maharashtra-bcci-state-scheme-accounts-hit-mhs26122000694"
+              ]
             }
           ],
-          "coverLine": "₹92 crore gone",
+          "coverLine": "₹92 crore in four days",
           "hook": "₹92 crore left one bank in four days.",
           "send": "someone with a bank account",
           "told": [
-            "It is the Bank of Maharashtra, in Pune, and police say the money went out through its MahaPay system, in 1,113 transfers.",
-            "And villages felt it, because accounts of 34 district councils were hit, and payments for roads were held up.",
-            "The trail runs through 57 banks and over 65,000 accounts, but only about ₹21 crore has been frozen so far.",
-            "Two people were arrested on Sunday, and police say more than ₹1.3 crore had come into their accounts.",
-            "So most of the money is still to be found."
+            "It is the Bank of Maharashtra, in Pune, and police say somebody got past its checks and sent it out in 1,113 transfers.",
+            "Nearly all of it was meant for village roads, and some of it was the cricket board's.",
+            "But the bank has paid back ₹90 crore itself, so the roads still have their money.",
+            "Most of what was taken is still missing, though, because only about ₹21 crore has been frozen, across 57 banks.",
+            "Two people were arrested on Sunday, and police say more than ₹1.3 crore had come into their accounts."
           ],
-          "toldAt": "2026-12-27T06:38:16.694Z",
+          "toldAt": "2026-12-27T07:11:30.157Z",
           "whole": {
-            "news": "It is the Bank of Maharashtra, in Pune, and police say the money went out through its MahaPay system, in 1,113 transfers.",
-            "matters": "And villages felt it, because accounts of 34 district councils were hit, and payments for roads were held up."
+            "news": "Two people were arrested on Sunday, and police say more than ₹1.3 crore had come into their accounts.",
+            "matters": "But the bank has paid back ₹90 crore itself, so the roads still have their money."
           },
           "ask": "Do you check your bank balance every day?",
           "plate": {
@@ -2043,54 +2062,46 @@
             },
             {
               "say": 2,
-              "word": "34",
-              "kind": "number",
-              "big": "34 councils",
-              "small": "and the payments for their roads",
-              "icon": "route",
+              "word": "meant",
+              "kind": "list",
+              "title": "Whose money it was",
+              "items": [
+                {
+                  "label": "Village roads",
+                  "icon": "route"
+                },
+                {
+                  "label": "The cricket board",
+                  "icon": "trophy"
+                }
+              ],
               "stay": true
             },
             {
               "say": 3,
-              "word": "57",
-              "kind": "list",
-              "title": "Where it went",
-              "items": [
-                {
-                  "label": "57 banks",
-                  "icon": "landmark"
-                },
-                {
-                  "label": "Over 65,000 accounts",
-                  "icon": "users"
-                }
-              ]
-            },
-            {
-              "say": 3,
-              "word": "frozen",
+              "word": "paid",
               "kind": "number",
-              "big": "₹21 crore",
-              "small": "frozen so far",
-              "icon": "lock",
+              "big": "₹90 crore",
+              "small": "paid back by the bank itself",
+              "icon": "landmark",
               "stay": true
             },
             {
               "say": 4,
-              "word": "Two",
+              "word": "missing",
               "kind": "number",
-              "big": "2 arrested",
-              "small": "on Sunday, in Pune",
-              "icon": "user",
+              "big": "₹21 crore",
+              "small": "is all that has been frozen",
+              "icon": "lock",
               "stay": true
             },
             {
               "say": 5,
-              "word": "money",
+              "word": "Two",
               "kind": "number",
-              "big": "Still to be found",
-              "small": "most of the money",
-              "icon": "search",
+              "big": "2 arrested",
+              "small": "on Sunday",
+              "icon": "user",
               "stay": true
             }
           ],
@@ -2118,46 +2129,6 @@
           "drawn": "2026-12-27T07:05:02.371Z",
           "alts": "data/editions/2026-12-27-midday/india/1/alt.json",
           "caption": "data/editions/2026-12-27-midday/caption-india-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-2",
-          "story": "7 Encounters In 5 Months: Dilip Ghosh Breaks Ranks With BJP Leaders, Questions Bengal Police Action",
-          "files": [
-            "data/editions/2026-12-27-midday/india/2/slide-1.jpg",
-            "data/editions/2026-12-27-midday/india/2/slide-2.jpg",
-            "data/editions/2026-12-27-midday/india/2/slide-3.jpg",
-            "data/editions/2026-12-27-midday/india/2/slide-4.jpg",
-            "data/editions/2026-12-27-midday/india/2/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-27-midday/india/2/slide-1.jpg",
-          "small": "data/editions/2026-12-27-midday/india/2/small.jpg",
-          "drawn": "2026-12-27T07:05:06.546Z",
-          "alts": "data/editions/2026-12-27-midday/india/2/alt.json",
-          "caption": "data/editions/2026-12-27-midday/caption-india-2.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-3",
-          "story": "Mohammed Shami likely to join RLD during Jayant Chaudhary's visit to his native village",
-          "files": [
-            "data/editions/2026-12-27-midday/india/3/slide-1.jpg",
-            "data/editions/2026-12-27-midday/india/3/slide-2.jpg",
-            "data/editions/2026-12-27-midday/india/3/slide-3.jpg",
-            "data/editions/2026-12-27-midday/india/3/slide-4.jpg",
-            "data/editions/2026-12-27-midday/india/3/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-27-midday/india/3/slide-1.jpg",
-          "small": "data/editions/2026-12-27-midday/india/3/small.jpg",
-          "drawn": "2026-12-27T07:05:11.495Z",
-          "alts": "data/editions/2026-12-27-midday/india/3/alt.json",
-          "caption": "data/editions/2026-12-27-midday/caption-india-3.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -3340,17 +3311,16 @@
         {
           "kind": "carousel",
           "id": "india-8",
-          "story": "₹92 crore is taken from a Pune bank, and village road payments are held up",
+          "story": "Two are arrested after ₹92 crore is taken from a bank in Pune",
           "files": [
             "data/editions/2026-12-27-midday/india/8/slide-1.jpg",
             "data/editions/2026-12-27-midday/india/8/slide-2.jpg",
             "data/editions/2026-12-27-midday/india/8/slide-3.jpg",
-            "data/editions/2026-12-27-midday/india/8/slide-4.jpg",
-            "data/editions/2026-12-27-midday/india/8/slide-5.jpg"
+            "data/editions/2026-12-27-midday/india/8/slide-4.jpg"
           ],
           "cover": "data/editions/2026-12-27-midday/india/8/slide-1.jpg",
           "small": "data/editions/2026-12-27-midday/india/8/small.jpg",
-          "drawn": "2026-12-27T07:06:28.401Z",
+          "drawn": "2026-12-27T07:11:25.005Z",
           "alts": "data/editions/2026-12-27-midday/india/8/alt.json",
           "caption": "data/editions/2026-12-27-midday/caption-india-8.txt",
           "commentOn": "",
@@ -3361,7 +3331,7 @@
           "kind": "video",
           "id": "india-8-moving",
           "of": "india-8",
-          "story": "₹92 crore is taken from a Pune bank, and village road payments are held up",
+          "story": "Two are arrested after ₹92 crore is taken from a bank in Pune",
           "files": [
             "data/editions/2026-12-27-midday/india/8/moving.mp4"
           ],
@@ -3712,7 +3682,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “20 women killed in second Nigeria stampede during Christmas food distribution, officials say”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “20 women killed in second Nigeria stampede during Christmas food distribution, officials say”. The card carries the photograph published with the report.",
+          "withdrawn": "The same story as our post on the Nigeria crush"
         },
         {
           "headline": "European security body ends leadership deadlock over Ukraine monitoring",
@@ -4048,7 +4019,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Serbia heads to presidential polls in shadow of deadly factory blasts”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Serbia heads to presidential polls in shadow of deadly factory blasts”. The card carries the photograph published with the report.",
+          "withdrawn": "A preview: the result is not known until tonight"
         },
         {
           "headline": "Judge formally charges man accused of throwing baby twins out of window in a Paris suburb",
@@ -4166,7 +4138,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Judge formally charges man accused of throwing baby twins out of window in a Paris suburb”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Judge formally charges man accused of throwing baby twins out of window in a Paris suburb”. The card carries the photograph published with the report.",
+          "withdrawn": "A crime against babies told by a man's name, and he denies it"
         },
         {
           "headline": "A small stone face from Roman times comes out of the ground in Turkey",
@@ -4743,24 +4716,6 @@
       "posts": [
         {
           "kind": "carousel",
-          "id": "world-1",
-          "story": "20 women killed in second Nigeria stampede during Christmas food distribution, officials say",
-          "files": [
-            "data/editions/2026-12-27-midday/world/1/slide-1.jpg",
-            "data/editions/2026-12-27-midday/world/1/slide-2.jpg",
-            "data/editions/2026-12-27-midday/world/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-27-midday/world/1/slide-1.jpg",
-          "small": "data/editions/2026-12-27-midday/world/1/small.jpg",
-          "drawn": "2026-12-27T07:05:16.800Z",
-          "alts": "data/editions/2026-12-27-midday/world/1/alt.json",
-          "caption": "data/editions/2026-12-27-midday/caption-world-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "world-2",
           "story": "European security body ends leadership deadlock over Ukraine monitoring",
           "files": [
@@ -4794,45 +4749,6 @@
           "drawn": "2026-12-27T07:05:25.134Z",
           "alts": "data/editions/2026-12-27-midday/world/3/alt.json",
           "caption": "data/editions/2026-12-27-midday/caption-world-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-4",
-          "story": "Serbia heads to presidential polls in shadow of deadly factory blasts",
-          "files": [
-            "data/editions/2026-12-27-midday/world/4/slide-1.jpg",
-            "data/editions/2026-12-27-midday/world/4/slide-2.jpg",
-            "data/editions/2026-12-27-midday/world/4/slide-3.jpg",
-            "data/editions/2026-12-27-midday/world/4/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-27-midday/world/4/slide-1.jpg",
-          "small": "data/editions/2026-12-27-midday/world/4/small.jpg",
-          "drawn": "2026-12-27T07:05:29.041Z",
-          "alts": "data/editions/2026-12-27-midday/world/4/alt.json",
-          "caption": "data/editions/2026-12-27-midday/caption-world-4.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-5",
-          "story": "Judge formally charges man accused of throwing baby twins out of window in a Paris suburb",
-          "files": [
-            "data/editions/2026-12-27-midday/world/5/slide-1.jpg",
-            "data/editions/2026-12-27-midday/world/5/slide-2.jpg",
-            "data/editions/2026-12-27-midday/world/5/slide-3.jpg",
-            "data/editions/2026-12-27-midday/world/5/slide-4.jpg",
-            "data/editions/2026-12-27-midday/world/5/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-27-midday/world/5/slide-1.jpg",
-          "small": "data/editions/2026-12-27-midday/world/5/small.jpg",
-          "drawn": "2026-12-27T07:05:34.762Z",
-          "alts": "data/editions/2026-12-27-midday/world/5/alt.json",
-          "caption": "data/editions/2026-12-27-midday/caption-world-5.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -6804,7 +6720,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “Extreme Weather And Climate Change: 2026's Environmental Wake-Up Calls”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “Extreme Weather And Climate Change: 2026's Environmental Wake-Up Calls”. The card carries the photograph published with the report.",
+          "withdrawn": "A look back at the year, not a new event"
         },
         {
           "headline": "Nasa's Curiosity rover takes first selfie in five years ahead of 5,112th Martian day",
@@ -7001,26 +6918,6 @@
         }
       ],
       "posts": [
-        {
-          "kind": "carousel",
-          "id": "science-1",
-          "story": "Extreme Weather And Climate Change: 2026's Environmental Wake-Up Calls",
-          "files": [
-            "data/editions/2026-12-27-midday/science/1/slide-1.jpg",
-            "data/editions/2026-12-27-midday/science/1/slide-2.jpg",
-            "data/editions/2026-12-27-midday/science/1/slide-3.jpg",
-            "data/editions/2026-12-27-midday/science/1/slide-4.jpg",
-            "data/editions/2026-12-27-midday/science/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-27-midday/science/1/slide-1.jpg",
-          "small": "data/editions/2026-12-27-midday/science/1/small.jpg",
-          "drawn": "2026-12-27T07:05:41.026Z",
-          "alts": "data/editions/2026-12-27-midday/science/1/alt.json",
-          "caption": "data/editions/2026-12-27-midday/caption-science-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
         {
           "kind": "carousel",
           "id": "science-2",
@@ -7648,9 +7545,6 @@
     }
   ],
   "warnings": [
-    "INDIA: \"7 Encounters In 5 Months: Dilip Ghosh Breaks…\" — The second card says “encounter” — the authorities’ own word for it. It is the outlet’s word.",
-    "INDIA: \"7 Encounters In 5 Months: Dilip Ghosh Breaks…\" — The headline keeps this as somebody’s account; The Indian Express states it as fact: “7 encounters in 5 months: A Bengal BJP minister breaks ranks, asks why”.",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: \"Bengal’s drivers stop work after police shoo…\" — The headline says “encounter” — the authorities’ own word for it. Every outlet carrying it uses wording like this.",
     "INDIA: \"Bengal’s drivers stop work after police shoo…\" — The second card says “encounter” — the authorities’ own word for it. It is the outlet’s word.",
     "INDIA: \"Bengal’s drivers stop work after police shoo…\" — The headline keeps this as somebody’s account; News18 states it as fact: “Bengal Bus Strike After Nadia Encounter: Rubel Sheikh's Family Refuses Burial, Govt Orders Statewide Driver…”.",
@@ -7658,19 +7552,14 @@
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: no photo — every candidate failed to download (not an image (application/octet-stream, image/webp))",
-    "INTERNATIONAL: \"20 women killed in second Nigeria stampede d…\" — The headline keeps this as somebody’s account; South China Morning Post states it as fact: “20 women killed in second Nigeria stampede during Christmas food distribution: officials”.",
     "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INTERNATIONAL: \"At least 20 are killed as a Christmas gift c…\" — The headline keeps this as somebody’s account; BBC News states it as fact: “Crowd crush kills 21 people waiting for food and Christmas gifts in Nigeria”.",
     "INTERNATIONAL: \"At least 20 are killed as a Christmas gift c…\" — The headline says 20 killed; BBC News says 21. Figures like this move — check which is latest.",
-    "SPORTS: \"Shafali Verma is the first woman to score 1,…\" — The headline states this as fact; Awaz The Voice reports it as somebody’s claim: “Women's T20: Shafali's unbeaten 61 anchors India's five-wicket win over S Africa”.",
-    "SPORTS: no photo — no picture — the owner’s choice",
-    "SPORTS: the only picture any outlet offered is 750×500 — smaller than the card, so it will look soft.",
-    "SCIENCE & HEALTH: \"Extreme Weather And Climate Change: 2026's E…\" has only ONE newsroom behind it.",
     "SCIENCE & HEALTH: \"Curiosity takes its first selfie in five yea…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: \"A photo from Apollo 8 may show a Chinese nuc…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: no photo — no picture — the owner’s choice",
-    "10 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "5 of 14 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T07:06:46.620Z",
-  "revisedAt": "2026-12-27T07:06:46.667Z"
+  "revisedAt": "2026-12-27T07:11:30.449Z"
 }
