@@ -7642,7 +7642,7 @@
           "coverKey": "1|The face without a name",
           "drawn": "2026-12-27T04:56:11.722Z",
           "seconds": 39,
-          "checked": "2026-12-27T04:57:15.967Z",
+          "checked": "2026-12-27T11:02:18.014Z",
           "motion": {
             "made": "2026-12-27T04:56:11.722Z",
             "script": "Experts say it is a real man and not a god, but not yet who he was, or when it was made.",
@@ -7832,26 +7832,24 @@
             "better": [
               "Shorter",
               "A quicker opening line",
+              "More pictures",
+              "Told as a story, one thing running into the next",
               "Nothing too long for one breath",
-              "Plainer words",
+              "An opening line that is not the headline again",
               "Nothing said twice",
-              "Where and when, on the first picture",
-              "More of it our own work"
+              "No shot seen twice"
             ],
             "best": [
-              "More pictures",
               "Bigger pictures",
               "Bigger words",
               "A clearer voice",
               "A steadier speaking pace",
               "Fewer words on the cover",
               "A better ending",
-              "Told as a story, one thing running into the next",
-              "An opening line that is not the headline again",
+              "Plainer words",
               "An opening that fills the screen",
               "No empty moment after the opening line",
               "Numbers that stand out",
-              "No shot seen twice",
               "The person stays in the picture",
               "A whole story: what is new, and why it matters",
               "Numbers right from the moment they show",
@@ -7865,6 +7863,7 @@
               "Words you can read ahead of the voice",
               "Times said as people say them",
               "No shot that waits",
+              "Where and when, on the first picture",
               "What is new and why it matters, marked",
               "No picture too dark to see",
               "How many newsrooms it was checked against",
@@ -7875,13 +7874,15 @@
               "Asked for to be sent on",
               "The word that matters jumps as it is said",
               "Who to send it to, by the story",
-              "An opening held on the person"
+              "An opening held on the person",
+              "More of it our own work"
             ],
             "behind": [
               "Sharper pictures",
               "Quicker cuts"
             ]
-          }
+          },
+          "alone": "2026-12-27T11:02:18.014Z"
         },
         {
           "kind": "carousel",
@@ -9825,15 +9826,15 @@
               ]
             }
           ],
-          "pagesAt": "2026-12-27T09:20:43.024Z",
+          "pagesAt": "2026-12-27T11:01:32.432Z",
           "picturePages": [
             "now:https://phys.org/news/2026-12-nasa-curiosity-mars-rover-longest.html",
             "https://upload.wikimedia.org/wikipedia/commons/d/dc/PIA16239_High-Resolution_Self-Portrait_by_Curiosity_Rover_Arm_Camera.jpg",
             "https://www.nasa.gov/image-article/opportunity-me-my-shadow/",
-            "https://www.nasa.gov/image-article/shadow-portrait-of-nasa-rover-opportunity-martian-slope/",
             "https://www.nasa.gov/image-article/curiositys-selfie-mont-mercou/",
-            "https://www.nasa.gov/image-article/curiosity-looks-back-toward-its-landing-site",
-            "https://www.nasa.gov/image-article/curiosity-low-angle-self-portrait-buckskin-drilling-site-mount-sharp"
+            "https://www.nasa.gov/image-article/curiosity-low-angle-self-portrait-buckskin-drilling-site-mount-sharp",
+            "https://www.jpl.nasa.gov/images/pia15699-camera-on-curiositys-arm-as-seen-by-camera-on-mast/",
+            "https://science.nasa.gov/photojournal/curiosity-mars-rover-flexes-its-robotic-arm/"
           ],
           "where": "Mars · December 23",
           "carriedFrom": "2026-12-27 science-2",
@@ -9891,21 +9892,6 @@
           ],
           "pictureAt": [
             {
-              "match": "opportunity-me-my-shadow",
-              "say": 3,
-              "word": "Opportunity"
-            },
-            {
-              "match": "shadow-portrait-of-nasa-rover",
-              "say": 3,
-              "word": "storm"
-            },
-            {
-              "match": "PIA16239",
-              "say": 5,
-              "word": "first"
-            },
-            {
               "match": "curiositys-selfie-mont-mercou",
               "say": 1,
               "word": "for"
@@ -9914,6 +9900,21 @@
               "match": "curiosity-low-angle",
               "say": 2,
               "word": "because"
+            },
+            {
+              "match": "opportunity-me-my-shadow",
+              "say": 3,
+              "word": "dust"
+            },
+            {
+              "match": "pia15699",
+              "say": 4,
+              "word": "arm"
+            },
+            {
+              "match": "PIA16239",
+              "say": 5,
+              "word": "first"
             }
           ]
         },
@@ -10466,10 +10467,8 @@
               }
             ],
             "ear": {
-              "heard": 0.962,
-              "bad": [
-                "the ending is not clear: “Follow us for more.”"
-              ]
+              "heard": 1,
+              "bad": []
             },
             "tries": 5
           }
