@@ -11523,6 +11523,13 @@ ok('and the word above the headline follows the desk',
       const n = 160 * 120, name = new Uint8Array(n), earth = new Uint8Array(n);
       for (let i = 0; i < n; i++) { const x = i % 160, y = Math.floor(i / 160); name[i] = y > 20 && y < 110 && x % 16 < 5 ? 254 : 84 + (i % 2); earth[i] = y < 90 ? i % 3 : 40 + ((x * 7 + y * 3) % 150); }
       return /big letters/.test(MO.nothingToSee(name, { width: 560, height: 1000 }) || '') && MO.nothingToSee(earth, { width: 1200, height: 900 }) === null; })());
+    ok('a story put right in the morning list while the next one was being built is said to be behind there; one put right in the copy is not', await (async () => {
+      const { leftBehind } = await import('./lib/edition.mjs'), src = readFileSync(join(TEST_ROOT, 'automation/checked.mjs'), 'utf8');
+      const list = copy => ({ id: 'N', sections: [{ id: 'india', stories: [{ headline: 'a', display: 'Roads go unpaid', usable: true, carriedFrom: 'M india-24', revised: 9, toldAt: '2026-12-27T06:38:16Z', ...copy }] }] });
+      const of = () => ({ id: 'M', sections: [{ id: 'india', stories: [{ headline: 'a', display: 'The bank paid it back', revised: 16, toldAt: '2026-12-27T07:05:15Z', withdrawn: 'Carried into N as india-1' }] }] });
+      const one = leftBehind(list({}), of);
+      return one.length === 1 && one[0].post === 'india-1' && one[0].now === 'The bank paid it back' && !leftBehind(list({ toldAt: '2026-12-27T07:11:00Z', revised: 17 }), of).length
+        && !leftBehind(list({ withdrawn: 'x' }), of).length && !leftBehind(list({}), () => null).length && /if \(old\.length\) continue;/.test(src); })());
     ok('a namesake is never shown: the film star is not the prime minister, and one known by a shared name is shown only when the story calls them what they are', (() => {
       const who = (title, description) => ({ title, description, pageimage: `${title}.jpg`, thumbnail: { source: `https://upload.wikimedia.org/a/${title.length}.jpg`, width: 1200, height: 1600 } });
       const ask = [{ title: 'Imran Khan', name: 'Imran Khan' }], page = { query: { pages: [who('Imran Khan', 'Prime Minister of Pakistan from 2018 to 2022'), { title: 'Imran Khan (disambiguation)', pageprops: { disambiguation: '' } }] } };

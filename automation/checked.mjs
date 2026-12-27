@@ -16,7 +16,7 @@
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { readFile } from 'node:fs/promises';
-import { load, saveInPlace, readUpTo } from './lib/edition.mjs';
+import { load, saveInPlace, readUpTo, leftBehind } from './lib/edition.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -31,6 +31,11 @@ for (const id of ids) {
   // One the app's list still names after its folder was cleared away stopped the stamp for every list after it (2026-12-23).
   const edition = await load(ROOT, id).catch(e => { if (/no edition/.test(e.message)) return null; throw e; });
   if (!edition) { console.log(`${id}: it is not here any more`); continue; }
+  // A story put right while this list was being built was carried in as it was before (2026-12-27).
+  const froms = {}; for (const c of (edition.sections || []).flatMap(s => s.stories || [])) { const f = String(c.carriedFrom || '').split(' ')[0]; if (f && !(f in froms)) froms[f] = await load(ROOT, f).catch(() => null); }
+  const old = leftBehind(edition, f => froms[f]);
+  for (const o of old) console.log(`🔴 ${id} ${o.post} is an older telling than ${o.from}'s: it says “${o.said}”, and that one was put right to “${o.now}”. Put this one right too.`);
+  if (old.length) continue;
   const at = readUpTo(edition);
   if (!at) { console.log(`${id}: nothing to stamp — it says neither when it was made nor when it was added to`); continue; }
   if (edition.checkedAt === at) { console.log(`${id}: already read up to ${at}`); continue; }

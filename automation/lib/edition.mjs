@@ -360,6 +360,24 @@ export function carryInto(to, from, postId, { now = new Date() } = {}) {
   return { edition, from: left, section: section.id, story: put, n, post: `${section.id}-${n}` };
 }
 
+/* Stories carried into this list from one that was put right after the copy was taken. The midday list of 27 December 2026 was being
+   built while the bank's own ₹90 crore was written into the morning's story: the copy still said that village roads had gone unpaid.
+   `of(id)` gives the earlier list, or null. The copy is behind where the first was told again later than it, or changed more often and
+   says something else. Pure. */
+export function leftBehind(edition, of) {
+  const out = [];
+  for (const section of edition?.sections || []) for (const copy of section.stories || []) {
+    const [id] = String(copy.carriedFrom || '').split(' ');
+    if (!id || copy.withdrawn) continue;
+    const post = `${section.id}-${placeOf(section.stories, copy)}`, gone = `Carried into ${edition.id} as ${post}`;
+    const first = (of(id)?.sections || []).flatMap(s => s.stories || []).find(s => s.withdrawn === gone);
+    if (!first) continue;
+    const later = String(first.toldAt || '') > String(copy.toldAt || ''), more = (first.revised || 0) > (copy.revised || 0) && (first.display !== copy.display || first.ours !== copy.ours);
+    if (later || more) out.push({ post, from: id, now: first.display || first.headline, said: copy.display || copy.headline });
+  }
+  return out;
+}
+
 /* Take one Reel off offer, and nothing else: its story and cards stay, and
    so does any other Reel of it. True if it was there. */
 export function takeOffReel(edition, clipId) {
