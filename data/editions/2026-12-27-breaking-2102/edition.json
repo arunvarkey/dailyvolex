@@ -1,0 +1,385 @@
+{
+  "id": "2026-12-27-breaking-2102",
+  "kind": "breaking",
+  "builtAt": "2026-12-27T21:02:05.851Z",
+  "pool": 2019,
+  "feedErrors": [
+    "gnews-nation: HTTP 429",
+    "newslaundry: answered, with no stories in it",
+    "gnews-newsminute: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2019,
+    "published": 1,
+    "refused": 1938,
+    "consideredNotChosen": 80,
+    "byRule": {
+      "older than the window": {
+        "count": 1908,
+        "samples": [
+          {
+            "title": "Funeral held for Hezbollah commander killed in Israeli strike",
+            "source": "BBC News"
+          },
+          {
+            "title": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
+            "source": "BBC News"
+          },
+          {
+            "title": "El Niño-linked heatwave in Bolivia kills 13, president says",
+            "source": "BBC News"
+          },
+          {
+            "title": "Record Himalayan snow and rain raises threat of avalanches and landslides",
+            "source": "BBC News"
+          },
+          {
+            "title": "More than 20 killed in crush at Cameroon stadium before Tiakola concert",
+            "source": "BBC News"
+          },
+          {
+            "title": "Historic Paris BHV department store closes after 170 years",
+            "source": "BBC News"
+          },
+          {
+            "title": "Scores injured as pro-Netanyahu protesters clash with Israeli police",
+            "source": "BBC News"
+          },
+          {
+            "title": "Two women killed by intercepted Houthi missile debris in Riyadh, officials say",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 21,
+        "samples": [
+          {
+            "title": "Astronauts complete six-hour spacewalk to fix faulty pump on ISS",
+            "source": "BBC News"
+          },
+          {
+            "title": "Can Iraq’s PM bring armed factions under government control?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Pig farrowing crates to be phased out in EU after outcry over animals in cages",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Pig farrowing crates to be phased out in EU after outcry over animals in cages",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Inside the student movement reshaping Serbia",
+            "source": "France 24"
+          },
+          {
+            "title": "K. Jayakumar, a devotee until the last breath and a lyricist of soul-stirring melodies",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Indian-origin woman managed restaurant at 17; now OpenAI is her events client",
+            "source": "Times of India"
+          },
+          {
+            "title": "Psychology: Why some people get upset when family members use their things",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "GAUTAM MUKHOPADHAYA",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Charting the road ahead",
+            "source": "The Financial Express"
+          },
+          {
+            "title": "Oversight is key to trust",
+            "source": "The Financial Express"
+          },
+          {
+            "title": "Speaker with a party edge",
+            "source": "The Financial Express"
+          }
+        ]
+      },
+      "not news": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Watch: Vivek Ramaswamy attends Ganga aarti in Varanasi, calls it special experience",
+            "source": "India Today"
+          },
+          {
+            "title": "Big Bash League 2026-27 LIVE: Brisbane Heat vs Adelaide Strikers - cricket score & commentary",
+            "source": "BBC"
+          },
+          {
+            "title": "Boxing Day Test: Atkinson's 75 helps England take slender lead before South Africa fight back on Day 2 - Stumps",
+            "source": "ANI News"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "A year of big wins for India: PM Modi",
+            "source": "The Pioneer"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 24,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 37,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 4,
+    "cna-asia": 16,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 0,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 1,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 9,
+    "gnews-newsminute": 0,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 20,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 20,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 6,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "TDB Board chief K Jayakumar, who made mark in world of film & books, dies while reviewing Sabarimala preparation",
+          "display": "TDB Board chief K Jayakumar, who made mark in world of film & books, dies while reviewing Sabarimala preparation",
+          "original": "TDB Board chief K Jayakumar, who made mark in world of film & books, dies while reviewing Sabarimala preparation",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Indian Express",
+                "title": "TDB Board chief K Jayakumar, who made mark in world of film & books, dies while reviewing Sabarimala preparation",
+                "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZkhqUVoyZkx6VUR5UzYzZ3dBWXdQRnNJcThYbklOQ2hjY00wYnJNU1V3alRIUC1GeVRPWWZFOXFOUWYycXdjM19HOEVrbzhzTHpvWWxoMlpXckd2a0ZtZ2t2dGo1T0ZxWHZuZUs3Tk5xaUl4VGg5YmNYZ0JzcWlPWnJSQ05hSVJCcHhLdkpBZVhWTU56WDlfOUU1ZXdxX3RGODFmV1lRVlpRb0HSAbIBQVVfeXFMTXN5SHB4ZWljdy1oSHlGTXBJR2RBU2pEVnh4eDBjMWdQaWxHY2RMckkwWTI5NHB1djgwcGktZEdIdHVCRjBNT3NNSHVvdkwxN2ltU3BQSkg4T3d5dG81NnZVc3BvTDFxWi1QOWpCbW9IN09ITlNZTmFYNkhBN3R6WHpaazd0N3M0NXFnWThETlZKX3ZENjVnNWJEUlpDTG5xQ2ZRUG5GQUdBeHJKRTNZa0xmZw?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "TDB president K. Jayakumar dies following collapse at Sabarimala",
+                "link": "https://www.thehindu.com/news/national/kerala/tdb-president-k-jayakumar-dies-update-collapsing-at-sabarimala-hills/article71862695.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "TDB president K Jayakumar dies after collapsing on Sabarimala trek",
+                "link": "https://timesofindia.indiatimes.com/india/tdb-president-k-jayakumar-dies-after-collapsing-on-sabarimala-trek/articleshow/137090602.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Indian Express · The Hindu · Times of India",
+          "sourceNames": [
+            "The Indian Express",
+            "The Hindu",
+            "Times of India"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Indian Express Group",
+            "The Hindu Group (family-held)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZkhqUVoyZkx6VUR5UzYzZ3dBWXdQRnNJcThYbklOQ2hjY00wYnJNU1V3alRIUC1GeVRPWWZFOXFOUWYycXdjM19HOEVrbzhzTHpvWWxoMlpXckd2a0ZtZ2t2dGo1T0ZxWHZuZUs3Tk5xaUl4VGg5YmNYZ0JzcWlPWnJSQ05hSVJCcHhLdkpBZVhWTU56WDlfOUU1ZXdxX3RGODFmV1lRVlpRb0HSAbIBQVVfeXFMTXN5SHB4ZWljdy1oSHlGTXBJR2RBU2pEVnh4eDBjMWdQaWxHY2RMckkwWTI5NHB1djgwcGktZEdIdHVCRjBNT3NNSHVvdkwxN2ltU3BQSkg4T3d5dG81NnZVc3BvTDFxWi1QOWpCbW9IN09ITlNZTmFYNkhBN3R6WHpaazd0N3M0NXFnWThETlZKX3ZENjVnNWJEUlpDTG5xQ2ZRUG5GQUdBeHJKRTNZa0xmZw?oc=5",
+          "summary": "He complained of physical discomfort and fainted near Appachimedu while walking down the hill to Pampa after chairing a review meeting on the preparations for Makaravilakku",
+          "summaryFrom": "standfirst",
+          "details": [
+            "He complained of physical discomfort and fainted near Appachimedu while walking down the hill to Pampa after chairing a review meeting on the preparations for Makaravilakku",
+            "Travancore Devaswom Board president K. Jayakumar passed away after suffering a cardiac arrest while returning from the Sabarimala temple on Sunday (December 27, 2026), the day when the first leg of the Sabarimala pilgrimage season concluded.",
+            "Doctors said he had suffered a cardiac arrest and his pulse rate had gone down."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "Minister for Health and Devaswom K. Muraleedharan had said that Mr. Jayakumar’s health condition was critical.",
+              "He had said a medical team, including the head of the Department of Cardiology of the Government Medical College Hospital, Kottayam, had reached the Pathanamthitta hospital.",
+              "Mr. Muraleedharan said Mr. Jayakumar had told him he would leave the Sannidhanam only after attending the Deeparadhana ritual on Sunday (December 27, 2026) evening."
+            ],
+            [
+              "The 74-year-old retired IAS officer, who has served as the Chief Secretary of Keralam, was appointed TDB president in November 2025, after P.S. Prasanth stepped down following a probe in connection with the alleged theft of gold from the temple.",
+              "The TDB and the State government had come under severe criticism of late for the lapses in the arrangements for the first phase of the Sabarimala pilgrimage, and the failures in crowd management."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZkhqUVoyZkx6VUR5UzYzZ3dBWXdQRnNJcThYbklOQ2hjY00wYnJNU1V3alRIUC1GeVRPWWZFOXFOUWYycXdjM19HOEVrbzhzTHpvWWxoMlpXckd2a0ZtZ2t2dGo1T0ZxWHZuZUs3Tk5xaUl4VGg5YmNYZ0JzcWlPWnJSQ05hSVJCcHhLdkpBZVhWTU56WDlfOUU1ZXdxX3RGODFmV1lRVlpRb0HSAbIBQVVfeXFMTXN5SHB4ZWljdy1oSHlGTXBJR2RBU2pEVnh4eDBjMWdQaWxHY2RMckkwWTI5NHB1djgwcGktZEdIdHVCRjBNT3NNSHVvdkwxN2ltU3BQSkg4T3d5dG81NnZVc3BvTDFxWi1QOWpCbW9IN09ITlNZTmFYNkhBN3R6WHpaazd0N3M0NXFnWThETlZKX3ZENjVnNWJEUlpDTG5xQ2ZRUG5GQUdBeHJKRTNZa0xmZw?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.thehindu.com/news/national/kerala/tdb-president-k-jayakumar-dies-update-collapsing-at-sabarimala-hills/article71862695.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/399wkb/article71862758.ece/alternates/LANDSCAPE_1200/K.-Jayakumar-taG5IF632VV.3.jpg.jpg"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/india/tdb-president-k-jayakumar-dies-after-collapsing-on-sabarimala-trek/articleshow/137090602.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-137090649,imgsize-98612.cms"
+            }
+          ],
+          "published": "2026-12-27T19:31:18.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.6,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/kerala/tdb-president-k-jayakumar-dies-update-collapsing-at-sabarimala-hills/article71862695.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/399wkb/article71862758.ece/alternates/LANDSCAPE_1200/K.-Jayakumar-taG5IF632VV.3.jpg.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “TDB Board chief K Jayakumar, who made mark in world of film & books, dies while reviewing Sabarimala preparation”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "TDB Board chief K Jayakumar, who made mark in world of film & books, dies while reviewing Sabarimala preparation",
+          "files": [
+            "data/editions/2026-12-27-breaking-2102/world/1/slide-1.jpg",
+            "data/editions/2026-12-27-breaking-2102/world/1/slide-2.jpg",
+            "data/editions/2026-12-27-breaking-2102/world/1/slide-3.jpg",
+            "data/editions/2026-12-27-breaking-2102/world/1/slide-4.jpg",
+            "data/editions/2026-12-27-breaking-2102/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-27-breaking-2102/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-27-breaking-2102/world/1/small.jpg",
+          "drawn": "2026-12-27T21:02:20.780Z",
+          "alts": "data/editions/2026-12-27-breaking-2102/world/1/alt.json",
+          "caption": "data/editions/2026-12-27-breaking-2102/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "Feeds that failed: gnews-nation: HTTP 429; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
