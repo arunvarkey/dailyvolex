@@ -3329,7 +3329,11 @@
             }
           ],
           "where": "Kalyanapulova · December 22",
-          "openWith": "6b2b41c18c1ce"
+          "openWith": "6b2b41c18c1ce",
+          "moving": {
+            "at": "2026-12-27T16:28:02.855Z",
+            "made": "india-15-moving"
+          }
         },
         {
           "headline": "A forest village in Madhya Pradesh gets electricity for the first time",
@@ -5143,6 +5147,221 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-15-moving",
+          "of": "india-15",
+          "story": "A bus is back in an Andhra tribal village after ten years, and students dance",
+          "files": [
+            "data/editions/2026-12-27-evening/india/15/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-27-evening/india/15/moving-cover.jpg",
+          "poster": "data/editions/2026-12-27-evening/india/15/moving-cover.jpg",
+          "small": "data/editions/2026-12-27-evening/india/15/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-27-evening/caption-india-15-moving.txt",
+          "alts": "",
+          "coverKey": "1|The bus is back",
+          "drawn": "2026-12-27T16:28:02.855Z",
+          "seconds": 43,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-27T16:28:02.855Z",
+            "script": "They had been covering up to 13 km to school in jeeps, autos and on lifts.",
+            "headline": "A bus is back in an Andhra tribal village after ten years, and students dance",
+            "figures": [
+              "10"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 20,
+            "signOff": "How did you get to school?",
+            "asked": "[\"6b2b41c18c1ce\",[{\"match\":\"zaqyhvlqk\",\"say\":1,\"word\":\"arrived\"},{\"match\":\"Dhimsa\",\"say\":2,\"word\":\"There\"},{\"match\":\"6b2b41c18c1ce\",\"say\":3,\"word\":\"met\"},{\"match\":\"zaqyhvlqk\",\"say\":5,\"word\":\"this\"}],null,{\"where\":\"Kalyanapulova · December 22\"}]",
+            "send": "someone who walked to school",
+            "better": [
+              "A map fills the screen with the country, then comes in to the place, its name beside it",
+              "The title over a list is large enough to read",
+              "An animal or a thing stays in the shot, as a person does",
+              "A picture with blurred sides is cut to the picture itself",
+              "The voice asks the last question aloud, so that people answer it"
+            ],
+            "measured": {
+              "shot": 3.22,
+              "wpm": 176,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.35,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 10.95,
+              "quiet": false
+            },
+            "hook": "They are dancing because a bus came.",
+            "heard": 0.9450885668276974,
+            "look": "paper",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                1
+              ],
+              [
+                2.5,
+                1
+              ],
+              [
+                4.5,
+                3
+              ],
+              [
+                6.3,
+                3
+              ],
+              [
+                8.8,
+                0
+              ],
+              [
+                11.6,
+                2
+              ],
+              [
+                13.7,
+                2
+              ],
+              [
+                16.2,
+                4
+              ],
+              [
+                19.4,
+                1
+              ],
+              [
+                22.6,
+                0
+              ],
+              [
+                25.4,
+                2
+              ],
+              [
+                28.2,
+                1
+              ],
+              [
+                30.7,
+                5
+              ],
+              [
+                32.5,
+                5
+              ],
+              [
+                34.3,
+                6
+              ],
+              [
+                37.2,
+                0
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              2.9,
+              11.6,
+              20.9,
+              29.3,
+              34.3
+            ],
+            "narration": "They are dancing because a bus came. It is the first to reach Kalyanapulova, a tribal village in Andhra Pradesh, in about a decade, and it arrived on December 22. There had been one before, villagers say, but it was stopped, and students were left to travel up to 13 kilometres in jeeps, in shared autos, or on a lift. They asked again and again, and when it turned up, from Narsipatnam, they met it with drums and their own dance, the Dhimsa. Some reports say they had waited 80 years, but those who live there say ten. People complain when a bus is ten minutes late, and this one was late by a whole childhood.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Kalyanapulova",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "ap",
+                    "label": "Kalyanapulova, Andhra Pradesh",
+                    "ll": [
+                      17.8,
+                      82.6
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "13",
+                "kind": "number",
+                "big": "13 km",
+                "small": "to school, by jeep, auto or a lift",
+                "icon": "route"
+              },
+              {
+                "say": 4,
+                "word": "80",
+                "kind": "list",
+                "title": "How long they waited",
+                "items": [
+                  {
+                    "label": "Some reports: 80 years"
+                  },
+                  {
+                    "label": "The villagers: ten years"
+                  }
+                ]
+              },
+              {
+                "say": 5,
+                "word": "complain",
+                "kind": "list",
+                "title": "How late is late?",
+                "items": [
+                  {
+                    "label": "A bus you complain about: 10 min",
+                    "icon": "clock"
+                  },
+                  {
+                    "label": "This one: ten years",
+                    "icon": "calendar"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://c.ndtvimg.com/2026-12/zaqyhvlqk_kalyanapulova-bus-service_625x300_23_December_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+                "pageUrl": "https://kiosknews.app/article/cd3451e39411195e",
+                "look": "73579d8dacbe072f",
+                "middle": "f03b1255d5d71307"
+              },
+              {
+                "url": "https://akm-img-a-in.tosshub.com/aajtak/images/story/202612/6b2b41c18c1ce-bus-arrives-in-andhra-village-80-years-waiting-students-welcome-dance-drum-rally-233632382-16x9.jpg",
+                "pageUrl": "https://www.aajtak.in/india/news/story/bus-arrives-in-andhra-village-80-years-waiting-students-welcome-dance-drum-rally-lcla-rptc-2728551-2026-12-23",
+                "look": "3131d5e95dd7cbc9",
+                "middle": "39f9274c9b151d1e"
+              },
+              {
+                "url": "https://th-i.thgim.com/public/news/national/andhra-pradesh/fvjm8o/article71844301.ece/alternates/LANDSCAPE_1200/Dhimsa.jpeg",
+                "pageUrl": "https://web.matrixnews.in/news/waxme6gdoaq26/bus-service-returns-to-tribal-village-in-andhra-pradesh-after-a-decade",
+                "look": "664e5dd97971c94c",
+                "middle": "c38f1c18f8f88c9f"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -10270,6 +10489,6 @@
     "5 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T15:12:10.056Z",
-  "revisedAt": "2026-12-27T16:19:38.848Z",
+  "revisedAt": "2026-12-27T16:28:02.855Z",
   "checkedAt": "2026-12-27T15:12:10.056Z"
 }
