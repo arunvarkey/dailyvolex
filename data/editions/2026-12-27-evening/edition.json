@@ -4131,7 +4131,11 @@
               "word": "ground"
             }
           ],
-          "openWith": "1740346-massive"
+          "openWith": "1740346-massive",
+          "moving": {
+            "at": "2026-12-27T17:56:39.531Z",
+            "made": "india-19-moving"
+          }
         },
         {
           "headline": "Punjab Government To Challenge Jailed MP Amritpal Singh's Parole To Attend Lok Sabha Session",
@@ -6282,6 +6286,250 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-19-moving",
+          "of": "india-19",
+          "story": "Hundreds of families lose their homes as Assam clears land in Hajo",
+          "files": [
+            "data/editions/2026-12-27-evening/india/19/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-27-evening/india/19/moving-cover.jpg",
+          "poster": "data/editions/2026-12-27-evening/india/19/moving-cover.jpg",
+          "small": "data/editions/2026-12-27-evening/india/19/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-27-evening/caption-india-19-moving.txt",
+          "alts": "",
+          "coverKey": "1|The fourth time",
+          "drawn": "2026-12-27T17:56:39.531Z",
+          "seconds": 47,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-27T17:56:39.531Z",
+            "script": "Several families took their own houses down before the machines came.",
+            "headline": "Hundreds of families lose their homes as Assam clears land in Hajo",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 20,
+            "signOff": "How long until a place is your home?",
+            "asked": "[\"1740346-massive\",[{\"match\":\"1816013\",\"say\":1,\"word\":\"machines\"},{\"match\":\"1740346-massive\",\"say\":1,\"word\":\"clear\"},{\"match\":\"40a44b71\",\"say\":2,\"word\":\"government\"},{\"match\":\"1740346-massive\",\"say\":3,\"word\":\"Many\"},{\"match\":\"40a44b71\",\"say\":4,\"word\":\"Officials\"},{\"match\":\"1816013\",\"say\":5,\"word\":\"ground\"}],null,{\"where\":\"Hajo · Sunday\"}]",
+            "pagesAt": "2026-12-27T17:10:17.309Z",
+            "send": "someone who cares about Assam",
+            "better": [
+              "A map fills the screen with the country, then comes in to the place, its name beside it",
+              "The title over a list is large enough to read",
+              "An animal or a thing stays in the shot, as a person does",
+              "A picture with blurred sides is cut to the picture itself",
+              "The voice asks the last question aloud, so that people answer it"
+            ],
+            "measured": {
+              "shot": 3.34,
+              "wpm": 164,
+              "sharp": 900,
+              "asks": 2,
+              "mine": 0.39,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 8.05,
+              "quiet": false
+            },
+            "hook": "Some had lived there 30 years when 22 excavators came.",
+            "heard": 0.9933333333333333,
+            "look": "paper",
+            "mood": "justice",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                2
+              ],
+              [
+                5.1,
+                2
+              ],
+              [
+                7.3,
+                3
+              ],
+              [
+                9.1,
+                3
+              ],
+              [
+                11.1,
+                1
+              ],
+              [
+                14.1,
+                1
+              ],
+              [
+                16.9,
+                0
+              ],
+              [
+                18.9,
+                4
+              ],
+              [
+                20.7,
+                4
+              ],
+              [
+                22.5,
+                2
+              ],
+              [
+                24.2,
+                2
+              ],
+              [
+                27.6,
+                5
+              ],
+              [
+                30.1,
+                0
+              ],
+              [
+                32,
+                0
+              ],
+              [
+                33.8,
+                1
+              ],
+              [
+                35.9,
+                6
+              ],
+              [
+                38.1,
+                6
+              ],
+              [
+                40.5,
+                6
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              5.5,
+              16.9,
+              24.2,
+              30.1,
+              33.8
+            ],
+            "narration": "Some had lived there 30 years when 22 excavators came. It was Sunday in Hajo, in Assam, and with the machines came more than 500 police, to clear 2,650 acres where hundreds of families live. The government says the land is a reserve for grazing cattle, that they had no right to settle there, and that they were given notice. Many took their own houses down and left before it began, and others say they hold papers for their land. Officials say those who can prove it may go back. This ground has been cleared three times before, in 1996, 2010 and 2017, and where the families are to go now has not been said.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Assam",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "as",
+                    "label": "Hajo, Assam",
+                    "ll": [
+                      26.25,
+                      91.53
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "reserve",
+                "kind": "list",
+                "title": "The government says",
+                "items": [
+                  {
+                    "label": "The land is for grazing cattle",
+                    "icon": "wheat"
+                  },
+                  {
+                    "label": "They had no right to settle",
+                    "icon": "ban"
+                  },
+                  {
+                    "label": "They were given notice",
+                    "icon": "file-text"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "others",
+                "kind": "list",
+                "title": "The families say",
+                "items": [
+                  {
+                    "label": "Some lived here for decades",
+                    "icon": "house"
+                  },
+                  {
+                    "label": "Some hold papers for the land",
+                    "icon": "scroll-text"
+                  }
+                ]
+              },
+              {
+                "say": 5,
+                "word": "1996",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "1996",
+                    "t": "cleared"
+                  },
+                  {
+                    "y": "2010",
+                    "t": "cleared again"
+                  },
+                  {
+                    "y": "2017",
+                    "t": "a third time"
+                  },
+                  {
+                    "y": "2026",
+                    "t": "a fourth"
+                  }
+                ],
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://storage.googleapis.com/uploads.mongoosehq.com/url_cluster_summary/images/40a44b7115c349e94e494bbe11ecf528fac14d391675877393ff8fa847ef6c18.jpeg",
+                "pageUrl": "https://particle.news/story/massive-eviction-drive-clears-dokoniya-grazing-reserve-in-assam",
+                "look": "6042885859293e9f",
+                "middle": "81814998bcec7f7f"
+              },
+              {
+                "url": "https://assamtribune.com/h-upload/2026/12/27/1816013-hajo-eviction.jpg",
+                "pageUrl": "https://assamtribune.com/assam/8000-bighas-of-land-targeted-in-eviction-drive-at-hajos-dokoniya-grazing-reserve-1624414",
+                "look": "0004584e6cc4c13e",
+                "middle": "00419d8ea69200ff"
+              },
+              {
+                "url": "https://assets.thehansindia.com/h-upload/2026/12/27/1740346-massive.jpg",
+                "pageUrl": "https://www.thehansindia.com/news/national/massive-eviction-drive-launched-in-assams-hajo-to-clear-8000-bighas-of-encroachment-1156446",
+                "look": "0d19134d4d5d6c57",
+                "middle": "0f6c1a9a0e3ee6b7"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -9949,10 +10197,6 @@
             {
               "url": "https://static.india.com/wp-content/uploads/2026/12/Vaibhav-Sooryavanshis-33-run-over-lights-up-India-vs-Sri-Lanka-3rd-T20I.webp",
               "page": "https://www.india.com/sports/cricket/33-run-over-66-off-25-100th-six-vaibhav-sooryavanshis-explosive-show-stuns-sri-lanka-watch-8557237/"
-            },
-            {
-              "url": "https://onecricketnews.akamaized.net/parth-editor/oc-dashboard/news-images-prod/1798381173059_Vaibhav_Sooryavanshi%20%20(1).jpg",
-              "page": "https://crex.com/cricket-news/watch-664464-vaibhav-sooryavanshi-storm-rattles-sri-lanka-in-pune-t20i-6b311f4ddb854581342880ef"
             }
           ],
           "photoPassed": [
@@ -9981,11 +10225,7 @@
           "pictureOld": [
             "6MAZfEZa1y"
           ],
-          "openWith": "ooryavanshi",
-          "moving": {
-            "at": "2026-12-27T17:48:02.252Z",
-            "made": "sports-6-moving"
-          }
+          "openWith": "ooryavanshi"
         },
         {
           "headline": "Punjab’s women beat Odisha 1-0 to become India’s hockey champions",
@@ -11054,228 +11294,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "sports-6-moving",
-          "of": "sports-6",
-          "story": "Sooryavanshi, 15, hits 66 from 25 balls as India beat Sri Lanka 3-0",
-          "files": [
-            "data/editions/2026-12-27-evening/sports/6/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-27-evening/sports/6/moving-cover.jpg",
-          "poster": "data/editions/2026-12-27-evening/sports/6/moving-cover.jpg",
-          "small": "data/editions/2026-12-27-evening/sports/6/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-27-evening/caption-sports-6-moving.txt",
-          "alts": "",
-          "coverKey": "1|33 off one over",
-          "drawn": "2026-12-27T17:48:02.252Z",
-          "seconds": 45,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-27T17:48:02.252Z",
-            "script": "He is the youngest ever to hit 100 sixes in a year of T20 cricket.",
-            "headline": "Sooryavanshi, 15, hits 66 from 25 balls as India beat Sri Lanka 3-0",
-            "figures": [
-              "15",
-              "66"
-            ],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 20,
-            "signOff": "What were you doing at 15?",
-            "asked": "[\"ooryavanshi\",[{\"match\":\"sortd-service\",\"say\":2,\"word\":\"India\"},{\"match\":\"sortd-service\",\"say\":4,\"word\":\"series\"}],null,{\"old\":[\"6MAZfEZa1y\"]},{\"where\":\"Pune · Sunday\"}]",
-            "pagesAt": "2026-12-27T17:32:54.382Z",
-            "send": "someone who stops for every six",
-            "better": [
-              "A map fills the screen with the country, then comes in to the place, its name beside it",
-              "The title over a list is large enough to read",
-              "An animal or a thing stays in the shot, as a person does",
-              "A picture with blurred sides is cut to the picture itself",
-              "The voice asks the last question aloud, so that people answer it"
-            ],
-            "measured": {
-              "shot": 3.39,
-              "wpm": 168,
-              "sharp": 800,
-              "asks": 2,
-              "mine": 0.32,
-              "twoshot": 1,
-              "dated": 1,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 6.98,
-              "quiet": false
-            },
-            "hook": "He is 15, and one over to him cost 33 runs.",
-            "heard": 0.9246176046176048,
-            "look": "frame",
-            "mood": "sport",
-            "music": "news bed, light",
-            "shown": [
-              [
-                0,
-                2
-              ],
-              [
-                4.4,
-                3
-              ],
-              [
-                7,
-                1
-              ],
-              [
-                8.9,
-                4
-              ],
-              [
-                12.1,
-                5
-              ],
-              [
-                15.3,
-                2
-              ],
-              [
-                17.9,
-                0
-              ],
-              [
-                21.3,
-                1
-              ],
-              [
-                24.2,
-                6
-              ],
-              [
-                25.9,
-                6
-              ],
-              [
-                27.8,
-                2
-              ],
-              [
-                29.6,
-                0
-              ],
-              [
-                32.3,
-                1
-              ],
-              [
-                35.1,
-                7
-              ],
-              [
-                36.8,
-                7
-              ],
-              [
-                38.6,
-                2
-              ]
-            ],
-            "partsAt": [
-              0.4,
-              4.8,
-              11.9,
-              21.3,
-              27.8,
-              32.3
-            ],
-            "narration": "He is 15, and one over to him cost 33 runs. Vaibhav Sooryavanshi opened for India in Pune on Sunday, and that was only the second over of the match against Sri Lanka. He had his fifty in 17 balls, and by the time he was out, for 66 from 25, India were on the way to 259. But Sri Lanka did not lie down, and their captain, Dasun Shanaka, made 76 from 29. They fell only 17 short, so the series ended 3-0 to India. And with the very first ball he faced, he had already hit his 100th six of the year in T20 cricket, which nobody so young had ever managed.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "second",
-                "kind": "number",
-                "big": "33 runs",
-                "small": "off the second over of the match",
-                "icon": "trending-up"
-              },
-              {
-                "say": 2,
-                "word": "fifty",
-                "kind": "list",
-                "title": "His innings",
-                "items": [
-                  {
-                    "label": "Fifty in 17 balls",
-                    "icon": "zap"
-                  },
-                  {
-                    "label": "66 from 25 balls",
-                    "icon": "trending-up"
-                  },
-                  {
-                    "label": "Seven sixes",
-                    "icon": "rocket"
-                  }
-                ]
-              },
-              {
-                "say": 3,
-                "word": "Shanaka",
-                "kind": "bars",
-                "title": "Runs from very few balls",
-                "items": [
-                  {
-                    "n": 66,
-                    "label": "Sooryavanshi, 25 balls"
-                  },
-                  {
-                    "n": 76,
-                    "label": "Shanaka, 29 balls"
-                  }
-                ]
-              },
-              {
-                "say": 5,
-                "word": "100",
-                "kind": "number",
-                "big": "100 sixes",
-                "small": "in one year, at 15",
-                "icon": "trophy"
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTU4M2JjNTIwLTAyMDktMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
-                "pageUrl": "https://www.tribuneindia.com/news/sports/ind-vs-sl-3rd-t20i-sooryavanshi-tilak-shreyas-fifties-take-india-to-259-6-against-sri-lanka",
-                "look": "2d2d2f1933335355",
-                "middle": "6e6d6e18716191b6"
-              },
-              {
-                "url": "https://www.rajasthanroyals.com/static-assets/waf-images/9d/71/ff/16-9/6MAZfEZa1y.jpg",
-                "pageUrl": "https://www.rajasthanroyals.com/latest-news/india-vs-sri-lanka-3rd-t20i-2026-vaibhav-sooryavanshi-66-pune-report",
-                "look": "c9959696b6a1888f",
-                "middle": "99b3337373c4ad2f",
-                "file": true
-              },
-              {
-                "url": "https://static.india.com/wp-content/uploads/2026/12/Vaibhav-Sooryavanshis-33-run-over-lights-up-India-vs-Sri-Lanka-3rd-T20I.webp",
-                "pageUrl": "https://www.india.com/sports/cricket/33-run-over-66-off-25-100th-six-vaibhav-sooryavanshis-explosive-show-stuns-sri-lanka-watch-8557237/",
-                "look": "19190c4c53f572d7",
-                "middle": "b69ecf0d39d3d335"
-              },
-              {
-                "url": "https://onecricketnews.akamaized.net/parth-editor/oc-dashboard/news-images-prod/1798381173059_Vaibhav_Sooryavanshi%20%20(1).jpg",
-                "pageUrl": "https://crex.com/cricket-news/watch-664464-vaibhav-sooryavanshi-storm-rattles-sri-lanka-in-pune-t20i-6b311f4ddb854581342880ef",
-                "look": "42644a4dcdcc4c1d",
-                "middle": "80c39d8e0e17b77b"
-              }
-            ],
-            "ear": {
-              "heard": 0.99,
-              "bad": []
-            },
-            "tries": 1
-          }
         },
         {
           "kind": "carousel",
@@ -14334,6 +14352,6 @@
     "7 of 29 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T17:56:16.057Z",
-  "revisedAt": "2026-12-27T17:56:24.202Z",
+  "revisedAt": "2026-12-27T17:56:39.531Z",
   "checkedAt": "2026-12-27T17:56:16.057Z"
 }
