@@ -11882,6 +11882,10 @@ ok('and the word above the headline follows the desk',
   ok('two pictures set one over the other are seen as well; a horizon with something standing on it is not',
     isStack(d) && Math.abs(d.at - 0.52) < 0.03 && !isStack(f) && !isStack(stackOf(busy, w, h)) && !isStack({ score: 4.2, strong: 0.82 }) && stackOf(null, w, h) === null
     && /isStack\(over\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')), JSON.stringify({ d, f }));
+  ok('one face twice on the same white cloth is two pictures, and a poster in a frame of six is none; a man on his lawn is one',
+    isSplit({ at: 0.5, score: 3.2, strong: 0.44, half: { at: 0.5, score: 3.2, strong: 0.44, beside: 2.72 }, edge: { at: 0.5, score: 3.2, strong: 0.44, beside: 2.72 } })
+    && isStack({ at: 0.63, score: 4.5, strong: 0.69, half: { at: 0.5, score: 1.6, strong: 0.27, beside: 0.81 }, edge: { at: 0.63, score: 4.5, strong: 0.69, beside: 4.3 } })
+    && !isStack({ at: 0.49, score: 3.6, strong: 0.41, half: { at: 0.49, score: 3.6, strong: 0.41, beside: 2.94 }, edge: { at: 0.49, score: 3.6, strong: 0.41, beside: 2.94 } }));
 }
 
 /* 2026-12-21: which of our posts are no longer up, and what Meta says of each. */

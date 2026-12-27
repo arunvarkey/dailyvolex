@@ -849,7 +849,12 @@ export function splitOf(gray, w, h) {
    Kerala teacher's (4.7× and 0.71, 4.4× and 0.87) went into a Reel (2026-12-25). Of 510 pictures measured in the runs of those two days, four
    stood so at the half, and all four had been taken out by hand; a third of hers came at 2.9× and 0.66, and no other of the 510 is past that. */
 export const isSplit = s => !!s && ((s.score >= SPLIT.score && s.strong >= SPLIT.strong) || (s.score >= 5 && s.strong >= 0.98) || (s.at === 0.5 && s.score >= 2.8 && s.strong >= 0.65)
-  || (s.half?.strong >= 0.55 && s.half.score >= 2 && s.half.beside >= 1.5) || (s.edge?.strong >= 0.9 && s.edge.score >= 3 && s.edge.beside >= 2.2));
+  || (s.half?.strong >= 0.55 && s.half.score >= 2 && s.half.beside >= 1.5) || (s.edge?.strong >= 0.9 && s.edge.score >= 3 && s.edge.beside >= 2.2)
+  || (s.half?.strong >= 0.4 && s.half.score >= 3 && s.half.beside >= 2.4) || abrupt(s));
+/* Two pictures of one stone face on the same white cloth, side by side (0.44 of the height, 3.2×, and 2.7 times what is beside it), and a poster with
+   four photographs in a frame of six (across: 0.69, 4.5× and 4.3): both went into Perre's Reel (2026-12-27). Of 226 pictures in 52 Reels these
+   lines take those two and no other; the half asked across as well took a man on his lawn, the grass against the trees, so it is asked only down. */
+const abrupt = s => s.edge?.strong >= 0.68 && s.edge.score >= 4 && s.edge.beside >= 3.5;   // a horizon with a tower on it: 0.66
 /* Or one above the other: Sabarimala's crowd over Sabarimala's gate, for five
    seconds of its Reel (2026-12-22). The same question of the picture on its
    side. Of 258 cover pictures kept from three days one passed the line — a
@@ -861,7 +866,7 @@ export function stackOf(gray, w, h) {
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) on[x * h + y] = gray[y * w + x];
   return splitOf(on, h, w);
 }
-export const isStack = s => !!s && s.score >= 4 && s.strong >= 0.86;
+export const isStack = s => !!s && ((s.score >= 4 && s.strong >= 0.86) || abrupt(s));
 /* Or with a thin white line between them, which a small picture blurs away: a red circle on a spacecraft beside a hand waving,
    and two portraits in one frame, both in the Christmas Eve spacewalk (2026-12-24). How much of a column (or a row) is white
    where what stands a little to each side of it is not. The two had 0.94 and 0.89, a third nobody had seen 0.70; of 141

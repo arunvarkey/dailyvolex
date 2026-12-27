@@ -4060,6 +4060,11 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    A story told in the last six hours is made for the main list too, as it was for the earlier ones (`plan`, `still`).
    And `normalise` made a photograph smaller before it cut the blurred sides off: 720 across were left of 3,840. It cuts first, and what is left is at most 1,600.
 
+213. **A joined picture that is alike on both sides of its join.** Perre's stone face (27 December) came as two photographs on the same white
+     cloth, side by side, and as a poster in a frame of six; both were under the lines `isSplit` and `isStack` drew, and both were in the Reel.
+     A join that is weaker but stands out far more than what is beside it now counts. Measured on 226 pictures from 52 Reels before it was
+     drawn: it takes those two and nothing else. Asked across the half as well, it took a man on his lawn, so it is not.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
