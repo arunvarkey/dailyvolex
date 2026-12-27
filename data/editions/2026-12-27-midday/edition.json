@@ -406,7 +406,7 @@
       "stories": [
         {
           "headline": "Water Inside Bengal Mine Making Rescue Tough, 20 Still Feared Trapped",
-          "display": "Water Inside Bengal Mine Making Rescue Tough, 20 Still Feared Trapped",
+          "display": "Two weeks on, water still blocks the search in Bengal’s coal mine",
           "original": "Water Inside Bengal Mine Making Rescue Tough, 20 Still Feared Trapped",
           "truncated": false,
           "lostAttribution": false,
@@ -495,8 +495,7 @@
           "more": [
             [
               "The prolonged delay in retrieving the remaining bodies has taken a severe emotional and physical toll on relatives waiting outside the mine.",
-              "Though the number of family members at the site has gradually reduced, many appeared exhausted and distressed amid the biting cold, with some saying they no longer had the strength to protest despite their growing frustration.",
-              "The amount was part of an approximately ₹77 lakh compensation package announced by ECL for the kin of each deceased worker."
+              "Though the number of family members at the site has gradually reduced, many appeared exhausted and distressed amid the biting cold, with some saying they no longer had the strength to protest despite their growing frustration."
             ],
             [
               "On Saturday, relatives had argued with police, with some attempting to cross barricades near the mine entrance, alleging that the administration and ECL were not providing them with a clear picture of the rescue operation.",
@@ -526,21 +525,131 @@
           "section": "india",
           "tier": "notable",
           "score": 11.1,
-          "photo": {
-            "path": "work/photos/india/photo-india-2.jpg",
-            "credit": "Photo: The Hindu",
-            "license": "publisher",
-            "pageUrl": "https://www.thehindu.com/news/national/west-bengal/asansol-bengal-mine-blast-14th-day-updates/article71861302.ece",
-            "query": "(the feed)",
-            "url": "https://th-i.thgim.com/public/incoming/tl8csg/article71861305.ece/alternates/LANDSCAPE_1200/20261226372L.jpg",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Water Inside Bengal Mine Making Rescue Tough, 20 Still Feared Trapped”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Two weeks on, water still blocks the search in Bengal’s coal mine”.",
+          "theirHeadline": "Water Inside Bengal Mine Making Rescue Tough, 20 Still Feared Trapped",
+          "ownHeadline": true,
+          "revised": 7,
+          "ours": "Six of the 42 known dead are still below, and around 20 more are feared trapped.",
+          "looked": [
+            {
+              "say": "The explosion was on December 13, and about six million gallons of water stand in the mine; the first pump broke down and was mended, and a second is being put in.",
+              "from": [
+                "https://www.aninews.in/news/national/general-news/asansol-mine-tragedy-248-personnel-deployed-second-water-pump-installation-underway-says-ecl-official20261226204147/",
+                "https://www.etvbharat.com/en/bharat/west-bengal-mine-tragedy-one-pump-becomes-operational-rescue-teams-check-rise-in-water-level-inside-shaft-enn26122604955",
+                "https://www.millenniumpost.in/bengal/chinakuri-rescue-families-confront-ecl-over-slow-pace-of-dewatering-about-700-imppl-miners-across-4-mines-seek-ecl-jobs-688474"
+              ]
+            },
+            {
+              "say": "The coal mine is Chinakuri No. 3, near Asansol in West Bengal, and the explosion tore through it on December 13.",
+              "from": [
+                "https://www.aninews.in/news/national/general-news/asansol-mine-tragedy-248-personnel-deployed-second-water-pump-installation-underway-says-ecl-official20261226204147/",
+                "https://www.ndtv.com/india-news/water-inside-bengal-chinakuri-mine-making-rescue-tough-20-still-feared-trapped-12516694"
+              ]
+            }
+          ],
+          "coverLine": "Two weeks at the mine",
+          "hook": "36 families were given a body, and the rest still wait.",
+          "send": "someone who works underground",
+          "told": [
+            "It is Chinakuri in West Bengal, where an explosion tore through a coal mine on December 13.",
+            "42 workers are known to be dead, but six of them are still down there, and around 20 more are feared trapped.",
+            "Water fills the deepest part, and the first pump broke down and had to be mended, so a second is being put in.",
+            "On Saturday the families argued with police at the gate, because they say nobody gives them a clear picture of what is happening below.",
+            "And now, in the cold, some say they no longer have the strength to protest."
+          ],
+          "toldAt": "2026-12-27T07:16:27.644Z",
+          "whole": {
+            "news": "On Saturday the families argued with police at the gate, because they say nobody gives them a clear picture of what is happening below.",
+            "matters": "42 workers are known to be dead, but six of them are still down there, and around 20 more are feared trapped."
+          },
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.thehindu.com/news/national/west-bengal/asansol-bengal-mine-blast-14th-day-updates/article71861302.ece",
+            "https://th-i.thgim.com/public/incoming/tl8csg/article71861305.ece/alternates/LANDSCAPE_1200/20261226372L.jpg"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "scenes": [
+            {
+              "say": 1,
+              "word": "Chinakuri",
+              "kind": "map",
+              "map": "india",
+              "marks": [
+                {
+                  "id": "wb",
+                  "label": "Chinakuri, West Bengal",
+                  "ll": [
+                    23.69,
+                    86.86
+                  ]
+                }
+              ]
+            },
+            {
+              "say": 2,
+              "word": "42",
+              "kind": "list",
+              "title": "What is known",
+              "items": [
+                {
+                  "label": "42 known to be dead",
+                  "icon": "users"
+                },
+                {
+                  "label": "Six of them still below",
+                  "icon": "waves"
+                },
+                {
+                  "label": "Around 20 feared trapped",
+                  "icon": "search"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 3,
+              "word": "Water",
+              "kind": "list",
+              "title": "Why it takes so long",
+              "items": [
+                {
+                  "label": "Water in the deepest part",
+                  "icon": "droplets"
+                },
+                {
+                  "label": "The first pump broke down",
+                  "icon": "hammer"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 5,
+              "word": "cold",
+              "kind": "number",
+              "big": "14 days",
+              "small": "of waiting outside",
+              "icon": "clock",
+              "stay": true
+            }
+          ],
+          "pagesAt": "2026-12-27T07:16:56.026Z",
+          "picturePages": [
+            "now:https://www.ndtv.com/india-news/water-inside-bengal-chinakuri-mine-making-rescue-tough-20-still-feared-trapped-12516694",
+            "now:https://www.aninews.in/news/national/general-news/asansol-mine-tragedy-248-personnel-deployed-second-water-pump-installation-underway-says-ecl-official20261226204147/",
+            "now:https://www.etvbharat.com/en/bharat/west-bengal-mine-tragedy-one-pump-becomes-operational-rescue-teams-check-rise-in-water-level-inside-shaft-enn26122604955",
+            "now:https://www.millenniumpost.in/bengal/chinakuri-rescue-families-confront-ecl-over-slow-pace-of-dewatering-about-700-imppl-miners-across-4-mines-seek-ecl-jobs-688474",
+            "now:https://www.nationpress.com/national/chinakuri-toll-hits-42-as-families-clash",
+            "now:https://sambadenglish.com/national-international-news/india/chinakuri-mine-rescue-pumping-out-accumulated-water-begins-as-teams-tackle-technical-hurdles-12949933",
+            "now:https://www.outlookindia.com/national/asansol-mine-rescue-borewells-planned-to-detect-toxic-gases-and-reach-trapped-workers-in-chinakuri-3",
+            "now:https://www.aninews.in/news/national/general-news/asansol-mine-tragedy-five-rescue-teams-deployed-underground-2-on-standby-to-locate-trapped-miners20261224162742/",
+            "now:https://newsable.asianetnews.com/india/chinakuri-mine-rescue-operation-continues-amidst-pumping-efforts-articleshow-7fte5fa"
+          ],
+          "where": "Asansol · December 26"
         },
         {
           "headline": "7 Encounters In 5 Months: Dilip Ghosh Breaks Ranks With BJP Leaders, Questions Bengal Police Action",
@@ -2116,7 +2225,7 @@
         {
           "kind": "carousel",
           "id": "india-1",
-          "story": "Water Inside Bengal Mine Making Rescue Tough, 20 Still Feared Trapped",
+          "story": "Two weeks on, water still blocks the search in Bengal’s coal mine",
           "files": [
             "data/editions/2026-12-27-midday/india/1/slide-1.jpg",
             "data/editions/2026-12-27-midday/india/1/slide-2.jpg",
@@ -2126,7 +2235,7 @@
           ],
           "cover": "data/editions/2026-12-27-midday/india/1/slide-1.jpg",
           "small": "data/editions/2026-12-27-midday/india/1/small.jpg",
-          "drawn": "2026-12-27T07:05:02.371Z",
+          "drawn": "2026-12-27T07:16:32.693Z",
           "alts": "data/editions/2026-12-27-midday/india/1/alt.json",
           "caption": "data/editions/2026-12-27-midday/caption-india-1.txt",
           "commentOn": "",
@@ -3794,7 +3903,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “European security body ends leadership deadlock over Ukraine monitoring”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “European security body ends leadership deadlock over Ukraine monitoring”.",
+          "withdrawn": "Unnamed diplomats on which countries will chair a body in Vienna: nothing changes for anybody yet"
         },
         {
           "headline": "Hasina’s return countdown: Supporters mobilise as Bangladesh prepares arrest plan",
@@ -3909,7 +4019,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Hasina’s return countdown: Supporters mobilise as Bangladesh prepares arrest plan”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Hasina’s return countdown: Supporters mobilise as Bangladesh prepares arrest plan”. The card carries the photograph published with the report.",
+          "withdrawn": "A preview: what happens at the border on Monday is the news, and we tell that"
         },
         {
           "headline": "Serbia heads to presidential polls in shadow of deadly factory blasts",
@@ -4715,45 +4826,6 @@
         }
       ],
       "posts": [
-        {
-          "kind": "carousel",
-          "id": "world-2",
-          "story": "European security body ends leadership deadlock over Ukraine monitoring",
-          "files": [
-            "data/editions/2026-12-27-midday/world/2/slide-1.jpg",
-            "data/editions/2026-12-27-midday/world/2/slide-2.jpg",
-            "data/editions/2026-12-27-midday/world/2/slide-3.jpg",
-            "data/editions/2026-12-27-midday/world/2/slide-4.jpg",
-            "data/editions/2026-12-27-midday/world/2/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-27-midday/world/2/slide-1.jpg",
-          "small": "data/editions/2026-12-27-midday/world/2/small.jpg",
-          "drawn": "2026-12-27T07:05:21.705Z",
-          "alts": "data/editions/2026-12-27-midday/world/2/alt.json",
-          "caption": "data/editions/2026-12-27-midday/caption-world-2.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-3",
-          "story": "Hasina’s return countdown: Supporters mobilise as Bangladesh prepares arrest plan",
-          "files": [
-            "data/editions/2026-12-27-midday/world/3/slide-1.jpg",
-            "data/editions/2026-12-27-midday/world/3/slide-2.jpg",
-            "data/editions/2026-12-27-midday/world/3/slide-3.jpg",
-            "data/editions/2026-12-27-midday/world/3/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-27-midday/world/3/slide-1.jpg",
-          "small": "data/editions/2026-12-27-midday/world/3/small.jpg",
-          "drawn": "2026-12-27T07:05:25.134Z",
-          "alts": "data/editions/2026-12-27-midday/world/3/alt.json",
-          "caption": "data/editions/2026-12-27-midday/caption-world-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
         {
           "kind": "carousel",
           "id": "world-6",
@@ -7788,6 +7860,7 @@
     }
   ],
   "warnings": [
+    "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: \"Bengal’s drivers stop work after police shoo…\" — The headline says “encounter” — the authorities’ own word for it. Every outlet carrying it uses wording like this.",
     "INDIA: \"Bengal’s drivers stop work after police shoo…\" — The second card says “encounter” — the authorities’ own word for it. It is the outlet’s word.",
     "INDIA: \"Bengal’s drivers stop work after police shoo…\" — The headline keeps this as somebody’s account; News18 states it as fact: “Bengal Bus Strike After Nadia Encounter: Rubel Sheikh's Family Refuses Burial, Govt Orders Statewide Driver…”.",
@@ -7795,7 +7868,6 @@
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: no photo — every candidate failed to download (not an image (application/octet-stream, image/webp))",
-    "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INTERNATIONAL: \"At least 20 are killed as a Christmas gift c…\" — The headline keeps this as somebody’s account; BBC News states it as fact: “Crowd crush kills 21 people waiting for food and Christmas gifts in Nigeria”.",
     "INTERNATIONAL: \"At least 20 are killed as a Christmas gift c…\" — The headline says 20 killed; BBC News says 21. Figures like this move — check which is latest.",
     "SPORTS: \"Shafali Verma is the first woman to score 1,…\" — The headline states this as fact; Awaz The Voice reports it as somebody’s claim: “Women's T20: Shafali's unbeaten 61 anchors India's five-wicket win over S Africa”.",
@@ -7804,8 +7876,9 @@
     "SCIENCE & HEALTH: \"Curiosity takes its first selfie in five yea…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: \"A photo from Apollo 8 may show a Chinese nuc…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: no photo — no picture — the owner’s choice",
-    "5 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "3 of 13 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T07:06:46.620Z",
-  "revisedAt": "2026-12-27T07:13:11.128Z"
+  "revisedAt": "2026-12-27T07:16:56.195Z",
+  "checkedAt": "2026-12-27T07:06:46.620Z"
 }
