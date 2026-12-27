@@ -530,7 +530,8 @@ export function shotPlan(tl, pictures = 1) {
     if (due.length) return first1;
     /* Who was brought in on their own words is still on while they are spoken of, in a nearer shot: the Queen came in as she was
        named, and her son stood there as the voice said that she took it to television (2026-12-25). Once more, not for ever. */
-    const on = list[now], over = on?.cue && on.set && !on.whole ? overAt(held?.pic === now ? held.say : on.cue.say) : null, run = cuts.length - 1 - cuts.findLastIndex(c => c.pic !== now);
+    // (Not before its words: the picture a Reel opened on, asked for again at "30 burial urns", was used up in the first sentence, 2026-12-27.)
+    const on = list[now], over = on?.cue && on.set && !on.whole && (held?.pic === now || said[now] <= at + 1e-6) ? overAt(held?.pic === now ? held.say : on.cue.say) : null, run = cuts.length - 1 - cuts.findLastIndex(c => c.pic !== now);
     if (over != null && at < over - 0.05 && run < 2) return now;
     if (waiting.length) return waiting.shift();
     // Everything due has been seen: back to one already shown, not the one on screen.
