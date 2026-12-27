@@ -7226,7 +7226,7 @@
           "where": "Mars · December 23",
           "carriedFrom": "2026-12-27 science-2",
           "moving": {
-            "at": "2026-12-27T07:10:49.562Z",
+            "at": "2026-12-27T08:12:39.451Z",
             "made": "science-2-moving"
           },
           "hadPictures": [
@@ -7235,12 +7235,13 @@
               "page": "https://timesofindia.indiatimes.com/science/space/nasas-curiosity-rover-had-gone-five-years-without-taking-a-selfie-to-limit-wear-on-its-robotic-arm-engineers-adapted-its-movements-to-capture-57-images-ahead-of-a-record-5112-martian-days-on-the-planet/articleshow/137048805.cms"
             },
             {
-              "url": "https://astrobiology.com/wp-content/uploads/2026/12/NAS-mtg.jpg",
-              "page": "https://astrobiology.com/2026/12/24/curiosity-mars-rover-becomes-longest-operating-surface-mission/"
+              "url": "https://scx1.b-cdn.net/csz/news/800a/2026/nasas-curiosity-rover-2.jpg",
+              "page": "https://phys.org/news/2026-12-nasa-curiosity-mars-rover-longest.html"
             },
             {
-              "url": "https://s.yimg.com/en/images/1574a80b96a9fe539115c8759e59eafd4644512c68fea51a79a75f650ad62509.png",
-              "page": "https://tech.yahoo.com/science/articles/nasa-curiosity-rover-sets-martian-200000146.html"
+              "url": "https://www.jpl.nasa.gov/img/og.png",
+              "page": "https://www.jpl.nasa.gov/images/pia16239-high-resolution-self-portrait-by-curiosity-rover-arm-camera/",
+              "file": true
             }
           ],
           "photoPassed": [
@@ -7305,11 +7306,11 @@
           "caption": "data/editions/2026-12-27-midday/caption-science-2-moving.txt",
           "alts": "",
           "coverKey": "1|Curiosity's new selfie",
-          "drawn": "2026-12-27T07:10:49.562Z",
-          "seconds": 41,
+          "drawn": "2026-12-27T08:12:39.451Z",
+          "seconds": 43,
           "checked": null,
           "motion": {
-            "made": "2026-12-27T07:10:49.562Z",
+            "made": "2026-12-27T08:12:39.451Z",
             "script": "It had stopped taking them to save its robotic arm.",
             "headline": "Curiosity takes its first selfie in five years, and breaks a record on Mars",
             "figures": [
@@ -7320,8 +7321,8 @@
             "cut": 3,
             "form": 20,
             "signOff": "Where was your best selfie taken?",
-            "asked": "[null,null,null,{\"where\":\"Mars · December 23\"}]",
-            "pagesAt": "2026-12-27T06:38:03.156Z",
+            "asked": "[null,[{\"match\":\"PIA17759\",\"say\":3,\"word\":\"Opportunity\"},{\"match\":\"PIA17759\",\"say\":3,\"word\":\"storm\"},{\"match\":\"PIA16239\",\"say\":5,\"word\":\"first\"}],null,{\"where\":\"Mars · December 23\"}]",
+            "pagesAt": "2026-12-27T07:13:23.945Z",
             "send": "someone who loves space",
             "better": [
               "A map fills the screen with the country, then comes in to the place, its name beside it",
@@ -7331,22 +7332,22 @@
               "The voice asks the last question aloud, so that people answer it"
             ],
             "measured": {
-              "shot": 3.12,
-              "wpm": 166,
-              "sharp": 600,
+              "shot": 3.17,
+              "wpm": 167,
+              "sharp": 800,
               "asks": 2,
-              "mine": 0.54,
+              "mine": 0.26,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
-              "again": 1,
+              "again": 0,
               "blank": 0,
               "stir": 10.1,
               "quiet": false
             },
             "hook": "It was not allowed to take pictures of itself.",
-            "heard": 0.9537532184591008,
-            "look": "frame",
+            "heard": 0.9630124777183601,
+            "look": "top",
             "mood": "science",
             "music": "news bed, standard",
             "shown": [
@@ -7363,63 +7364,67 @@
                 2
               ],
               [
-                8.6,
+                8.5,
                 0
               ],
               [
-                10.8,
+                10.6,
                 3
               ],
               [
-                13.8,
+                13.6,
                 1
               ],
               [
-                16.1,
+                15.8,
                 2
               ],
               [
-                18.4,
+                18.1,
                 4
               ],
               [
-                20.8,
+                20.4,
                 4
               ],
               [
-                23.2,
-                4
-              ],
-              [
-                25.8,
+                22.1,
                 0
               ],
               [
-                27.9,
+                25.3,
+                1
+              ],
+              [
+                27,
+                1
+              ],
+              [
+                29,
                 5
               ],
               [
-                30.6,
-                5
+                32.1,
+                2
               ],
               [
-                33.7,
-                6
+                35.2,
+                0
               ],
               [
-                36.1,
-                6
+                37.1,
+                1
               ]
             ],
             "partsAt": [
               0.4,
               3.3,
-              10.8,
-              18,
-              25.8,
-              32.7
+              10.6,
+              17.6,
+              25.3,
+              33.2
             ],
-            "narration": "It was not allowed to take pictures of itself. It is Curiosity, NASA's robot on Mars, and for five years its team wanted to spare its arm. But on December 23 it had something to mark, because no other machine had ever worked for so long on another world. That was its 5,112th day there, one more than Opportunity, which a dust storm silenced in 2018. So the arm held out its camera and took 57 pictures of the robot, and people on Earth put them together. And the man at the controls was the same one who took its first selfie, in 2012.",
+            "narration": "It was not allowed to take pictures of itself. It is Curiosity, NASA's robot on Mars, and for five years its team wanted to spare its arm. But on December 23 it had something to mark, because no other machine had ever worked for so long on another world. That was its 5,112th day there, one more than Opportunity, which a dust storm silenced in 2018. So, ready for the day, its arm had held out a camera and taken 57 pictures, and people on Earth put them together. And the man who planned the arm's moves had also planned them for its first selfie, in 2012.",
             "scenes": [
               {
                 "say": 2,
@@ -7435,8 +7440,7 @@
                 "kind": "number",
                 "big": "5,112 days",
                 "small": "one more than Opportunity",
-                "icon": "calendar",
-                "stay": true
+                "icon": "calendar"
               },
               {
                 "say": 4,
@@ -7444,24 +7448,7 @@
                 "kind": "number",
                 "big": "57 pictures",
                 "small": "put together into one selfie",
-                "icon": "camera",
-                "stay": true
-              },
-              {
-                "say": 5,
-                "word": "same",
-                "kind": "years",
-                "items": [
-                  {
-                    "y": "2012",
-                    "t": "Its first selfie"
-                  },
-                  {
-                    "y": "2026",
-                    "t": "The same man at the controls"
-                  }
-                ],
-                "stay": true
+                "icon": "camera"
               }
             ],
             "pictures": [
@@ -7472,21 +7459,24 @@
                 "middle": "06d2d3999a8ad2da"
               },
               {
-                "url": "https://astrobiology.com/wp-content/uploads/2026/12/NAS-mtg.jpg",
-                "pageUrl": "https://astrobiology.com/2026/12/24/curiosity-mars-rover-becomes-longest-operating-surface-mission/",
-                "look": "703f0f0743336367",
-                "middle": "b027072701e0d1e3"
+                "url": "https://scx1.b-cdn.net/csz/news/800a/2026/nasas-curiosity-rover-2.jpg",
+                "pageUrl": "https://phys.org/news/2026-12-nasa-curiosity-mars-rover-longest.html",
+                "look": "e5e6e861f0787071",
+                "middle": "c6c3cac872d8f0da"
               },
               {
-                "url": "https://s.yimg.com/en/images/1574a80b96a9fe539115c8759e59eafd4644512c68fea51a79a75f650ad62509.png",
-                "pageUrl": "https://tech.yahoo.com/science/articles/nasa-curiosity-rover-sets-martian-200000146.html",
-                "look": "00aa1595990b7000",
-                "middle": "609415a5b98d8b64"
+                "url": "https://www.jpl.nasa.gov/img/og.png",
+                "pageUrl": "https://www.jpl.nasa.gov/images/pia16239-high-resolution-self-portrait-by-curiosity-rover-arm-camera/",
+                "look": "80a8a88098d8a8b8",
+                "middle": "00ea4812323eee7a",
+                "file": true
               }
             ],
             "ear": {
-              "heard": 1,
-              "bad": []
+              "heard": 0.962,
+              "bad": [
+                "the ending is not clear: “Follow us for more.”"
+              ]
             },
             "tries": 1
           }
@@ -8552,6 +8542,6 @@
     "3 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T07:38:12.513Z",
-  "revisedAt": "2026-12-27T08:01:46.937Z",
+  "revisedAt": "2026-12-27T08:12:39.451Z",
   "checkedAt": "2026-12-27T07:38:12.513Z"
 }
