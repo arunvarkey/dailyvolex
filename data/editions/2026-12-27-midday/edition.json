@@ -8907,7 +8907,7 @@
           "where": "Mars · December 23",
           "carriedFrom": "2026-12-27 science-2",
           "moving": {
-            "at": "2026-12-27T09:19:48.407Z",
+            "at": "2026-12-27T10:02:42.981Z",
             "made": "science-2-moving"
           },
           "hadPictures": [
@@ -8928,6 +8928,16 @@
             {
               "url": "https://www.nasa.gov/wp-content/uploads/2023/03/pia17956.jpg",
               "page": "https://www.nasa.gov/image-article/shadow-portrait-of-nasa-rover-opportunity-martian-slope/",
+              "file": true
+            },
+            {
+              "url": "https://www.nasa.gov/wp-content/uploads/2023/03/pia24543-1-16.jpg",
+              "page": "https://www.nasa.gov/image-article/curiositys-selfie-mont-mercou/",
+              "file": true
+            },
+            {
+              "url": "https://www.nasa.gov/wp-content/uploads/2023/03/pia19807_flat-horizon-monday.jpg",
+              "page": "https://www.nasa.gov/image-article/curiosity-low-angle-self-portrait-buckskin-drilling-site-mount-sharp",
               "file": true
             },
             {
@@ -9234,11 +9244,11 @@
           "caption": "data/editions/2026-12-27-midday/caption-science-2-moving.txt",
           "alts": "",
           "coverKey": "1|Curiosity's new selfie",
-          "drawn": "2026-12-27T09:19:48.407Z",
-          "seconds": 42,
+          "drawn": "2026-12-27T10:02:42.981Z",
+          "seconds": 43,
           "checked": null,
           "motion": {
-            "made": "2026-12-27T09:19:48.407Z",
+            "made": "2026-12-27T10:02:42.981Z",
             "script": "It had stopped taking them to save its robotic arm.",
             "headline": "Curiosity takes its first selfie in five years, and breaks a record on Mars",
             "figures": [
@@ -9249,8 +9259,8 @@
             "cut": 3,
             "form": 20,
             "signOff": "Where was your best selfie taken?",
-            "asked": "[null,[{\"match\":\"opportunity-me-my-shadow\",\"say\":3,\"word\":\"Opportunity\"},{\"match\":\"shadow-portrait-of-nasa-rover\",\"say\":3,\"word\":\"storm\"},{\"match\":\"PIA16239\",\"say\":5,\"word\":\"first\"}],null,{\"where\":\"Mars · December 23\"}]",
-            "pagesAt": "2026-12-27T08:51:33.280Z",
+            "asked": "[null,[{\"match\":\"opportunity-me-my-shadow\",\"say\":3,\"word\":\"Opportunity\"},{\"match\":\"shadow-portrait-of-nasa-rover\",\"say\":3,\"word\":\"storm\"},{\"match\":\"PIA16239\",\"say\":5,\"word\":\"first\"},{\"match\":\"curiositys-selfie-mont-mercou\",\"say\":1,\"word\":\"five\"},{\"match\":\"curiosity-looks-back-toward\",\"say\":2,\"word\":\"machine\"},{\"match\":\"curiosity-low-angle\",\"say\":2,\"word\":\"long\"}],null,{\"where\":\"Mars · December 23\"}]",
+            "pagesAt": "2026-12-27T09:20:43.024Z",
             "send": "someone who loves space",
             "better": [
               "A map fills the screen with the country, then comes in to the place, its name beside it",
@@ -9260,22 +9270,22 @@
               "The voice asks the last question aloud, so that people answer it"
             ],
             "measured": {
-              "shot": 3.32,
-              "wpm": 167,
+              "shot": 3.59,
+              "wpm": 166,
               "sharp": 1024,
               "asks": 2,
-              "mine": 0.33,
+              "mine": 0.34,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
-              "again": 2,
+              "again": 0,
               "blank": 0,
-              "stir": 10.08,
+              "stir": 10.07,
               "quiet": false
             },
             "hook": "It was not allowed to take pictures of itself.",
-            "heard": 0.9728163992869875,
-            "look": "frame",
+            "heard": 0.9630124777183601,
+            "look": "paper",
             "mood": "science",
             "music": "news bed, standard",
             "shown": [
@@ -9288,69 +9298,65 @@
                 0
               ],
               [
-                5.6,
-                0
-              ],
-              [
-                8.2,
-                0
-              ],
-              [
-                10.2,
+                6.5,
                 4
               ],
               [
-                13.3,
+                9.9,
+                6
+              ],
+              [
+                13.5,
                 0
               ],
               [
-                15.7,
-                0
-              ],
-              [
-                18,
+                15.9,
                 5
               ],
               [
-                20.7,
-                2
-              ],
-              [
-                22.5,
-                3
-              ],
-              [
-                25,
-                0
-              ],
-              [
-                27,
-                0
-              ],
-              [
-                28.8,
-                6
-              ],
-              [
-                30.9,
-                6
-              ],
-              [
-                32.9,
+                18.1,
                 7
               ],
               [
-                35.9,
+                21,
+                2
+              ],
+              [
+                22.9,
+                3
+              ],
+              [
+                25.4,
+                0
+              ],
+              [
+                27.2,
+                0
+              ],
+              [
+                29.2,
+                8
+              ],
+              [
+                31.2,
+                8
+              ],
+              [
+                33.1,
+                9
+              ],
+              [
+                36.1,
                 1
               ]
             ],
             "partsAt": [
               0.4,
               3.3,
-              10.2,
-              17.7,
-              25,
-              32.9
+              9.9,
+              17.8,
+              25.4,
+              33.1
             ],
             "narration": "It was not allowed to take pictures of itself. It is Curiosity, NASA's robot on Mars, and for five years its team wanted to spare its arm. But on December 23 it had something to mark, because no other machine had ever worked for so long on another world. That was its 5,112th day there, one more than Opportunity, which a dust storm silenced in 2018. So, ready for the day, its arm had held out a camera and taken 57 pictures, and people on Earth put them together. And the man who planned the arm's moves had also planned them for its first selfie, in 2012.",
             "scenes": [
@@ -9422,6 +9428,20 @@
                 "look": "0f0f67611c5e0e0c",
                 "middle": "0f0f67611c5e0e0c",
                 "file": true
+              },
+              {
+                "url": "https://www.nasa.gov/wp-content/uploads/2023/03/pia24543-1-16.jpg",
+                "pageUrl": "https://www.nasa.gov/image-article/curiositys-selfie-mont-mercou/",
+                "look": "d19371e6c6e5e5a9",
+                "middle": "7031909243878b4c",
+                "file": true
+              },
+              {
+                "url": "https://www.nasa.gov/wp-content/uploads/2023/03/pia19807_flat-horizon-monday.jpg",
+                "pageUrl": "https://www.nasa.gov/image-article/curiosity-low-angle-self-portrait-buckskin-drilling-site-mount-sharp",
+                "look": "e0e0f0303c9e3737",
+                "middle": "c0c0f0306f7f77bb",
+                "file": true
               }
             ],
             "ear": {
@@ -9430,7 +9450,7 @@
                 "the ending is not clear: “Follow us for more.”"
               ]
             },
-            "tries": 3
+            "tries": 4
           }
         },
         {
@@ -10787,6 +10807,6 @@
     "5 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T09:18:41.635Z",
-  "revisedAt": "2026-12-27T09:50:49.559Z",
+  "revisedAt": "2026-12-27T10:02:42.981Z",
   "checkedAt": "2026-12-27T09:18:41.635Z"
 }
