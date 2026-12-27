@@ -4067,23 +4067,13 @@
           "score": 10.3,
           "articlePhotoError": "Press Trust of India: the article declares no picture; ANI News: HTTP 403",
           "photoSmall": "750×500",
-          "photo": {
-            "path": "work/photos/sports/own-2026-12-27-sports-1.jpg",
-            "credit": "Photo: Awaz The Voice",
-            "license": "publisher",
-            "pageUrl": "https://www.awazthevoice.in/sports-news/women-s-t-i-shafali-s-unbeaten-anchors-india-s-five-wicket-win-over-s-africa-73012.html",
-            "query": "(the article)",
-            "url": "https://www.awazthevoice.in/upload/news/1798337141shafali_verma.webp",
-            "size": "750×500",
-            "edge": 750,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Shafali Verma is the first woman to score 1,000 T20I runs in one year”. The card carries the photograph published with the report.",
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Shafali Verma is the first woman to score 1,000 T20I runs in one year”.",
           "ours": "Shafali Verma needed nine runs for it, and she stayed to the end.",
-          "revised": 9,
+          "revised": 11,
           "looked": [
             {
               "say": "She needed nine runs at the start of the match, and Shafali Verma is the first woman to score 1,000 runs in T20 internationals, T20I, in one year; no woman had ever done it.",
@@ -4128,16 +4118,16 @@
           "ask": "Who is India's best batter right now?",
           "send": "someone who loves cricket",
           "told": [
-            "Shafali Verma got them for India against South Africa, and so she is the first woman to score 1,000 runs in T20 internationals in one year.",
-            "But she did not stop there, because India had lost two wickets for 22 and were chasing 158.",
-            "She stayed to the end with 61 not out, while Richa Ghosh hit 26 off 10 balls beside her.",
-            "So India won by five wickets in Benoni, with 15 balls to spare, and lead the series 1-0.",
-            "That takes her to 1,052 runs this year, and there are still two matches to play."
+            "Shafali Verma got them against South Africa, and became the first woman to score 1,000 in T20 internationals in one year.",
+            "But India had lost two wickets for 22 and were chasing 158, so she could not stop there.",
+            "She stayed to the end, 61 not out, while Richa Ghosh hit 26 off 10 balls.",
+            "So India won in Benoni with 15 balls to spare, and lead the series 1-0.",
+            "That makes 1,052 runs for her this year, and there are two matches left."
           ],
-          "toldAt": "2026-12-27T02:37:43.409Z",
+          "toldAt": "2026-12-27T03:08:52.732Z",
           "whole": {
-            "news": "Shafali Verma got them for India against South Africa, and so she is the first woman to score 1,000 runs in T20 internationals in one year.",
-            "matters": "That takes her to 1,052 runs this year, and there are still two matches to play."
+            "news": "Shafali Verma got them against South Africa, and became the first woman to score 1,000 in T20 internationals in one year.",
+            "matters": "That makes 1,052 runs for her this year, and there are two matches left."
           },
           "scenes": [
             {
@@ -4168,10 +4158,19 @@
             {
               "say": 3,
               "word": "61",
-              "kind": "number",
-              "big": "61 not out",
-              "small": "off 45 balls",
-              "icon": "medal"
+              "kind": "list",
+              "title": "How they did it",
+              "items": [
+                {
+                  "label": "Shafali Verma: 61 not out",
+                  "icon": "medal"
+                },
+                {
+                  "label": "Richa Ghosh: 26 off 10 balls",
+                  "icon": "zap"
+                }
+              ],
+              "stay": true
             },
             {
               "say": 5,
@@ -4182,17 +4181,16 @@
               "icon": "trending-up"
             }
           ],
-          "pagesAt": "2026-12-27T02:37:43.519Z",
+          "pagesAt": "2026-12-27T03:08:52.835Z",
           "picturePages": [
-            "now:https://www.icc-cricket.com/news/india-batter-creates-history-with-outstanding-2026-t20i-haul",
-            "now:https://ianslive.in/shafali-verma-becomes-first-player-to-score-1000-runs-in-a-calendar-year-in-womens-t20i--20261227002137",
-            "now:https://www.aninews.in/news/sports/cricket/shafali-verma-scripts-india8217s-five-wicket-win-over-proteas-becomes-1st-woman-to-score-1000-t20-runs-in-a-calendar-year20261227015500/",
+            "now:https://thenewsmill.com/2026/12/shafali-verma-first-woman-to-score-1000-t20-runs-in-a-year/",
             "now:https://www.indiasportshub.com/articles/shafali-verma-smashes-61-after-historic-1-000-run-milestone-as-india-beat-south-africa-in-benoni",
-            "now:https://www.thehansindia.com/sports/shafali-verma-becomes-first-player-to-score-1000-runs-in-a-calendar-year-in-womens-t20i-1156167"
+            "now:https://www.thehansindia.com/sports/shafali-verma-becomes-first-player-to-score-1000-runs-in-a-calendar-year-in-womens-t20i-1156167",
+            "now:https://www.news18.com/cricket/shafali-verma-needs-9-runs-in-1st-india-south-africa-womens-t20i-to-create-new-world-record-ws-l-10484042.html"
           ],
           "where": "Benoni · Saturday",
           "pictureOld": [
-            "1798337141shafali_verma"
+            "all"
           ],
           "moving": {
             "at": "2026-12-27T03:07:49.016Z",
@@ -4228,6 +4226,21 @@
               "url": "https://assets.thehansindia.com/h-upload/2026/12/26/1740093-shafali.jpg",
               "page": "https://www.thehansindia.com/sports/shafali-verma-becomes-first-player-to-score-1000-runs-in-a-calendar-year-in-womens-t20i-1156167"
             }
+          ],
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.awazthevoice.in/sports-news/women-s-t-i-shafali-s-unbeaten-anchors-india-s-five-wicket-win-over-s-africa-73012.html",
+            "https://www.awazthevoice.in/upload/news/1798337141shafali_verma.webp"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "openWith": "shafali-verma-first-woman-to-score-1000-t20-runs-in-a-year",
+          "onlyPictures": [
+            "shafali-verma-first-woman-to-score-1000-t20-runs-in-a-year",
+            "Shafali-Verma-2026-12-7e2ad67",
+            "6b2f9024dd134-shafali-verma",
+            "shafali-verma-26274218",
+            "415865-6-1798336157813",
+            "1740093-shafali"
           ]
         },
         {
@@ -4390,7 +4403,7 @@
           ],
           "cover": "data/editions/2026-12-27/sports/1/slide-1.jpg",
           "small": "data/editions/2026-12-27/sports/1/small.jpg",
-          "drawn": "2026-12-27T02:38:16.922Z",
+          "drawn": "2026-12-27T03:08:47.675Z",
           "alts": "data/editions/2026-12-27/sports/1/alt.json",
           "caption": "data/editions/2026-12-27/caption-sports-1.txt",
           "commentOn": "",
@@ -4635,10 +4648,8 @@
               }
             ],
             "ear": {
-              "heard": 0.959,
-              "bad": [
-                "the ending is not clear: “Follow us for more.”"
-              ]
+              "heard": 1,
+              "bad": []
             },
             "tries": 1
           }
@@ -4668,11 +4679,12 @@
     "TECHNOLOGY: \"A photo from Apollo 8 may show a Chinese nuc…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: no photo — no picture — the owner’s choice",
     "SPORTS: \"Shafali Verma is the first woman to score 1,…\" — The headline states this as fact; Awaz The Voice reports it as somebody’s claim: “Women's T20: Shafali's unbeaten 61 anchors India's five-wicket win over S Africa”.",
+    "SPORTS: no photo — no picture — the owner’s choice",
     "SPORTS: the only picture any outlet offered is 750×500 — smaller than the card, so it will look soft.",
     "SPORTS: no photo — no picture — the owner’s choice",
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
-    "2 of 11 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "1 of 11 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-27T03:07:49.016Z",
+  "revisedAt": "2026-12-27T03:08:52.732Z",
   "checkedAt": "2026-12-27T02:33:49.553Z"
 }
