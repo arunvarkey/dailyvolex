@@ -7209,19 +7209,35 @@
               "kind": "number",
               "big": "57 pictures",
               "small": "put together into one selfie",
-              "icon": "camera"
+              "icon": "camera",
+              "stay": true
+            },
+            {
+              "say": 5,
+              "word": "2012",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "2012",
+                  "t": "Its first selfie"
+                },
+                {
+                  "y": "2026",
+                  "t": "The same man plans it"
+                }
+              ],
+              "stay": true
             }
           ],
-          "pagesAt": "2026-12-27T07:13:23.945Z",
+          "pagesAt": "2026-12-27T08:14:14.897Z",
           "picturePages": [
-            "now:https://www.jpl.nasa.gov/news/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
-            "now:https://www.popsci.com/science/nasa-curiosity-mars-rover-longest-mission/",
             "now:https://phys.org/news/2026-12-nasa-curiosity-mars-rover-longest.html",
-            "now:https://www.jalopnik.com/2355926/nasa-curiosity-mars-rover-sets-record-longest-operating-robot-another-planet/",
+            "now:https://www.popsci.com/science/nasa-curiosity-mars-rover-longest-mission/",
             "now:https://universemagazine.com/en/curiosity-set-a-record-for-the-longest-duration-of-operation-on-the-surface-of-mars",
-            "https://www.jpl.nasa.gov/images/pia16239-high-resolution-self-portrait-by-curiosity-rover-arm-camera/",
-            "https://www.jpl.nasa.gov/images/pia17759-self-portrait-by-opportunity-mars-rover-in-january-2014/",
-            "https://www.jpl.nasa.gov/images/curiosity-self-portrait-at-murray-buttes"
+            "https://upload.wikimedia.org/wikipedia/commons/d/dc/PIA16239_High-Resolution_Self-Portrait_by_Curiosity_Rover_Arm_Camera.jpg",
+            "https://photojournal.jpl.nasa.gov/jpeg/PIA17759.jpg",
+            "https://photojournal.jpl.nasa.gov/jpeg/PIA06739.jpg",
+            "https://www.nasa.gov/image-article/high-resolution-self-portrait-by-curiosity-rover-arm-camera"
           ],
           "where": "Mars · December 23",
           "carriedFrom": "2026-12-27 science-2",
@@ -7246,24 +7262,27 @@
           ],
           "photoPassed": [
             "https://astrobiology.com/wp-content/uploads/2026/12/NAS-mtg.jpg",
-            "https://s.yimg.com/en/images/1574a80b96a9fe539115c8759e59eafd4644512c68fea51a79a75f650ad62509.png"
+            "https://s.yimg.com/en/images/1574a80b96a9fe539115c8759e59eafd4644512c68fea51a79a75f650ad62509.png",
+            "https://www.jpl.nasa.gov/img/og.png"
           ],
           "photoPassedLooks": [
             "703f0f0743336367",
             "b027072701e0d1e3",
             "00aa1595990b7000",
-            "609415a5b98d8b64"
+            "609415a5b98d8b64",
+            "80a8a88098d8a8b8",
+            "00ea4812323eee7a"
           ],
           "pictureAt": [
             {
-              "match": "PIA17759",
+              "match": "PIA06739",
               "say": 3,
-              "word": "Opportunity"
+              "word": "storm"
             },
             {
               "match": "PIA17759",
               "say": 3,
-              "word": "storm"
+              "word": "Opportunity"
             },
             {
               "match": "PIA16239",

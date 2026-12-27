@@ -11518,7 +11518,7 @@ ok('and the word above the headline follows the desk',
       const AI = await import('./lib/articleimage.mjs'), n = 160 * 120, mark = new Uint8Array(n).fill(40), sky = new Uint8Array(n);
       for (let i = 0; i < n; i++) { if (i % 160 > 70 && i % 160 < 84 && i > 7000 && i < 12000) mark[i] = 255; sky[i] = i % 160 > 40 && i % 160 < 90 && i > 6000 && i < 11000 ? 90 : 205 + Math.round(i / n * 24); }
       return /plain ground/.test(MO.nothingToSee(mark, { width: 1200, height: 630 }) || '') && MO.nothingToSee(sky, { width: 1200, height: 630 }) === null
-        && AI.isFurniture('https://static.internazionale.it/assets/img/home-summary-img-substitute.png') && !AI.isFurniture('https://a.com/2026/12/jet.jpg'); })());
+        && AI.isFurniture('https://static.internazionale.it/assets/img/home-summary-img-substitute.png') && AI.isFurniture('https://www.jpl.nasa.gov/img/og.png') && !AI.isFurniture('https://a.com/2026/12/bog.png') && !AI.isFurniture('https://a.com/2026/12/jet.jpg'); })());
     ok('a website\'s name in big letters on a plain ground is no picture; a dark sky over the Earth, two greys too, is one', (() => {
       const n = 160 * 120, name = new Uint8Array(n), earth = new Uint8Array(n);
       for (let i = 0; i < n; i++) { const x = i % 160, y = Math.floor(i / 160); name[i] = y > 20 && y < 110 && x % 16 < 5 ? 254 : 84 + (i % 2); earth[i] = y < 90 ? i % 3 : 40 + ((x * 7 + y * 3) % 150); }

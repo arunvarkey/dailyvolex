@@ -4074,7 +4074,8 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      website's own name, white on purple, and "no other machine" over the poster of a meeting. The flat-ground test wanted 86 parts
      in a hundred of one grey, and big letters leave only 75. `nothingToSee` now also asks for two greys, far apart, with next to
      nothing between them (`TWO_GREYS`): of 193 photographs shown in our Reels this is the only one that has it. A lettered poster
-     from another page of the same site still gets through, and is taken out by eye (`motion.mjs --drop`).
+     from another page of the same site still gets through, and is taken out by eye (`motion.mjs --drop`). NASA's own banner came next
+     time, "/img/og.png": a file called nothing but `og` is a site's picture of itself (`NO_PICTURE_OF_ITS_OWN`).
 
 216. **A story put right while the next list is being built (27 December 2026).** The midday list takes its copies when it starts, and the
      bank story was put right four minutes later, in the morning's list: the copy went on saying that village roads were unpaid.

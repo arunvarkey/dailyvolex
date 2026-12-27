@@ -49,7 +49,7 @@ const FURNITURE = /(logo|favicon|sprite|placeholder|substitut|default[-_]?(image
    own furniture (/theme/, /themes/, /static/images/), or called nothing
    but an agency's name. */
 const NO_PICTURE_OF_ITS_OWN = new RegExp([
-  '(?:^|[/_-])og[-_]?image(?:[-_.]|$)', 'no[-_]?(?:image|photo|pic)', 'fall[-_]?back', 'dummy', 'social[-_]?(?:share|default|card)',
+  '(?:^|[/_-])og[-_]?image(?:[-_.]|$)', '/og\\.(?:jpe?g|png|webp|gif)$', 'no[-_]?(?:image|photo|pic)', 'fall[-_]?back', 'dummy', 'social[-_]?(?:share|default|card)',
   'site[-_]?(?:image|thumb)', '/themes?/', '/static/(?:images?|img)/', '/assets/(?:images?|img)/(?:default|common|brand)',
   '/(?:pti|ani|ians|uni|reuters|afp|ap|bloomberg|xinhua)(?:[-_](?:news|image|photo|file|default))?\\.(?:jpe?g|png|webp|gif)$',
   /* …or the slate a newspaper shows until it has a photograph. On
