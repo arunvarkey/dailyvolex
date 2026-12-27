@@ -10657,14 +10657,14 @@
               ]
             }
           ],
-          "pagesAt": "2026-12-27T11:01:32.432Z",
+          "pagesAt": "2026-12-27T11:59:09.143Z",
           "picturePages": [
             "now:https://phys.org/news/2026-12-nasa-curiosity-mars-rover-longest.html",
             "https://upload.wikimedia.org/wikipedia/commons/d/dc/PIA16239_High-Resolution_Self-Portrait_by_Curiosity_Rover_Arm_Camera.jpg",
             "https://www.nasa.gov/image-article/opportunity-me-my-shadow/",
             "https://www.nasa.gov/image-article/curiositys-selfie-mont-mercou/",
             "https://www.nasa.gov/image-article/curiosity-low-angle-self-portrait-buckskin-drilling-site-mount-sharp",
-            "https://www.jpl.nasa.gov/images/pia15699-camera-on-curiositys-arm-as-seen-by-camera-on-mast/",
+            "https://www.nasa.gov/image-article/wheels-destination/",
             "https://science.nasa.gov/photojournal/curiosity-mars-rover-flexes-its-robotic-arm/"
           ],
           "where": "Mars · December 23",
@@ -10716,7 +10716,8 @@
           "photoPassed": [
             "https://astrobiology.com/wp-content/uploads/2026/12/NAS-mtg.jpg",
             "https://s.yimg.com/en/images/1574a80b96a9fe539115c8759e59eafd4644512c68fea51a79a75f650ad62509.png",
-            "https://www.jpl.nasa.gov/img/og.png"
+            "https://www.jpl.nasa.gov/img/og.png",
+            "https://www.nasa.gov/wp-content/uploads/2023/03/pia17956.jpg"
           ],
           "photoPassedLooks": [
             "703f0f0743336367",
@@ -10724,13 +10725,14 @@
             "00aa1595990b7000",
             "609415a5b98d8b64",
             "80a8a88098d8a8b8",
-            "00ea4812323eee7a"
+            "00ea4812323eee7a",
+            "0f0f67611c5e0e0c"
           ],
           "pictureAt": [
             {
-              "match": "curiositys-selfie-mont-mercou",
+              "match": "flexes-its-robotic-arm",
               "say": 1,
-              "word": "for"
+              "word": "five"
             },
             {
               "match": "curiosity-low-angle",
@@ -10738,14 +10740,19 @@
               "word": "because"
             },
             {
+              "match": "wheels-destination",
+              "say": 3,
+              "word": "That"
+            },
+            {
               "match": "opportunity-me-my-shadow",
               "say": 3,
               "word": "dust"
             },
             {
-              "match": "pia15699",
+              "match": "curiositys-selfie-mont-mercou",
               "say": 4,
-              "word": "arm"
+              "word": "So"
             },
             {
               "match": "PIA16239",
@@ -11518,10 +11525,8 @@
               }
             ],
             "ear": {
-              "heard": 0.962,
-              "bad": [
-                "the ending is not clear: “Follow us for more.”"
-              ]
+              "heard": 1,
+              "bad": []
             },
             "tries": 6
           }
