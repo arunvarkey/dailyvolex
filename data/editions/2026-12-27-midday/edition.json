@@ -8253,7 +8253,7 @@
           "stat": null,
           "backdrop": "editorial",
           "moving": {
-            "at": "2026-12-27T08:00:27.567Z",
+            "at": "2026-12-27T08:34:19.120Z",
             "made": "tech-2-moving"
           },
           "revised": 2,
@@ -8575,11 +8575,11 @@
           "caption": "data/editions/2026-12-27-midday/caption-tech-2-moving.txt",
           "alts": "",
           "coverKey": "1|No SIM, no new WhatsApp",
-          "drawn": "2026-12-27T08:00:27.567Z",
+          "drawn": "2026-12-27T08:34:19.120Z",
           "seconds": 42,
           "checked": null,
           "motion": {
-            "made": "2026-12-27T08:00:27.567Z",
+            "made": "2026-12-27T08:34:19.120Z",
             "script": "Accounts people already have will not be cut off overnight, but the apps will start checking.",
             "headline": "From January 1, a new WhatsApp account in India will need its SIM in the phone",
             "figures": [],
@@ -8588,7 +8588,7 @@
             "cut": 3,
             "form": 20,
             "signOff": "Is your WhatsApp SIM still in your phone?",
-            "asked": "[null,null,null]",
+            "asked": "[null,null,null,{\"where\":\"India · January 1\"}]",
             "send": "someone who changed their number",
             "better": [
               "A map fills the screen with the country, then comes in to the place, its name beside it",
@@ -8598,21 +8598,21 @@
               "The voice asks the last question aloud, so that people answer it"
             ],
             "measured": {
-              "shot": 3.53,
-              "wpm": 186,
+              "shot": 3.39,
+              "wpm": 181,
               "sharp": 1440,
               "asks": 2,
               "mine": 1,
               "twoshot": 1,
-              "dated": 0,
+              "dated": 1,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 5.83,
+              "stir": 5.26,
               "quiet": false
             },
-            "hook": "When your SIM comes out, WhatsApp will notice.",
-            "heard": 0.9839816933638444,
+            "hook": "An old number could get you logged out.",
+            "heard": 0.9492753623188405,
             "look": "frame",
             "mood": "science",
             "music": "news bed, standard",
@@ -8622,71 +8622,71 @@
                 0
               ],
               [
-                3.6,
+                2.5,
                 1
               ],
               [
-                5.5,
+                5.9,
                 1
               ],
               [
-                7.8,
+                8.9,
                 2
               ],
               [
-                10.2,
+                10.9,
                 2
               ],
               [
-                12.1,
-                0
-              ],
-              [
-                13.9,
+                13.2,
                 3
               ],
               [
-                16,
+                15,
                 3
               ],
               [
-                18.4,
+                17.2,
                 4
               ],
               [
-                20.8,
+                19.9,
                 4
               ],
               [
-                24.2,
+                23.3,
                 4
               ],
               [
-                26.8,
+                25.4,
                 0
               ],
               [
-                30.2,
+                27.7,
                 5
               ],
               [
-                33.7,
+                30.9,
+                5
+              ],
+              [
+                33.3,
                 6
               ],
               [
-                35.8,
+                36,
                 6
               ]
             ],
             "partsAt": [
               0.4,
-              3.9,
-              12.1,
-              18.4,
-              26.8,
-              33
+              2.9,
+              10.9,
+              17.2,
+              25.4,
+              32.7
             ],
-            "narration": "When your SIM comes out, WhatsApp will notice. From January 1, nobody in India can open a new account without the SIM inside that phone, by order of the telecom department. If you already have one, you will not be cut off overnight, but the apps have been told to start looking for it. First comes an alert, then a mark on your messages that others can see, then fewer features, and in the end you can be logged out. The government says it is to stop cheats who use Indian numbers from abroad, with no SIM at all. So look now at which number you are on, and whether that card is still yours.",
+            "narration": "An old number could get you logged out. It is WhatsApp, and from January 1 nobody in India can open a new account unless the SIM is inside that same phone. Those who already have one will not be cut off overnight, but the apps have been told to start checking. First comes an alert, then a mark on your messages that other people can see, then fewer features, and in the end it shuts you out. The telecom department says it wants to stop cheats who use Indian numbers from abroad, with no card at all. So find out which number yours belongs to, and whether that SIM is still with you.",
             "scenes": [
               {
                 "say": 1,
@@ -8741,7 +8741,7 @@
               },
               {
                 "say": 4,
-                "word": "abroad",
+                "word": "cheats",
                 "kind": "number",
                 "big": "From abroad",
                 "small": "Indian numbers with no SIM",
@@ -8775,7 +8775,7 @@
               }
             ],
             "ear": {
-              "heard": 0.966,
+              "heard": 0.965,
               "bad": [
                 "the ending is not clear: “Follow us for more.”"
               ]
@@ -8806,6 +8806,6 @@
     "3 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T07:38:12.513Z",
-  "revisedAt": "2026-12-27T08:24:33.676Z",
+  "revisedAt": "2026-12-27T08:34:19.120Z",
   "checkedAt": "2026-12-27T07:38:12.513Z"
 }
