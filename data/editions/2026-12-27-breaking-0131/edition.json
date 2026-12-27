@@ -570,7 +570,9 @@
           "photoPassed": [
             "https://assets.maestronewsroom.com/media/shared/wires/reuters/20261221/3d3666f0b6fe-2026-12-21T110059Z_1426004351_RC24VMA3IP9U_RTRMADP_3_VENEZUELA-OIL-EXPORTS.JPG",
             "https://imagenes.excelsior.com.mx/files/og_thumbnail/uploads/2026/12/26/6b301ed416628.jpeg",
-            "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b2fa3b2-1798284210.jpg"
+            "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b2fa3b2-1798284210.jpg",
+            "https://multimedia.noticiassin.com/wp-content/uploads/2026/12/Abigail-youtube-2026-12-26T143001.137.webp",
+            "https://www.metro.pr/api/image/VU7UNDYWWVA2DDLNPFQWDITINQ.jpg?w=1200&h=630"
           ],
           "photoPassedLooks": [
             "1f1f98dcdccc3b1f",
@@ -578,20 +580,28 @@
             "62bcf4b8dc4c6cac",
             "4855f779bb8ccd6f",
             "f7bab1c6c6caf639",
-            "c29470138b0ae16d"
+            "c29470138b0ae16d",
+            "2dadd7676dac3867",
+            "444e36cf8f665887",
+            "1ae1d555b2b0d9ca",
+            "2cc9333290d1989c"
           ],
           "pictureAt": [
             {
-              "match": "VU7UNDYWWVA2DDLNPFQWDITINQ",
-              "say": 2,
-              "word": "Officials"
+              "match": "micm-y-ceccom-decomisan",
+              "say": 1,
+              "word": "Grace"
             }
           ],
-          "openWith": "micm-y-ceccom-decomisan",
+          "openWith": "6b2fecce56074",
           "moving": {
             "at": "2026-12-27T02:39:32.949Z",
             "made": "world-1-moving"
-          }
+          },
+          "onlyPictures": [
+            "6b2fecce56074",
+            "micm-y-ceccom-decomisan"
+          ]
         }
       ],
       "posts": [
@@ -837,10 +847,8 @@
               }
             ],
             "ear": {
-              "heard": 0.966,
-              "bad": [
-                "the ending is not clear: “Follow us for more.”"
-              ]
+              "heard": 1,
+              "bad": []
             },
             "tries": 1
           }
