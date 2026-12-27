@@ -4928,7 +4928,11 @@
             "1_incendio-1020622",
             "incendio-em-lar-de-idosos-em-porto-belo-deixa-13",
             "261226-brazil-fire-ch-1017"
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-27T00:30:00.607Z",
+            "made": "world-4-moving"
+          }
         },
         {
           "headline": "\"Issued Without Approval\": Maldives Clarifies Christmas Ban Order Amid Outrage",
@@ -9146,6 +9150,204 @@
             },
             "tries": 1
           }
+        },
+        {
+          "kind": "video",
+          "id": "world-4-moving",
+          "of": "world-4",
+          "story": "Fire in a home for old people in Brazil kills 14 on Christmas night",
+          "files": [
+            "data/editions/2026-12-26-evening/world/4/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-26-evening/world/4/moving-cover.jpg",
+          "poster": "data/editions/2026-12-26-evening/world/4/moving-cover.jpg",
+          "small": "data/editions/2026-12-26-evening/world/4/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-26-evening/caption-world-4-moving.txt",
+          "alts": "",
+          "coverKey": "1|Christmas night fire",
+          "drawn": "2026-12-27T00:30:00.607Z",
+          "seconds": 37,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-27T00:30:00.607Z",
+            "script": "How the fire at the home in Brazil began is not known yet.",
+            "headline": "Fire in a home for old people in Brazil kills 14 on Christmas night",
+            "figures": [
+              "14"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 20,
+            "signOff": "Follow us for more.",
+            "asked": "[null,null,null,{\"where\":\"Porto Belo, Brazil · December 25\"},{\"only\":[\"lar-idosos-incendio.jpg\",\"1_incendio-1020622\",\"incendio-em-lar-de-idosos-em-porto-belo-deixa-13\",\"261226-brazil-fire-ch-1017\"]}]",
+            "pagesAt": "2026-12-26T09:40:07.219Z",
+            "send": "someone who looks after a parent",
+            "better": [
+              "A map fills the screen with the country, then comes in to the place, its name beside it",
+              "The title over a list is large enough to read",
+              "An animal or a thing stays in the shot, as a person does",
+              "A picture with blurred sides is cut to the picture itself",
+              "The voice asks the last question aloud, so that people answer it"
+            ],
+            "measured": {
+              "shot": 3.18,
+              "wpm": 180,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.55,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 1,
+              "blank": 0,
+              "stir": 3.28,
+              "quiet": true
+            },
+            "hook": "When the fire came, many of them could not run.",
+            "heard": 0.9757575757575757,
+            "look": "top",
+            "mood": "grief",
+            "music": "news bed, sombre",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.5,
+                1
+              ],
+              [
+                6.4,
+                2
+              ],
+              [
+                8.4,
+                2
+              ],
+              [
+                10.6,
+                4
+              ],
+              [
+                13.6,
+                4
+              ],
+              [
+                16.5,
+                4
+              ],
+              [
+                19.7,
+                5
+              ],
+              [
+                22.7,
+                3
+              ],
+              [
+                25.8,
+                0
+              ],
+              [
+                27.7,
+                6
+              ],
+              [
+                29.9,
+                7
+              ],
+              [
+                32.5,
+                7
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              3.9,
+              10.6,
+              18.2,
+              24.3,
+              29.9
+            ],
+            "narration": "When the fire came, many of them could not run. It was Christmas night in Porto Belo, in the south of Brazil, and a home for old people was burning. At least 14 were killed, but a neighbour went in more than once, and helped to bring about five people out alive. Those who lived there needed help just to move about, and crews say that is why it was so deadly. Rescuers had to hold back from some rooms, because part of the building may still fall. How it started is not known, and the police are looking into it.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "14",
+                "kind": "list",
+                "title": "What is known",
+                "items": [
+                  {
+                    "label": "At least 14 dead",
+                    "icon": "flame"
+                  },
+                  {
+                    "label": "A neighbour helped 5 out",
+                    "icon": "house"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 3,
+                "word": "move",
+                "kind": "number",
+                "big": "They needed help",
+                "small": "just to move about",
+                "icon": "users"
+              },
+              {
+                "say": 4,
+                "word": "building",
+                "kind": "number",
+                "big": "It may still fall",
+                "small": "so some rooms had to wait",
+                "icon": "triangle-alert",
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "started",
+                "kind": "number",
+                "big": "Cause not known",
+                "small": "the police are looking into it",
+                "icon": "search"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://i.metroimg.com/fY7GMe7GFk_zUkS7nqKkt1bE-iYjSD-bFTzDvvAWzWM/rs:fill:1200:800:1/g:no/q:85/f:webp/plain/https://images.metroimg.com/2026/12/lar-idosos-incendio.jpg",
+                "pageUrl": "https://www.metropoles.com/brasil/incendio-em-lar-de-idosos-deixa-13-mortos-em-porto-belo-litoral-de-sc",
+                "look": "64060f0b022f43c9",
+                "middle": "c3050f890947911c"
+              },
+              {
+                "url": "https://www.diariodepernambuco.com.br/_midias/jpg/2026/12/25/1200x800/1_incendio-1020622.jpeg?20261225235314",
+                "pageUrl": "https://www.diariodepernambuco.com.br/brasil/2026/12/11732496-incendio-em-casa-de-repouso-mata-ao-menos-13-idosos-no-natal-em-santa-catarina.html",
+                "look": "0f0f0f030f0f0f8b",
+                "middle": "4f8f05251f0f1d1c"
+              },
+              {
+                "url": "https://portalrbv.com.br/wp-content/uploads/2026/12/incendio-em-lar-de-idosos-em-porto-belo-deixa-13-mortos-e-mobiliza-familias.jpg",
+                "pageUrl": "https://portalrbv.com.br/geral/incendio-em-lar-de-idosos-em-porto-belo-deixa-13-mortos-e-mobiliza-familias/",
+                "look": "0d193b7f6666644c",
+                "middle": "0e3c7ed2c3e3c606"
+              },
+              {
+                "url": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-12/261226-brazil-fire-ch-1017-d1d13a.jpg",
+                "pageUrl": "https://www.nbcnews.com/world/south-america/fire-brazilian-retirement-home-kills-14-people-rcna616489",
+                "look": "383c7e9c999c6460",
+                "middle": "fcb6a63f3e16d7c1"
+              }
+            ],
+            "ear": {
+              "heard": 0.99,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -11649,6 +11851,6 @@
     "1 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-26T15:51:04.804Z",
-  "revisedAt": "2026-12-27T00:22:14.860Z",
+  "revisedAt": "2026-12-27T00:30:00.607Z",
   "checkedAt": "2026-12-26T15:51:04.804Z"
 }
