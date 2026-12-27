@@ -9282,6 +9282,13 @@ ok('and the word above the headline follows the desk',
     return await askedAgain(a, { pause }) === 'in' && na() === 3 && await askedAgain(b, { pause }).then(() => false, () => nb() === 1)
       && await askedAgain(never, { pause }).then(() => false, () => four === 3);
   })());
+  {
+    const { tooNear } = await import('./lib/motion.mjs');
+    const story = { hook: 'They stopped his car.', told: ['They were on a trip to see tigers in the wild at Kabini, in Karnataka.', 'People banged on the windows.'],
+      scenes: [{ say: 1, word: 'Kabini', kind: 'map' }, { say: 2, word: 'banged', kind: 'list' }] }, at = (say, word) => tooNear({ ...story, pictureAt: [{ match: 'sunrise', say, word }] });
+    ok('a photograph is not put a word or two before a drawing, which would then have no time', at(1, 'wild').length === 1 && /Kabini/.test(at(1, 'wild')[0])
+      && !at(1, 'trip').length && at(1, 'Karnataka').length === 2 && !tooNear(story).length && at(2, 'windows').length === 1);
+  }
   ok('a post is put on the Page as its cards together, each with its description', await (async () => {
     const sent = [];
     const post = async (path, params) => { sent.push({ path, params }); return { id: path.endsWith('/photos') ? `ph${sent.length}` : 'page1_post9' }; };

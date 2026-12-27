@@ -1026,6 +1026,16 @@ export const isPicture = link => { try { const u = new URL(String(link)); return
 export const notFound = (story, pictures) => { const part = story?.plate ? null : story?.openWith; return part && !(pictures || []).some(x => String(x?.url || '').includes(part)) ? part : null; };
 export { cutFor } from './covers.mjs';
 export const askedOf = story => JSON.stringify([story?.openWith || null, story?.pictureAt?.length ? story.pictureAt : null, story?.filesAlso?.length ? story.filesAlso : null, ...(story?.pictureHold?.length ? [story.pictureHold] : []), ...(story?.pictureOld?.length ? [{ old: story.pictureOld }] : []), ...(story?.where ? [{ where: story.where }] : []), ...(story?.pictureCut?.length ? [{ cut: story.pictureCut }] : []), ...(story?.onlyPictures?.length ? [{ only: story.onlyPictures }] : [])]);
+/* A photograph put at a word (scenes.mjs --at) with a drawing due in the next words: one of the two has no time on the screen. Kohli's
+ * Reel lost its map to a sunrise put at “wild”, two words before “Kabini” (27 December 2026), and it was seen after twenty minutes of making. */
+export const WORDS_APART = 4;
+export function tooNear(story) {
+  const lines = [story?.hook, ...(story?.told || [])].map(l => String(l || '').toLowerCase().split(/\s+/).filter(Boolean));
+  const at = (say, word) => { const l = lines[say]; if (!l) return null; const w = String(word || '').toLowerCase().split(/\s+/)[0], k = w ? l.findIndex(x => x.includes(w)) : 0; return k < 0 ? null : lines.slice(0, say).reduce((n, x) => n + x.length, 0) + k; };
+  return (story?.pictureAt || []).flatMap(p => (story.scenes || []).map(c => ({ p, c, gap: at(c.say, c.word) - at(p.say, p.word), known: at(c.say, c.word) != null && at(p.say, p.word) != null })))
+    .filter(x => x.known && Math.abs(x.gap) < WORDS_APART)
+    .map(x => `a picture is put at “${x.p.word || x.p.say}” and a drawing at “${x.c.word}”, ${Math.abs(x.gap)} word(s) apart: one of them would not be seen (${WORDS_APART} at least)`);
+}
 /* A picture said by hand to be older than the news, whatever its page: a forecast's own report has no picture of what has not
    fallen yet, and shows last year's (scenes.mjs --old; snow due in Himachal, 2026-12-24). Pure. */
 // (A drawn Reel's poster is no photograph of any day: the OCI order's was stamped FILE, 2026-12-25.)
