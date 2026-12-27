@@ -5057,18 +5057,10 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "moving": {
-            "at": "2026-12-27T04:09:04.111Z",
-            "made": "world-11-moving"
-          },
           "hadPictures": [
             {
               "url": "https://cdn-jjmn.jawapos.com/images/4/2026/12/19/tiga-orangutan-korban-karhutla-diselamatkan-kini-kembali-ke-habitat-alami-di-tnbbbr-82xox.webp",
               "page": "https://pontianakpost.jawapos.com/metropolis/2612190038/enam-orangutan-dilepasliarkan-di-tnbbbr-tiga-diselamatkan-dari-dampak-karhutla"
-            },
-            {
-              "url": "https://s.yimg.com/lo/mysterio/api/fce5106fec5c72a5c7998d8b7ec104c72ae0cccba376f9138ffb845625b6bfcb/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_cool_down_737%2Facf48e10f07a0f816f40e1626d183b3c.jpg",
-              "page": "https://www.yahoo.com/news/world/articles/orangutan-once-kept-birdcage-gets-110800620.html"
             },
             {
               "url": "https://image.idntimes.com/post/20261220/9d339eee-0572-46f1-9111-fc2994c33dcf_5eeb38cd-52c2-48c4-8ac1-17a83e9a5061.jpeg",
@@ -5273,7 +5265,25 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-27T04:15:10.620Z",
+            "made": "world-12-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://cdn.karar.com/news/1956146.jpg",
+              "page": "https://www.karar.com/kultur-sanat-haberleri/perre-antik-kentinde-roma-donemine-ait-erkek-portresi-bulundu-2092152"
+            },
+            {
+              "url": "https://cdn.gezelim.com/2026/12/PERRE-ANTIK-KENTINDE-ROMA-DONEMINE-AIT_1673878_497734.jpg",
+              "page": "https://www.gezelim.com/perre-antik-kentinde-2-bin-yillik-erkek-portresi-gun-yuzune-cikarildi-177458.html"
+            },
+            {
+              "url": "https://adiyamanekspres.com.tr/resimler/2026-12/21/74484328751301.webp",
+              "page": "https://adiyamanekspres.com.tr/haber/perre-antik-kentinde-roma-donemine-ait-erkek-portresi-bulundu-72988"
+            }
+          ]
         }
       ],
       "posts": [
@@ -5376,35 +5386,33 @@
         },
         {
           "kind": "video",
-          "id": "world-11-moving",
-          "of": "world-11",
-          "story": "An orangutan once kept in a birdcage goes back to the forest, 13 years on",
+          "id": "world-12-moving",
+          "of": "world-12",
+          "story": "A small stone face from Roman times comes out of the ground in Turkey",
           "files": [
-            "data/editions/2026-12-27/world/11/moving.mp4"
+            "data/editions/2026-12-27/world/12/moving.mp4"
           ],
-          "cover": "data/editions/2026-12-27/world/11/moving-cover.jpg",
-          "poster": "data/editions/2026-12-27/world/11/moving-cover.jpg",
-          "small": "data/editions/2026-12-27/world/11/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-27/caption-world-11-moving.txt",
+          "cover": "data/editions/2026-12-27/world/12/moving-cover.jpg",
+          "poster": "data/editions/2026-12-27/world/12/moving-cover.jpg",
+          "small": "data/editions/2026-12-27/world/12/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-27/caption-world-12-moving.txt",
           "alts": "",
-          "coverKey": "1|Birdcage to forest",
-          "drawn": "2026-12-27T04:09:04.111Z",
-          "seconds": 37,
+          "coverKey": "1|The face without a name",
+          "drawn": "2026-12-27T04:15:10.620Z",
+          "seconds": 39,
           "checked": null,
           "motion": {
-            "made": "2026-12-27T04:09:04.111Z",
-            "script": "She was let go with five others, in a national park on the island of Borneo in Indonesia.",
-            "headline": "An orangutan once kept in a birdcage goes back to the forest, 13 years on",
-            "figures": [
-              "13"
-            ],
+            "made": "2026-12-27T04:15:10.620Z",
+            "script": "Experts say it is a real man and not a god, but not yet who he was, or when it was made.",
+            "headline": "A small stone face from Roman times comes out of the ground in Turkey",
+            "figures": [],
             "voice": "presenter-whole-feel",
             "pace": 1,
             "cut": 3,
             "form": 20,
-            "signOff": "Which animal would you set free first?",
+            "signOff": "Whose face from history would you like to see?",
             "asked": "[null,null,null]",
-            "send": "someone who loves animals",
+            "send": "someone who loves history",
             "better": [
               "A map fills the screen with the country, then comes in to the place, its name beside it",
               "The title over a list is large enough to read",
@@ -5413,185 +5421,167 @@
               "The voice asks the last question aloud, so that people answer it"
             ],
             "measured": {
-              "shot": 3.56,
-              "wpm": 172,
-              "sharp": 1200,
+              "shot": 3.52,
+              "wpm": 179,
+              "sharp": 762,
               "asks": 2,
-              "mine": 0.56,
+              "mine": 0.51,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 10.06,
+              "stir": 7.37,
               "quiet": false
             },
-            "hook": "Her home was once a cage made for birds.",
-            "heard": 0.9363043478260871,
-            "look": "frame",
-            "mood": "hope",
-            "music": "news bed, light",
+            "hook": "Nobody knows who this man was.",
+            "heard": 0.9750131936832704,
+            "look": "paper",
+            "mood": "serious",
+            "music": "news bed, standard",
             "shown": [
               [
                 0,
                 0
               ],
               [
-                3,
-                5
-              ],
-              [
-                6.4,
+                2.8,
                 1
               ],
               [
-                8.6,
-                2
-              ],
-              [
-                10.7,
-                2
-              ],
-              [
-                12.7,
-                6
-              ],
-              [
-                14.5,
-                6
-              ],
-              [
-                16.6,
+                6.1,
                 3
               ],
               [
-                18.5,
+                8.3,
                 3
               ],
               [
-                20.3,
-                7
-              ],
-              [
-                22.4,
-                7
-              ],
-              [
-                24.6,
+                11.1,
                 4
               ],
               [
-                26.5,
-                8
+                14.5,
+                2
               ],
               [
-                30,
-                8
+                17.6,
+                5
+              ],
+              [
+                21.1,
+                5
+              ],
+              [
+                24.3,
+                0
+              ],
+              [
+                26.2,
+                1
+              ],
+              [
+                28.8,
+                6
+              ],
+              [
+                31.7,
+                2
+              ],
+              [
+                33.5,
+                2
               ]
             ],
             "partsAt": [
               0.4,
-              3.4,
-              11.1,
-              16.6,
-              24.6
+              3.1,
+              10.1,
+              15.9,
+              24.3,
+              28.1
             ],
-            "narration": "Her home was once a cage made for birds. Somebody in Ketapang, in Indonesia, had kept Pelangi in it, until a rescue centre took her in, in September 2013. She is an orangutan, and for 13 years she has been learning how to live in a forest. This month she was let go at last in a national park on Borneo, with five others, three of them saved from forest fires. And they will not be alone, because 91 have been set free there since 2016, and eight have been born in the wild.",
+            "narration": "Nobody knows who this man was. His face is cut in limestone, and it came out of the ground at Perre, an old city in the south-east of Turkey. It is small, about 15 by 20 centimetres, and it is from the time of the Romans. Experts say he is not a god, because the short hair, the strong jaw and the bare chin look like one real person. But they have not said when it was made, or who he was. Perre was one of the five big cities of a kingdom called Commagene, and the digging there is not over yet.",
             "scenes": [
               {
                 "say": 1,
-                "word": "Indonesia",
+                "word": "Perre",
                 "kind": "map",
                 "map": "world",
                 "marks": [
                   {
-                    "id": "id",
-                    "label": "Ketapang, Indonesia",
+                    "id": "tr",
+                    "label": "Perre, Turkey",
                     "ll": [
-                      -1.83,
-                      109.97
+                      37.79,
+                      38.28
                     ]
                   }
                 ]
               },
               {
                 "say": 2,
-                "word": "13",
-                "kind": "years",
-                "items": [
-                  {
-                    "y": "2013",
-                    "t": "Out of the birdcage"
-                  },
-                  {
-                    "y": "2026",
-                    "t": "Into the forest"
-                  }
-                ],
-                "stay": true
+                "word": "15",
+                "kind": "number",
+                "big": "15 by 20 cm",
+                "small": "about the size of an open hand",
+                "icon": "user"
               },
               {
                 "say": 3,
-                "word": "five",
+                "word": "short",
                 "kind": "list",
-                "title": "The six who were let go",
+                "title": "Why he is not a god",
                 "items": [
                   {
-                    "label": "3 from the rescue centre",
-                    "icon": "heart-pulse"
+                    "label": "Short hair",
+                    "icon": "user"
                   },
                   {
-                    "label": "3 saved from forest fires",
-                    "icon": "flame"
+                    "label": "A strong jaw",
+                    "icon": "user"
+                  },
+                  {
+                    "label": "A bare chin",
+                    "icon": "user"
                   }
                 ],
                 "stay": true
               },
               {
-                "say": 4,
-                "word": "91",
+                "say": 5,
+                "word": "five",
                 "kind": "number",
-                "big": "91",
-                "small": "set free in this park since 2016",
-                "icon": "tree-pine",
-                "stay": true
+                "big": "5 big cities",
+                "small": "in the kingdom of Commagene",
+                "icon": "landmark"
               }
             ],
             "pictures": [
               {
-                "url": "https://cdn-jjmn.jawapos.com/images/4/2026/12/19/tiga-orangutan-korban-karhutla-diselamatkan-kini-kembali-ke-habitat-alami-di-tnbbbr-82xox.webp",
-                "pageUrl": "https://pontianakpost.jawapos.com/metropolis/2612190038/enam-orangutan-dilepasliarkan-di-tnbbbr-tiga-diselamatkan-dari-dampak-karhutla",
-                "look": "2727421217371313",
-                "middle": "47c389b13a633b12"
+                "url": "https://cdn.karar.com/news/1956146.jpg",
+                "pageUrl": "https://www.karar.com/kultur-sanat-haberleri/perre-antik-kentinde-roma-donemine-ait-erkek-portresi-bulundu-2092152",
+                "look": "f48c8ccccccccc84",
+                "middle": "e7361e9e960e0e27"
               },
               {
-                "url": "https://s.yimg.com/lo/mysterio/api/fce5106fec5c72a5c7998d8b7ec104c72ae0cccba376f9138ffb845625b6bfcb/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_cool_down_737%2Facf48e10f07a0f816f40e1626d183b3c.jpg",
-                "pageUrl": "https://www.yahoo.com/news/world/articles/orangutan-once-kept-birdcage-gets-110800620.html",
-                "look": "1039312d95b57525",
-                "middle": "b96a66ae3262e652"
+                "url": "https://cdn.gezelim.com/2026/12/PERRE-ANTIK-KENTINDE-ROMA-DONEMINE-AIT_1673878_497734.jpg",
+                "pageUrl": "https://www.gezelim.com/perre-antik-kentinde-2-bin-yillik-erkek-portresi-gun-yuzune-cikarildi-177458.html",
+                "look": "ff33e3e1e1f0f0f0",
+                "middle": "7f33e1e1e1f0f0f0"
               },
               {
-                "url": "https://image.idntimes.com/post/20261220/9d339eee-0572-46f1-9111-fc2994c33dcf_5eeb38cd-52c2-48c4-8ac1-17a83e9a5061.jpeg",
-                "pageUrl": "https://kaltim.idntimes.com/news/kalimantan-timur/6-orangutan-dilepasliarkan-di-tnbbbr-simak-kisah-pilu-di-baliknya-00-stls6-mcw9ks",
-                "look": "1f17391517165f2e",
-                "middle": "161774363333974f"
-              },
-              {
-                "url": "https://image.idntimes.com/post/20261220/ac6646a7-03e0-444a-a7da-6d5197626e7f_74858e96-a122-45ba-a824-a61a06d3191a.jpeg?tr=w-1200,f-webp,q-75&width=1200&format=webp&quality=75",
-                "pageUrl": "https://kaltim.idntimes.com/news/kalimantan-timur/6-orangutan-dilepasliarkan-di-tnbbbr-simak-kisah-pilu-di-baliknya-00-stls6-mcw9ks",
-                "look": "c6d6084d4dcd86ca",
-                "middle": "a3231c84868e53d5"
-              },
-              {
-                "url": "https://image.idntimes.com/post/20261220/10d40fdd-9704-47fb-be47-5fe48928b192_d8676cc7-18d9-4039-a4ee-c113a5e248ee.jpeg?tr=w-1200,f-webp,q-75&width=1200&format=webp&quality=75",
-                "pageUrl": "https://kaltim.idntimes.com/news/kalimantan-timur/6-orangutan-dilepasliarkan-di-tnbbbr-simak-kisah-pilu-di-baliknya-00-stls6-mcw9ks",
-                "look": "1b13934131356949",
-                "middle": "191130a4a2222cac"
+                "url": "https://adiyamanekspres.com.tr/resimler/2026-12/21/74484328751301.webp",
+                "pageUrl": "https://adiyamanekspres.com.tr/haber/perre-antik-kentinde-roma-donemine-ait-erkek-portresi-bulundu-72988",
+                "look": "edecedecbd92b6b6",
+                "middle": "c64ecece6c333333"
               }
             ],
             "ear": {
-              "heard": 0.989,
-              "bad": []
+              "heard": 0.942,
+              "bad": [
+                "the ending is not clear: “Follow us for more.”"
+              ]
             },
             "tries": 1
           }
@@ -7436,7 +7426,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "1 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-27T04:09:36.596Z",
+  "revisedAt": "2026-12-27T04:15:10.620Z",
   "checkedAt": "2026-12-27T03:48:20.466Z",
   "toppedAt": "2026-12-27T03:48:20.466Z"
 }
