@@ -371,8 +371,10 @@ function seamOf(file) {
 }
 
 /* A picture as the page will draw it: a JPEG no wider than 1600. */
-function normalise(from, to, part = null) {
-  if (ff(['-i', from, '-vf', `${cutFilter(part)}scale='min(1600,iw)':-2`, '-frames:v', '1', '-q:v', '3', to]).status !== 0) return false;
+/* Cut first and made smaller after: a photograph 3,840 across was brought down to 1,600, then its blurred sides came off, and 720 of it were
+   left to fill a screen of 1,080 (the man of 81, 2026-12-27). */
+export function normalise(from, to, part = null) {
+  if (ff(['-i', from, '-vf', `${cutFilter(part)}scale='min(3840,iw)':-2`, '-frames:v', '1', '-q:v', '3', to]).status !== 0) return false;
   const r = spawnSync('ffmpeg', ['-v', 'error', '-i', to, '-vf', `scale=${BORDER_W}:${BORDER_H},format=rgb24`, '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 22 }), b = r.status === 0 ? borderOf(r.stdout) : null;
   if (b) {
     const cut = to.replace(/\.jpg$/, '-cut.jpg'), crop = `crop=iw*${(1 - b.left - b.right).toFixed(4)}:ih*${(1 - b.top - b.bottom).toFixed(4)}:iw*${b.left}:ih*${b.top}`;
@@ -383,6 +385,10 @@ function normalise(from, to, part = null) {
   if (wide) {
     const cut = to.replace(/\.jpg$/, '-wide.jpg');
     if (ff(['-i', to, '-vf', `crop=iw*${(wide[1] - wide[0]).toFixed(4)}:ih:iw*${wide[0]}:0,scale=trunc(iw/2)*2:trunc(ih/2)*2`, '-frames:v', '1', '-q:v', '3', cut]).status === 0 && existsSync(cut)) { renameSync(cut, to); say(`  a blurred copy of a picture on either side of it cut off: ${wide.map(x => `${Math.round(x * 100)}%`).join(' to ')} kept`); }
+  }
+  if (sizeOf(to).width > 1600) {
+    const small = to.replace(/\.jpg$/, '-small.jpg');
+    if (ff(['-i', to, '-vf', 'scale=1600:-2', '-frames:v', '1', '-q:v', '3', small]).status === 0 && existsSync(small)) renameSync(small, to);
   }
   return true;
 }

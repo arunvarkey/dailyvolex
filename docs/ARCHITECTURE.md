@@ -4058,6 +4058,7 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    And a local newspaper's photograph 3,840 across came at 1,200, because its address says both: `biggerVariants` asks for it at 2,400.
    Brazil's third film was then never made: taken off for its picture, it was a new one to make, and the list it stood in was twelve hours old.
    A story told in the last six hours is made for the main list too, as it was for the earlier ones (`plan`, `still`).
+   And `normalise` made a photograph smaller before it cut the blurred sides off: 720 across were left of 3,840. It cuts first, and what is left is at most 1,600.
 
 ## What still grows
 
