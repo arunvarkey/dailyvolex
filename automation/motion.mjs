@@ -427,6 +427,11 @@ export const madeUp = url => {
   let plain = String(url); try { plain = decodeURIComponent(plain); } catch {}
   return [url, plain, ...inside].some(x => MADE_UP.test(x));
 };
+/* A picture this Reel had before is asked for again where its site does not answer: the 30 burial urns and the pit from above were each
+   lost to one "fetch failed" or "415", in two films out of four, and the film came back with two photographs (2026-12-27). */
+export async function askedThrice(ask, most = 3, wait = ms => new Promise(r => setTimeout(r, ms))) {
+  for (let k = 1; ; k++) try { return await ask(); } catch (e) { if (k >= most) throw e; await wait(k * 6000); }
+}
 const MARKED = /watermark|(?:play|video)[-_](?:icon|button|play)|l_text:|overlay-|\/og-cache\/|etvbharat\/prod-images\/[^?]*thumbnail|untitled[-_]design|(?:web|copy[-_]of)[-_\w]*thumbnail|\/\/(?:[^/]*\.)?(?:imagecodex|startupfortune|thecooldown)\.com\/|\/\/img\.khan\.co\.kr\/|\/\/(?:[^/]*\.)?(?:news|people(?:\.com)?|chinanews(?:\.com)?)\.cn\/|\/\/(?:[^/]*\.)?(?:xinhuanet|chinanews)\.com\/|vajiram|drishtiias|visionias|insightsonindia|iasbaba|nextias|forumias|byjus|adda247|testbook|jagranjosh|gktoday|affairscloud|[-_]poster[-_\d]*\.(?:jpe?g|png|webp|avif)\b|\/\/media\.thenextweb\.com\//i;
 // The last ones: a coaching class's page on the day's news is a poster with its name on it, and The Cool Down's animals come out of a picture library (two dragonflies of Kerala, 2026-12-25). And China's agency puts its name in the corner of every photograph
 // it gives out, on its own pages and the party paper's: eight of the ice park's ten, the same evening; its other agency does the same.
@@ -584,7 +589,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
       n++;
       const raw = join(dir, `${key}-c${n}.raw`), out = join(dir, `${key}-c${n}.jpg`);
       try {
-        const { bytes } = await downloadImage(url, raw, { publisher: true, referer: g.pageUrl });
+        const { bytes } = await askedThrice(() => downloadImage(url, raw, { publisher: true, referer: g.pageUrl }), g.had ? 3 : 1);
         if (bytes < 12_000 || !normalise(raw, out, cutFor(story, url))) continue;
         const before = distinctPictures(found).length;
         take(out, url, g.pageUrl);

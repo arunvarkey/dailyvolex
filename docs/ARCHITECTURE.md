@@ -4127,6 +4127,9 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      builder still waited for "Follow us for more." So the ending was "not clear" in every one, and each was said and drawn a second time,
      eight minutes, never the better for it. `endedOn` gives the ear the film's own last words.
 
+226. **A picture had before is asked for three times** (27 December). A Reel made again fetches its photographs again, and one slow answer lost
+     one for good: the dig at Malaiyadipatti went from five photographs to two. `askedThrice`, six and twelve seconds apart, for those only.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

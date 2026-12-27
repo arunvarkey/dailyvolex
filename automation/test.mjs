@@ -12848,5 +12848,13 @@ ok('and the word above the headline follows the desk',
     && /signOff: endedOn\(m\)/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')));
 }
 
+/* Two photographs of the dig at Malaiyadipatti lost to one slow answer each (2026-12-27). */
+{
+  const { askedThrice } = await import('./motion.mjs'); let n = 0, waits = [];
+  const third = await askedThrice(async () => { if (++n < 3) throw new Error('fetch failed'); return 'here'; }, 3, async ms => { waits.push(ms); });
+  let once = 0; const gave = await askedThrice(async () => { once++; throw new Error('gone'); }, 1, async () => {}).catch(e => e.message);
+  ok('a picture a Reel had before is asked for three times, and a new one once', third === 'here' && waits.length === 2 && gave === 'gone' && once === 1);
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
