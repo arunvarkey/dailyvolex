@@ -11498,10 +11498,10 @@ ok('and the word above the headline follows the desk',
       const { owed } = await import('./lib/feedback.mjs'), v = id => ({ id, kind: 'video', checked: true, motion: {} });
       const e = { id: 'E', kind: 'daily', sections: [{ id: 'india', stories: [], posts: [v('india-1-moving'), v('india-2-moving')] }] };
       return /India 2,/.test(owed([e]).join()) && /India 1,/.test(owed([e], { posted: [{ edition: 'E', post: 'india-1-moving' }] }).join()); })());
-    ok('a story told now from an earlier list the app still shows gets its Reel, one told yesterday does not', await (async () => {
+    ok('a story told now from a list the app still shows, the one of twelve hours ago too, gets its Reel; one told yesterday does not', await (async () => {
       const MM = await import('./motion.mjs'), at = Date.parse('2026-12-23T22:30:00Z'), src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8');
       return MM.toldLately({ toldAt: '2026-12-23T22:20:00Z' }, at) && !MM.toldLately({ toldAt: '2026-12-23T12:20:00Z' }, at) && !MM.toldLately({}, at)
-        && /all \|\| late\(id, c\.story\)/.test(src) && /story\.toldAt = new Date/.test(readFileSync(join(TEST_ROOT, 'automation/told.mjs'), 'utf8')); })());
+        && /all \|\| late\(id, c\.story\)/.test(src) && /const still = new Set\(\[today\?\.regular, /.test(src) && /story\.toldAt = new Date/.test(readFileSync(join(TEST_ROOT, 'automation/told.mjs'), 'utf8')); })());
     ok('a website\'s own mark on a plain ground is no picture, by how flat it is and by its address; a pale sky with a jet in it is', await (async () => {
       const AI = await import('./lib/articleimage.mjs'), n = 160 * 120, mark = new Uint8Array(n).fill(40), sky = new Uint8Array(n);
       for (let i = 0; i < n; i++) { if (i % 160 > 70 && i % 160 < 84 && i > 7000 && i < 12000) mark[i] = 255; sky[i] = i % 160 > 40 && i % 160 < 90 && i > 6000 && i < 11000 ? 90 : 205 + Math.round(i / n * 24); }

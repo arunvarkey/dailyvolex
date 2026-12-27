@@ -212,7 +212,9 @@ export async function plan(now = Date.now()) {
   const shown = new Set([today?.regular?.id, ...(today?.breaking || []).map(b => b?.id)].filter(Boolean));
   /* A story told now from an earlier list the app still shows is new: its Reel is ready there beside the others. Four told
      at four in the morning for seven o'clock had nobody coming for them, the evening list having come after theirs. */
-  const still = new Set([...(today?.earlier || []), ...(today?.breaking || [])].map(b => b?.id || String(b?.dir || '').split('/').pop()).filter(Boolean));
+  /* …and of the list itself, which stands twelve hours overnight and was past FRESH_HOURS: Brazil's fire was told again at midnight for a
+     number the reports disagreed on, taken off for a wrong picture, and nobody came to make it (2026-12-27). */
+  const still = new Set([today?.regular, ...(today?.earlier || []), ...(today?.breaking || [])].map(b => b?.id || String(b?.dir || '').split('/').pop()).filter(Boolean));
   const late = (id, story) => still.has(id) && toldLately(story, now);
   for (const id of await lists(now)) {
     const edition = await load(ROOT, id).catch(() => null);
