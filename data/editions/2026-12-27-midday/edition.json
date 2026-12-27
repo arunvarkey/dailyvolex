@@ -7459,7 +7459,7 @@
             },
             {
               "say": 5,
-              "word": "2012",
+              "word": "man",
               "kind": "years",
               "items": [
                 {
@@ -7470,19 +7470,16 @@
                   "y": "2026",
                   "t": "The same man plans it"
                 }
-              ],
-              "stay": true
+              ]
             }
           ],
-          "pagesAt": "2026-12-27T08:14:14.897Z",
+          "pagesAt": "2026-12-27T08:51:33.280Z",
           "picturePages": [
             "now:https://phys.org/news/2026-12-nasa-curiosity-mars-rover-longest.html",
             "now:https://www.popsci.com/science/nasa-curiosity-mars-rover-longest-mission/",
-            "now:https://universemagazine.com/en/curiosity-set-a-record-for-the-longest-duration-of-operation-on-the-surface-of-mars",
             "https://upload.wikimedia.org/wikipedia/commons/d/dc/PIA16239_High-Resolution_Self-Portrait_by_Curiosity_Rover_Arm_Camera.jpg",
-            "https://photojournal.jpl.nasa.gov/jpeg/PIA17759.jpg",
-            "https://photojournal.jpl.nasa.gov/jpeg/PIA06739.jpg",
-            "https://www.nasa.gov/image-article/high-resolution-self-portrait-by-curiosity-rover-arm-camera"
+            "https://www.nasa.gov/image-article/opportunity-me-my-shadow/",
+            "https://www.nasa.gov/image-article/shadow-portrait-of-nasa-rover-opportunity-martian-slope/"
           ],
           "where": "Mars · December 23",
           "carriedFrom": "2026-12-27 science-2",
@@ -7520,14 +7517,14 @@
           ],
           "pictureAt": [
             {
-              "match": "PIA06739",
-              "say": 3,
-              "word": "storm"
-            },
-            {
-              "match": "PIA17759",
+              "match": "opportunity-me-my-shadow",
               "say": 3,
               "word": "Opportunity"
+            },
+            {
+              "match": "shadow-portrait-of-nasa-rover",
+              "say": 3,
+              "word": "storm"
             },
             {
               "match": "PIA16239",
@@ -7754,10 +7751,8 @@
               }
             ],
             "ear": {
-              "heard": 0.962,
-              "bad": [
-                "the ending is not clear: “Follow us for more.”"
-              ]
+              "heard": 1,
+              "bad": []
             },
             "tries": 2
           }

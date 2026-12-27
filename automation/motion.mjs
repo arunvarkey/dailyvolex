@@ -346,6 +346,9 @@ export function facesIn(paths, python = process.env.DV_FACES || 'python3') {
     return out;
   } catch { say('  faces: the finder is not here; framed by the colour of skin'); return none; }
 }
+/* The words a picture belongs to (scenes.mjs --at): by a part of its own address, or of the page it was found on, for a museum's or an
+   agency's photograph whose file is called anything at all (Opportunity's shadow, 2026-12-27). Pure. */
+export const cueFor = (asked, p) => (asked || []).find(x => String(p?.url || '').includes(x.match)) || (asked || []).find(x => String(p?.pageUrl || '').includes(x.match));
 /* A dark picture is lifted, so that it can be seen on a phone in daylight (form 16): the bus on Singapore's expressway at
    night, rescuers at a mine's mouth. Only its light, by no more than half a stop or so, and nothing in it is changed. Not one
    with something well lit in it already: that is somebody's face in a dark hall, and lifting it makes their skin a colour it
@@ -1038,7 +1041,7 @@ async function makeAll(jobs, outDir) {
         const people = titlesFor(r.told, { desk: r.section?.id }), opening = openingOf(r.pics.map(p => ({ own: p.own, file: p.file, url: p.url, light: lightOf(p.path) })), r.story.openWith, whoLeads(r.story.display || r.story.headline));
         const tl = voicedTimeline(r.view, { open: said.open, close: said.close,
           ...(TOLD ? { rests: arcOf(r.told).map(a => a.rest) } : {}),
-          pictures: [...r.pics.map((p, i) => { const face = i && !p.who && !p.file && !p.own ? faceIn(p.url, people) : null, cue = (r.story.pictureAt || []).find(x => String(p.url).includes(x.match));
+          pictures: [...r.pics.map((p, i) => { const face = i && !p.who && !p.file && !p.own ? faceIn(p.url, people) : null, cue = cueFor(r.story.pictureAt, p);
             return { name: p.who?.name || (p.file ? p.name : face), once: cue ? !cue.again : !!(p.who || p.own || p.person || face), ...(cue ? { cue: { say: cue.say, word: cue.word }, ...(p.who || p.own || p.person || face ? {} : { set: true }) } : {}),
               ...(p.who ? { whole: true } : {}), ...(i === opening ? { open: true } : {}) }; }), ...(r.story.scenes || []).map(scene => ({ scene: r.story.plate ? { ...scene, stay: true } : scene }))],
           parts: r.told.map((text, i) => ({ text, ...said.parts[i] })) });

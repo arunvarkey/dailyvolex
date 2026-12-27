@@ -11530,6 +11530,11 @@ ok('and the word above the headline follows the desk',
       const one = leftBehind(list({}), of);
       return one.length === 1 && one[0].post === 'india-1' && one[0].now === 'The bank paid it back' && !leftBehind(list({ toldAt: '2026-12-27T07:11:00Z', revised: 17 }), of).length
         && !leftBehind(list({ withdrawn: 'x' }), of).length && !leftBehind(list({}), () => null).length && /if \(old\.length\) continue;/.test(src); })());
+    ok('a picture is put at its words by its own address, or by the page it was found on; phys.org is asked for the whole photograph', await (async () => {
+      const { cueFor } = await import('./motion.mjs'), AI = await import('./lib/articleimage.mjs'), asked = [{ match: 'PIA16239', say: 5 }, { match: 'opportunity-me-my-shadow', say: 3 }];
+      return cueFor(asked, { url: 'https://a.org/PIA16239.jpg' })?.say === 5 && cueFor(asked, { url: 'https://a.org/143425main.jpg', pageUrl: 'https://www.nasa.gov/image-article/opportunity-me-my-shadow/' })?.say === 3
+        && !cueFor(asked, { url: 'https://a.org/x.jpg' }) && !cueFor(null, { url: 'x' })
+        && AI.biggerVariants('https://scx1.b-cdn.net/csz/news/800a/2026/nasas-curiosity-rover-2.jpg').includes('https://scx2.b-cdn.net/gfx/news/hires/2026/nasas-curiosity-rover-2.jpg'); })());
     ok('a namesake is never shown: the film star is not the prime minister, and one known by a shared name is shown only when the story calls them what they are', (() => {
       const who = (title, description) => ({ title, description, pageimage: `${title}.jpg`, thumbnail: { source: `https://upload.wikimedia.org/a/${title.length}.jpg`, width: 1200, height: 1600 } });
       const ask = [{ title: 'Imran Khan', name: 'Imran Khan' }], page = { query: { pages: [who('Imran Khan', 'Prime Minister of Pakistan from 2018 to 2022'), { title: 'Imran Khan (disambiguation)', pageprops: { disambiguation: '' } }] } };
