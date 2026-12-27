@@ -11535,6 +11535,11 @@ ok('and the word above the headline follows the desk',
       return cueFor(asked, { url: 'https://a.org/PIA16239.jpg' })?.say === 5 && cueFor(asked, { url: 'https://a.org/143425main.jpg', pageUrl: 'https://www.nasa.gov/image-article/opportunity-me-my-shadow/' })?.say === 3
         && !cueFor(asked, { url: 'https://a.org/x.jpg' }) && !cueFor(null, { url: 'x' })
         && AI.biggerVariants('https://scx1.b-cdn.net/csz/news/800a/2026/nasas-curiosity-rover-2.jpg').includes('https://scx2.b-cdn.net/gfx/news/hires/2026/nasas-curiosity-rover-2.jpg'); })());
+    ok('who is missing from tonight\'s match is not breaking news; a win, a retirement, or people hurt in the ground is', await (async () => {
+      const { teamNews } = await import('./lib/select.mjs'), src = readFileSync(join(TEST_ROOT, 'automation/shortlist.mjs'), 'utf8');
+      return teamNews(['Sri Lanka dealt double injury blow ahead of final T20I against India', "Sri Lanka's Chameera, Binura Fernando ruled out of final T20I against India due to injuries", 'Injured Chameera and Fernando ruled out of final T20I against India'])
+        && !teamNews(['India beat Sri Lanka by 40 runs in final T20I']) && !teamNews(['Dozens of fans hurt as stand collapses at T20 match', 'Bumrah ruled out of T20 series']) && !teamNews(['Rohit Sharma retires from ODIs']) && !teamNews(['Minister ruled out of the race']) && !teamNews([])
+        && /if \(teamNews\(titles\)\)/.test(src); })());
     ok('a namesake is never shown: the film star is not the prime minister, and one known by a shared name is shown only when the story calls them what they are', (() => {
       const who = (title, description) => ({ title, description, pageimage: `${title}.jpg`, thumbnail: { source: `https://upload.wikimedia.org/a/${title.length}.jpg`, width: 1200, height: 1600 } });
       const ask = [{ title: 'Imran Khan', name: 'Imran Khan' }], page = { query: { pages: [who('Imran Khan', 'Prime Minister of Pakistan from 2018 to 2022'), { title: 'Imran Khan (disambiguation)', pageprops: { disambiguation: '' } }] } };

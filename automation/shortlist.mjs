@@ -37,7 +37,7 @@ import { makeHeadline, categoryFor, sourceLine } from './lib/headline.mjs';
 import { readJson, writeJson, loadHistory, recordPosted } from './lib/store.mjs';
 import { create, save, load, idFor, dirFor, slotFor, regularId, due, idsIn, topUp, SLOT_NAMES } from './lib/edition.mjs';
 import { passedOn } from './lib/share.mjs';
-import { talkMarked, documentFrequency, sharesSubject, oneStoryToldTwice, isRepeat, keyWords, promisesAnAnswer, aboutWhatMayHappen, sameWarned } from './lib/select.mjs';
+import { talkMarked, documentFrequency, sharesSubject, oneStoryToldTwice, isRepeat, keyWords, promisesAnAnswer, aboutWhatMayHappen, sameWarned, teamNews } from './lib/select.mjs';
 import { whoToRead, secondCardFor, nothingUnder } from './lib/secondcard.mjs';
 import { readStories, readingReport, pagesFromFixtures, clipsOfTheOthers } from './lib/reading.mjs';
 import { finder } from './lib/roundabout.mjs';
@@ -533,6 +533,7 @@ async function main() {
          a "good chance", a "likely?" (lib/select.mjs, aboutWhatMayHappen). */
       const titles = [...new Set([c.lead.title, ...(c.items || []).map(i => i.title)].filter(Boolean))];
       if (aboutWhatMayHappen(titles)) { log(`not breaking — about what may happen: ${c.lead.title}`); return false; }
+      if (teamNews(titles)) { log(`not breaking — who is playing and who is not: ${c.lead.title}`); return false; }
       const again = alreadyTold(c.lead.title, history, items.map(i => i.title));
       if (again) log(`not breaking — already told as “${again}”`);
       return !again;

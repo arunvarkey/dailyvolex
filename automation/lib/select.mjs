@@ -1708,6 +1708,18 @@ export function selectSections(items, { history = [], count = 3, perSection = 3,
  * desk: two independent newsrooms, at least one of them a newsroom whose
  * owner is on record, nothing minor, nothing already posted or offered.
  */
+
+/* Who is playing and who is not: "Sri Lanka dealt double injury blow ahead of final T20I against India" went to the owner's phone as
+   breaking, 2026-12-27. Three newsrooms had it within the hour, because it came from the board. It is team news before a match; the
+   result is the news. By most of its headlines; never where somebody in the ground is hurt. Of the titles in the lists kept, it takes
+   only such ones. Pure. */
+const WHO_PLAYS = /\bruled out (?:of|for)\b|\b(?:to|will|set to|could|may) miss\b|\bmisses (?:out|\w+ (?:test|odi|t20|match|series))|\b(?:sidelined|doubtful|unavailable) (?:for|from)\b|\binjury (?:blow|scare|concern|setback|update|list)\b|\b(?:playing (?:xi|11)|squads?) (?:named|announced|for|vs|against)\b|\b(?:names?|announces?) (?:\S+ ){0,3}(?:squad|playing xi)\b/i;
+const A_MATCH = /\b(?:T20Is?|T20|ODIs?|IPL|WPL|Tests?|World Cup|Asia Cup|Grand Slam|series|finals?|semi-?finals?|quarter-?finals?|match(?:es)?|opener|clash|tour|league)\b/;
+const IN_THE_GROUND = /\b(?:fans?|spectators?|crowds?|stampede|stands?|killed|dead|dies|died|death|collaps\w+|blast|fire|attack|shot|crash)\b/i;
+export function teamNews(titles) {
+  const all = (titles || []).map(t => String(t || '')).filter(Boolean);
+  return all.length > 0 && !all.some(t => IN_THE_GROUND.test(t)) && all.filter(t => WHO_PLAYS.test(t) && A_MATCH.test(t)).length >= all.length / 2;
+}
 /* The desks where one newsroom on record is enough. See selectDesks. */
 export const SOLO_DESKS = new Set(['sports', 'tech', 'science']);
 
