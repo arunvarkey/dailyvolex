@@ -4289,7 +4289,11 @@
               "icon": "search",
               "stay": true
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-27T07:02:09.773Z",
+            "made": "india-24-moving"
+          }
         }
       ],
       "posts": [
@@ -5645,6 +5649,230 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-24-moving",
+          "of": "india-24",
+          "story": "₹92 crore is taken from a Pune bank, and village road payments are held up",
+          "files": [
+            "data/editions/2026-12-27/india/24/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-27/india/24/moving-cover.jpg",
+          "poster": "data/editions/2026-12-27/india/24/moving-cover.jpg",
+          "small": "data/editions/2026-12-27/india/24/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-27/caption-india-24-moving.txt",
+          "alts": "",
+          "coverKey": "1|₹92 crore gone",
+          "drawn": "2026-12-27T07:02:09.773Z",
+          "seconds": 41,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-27T07:02:09.773Z",
+            "script": "It hit the accounts of 34 district councils in Maharashtra.",
+            "headline": "₹92 crore is taken from a Pune bank, and village road payments are held up",
+            "figures": [
+              "₹92"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 20,
+            "signOff": "Do you check your bank balance every day?",
+            "asked": "[null,null,null]",
+            "send": "someone with a bank account",
+            "better": [
+              "A map fills the screen with the country, then comes in to the place, its name beside it",
+              "The title over a list is large enough to read",
+              "An animal or a thing stays in the shot, as a person does",
+              "A picture with blurred sides is cut to the picture itself",
+              "The voice asks the last question aloud, so that people answer it"
+            ],
+            "measured": {
+              "shot": 3.35,
+              "wpm": 158,
+              "sharp": 1440,
+              "asks": 2,
+              "mine": 1,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 5.64,
+              "quiet": false
+            },
+            "hook": "₹92 crore left one bank in four days.",
+            "heard": 0.946422558922559,
+            "look": "frame",
+            "mood": "economy",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.2,
+                0
+              ],
+              [
+                6.5,
+                1
+              ],
+              [
+                8.5,
+                1
+              ],
+              [
+                10.3,
+                2
+              ],
+              [
+                12.2,
+                2
+              ],
+              [
+                15.6,
+                3
+              ],
+              [
+                18.3,
+                3
+              ],
+              [
+                20.5,
+                4
+              ],
+              [
+                23.4,
+                4
+              ],
+              [
+                26.2,
+                5
+              ],
+              [
+                28.1,
+                5
+              ],
+              [
+                29.9,
+                6
+              ],
+              [
+                33,
+                6
+              ],
+              [
+                35.1,
+                7
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.5,
+              13.9,
+              20,
+              27.8,
+              34.7
+            ],
+            "narration": "₹92 crore left one bank in four days. It is the Bank of Maharashtra, in Pune, and police say the money went out through its MahaPay system, in 1,113 transfers. And villages felt it, because accounts of 34 district councils were hit, and payments for roads were held up. The trail runs through 57 banks and over 65,000 accounts, but only about ₹21 crore has been frozen so far. Two people were arrested on Sunday, and police say more than ₹1.3 crore had come into their accounts. So most of the money is still to be found.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Pune",
+                "kind": "number",
+                "big": "₹92 crore",
+                "small": "gone in four days",
+                "icon": "indian-rupee"
+              },
+              {
+                "say": 1,
+                "word": "1,113",
+                "kind": "number",
+                "big": "1,113 transfers",
+                "small": "out of the bank",
+                "icon": "smartphone",
+                "stay": true
+              },
+              {
+                "say": 2,
+                "word": "34",
+                "kind": "number",
+                "big": "34 councils",
+                "small": "and the payments for their roads",
+                "icon": "route",
+                "stay": true
+              },
+              {
+                "say": 3,
+                "word": "57",
+                "kind": "list",
+                "title": "Where it went",
+                "items": [
+                  {
+                    "label": "57 banks",
+                    "icon": "landmark"
+                  },
+                  {
+                    "label": "Over 65,000 accounts",
+                    "icon": "users"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "frozen",
+                "kind": "number",
+                "big": "₹21 crore",
+                "small": "frozen so far",
+                "icon": "lock",
+                "stay": true
+              },
+              {
+                "say": 4,
+                "word": "Two",
+                "kind": "number",
+                "big": "2 arrested",
+                "small": "on Sunday, in Pune",
+                "icon": "user",
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "money",
+                "kind": "number",
+                "big": "Still to be found",
+                "small": "most of the money",
+                "icon": "search",
+                "stay": true
+              }
+            ],
+            "plate": {
+              "icons": [
+                "landmark",
+                "indian-rupee",
+                "smartphone"
+              ],
+              "tone": "teal"
+            },
+            "pictures": [
+              {
+                "url": "drawn:landmark+indian-rupee+smartphone",
+                "pageUrl": null,
+                "look": "ce17333b338f8e6a",
+                "middle": "ce17333b330f8e2a"
+              }
+            ],
+            "ear": {
+              "heard": 0.955,
+              "bad": [
+                "the ending is not clear: “Follow us for more.”"
+              ]
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -12950,7 +13178,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "6 of 32 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-27T06:48:10.171Z",
+  "revisedAt": "2026-12-27T07:02:09.773Z",
   "checkedAt": "2026-12-27T06:32:42.878Z",
   "toppedAt": "2026-12-27T06:32:42.878Z"
 }
