@@ -152,7 +152,17 @@ export function captionForPage(caption) {
  * Returns { id, permalink } — or { skipped: why }. Throws what Meta refuses;
  * the caller says so and carries on.
  */
-export async function postToPage(page, spec, { post, get, video = null, cover = null, postFile = null }) {
+/* Meta fetches a card from our site itself, and once in a while says there is no picture there when there is (code 324: the RTI
+ * activist's post, 2026-12-27, whose other cards it never asked for). It is asked again, twice at most, for that answer alone. */
+const NO_PICTURE = /\bcode 324\b|missing or invalid image/i;
+export async function askedAgain(ask, { pause = ms => new Promise(r => setTimeout(r, ms)), times = 2, wait = 15000 } = {}) {
+  for (let i = 0; ; i++) {
+    try { return await ask(); } catch (e) { if (i >= times || !NO_PICTURE.test(text(e?.message || e))) throw e; }
+    await pause(wait * (i + 1));
+  }
+}
+
+export async function postToPage(page, spec, { post, get, video = null, cover = null, postFile = null, pause }) {
   const goes = whatGoes(spec);
   if (!goes.kind) return { skipped: goes.why };
   const message = captionForPage(spec.caption);
@@ -176,8 +186,8 @@ export async function postToPage(page, spec, { post, get, video = null, cover = 
     // the cards together under the caption: one post, as on Instagram.
     const photos = [];
     for (const [i, url] of spec.urls.entries()) {
-      const p = await post(`${page.id}/photos`, { url, published: 'false', access_token: page.token,
-        ...((spec.alts || [])[i] ? { alt_text_custom: text(spec.alts[i]).slice(0, 1000) } : {}) });
+      const p = await askedAgain(() => post(`${page.id}/photos`, { url, published: 'false', access_token: page.token,
+        ...((spec.alts || [])[i] ? { alt_text_custom: text(spec.alts[i]).slice(0, 1000) } : {}) }), { pause });
       photos.push(p.id);
     }
     const params = { message, access_token: page.token };

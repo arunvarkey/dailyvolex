@@ -9266,6 +9266,14 @@ ok('and the word above the headline follows the desk',
       !pageIsFull({ rows: six.map(r => ({ ...r, kind: 'carousel' })), now, most: 6 }) && !pageIsFull({ rows: six.map(r => ({ ...r, fbId: null })), now, most: 6 }));
     ok('no number set: every Reel goes to the Page', !pageIsFull({ rows: six, now, most: null }) && (REELS_A_DAY === null || REELS_A_DAY >= 1));
   }
+  ok('a card the Page says it cannot find is asked for again, twice, and any other no is taken at once', await (async () => {
+    const { askedAgain } = await import('./lib/facebook.mjs');
+    const pause = async () => {}, no = m => { let n = 0; const f = async () => { n++; if (n < 3) throw new Error(m); return 'in'; }; return [f, () => n]; };
+    const [a, na] = no('Meta 400: Missing or invalid image file [code 324]'), [b, nb] = no('Meta 400: Permissions error [code 200]');
+    let four = 0; const never = async () => { four++; throw new Error('[code 324] Missing or invalid image file'); };
+    return await askedAgain(a, { pause }) === 'in' && na() === 3 && await askedAgain(b, { pause }).then(() => false, () => nb() === 1)
+      && await askedAgain(never, { pause }).then(() => false, () => four === 3);
+  })());
   ok('a post is put on the Page as its cards together, each with its description', await (async () => {
     const sent = [];
     const post = async (path, params) => { sent.push({ path, params }); return { id: path.endsWith('/photos') ? `ph${sent.length}` : 'page1_post9' }; };
