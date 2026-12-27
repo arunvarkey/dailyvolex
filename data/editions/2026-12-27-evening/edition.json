@@ -13290,6 +13290,11 @@
               "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Tragulus_javanicus_jerusalem_zoo.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
               "page": "https://en.wikipedia.org/wiki/Java_mouse-deer",
               "file": true
+            },
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Rajouri_city_skyline_photo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+              "page": "https://en.wikipedia.org/wiki/Rajouri",
+              "file": true
             }
           ],
           "photoPassed": [
@@ -13340,7 +13345,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-27T18:31:24.965Z",
+            "at": "2026-12-27T18:47:49.295Z",
             "made": "science-6-moving"
           }
         }
@@ -14314,11 +14319,11 @@
           "caption": "data/editions/2026-12-27-evening/caption-science-6-moving.txt",
           "alts": "",
           "coverKey": "1|Hooves, half a kilo",
-          "drawn": "2026-12-27T18:31:24.965Z",
+          "drawn": "2026-12-27T18:47:49.295Z",
           "seconds": 37,
           "checked": null,
           "motion": {
-            "made": "2026-12-27T18:31:24.965Z",
+            "made": "2026-12-27T18:47:49.295Z",
             "script": "It is named after the herders who live where it was found, and a book about tiny people.",
             "headline": "A tiny animal from Rajouri’s distant past is named after its Gujjar herders",
             "figures": [],
@@ -14327,8 +14332,8 @@
             "cut": 3,
             "form": 20,
             "signOff": "What would you have called it?",
-            "asked": "[\"2269.f002\",[{\"match\":\"Java_mouse-deer\",\"say\":3,\"word\":\"Even\"},{\"match\":\"Hippopotamus\",\"say\":5,\"word\":\"family\"}],null,{\"cut\":[{\"match\":\"2269.f002\",\"box\":[0.04,0.19,0.54,0.35]}]},{\"only\":[\"2269.f002\",\"upload.wikimedia\"]}]",
-            "pagesAt": "2026-12-27T18:14:07.417Z",
+            "asked": "[\"2269.f002\",[{\"match\":\"Java_mouse-deer\",\"say\":3,\"word\":\"Even\"},{\"match\":\"Hippopotamus\",\"say\":5,\"word\":\"family\"},{\"match\":\"wiki/Rajouri\",\"say\":1,\"word\":\"Rajouri\"}],null,{\"cut\":[{\"match\":\"2269.f002\",\"box\":[0.04,0.19,0.54,0.35]}]},{\"only\":[\"2269.f002\",\"upload.wikimedia\"]}]",
+            "pagesAt": "2026-12-27T18:32:54.080Z",
             "send": "someone who loves small animals",
             "better": [
               "A map fills the screen with the country, then comes in to the place, its name beside it",
@@ -14346,14 +14351,14 @@
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
-              "again": 1,
+              "again": 0,
               "blank": 0,
               "stir": 5.48,
               "quiet": false
             },
             "hook": "This little jaw belonged to something with hooves.",
             "heard": 0.9170591787439614,
-            "look": "paper",
+            "look": "frame",
             "mood": "science",
             "music": "news bed, standard",
             "shown": [
@@ -14363,11 +14368,11 @@
               ],
               [
                 2.8,
-                0
+                2
               ],
               [
                 6,
-                2
+                3
               ],
               [
                 8.9,
@@ -14379,7 +14384,7 @@
               ],
               [
                 13,
-                3
+                4
               ],
               [
                 15.6,
@@ -14391,7 +14396,7 @@
               ],
               [
                 21.5,
-                4
+                5
               ],
               [
                 24.9,
@@ -14407,11 +14412,11 @@
               ],
               [
                 30.7,
-                5
+                6
               ],
               [
                 32.8,
-                5
+                6
               ]
             ],
             "partsAt": [
@@ -14498,13 +14503,20 @@
                 "look": "e3e47cbdb95cd8fb",
                 "middle": "a1e6b63674349cfc",
                 "file": true
+              },
+              {
+                "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Rajouri_city_skyline_photo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+                "pageUrl": "https://en.wikipedia.org/wiki/Rajouri",
+                "look": "0000020626131102",
+                "middle": "0080432746131021",
+                "file": true
               }
             ],
             "ear": {
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -15269,6 +15281,6 @@
     "7 of 29 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-27T17:56:16.057Z",
-  "revisedAt": "2026-12-27T18:38:59.308Z",
+  "revisedAt": "2026-12-27T18:47:49.295Z",
   "checkedAt": "2026-12-27T17:56:16.057Z"
 }
