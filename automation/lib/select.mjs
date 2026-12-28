@@ -1737,6 +1737,17 @@ export function teamNews(titles) {
   const all = (titles || []).map(t => String(t || '')).filter(Boolean);
   return all.length > 0 && !all.some(t => IN_THE_GROUND.test(t)) && all.filter(t => WHO_PLAYS.test(t) && A_MATCH.test(t)).length >= all.length / 2;
 }
+/* One party's words about what another did: "Britain voices concern over US strikes on Cuba, urges respect for international law" went to
+   the owner's phone as breaking on 28 December 2026 with France's president on its picture and in its lines, because "condemns", "voices
+   concern" and "calls … a violation" are three newsrooms' reports of three different countries. It was the third of that day, and each had
+   to be read and taken off or cut down. What was done is the news, and was told; who said what of it is for the day's list to weigh. By
+   most of its headlines; never where one of them says that something was done, or somebody died. Pure. */
+const WORDS_ONLY = /\b(?:voices?|expresses|express|raises) (?:\w+ )?(?:concerns?|alarm|shock|outrage|regret|solidarity|support)\b|\b(?:condemns?|condemnation|denounces?|slams?|decries|hails?|deplores?)\b|\bcalls (?:\S+ ){1,8}(?:violation|unjustified|illegal|unlawful|unacceptable|aggression)\b|\baccuses?\b.*\b(?:unjustified|illegal|aggression|violat\w+)|\b(?:urges?|calls? for)\b.*\b(?:restraint|respect|de-?escalation|dialogue|calm)\b/i;
+const SOMETHING_DONE = /\b(?:kill(?:s|ed)?|dead|dies|died|deaths?|wounded|injured|hurt|sever(?:s|ed)?|cuts?|expel(?:s|led)?|recalls?|summons?|clos(?:es|ed)|bans?|banned|suspends?|suspended|imposes?|sanctions?|retaliat\w+|launch(?:es|ed)|invad\w+|arrest\w*|evacuat\w+|deploys?|deployed|resigns?|quits?|votes?|voted|court|sentenced|jailed)\b/i;
+export function wordsOnly(titles) {
+  const all = (titles || []).map(t => String(t || '')).filter(Boolean);
+  return all.length > 0 && !all.some(t => SOMETHING_DONE.test(t)) && all.filter(t => WORDS_ONLY.test(t)).length > all.length / 2;
+}
 /* The desks where one newsroom on record is enough. See selectDesks. */
 export const SOLO_DESKS = new Set(['sports', 'tech', 'science']);
 

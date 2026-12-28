@@ -4266,6 +4266,12 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    "manipur-attack-injured". A picture so named (injured, wounded, a coffin, a body) is now passed over for cards and Reels alike (`HURT_OR_DEAD`,
    lib/newspics.mjs). Of the 20 other lists kept, none has one. One that is not so named is still for the reader to see and take off.
 
+257. **Who said what of it came as breaking, a third time in one day.** 28 December 2026: "Britain voices concern over US strikes on Cuba" was joined of three
+   newsrooms' reports of three countries, so its card had Britain's headline over France's president, and France's words under it. The strike was told
+   when it happened, and Cuba's breaking off of relations as the new story it was; what others say of it is no breaking news. `wordsOnly` (lib/select.mjs)
+   keeps it from the breaking watch when most of its headlines are words and none says that something was done; the day's list may still weigh it. Of the
+   266 stories kept it finds three: this one, the UN chief's of the same afternoon, and India's.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

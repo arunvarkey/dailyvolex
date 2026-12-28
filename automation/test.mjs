@@ -11656,6 +11656,12 @@ ok('and the word above the headline follows the desk',
       return teamNews(['Sri Lanka dealt double injury blow ahead of final T20I against India', "Sri Lanka's Chameera, Binura Fernando ruled out of final T20I against India due to injuries", 'Injured Chameera and Fernando ruled out of final T20I against India'])
         && !teamNews(['India beat Sri Lanka by 40 runs in final T20I']) && !teamNews(['Dozens of fans hurt as stand collapses at T20 match', 'Bumrah ruled out of T20 series']) && !teamNews(['Rohit Sharma retires from ODIs']) && !teamNews(['Minister ruled out of the race']) && !teamNews([])
         && /if \(teamNews\(titles\)\)/.test(src); })());
+    ok('what one party says of another\'s act is not breaking; what was done is', await (async () => {
+      const { wordsOnly } = await import('./lib/select.mjs'), src = readFileSync(join(TEST_ROOT, 'automation/shortlist.mjs'), 'utf8');
+      return wordsOnly(['Britain voices concern over US strikes on Cuba, urges respect for international law', 'Macron calls US strikes on Cuba a violation of international law', "International condemnation of US strikes on Cuba grows as EU urges 'rapid de-escalation'"])
+        && !wordsOnly(['Cuba cuts diplomatic ties with US after attack, vows to respond forcefully', 'Cuba condemns strike, severs ties']) && !wordsOnly(['Trump says US has launched strikes on Cuba’s drone and missile program'])
+        && !wordsOnly(['7 killed as gunmen fire on vehicles in Manipur', 'Chief minister condemns attack']) && !wordsOnly(['Officials urge thousands to evacuate as fire nears town']) && !wordsOnly(['Sheikh Hasina turns back at the border']) && !wordsOnly([])
+        && /if \(wordsOnly\(titles\)\)/.test(src); })());
     ok('no shot waits longer than the comparison lets pass: one of 3.6 seconds is cut in two, one of 3.4 is left', (() => {
       const cut = end => MO.cutIn([{ at: 0, pic: 0 }, { at: 3, pic: 1, move: 'in' }], { captions: [{ at: 3 }, { at: 4.8 }], endAt: end }, [{}, {}]);
       const list = MO.cutIn([{ at: 0, pic: 0 }, { at: 3, pic: 1, move: 'across' }], { captions: [{ at: 3 }, { at: 6.68 }], endAt: 9.96 }, [{}, { scene: { items: [1, 2, 3] } }]);
