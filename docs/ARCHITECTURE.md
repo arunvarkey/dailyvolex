@@ -4261,6 +4261,11 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    Excellence", eight newsrooms. The rule that an appointment is no lead (lib/importance.mjs, `MINOR`) is not asked on the sports desk, where a medal is
    the news. `STAFF` asks it there of the posts behind the scenes only: a coach, a captain or a manager is news still.
 
+256. **A wounded man's face was a first card.** 28 December 2026: seven people were shot dead on a road in Kamjong, Manipur, and the card opened on a
+   survivor asleep in a hospital bed, his face plain to see: the one witness the police will want. The newsroom had named the picture
+   "manipur-attack-injured". A picture so named (injured, wounded, a coffin, a body) is now passed over for cards and Reels alike (`HURT_OR_DEAD`,
+   lib/newspics.mjs). Of the 20 other lists kept, none has one. One that is not so named is still for the reader to see and take off.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -11489,6 +11489,12 @@ ok('and the word above the headline follows the desk',
         && !isStockish('https://x.example/uploads/2026/12/ai-summit-delhi-crowd.jpg')
         && !isStockish('https://x.example/uploads/2026/12/air-india-hangar-fire.jpg');
     })());
+    ok('a picture its newsroom named for the wounded or the dead is not chosen; a boat brought back is', await (async () => {
+      const { isStockish } = await import('./lib/newspics.mjs');
+      return isStockish('https://c.ndtvimg.com/2026-12/9r0olxdrq_manipur-attack-injured_625x300_28_December_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720')
+        && isStockish('https://x.example/2026/12/soldiers-coffins-srinagar.jpg') && isStockish('https://x.example/a/dead-bodies.jpg')
+        && !isStockish('https://x.example/2026/12/body-camera-police.jpg') && !isStockish('https://x.example/2026/12/bodybuilder-delhi.jpg') && !isStockish('https://static.toiimg.com/photo/msid-137118238,imgsize-134486.cms');
+    })());
     ok('what a newsroom shows where it has no picture is its own name, and is no picture; a mosaic may be the news itself', await (async () => {
       const { isStockish } = await import('./lib/newspics.mjs');
       return isStockish('https://s.abcnews.com/images/US/abc_news_default_2000x2000_update_16x9_992.jpg') && isStockish('https://x.example/img/og-default.jpg?x=1') && isStockish('https://x.example/a/placeholder-1200.png') && isStockish('https://x.example/default-image.jpg')

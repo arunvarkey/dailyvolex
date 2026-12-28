@@ -166,7 +166,10 @@ const MADE_UP = /collage|fotojet|^interactive[-_]|montage|composite|split-?scree
 const MADE_FOLDER = /\/(?:template\/images?|og(?:-images?)?|opengraph(?:-image)?|social-cards?|share-cards?|_share(?:s|d)?|share-images?)\//i;   // "…/_share/ai_df2f69…_en.jpg": a drawing with the page's title on it, in the robots' Reel (26 December)
 const DRAWN_BY_AI = /^ai[-_][0-9a-f]{8,}|(?:^|[-_ ])(?:ai[-_ ]?generated|chatgpt[-_ ]?image|gemini[-_ ]?generated|midjourney|dall[-_]?e)(?:[-_. \d]|$)/i;
 const STAND_IN = /news[-_]?default|(?:^|[-_])default[-_](?:image|img|thumb|og|share|social|logo|\d{3,4}x\d{3,4})|place-?holder|fall-?back|no[-_]?image|(?:^|[-_])(?:site|share|social|og)[-_](?:logo|image|default)|(?:^|[-_])(?:card|link|page)[-_]share(?:[-_.]|$)|(?:^|[-_])share[-_]card/i;   // …and a library's advert for itself: "pmc-card-share.jpg", two strangers at a laptop, opened the Reel of a hoofed animal 45 million years old (27 December, seen before it was sent)
-export const isStockish = url => STOCKISH.test(String(url || '')) || isGenericName(url) || MADE_FOLDER.test(String(url || '').split('?')[0]) || [MADE_UP, STAND_IN, DRAWN_BY_AI].some(x => x.test(String(url || '').split('?')[0].split('/').pop() || ''));
+/* Somebody hurt, or the dead, by the name the newsroom gave the picture: "…_manipur-attack-injured_625x300_…", the face of a wounded
+   survivor asleep in a hospital bed, was the first card of seven people shot dead in Kamjong (28 December 2026, seen before it was offered). */
+const HURT_OR_DEAD = /(?:^|[-_ ])(?:injured|wounded|mortuary|morgue|dead-?bod(?:y|ies)|corpses?|coffins?)(?:[-_. \d]|$)/i;
+export const isStockish = url => STOCKISH.test(String(url || '')) || isGenericName(url) || MADE_FOLDER.test(String(url || '').split('?')[0]) || [MADE_UP, STAND_IN, DRAWN_BY_AI, HURT_OR_DEAD].some(x => x.test(String(url || '').split('?')[0].split('/').pop() || ''));
 
 /* A picture its newsroom put up a week or more before the story: a file
    picture, whatever it shows. Many addresses say when ("…/uploads/2026/11/
