@@ -174,7 +174,11 @@ export function placeSaid(story, files = []) {
   // In sport a state or a country is mostly a side: "Then came Kerala, who had crushed them" put KERALA on Tamil Nadu's team, in Indore (2026-12-27).
   const words = [told, ...(story?.details || []), ...(story?.more || []).flat()].join(' '), sport = /^sports?$/i.test(String(story?.section || story?.category || ''));
   const isWhere = n => !sport || new RegExp(`\\b(?:in|at|near|outside|inside|around|across|reached|into)\\s+(?:the\\s+)?${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b(?!['’]s\\s+(?:win|defeat|team|side|innings))`, 'u').test(words);
-  const named = [...new Set(files.filter(f => f?.place && f.name).map(f => f.name))].filter(n => !isCalled(n) && isWhere(n));
+  // Nor one inside the name of a film or a book: "Summer in Bethlehem" put BETHLEHEM on its producer's portrait, taken in Kerala (2026-12-28). Wherever it
+  // is said, another capital stands before it across an "in" or an "of", and not the first word of a sentence, which has one anyway.
+  const text = [story?.display || story?.headline, words].filter(Boolean).join('. '), esc = n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const isTitle = n => { const all = text.match(new RegExp(`\\b${esc(n)}\\b`, 'gu')) || [], inOne = text.match(new RegExp(`(?<![.?!:]\\s|^)\\b\\p{Lu}[\\p{L}'’-]*\\s+(?:in|of|at|to|from|on)\\s+(?:the\\s+)?${esc(n)}\\b`, 'gu')) || []; return all.length > 0 && inOne.length === all.length; };
+  const named = [...new Set(files.filter(f => f?.place && f.name).map(f => f.name))].filter(n => !isCalled(n) && isWhere(n) && !(/^entertainment$/i.test(String(story?.section || story?.category || '')) && isTitle(n)));
   if (!named.length) return null;
   const marks = (story?.scenes || []).flatMap(s => (s.marks || []).map(m => String(m.label || '').split(',')[0].trim())).filter(Boolean);
   const all = [...new Set([...named, ...marks])];

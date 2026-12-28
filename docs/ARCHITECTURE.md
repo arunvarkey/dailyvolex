@@ -4199,6 +4199,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 239. **No joined pictures on a card either** (28 December 2026). The Reel builder had refused two pictures made into one since the week before;
     the cards were taken off by hand, list after list. `seamOf` is in `lib/seam.mjs` now and `render.mjs` asks it too. Of 272 cards it finds
     five: three joined pictures that had stood, a politician before a wall of portraits, and one lectern, wrongly.
+240. **BETHLEHEM, on a man in Kerala** (28 December 2026, seen before it was passed). The strap takes a place named in the story for where its
+    picture was taken; "Summer in Bethlehem" is a film. In an entertainment story a place always said inside such a name is not one
+    (`placeSaid`). In the same film a portrait taken close was held on its chin: `heldOnFaces` now holds a head taller than the window on
+    its middle.
 
 ## What still grows
 

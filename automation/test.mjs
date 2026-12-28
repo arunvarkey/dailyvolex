@@ -12965,6 +12965,15 @@ ok('and the word above the headline follows the desk',
   const { seamOf } = await import('./lib/seam.mjs'), src = readFileSync(new URL('./render.mjs', import.meta.url), 'utf8');
   ok('two pictures made into one are passed over for a card too, before it is held as a small one, and a file that is not there is no fault', /if \(seam\?\.joined\) \{ failures\.push\([^\n]*continue; \}\n\s+const small = tooSmall/.test(src) && !/^import [^\n]*seam\.mjs/m.test(src) && seamOf('/nowhere/at-all.jpg') === null);
 }
+/* BETHLEHEM on a film producer's portrait, and the portrait cut down to its moustache (2026-12-28). */
+{
+  const { placeSaid } = await import('./lib/filepics.mjs'), { heldOnFaces } = await import('./lib/motion.mjs'), at = n => ({ place: true, name: n });
+  const film = { section: 'entertainment', headline: 'Siyad Koker, producer of Devadoothan and Summer in Bethlehem, dies at 74', hook: 'His biggest failure became a hit.', told: ['He set up Kokers Films, and Summer in Bethlehem was his too.'] };
+  ok('a place inside the name of a film is not where the picture was taken; one the story is in, is', placeSaid(film, [at('Bethlehem')]) === null && placeSaid({ ...film, told: [...film.told, 'It was filmed in Bethlehem.'] }, [at('Bethlehem')]) === 'Bethlehem'
+    && placeSaid({ section: 'entertainment', headline: 'Fans fill a stadium', hook: 'They came for one singer.', told: ['Thousands waited in Kochi all night.'] }, [at('Kochi')]) === 'Kochi' && placeSaid({ section: 'india', headline: 'Fire in Delhi', told: ['The Fire Service of Delhi came.'] }, [at('Delhi')]) === 'Delhi');
+  const close = heldOnFaces([{ x: 0.524, y: 0.588, w: 0.753, h: 0.58, score: 0.69 }]), usual = heldOnFaces([{ x: 0.5, y: 0.3, w: 0.2, h: 0.25, score: 0.9 }]);
+  ok('a head taller than the window is held on its middle, brow to mouth, and not on its chin', close.top > 0.4 && close.top < 0.6 && usual.top < 0.2);
+}
 /* A guest house in Delhi stood on its card between two black bars (2026-12-28). */
 {
   const { barsIn } = await import('./lib/imagery.mjs'), W = 200, H = 120, draw = f => Uint8Array.from({ length: W * H }, (_, i) => f(i % W, Math.floor(i / W))), lit = (x, y) => 60 + (x * 7 + y * 13) % 120;

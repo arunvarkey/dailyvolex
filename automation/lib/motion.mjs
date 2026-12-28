@@ -1360,7 +1360,10 @@ export function heldOnFaces(faces) {
   if (near.length > 1 && to - from > FACE_SPAN) return null;
   const hair = Math.min(...near.map(f => f.y - f.h * 0.9)), chin = Math.max(...near.map(f => f.y + f.h * 0.6)), in01 = x => Math.max(0, Math.min(1, x));
   // (…and where the head itself begins and ends, for the opening's nearer shot: it cut a forehead off, K Jayakumar's, 2026-12-27.)
-  return { hair: r3(in01(hair)), chin: r3(in01(chin)), at: r3(in01((from + to) / 2)), top: r3(in01(Math.max(Math.min(0.42, (hair - 0.02) / 0.4), (chin + 0.05 - 0.6) / 0.4))) };
+  // A head taller than the window, in a portrait taken close, cannot be kept whole: the middle of it is, from the brow to the mouth. Its chin was kept
+  // before, and Siyad Koker was a moustache for six seconds (2026-12-28).
+  const top = chin - hair > 0.6 ? ((hair + chin) / 2 - 0.3) / 0.4 : Math.max(Math.min(0.42, (hair - 0.02) / 0.4), (chin + 0.05 - 0.6) / 0.4);
+  return { hair: r3(in01(hair)), chin: r3(in01(chin)), at: r3(in01((from + to) / 2)), top: r3(in01(top)) };
 }
 /* The head of whoever a wide photograph is of, their face too small to hold every shot on: { hair, chin }, 0 to 1 down the picture. For the
    opening's nearer shot only: Marcus Rashford, all of him before a full stand, lost the top of his head in it (2026-12-28). One face
