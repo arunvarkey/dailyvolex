@@ -67,7 +67,7 @@ import { fromElsewhere } from './lib/countries.mjs';
 import { seamOf } from './lib/seam.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
-import { neverShown, outOfPlace, stripsOf, STRIPS_W, STRIPS_H, signOffOf, cutFor, faceIn, askedOf, oldPicture, fromOlderPage, markedAt, newsroomsOf, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
+import { strapOn, HOOK_LIFT, neverShown, outOfPlace, stripsOf, STRIPS_W, STRIPS_H, signOffOf, cutFor, faceIn, askedOf, oldPicture, fromOlderPage, markedAt, newsroomsOf, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
 import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiveStale, fiveIdOf, isFive,
   FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { groupOf } from './lib/timing.mjs';
@@ -1079,6 +1079,7 @@ async function makeAll(jobs, outDir) {
         const ours = r.story.scenes || [], where = r.story.where || r.pics.where || null, checked = newsroomsOf(r.story);
         // It counts only where it is seen: never on an old picture (motion-frame.html, whereFrom).
         const whereShown = where && (r.story.plate || tl.cuts.some(c => c.at >= (tl.hook?.until || 0) - 0.01 && c.at < tl.endAt && r.pics[c.pic] && !r.pics[c.pic].file && !oldPicture(r.story, r.pics[c.pic].url))) ? where : null;
+        const whereOn = whereShown && !r.story.plate ? strapOn(tl.cuts, tl.hook ? tl.hook.until + HOOK_LIFT / 2 : 0.35, { old: i => !!r.pics[i] && (!!r.pics[i].file || oldPicture(r.story, r.pics[i].url)), drawn: i => i >= r.pics.length }) : null;
         const faces = facesIn(r.pics.map(p => (p.plate || p.clip ? null : p.path)));
         const s = specOf(r.view, { desk, open: opening, photo: web[0], photos: [...web, ...ours.map(() => null)], scenes: [...web.map(() => null), ...ours.map((sc, i) => beating(tl, sc, r.pics.length + i))], files: r.pics.map(p => !!p.file || oldPicture(r.story, p.url)),
           straps: r.pics.map(p => p.who || (p.file && (p.role || p.person) ? { name: p.name, role: p.role || '' } : null)), timeline: tl, look: r.story.plate ? 'frame' : look,
@@ -1095,7 +1096,7 @@ async function makeAll(jobs, outDir) {
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
-                    voice: VOICE, pace: PACE, cut: CUT, form: FORM, signOff: r.signOff, asked: askedOf(r.story), ...(r.story.pagesAt ? { pagesAt: r.story.pagesAt } : {}), ...(r.story.send ? { send: r.story.send } : {}), better: betterOf('news', FORM), measured: { ...measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story), where: whereShown, checked, drawn: !!r.story.plate, ours: [...r.pics.map((p, i) => (p.own || p.plate ? i : -1)), ...ours.map((_, i) => r.pics.length + i)].filter(i => i >= 0) }), stir: stirOf(dir.film), quiet: variant === 'sombre' }, hook: r.story.hook || null, heard: r.heard ?? null, look: r.story.plate ? 'frame' : look, mood, music: `news bed, ${variant}`, shown: (tl.cuts || []).map(c => [Math.round(c.at * 10) / 10, c.pic]), partsAt: (tl.voice?.partsAt || []).map(x => Math.round(x * 10) / 10), narration: r.told.join(' '), ...(ours.length ? { scenes: ours } : {}), ...(r.story.plate ? { plate: r.story.plate } : {}),
+                    voice: VOICE, pace: PACE, cut: CUT, form: FORM, signOff: r.signOff, asked: askedOf(r.story), ...(r.story.pagesAt ? { pagesAt: r.story.pagesAt } : {}), ...(r.story.send ? { send: r.story.send } : {}), better: betterOf('news', FORM), measured: { ...measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story), where: whereShown, checked, drawn: !!r.story.plate, ours: [...r.pics.map((p, i) => (p.own || p.plate ? i : -1)), ...ours.map((_, i) => r.pics.length + i)].filter(i => i >= 0) }), stir: stirOf(dir.film), quiet: variant === 'sombre' }, hook: r.story.hook || null, ...(whereOn != null ? { strap: { where, on: whereOn, opens: tl.cuts[0]?.pic ?? 0 } } : {}), heard: r.heard ?? null, look: r.story.plate ? 'frame' : look, mood, music: `news bed, ${variant}`, shown: (tl.cuts || []).map(c => [Math.round(c.at * 10) / 10, c.pic]), partsAt: (tl.voice?.partsAt || []).map(x => Math.round(x * 10) / 10), narration: r.told.join(' '), ...(ours.length ? { scenes: ours } : {}), ...(r.story.plate ? { plate: r.story.plate } : {}),
                     pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file || oldPicture(r.story, p.url) ? { file: true, name: p.name } : {}), ...(p.who ? { who: p.who.name, whoAt: p.who.at } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}, the ${look} look`);
@@ -1531,6 +1532,7 @@ async function review() {
     stands.forEach(x => say(`   🔴 ${x}`));
     if (m.measured?.mine != null) say(`   ${m.measured.mine >= MINE ? '' : '🟠 only '}${Math.round(100 * m.measured.mine)}% of it is our own work (${Math.round(100 * MINE)}% is wanted: another drawing, scenes.mjs --set)`);
     say(`   “${m.narration}”`);
+    if (m.strap) say(`   ${m.strap.on === m.strap.opens ? '' : '🟠 '}“${m.strap.where}” stands on picture ${m.strap.on}${m.strap.on === m.strap.opens ? '' : ', not the one it opens on'}: it has to be where that photograph was taken`);
     if (whole) say(`   the news: “${whole.news}”\n   why it matters: “${whole.matters}”`);
     const when = i => { const c = m.shown || [], at = c.map(([t, k], j) => (k === i ? `${Math.round(t)}–${Math.round(c[j + 1]?.[0] ?? p.seconds)} s` : null)).filter(Boolean); return c.length ? ` (${at.join(', ') || 'not shown'})` : ''; };
     (m.pictures || []).forEach((x, i) => say(`   picture ${i}${x.who ? ` [${x.who}]` : x.file ? ' [FILE]' : ''}${when(i)}: ${x.url}  (${x.pageUrl || '-'})`));

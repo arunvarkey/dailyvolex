@@ -295,6 +295,17 @@ export const OPENER = 'Breaking news.';
    "Follow" stand on the page all the while. `ending`: what that page asks (caption.mjs, endingOf), nothing where people were hurt. Pure. */
 export const signOffOf = (story, ending) => (story?.ask && ending === story.ask ? String(story.ask).trim() : SIGN_OFF);
 export const SIGN_OFF = 'Follow us for more.';   // shorter since 2026-12-22: three seconds of goodbye is three seconds people leave in; and with no name in it a model says oddly — the name is on the screen
+/**
+ * The photograph the place strap stands on, by the same count as whereFrom() in motion-frame.html: the first after the opening
+ * line that is of these days and not a drawing. “Petrapole, West Bengal” stood on policemen in Bangladesh (2026-12-28): the
+ * strap was true of the picture the Reel opened on, and nothing said that it had landed on another one.
+ */
+export function strapOn(cuts = [], from = 0.35, { old = () => false, drawn = () => false } = {}) {
+  const on = cuts.filter(c => c.at <= from).pop();
+  if (on && !old(on.pic)) return [on, ...cuts.filter(c => c.at > from && c.at < from + 3.05)].find(c => !old(c.pic) && !drawn(c.pic))?.pic ?? null;
+  return cuts.find(c => c.at > from && !old(c.pic) && !drawn(c.pic))?.pic ?? null;
+}
+
 export const HOOK_AT = 0.35, HOOK_REST = 0.2, HOOK_PAUSE = 0.55, HOOK_LIFT = 0.35;             // a Reel with a hook speaks at once — after the opening hit, not under it
 /* The picture a Reel opens on: the owner's own film, however dark the night; then the one asked for by whoever looked at
    them (scenes.mjs --open); then the first light enough to see behind the words, and never a file picture. The page chose

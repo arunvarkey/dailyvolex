@@ -10782,6 +10782,13 @@ ok('and the word above the headline follows the desk',
     && MO.clipForShot({}) === null
     && MO.spec({ display: 'x' }, { photo: 'a', clips: [null, { frames: ['f1'], by: 'e' }] }).clips[1].by === 'e'
     && /CLIPS\[pic\]/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8')));
+  ok('which photograph the place strap stands on is known, and said when it is not the one the Reel opens on', (() => {
+    const cuts = l => l.map(([at, pic]) => ({ at, pic })), old = i => i === 2, drawn = i => i >= 3, o = { old, drawn };
+    return MO.strapOn(cuts([[0, 0], [3.9, 1], [5.8, 3], [9, 0]]), 4, o) === 1 && MO.strapOn(cuts([[0, 0], [3.9, 0], [5.8, 3]]), 4, o) === 0
+      && MO.strapOn(cuts([[0, 0], [3.9, 3], [6, 1]]), 4, o) === 1 && MO.strapOn(cuts([[0, 0], [3.9, 3], [9, 1]]), 4, o) === null
+      && MO.strapOn(cuts([[0, 2], [3, 2], [6, 3], [9, 1]]), 4, o) === 1 && MO.strapOn(cuts([[0, 2], [3, 2]]), 4, o) === null
+      && /m\.strap\.on === m\.strap\.opens/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'));
+  })());
   ok('the place and the day are never on an old picture: they wait for the first photograph of the day, and where there is none are not shown', (() => {
     const page = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), code = page.slice(page.indexOf('function whereFrom()'), page.indexOf('function drawWhere(t)'));
     const from = (cuts, files, scenes = []) => new Function('TL', 'S', 'LIFT', `${code}; return whereFrom();`)({ hook: { until: 4 }, cuts: cuts.map(([at, pic]) => ({ at, pic })) }, { files, scenes }, 0.4);

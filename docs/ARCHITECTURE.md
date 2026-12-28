@@ -4207,6 +4207,11 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     at the border was her plan to come there. A story written by hand (`from-story.mjs`) may carry `development`, a sentence on what has
     happened since: no Reel from before its `published` stands in its way then. It is for what the owner's rule names, a new thing, and
     not for telling the same one again.
+242. **A place strap on the wrong photograph** (28 December 2026, seen before it was passed). "Petrapole, West Bengal · Monday" was true of the
+    photograph the Reel opened on, but after the opening line the first photograph is another shot, and it was one of policemen in
+    Bangladesh. `strapOn` (lib/motion.mjs) counts as the page does and `--review` says which picture the strap stands on, in orange
+    when it is not the one the Reel opens on. The preview used before a film is asked for had shown the two photographs under one
+    name, since it printed the end of their addresses and the ends were the same: it prints the picture's number now.
 
 ## What still grows
 
