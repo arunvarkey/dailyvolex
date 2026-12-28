@@ -12911,6 +12911,7 @@ ok('and the word above the headline follows the desk',
   const pics = [{ url: 'https://a.com/prize.jpg', pageUrl: 'https://a.com/kshitij-naveed-kauls-late-birdie-blitz-at-tata-open/' }, { url: 'https://b.com/Shubhankar-Sharma.jpg', pageUrl: 'https://b.com/x' }, { url: 'https://a.com/WhatsApp-Image.jpeg', pageUrl: 'https://a.com/shubhankar-sharma-displays-affinity-for-tata-open/' }];
   const over = shown => underAnother(pics, shown, [0.4, 5, 10, 15], story, lead).map(x => [x.picture, x.sure, story.told.indexOf(x.line)]);
   ok('a picture of the rival, by its own name, is told of under the winner’s words', JSON.stringify(over([[0, 0], [5, 1], [10, 1], [15, 0]])) === '[[1,true,0]]');
+  ok('… and he may stand where he is “Sharma”, or “the other man”', ['while Sharma slipped once', 'while the other man slipped once.'].every(l => !underAnother(pics, [[5, 1]], [0.4, 5], { hook: story.hook, told: [`Then came four birdies in a row, ${l}`, 'But his rival, Shubhankar Sharma, went past him.'] }, lead).length));
   ok('… one whose page is headed with his name is a hint', JSON.stringify(over([[0, 0], [5, 0], [10, 2], [15, 2]])) === '[[2,false,2]]');
   ok('… and nothing is said where he is named, of the winner’s own, of a place, or with nobody the story is about', !over([[0, 0], [5, 0], [10, 1], [15, 0]]).length && !underAnother(pics, [[5, 1]], [0.4, 5], story, null).length && !underAnother(pics, [[5, 1]], [], story, lead).length);
 }

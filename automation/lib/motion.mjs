@@ -327,6 +327,7 @@ export function namesThem(url, who) {
    named; anywhere else the listener takes them for the one the story is about. Its page alone is a hint (`sure` false): the
    page of a man shot by the police shows the drivers who stopped work for him. `shown`: [seconds, picture]; `partsAt`: when each
    part is said, the opening line first; `lead`: whoLeads(). Told to whoever looks. Pure. */
+const RIVAL = /\b(?:the other (?:man|woman|one|player|boat|side)|rivals?|opponents?|runner-up)\b/i;          // spoken of, though not by name
 export function underAnother(pictures = [], shown = [], partsAt = [], story = {}, lead = null) {
   if (!lead?.name || !partsAt.length) return [];
   const lines = [story.hook || '', ...(story.told || [])], people = new Map(), NAME = /((?:\b[\p{Ll}]+\s+)?)(\p{Lu}[\p{L}'’-]+(?:\s+\p{Lu}[\p{L}'’-]+)+)/gu;
@@ -337,7 +338,7 @@ export function underAnother(pictures = [], shown = [], partsAt = [], story = {}
   const out = [];
   pictures.forEach((p, i) => {
     const { who, sure } = whose(p) || {}; if (!who || who === lead.name) return;
-    for (const [t, k] of shown) if (k === i) { const n = Math.max(0, partsAt.filter(x => x <= t + 0.2).length - 1), line = lines[n] || ''; if (!line.includes(who) && !out.some(o => o.picture === i && o.line === line)) out.push({ picture: i, who, sure, line }); }
+    for (const [t, k] of shown) if (k === i) { const n = Math.max(0, partsAt.filter(x => x <= t + 0.2).length - 1), line = lines[n] || ''; if (!line.includes(who) && !line.includes(who.split(/\s+/).pop()) && !RIVAL.test(line) && !out.some(o => o.picture === i && o.line === line)) out.push({ picture: i, who, sure, line }); }
   });
   return out;
 }
