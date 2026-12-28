@@ -1353,6 +1353,7 @@ export function nextLook(last) {
    the head and the chin in the picture. Pure. */
 export const FACE_LEAST = 0.12, FACE_LIKE = 0.55, FACE_SPAN = 0.5;
 export function heldOnFaces(faces) {
+  faces = (faces || []).filter(f => !f.near);   // one seen only at the second look may be the batsman behind the bowler: no shot is held on it
   const most = Math.max(0, ...(faces || []).map(f => f.h)), near = (faces || []).filter(f => f.h >= FACE_LIKE * most);
   if (most < FACE_LEAST || near.length > 3) return null;
   const from = Math.min(...near.map(f => f.x - f.w / 2)), to = Math.max(...near.map(f => f.x + f.w / 2));
@@ -1364,7 +1365,7 @@ export function heldOnFaces(faces) {
 /* The head of whoever a wide photograph is of, their face too small to hold every shot on: { hair, chin }, 0 to 1 down the picture. For the
    opening's nearer shot only: Marcus Rashford, all of him before a full stand, lost the top of his head in it (2026-12-28). One face
    clearly nearer than any other, or null: a crowd has none. A little more is left above it, for a head thrown back. Pure. */
-export const HEAD_LEAST = 0.04, HEAD_LIKE = 0.7;
+export const HEAD_LEAST = 0.04, HEAD_LIKE = 0.8;
 export function headOf(faces) {
   const [one, next] = [...(faces || [])].sort((a, b) => b.h - a.h), in01 = x => Math.max(0, Math.min(1, x));
   if (!one || one.h < HEAD_LEAST || (next && next.h > HEAD_LIKE * one.h)) return null;

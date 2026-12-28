@@ -2,7 +2,8 @@
 
     python faces.py a.jpg b.jpg  ->  one line of JSON: [[{"x", "y", "w", "h", "score"}, ...], ...]
 
-x and y are the middle of the face, w and h its size, all 0 to 1 of the picture. Only where a face is: never whose.
+x and y are the middle of the face, w and h its size, all 0 to 1 of the picture; near is 1 for one seen only at the second
+look. Only where a face is: never whose.
 The model is automation/models/face_detection_full_range.tflite (MediaPipe, Apache 2.0); it takes a picture of 192 by
 192, and gives 48 by 48 places, each with a box and how sure it is. Needs ai-edge-litert, numpy and Pillow; without
 them nothing is printed, and the film is framed as it was before (automation/motion.mjs, facesIn).
@@ -20,7 +21,7 @@ except ImportError:
     from tflite_runtime.interpreter import Interpreter
 
 SIDE, CELLS, SURE, SAME = 192, 48, 0.6, 0.3
-PART_W, PART_H, SURE_NEAR = 0.5, 0.6, 0.7
+PART_W, PART_H, SURE_NEAR = 0.5, 0.6, 0.6
 PARTS = [(x, y) for y in (0, 0.4) for x in (0, 0.25, 0.5)]
 MODEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models", "face_detection_full_range.tflite")
 
@@ -76,7 +77,7 @@ def main(files):
                 for px, py in PARTS:
                     box = (int(px * im.width), int(py * im.height), int((px + PART_W) * im.width), int((py + PART_H) * im.height))
                     for f in look(im.crop(box), SURE_NEAR):
-                        seen.append({"x": px + f["x"] * PART_W, "y": py + f["y"] * PART_H, "w": f["w"] * PART_W, "h": f["h"] * PART_H, "score": f["score"]})
+                        seen.append({"x": px + f["x"] * PART_W, "y": py + f["y"] * PART_H, "w": f["w"] * PART_W, "h": f["h"] * PART_H, "score": f["score"], "near": 1})
                 for f in sorted(seen, key=lambda f: -f["score"]):
                     if all(overlap(f, g) < SAME for g in found):
                         found.append(f)

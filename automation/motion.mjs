@@ -344,7 +344,7 @@ export function facesIn(paths, python = process.env.DV_FACES || 'python3') {
     const found = JSON.parse(String(r.stdout || '').trim().split('\n').pop()); let k = 0;
     const seen = paths.map(p => (p ? found[k++] : null)), out = seen.map(f => (f ? heldOnFaces(f) : null));
     out.heads = seen.map(f => (f ? headOf(f) : null));   // for the opening's nearer shot, where no face is big enough to hold every shot on
-    say(`  faces: held on in ${out.filter(Boolean).length} of ${asked.length} pictures`);
+    say(`  faces: held on in ${out.filter(Boolean).length} of ${asked.length} pictures; a head to keep in the opening in ${out.heads.filter(Boolean).length}`);
     return out;
   } catch { say('  faces: the finder is not here; framed by the colour of skin'); return none; }
 }
