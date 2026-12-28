@@ -10458,7 +10458,11 @@
               "say": 4,
               "word": "India"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-28T11:03:06.608Z",
+            "made": "sports-6-moving"
+          }
         }
       ],
       "posts": [
@@ -11437,6 +11441,221 @@
             ]
           },
           "alone": "2026-12-28T10:55:14.735Z"
+        },
+        {
+          "kind": "video",
+          "id": "sports-6-moving",
+          "of": "sports-6",
+          "story": "Abhishek Sharma plays his 42nd T20 for India in a year, a world record",
+          "files": [
+            "data/editions/2026-12-28-midday/sports/6/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-28-midday/sports/6/moving-cover.jpg",
+          "poster": "data/editions/2026-12-28-midday/sports/6/moving-cover.jpg",
+          "small": "data/editions/2026-12-28-midday/sports/6/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-28-midday/caption-sports-6-moving.txt",
+          "alts": "",
+          "coverKey": "1|42 matches in one year",
+          "drawn": "2026-12-28T11:03:06.608Z",
+          "seconds": 37,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-28T11:03:06.608Z",
+            "script": "Three cricketers from Indonesia had held it together, with 41 matches each in 2025.",
+            "headline": "Abhishek Sharma plays his 42nd T20 for India in a year, a world record",
+            "figures": [
+              "3",
+              "41"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 21,
+            "signOff": "Is that too much cricket for one year?",
+            "asked": "[null,[{\"match\":\"Abhishek_Record-1\",\"say\":2,\"word\":\"Abhishek\"},{\"match\":\"image-1792049814610\",\"say\":3,\"word\":\"whole\"},{\"match\":\"652f69634501dea59e1dd62c6ac43b2b\",\"say\":4,\"word\":\"India\"}],null]",
+            "pagesAt": "2026-12-28T10:20:50.325Z",
+            "send": "someone who never misses a match",
+            "better": [
+              "The opening comes closer to a face and keeps the whole of it, hair to chin",
+              "An animal, a building or a thing that is named is shown as it is named",
+              "A few people counted stand in a row, and no date runs off the page",
+              "Nobody's face is on the screen under words about a crime",
+              "No advert, no logo and no chart is taken for a photograph"
+            ],
+            "measured": {
+              "shot": 3.1,
+              "wpm": 164,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.58,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 6.52,
+              "quiet": false
+            },
+            "hook": "He was out for six, and still broke a world record.",
+            "heard": 0.8777489177489178,
+            "look": "top",
+            "mood": "sport",
+            "music": "news bed, light",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.5,
+                4
+              ],
+              [
+                6.2,
+                4
+              ],
+              [
+                8.2,
+                4
+              ],
+              [
+                11.2,
+                4
+              ],
+              [
+                13.9,
+                1
+              ],
+              [
+                16.8,
+                1
+              ],
+              [
+                19,
+                5
+              ],
+              [
+                21.1,
+                5
+              ],
+              [
+                23.3,
+                3
+              ],
+              [
+                26.4,
+                6
+              ],
+              [
+                28.4,
+                2
+              ],
+              [
+                31.1,
+                7
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              3.8,
+              13.9,
+              21.7,
+              28.4
+            ],
+            "narration": "He was out for six, and still broke a world record. Ferdinando Banunaek, Danilson Hawoe and Dharma Kesuma had held it together, for Indonesia, with 41 T20 internationals each in 2025. Abhishek Sharma drew level with them in Cuttack, and went past them in Pune on Sunday, with his 42nd of 2026. That was a quiet end, but over the whole year he made more than 1,200 runs, with two hundreds and eight fifties. India won all three matches against Sri Lanka, and the record to beat is now 42.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Ferdinando",
+                "kind": "list",
+                "title": "41 matches each in 2025",
+                "items": [
+                  {
+                    "label": "Ferdinando Banunaek"
+                  },
+                  {
+                    "label": "Danilson Hawoe"
+                  },
+                  {
+                    "label": "Dharma Kesuma"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 2,
+                "word": "42nd",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "2025",
+                    "t": "41 each, three Indonesians"
+                  },
+                  {
+                    "y": "2026",
+                    "t": "42, Abhishek Sharma"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "1,200",
+                "kind": "list",
+                "title": "His 2026 for India",
+                "items": [
+                  {
+                    "label": "More than 1,200 runs"
+                  },
+                  {
+                    "label": "Two hundreds"
+                  },
+                  {
+                    "label": "Eight fifties"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "record",
+                "kind": "number",
+                "big": "42",
+                "small": "is the record to beat",
+                "icon": "trophy"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://cdn3.wionews.com/prod/wion/images/2026/20261227/image-1798382262068.jpg?imwidth=1200&imheight=900",
+                "pageUrl": "https://www.wionews.com/sports/abhishek-sharma-sets-record-for-most-t20i-appearances-in-a-calendar-year-1798379497108",
+                "look": "b1d3d959d3a66169",
+                "middle": "6ab159b89147e8ec"
+              },
+              {
+                "url": "https://static.india.com/wp-content/uploads/2026/12/Abhishek_Record-1.jpg",
+                "pageUrl": "https://www.india.com/sports/cricket/abhishek-sharma-breaks-world-record-vs-sri-lanka-becomes-cricketer-with-most-appearances-in-a-year-in-t20i-cricket-8557324/",
+                "look": "195a8fa59b32b238",
+                "middle": "389606c79870783c"
+              },
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/08dbab78884c02082a83796362ef733119a54497d2ff8d6e1d5e385e55fbd779/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fwillow_sports_articles_673%2F652f69634501dea59e1dd62c6ac43b2b.jpg",
+                "pageUrl": "https://sports.yahoo.com/general/articles/abhishek-sharma-creates-history-equals-093200837.html",
+                "look": "376e8a8c3537133f",
+                "middle": "6b6d8d9db5a32b5b"
+              },
+              {
+                "url": "https://cdn3.wionews.com/prod/wion/images/2026/20261015/image-1792049814610.jpg?imwidth=1200&imheight=900",
+                "pageUrl": "https://www.wionews.com/sports/abhishek-sharma-sets-all-time-record-for-most-t20i-sixes-in-a-year-1792049126264",
+                "look": "262a0a8726236127",
+                "middle": "434b0ba567696165",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 0.953,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -12023,6 +12242,6 @@
     "4 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T10:58:22.193Z",
-  "revisedAt": "2026-12-28T10:58:21.933Z",
+  "revisedAt": "2026-12-28T11:03:06.608Z",
   "checkedAt": "2026-12-28T10:58:22.193Z"
 }
