@@ -4179,6 +4179,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     And for the rest of that hour no face was held in any film: `headOf` was called and never brought in, and the `catch` round it said "the
     finder is not here", as if the builder were at fault. The tests had read the words of the code and not run it. Only an answer that cannot
     be read is now called a missing finder, and a test runs `facesIn` with a small script standing in for it.
+235. **Wikimedia is asked under our own name** (28 December 2026). `downloadImage` has two ways of saying who asks: as a browser, for a
+    publisher's server, and as DailyVolex, for Wikimedia's, which blocks the first kind. The lead picture of a Wikipedia article named by hand
+    is taken in the same loop as the newsrooms' and was asked for as a browser, once: the Mettur Dam was refused ("429") in two films, and
+    protesters stood under the words about the river. The address decides now, and it is asked three times.
 
 ## What still grows
 

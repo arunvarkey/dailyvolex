@@ -472,6 +472,7 @@ export async function findImage(headline, { fetchImpl = fetch, timeoutMs = 20000
    called it an octet-stream, and was turned away (2026-12-27). Pure. */
 export const pictureIn = b => (b?.[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff ? 'jpeg' : b?.[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47 ? 'png'
   : b?.length > 12 && String.fromCharCode(...b.subarray(0, 4)) === 'RIFF' && String.fromCharCode(...b.subarray(8, 12)) === 'WEBP' ? 'webp' : null);
+export const WIKIMEDIA = /^https?:\/\/(?:[^/]*\.)?(?:wikimedia|wikipedia)\.org\//i;
 export async function downloadImage(url, destPath, {
   fetchImpl = fetch, maxBytes = 30_000_000, publisher = false, referer = null,
 } = {}) {
@@ -485,8 +486,10 @@ export async function downloadImage(url, destPath, {
    * agent, because Wikimedia asks for one and a request dressed as a browser
    * is the kind they block. The caller knows which it has; the candidate
    * carries its licence. */
+  /* And whatever the caller says, the address itself knows: the lead picture of a Wikipedia article named by hand came in among a publisher's
+     and was asked for as a browser, and the Mettur Dam was lost to "HTTP 429" from two films running (2026-12-28). */
   const res = await fetchImpl(url, {
-    headers: publisher ? imageHeaders(referer) : botHeaders(),
+    headers: publisher && !WIKIMEDIA.test(String(url)) ? imageHeaders(referer) : botHeaders(),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
 

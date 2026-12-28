@@ -62,7 +62,7 @@ import { finder, nameIn, willNotBeRead } from './lib/roundabout.mjs';
 import { fetchFeed } from './lib/rss.mjs';
 import { lettered, wordsOn } from './lib/letters.mjs';
 import { isPng, pngsLast, PNG_WHILE, coverageFeeds, otherReports, isStockish, isPlate, plateAsked, fileWanted, fileByAddress } from './lib/newspics.mjs';
-import { downloadImage } from './lib/imagery.mjs';
+import { downloadImage, WIKIMEDIA } from './lib/imagery.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
 import { neverShown, outOfPlace, stripsOf, STRIPS_W, STRIPS_H, signOffOf, cutFor, faceIn, askedOf, oldPicture, fromOlderPage, markedAt, newsroomsOf, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
@@ -608,7 +608,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
       n++;
       const raw = join(dir, `${key}-c${n}.raw`), out = join(dir, `${key}-c${n}.jpg`);
       try {
-        const { bytes } = await askedThrice(() => downloadImage(url, raw, { publisher: true, referer: g.pageUrl }), g.had || g.named ? 3 : 1);
+        const { bytes } = await askedThrice(() => downloadImage(url, raw, { publisher: true, referer: g.pageUrl }), g.had || g.named || WIKIMEDIA.test(url) ? 3 : 1);
         if (bytes < 12_000 || !normalise(raw, out, cutFor(story, url))) continue;
         const before = distinctPictures(found).length;
         take(out, url, g.pageUrl);

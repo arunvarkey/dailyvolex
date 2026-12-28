@@ -12927,6 +12927,13 @@ ok('and the word above the headline follows the desk',
   ok('a picture a Reel had before is asked for three times, and a new one once', third === 'here' && waits.length === 2 && gave === 'gone' && once === 1);
 }
 
+/* The Mettur Dam, asked of Wikimedia as a browser, was refused in two films running (2026-12-28). */
+{
+  const { downloadImage: get } = await import('./lib/imagery.mjs'), said = [], ask = async (u, o) => { said.push(o.headers['user-agent']); return { ok: false, status: 429 }; };
+  for (const u of ['https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Mettur_dam.jpg/1920px-Mettur_dam.jpg?utm_source=en', 'https://upload.wikimedia.org/a.jpg', 'https://news.org/wikimedia.org/a.jpg']) await get(u, '/dev/null', { publisher: true, fetchImpl: ask }).catch(() => {});
+  ok("Wikimedia is asked for a picture under our own name, whoever asks, and more than once", /DailyVolex/.test(said[0]) && /DailyVolex/.test(said[1]) && /Mozilla/.test(said[2]) && /g\.had \|\| g\.named \|\| WIKIMEDIA\.test\(url\) \? 3 : 1/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')));
+}
+
 /* A photograph whose server called it an octet-stream was turned away (Sooryavanshi, 2026-12-27). */
 {
   const { downloadImage: get, pictureIn } = await import('./lib/imagery.mjs'), { tmpdir } = await import('node:os'), to = join(tmpdir(), `dv-octet-${process.pid}`);
