@@ -18,6 +18,8 @@
 
 import { searchCommons } from './commons.mjs';
 import { imageHeaders, botHeaders } from './agent.mjs';
+import { spawnSync } from 'node:child_process';
+import { renameSync, existsSync } from 'node:fs';
 
 const API = 'https://api.openverse.org/v1/images/';
 const USABLE = ['cc0', 'pdm', 'by'];
@@ -472,6 +474,33 @@ export async function findImage(headline, { fetchImpl = fetch, timeoutMs = 20000
    called it an octet-stream, and was turned away (2026-12-27). Pure. */
 export const pictureIn = b => (b?.[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff ? 'jpeg' : b?.[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47 ? 'png'
   : b?.length > 12 && String.fromCharCode(...b.subarray(0, 4)) === 'RIFF' && String.fromCharCode(...b.subarray(8, 12)) === 'WEBP' ? 'webp' : null);
+/* A photograph standing up is sent by some newsrooms lying down, with a black bar at each side: the burnt guest house in Kabir Nagar, on its card
+   (28 December 2026). The bars are no part of it. Found in a small grey copy: columns with nothing in them but black, about as many at the one
+   side as at the other, at least a twenty-fifth of the width each, and the photograph beginning at once beside them. The same for a bar above
+   and below. A photograph taken at night has black in it too, but not two such edges. The part that is the photograph, 0 to 1, or null. Pure. */
+const BLACK = 14, EDGE = 0.6;   // a straight edge: three fifths of the line beside the bar is lit, where the moon in a black sky has a round one
+export function barsIn(grey, w, h) {
+  const line = (n, at) => { let most = 0, lit = 0; for (let i = 0; i < n; i++) { const v = grey[at(i)]; if (v > most) most = v; if (v > BLACK) lit++; } return { most, lit: lit / n }; };
+  const cols = Array.from({ length: w }, (_, x) => line(h, y => y * w + x)), rows = Array.from({ length: h }, (_, y) => line(w, x => y * w + x));
+  const run = list => { let n = 0; while (n < list.length && list[n].most <= BLACK) n++; return n; };
+  const pair = (list, size) => { const a = run(list), b = run([...list].reverse()); if (a + b >= size * 0.75 || Math.min(a, b) < size * 0.04 || Math.abs(a - b) > Math.max(2, size * 0.03)) return null;
+    // One column may be half bar and half photograph: the one after it is all photograph.
+    return (list[a + 1]?.lit ?? 0) >= EDGE && (list[size - b - 2]?.lit ?? 0) >= EDGE ? [(a + 1) / size, (size - a - b - 2) / size] : null; };
+  const x = pair(cols, w), y = pair(rows, h);
+  return x || y ? { left: x ? x[0] : 0, width: x ? x[1] : 1, top: y ? y[0] : 0, height: y ? y[1] : 1 } : null;
+}
+/* The file without them; left as it is where there are none, or nothing here can look (no ffmpeg). */
+export function withoutBars(path) {
+  try {
+    const W = 200, H = 120, grey = spawnSync('ffmpeg', ['-v', 'error', '-i', path, '-frames:v', '1', '-vf', `scale=${W}:${H}:flags=area,format=gray`, '-f', 'rawvideo', '-'], { maxBuffer: 1 << 20, timeout: 20000 }).stdout;
+    if (!grey || grey.length !== W * H) return false;
+    const b = barsIn(grey, W, H); if (!b) return false;
+    const out = `${path}.cut.jpg`, r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', path, '-frames:v', '1', '-vf', `crop=iw*${b.width.toFixed(4)}:ih*${b.height.toFixed(4)}:iw*${b.left.toFixed(4)}:ih*${b.top.toFixed(4)}`, '-q:v', '2', out], { timeout: 20000 });
+    if (r.status !== 0 || !existsSync(out)) return false;
+    renameSync(out, path); return true;
+  } catch { return false; }
+}
+
 export const WIKIMEDIA = /^https?:\/\/(?:[^/]*\.)?(?:wikimedia|wikipedia)\.org\//i;
 export async function downloadImage(url, destPath, {
   fetchImpl = fetch, maxBytes = 30_000_000, publisher = false, referer = null,
@@ -504,5 +533,6 @@ export async function downloadImage(url, destPath, {
   if (buf.length > maxBytes) throw new Error(`too large (${(buf.length / 1048576).toFixed(1)} MB)`);
 
   await writeFile(destPath, buf);
+  withoutBars(destPath);
   return { bytes: buf.length, type };
 }

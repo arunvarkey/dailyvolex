@@ -4190,6 +4190,9 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     Put in `lib/motion.mjs` it brought in `lib/countries.mjs`, that `lib/tags.mjs`, that `lib/ours.mjs`, that `lib/motion.mjs` again; the tests
     take the files in one order and passed, and `from-story.mjs` takes them in another and would not start. Now each script and each file of
     `lib/` is started by itself in the tests.
+237. **Black bars are cut off a photograph** (28 December 2026). One standing up is sent lying down by some newsrooms, with black at each side:
+    the burnt guest house in Kabir Nagar was so on its card. `barsIn` finds two such edges in a small grey copy (`lib/imagery.mjs`) and
+    `withoutBars` cuts them as the picture is fetched, for cards and Reels alike. Of 272 cards of the last days it would have touched none.
 
 ## What still grows
 

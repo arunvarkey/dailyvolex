@@ -12950,6 +12950,15 @@ ok('and the word above the headline follows the desk',
   ok('a picture a Reel had before is asked for three times, and a new one once', third === 'here' && waits.length === 2 && gave === 'gone' && once === 1);
 }
 
+/* A guest house in Delhi stood on its card between two black bars (2026-12-28). */
+{
+  const { barsIn } = await import('./lib/imagery.mjs'), W = 200, H = 120, draw = f => Uint8Array.from({ length: W * H }, (_, i) => f(i % W, Math.floor(i / W))), lit = (x, y) => 60 + (x * 7 + y * 13) % 120;
+  const sides = barsIn(draw((x, y) => (x < 35 || x >= 164 ? 3 : lit(x, y))), W, H), above = barsIn(draw((x, y) => (y < 14 || y >= 106 ? 0 : lit(x, y))), W, H);
+  ok('black bars at the two sides of a photograph, or above and below it, are no part of it; a dark night, a bar at one side or a thin line are left alone', Math.abs(sides.left - 0.18) < 0.01 && Math.abs(sides.width - 0.635) < 0.02 && sides.height === 1 && above.width === 1 && above.top > 0.11 && above.height < 0.78
+    && barsIn(draw(lit), W, H) === null && barsIn(draw((x, y) => (x < 40 ? 0 : lit(x, y))), W, H) === null && barsIn(draw((x, y) => (Math.hypot(x - 100, y - 60) < 40 ? 200 : 4)), W, H) === null && barsIn(draw((x, y) => (x < 5 || x >= 195 ? 0 : lit(x, y))), W, H) === null && barsIn(draw(() => 0), W, H) === null
+    && /withoutBars\(destPath\)/.test(readFileSync(new URL('./lib/imagery.mjs', import.meta.url), 'utf8')));
+}
+
 /* The Mettur Dam, asked of Wikimedia as a browser, was refused in two films running (2026-12-28). */
 {
   const { downloadImage: get } = await import('./lib/imagery.mjs'), said = [], ask = async (u, o) => { said.push(o.headers['user-agent']); return { ok: false, status: 429 }; };
