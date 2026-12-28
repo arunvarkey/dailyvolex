@@ -8483,7 +8483,7 @@
           "scenes": [
             {
               "say": 1,
-              "word": "Kirinda",
+              "word": "struggling",
               "kind": "map",
               "map": "world",
               "marks": [
@@ -8538,11 +8538,25 @@
             },
             {
               "say": 4,
-              "word": "hour",
-              "kind": "number",
-              "big": "An hour or more",
-              "small": "to pull it to the beach",
-              "icon": "clock"
+              "word": "divers",
+              "kind": "list",
+              "title": "How they did it",
+              "steps": true,
+              "stay": true,
+              "items": [
+                {
+                  "label": "Out to it by boat",
+                  "icon": "ship"
+                },
+                {
+                  "label": "A rope round it",
+                  "icon": "anchor"
+                },
+                {
+                  "label": "An hour or more of pulling",
+                  "icon": "clock"
+                }
+              ]
             }
           ],
           "byHand": true,
@@ -8584,7 +8598,29 @@
             "12008a343260d432"
           ],
           "pagesAt": "2026-12-28T01:42:59.424Z",
-          "openWith": "Saving-a-Drowning-elephant"
+          "openWith": "Saving-a-Drowning-elephant",
+          "pictureAt": [
+            {
+              "match": "Saving-a-Drowning",
+              "say": 4,
+              "word": "How"
+            },
+            {
+              "match": "Saving-a-Drowning",
+              "say": 5,
+              "word": "once"
+            },
+            {
+              "match": "37a36403",
+              "say": 2,
+              "word": "Elephants"
+            },
+            {
+              "match": "37a36403",
+              "say": 3,
+              "word": "found"
+            }
+          ]
         }
       ],
       "posts": [
