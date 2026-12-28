@@ -23,7 +23,6 @@
  * (automation/motion-frame.html) and scores it (lib/score.mjs).
  */
 
-import { countriesIn } from './countries.mjs';
 import { sceneAt } from './scenes.mjs';
 import { groupOf } from './timing.mjs';
 import { detailLinesOf, moreLinesOf } from './compose.mjs';
@@ -325,18 +324,6 @@ export function namesAnother(url, page, story) {
     if (slug.some((w, j) => like(w, a) && like(slug[j + 1] || '', b))) return `${a} ${b}`;
   }
   return null;
-}
-/* A picture whose own name says another country: "Displaced Palestinians gather to receive a hot meal …" stood three times in a Reel of a
-   market struck in Yemen, off a live page named by hand (2026-12-28, seen before it was sent). Only where the story says a country of its own,
-   and only in the file's own name, not its page's. Of 499 pictures of the lists kept it says two: that one, and a deer in Jerusalem's zoo, a file
-   picture, which is not asked. Left out: names that are people's or things' as well. The countries it names, or null. Pure. */
-const ALSO_NAMES = /^(?:India|Chad|Turkey|Jordan|Georgia|Niger|Mali)$/;
-export function fromElsewhere(url, story) {
-  let file = String(url || '').split(/[?#]/)[0].split('/').pop() || ''; try { file = decodeURIComponent(file); } catch {}
-  const title = slugOf(file.replace(/\.[a-z]{3,4}$/i, '').replace(/([a-z])([A-Z])/g, '$1 $2')).replace(/-/g, ' ').replace(/\b[a-z]/g, c => c.toUpperCase());
-  const there = [...countriesIn(title)].filter(c => !ALSO_NAMES.test(c)); if (!there.length) return null;
-  const own = countriesIn([story?.headline, story?.display, story?.original, story?.summary, story?.hook, story?.ours, ...(story?.told || []), ...(story?.details || []), ...(story?.more || []).flat(), ...(story?.looked || []).map(f => f?.say || ''), ...(story?.sources || []).map(x => x?.title || '')].join('. '));
-  return own.size && !there.some(c => own.has(c)) ? there : null;
 }
 export function openingOf(pics, asked = null, who = null) {
   const list = pics || [], light = list.map(p => (p?.file ? -1 : p?.light ?? 0));

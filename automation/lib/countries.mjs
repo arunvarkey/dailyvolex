@@ -43,3 +43,18 @@ export function elsewhereThan(a, b) {
   const A = countriesIn(a), B = countriesIn(b);
   return A.size > 0 && B.size > 0 && ![...A].some(c => B.has(c));
 }
+
+/* A picture whose own name says another country: "Displaced Palestinians gather to receive a hot meal …" stood three times in a Reel of a
+   market struck in Yemen, off a live page named by hand (2026-12-28, seen before it was sent). Only where the story says a country of its own,
+   and only in the file's own name, not its page's. Of 499 pictures of the lists kept it says two: that one, and a deer in Jerusalem's zoo, a file
+   picture, which is not asked. Left out: names that are people's or things' as well. The countries it names, or null. It is here
+   and not in lib/motion.mjs, which lib/tags.mjs waits for: put there, half the tools would not start for a quarter of an hour. Pure. */
+const ALSO_NAMES = /^(?:India|Chad|Turkey|Jordan|Georgia|Niger|Mali)$/;
+export function fromElsewhere(url, story) {
+  let file = String(url || '').split(/[?#]/)[0].split('/').pop() || ''; try { file = decodeURIComponent(file); } catch {}
+  const slugOf = x => String(x || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const title = slugOf(file.replace(/\.[a-z]{3,4}$/i, '').replace(/([a-z])([A-Z])/g, '$1 $2')).replace(/-/g, ' ').replace(/\b[a-z]/g, c => c.toUpperCase());
+  const there = [...countriesIn(title)].filter(c => !ALSO_NAMES.test(c)); if (!there.length) return null;
+  const own = countriesIn([story?.headline, story?.display, story?.original, story?.summary, story?.hook, story?.ours, ...(story?.told || []), ...(story?.details || []), ...(story?.more || []).flat(), ...(story?.looked || []).map(f => f?.say || ''), ...(story?.sources || []).map(x => x?.title || '')].join('. '));
+  return own.size && !there.some(c => own.has(c)) ? there : null;
+}

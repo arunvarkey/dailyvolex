@@ -4187,6 +4187,9 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     opened; but one named by hand is, and Middle East Eye's gave the Reel of a market struck in Taiz a queue for food in Gaza, three times. The
     file's own name said so. `fromElsewhere` reads the countries in it (`lib/countries.mjs`) and passes over one that names a country the
     story does not, when the story names one. Of 499 pictures it stops that one; a file picture asked for by hand is not asked.
+    Put in `lib/motion.mjs` it brought in `lib/countries.mjs`, that `lib/tags.mjs`, that `lib/ours.mjs`, that `lib/motion.mjs` again; the tests
+    take the files in one order and passed, and `from-story.mjs` takes them in another and would not start. Now each script and each file of
+    `lib/` is started by itself in the tests.
 
 ## What still grows
 

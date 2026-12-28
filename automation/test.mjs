@@ -12863,14 +12863,24 @@ ok('and the word above the headline follows the desk',
     && ['By Monday Singapore was under water.', 'By New Year Singapore will have charged two people.', 'By Christmas Eve Singapore had charged them.', 'By order of the court Singapore is to pay.', 'By Gao Yuan and others.'].every(x => w(x) === x));
 }
 
+/* A circle of files waiting for each other: this test, which takes them all in one order, had passed, and from-story.mjs would not start (2026-12-28).
+   Each script's own files are brought in as it brings them, in a process of its own, and so is each file of lib/ alone. */
+{
+  const { execFile } = await import('node:child_process'), { readdirSync } = await import('node:fs'), here = new URL('./', import.meta.url), scripts = readdirSync(here).filter(f => /\.mjs$/.test(f) && !/^test/.test(f)), libs = readdirSync(new URL('./lib/', here)).filter(f => /\.mjs$/.test(f));
+  const jobs = [...libs.map(f => [f, [`./lib/${f}`]]), ...scripts.map(f => [f, [...readFileSync(new URL(f, here), 'utf8').matchAll(/^import [^;]*?from '(\.\/lib\/[^']+)'/gm)].map(m => m[1])]).filter(([, l]) => l.length)], stuck = [];
+  const one = ([name, list]) => new Promise(done => execFile(process.execPath, ['--input-type=module', '-e', list.map(l => `import '${new URL(l, here).href}';`).join(' ')], { timeout: 60000 }, (e, out, err) => { if (/ReferenceError|SyntaxError/.test(err)) stuck.push(name); done(); }));
+  await Promise.all(Array.from({ length: 8 }, async () => { while (jobs.length) await one(jobs.pop()); }));
+  ok('every script and every file of lib/ starts by itself: no two wait for each other', !stuck.length, stuck.join(', '));
+}
+
 /* A queue for food in Gaza in a Reel of a market struck in Yemen (2026-12-28). */
 {
-  const { fromElsewhere } = await import('./lib/motion.mjs'), yemen = { headline: 'A market in Taiz, Yemen, is hit, and each side blames the other', told: ['It says that Saudi Arabia did it.'] };
+  const { fromElsewhere } = await import('./lib/countries.mjs'), yemen = { headline: 'A market in Taiz, Yemen, is hit, and each side blames the other', told: ['It says that Saudi Arabia did it.'] };
   const gaza = 'https://m.net/sites/default/files/2026-12/Displaced%20Palestinians%20gather%20to%20receive%20a%20hot%20meal%20distributed%20by%20a%20charity%20kitchen.jpg';
   ok('a picture whose own name says another country than the story is passed over, and one that says none, or its own, is not', fromElsewhere(gaza, yemen)?.join() === 'Palestine'
     && !fromElsewhere('https://a.com/2026-12-27T163257Z_1_RTROPTP_3_IRAN-CRISIS-YEMEN-TAIZ.JPG', yemen) && !fromElsewhere('https://a.com/11-killed-reported-saudi-strike.jpg', yemen) && !fromElsewhere('https://a.com/live/gaza/19265-7005.jpg', yemen)
     && !fromElsewhere('https://a.com/rashford-england.jpg', { headline: 'Rashford scores for Manchester United at last' }) && !fromElsewhere('https://a.com/dinner-turkey.jpg', yemen)
-    && /g\.file \? null : tries\.filter/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')) && /namesAnother, fromElsewhere, spec as specOf/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')));
+    && /g\.file \? null : tries\.filter/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')) && /import \{ fromElsewhere \} from '\.\/lib\/countries\.mjs'/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')));
 }
 
 /* Vaidehee Chaudhari's picture over Sahaja Yamalapalli's title, off a page that named them both (2026-12-27). */
