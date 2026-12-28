@@ -4251,6 +4251,12 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 
 253. **A hung download does not hold every film (28 December).** Setting the voice up took two minutes in eighteen runs that day and 24 in the nineteenth, and the evening's films stood behind it. It is given up on after six minutes and tried once more (`motion.yml`).
 
+254. **Two stories were given one number.** 28 December 2026: a story written by hand went on the evening's list as `science-3` at 14:32, and at
+   14:35 the top-up, built from the list as it stood before, sent a `science-3` of its own. The merge (lib/merge.mjs) knows a post by its id, so it
+   took the two for one: the second's cards were painted over the first's, whose story stayed on the list with no post, and no Reel was made of it.
+   `renumber` now looks for a number both sides gave out since they parted; the run still pushing takes the next free one, and `push-data.sh`
+   moves its cards, caption and film there and puts back what main had. The race is run for real in `test-push.mjs`.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -11831,6 +11831,13 @@ ok('and the word above the headline follows the desk',
     mergeEdition(base, gone, copy()).sections[0].posts.length === 0
     && mergeEdition(base, gone, kept).sections[0].posts.length === 0
     && mergeEdition(base, kept, gone).sections[0].posts[0]?.caption === 'c.txt');
+  // The same number given out on both sides to one story, its headline written over on one: one post, not two.
+  const { renumber } = await import('./lib/merge.mjs');
+  const one = (h, link) => { const e = copy(); e.sections[0].stories.push(st(link, { headline: h })); e.sections[0].posts.push({ id: 'world-3', kind: 'carousel', story: h }); return e; };
+  ok('a number both sides gave to the same story stays; two stories under one number are told apart',
+    renumber(base, one('C', 'C'), one('C, in our words', 'C')).moved.length === 0
+    && JSON.stringify(renumber(base, one('C', 'C'), one('D', 'D')).moved) === '[{"section":"world","from":3,"to":4}]'
+    && renumber(one('C', 'C'), one('C', 'C'), one('D', 'D')).moved.length === 0);
   ok('a list nobody else changed is this run\'s, as it was',
     JSON.stringify(mergeEdition(base, ours, copy())) === JSON.stringify(ours));
 }

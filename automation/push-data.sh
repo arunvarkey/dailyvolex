@@ -97,8 +97,23 @@ mapfile -d '' -t CHANGED < <(git diff --name-only -z HEAD~1 HEAD 2>/dev/null)
 # be made, our copy stands, as before.
 BASE=$(git rev-parse HEAD~1 2>/dev/null || true)
 
+# A number both runs gave to a story of their own (lib/merge.mjs, renumber): this run's cards and caption go to the number its post
+# has now, and what main has under the old one is put back. $1 and $2 are how the paths begin, before and after.
+move_out() {
+  local i c new
+  for i in "${!CHANGED[@]}"; do
+    c="${CHANGED[$i]}"
+    case "$c" in "$1"*) ;; *) continue ;; esac
+    new="$2${c#"$1"}"
+    mkdir -p "$(dirname "$new")"
+    [ -e "$c" ] && mv "$c" "$new"
+    git checkout -q origin/main -- "$c" 2>/dev/null || true
+    CHANGED[$i]="$new"
+  done
+}
+
 merge_lists() {
-  local f tmp
+  local f tmp from to
   [ -n "$BASE" ] || return 0
   for f in "${CHANGED[@]}"; do
     case "$f" in data/editions/*/edition.json) ;; *) continue ;; esac
@@ -109,8 +124,11 @@ merge_lists() {
     tmp=$(mktemp -d)
     git show "$BASE:$f" > "$tmp/base.json"
     git show "origin/main:$f" > "$tmp/theirs.json"
-    if node automation/merge-edition.mjs "$tmp/base.json" "$f" "$tmp/theirs.json"; then
+    if node automation/merge-edition.mjs "$tmp/base.json" "$f" "$tmp/theirs.json" > "$tmp/moved.txt"; then
       echo "merged $f with what landed on main meanwhile"
+      while IFS=$'\t' read -r from to; do
+        [ -n "$from" ] && [ -n "$to" ] && { move_out "$from" "$to"; echo "  $from is another story's on main — ours goes to $to"; }
+      done < "$tmp/moved.txt"
     else
       echo "could not merge $f — this run's copy stands" >&2
     fi

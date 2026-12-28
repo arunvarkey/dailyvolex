@@ -5568,21 +5568,18 @@
           "score": 10.75,
           "addedAt": "2026-12-28T14:34:38.073Z",
           "articlePhotoError": "Bar and Bench: the article declares no picture",
-          "photo": {
-            "path": "work/photos/india/photo-india-26.jpg",
-            "credit": "Photo: The Tribune",
-            "license": "publisher",
-            "pageUrl": "https://www.tribuneindia.com/news/punjab/punjab-government-to-move-high-court-against-custody-parole-to-khadoor-sahib-mp-amritpal/",
-            "query": "(the article)",
-            "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWMyMGY3YzAwLTAyODQtMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
-            "size": "800×592",
-            "edge": 800,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “High Court quashes order granting custody parole to Amritpal Singh”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “High Court quashes order granting custody parole to Amritpal Singh”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.tribuneindia.com/news/punjab/punjab-government-to-move-high-court-against-custody-parole-to-khadoor-sahib-mp-amritpal/",
+            "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWMyMGY3YzAwLTAyODQtMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc="
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         },
         {
           "headline": "CM Joseph Vijay to lead all-party T.N. delegation to meet PM on Mekedatu dam issue",
@@ -5724,7 +5721,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “CM Joseph Vijay to lead all-party T.N. delegation to meet PM on Mekedatu dam issue”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “CM Joseph Vijay to lead all-party T.N. delegation to meet PM on Mekedatu dam issue”. The card carries the photograph published with the report.",
+          "withdrawn": "party leaders' meeting and what they will ask the prime minister: talk, not news of the people; the drought behind it is told already"
         },
         {
           "headline": "‘Deeply concerning’: India calls for restraint, dialogue after US strikes against Cuba",
@@ -8359,29 +8357,9 @@
           ],
           "cover": "data/editions/2026-12-28-evening/india/25/slide-1.jpg",
           "small": "data/editions/2026-12-28-evening/india/25/small.jpg",
-          "drawn": "2026-12-28T14:34:58.450Z",
+          "drawn": "2026-12-28T14:37:12.742Z",
           "alts": "data/editions/2026-12-28-evening/india/25/alt.json",
           "caption": "data/editions/2026-12-28-evening/caption-india-25.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-26",
-          "story": "CM Joseph Vijay to lead all-party T.N. delegation to meet PM on Mekedatu dam issue",
-          "files": [
-            "data/editions/2026-12-28-evening/india/26/slide-1.jpg",
-            "data/editions/2026-12-28-evening/india/26/slide-2.jpg",
-            "data/editions/2026-12-28-evening/india/26/slide-3.jpg",
-            "data/editions/2026-12-28-evening/india/26/slide-4.jpg",
-            "data/editions/2026-12-28-evening/india/26/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-28-evening/india/26/slide-1.jpg",
-          "small": "data/editions/2026-12-28-evening/india/26/small.jpg",
-          "drawn": "2026-12-28T14:35:02.967Z",
-          "alts": "data/editions/2026-12-28-evening/india/26/alt.json",
-          "caption": "data/editions/2026-12-28-evening/caption-india-26.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -14750,7 +14728,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Baawri trailer: Taapsee and Sakshi turn saas-bahu detectives”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Baawri trailer: Taapsee and Sakshi turn saas-bahu detectives”. The card carries the photograph published with the report.",
+          "withdrawn": "publicity for a film"
         }
       ],
       "posts": [
@@ -15055,26 +15034,6 @@
               "Where and when, on the first picture"
             ]
           }
-        },
-        {
-          "kind": "carousel",
-          "id": "entertainment-3",
-          "story": "Baawri trailer: Taapsee and Sakshi turn saas-bahu detectives",
-          "files": [
-            "data/editions/2026-12-28-evening/entertainment/3/slide-1.jpg",
-            "data/editions/2026-12-28-evening/entertainment/3/slide-2.jpg",
-            "data/editions/2026-12-28-evening/entertainment/3/slide-3.jpg",
-            "data/editions/2026-12-28-evening/entertainment/3/slide-4.jpg",
-            "data/editions/2026-12-28-evening/entertainment/3/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-28-evening/entertainment/3/slide-1.jpg",
-          "small": "data/editions/2026-12-28-evening/entertainment/3/small.jpg",
-          "drawn": "2026-12-28T14:35:15.888Z",
-          "alts": "data/editions/2026-12-28-evening/entertainment/3/alt.json",
-          "caption": "data/editions/2026-12-28-evening/caption-entertainment-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
         }
       ]
     },
@@ -15482,174 +15441,6 @@
           "ours": "Of those people 7,066 have died, and there is no approved vaccine for this kind of Ebola."
         },
         {
-          "headline": "A begonia new to science is found in Arunachal Pradesh, just six plants of it",
-          "display": "A begonia new to science is found in Arunachal Pradesh, just six plants of it",
-          "original": "New Begonia species from Arunachal named after researcher's mother",
-          "truncated": false,
-          "lostAttribution": false,
-          "usable": true,
-          "category": "SCIENCE",
-          "desk": "science",
-          "conflicts": [],
-          "followsUp": null,
-          "source": "Northeast Now · DY365 · Phytotaxa",
-          "sourceNames": [
-            "Northeast Now",
-            "DY365",
-            "Phytotaxa"
-          ],
-          "corroboration": 3,
-          "link": "https://nenow.in/north-east-news/arunachal-pradesh/new-begonia-species-from-arunachal-named-after-researchers-mother.html",
-          "summary": "The plant was found near Bompu Camp, in the Eaglenest sanctuary in Arunachal Pradesh. It is new to science, and its name is Begonia bhimadevii.",
-          "summaryFrom": "article",
-          "details": [
-            "The plant was found near Bompu Camp, in the Eaglenest sanctuary in Arunachal Pradesh. It is new to science, and its name is Begonia bhimadevii.",
-            "Madhusudhan Khanal, the lead scientist, named it after his mother, Bhima Devi Khanal, who loved to grow plants.",
-            "It is 20 to 30 centimetres tall, with white flowers. Only six grown plants have been seen."
-          ],
-          "more": [
-            [
-              "It flowers in March and April. The scientists ask for more searches, to learn whether it grows anywhere else."
-            ]
-          ],
-          "sources": [
-            {
-              "source": "Northeast Now",
-              "title": "New Begonia species from Arunachal named after researcher's mother",
-              "link": "https://nenow.in/north-east-news/arunachal-pradesh/new-begonia-species-from-arunachal-named-after-researchers-mother.html"
-            },
-            {
-              "source": "DY365",
-              "title": "Tiny Springtail, Rare Bloom: Arunachal Forests Reveal Two New Species",
-              "link": "https://dy365live.com/arunachal-pradesh/tiny-springtail-rare-bloom-arunachal-forests-reveal-two-new-species-12950084"
-            },
-            {
-              "source": "Phytotaxa",
-              "title": "Begonia bhimadevii (sect. Platycentrum), a new species from Arunachal Pradesh, Eastern Himalaya, India",
-              "link": "https://phytotaxa.mapress.com/pt/article/view/phytotaxa.791.1.7"
-            }
-          ],
-          "titles": [
-            "New Begonia species from Arunachal named after researcher's mother",
-            "Tiny Springtail, Rare Bloom: Arunachal Forests Reveal Two New Species",
-            "Begonia bhimadevii (sect. Platycentrum), a new species from Arunachal Pradesh, Eastern Himalaya, India"
-          ],
-          "published": "2026-12-26T12:00:00Z",
-          "section": "science",
-          "tier": "lead",
-          "score": 10,
-          "addedAt": "2026-12-28T14:32:36.756Z",
-          "layout": "breaking",
-          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “A begonia new to science is found in Arunachal Pradesh, just six plants of it”.",
-          "ours": "It is called Begonia bhimadevii, after Bhima Devi Khanal, whose son led the work.",
-          "ownHeadline": true,
-          "coverLine": "A flower named after his mother",
-          "hook": "He had a flower to name, and he chose his mother.",
-          "told": [
-            "Madhusudhan Khanal and three colleagues have described it, a begonia unknown to science, from the Eaglenest sanctuary in Arunachal Pradesh.",
-            "It looks like two others that were known already, but its leaves, its size and its white flowers set it apart.",
-            "The name is Begonia bhimadevii, for Bhima Devi Khanal, who loved to grow things, orchids and begonias above all.",
-            "But only six grown plants have been seen, in a single spot, and nobody can say yet whether it lives anywhere else.",
-            "They want more searches made, and the months it blooms are March and April."
-          ],
-          "whole": {
-            "news": "Madhusudhan Khanal and three colleagues have described it, a begonia unknown to science, from the Eaglenest sanctuary in Arunachal Pradesh.",
-            "matters": "But only six grown plants have been seen, in a single spot, and nobody can say yet whether it lives anywhere else."
-          },
-          "toldAt": "2026-12-28T14:32:36.756Z",
-          "looked": [
-            {
-              "say": "A new species of begonia, Begonia bhimadevii, was found near Bompu Camp at 2,033 metres in the Eaglenest Wildlife Sanctuary, Arunachal Pradesh.",
-              "from": [
-                "https://nenow.in/north-east-news/arunachal-pradesh/new-begonia-species-from-arunachal-named-after-researchers-mother.html",
-                "https://dy365live.com/arunachal-pradesh/tiny-springtail-rare-bloom-arunachal-forests-reveal-two-new-species-12950084"
-              ]
-            },
-            {
-              "say": "It was described by Madhusudhan Khanal and three other scientists: Shuvadip Sarkar, Santosh Kumar Rai and Devendra Kumar.",
-              "from": [
-                "https://dy365live.com/arunachal-pradesh/tiny-springtail-rare-bloom-arunachal-forests-reveal-two-new-species-12950084",
-                "https://phytotaxa.mapress.com/pt/article/view/phytotaxa.791.1.7"
-              ]
-            },
-            {
-              "say": "It is named after Bhima Devi Khanal, the mother of the lead scientist, Madhusudhan Khanal. She loved growing plants, above all begonias and orchids.",
-              "from": [
-                "https://nenow.in/north-east-news/arunachal-pradesh/new-begonia-species-from-arunachal-named-after-researchers-mother.html",
-                "https://dy365live.com/arunachal-pradesh/tiny-springtail-rare-bloom-arunachal-forests-reveal-two-new-species-12950084"
-              ]
-            },
-            {
-              "say": "It looks like two begonias already known, but its leaves, plant size and flowers are different.",
-              "from": [
-                "https://nenow.in/north-east-news/arunachal-pradesh/new-begonia-species-from-arunachal-named-after-researchers-mother.html",
-                "https://dy365live.com/arunachal-pradesh/tiny-springtail-rare-bloom-arunachal-forests-reveal-two-new-species-12950084"
-              ]
-            },
-            {
-              "say": "The plant is 20 to 30 centimetres tall and has white flowers. Only six mature plants are known, in one place.",
-              "from": [
-                "https://nenow.in/north-east-news/arunachal-pradesh/new-begonia-species-from-arunachal-named-after-researchers-mother.html",
-                "https://dy365live.com/arunachal-pradesh/tiny-springtail-rare-bloom-arunachal-forests-reveal-two-new-species-12950084"
-              ]
-            },
-            {
-              "say": "It flowers in March and April. The scientists ask for more surveys, to learn whether it grows elsewhere.",
-              "from": [
-                "https://nenow.in/north-east-news/arunachal-pradesh/new-begonia-species-from-arunachal-named-after-researchers-mother.html",
-                "https://dy365live.com/arunachal-pradesh/tiny-springtail-rare-bloom-arunachal-forests-reveal-two-new-species-12950084"
-              ]
-            }
-          ],
-          "ask": "What would you name after your mother?",
-          "send": "someone whose mother grows plants",
-          "picturePages": [
-            "now:https://nenow.in/north-east-news/arunachal-pradesh/new-begonia-species-from-arunachal-named-after-researchers-mother.html",
-            "now:https://dy365live.com/arunachal-pradesh/tiny-springtail-rare-bloom-arunachal-forests-reveal-two-new-species-12950084",
-            "now:https://novataxa.blogspot.com/2026/12/bmegonia.html",
-            "now:https://phytotaxa.mapress.com/pt/article/view/phytotaxa.791.1.7",
-            "https://en.wikipedia.org/wiki/Eaglenest_Wildlife_Sanctuary"
-          ],
-          "scenes": [
-            {
-              "say": 2,
-              "word": "leaves",
-              "kind": "list",
-              "title": "What sets it apart",
-              "items": [
-                {
-                  "label": "Its leaves"
-                },
-                {
-                  "label": "Its size: 20 to 30 cm tall"
-                },
-                {
-                  "label": "Its white flowers"
-                }
-              ]
-            },
-            {
-              "say": 4,
-              "word": "six",
-              "kind": "number",
-              "big": "Six plants",
-              "small": "all in one place, so far",
-              "icon": "map-pin"
-            },
-            {
-              "say": 5,
-              "word": "March",
-              "kind": "number",
-              "big": "March and April",
-              "small": "when it flowers",
-              "icon": "calendar"
-            }
-          ],
-          "byHand": true,
-          "stat": null,
-          "backdrop": "editorial"
-        },
-        {
           "headline": "Centre approves semicon SEZ proposed by Lam Research subsidiary in Karnataka",
           "display": "Centre approves semicon SEZ proposed by Lam Research subsidiary in Karnataka",
           "original": "Centre approves semicon SEZ proposed by Lam Research subsidiary in Karnataka",
@@ -15785,7 +15576,176 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “Centre approves semicon SEZ proposed by Lam Research subsidiary in Karnataka”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “Centre approves semicon SEZ proposed by Lam Research subsidiary in Karnataka”. The card carries the photograph published with the report.",
+          "withdrawn": "a company's industrial zone approved by the ministry: publicity"
+        },
+        {
+          "headline": "A begonia new to science is found in Arunachal Pradesh, just six plants of it",
+          "display": "A begonia new to science is found in Arunachal Pradesh, just six plants of it",
+          "original": "New Begonia species from Arunachal named after researcher's mother",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SCIENCE",
+          "desk": "science",
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Northeast Now · DY365 · Phytotaxa",
+          "sourceNames": [
+            "Northeast Now",
+            "DY365",
+            "Phytotaxa"
+          ],
+          "corroboration": 3,
+          "link": "https://nenow.in/north-east-news/arunachal-pradesh/new-begonia-species-from-arunachal-named-after-researchers-mother.html",
+          "summary": "The plant was found near Bompu Camp, in the Eaglenest sanctuary in Arunachal Pradesh. It is new to science, and its name is Begonia bhimadevii.",
+          "summaryFrom": "article",
+          "details": [
+            "The plant was found near Bompu Camp, in the Eaglenest sanctuary in Arunachal Pradesh. It is new to science, and its name is Begonia bhimadevii.",
+            "Madhusudhan Khanal, the lead scientist, named it after his mother, Bhima Devi Khanal, who loved to grow plants.",
+            "It is 20 to 30 centimetres tall, with white flowers. Only six grown plants have been seen."
+          ],
+          "more": [
+            [
+              "It flowers in March and April. The scientists ask for more searches, to learn whether it grows anywhere else."
+            ]
+          ],
+          "sources": [
+            {
+              "source": "Northeast Now",
+              "title": "New Begonia species from Arunachal named after researcher's mother",
+              "link": "https://nenow.in/north-east-news/arunachal-pradesh/new-begonia-species-from-arunachal-named-after-researchers-mother.html"
+            },
+            {
+              "source": "DY365",
+              "title": "Tiny Springtail, Rare Bloom: Arunachal Forests Reveal Two New Species",
+              "link": "https://dy365live.com/arunachal-pradesh/tiny-springtail-rare-bloom-arunachal-forests-reveal-two-new-species-12950084"
+            },
+            {
+              "source": "Phytotaxa",
+              "title": "Begonia bhimadevii (sect. Platycentrum), a new species from Arunachal Pradesh, Eastern Himalaya, India",
+              "link": "https://phytotaxa.mapress.com/pt/article/view/phytotaxa.791.1.7"
+            }
+          ],
+          "titles": [
+            "New Begonia species from Arunachal named after researcher's mother",
+            "Tiny Springtail, Rare Bloom: Arunachal Forests Reveal Two New Species",
+            "Begonia bhimadevii (sect. Platycentrum), a new species from Arunachal Pradesh, Eastern Himalaya, India"
+          ],
+          "published": "2026-12-26T12:00:00Z",
+          "section": "science",
+          "tier": "lead",
+          "score": 10,
+          "addedAt": "2026-12-28T14:39:46.132Z",
+          "layout": "breaking",
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “A begonia new to science is found in Arunachal Pradesh, just six plants of it”.",
+          "ours": "It is called Begonia bhimadevii, after Bhima Devi Khanal, whose son led the work.",
+          "ownHeadline": true,
+          "coverLine": "A flower named after his mother",
+          "hook": "He had a flower to name, and he chose his mother.",
+          "told": [
+            "Madhusudhan Khanal and three colleagues have described it, a begonia unknown to science, from the Eaglenest sanctuary in Arunachal Pradesh.",
+            "It looks like two others that were known already, but its leaves, its size and its white flowers set it apart.",
+            "The name is Begonia bhimadevii, for Bhima Devi Khanal, who loved to grow things, orchids and begonias above all.",
+            "But only six grown plants have been seen, in a single spot, and nobody can say yet whether it lives anywhere else.",
+            "They want more searches made, and the months it blooms are March and April."
+          ],
+          "whole": {
+            "news": "Madhusudhan Khanal and three colleagues have described it, a begonia unknown to science, from the Eaglenest sanctuary in Arunachal Pradesh.",
+            "matters": "But only six grown plants have been seen, in a single spot, and nobody can say yet whether it lives anywhere else."
+          },
+          "toldAt": "2026-12-28T14:39:46.132Z",
+          "looked": [
+            {
+              "say": "A new species of begonia, Begonia bhimadevii, was found near Bompu Camp at 2,033 metres in the Eaglenest Wildlife Sanctuary, Arunachal Pradesh.",
+              "from": [
+                "https://nenow.in/north-east-news/arunachal-pradesh/new-begonia-species-from-arunachal-named-after-researchers-mother.html",
+                "https://dy365live.com/arunachal-pradesh/tiny-springtail-rare-bloom-arunachal-forests-reveal-two-new-species-12950084"
+              ]
+            },
+            {
+              "say": "It was described by Madhusudhan Khanal and three other scientists: Shuvadip Sarkar, Santosh Kumar Rai and Devendra Kumar.",
+              "from": [
+                "https://dy365live.com/arunachal-pradesh/tiny-springtail-rare-bloom-arunachal-forests-reveal-two-new-species-12950084",
+                "https://phytotaxa.mapress.com/pt/article/view/phytotaxa.791.1.7"
+              ]
+            },
+            {
+              "say": "It is named after Bhima Devi Khanal, the mother of the lead scientist, Madhusudhan Khanal. She loved growing plants, above all begonias and orchids.",
+              "from": [
+                "https://nenow.in/north-east-news/arunachal-pradesh/new-begonia-species-from-arunachal-named-after-researchers-mother.html",
+                "https://dy365live.com/arunachal-pradesh/tiny-springtail-rare-bloom-arunachal-forests-reveal-two-new-species-12950084"
+              ]
+            },
+            {
+              "say": "It looks like two begonias already known, but its leaves, plant size and flowers are different.",
+              "from": [
+                "https://nenow.in/north-east-news/arunachal-pradesh/new-begonia-species-from-arunachal-named-after-researchers-mother.html",
+                "https://dy365live.com/arunachal-pradesh/tiny-springtail-rare-bloom-arunachal-forests-reveal-two-new-species-12950084"
+              ]
+            },
+            {
+              "say": "The plant is 20 to 30 centimetres tall and has white flowers. Only six mature plants are known, in one place.",
+              "from": [
+                "https://nenow.in/north-east-news/arunachal-pradesh/new-begonia-species-from-arunachal-named-after-researchers-mother.html",
+                "https://dy365live.com/arunachal-pradesh/tiny-springtail-rare-bloom-arunachal-forests-reveal-two-new-species-12950084"
+              ]
+            },
+            {
+              "say": "It flowers in March and April. The scientists ask for more surveys, to learn whether it grows elsewhere.",
+              "from": [
+                "https://nenow.in/north-east-news/arunachal-pradesh/new-begonia-species-from-arunachal-named-after-researchers-mother.html",
+                "https://dy365live.com/arunachal-pradesh/tiny-springtail-rare-bloom-arunachal-forests-reveal-two-new-species-12950084"
+              ]
+            }
+          ],
+          "ask": "What would you name after your mother?",
+          "send": "someone whose mother grows plants",
+          "picturePages": [
+            "now:https://nenow.in/north-east-news/arunachal-pradesh/new-begonia-species-from-arunachal-named-after-researchers-mother.html",
+            "now:https://dy365live.com/arunachal-pradesh/tiny-springtail-rare-bloom-arunachal-forests-reveal-two-new-species-12950084",
+            "now:https://novataxa.blogspot.com/2026/12/bmegonia.html",
+            "now:https://phytotaxa.mapress.com/pt/article/view/phytotaxa.791.1.7",
+            "https://en.wikipedia.org/wiki/Eaglenest_Wildlife_Sanctuary"
+          ],
+          "scenes": [
+            {
+              "say": 2,
+              "word": "leaves",
+              "kind": "list",
+              "title": "What sets it apart",
+              "items": [
+                {
+                  "label": "Its leaves"
+                },
+                {
+                  "label": "Its size: 20 to 30 cm tall"
+                },
+                {
+                  "label": "Its white flowers"
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "six",
+              "kind": "number",
+              "big": "Six plants",
+              "small": "all in one place, so far",
+              "icon": "map-pin"
+            },
+            {
+              "say": 5,
+              "word": "March",
+              "kind": "number",
+              "big": "March and April",
+              "small": "when it flowers",
+              "icon": "calendar"
+            }
+          ],
+          "byHand": true,
+          "stat": null,
+          "backdrop": "editorial"
         }
       ],
       "posts": [
@@ -16093,20 +16053,19 @@
         },
         {
           "kind": "carousel",
-          "id": "science-3",
-          "story": "Centre approves semicon SEZ proposed by Lam Research subsidiary in Karnataka",
+          "id": "science-4",
+          "story": "A begonia new to science is found in Arunachal Pradesh, just six plants of it",
           "files": [
-            "data/editions/2026-12-28-evening/science/3/slide-1.jpg",
-            "data/editions/2026-12-28-evening/science/3/slide-2.jpg",
-            "data/editions/2026-12-28-evening/science/3/slide-3.jpg",
-            "data/editions/2026-12-28-evening/science/3/slide-4.jpg",
-            "data/editions/2026-12-28-evening/science/3/slide-5.jpg"
+            "data/editions/2026-12-28-evening/science/4/slide-1.jpg",
+            "data/editions/2026-12-28-evening/science/4/slide-2.jpg",
+            "data/editions/2026-12-28-evening/science/4/slide-3.jpg",
+            "data/editions/2026-12-28-evening/science/4/slide-4.jpg"
           ],
-          "cover": "data/editions/2026-12-28-evening/science/3/slide-1.jpg",
-          "small": "data/editions/2026-12-28-evening/science/3/small.jpg",
-          "drawn": "2026-12-28T14:35:21.305Z",
-          "alts": "data/editions/2026-12-28-evening/science/3/alt.json",
-          "caption": "data/editions/2026-12-28-evening/caption-science-3.txt",
+          "cover": "data/editions/2026-12-28-evening/science/4/slide-1.jpg",
+          "small": "data/editions/2026-12-28-evening/science/4/small.jpg",
+          "drawn": "2026-12-28T14:39:50.258Z",
+          "alts": "data/editions/2026-12-28-evening/science/4/alt.json",
+          "caption": "data/editions/2026-12-28-evening/caption-science-4.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -16239,6 +16198,7 @@
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: also carried by Deccan Herald, The Straits Times — not counted as corroboration.",
     "INTERNATIONAL: \"Trump writes of Taiwan as part of China, and…\" — The headline keeps this as somebody’s account; Reuters states it as fact: “Trump calls Taiwan part of China in social media post”.",
@@ -16249,9 +16209,9 @@
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
     "INTERNATIONAL: \"Airlines cancel flights to Cuba and keep out…\" — Reuters and The Straits Times carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
-    "11 of 41 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "7 of 38 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "toppedAt": "2026-12-28T14:34:38.073Z",
+  "toppedAt": "2026-12-28T14:39:46.132Z",
   "revisedAt": "2026-12-28T14:38:39.142Z",
   "checkedAt": "2026-12-28T14:32:36.756Z"
 }

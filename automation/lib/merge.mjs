@@ -105,7 +105,47 @@ export function merge(base, ours, theirs) {
   return ours;
 }
 
+/* A number both sides gave out while neither saw the other. On 2026-12-28 at
+   20:02 in India a story written by hand went on the list as science-3, and
+   two minutes later the top-up, built from the list as it had been, sent its
+   own science-3: a post is known by its id, so the two were taken for one,
+   the cards of the first were painted over and its story stood on the list
+   with no post. The run still pushing gives way, since the other is on main
+   already and may be on offer: its post, and any film of it, takes the next
+   number free. `ours` with that done, and what moved, for the files to
+   follow (automation/push-data.sh). */
+export function renumber(base, ours, theirs) {
+  const moved = [];
+  if (!Array.isArray(ours?.sections) || !Array.isArray(theirs?.sections)) return { list: ours, moved };
+  const cards = sec => (sec?.posts || []).filter(p => p?.kind === 'carousel');
+  const storyOf = (sec, p) => (sec?.stories || []).find(st => (st.display || st.headline) === p.story);
+  const numberOf = (sec, id) => Number(new RegExp(`^${sec}-(\\d+)(?:-|$)`).exec(id || '')?.[1] || 0);
+  const sections = ours.sections.map(sec => {
+    const other = theirs.sections.find(x => x.id === sec.id), before = (base?.sections || []).find(x => x.id === sec.id);
+    if (!other) return sec;
+    let top = Math.max(sec.stories?.length || 0, other.stories?.length || 0,
+      ...[...(sec.posts || []), ...(other.posts || [])].map(p => numberOf(sec.id, p.id)));
+    let now = sec;
+    for (const p of cards(sec)) {
+      const q = cards(other).find(x => x.id === p.id), from = numberOf(sec.id, p.id);
+      if (!q || !from || cards(before).some(x => x.id === p.id) || q.story === p.story) continue;
+      const a = storyOf(sec, p), b = storyOf(other, q);
+      if (a && b && keysOf(a).some(k => keysOf(b).includes(k))) continue;      // the same story, its headline changed
+      const to = ++top, id = `${sec.id}-${from}`;
+      const named = new RegExp(`(^|[^\\w-])((?:caption-)?)${id}(?!\\d)`, 'g');
+      const as = v => typeof v === 'string' ? v.replaceAll(`/${sec.id}/${from}/`, `/${sec.id}/${to}/`).replace(named, `$1$2${sec.id}-${to}`)
+        : Array.isArray(v) ? v.map(as) : isObject(v) ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, as(x)])) : v;
+      now = { ...now,
+        posts: now.posts.map(x => x.id === id || String(x.id).startsWith(`${id}-`) || x.of === id ? as(x) : x),
+        stories: (now.stories || []).map(x => x === a && x.moving ? { ...x, moving: as(x.moving) } : x) };
+      moved.push({ section: sec.id, from, to });
+    }
+    return now;
+  });
+  return { list: moved.length ? { ...ours, sections } : ours, moved };
+}
+
 export function mergeEdition(base, ours, theirs) {
   if (!base) return ours;
-  return merge(base, ours, theirs);
+  return merge(base, renumber(base, ours, theirs).list, theirs);
 }

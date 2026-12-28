@@ -187,6 +187,43 @@ try {
       json(tip(), 'data/editions/e3/edition.json').sections[0].stories[1].summary === 'from b');
   }
 
+  /* ── Two hands give the same number to two stories ─────────── */
+  /* 2026-12-28: a story written by hand and one of the top-up's were both science-3; the second push painted over the first's cards. */
+  {
+    const D = 'data/editions/e4', story = n => ({ headline: `Story ${n}`, source: 'X', link: `L${n}` });
+    const carousel = (id, n) => ({ kind: 'carousel', id: `science-${id}`, story: `Story ${n}`, files: [`${D}/science/${id}/slide-1.jpg`],
+      cover: `${D}/science/${id}/slide-1.jpg`, alts: `${D}/science/${id}/alt.json`, caption: `${D}/caption-science-${id}.txt` });
+    const list = { id: 'e4', sections: [{ id: 'science', label: 'Science', stories: [story(1), story(2)], posts: [carousel(1, 1), carousel(2, 2)] }], warnings: [] };
+    const seeded = clone('seed-e4');
+    git(seeded, 'config', 'user.name', 't'); git(seeded, 'config', 'user.email', 't@t');
+    put(seeded, `${D}/edition.json`, list);
+    git(seeded, 'add', '-A'); git(seeded, 'commit', '-q', '-m', 'e4'); git(seeded, 'push', '-q', 'origin', 'HEAD:main');
+    const hand = clone('hand-e4'), topup = clone('topup-e4');
+    const add = (cwd, n, extra = []) => {
+      const e = json(cwd, `${D}/edition.json`);
+      e.sections[0].stories.push(story(n)); e.sections[0].posts.push(carousel(3, n), ...extra);
+      put(cwd, `${D}/edition.json`, e);
+      put(cwd, `${D}/science/3/slide-1.jpg`, `cards of ${n}`); put(cwd, `${D}/caption-science-3.txt`, `caption of ${n}`);
+    };
+    add(hand, 'flower');
+    ok('a story written by hand goes on the list', sh(hand, 'push-data.sh', ['By hand']).code === 0);
+    add(topup, 'factory', [{ kind: 'video', id: 'science-3-moving', of: 'science-3', files: [`${D}/science/3/moving.mp4`], caption: `${D}/caption-science-3-moving.txt` }]);
+    put(topup, `${D}/science/3/moving.mp4`, 'film of factory'); put(topup, `${D}/caption-science-3-moving.txt`, 'film caption of factory');
+    const sent = sh(topup, 'push-data.sh', ['Shortlist']), at = tip(), s = json(at, `${D}/edition.json`).sections[0];
+    const read = p => existsSync(join(at, p)) ? readFileSync(join(at, p), 'utf8') : null;
+    const post = id => s.posts.find(p => p.id === id);
+    ok('two stories given the same number at once are both on the list, the later one under the next number',
+      sent.code === 0 && post('science-3')?.story === 'Story flower' && post('science-4')?.story === 'Story factory' && s.stories.length === 4,
+      `${sent.out.slice(-200)} ${s.posts.map(p => `${p.id}:${p.story || p.of}`).join()}`);
+    ok('and each keeps its own cards and caption',
+      read(`${D}/science/3/slide-1.jpg`) === 'cards of flower' && read(`${D}/caption-science-3.txt`) === 'caption of flower'
+      && read(post('science-4')?.cover) === 'cards of factory' && read(post('science-4')?.caption) === 'caption of factory',
+      `${read(`${D}/science/3/slide-1.jpg`)} | ${read(post('science-4')?.cover || 'x')}`);
+    ok('and a film of the one that moved goes with it',
+      post('science-4-moving')?.of === 'science-4' && read(post('science-4-moving')?.files[0]) === 'film of factory'
+      && read(post('science-4-moving')?.caption) === 'film caption of factory' && read(`${D}/science/3/moving.mp4`) === null);
+  }
+
   ok('a change that cannot be made pushes nothing and says so',
     sh(clone('bad'), 'push-shared.sh', ['Posted', '--', 'false']).code !== 0);
   ok('a run with nothing to add is not an error',
