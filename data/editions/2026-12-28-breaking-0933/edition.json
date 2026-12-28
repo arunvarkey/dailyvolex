@@ -301,7 +301,7 @@
       "stories": [
         {
           "headline": "Bengal trucker death: Calcutta High Court reopens 2nd autopsy demand, seeks report",
-          "display": "Bengal trucker death: Calcutta High Court reopens 2nd autopsy demand, seeks report",
+          "display": "Calcutta High Court reopens plea for second autopsy of driver shot by police",
           "original": "Bengal trucker death: Calcutta High Court reopens 2nd autopsy demand, seeks report",
           "truncated": false,
           "lostAttribution": false,
@@ -425,28 +425,73 @@
           "section": "india",
           "tier": "lead",
           "score": 17,
-          "photo": {
-            "path": "work/photos/india/photo-india-2.jpg",
-            "credit": "Photo: India Today",
-            "license": "publisher",
-            "pageUrl": "https://www.indiatoday.in/india/law-news/story/bengal-trucker-rubel-sheikh-encounter-calcutta-high-court-reopens-2nd-autopsy-demand-seeks-report-3070033-2026-12-28?utm_source=rss",
-            "query": "(the feed)",
-            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/rubel-sheikh-calcutta-high-court-second-autopsy-hindu-muslim-exhumed-post-mortem-nadia-school-van-ac-280319362-16x9_1.png?VersionId=jNhdKuzFjDTVNoybg0hSDBWdAphp1vEv",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bengal trucker death: Calcutta High Court reopens 2nd autopsy demand, seeks report”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Calcutta High Court reopens plea for second autopsy of driver shot by police”.",
+          "ours": "The judges will read the first autopsy report before deciding on a second one.",
+          "revised": 10,
+          "theirHeadline": "Bengal trucker death: Calcutta High Court reopens 2nd autopsy demand, seeks report",
+          "ownHeadline": true,
+          "looked": [
+            {
+              "say": "On Sunday, December 27, a single judge refused to order a second post-mortem of Rubel Sheikh.",
+              "from": [
+                "https://www.thestatesman.com/cities/kolkata/calcutta-hc-declines-interim-order-for-second-post-mortem-of-rubel-sheikh-1503679267.html",
+                "https://www.millenniumpost.in/bengal/calcutta-hc-rejects-2nd-autopsy-plea-in-rubel-sheikh-encounter-case-688607"
+              ]
+            },
+            {
+              "say": "On Monday, December 28, a bench of two judges set that refusal aside. It did not order a second post-mortem yet, and said the report of the first must be read before that is decided.",
+              "from": [
+                "https://www.livelaw.in/top-stories/calcutta-high-court-rubel-sheikh-second-post-mortem-appeal-564223",
+                "https://lawbeat.in/news-updates/rubel-sheikh-death-calcutta-hc-second-autopsy-plea-single-judge-remarks-1665049"
+              ]
+            },
+            {
+              "say": "Sheikh's family says he was tortured in custody.",
+              "from": [
+                "https://www.livelaw.in/top-stories/calcutta-high-court-rubel-sheikh-second-post-mortem-appeal-564223",
+                "https://lawbeat.in/news-updates/rubel-sheikh-death-calcutta-hc-second-autopsy-plea-single-judge-remarks-1665049"
+              ]
+            },
+            {
+              "say": "Drivers of buses and trucks stopped work in many districts of West Bengal over his death, and want an independent inquiry.",
+              "from": [
+                "https://www.deccanherald.com/india/west-bengal/truck-bus-drivers-protest-over-encounter-death-in-bengal-govt-increases-state-run-buses-4268325",
+                "https://bhaskarlive.in/others/bus-truck-drivers-protest-in-bengal-as-crackdown-continues-2184031"
+              ]
+            }
+          ],
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.indiatoday.in/india/law-news/story/bengal-trucker-rubel-sheikh-encounter-calcutta-high-court-reopens-2nd-autopsy-demand-seeks-report-3070033-2026-12-28?utm_source=rss",
+            "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/rubel-sheikh-calcutta-high-court-second-autopsy-hindu-muslim-exhumed-post-mortem-nadia-school-van-ac-280319362-16x9_1.png?VersionId=jNhdKuzFjDTVNoybg0hSDBWdAphp1vEv"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "coverLine": "A driver's death goes back to court",
+          "hook": "A court wants to know what happened before he was buried.",
+          "told": [
+            "Rubel Sheikh, a truck driver in West Bengal, was arrested on December 23, after his truck hit a school van and two children and its driver died.",
+            "Two days later the police shot him dead, and they say he had snatched an officer's gun on the way to a hospital and opened fire.",
+            "But his family says he was tortured in custody, and drivers of buses and trucks have stopped work in many districts over his death.",
+            "On Sunday a judge refused the family a second autopsy, and on Monday two others set that aside.",
+            "They will read the report of the first one, and then decide."
+          ],
+          "toldAt": "2026-12-28T09:36:11.466Z",
+          "whole": {
+            "news": "On Sunday a judge refused the family a second autopsy, and on Monday two others set that aside.",
+            "matters": "But his family says he was tortured in custody, and drivers of buses and trucks have stopped work in many districts over his death."
+          },
+          "send": "someone who drives for a living"
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "india-1",
-          "story": "Bengal trucker death: Calcutta High Court reopens 2nd autopsy demand, seeks report",
+          "story": "Calcutta High Court reopens plea for second autopsy of driver shot by police",
           "files": [
             "data/editions/2026-12-28-breaking-0933/india/1/slide-1.jpg",
             "data/editions/2026-12-28-breaking-0933/india/1/slide-2.jpg",
@@ -456,7 +501,7 @@
           ],
           "cover": "data/editions/2026-12-28-breaking-0933/india/1/slide-1.jpg",
           "small": "data/editions/2026-12-28-breaking-0933/india/1/small.jpg",
-          "drawn": "2026-12-28T09:33:20.125Z",
+          "drawn": "2026-12-28T09:35:50.247Z",
           "alts": "data/editions/2026-12-28-breaking-0933/india/1/alt.json",
           "caption": "data/editions/2026-12-28-breaking-0933/caption-india-1.txt",
           "commentOn": "",
@@ -467,8 +512,10 @@
     }
   ],
   "warnings": [
-    "\"Bengal trucker death: Calcutta High Court re…\" — The headline keeps this as somebody’s account; LiveLaw states it as fact: “Rubel Sheikh 'Encounter' Death: Calcutta High Court Directs State To File Post-Mortem Report In Sealed…”.",
-    "Feeds that failed: france24: HTTP 403; moneycontrol: answered, with no stories in it",
-    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "\"Calcutta High Court reopens plea for second …\" — The headline keeps this as somebody’s account; LiveLaw states it as fact: “Rubel Sheikh 'Encounter' Death: Calcutta High Court Directs State To File Post-Mortem Report In Sealed…”.",
+    "no photo — no picture — the owner’s choice",
+    "Feeds that failed: france24: HTTP 403; moneycontrol: answered, with no stories in it"
+  ],
+  "revisedAt": "2026-12-28T09:36:11.467Z",
+  "checkedAt": "2026-12-28T09:33:10.370Z"
 }
