@@ -71,7 +71,7 @@ import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiv
   FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { groupOf } from './lib/timing.mjs';
 import { endingOf } from './caption.mjs';
-import { betterOf, measure, against, lastOut, reelOut, whyStill, MINE } from './lib/better.mjs';
+import { betterOf, measure, against, lastOut, reelOut, whyStill, whyFew, MINE } from './lib/better.mjs';
 import { sceneBeats, pinned } from './lib/scenes.mjs';
 import { carriedTo } from './lib/plan.mjs';
 import { toldAlready } from './lib/select.mjs';
@@ -1534,7 +1534,7 @@ async function review() {
     ffOk(['-i', join(ROOT, p.files[0]), '-vf', [...numbersOn(p.motion ? m.shown : [], (m.pictures || []).length, p.seconds), `fps=1,scale=340:-1,tile=8x${Math.ceil((p.seconds + 1) / 8)}`].join(','), '-frames:v', '1', sheet]);
     const lost = p.motion ? notFound(story, m.pictures) : null;
     const stands = [...(m.ear ? m.ear.bad : ['nobody has listened to it (automation/ear-setup.sh)']), ...(lost ? [`the picture it was to open on was not found: “${lost}” (scenes.mjs --pages another page of it, or --open another)`] : []), ...(m.heard != null && m.heard < HEARD_ENOUGH ? [`${Math.round(100 * m.heard)}% heard as it was made`] : []),
-      ...(p.motion && !whole ? ['its story is not told whole'] : []), ...(p.motion && whyStill(m) ? [whyStill(m)] : []), ...(p.motion ? whyChoppy(story?.told).map(w => `it is read like a list: ${w}`) : []), ...(p.motion && !asTold(story, p) ? ['it was told again since'] : []),
+      ...(p.motion && !whole ? ['its story is not told whole'] : []), ...(p.motion && whyStill(m) ? [whyStill(m)] : []), ...(p.motion && whyFew(m, story) ? [whyFew(m, story)] : []), ...(p.motion ? whyChoppy(story?.told).map(w => `it is read like a list: ${w}`) : []), ...(p.motion && !asTold(story, p) ? ['it was told again since'] : []),
       ...(p.motion ? [...outOfPlace(m, m.partsAt).map(x => `a drawing stands over another sentence than its own: “${x.big || x.title || x.kind}”`), ...neverShown(m).map(x => `a drawing is never on the screen: “${x.big || x.title || x.kind}” (its word is too near another's: scenes.mjs --set with another word)`)] : []),
       ...(side.ok ? [] : [`better than the last one posted in ${side.better.length} points, not five: still to better ${side.behind.join(', ')}`])];
     wrong += stands.length ? 1 : 0;
@@ -1614,6 +1614,7 @@ async function checkedReels() {
       const choppy = whyChoppy(story.told);
       if (choppy.length) throw new Error(`${id}: it is told like a list, not a story — ${choppy.join('; ')}`);
       if (whyStill(p.motion)) throw new Error(`${id}: ${whyStill(p.motion)}`);
+      if (whyFew(p.motion, story) && !arg('anyway') && !passedBefore(p)) throw new Error(`${id}: ${whyFew(p.motion, story)}`);
       p.motion.whole = true;
       say(`${id}: the news — “${whole.news}”; why it matters — “${whole.matters}”. Would somebody who has never heard of it know what happened, who they are, why now, and why it matters?`);
     }

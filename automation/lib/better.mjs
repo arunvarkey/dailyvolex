@@ -211,6 +211,14 @@ export function whyStill(m) {
   const x = m?.measured || {}, least = x.quiet ? STIRS_QUIET : STIRS;
   return (m?.form || 1) >= 17 && x.stir != null && x.stir < least ? `its first second hardly moves (${x.stir}; ${least} at least): open on another picture (scenes.mjs --open)` : null;
 }
+/* Three photographs at least, or a film of the thing: one portrait of Siyad Koker stood on the screen eleven times in 42 seconds, better than the last
+   Reel in six points, as four drawings and it count for five "pictures" (28 December 2026, passed and taken back). "try to get more pictures" is the
+   owner's (22 December); and what is drawn, or shows little, was watched least (27 December). Not of a Reel drawn end to end, which has none. Pure. */
+export const PHOTOS_LEAST = 3;
+export function whyFew(m, story) {
+  const shown = m?.pictures || []; if (!shown.length || story?.plate || shown.some(x => x?.clip || x?.own || x?.plate)) return null;
+  return shown.length < PHOTOS_LEAST ? `only ${shown.length} photograph${shown.length > 1 ? 's' : ''} in it, where ${PHOTOS_LEAST} are wanted: more pages to look on (scenes.mjs --pages), or no Reel (motion.mjs --drop --all)` : null;
+}
 /* What a script is like to listen to, from its words alone: how long its
    sentences run, how many of its words are long ones, how much of the opening
    line the headline has said already, and how much is said a second time.

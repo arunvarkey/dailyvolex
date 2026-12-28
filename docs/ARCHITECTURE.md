@@ -4193,6 +4193,9 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 237. **Black bars are cut off a photograph** (28 December 2026). One standing up is sent lying down by some newsrooms, with black at each side:
     the burnt guest house in Kabir Nagar was so on its card. `barsIn` finds two such edges in a small grey copy (`lib/imagery.mjs`) and
     `withoutBars` cuts them as the picture is fetched, for cards and Reels alike. Of 272 cards of the last days it would have touched none.
+238. **Three photographs, or no Reel** (28 December 2026). "More pictures" counted the drawings, so a Reel with one portrait shown eleven times
+    was better than the last in six points, and was passed; it was taken back minutes later, by eye. `whyFew` (`lib/better.mjs`) refuses one
+    with fewer than three, unless it is drawn end to end or has a film of the thing in it. `--anyway` is there for a day with nothing else.
 
 ## What still grows
 

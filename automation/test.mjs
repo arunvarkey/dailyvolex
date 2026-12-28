@@ -12954,6 +12954,12 @@ ok('and the word above the headline follows the desk',
   const { isItsOwn } = await import('./motion.mjs'), st = { photo: { url: 'https://a.in/own.jpg' } };
   ok("a Reel's first picture may be dropped where it is not the one on the story's card", isItsOwn({ url: 'https://a.in/own.jpg' }, st) && !isItsOwn({ url: 'https://b.in/other.jpg' }, st) && !isItsOwn({ url: 'https://b.in/other.jpg' }, {}) && /if \(isItsOwn\(pic, at\.story\)\) throw/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')));
 }
+/* One portrait for 42 seconds, passed and taken back (2026-12-28). */
+{
+  const { whyFew } = await import('./lib/better.mjs'), pic = u => ({ url: u }), src = readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8');
+  ok('a Reel with fewer than three photographs is refused, and one drawn end to end or with a film in it is not', /only 1 photograph in it/.test(whyFew({ pictures: [pic('a')] }, {})) && /only 2 photographs/.test(whyFew({ pictures: [pic('a'), pic('b')] }, {})) && !whyFew({ pictures: [pic('a'), pic('b'), pic('c')] }, {})
+    && !whyFew({ pictures: [pic('a')] }, { plate: { icons: [] } }) && !whyFew({ pictures: [pic('a'), { url: 'v', clip: true }] }, {}) && !whyFew({ pictures: [] }, {}) && /whyFew\(m, story\) \? \[whyFew/.test(src) && /whyFew\(p\.motion, story\) && !arg\('anyway'\) && !passedBefore\(p\)\) throw/.test(src));
+}
 /* A guest house in Delhi stood on its card between two black bars (2026-12-28). */
 {
   const { barsIn } = await import('./lib/imagery.mjs'), W = 200, H = 120, draw = f => Uint8Array.from({ length: W * H }, (_, i) => f(i % W, Math.floor(i / W))), lit = (x, y) => 60 + (x * 7 + y * 13) % 120;
