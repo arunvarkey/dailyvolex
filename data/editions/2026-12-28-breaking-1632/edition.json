@@ -1,0 +1,471 @@
+{
+  "id": "2026-12-28-breaking-1632",
+  "kind": "breaking",
+  "builtAt": "2026-12-28T16:32:25.584Z",
+  "pool": 2063,
+  "feedErrors": [
+    "reuters-world-day: HTTP 429"
+  ],
+  "refusals": {
+    "read": 2063,
+    "published": 1,
+    "refused": 1853,
+    "consideredNotChosen": 209,
+    "byRule": {
+      "older than the window": {
+        "count": 1781,
+        "samples": [
+          {
+            "title": "Ousted PM Sheikh Hasina vows to try again after failed attempt to return to Bangladesh",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+            "source": "BBC News"
+          },
+          {
+            "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+            "source": "BBC News"
+          },
+          {
+            "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
+            "source": "BBC News"
+          },
+          {
+            "title": "Serbia's student-led movement declares victory in presidential election",
+            "source": "BBC News"
+          },
+          {
+            "title": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
+            "source": "BBC News"
+          },
+          {
+            "title": "Funeral held for Hezbollah commander killed in Israeli strike",
+            "source": "BBC News"
+          },
+          {
+            "title": "Japan executes man who stabbed 19 people in a care home",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 40,
+        "samples": [
+          {
+            "title": "Cuban drone pictures shared by US 'underwhelming' - analyst",
+            "source": "BBC News"
+          },
+          {
+            "title": "Did Cuba’s missiles, drones really pose a threat to the US?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "From Roosevelt to Trump, what’s behind the US’ anti-Cuba policy?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Jerusalem Daily: political divisions spill into Israeli classrooms",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "2027 World Junior Championship schedule, results",
+            "source": "NHL.com"
+          },
+          {
+            "title": "Japanese man executed for murder of 19 disabled care-home residents",
+            "source": "The Telegraph"
+          },
+          {
+            "title": "US-Cuba: A history of tensions between two neighbours",
+            "source": "France 24"
+          },
+          {
+            "title": "US-Cuba: Marco Rubio's relationship with the island",
+            "source": "France 24"
+          }
+        ]
+      },
+      "not news": {
+        "count": 15,
+        "samples": [
+          {
+            "title": "US strikes on Cuba: What we know so far",
+            "source": "Reuters"
+          },
+          {
+            "title": "Here’s what to know about the US military strikes on Cuba",
+            "source": "AP News"
+          },
+          {
+            "title": "US launches strike on Cuba: What we know",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "World leaders react to U.S. attack on Cuba, predominantly with condemnation",
+            "source": "NPR"
+          },
+          {
+            "title": "U.S. strikes Cuba LIVE updates: Trump warns Cuba of ‘crippling, devastating’ attack if it retaliates",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Live: Trump says US military objective ‘has been accomplished’, warns Cuba not to retaliate",
+            "source": "France 24"
+          },
+          {
+            "title": "Follow live: Trump holds press conference after US military strikes on Havana",
+            "source": "France 24"
+          },
+          {
+            "title": "World leaders react to U.S. attack on Cuba, predominantly with condemnation",
+            "source": "NPR"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Samajwadi Party asks Congress to submit candidates’ list to finalise seat-sharing pact",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Kaleshwaram project a man-made blunder: Chief Minister A Revanth Reddy tells Telangana Assembly",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Odisha CM hails ‘productive’ meeting on Mahanadi issue; BJD claims State govt. is under pressure",
+            "source": "The Hindu"
+          },
+          {
+            "title": "BJP MP accuses Keralam govt. of inept handling of Ayyappa devotees rush",
+            "source": "The Hindu"
+          },
+          {
+            "title": "100 ambulances, 4x4 vehicles sanctioned for snowbound areas: Health Minister",
+            "source": "Kashmir News Observer"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "LiveLaw Allahabad High Court Weekly Round-Up: December 21 To December 27, 2026",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "Ben Langley appointed as Head of Sports Science and Medicine at BCCI Centre of Excellence",
+            "source": "BCCI"
+          },
+          {
+            "title": "The Smithsonian’s Top Science Stories of 2026",
+            "source": "Smithsonian"
+          },
+          {
+            "title": "Ben Langley appointed as Head of Sports Science and Medicine at BCCI Centre of Excellence",
+            "source": "BCCI"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Gadi Eisenkot",
+            "source": "AP News"
+          },
+          {
+            "title": "THE WEEK OF DEC 28, 2026",
+            "source": "AIP.ORG"
+          },
+          {
+            "title": "South Africa vs England",
+            "source": "Sky Sports"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Central Hall | 850 Seats, One Parliament: How Delimitation Could Reshape India",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "Central Hall | 850 Seats, One Parliament: How Delimitation Could Reshape India",
+            "source": "TheWire.in"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Bangladesh legend Mashrafe Bin Mortaza arrested hours after former PM Sheikh Hasina denied entry into country from India",
+            "source": "Mint"
+          },
+          {
+            "title": "Old Pension Scheme won't return for central staff, says govt; what happens to NPS corpus of states that reverted?",
+            "source": "Mint"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Opinion | Pakistan's Disinformation Network (Part 1) - The 24-Hour Playbook: When ‘Unrelated’ Accounts Post The Same Content",
+            "source": "News18"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 23,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 0,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 4,
+    "cna-asia": 15,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 5,
+    "newslaundry": 2,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 7,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 17,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 20,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "UN chief Antonio Guterres condemns US strikes on Cuba, calls for de-escalation",
+          "display": "UN chief Antonio Guterres condemns US strikes on Cuba, calls for de-escalation",
+          "original": "UN chief Antonio Guterres condemns US strikes on Cuba, calls for de-escalation",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "UN chief Antonio Guterres condemns US strikes on Cuba, calls for de-escalation",
+                "link": "https://www.straitstimes.com/world/united-states/un-chief-guterres-condemns-us-strikes-on-cuba-calls-for-de-escalation",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Reuters",
+                "title": "UN chief Guterres condemns US strikes on Cuba, calls for de-escalation",
+                "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNaDJ0UjRMeFFVZWRBWlBPRmF1XzNoZ3VWcEd1OF9iZExxeTlqeHB3MGwzZDNibmRBeGt3ZC1TTzNsVk9ucWVRenQwZTNXUTRUekl4VDNieGZ3d0hTZldPMmNJSS0tems2cmtuYWhKejFtWGZzdVlrV21hY1RCX1FRNzlfUEpEVUhnOW9OaFVicnBmT0RGOFF4d2NvdXhON3BEUjJWbm1kT1pHRWdfNGJSX0dFbw?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "Cubans in Miami celebrate US strikes on Cuba",
+                "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/cubans-in-miami-celebrate-us-strikes-on-cuba?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Cubans in Miami celebrate US strikes on Cuba”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Al Jazeera · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "Al Jazeera",
+            "The Straits Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Government of Qatar",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "QA",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/united-states/un-chief-guterres-condemns-us-strikes-on-cuba-calls-for-de-escalation",
+          "summary": "The UN Secretary-General has called for de-escalation, restraint and dialogue between Havana and Washington.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The UN Secretary-General has called for de-escalation, restraint and dialogue between Havana and Washington.",
+            "Guterres made the statement at the UN headquarters in New York hours after US warplanes bombed military facilities in Cuba’s capital Havana to destroy drones and other weapons.",
+            "“I condemn this attack which is in violation of international law,” Guterres told reporters, adding that the UN charter “prohibits the threat or use of force against the territorial integrity or political independence of any state.”"
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "US President Donald Trump said that he was not aware of allegations that the US strikes on Havana overnight violated international law.",
+              "Addressing reporters’ questions in his Mar-a-Lago estate in Florida on Dec 28, he said that human rights violations in Cuba, rather than the US attack, represented a violation of international law.",
+              "The early morning attack damaged a military facility, caused a brief fire and injured one person, according to Cuban authorities."
+            ],
+            [
+              "Guterres said it was now “essential” to avoid any further escalation, urged maximum restraint and immediate steps to reduce tensions.",
+              "“I urge the United States and Cuba to address their differences through dialogue and peaceful means, in full respect of international law including the United Nations charter,” said Guterres."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNaDJ0UjRMeFFVZWRBWlBPRmF1XzNoZ3VWcEd1OF9iZExxeTlqeHB3MGwzZDNibmRBeGt3ZC1TTzNsVk9ucWVRenQwZTNXUTRUekl4VDNieGZ3d0hTZldPMmNJSS0tems2cmtuYWhKejFtWGZzdVlrV21hY1RCX1FRNzlfUEpEVUhnOW9OaFVicnBmT0RGOFF4d2NvdXhON3BEUjJWbm1kT1pHRWdfNGJSX0dFbw?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/cubans-in-miami-celebrate-us-strikes-on-cuba?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/united-states/un-chief-guterres-condemns-us-strikes-on-cuba-calls-for-de-escalation",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-28T15:47:20.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.05,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/video/newsfeed/2026/12/28/cubans-in-miami-celebrate-us-strikes-on-cuba?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/miami-1798469130.jpg",
+            "size": "1920×1080",
+            "edge": 1920,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “UN chief Antonio Guterres condemns US strikes on Cuba, calls for de-escalation”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "UN chief Antonio Guterres condemns US strikes on Cuba, calls for de-escalation",
+          "files": [
+            "data/editions/2026-12-28-breaking-1632/world/1/slide-1.jpg",
+            "data/editions/2026-12-28-breaking-1632/world/1/slide-2.jpg",
+            "data/editions/2026-12-28-breaking-1632/world/1/slide-3.jpg",
+            "data/editions/2026-12-28-breaking-1632/world/1/slide-4.jpg",
+            "data/editions/2026-12-28-breaking-1632/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-28-breaking-1632/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-28-breaking-1632/world/1/small.jpg",
+          "drawn": "2026-12-28T16:32:42.249Z",
+          "alts": "data/editions/2026-12-28-breaking-1632/world/1/alt.json",
+          "caption": "data/editions/2026-12-28-breaking-1632/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"UN chief Antonio Guterres condemns US strike…\" — The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Cubans in Miami celebrate US strikes on Cuba”.",
+    "Feeds that failed: reuters-world-day: HTTP 429",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
