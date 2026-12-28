@@ -455,33 +455,16 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump says US has launched strikes on Cuba’s drone and missile program”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump says US has launched strikes on Cuba’s drone and missile program”. The card carries the photograph published with the report.",
+          "withdrawn": "duplicate: told whole in the midday list as world-10"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "world-1",
-          "story": "Trump says US has launched strikes on Cuba’s drone and missile program",
-          "files": [
-            "data/editions/2026-12-28-breaking-0902/world/1/slide-1.jpg",
-            "data/editions/2026-12-28-breaking-0902/world/1/slide-2.jpg",
-            "data/editions/2026-12-28-breaking-0902/world/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-28-breaking-0902/world/1/slide-1.jpg",
-          "small": "data/editions/2026-12-28-breaking-0902/world/1/small.jpg",
-          "drawn": "2026-12-28T09:02:10.997Z",
-          "alts": "data/editions/2026-12-28-breaking-0902/world/1/alt.json",
-          "caption": "data/editions/2026-12-28-breaking-0902/caption-world-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
-    "Feeds that failed: gnews-world-gb: HTTP 429; france24: HTTP 403; indian-express: HTTP 429; gnews-wire: HTTP 429",
-    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "Feeds that failed: gnews-world-gb: HTTP 429; france24: HTTP 403; indian-express: HTTP 429; gnews-wire: HTTP 429"
+  ],
+  "revisedAt": "2026-12-28T09:02:42.006Z",
+  "checkedAt": "2026-12-28T09:02:06.294Z"
 }
