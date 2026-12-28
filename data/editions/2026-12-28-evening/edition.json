@@ -7682,7 +7682,7 @@
             "hasina-news.jpg"
           ],
           "moving": {
-            "at": "2026-12-28T12:49:36.873Z",
+            "at": "2026-12-28T13:12:42.246Z",
             "made": "world-7-moving"
           },
           "picturesKept": [
@@ -8951,11 +8951,11 @@
           "caption": "data/editions/2026-12-28-evening/caption-world-7-moving.txt",
           "alts": "",
           "coverKey": "1|As far as the gate",
-          "drawn": "2026-12-28T12:49:36.873Z",
+          "drawn": "2026-12-28T13:12:42.246Z",
           "seconds": 44,
           "checked": null,
           "motion": {
-            "made": "2026-12-28T12:49:36.873Z",
+            "made": "2026-12-28T13:12:42.246Z",
             "script": "At least seven people were killed in clashes in Bangladesh on the day she came to the border.",
             "headline": "Hasina turns back at the Bangladesh border, and says she will try again",
             "figures": [
@@ -8966,7 +8966,7 @@
             "cut": 3,
             "form": 21,
             "signOff": "Follow us for more.",
-            "asked": "[\"statics.thewall.in\",[{\"match\":\"1e8b452716470dbda\",\"say\":1,\"word\":\"Monday\",\"again\":true},{\"match\":\"6b320dbcb3448\",\"say\":1,\"word\":\"going\"},{\"match\":\"hasina-news.jpg\",\"say\":2,\"word\":\"She\"},{\"match\":\"c01ef7bf4359\",\"say\":2,\"word\":\"nobody\"},{\"match\":\"ac74cfdfdcd2373\",\"say\":4,\"word\":\"trucks\"},{\"match\":\"137100724\",\"say\":5,\"word\":\"tears\"}],null,[{\"match\":\"statics.thewall.in\",\"at\":0.45,\"top\":0}],{\"old\":[\"hasina-news.jpg\"]},{\"where\":\"Petrapole, West Bengal · Monday\"}]",
+            "asked": "[\"statics.thewall.in\",[{\"match\":\"ac74cfdfdcd2373f\",\"say\":4,\"word\":\"Dhaka\"},{\"match\":\"sheikh-hasina-breaks-down\",\"say\":5,\"word\":\"She\"}],null,[{\"match\":\"statics.thewall.in\",\"at\":0.45,\"top\":0}],{\"old\":[\"hasina-news.jpg\"]},{\"where\":\"Petrapole, West Bengal · Monday\"}]",
             "pagesAt": "2026-12-28T07:45:14.254Z",
             "send": "someone from Bengal",
             "better": [
@@ -8977,11 +8977,11 @@
               "No advert, no logo and no chart is taken for a photograph"
             ],
             "measured": {
-              "shot": 3.39,
+              "shot": 3.08,
               "wpm": 171,
               "sharp": 1155,
               "asks": 2,
-              "mine": 0.4,
+              "mine": 0.42,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
@@ -8993,11 +8993,11 @@
             "hook": "She came to her country's gate, and had to turn back.",
             "strap": {
               "where": "Petrapole, West Bengal · Monday",
-              "on": 5,
+              "on": 1,
               "opens": 0
             },
             "heard": 0.9708624708624708,
-            "look": "paper",
+            "look": "top",
             "mood": "grief",
             "music": "news bed, sombre",
             "shown": [
@@ -9007,31 +9007,31 @@
               ],
               [
                 3.8,
-                5
+                1
               ],
               [
                 5.7,
                 7
               ],
               [
-                7.5,
-                7
+                8.7,
+                4
               ],
               [
-                9.2,
-                1
+                10.4,
+                4
               ],
               [
-                11.6,
-                2
-              ],
-              [
-                14.6,
+                12.3,
                 8
               ],
               [
+                15.3,
+                2
+              ],
+              [
                 17.6,
-                4
+                5
               ],
               [
                 20.6,
@@ -9058,12 +9058,16 @@
                 10
               ],
               [
-                36,
-                5
+                35.4,
+                10
               ],
               [
-                38.2,
+                37.4,
                 3
+              ],
+              [
+                39.7,
+                4
               ]
             ],
             "partsAt": [
@@ -9122,17 +9126,12 @@
               },
               {
                 "say": 4,
-                "word": "only",
-                "kind": "list",
-                "title": "How she could come back",
-                "items": [
-                  {
-                    "label": "Bangladesh: handed over by India"
-                  },
-                  {
-                    "label": "Hasina: by herself, another day"
-                  }
-                ]
+                "word": "clashes",
+                "kind": "number",
+                "big": "At least seven",
+                "small": "killed in clashes on Monday",
+                "icon": "triangle-alert",
+                "stay": true
               }
             ],
             "pictures": [
@@ -9184,7 +9183,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           },
           "against": {
             "better": [
@@ -12508,6 +12507,6 @@
     "3 of 29 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T12:07:28.469Z",
-  "revisedAt": "2026-12-28T13:06:07.083Z",
+  "revisedAt": "2026-12-28T13:12:42.246Z",
   "checkedAt": "2026-12-28T12:07:28.469Z"
 }
