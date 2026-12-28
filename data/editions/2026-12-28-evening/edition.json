@@ -7542,7 +7542,7 @@
             },
             {
               "say": 3,
-              "word": "gas",
+              "word": "say",
               "kind": "list",
               "title": "What people there say",
               "items": [
@@ -7625,20 +7625,19 @@
               "word": "It"
             },
             {
-              "match": "eingestuerzt_16zu9",
+              "match": "4630743_wohnhaus",
               "say": 1,
               "word": "explosion"
             },
             {
-              "match": "406/43092406",
+              "match": "4630839_wohnhaus",
               "say": 2,
               "word": "Four"
             },
             {
-              "match": "images/864969",
+              "match": "406/43092406",
               "say": 3,
-              "word": "But",
-              "again": true
+              "word": "But"
             },
             {
               "match": "fbe47765-0643",
@@ -7903,7 +7902,13 @@
             }
           ],
           "carriedFrom": "2026-12-28-midday world-12",
-          "where": "South of Beirut · Saturday"
+          "where": "South of Beirut · Saturday",
+          "picturesKept": [
+            "https://www.rte.ie/images/00259323-1600.jpg",
+            "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b305698-1798330008.jpg",
+            "https://bloximages.newyork1.vip.townnews.com/news8000.com/content/tncms/assets/v3/editorial/4/13/413664f0-f25e-5c88-84df-dd103ed604dc/6b3036ac6653b.image.jpg",
+            "https://img.turkiyetoday.com/images/2026/12/27/hezbollah-says-senior-military-chief-killed-in-israeli-strike-near-beirut-3235321_20261227093319.jpg"
+          ]
         },
         {
           "headline": "At least 21 people die in a crush on the way to a concert in Cameroon",
@@ -9199,7 +9204,7 @@
           "coverKey": "1|The closest strike since June",
           "drawn": "2026-12-28T12:45:39.527Z",
           "seconds": 40,
-          "checked": null,
+          "checked": "2026-12-28T12:47:03.307Z",
           "motion": {
             "made": "2026-12-28T12:45:39.527Z",
             "script": "No strike had come so close to Lebanon's capital since the ceasefire in June.",
@@ -9393,7 +9398,63 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 2
+            "tries": 2,
+            "whole": true
+          },
+          "against": {
+            "better": [
+              "Shorter",
+              "More pictures",
+              "Told as a story, one thing running into the next",
+              "Nothing too long for one breath",
+              "An opening line that is not the headline again",
+              "Nothing said twice",
+              "Where and when, on the first picture"
+            ],
+            "best": [
+              "A quicker opening line",
+              "Bigger pictures",
+              "Sharper pictures",
+              "Quicker cuts",
+              "Bigger words",
+              "A clearer voice",
+              "A steadier speaking pace",
+              "Fewer words on the cover",
+              "A better ending",
+              "Plainer words",
+              "An opening that fills the screen",
+              "No empty moment after the opening line",
+              "Numbers that stand out",
+              "No shot seen twice",
+              "The person stays in the picture",
+              "A whole story: what is new, and why it matters",
+              "Numbers right from the moment they show",
+              "Drawings that come in as they are said",
+              "A line that shows how little is left",
+              "Drawings that move",
+              "A last page that says what happened",
+              "Every picture seen before one comes back",
+              "An opening that comes closer with each word",
+              "Drawings on the story's own photograph",
+              "Words you can read ahead of the voice",
+              "Times said as people say them",
+              "No shot that waits",
+              "What is new and why it matters, marked",
+              "No picture too dark to see",
+              "How many newsrooms it was checked against",
+              "A first second that moves",
+              "A second, closer shot in the opening",
+              "Opening words that land as they are said",
+              "An end that runs into the beginning",
+              "Asked for to be sent on",
+              "The word that matters jumps as it is said",
+              "Who to send it to, by the story",
+              "An opening held on the person",
+              "A whole face in the opening",
+              "Counts and dates that fit the page",
+              "More of it our own work"
+            ],
+            "behind": []
           }
         },
         {
