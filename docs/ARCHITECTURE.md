@@ -4176,6 +4176,9 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     Where it sees nobody it now looks again at six overlapping parts of the picture. Of 222 pictures in which it had seen nobody, 27 got a
     face, 26 of them real ones; but in one it was the batsman's behind the bowler, so what the second look finds (`near`) keeps a head in the
     opening's nearer shot and never says whom a shot is held on.
+    And for the rest of that hour no face was held in any film: `headOf` was called and never brought in, and the `catch` round it said "the
+    finder is not here", as if the builder were at fault. The tests had read the words of the code and not run it. Only an answer that cannot
+    be read is now called a missing finder, and a test runs `facesIn` with a small script standing in for it.
 
 ## What still grows
 

@@ -49,7 +49,7 @@ import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
 import { expired } from './lib/board.mjs';
 import { candidates, stale, bareOf, openingOf, namesThem, namesAnother, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  notFound, isPicture, distinctPictures, samePhoto, shownBefore, bitsOf, passedOver, hadPictures, keptPictures, underTheBlamed, numbersOn, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, ruledOf, isRuled, RULED, RULED_H, borderOf, BORDER_W, BORDER_H, splitOf, isSplit, heldOnFaces } from './lib/motion.mjs';
+  notFound, isPicture, distinctPictures, samePhoto, shownBefore, bitsOf, passedOver, hadPictures, keptPictures, underTheBlamed, numbersOn, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, ruledOf, isRuled, RULED, RULED_H, borderOf, BORDER_W, BORDER_H, splitOf, isSplit, heldOnFaces, headOf } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { whoLeads } from './lib/tags.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
@@ -340,13 +340,14 @@ function lightOf(file, part = null) {
 export function facesIn(paths, python = process.env.DV_FACES || 'python3') {
   const none = paths.map(() => null), asked = paths.filter(Boolean); if (!asked.length) return none;
   const r = spawnSync(python, [join(ROOT, 'automation/lib/faces.py'), ...asked], { encoding: 'utf8', timeout: 90000, maxBuffer: 1 << 22 });
-  try {
-    const found = JSON.parse(String(r.stdout || '').trim().split('\n').pop()); let k = 0;
-    const seen = paths.map(p => (p ? found[k++] : null)), out = seen.map(f => (f ? heldOnFaces(f) : null));
-    out.heads = seen.map(f => (f ? headOf(f) : null));   // for the opening's nearer shot, where no face is big enough to hold every shot on
-    say(`  faces: held on in ${out.filter(Boolean).length} of ${asked.length} pictures; a head to keep in the opening in ${out.heads.filter(Boolean).length}`);
-    return out;
-  } catch { say('  faces: the finder is not here; framed by the colour of skin'); return none; }
+  let found, k = 0; try { found = JSON.parse(String(r.stdout || '').trim().split('\n').pop()); } catch { found = null; }
+  /* Only a finder that is not there is excused. A fault of our own in what follows was said to be that, for six films on 28 December 2026:
+     `headOf` had not been brought in, no face was held in any, and it looked like a builder without the finder. */
+  if (!Array.isArray(found)) { say('  faces: the finder is not here; framed by the colour of skin'); return none; }
+  const seen = paths.map(p => (p ? found[k++] : null)), out = seen.map(f => (f ? heldOnFaces(f) : null));
+  out.heads = seen.map(f => (f ? headOf(f) : null));   // for the opening's nearer shot, where no face is big enough to hold every shot on
+  say(`  faces: held on in ${out.filter(Boolean).length} of ${asked.length} pictures; a head to keep in the opening in ${out.heads.filter(Boolean).length}`);
+  return out;
 }
 /* The words a picture belongs to (scenes.mjs --at): by a part of its own address, or of the page it was found on, for a museum's or an
    agency's photograph whose file is called anything at all (Opportunity's shadow, 2026-12-27). Pure. */

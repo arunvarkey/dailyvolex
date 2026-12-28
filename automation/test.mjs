@@ -11093,8 +11093,16 @@ ok('and the word above the headline follows the desk',
       return one.hair < 0.28 && one.chin > 0.36 && one.chin < 0.42 && /most = tall \? Math\.max\(1\.03, 850/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8')) && one.at === 0.58 && one.top < 0.3 && Math.abs(two.at - 0.5) < 0.01 && low.top > 0.42 && MO.heldOnFaces([]) === null && MO.heldOnFaces(null) === null
         && MO.heldOnFaces([f(0.5, 0.2, 0.08)]) === null && MO.heldOnFaces([f(0.1, 0.3), f(0.9, 0.3)]) === null && MO.heldOnFaces([0.2, 0.35, 0.5, 0.65].map(x => f(x, 0.3))) === null
         && MO.heldOnFaces([f(0.3, 0.3, 0.3), f(0.9, 0.2, 0.1)]).at === 0.3 && MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', faces: [one] }).faces[0] === one
-        && /faces = facesIn\(r\.pics\.map\(p => \(p\.plate \|\| p\.clip \? null : p\.path\)\)\)/.test(src) && /catch \{ say\('  faces: the finder is not here/.test(src) && /face_detection_full_range\.tflite/.test(py) && existsSync(join(TEST_ROOT, 'automation/models/face_detection_full_range.tflite'))
+        && /faces = facesIn\(r\.pics\.map\(p => \(p\.plate \|\| p\.clip \? null : p\.path\)\)\)/.test(src) && /if \(!Array\.isArray\(found\)\) \{ say\('  faces: the finder is not here/.test(src) && /face_detection_full_range\.tflite/.test(py) && existsSync(join(TEST_ROOT, 'automation/models/face_detection_full_range.tflite'))
         && /DV_FACES=\$HOME\/faces\/bin\/python/.test(yml) && /name: The face finder\n[^\n]*\n\s+continue-on-error: true/.test(yml); })());
+    ok('what the finder answers is put to use, tried with one standing in for it; and only a finder that is not there is said to be missing', await (async () => {
+      const { facesIn } = await import('./motion.mjs'), { mkdtempSync, writeFileSync, chmodSync, rmSync } = await import('node:fs'), { tmpdir } = await import('node:os'), dir = mkdtempSync(join(tmpdir(), 'dv-faces-')), by = join(dir, 'finder'), was = console.log;
+      const f = (x, y, h, w, near) => ({ x, y, w, h, score: 0.9, ...(near ? { near: 1 } : {}) });
+      writeFileSync(by, `#!/bin/sh\necho 'a line of its own first'\necho '${JSON.stringify([[f(0.5, 0.3, 0.2, 0.12)], [f(0.5, 0.2, 0.09, 0.05, true)], []])}'\n`); chmodSync(by, 0o755);
+      let said = ''; console.log = x => { said += x; };
+      try { const got = facesIn(['/a.jpg', null, '/b.jpg', '/c.jpg'], by), none = facesIn(['/a.jpg'], join(dir, 'nobody'));
+        return got.length === 4 && got[0].at === 0.5 && got[1] === null && got[2] === null && got[3] === null && got.heads[0].hair < 0.25 && got.heads[2].hair < 0.18 && got.heads[1] === null && got.heads[3] === null
+          && none.length === 1 && none[0] === null && (said.match(/the finder is not here/g) || []).length === 1 && /held on in 1 of 3 pictures; a head to keep in the opening in 2/.test(said); } finally { console.log = was; rmSync(dir, { recursive: true, force: true }); } })());
     ok('a cover is cut round the face in its picture, or where it was said by hand, and is of the picture the Reel opens on', await (async () => {
       const C = await import('./lib/covers.mjs'), html = readFileSync(join(TEST_ROOT, 'automation/cover-frame.html'), 'utf8'), code = html.slice(html.indexOf('function fill('), html.indexOf('function desk()'));
       const drawn = hold => { let got; new Function('ctx', `${code}; return fill;`)({ drawImage: (i, sx, sy, sw, sh) => { got = [sx, sy, sw, sh]; } })({ width: 1600, height: 900 }, 0, 0, 900, 900, hold); return got; };
