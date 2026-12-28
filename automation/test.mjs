@@ -6067,6 +6067,10 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
     tierOf('India wins gold medal in men’s hockey', { topic: 'sports' }) !== 'minor'
     && tierOf('Payal Kapadia wins best director award', { topic: 'entertainment' }) !== 'minor'
     && tierOf('WSU professor wins medal for research', { topic: 'science' }) === 'minor');
+  ok('a post filled behind the scenes is no lead on the sports desk; a coach, a captain or a manager still is news there',
+    tierOf('Ben Langley appointed as Head of Sports Science and Medicine at BCCI Centre of Excellence', { topic: 'sports' }) === 'minor'
+    && ['Gautam Gambhir appointed as India head coach', 'Shubman Gill named India captain for Test series', 'Real Madrid appoint Xabi Alonso as manager',
+      'Neeraj Chopra named Athlete of the Year'].every(h => tierOf(h, { topic: 'sports' }) !== 'minor'));
   ok('a fixture or a live page is still not a story', (() => {
     const rejected = [];
     const t = Date.parse('2026-12-05T09:00:00Z');

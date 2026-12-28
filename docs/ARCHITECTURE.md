@@ -4257,6 +4257,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    `renumber` now looks for a number both sides gave out since they parted; the run still pushing takes the next free one, and `push-data.sh`
    moves its cards, caption and film there and puts back what main had. The race is run for real in `test-push.mjs`.
 
+255. **A staff appointment went out as breaking.** 28 December 2026: "Ben Langley appointed as Head of Sports Science and Medicine at BCCI Centre of
+   Excellence", eight newsrooms. The rule that an appointment is no lead (lib/importance.mjs, `MINOR`) is not asked on the sports desk, where a medal is
+   the news. `STAFF` asks it there of the posts behind the scenes only: a coach, a captain or a manager is news still.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

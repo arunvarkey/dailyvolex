@@ -149,6 +149,11 @@ const BIG_SCALE = [
   /\b(nationwide|across the country|countrywide|worldwide|global)\b/i,
 ];
 
+/* A post behind the scenes, filled: "Ben Langley appointed as Head of Sports Science and Medicine at BCCI Centre of Excellence" went out as
+   breaking on 28 December 2026, eight newsrooms having it, because the honours rule is not asked on the sports desk (below). Who captains or
+   coaches a side is news there, and stays so. */
+const STAFF = /\b(?:appointed|appoints?|named|names?|hired|hires?|roped in|ropes in)\b(?!.*\b(?:coach|captain|skipper|vice-captain|manager|umpire|referee)\b).*\b(?:head of|director|chief \w+ officer|ceo|cfo|coo|physio\w*|sports? (?:science|medicine)|consultant|analyst|advis[eo]r|brand ambassador|general counsel)\b/i;
+
 export function tierOf(headline, { topic } = {}) {
   const h = String(headline || '');
   if (!h.trim()) return TIERS.MINOR;
@@ -163,7 +168,7 @@ export function tierOf(headline, { topic } = {}) {
      the news, not a personal honour: "India wins gold" was being put with
      "professor elected to academy" and never offered. The first two rules of
      MINOR are the honours rules; the rest apply everywhere. */
-  const minor = (topic === 'sports' || topic === 'entertainment') ? MINOR.slice(2) : MINOR;
+  const minor = (topic === 'sports' || topic === 'entertainment') ? [STAFF, ...MINOR.slice(2)] : MINOR;
   if (minor.some(re => re.test(h))) return TIERS.MINOR;
 
   // Ordinary news, lifted a step when it plainly affects a lot of people.
