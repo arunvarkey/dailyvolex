@@ -67,7 +67,7 @@ import { fromElsewhere } from './lib/countries.mjs';
 import { seamOf } from './lib/seam.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
-import { sharpOnes, strapOn, HOOK_LIFT, neverShown, outOfPlace, stripsOf, STRIPS_W, STRIPS_H, signOffOf, cutFor, faceIn, askedOf, oldPicture, fromOlderPage, markedAt, newsroomsOf, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
+import { LEAST_NAMED, sharpOnes, strapOn, HOOK_LIFT, neverShown, outOfPlace, stripsOf, STRIPS_W, STRIPS_H, signOffOf, cutFor, faceIn, askedOf, oldPicture, fromOlderPage, markedAt, newsroomsOf, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
 import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiveStale, fiveIdOf, isFive,
   FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { groupOf } from './lib/timing.mjs';
@@ -492,7 +492,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   }
   const found = [];
   // Only these, where somebody has looked at them and said so (scenes.mjs --only).
-  const only = story.onlyPictures || [];
+  const only = story.onlyPictures || [], least = only.length ? LEAST_NAMED : undefined;      // named and looked at by hand: a smaller one will do
   const take = (path, url, pageUrl) => {
     if (only.length && url && !only.some(x => String(url).includes(x))) return;
     const { width, height } = sizeOf(path);
@@ -516,7 +516,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   if (!own && !(bare && NET)) return [];
   if (film.length) found.length = 0;
   else if (own) take(own, story.photo?.url || null, story.photo?.pageUrl || null);
-  if (!NET) return film.length ? film : distinctPictures(found);
+  if (!NET) return film.length ? film : distinctPictures(found, { least });
 
   const shown = await shownElsewhere(edition.id, movingIdOf(post.id));
   // The other newsrooms'.
@@ -579,7 +579,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
   const seen = new Set([story.photo?.url].filter(Boolean));
   let n = 0;
   for (const g of pngsLast(groups)) {
-    const got = distinctPictures(found).length;
+    const got = distinctPictures(found, { least }).length;
     if (got >= MOST_PICTURES || n >= 48) break;
     if (isPng(g.tries.at(-1)) && got >= PNG_WHILE && !(story.onlyPictures || []).some(x => g.tries.at(-1).includes(x))) { say(`  pictures: ${g.who || 'a newsroom'} — a PNG, most likely a drawing, and there are ${got} photographs: passed over`); continue; }
     /* Where only some are to be shown (scenes.mjs --only), another is not even fetched. It was, and left out by `take`; and when it was then
@@ -602,7 +602,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
       try {
         const { bytes } = await askedThrice(() => downloadImage(url, raw, { publisher: true, referer: g.pageUrl }), g.had || g.named || WIKIMEDIA.test(url) ? 3 : 1);
         if (bytes < 12_000 || !normalise(raw, out, cutFor(story, url))) continue;
-        const before = distinctPictures(found).length;
+        const before = distinctPictures(found, { least }).length;
         take(out, url, g.pageUrl);
         // One cut by hand is as big as the picture it was cut from: nothing of it got less sharp (the ship in the ring, half of a picture of 800, 2026-12-28).
         if (cutFor(story, url) && found.at(-1)?.path === out) found.at(-1).of = sizeOf(raw);
@@ -620,12 +620,12 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
         const letters = (story.onlyPictures || []).some(x => url.includes(x)) ? null : lettered(wordsOn(out), { host: URL.canParse(g.pageUrl || url) ? new URL(g.pageUrl || url).hostname : '' });
         if (letters) { found.pop(); say(`  pictures: ${g.who || 'a newsroom'} — ${letters}: passed over`); break; }
         if (seam) say(`  pictures: ${g.who || 'a newsroom'} — its middle: ${seam.score}× · ${seam.strong} at ${seam.at}`);
-        say(`  pictures: ${g.who || 'a newsroom'} — ${distinctPictures(found).length > before ? 'taken' : 'the same photograph as one taken, or too small'}`);
+        say(`  pictures: ${g.who || 'a newsroom'} — ${distinctPictures(found, { least }).length > before ? 'taken' : 'the same photograph as one taken, or too small'} (${found.at(-1)?.width}×${found.at(-1)?.height})`);
         break;
       } catch (e) { say(`  pictures: ${g.who || 'a newsroom'} — not fetched (${String(e?.message || e).slice(0, 80)}): ${String(url).slice(0, 110)}`); /* the next size, or the next picture */ }
     }
   }
-  const all = distinctPictures(found), kept = sharpOnes(all, story);
+  const all = distinctPictures(found, { least }), kept = sharpOnes(all, story);
   say(`  pictures: ${kept.length} of the news's own${kept.length < all.length ? `, ${all.length - kept.length} smaller left out` : ''} — ${all.map(p => p.width).join(', ')} across`);
   // The owner's film first, then a photograph, then the film again: each a new moment of it, none twice.
   if (film.length) {

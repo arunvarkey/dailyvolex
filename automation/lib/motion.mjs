@@ -768,7 +768,7 @@ export function passedOver(story, url, pageUrl = null) {
    the frame, not one already kept — by its name, or by its look whole or in
    its middle square (a crop of the same frame) — four at most. Each is {url,
    width, height, hash, middle}. Pure. */
-export const MOST_PICTURES = 10, LEAST_EDGE = 700, MOST_IN_REEL = 10;   // the news's own six, and a file picture of the one it is about only where they fall short
+export const MOST_PICTURES = 10, LEAST_EDGE = 700, LEAST_NAMED = 560, MOST_IN_REEL = 10;   // the news's own six, and a file picture of the one it is about only where they fall short
 /* A picture's look kept as hex (its difference hash), and a picture passed
    over by its look: an agency's frame comes from several newsrooms under as
    many addresses, and passing over one address let the next newsroom's
@@ -1001,12 +1001,12 @@ export function nothingToSee(gray, { width = 0, height = 0, across = 0 } = {}) {
 }
 export const TWO_GREYS = 0.56;
 
-export function distinctPictures(found, { most = MOST_PICTURES } = {}) {
+export function distinctPictures(found, { most = MOST_PICTURES, least = LEAST_EDGE } = {}) {
   const kept = [];
   for (const p of found) {
     if (kept.length >= most) break;
     const { width = 0, height = 0 } = p?.of || p || {};      // a part of it cut by hand: as big as the whole, and never a sliver
-    if (!p || !p.hash || Math.max(width, height) < LEAST_EDGE || width < 480 || Math.min(p.width || 0, p.height || 0) < 300) continue;
+    if (!p || !p.hash || Math.max(width, height) < least || width < 480 || Math.min(p.width || 0, p.height || 0) < 300) continue;
     if (kept.some(k => samePhoto(k, p))) continue;
     kept.push(p);
   }

@@ -10857,6 +10857,7 @@ ok('and the word above the headline follows the desk',
     const p = (width, height, of) => ({ url: `${width}`, width, height, hash: hA, middle: hA, ...(of ? { of } : {}) });
     return MO.distinctPictures([p(400, 469)]).length === 0 && MO.distinctPictures([p(400, 469, { width: 800, height: 469 })]).length === 1
       && MO.distinctPictures([p(200, 469, { width: 800, height: 469 })]).length === 0 && MO.distinctPictures([p(300, 300, { width: 600, height: 300 })]).length === 0
+      && MO.distinctPictures([p(600, 400)]).length === 0 && MO.distinctPictures([p(600, 400)], { least: MO.LEAST_NAMED }).length === 1
       && /cutFor\(story, url\) && found\.at\(-1\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'));
   })());
   ok('one agency frame at three crops is one picture: by the name its newsroom gives it, or by its middle square',

@@ -2747,6 +2747,7 @@
           "send": "someone with steady hands",
           "picturePages": [
             "gallery:https://es.clickpetroleoegas.com.br/artista-indio-barco-en-botella-mas-pequeno-guinness-davila",
+            "now:https://www.etamilnews.com/wp-content/uploads/2026/12/kinnas-sathanai.jpg",
             "now:https://guinnessrecord.org.ua/es/curiosidades/1608-un-barco-del-tama%C3%B1o-de-una-pastilla-un-artista-indio-crea-el-barco-en-botella-m%C3%A1s-peque%C3%B1o.html",
             "now:https://images.samaa.tv/images/tinyship.jpg?part=man"
           ],
@@ -2840,12 +2841,30 @@
               "page": "https://mayacomunicacion.com.mx/vinod-sivaraj-barco-en-botella-mas-pequeno/"
             }
           ],
-          "pagesAt": "2026-12-28T08:30:25.312Z",
+          "pagesAt": "2026-12-28T08:46:59.659Z",
           "pictureAt": [
             {
               "match": "part=man",
               "say": 1,
               "word": "Sivaraj",
+              "again": true
+            },
+            {
+              "match": "kinnas-sathanai",
+              "say": 2,
+              "word": "masts",
+              "again": true
+            },
+            {
+              "match": "artista-indio-barco-en-botella-mas-pequeno-guinness.jpg",
+              "say": 3,
+              "word": "pieces",
+              "again": true
+            },
+            {
+              "match": "kinnas-sathanai",
+              "say": 4,
+              "word": "smallest",
               "again": true
             },
             {
@@ -2855,13 +2874,23 @@
               "again": true
             }
           ],
-          "openWith": "kinnas-sathanai",
+          "openWith": "artista-indio-barco-en-botella-mas-pequeno-guinness.jpg",
           "onlyPictures": [
             "clickpetroleoegas",
+            "kinnas-sathanai",
             "guinnessrecord.org",
             "part=man"
           ],
           "pictureCut": [
+            {
+              "match": "kinnas-sathanai",
+              "box": [
+                0,
+                0,
+                0.495,
+                1
+              ]
+            },
             {
               "match": "part=man",
               "box": [
