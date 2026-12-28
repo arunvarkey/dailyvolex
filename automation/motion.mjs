@@ -67,7 +67,7 @@ import { fromElsewhere } from './lib/countries.mjs';
 import { seamOf } from './lib/seam.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
-import { strapOn, HOOK_LIFT, neverShown, outOfPlace, stripsOf, STRIPS_W, STRIPS_H, signOffOf, cutFor, faceIn, askedOf, oldPicture, fromOlderPage, markedAt, newsroomsOf, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
+import { sharpOnes, strapOn, HOOK_LIFT, neverShown, outOfPlace, stripsOf, STRIPS_W, STRIPS_H, signOffOf, cutFor, faceIn, askedOf, oldPicture, fromOlderPage, markedAt, newsroomsOf, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
 import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiveStale, fiveIdOf, isFive,
   FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { groupOf } from './lib/timing.mjs';
@@ -625,8 +625,8 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
       } catch (e) { say(`  pictures: ${g.who || 'a newsroom'} — not fetched (${String(e?.message || e).slice(0, 80)}): ${String(url).slice(0, 110)}`); /* the next size, or the next picture */ }
     }
   }
-  const kept = distinctPictures(found);
-  say(`  pictures: ${kept.length} of the news's own`);
+  const all = distinctPictures(found), kept = sharpOnes(all, story);
+  say(`  pictures: ${kept.length} of the news's own${kept.length < all.length ? `, ${all.length - kept.length} smaller left out` : ''} — ${all.map(p => p.width).join(', ')} across`);
   // The owner's film first, then a photograph, then the film again: each a new moment of it, none twice.
   if (film.length) {
     const out = [film.shift()];

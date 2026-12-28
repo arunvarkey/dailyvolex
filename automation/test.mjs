@@ -10847,6 +10847,12 @@ ok('and the word above the headline follows the desk',
     // …and one saved in two shapes, "…-16x9.jpg" and "…-4x3.jpg": the crater again, the second time with the rescuers' mark on it
     && MO.photoName('https://assets.k.com/2026/12/photo_2026-12-26_08-56-49-080652-16x9.jpg') === MO.photoName('https://assets.k.com/2026/12/photo_2026-12-26_08-56-49-080652-4x3.jpg')
     && !MO.photoName('https://x.com/uploads/2026/1200x630.jpg') && !MO.photoName('https://x.com/kyiv-attack-photographs/1200x630.jpg'));
+  ok('with five sharp photographs of it the small ones stay out, never the one it opens on; with fewer they are all kept', (() => {
+    const p = (url, width) => ({ url, width }), five = [1, 2, 3, 4, 5].map(i => p(`https://a.example/${i}.jpg`, 1200)), small = p('https://b.example/small.jpg', 800), first = p('https://c.example/first.jpg', 800);
+    return MO.sharpOnes([first, small, ...five], { openWith: 'c.example/first' }).map(x => x.url).join() === [first, ...five].map(x => x.url).join()
+      && MO.sharpOnes([first, small, ...five.slice(1)], {}).length === 6 && MO.sharpOnes([small, ...five], { onlyPictures: ['b.example'] }).length === 6
+      && /sharpOnes\(all, story\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'));
+  })());
   ok('a part of a picture cut by hand is measured by the picture it was cut from, and a sliver of one is still not a picture', (() => {
     const p = (width, height, of) => ({ url: `${width}`, width, height, hash: hA, middle: hA, ...(of ? { of } : {}) });
     return MO.distinctPictures([p(400, 469)]).length === 0 && MO.distinctPictures([p(400, 469, { width: 800, height: 469 })]).length === 1

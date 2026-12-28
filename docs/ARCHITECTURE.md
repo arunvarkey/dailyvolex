@@ -4216,6 +4216,9 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     two in one, at 800 pixels. Each half cut out by hand (`scenes.mjs --crop`) was then "too small", and the film came back with one
     photograph out of four. A part cut by hand is measured by the picture it was cut from, since the window shows the same pixels either
     way; one under 300 on its short side is still refused. What it does to "Sharper pictures" is counted as it is.
+244. **The small ones stay out** (28 December 2026). Ten photographs of Sheikh Hasina at the border, and two of them 800 across: "Sharper
+    pictures" counts the smallest, so the film was refused for two nobody would have missed. With five of 1,000 or more (`sharpOnes`)
+    the smaller are left out before the film is made, never the one it opens on. The builder's log now says how wide each one is.
 
 ## What still grows
 

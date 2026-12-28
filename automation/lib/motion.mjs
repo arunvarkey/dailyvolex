@@ -1013,6 +1013,16 @@ export function distinctPictures(found, { most = MOST_PICTURES } = {}) {
   return kept;
 }
 
+/**
+ * With enough sharp photographs of it, the small ones stay out: Hasina's Reel had ten, eight of them 1,200 across, and two of 800
+ * kept the whole of it from being passed (2026-12-28). Never the one it opens on, nor one named by hand with --only.
+ */
+export const SHARP = 1000, ENOUGH_SHARP = 5;
+export function sharpOnes(kept, story = null) {
+  const named = [story?.openWith, ...(story?.onlyPictures || [])].filter(Boolean), stays = p => !p.width || p.width >= SHARP || named.some(x => String(p.url || '').includes(x));
+  return kept.filter(p => (p.width || 0) >= SHARP).length >= ENOUGH_SHARP ? kept.filter(stays) : kept;
+}
+
 /* How the figures sit on their card: side by side when both are short. */
 export const stacked = nums => nums.length === 2 && nums.some(n => `${n.pre} ${n.label}`.trim().length > 14);
 
