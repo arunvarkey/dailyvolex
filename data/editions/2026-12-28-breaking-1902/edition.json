@@ -308,7 +308,7 @@
       "stories": [
         {
           "headline": "Manipur violence: 7 Naga people killed, 1 injured in suspected militant attack",
-          "display": "Manipur violence: 7 Naga people killed, 1 injured in suspected militant attack",
+          "display": "Seven people shot dead on a road in Manipur’s Kamjong district",
           "original": "Manipur violence: 7 Naga people killed, 1 injured in suspected militant attack",
           "truncated": false,
           "lostAttribution": false,
@@ -404,10 +404,11 @@
           ],
           "passOn": true,
           "link": "https://timesofindia.indiatimes.com/india/manipur-violence-7-naga-people-killed-1-injured-in-suspected-militant-attack-in-kamjong/articleshow/137117761.cms",
-          "summary": "7 killed, 1 injured as suspected militants fire on vehicles in Manipur's Kamjong",
+          "summary": "Gunmen fired on two vehicles near Chahong Khunou junction on Monday evening. The seven killed were from the Naga community.",
           "summaryFrom": "headline",
           "details": [
-            "7 killed, 1 injured as suspected militants fire on vehicles in Manipur's Kamjong"
+            "Gunmen fired on two vehicles near Chahong Khunou junction on Monday evening. The seven killed were from the Naga community.",
+            "Four days earlier, a 55-year-old Kuki man was shot dead in the same district."
           ],
           "feedImage": "https://static.toiimg.com/photo/msid-137118238,imgsize-134486.cms",
           "sources": [
@@ -437,28 +438,44 @@
           "section": "india",
           "tier": "lead",
           "score": 19.6,
-          "photo": {
-            "path": "work/photos/india/photo-india-2.jpg",
-            "credit": "Photo: NDTV",
-            "license": "publisher",
-            "pageUrl": "https://www.ndtv.com/india-news/7-from-naga-community-killed-in-ambush-in-manipurs-kamjong-2-injured-12523578#publisher=newsstand",
-            "query": "(the feed)",
-            "url": "https://c.ndtvimg.com/2026-12/9r0olxdrq_manipur-attack-injured_625x300_28_December_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Manipur violence: 7 Naga people killed, 1 injured in suspected militant attack”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Seven people shot dead on a road in Manipur’s Kamjong district”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.ndtv.com/india-news/7-from-naga-community-killed-in-ambush-in-manipurs-kamjong-2-injured-12523578#publisher=newsstand",
+            "https://c.ndtvimg.com/2026-12/9r0olxdrq_manipur-attack-injured_625x300_28_December_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 4,
+          "looked": [
+            {
+              "say": "Gunmen fired on two vehicles near Chahong Khunou junction on Monday evening. The seven killed were from the Naga community.",
+              "from": [
+                "https://www.orissapost.com/seven-killed-one-injured-as-suspected-militants-fire-on-vehicles-in-manipurs-kamjong/",
+                "https://www.pratidintime.com/north-east/manipur/manipur-naga-civilians-kamjong-road-ambush-12958273"
+              ]
+            },
+            {
+              "say": "Four days earlier, a 55-year-old Kuki man was shot dead in the same district.",
+              "from": [
+                "https://assamtribune.com/kuki-man-shot-dead-in-manipurs-kamjong-on-christmas-eve-cotu-blames-nscn-im",
+                "https://daijiworld.com/news/newsDisplay?newsID=1339860"
+              ]
+            }
+          ],
+          "theirHeadline": "Manipur violence: 7 Naga people killed, 1 injured in suspected militant attack",
+          "ownHeadline": true,
+          "ours": "All seven killed in Kamjong were Naga, and by Monday night no group had said it carried out the attack."
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "india-1",
-          "story": "Manipur violence: 7 Naga people killed, 1 injured in suspected militant attack",
+          "story": "Seven people shot dead on a road in Manipur’s Kamjong district",
           "files": [
             "data/editions/2026-12-28-breaking-1902/india/1/slide-1.jpg",
             "data/editions/2026-12-28-breaking-1902/india/1/slide-2.jpg",
@@ -466,7 +483,7 @@
           ],
           "cover": "data/editions/2026-12-28-breaking-1902/india/1/slide-1.jpg",
           "small": "data/editions/2026-12-28-breaking-1902/india/1/small.jpg",
-          "drawn": "2026-12-28T19:02:41.964Z",
+          "drawn": "2026-12-28T19:04:38.599Z",
           "alts": "data/editions/2026-12-28-breaking-1902/india/1/alt.json",
           "caption": "data/editions/2026-12-28-breaking-1902/caption-india-1.txt",
           "commentOn": "",
@@ -477,9 +494,11 @@
     }
   ],
   "warnings": [
-    "\"Manipur violence: 7 Naga people killed, 1 in…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “7 From Naga Community Killed In Ambush In Manipur's Kamjong, 2 Injured”.",
-    "\"Manipur violence: 7 Naga people killed, 1 in…\" — The headline says 1 injured; NDTV says 2. Figures like this move — check which is latest.",
-    "Feeds that failed: cbc-world: HTTP 429; gnews-nation: HTTP 429; newslaundry: answered, with no stories in it",
-    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "\"Seven people shot dead on a road in Manipur’…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “7 From Naga Community Killed In Ambush In Manipur's Kamjong, 2 Injured”.",
+    "\"Seven people shot dead on a road in Manipur’…\" — The headline says 1 injured; NDTV says 2. Figures like this move — check which is latest.",
+    "no photo — no picture — the owner’s choice",
+    "Feeds that failed: cbc-world: HTTP 429; gnews-nation: HTTP 429; newslaundry: answered, with no stories in it"
+  ],
+  "revisedAt": "2026-12-28T19:04:36.574Z",
+  "checkedAt": "2026-12-28T19:02:22.083Z"
 }
