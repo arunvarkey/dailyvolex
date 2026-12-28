@@ -3384,7 +3384,7 @@
           "backdrop": "editorial",
           "pagesAt": "2026-12-28T09:57:03.843Z",
           "moving": {
-            "at": "2026-12-28T10:54:58.190Z",
+            "at": "2026-12-28T11:10:20.168Z",
             "made": "india-13-moving"
           },
           "hadPictures": [
@@ -5735,11 +5735,11 @@
           "caption": "data/editions/2026-12-28-midday/caption-india-13-moving.txt",
           "alts": "",
           "coverKey": "1|A tigress in the kitchen",
-          "drawn": "2026-12-28T10:54:58.190Z",
+          "drawn": "2026-12-28T11:10:20.168Z",
           "seconds": 43,
           "checked": null,
           "motion": {
-            "made": "2026-12-28T10:54:58.190Z",
+            "made": "2026-12-28T11:10:20.168Z",
             "script": "The young tigress had first come near a village school, where a teacher shut 17 children in a classroom.",
             "headline": "Seven are safe after a young tigress walks into a Madhya Pradesh home",
             "figures": [
@@ -5750,7 +5750,7 @@
             "cut": 3,
             "form": 21,
             "signOff": "What would you have done?",
-            "asked": "[\"IMG-20261227-WA0036\",[{\"match\":\"raisen-tigress-rescued-by\",\"say\":4,\"word\":\"They\"}],null,{\"cut\":[{\"match\":\"tosshub.com/aajtak\",\"box\":[0,0,0.5,1]},{\"match\":\"ind24.tv\",\"box\":[0.44,0,0.56,1]}]},{\"only\":[\"raisen-tigress-rescued-by-21333104\",\"IMG-20261227-WA0036\",\"tosshub.com/aajtak\",\"ind24.tv\"]}]",
+            "asked": "[\"IMG-20261227-WA0036\",[{\"match\":\"IMG-20261227-WA0036\",\"say\":1,\"word\":\"bolted\",\"again\":true},{\"match\":\"raisen-tigress-rescued-by\",\"say\":2,\"word\":\"She\"},{\"match\":\"6b30fab397487-raisen\",\"say\":2,\"word\":\"where\"},{\"match\":\"IMG-20261227-WA0036\",\"say\":3,\"word\":\"But\",\"again\":true},{\"match\":\"raisen-tigress-rescued-by\",\"say\":4,\"word\":\"They\",\"again\":true},{\"match\":\"IMG-20261227-WA0036\",\"say\":5,\"word\":\"The\",\"again\":true}],null,{\"cut\":[{\"match\":\"6b30fab397487-raisen-tiger-news\",\"box\":[0,0,0.5,1]},{\"match\":\"IMG-20261227-WA0036\",\"box\":[0.1,0,0.62,1]}]},{\"only\":[\"raisen-tigress-rescued-by-21333104\",\"IMG-20261227-WA0036\",\"6b30fab397487-raisen-tiger-news\"]}]",
             "pagesAt": "2026-12-28T09:57:03.843Z",
             "send": "someone who leaves the door open",
             "better": [
@@ -5761,17 +5761,17 @@
               "No advert, no logo and no chart is taken for a photograph"
             ],
             "measured": {
-              "shot": 3.2,
+              "shot": 3.37,
               "wpm": 181,
-              "sharp": 573,
+              "sharp": 590,
               "asks": 2,
-              "mine": 0.33,
+              "mine": 0.32,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 2.73,
+              "stir": 1.61,
               "quiet": false
             },
             "hook": "He locked a tigress in his own kitchen.",
@@ -5786,43 +5786,39 @@
               ],
               [
                 2.8,
-                2
-              ],
-              [
-                4.8,
-                4
-              ],
-              [
-                6.6,
-                4
-              ],
-              [
-                8.3,
                 3
               ],
               [
-                11.3,
+                6.2,
                 1
               ],
               [
-                14,
+                8.8,
+                1
+              ],
+              [
+                11.3,
+                0
+              ],
+              [
+                13.1,
+                0
+              ],
+              [
+                15.7,
                 2
               ],
               [
-                16.3,
-                5
-              ],
-              [
-                18.5,
-                5
+                17.8,
+                4
               ],
               [
                 20.7,
-                3
+                1
               ],
               [
                 23.9,
-                6
+                5
               ],
               [
                 26.9,
@@ -5833,16 +5829,16 @@
                 0
               ],
               [
-                32.3,
+                31.3,
+                0
+              ],
+              [
+                33.3,
                 1
               ],
               [
-                35.2,
-                2
-              ],
-              [
-                37.7,
-                7
+                36.3,
+                6
               ]
             ],
             "partsAt": [
@@ -5857,7 +5853,7 @@
             "scenes": [
               {
                 "say": 1,
-                "word": "Madhya",
+                "word": "Deepak",
                 "kind": "map",
                 "map": "india",
                 "marks": [
@@ -5873,7 +5869,7 @@
               },
               {
                 "say": 2,
-                "word": "17",
+                "word": "classroom",
                 "kind": "number",
                 "big": "17 children",
                 "small": "kept safe in a classroom",
@@ -5898,7 +5894,7 @@
               },
               {
                 "say": 5,
-                "word": "Republic",
+                "word": "farmer",
                 "kind": "number",
                 "big": "January 26",
                 "small": "the farmer will be honoured",
@@ -5915,27 +5911,21 @@
               {
                 "url": "https://cdn.mediawala.in/wp-content/uploads/2026/12/IMG-20261227-WA0036.jpg",
                 "pageUrl": "https://mediawala.in/tigress-reaches-near-a-school-in-urdan-village-raisen-children-saved-thanks-to-a-teachers-quick-thinking/",
-                "look": "ecfabdac9cacace5",
-                "middle": "ccfb5da61e6e24a4"
+                "look": "e6f62f9b0fb3b3d3",
+                "middle": "f7eebf9b0fb3b3b3"
               },
               {
                 "url": "https://akm-img-a-in.tosshub.com/aajtak/images/story/202612/6b30fab397487-raisen-tiger-news-274658574-16x9.jpg",
                 "pageUrl": "https://www.aajtak.in/madhya-pradesh/story/raisen-tigress-enters-village-teacher-saves-school-children-rescue-lclcn-strc-2732378-2026-12-27",
                 "look": "789d55454226644e",
                 "middle": "789d54454226644e"
-              },
-              {
-                "url": "https://www.ind24.tv/storage/uploads/2026/12/0c10143ea74e7b5c42332269f3cf196f.jpg",
-                "pageUrl": "https://www.ind24.tv/madhya-pradesh/raisen-tiger-reaches-school-teacher-locks-children-inside-for-three-hours",
-                "look": "43c3c1c186535914",
-                "middle": "43c3c1c186535914"
               }
             ],
             "ear": {
               "heard": 1,
               "bad": []
             },
-            "tries": 2
+            "tries": 3
           }
         },
         {
@@ -12306,6 +12296,6 @@
     "4 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T10:58:22.193Z",
-  "revisedAt": "2026-12-28T11:03:06.608Z",
+  "revisedAt": "2026-12-28T11:10:20.168Z",
   "checkedAt": "2026-12-28T10:58:22.193Z"
 }
