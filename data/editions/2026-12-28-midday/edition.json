@@ -9867,8 +9867,8 @@
           ],
           "scenes": [
             {
-              "say": 2,
-              "word": "Jamshedpur",
+              "say": 1,
+              "word": "Tata",
               "kind": "map",
               "map": "india",
               "marks": [
@@ -9881,6 +9881,14 @@
                   ]
                 }
               ]
+            },
+            {
+              "say": 2,
+              "word": "two",
+              "kind": "number",
+              "big": "Three behind",
+              "small": "with six holes to play",
+              "icon": "trending-down"
             },
             {
               "say": 3,
@@ -9909,14 +9917,6 @@
               "big": "263 to 264",
               "small": "one shot in four days",
               "icon": "trophy"
-            },
-            {
-              "say": 5,
-              "word": "lakh",
-              "kind": "number",
-              "big": "Rs 31 lakh",
-              "small": "for the winner",
-              "icon": "indian-rupee"
             }
           ],
           "byHand": true,
@@ -9949,15 +9949,62 @@
           ],
           "pagesAt": "2026-12-28T10:26:05.570Z",
           "onlyPictures": [
-            "thegolfinghub.com",
-            "telanganatoday.com",
-            "teetimetales.com",
-            "bhaskarlive"
+            "WhatsApp-Image-2026-12-27-at-19.05.32",
+            "naveed-kaul-takes-two-shot-lead-891f7a01",
+            "2026/12/Shubhankar-Sharma.jpg",
+            "WhatsApp-Image-2026-12-24-at-21.24.27"
           ],
           "moving": {
             "at": "2026-12-28T10:43:34.626Z",
             "made": "sports-5-moving"
-          }
+          },
+          "pictureCut": [
+            {
+              "match": "WhatsApp-Image-2026-12-27-at-19.05.32",
+              "box": [
+                0.2,
+                0,
+                0.48,
+                0.78
+              ]
+            }
+          ],
+          "openWith": "WhatsApp-Image-2026-12-27-at-19.05.32",
+          "pictureAt": [
+            {
+              "match": "WhatsApp-Image-2026-12-27",
+              "say": 1,
+              "word": "Kshitij",
+              "again": true
+            },
+            {
+              "match": "WhatsApp-Image-2026-12-24",
+              "say": 2,
+              "word": "rival"
+            },
+            {
+              "match": "2026/12/Shubhankar-Sharma.jpg",
+              "say": 3,
+              "word": "while"
+            },
+            {
+              "match": "WhatsApp-Image-2026-12-27",
+              "say": 4,
+              "word": "That",
+              "again": true
+            },
+            {
+              "match": "naveed-kaul-takes-two",
+              "say": 4,
+              "word": "after"
+            },
+            {
+              "match": "WhatsApp-Image-2026-12-27",
+              "say": 5,
+              "word": "It",
+              "again": true
+            }
+          ]
         },
         {
           "headline": "Abhishek Sharma plays his 42nd T20 for India in a year, a world record",
