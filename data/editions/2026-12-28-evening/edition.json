@@ -873,7 +873,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-28T14:15:05.006Z",
+            "at": "2026-12-28T14:38:39.142Z",
             "made": "india-2-moving"
           },
           "onlyPictures": [
@@ -7835,11 +7835,11 @@
           "caption": "data/editions/2026-12-28-evening/caption-india-2-moving.txt",
           "alts": "",
           "coverKey": "1|70 trains, new numbers",
-          "drawn": "2026-12-28T14:15:05.006Z",
-          "seconds": 39,
+          "drawn": "2026-12-28T14:38:39.142Z",
+          "seconds": 38,
           "checked": null,
           "motion": {
-            "made": "2026-12-28T14:15:05.006Z",
+            "made": "2026-12-28T14:38:39.142Z",
             "script": "If you have a ticket for January, check the number of your train before you leave.",
             "headline": "More than 70 Southern Railway trains get faster from January 1",
             "figures": [
@@ -7850,7 +7850,7 @@
             "cut": 3,
             "form": 21,
             "signOff": "Which train do you take home?",
-            "asked": "[\"Special-Trains.jpg\",[{\"match\":\"train-101125-down\",\"say\":1,\"word\":\"Southern\"},{\"match\":\"Pamban_Bridge_Train\",\"say\":1,\"word\":\"starts\"},{\"match\":\"Kannur_-_Trivandrum\",\"say\":2,\"word\":\"Kerala\"},{\"match\":\"Meenakshi_Express\",\"say\":3,\"word\":\"But\"}],null,[{\"match\":\"Meenakshi_Express\",\"at\":0.25,\"top\":0.1}],{\"where\":\"none\"},{\"cut\":[{\"match\":\"Kannur_-_Trivandrum\",\"box\":[0,0.15,0.64,0.55]},{\"match\":\"Meenakshi_Express\",\"box\":[0,0,0.92,0.88]}]},{\"only\":[\"train-101125-down\",\"Special-Trains.jpg\",\"Meenakshi_Express\",\"Pamban_Bridge_Train\",\"Kannur_-_Trivandrum\"]}]",
+            "asked": "[\"Special-Trains.jpg\",[{\"match\":\"train-101125-down\",\"say\":1,\"word\":\"Southern\"},{\"match\":\"Pamban_Bridge_Train\",\"say\":1,\"word\":\"timetable\"},{\"match\":\"Kannur_-_Trivandrum\",\"say\":2,\"word\":\"Kerala\"},{\"match\":\"Meenakshi_Express\",\"say\":3,\"word\":\"But\"}],null,[{\"match\":\"Meenakshi_Express\",\"at\":0.25,\"top\":0.1}],{\"where\":\"none\"},{\"cut\":[{\"match\":\"Kannur_-_Trivandrum\",\"box\":[0,0.15,0.64,0.55]},{\"match\":\"Meenakshi_Express\",\"box\":[0,0,0.92,0.88]}]},{\"only\":[\"train-101125-down\",\"Special-Trains.jpg\",\"Meenakshi_Express\",\"Pamban_Bridge_Train\",\"Kannur_-_Trivandrum\"]}]",
             "pagesAt": "2026-12-28T13:17:54.767Z",
             "send": "someone who goes home by train",
             "better": [
@@ -7861,21 +7861,21 @@
               "No advert, no logo and no chart is taken for a photograph"
             ],
             "measured": {
-              "shot": 3.37,
-              "wpm": 164,
+              "shot": 3.26,
+              "wpm": 173,
               "sharp": 1200,
               "asks": 2,
-              "mine": 0.35,
+              "mine": 0.33,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 7.58,
+              "stir": 7.53,
               "quiet": false
             },
             "hook": "Your train may have a new number from January 1.",
-            "heard": 0.925297619047619,
+            "heard": 0.9243055555555556,
             "look": "top",
             "mood": "serious",
             "music": "news bed, standard",
@@ -7885,67 +7885,71 @@
                 1
               ],
               [
-                3.6,
+                3.5,
                 0
               ],
               [
-                5.7,
+                5.9,
                 0
               ],
               [
-                7.5,
+                7.7,
                 3
               ],
               [
-                10.3,
+                9.7,
                 5
               ],
               [
-                13.2,
+                12.7,
                 4
               ],
               [
-                16.2,
+                15.9,
                 6
               ],
               [
-                19.3,
+                18.5,
                 1
               ],
               [
-                22.3,
+                20.8,
                 2
               ],
               [
-                25.6,
+                22.6,
+                2
+              ],
+              [
+                24.3,
                 7
               ],
               [
-                29,
+                27.3,
                 1
               ],
               [
-                30.9,
+                29.4,
                 1
               ],
               [
-                32.8,
+                31.7,
                 8
               ]
             ],
             "partsAt": [
               0.4,
               3.9,
-              13.2,
-              22.3,
-              28.4,
-              31.2
+              12.7,
+              20.8,
+              27.3,
+              30.1
             ],
-            "narration": "Your train may have a new number from January 1. Southern Railway, which runs through Tamil Nadu and Kerala, starts a new timetable that day, and in it about 70 services are renumbered. Kerala's two Janshatabdi trains are among them, from Kannur and from Kozhikode to Thiruvananthapuram, and they stop being superfast as well. But more than 70 get quicker, and the one from Rameswaram to Tirupati saves 95 minutes. A few of the changes come in the week after. So if you have booked already, look it up again before you leave for the station.",
+            "narration": "Your train may have a new number from January 1. Southern Railway runs through Tamil Nadu and Kerala, and that day its timetable changes, with a new number for about 70 trains. Kerala's two Janshatabdi trains are among them, the one to Kannur and the one to Kozhikode, and they will not be superfast any more. But more than 70 get quicker, and the one from Rameswaram to Tirupati saves 95 minutes. A few of the changes come in the week after. So if you have booked already, look it up again before you leave for the station.",
             "scenes": [
               {
                 "say": 1,
-                "word": "70",
+                "word": "new",
                 "kind": "number",
                 "big": "About 70 trains",
                 "small": "get a new number",
@@ -8031,10 +8035,10 @@
               }
             ],
             "ear": {
-              "heard": 1,
+              "heard": 0.99,
               "bad": []
             },
-            "tries": 2
+            "tries": 1
           }
         },
         {
@@ -16248,6 +16252,6 @@
     "11 of 41 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T14:34:38.073Z",
-  "revisedAt": "2026-12-28T14:26:04.764Z",
+  "revisedAt": "2026-12-28T14:38:39.142Z",
   "checkedAt": "2026-12-28T14:32:36.756Z"
 }
