@@ -6282,18 +6282,18 @@
           "coverLine": "America bombs Cuba",
           "hook": "America has bombed Cuba, and warned it not to hit back.",
           "told": [
-            "People in Havana were woken by explosions early on Monday, as American F-35 jets struck a shipyard in the city's port.",
-            "President Trump says Cuba was building attack drones there, but nobody outside his government has confirmed it.",
-            "Since January America has also blocked nearly all of Cuba's oil, and in many places the power is off for 12 hours a day or more.",
-            "Its president had said that an attack would have no justification, and American lawmakers of both parties called it illegal without Congress.",
-            "No deaths have been reported so far, but if Cuba answers, Trump says, a far bigger attack will follow."
+            "People in Havana were woken by explosions early on Monday, as F-35 jets struck a shipyard in the city's port.",
+            "President Trump says attack drones were being built there, but nobody outside his government has confirmed it.",
+            "The United States has also blocked nearly all of Cuba's oil since January, and in many places the power is off for 12 hours a day or more.",
+            "Cuba's leader had said that this could have no justification, and lawmakers of both parties in Congress called it illegal without a vote.",
+            "No deaths have been reported so far, but if Havana answers, Trump warns, something far bigger will follow."
           ],
           "whole": {
-            "news": "People in Havana were woken by explosions early on Monday, as American F-35 jets struck a shipyard in the city's port.",
-            "matters": "No deaths have been reported so far, but if Cuba answers, Trump says, a far bigger attack will follow."
+            "news": "People in Havana were woken by explosions early on Monday, as F-35 jets struck a shipyard in the city's port.",
+            "matters": "No deaths have been reported so far, but if Havana answers, Trump warns, something far bigger will follow."
           },
           "development": "The United States has bombed the port of Havana, hours after lawmakers warned against it.",
-          "toldAt": "2026-12-28T08:40:09.296Z",
+          "toldAt": "2026-12-28T09:05:59.778Z",
           "looked": [
             {
               "say": "American F-35 jets struck a naval shipyard in the port of Havana, Cuba, early on Monday, December 28, 2026, President Trump and his defence secretary said.",
@@ -6361,24 +6361,20 @@
           ],
           "send": "someone who follows world news",
           "picturePages": [
-            "now:https://www.aljazeera.com/news/liveblog/2026/12/28/live-trump-says-us-launched-strike-against-cuba",
+            "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/28/1e5c8893-00dd-4a1f-b279-30a2d8c31522_f464d3b0.jpg",
             "now:https://www.nbcnews.com/world/latin-america/us-launches-military-strike-cuba-rcna616710",
-            "now:https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba",
-            "now:https://abcnews.com/International/us-launches-precision-strike-cuba-trump/story?id=139204908",
+            "now:https://www.abc.net.au/news/2026-12-28/trump-launches-a-precision-strike-against-cuba/107541404",
             "now:https://www.france24.com/en/americas/20261228-us-military-launches-a-precision-strike-against-cuba-trump-announces",
             "now:https://www.cbsnews.com/news/cuba-us-military-strikes/",
-            "now:https://www.malaymail.com/news/world/2026/12/28/us-bombs-cuba-trump-says-strike-on-havana-port-destroyed-attack-drones-warns-against-retaliation/248750",
-            "now:https://www.abc.net.au/news/2026-12-28/trump-launches-a-precision-strike-against-cuba/107541404",
-            "now:https://www.npr.org/2026/12/28/nx-s1-6093249/trump-cuba-us-strike",
-            "now:https://www.usnews.com/news/world/articles/2026-12-28/trump-says-us-military-launched-precision-strike-against-cuba"
+            "now:https://www.aljazeera.com/news/liveblog/2026/12/28/live-trump-says-us-launched-strike-against-cuba"
           ],
           "scenes": [
             {
               "say": 1,
-              "word": "port",
+              "word": "Havana",
               "kind": "map",
               "map": "world",
-              "stay": true,
+              "stay": false,
               "marks": [
                 {
                   "id": "cu",
@@ -6392,12 +6388,33 @@
             },
             {
               "say": 3,
-              "word": "12",
-              "kind": "number",
-              "big": "12 hours",
-              "small": "or more without power each day",
-              "icon": "clock",
-              "stay": true
+              "word": "blocked",
+              "kind": "list",
+              "title": "Cuba before the attack",
+              "stay": true,
+              "items": [
+                {
+                  "label": "Oil: blocked since January"
+                },
+                {
+                  "label": "Power: off 12 hours a day"
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "lawmakers",
+              "kind": "list",
+              "title": "What had been said",
+              "stay": true,
+              "items": [
+                {
+                  "label": "Cuba: no justification"
+                },
+                {
+                  "label": "US lawmakers: illegal"
+                }
+              ]
             },
             {
               "say": 5,
@@ -6450,6 +6467,72 @@
               "url": "https://au-img-cdn.livecenter.com/lc-aus-images/lc-img-a035af6a-0b1f-4312-9bd9-f8829a57c890.jpeg",
               "page": "https://www.abc.net.au/news/2026-12-28/trump-launches-a-precision-strike-against-cuba/107541404"
             }
+          ],
+          "photoPassed": [
+            "https://au-img-cdn.livecenter.com/lc-aus-images/lc-img-a035af6a-0b1f-4312-9bd9-f8829a57c890.jpeg",
+            "https://i.abcnewsfe.com/a/68ffa1f3-6dbf-4d62-addb-ebc5c77129a2/guantanamo_aerial_gty_cw_20261225_1798248907632_hpMain_16x9.jpg?w=1200",
+            "https://www.aljazeera.com/wp-content/uploads/2026/12/s1-1798442344.jpg"
+          ],
+          "photoPassedLooks": [
+            "cd91b19129c1f2d0",
+            "3732f834ac90b06c",
+            "0f5f9f1f37151d7d",
+            "0f7f1f7fe7731fda",
+            "00625afce67cf800",
+            "00c9d9dfe7eef800"
+          ],
+          "revised": 2,
+          "pagesAt": "2026-12-28T09:05:43.933Z",
+          "pictureAt": [
+            {
+              "match": "1e5c8893-00dd",
+              "say": 1,
+              "word": "struck",
+              "again": true
+            },
+            {
+              "match": "6ed1ae5402e02bed",
+              "say": 2,
+              "word": "President",
+              "again": true
+            },
+            {
+              "match": "2b76656d-e069",
+              "say": 2,
+              "word": "drones"
+            },
+            {
+              "match": "8cfa95b8-a7aa",
+              "say": 2,
+              "word": "confirmed"
+            },
+            {
+              "match": "1e5c8893-00dd",
+              "say": 3,
+              "word": "United",
+              "again": true
+            },
+            {
+              "match": "261228-cuba-rs-3e8ffd",
+              "say": 4,
+              "word": "president",
+              "again": true
+            },
+            {
+              "match": "6ed1ae5402e02bed",
+              "say": 5,
+              "word": "Trump",
+              "again": true
+            }
+          ],
+          "where": "none",
+          "openWith": "261228-cuba-rs-3e8ffd",
+          "onlyPictures": [
+            "1e5c8893-00dd",
+            "261228-cuba-rs-3e8ffd",
+            "6ed1ae5402e02bed",
+            "2b76656d-e069",
+            "8cfa95b8-a7aa"
           ]
         }
       ],
@@ -9231,6 +9314,6 @@
     "4 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T08:40:09.296Z",
-  "revisedAt": "2026-12-28T09:04:13.135Z",
+  "revisedAt": "2026-12-28T09:05:59.778Z",
   "checkedAt": "2026-12-28T08:40:09.296Z"
 }
