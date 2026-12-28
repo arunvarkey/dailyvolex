@@ -218,7 +218,7 @@ export function owed(editions = [], { posted = [], now = Date.now() } = {}) {
     if (hookless.length) out.push(`${e.id}: told, but without a hook, so no Reel is made (told.mjs --hook): ${hookless.join(', ')}`);
     if (part.length) out.push(`${e.id}: told, but not whole: which sentence is the news, and which says why it matters (told.mjs --news N --matters N, or tell it again): ${part.join(', ')}`);
     if (unseen.length) out.push(`${e.id}: Reels not looked at, one frame a second (motion.mjs --checked --reels …, or --drop): ${unseen.join(', ')}`);
-    if (counts.length) out.push(`${e.id}: the dead, the missing or the hurt were counted more than ${COUNT_HOURS} hours ago; look each up again, tell it again if it has moved, and pass it again either way (motion.mjs --checked): ${counts.join(', ')}`);
+    if (counts.length) out.push(`${e.id}: the dead, the missing or the hurt were counted more than ${COUNT_HOURS} hours ago; look each up again — the count, AND whether it has happened again somewhere since (a third crush in Nigeria was passed over twice, 2026-12-27) — tell it again if it has moved, and pass it again either way (motion.mjs --checked): ${counts.join(', ')}`);
     if (e.kind === 'daily' || !e.kind) out.push(`${e.id}: Reels ready to post: India ${ready.india}, world ${ready.world}, other ${ready.other}`);
   }
   return out;
