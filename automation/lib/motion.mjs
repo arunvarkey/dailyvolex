@@ -1005,7 +1005,8 @@ export function distinctPictures(found, { most = MOST_PICTURES } = {}) {
   const kept = [];
   for (const p of found) {
     if (kept.length >= most) break;
-    if (!p || !p.hash || Math.max(p.width || 0, p.height || 0) < LEAST_EDGE || (p.width || 0) < 480) continue;
+    const { width = 0, height = 0 } = p?.of || p || {};      // a part of it cut by hand: as big as the whole, and never a sliver
+    if (!p || !p.hash || Math.max(width, height) < LEAST_EDGE || width < 480 || Math.min(p.width || 0, p.height || 0) < 300) continue;
     if (kept.some(k => samePhoto(k, p))) continue;
     kept.push(p);
   }

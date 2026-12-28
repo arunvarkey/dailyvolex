@@ -604,6 +604,8 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
         if (bytes < 12_000 || !normalise(raw, out, cutFor(story, url))) continue;
         const before = distinctPictures(found).length;
         take(out, url, g.pageUrl);
+        // One cut by hand is as big as the picture it was cut from: nothing of it got less sharp (the ship in the ring, half of a picture of 800, 2026-12-28).
+        if (cutFor(story, url) && found.at(-1)?.path === out) found.at(-1).of = sizeOf(raw);
         if (g.file || fromOlderPage(story, g.pageUrl)) found[found.length - 1].file = true;
         // Passed over before, under another newsroom's address (lib/motion.mjs, passedLook).
         // Shown in another Reel of ours already: not a second time, unless it was named by hand.

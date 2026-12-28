@@ -4212,6 +4212,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     Bangladesh. `strapOn` (lib/motion.mjs) counts as the page does and `--review` says which picture the strap stands on, in orange
     when it is not the one the Reel opens on. The preview used before a film is asked for had shown the two photographs under one
     name, since it printed the end of their addresses and the ends were the same: it prints the picture's number now.
+243. **Half of a small picture** (28 December 2026). The only photographs of the smallest ship in a bottle are joined to one of its maker,
+    two in one, at 800 pixels. Each half cut out by hand (`scenes.mjs --crop`) was then "too small", and the film came back with one
+    photograph out of four. A part cut by hand is measured by the picture it was cut from, since the window shows the same pixels either
+    way; one under 300 on its short side is still refused. What it does to "Sharper pictures" is counted as it is.
 
 ## What still grows
 

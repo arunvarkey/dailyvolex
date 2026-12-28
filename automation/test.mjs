@@ -10847,6 +10847,12 @@ ok('and the word above the headline follows the desk',
     // …and one saved in two shapes, "…-16x9.jpg" and "…-4x3.jpg": the crater again, the second time with the rescuers' mark on it
     && MO.photoName('https://assets.k.com/2026/12/photo_2026-12-26_08-56-49-080652-16x9.jpg') === MO.photoName('https://assets.k.com/2026/12/photo_2026-12-26_08-56-49-080652-4x3.jpg')
     && !MO.photoName('https://x.com/uploads/2026/1200x630.jpg') && !MO.photoName('https://x.com/kyiv-attack-photographs/1200x630.jpg'));
+  ok('a part of a picture cut by hand is measured by the picture it was cut from, and a sliver of one is still not a picture', (() => {
+    const p = (width, height, of) => ({ url: `${width}`, width, height, hash: hA, middle: hA, ...(of ? { of } : {}) });
+    return MO.distinctPictures([p(400, 469)]).length === 0 && MO.distinctPictures([p(400, 469, { width: 800, height: 469 })]).length === 1
+      && MO.distinctPictures([p(200, 469, { width: 800, height: 469 })]).length === 0 && MO.distinctPictures([p(300, 300, { width: 600, height: 300 })]).length === 0
+      && /cutFor\(story, url\) && found\.at\(-1\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'));
+  })());
   ok('one agency frame at three crops is one picture: by the name its newsroom gives it, or by its middle square',
     MO.photoName('https://s.france24.com/media/display/57a9/w:1024/p:16x9/AP26353032830893.jpg') === 'ap26353032830893'
     && MO.samePhoto({ url: 'https://a.com/w:1024/p:16x9/AP26353032830893.jpg' }, { url: 'https://b.com/p:1x1/AP26353032830893.jpg' })
