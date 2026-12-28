@@ -3872,7 +3872,7 @@
           "backdrop": "editorial",
           "revised": 1,
           "moving": {
-            "at": "2026-12-28T10:42:32.569Z",
+            "at": "2026-12-28T10:55:36.643Z",
             "made": "india-15-moving"
           },
           "hadPictures": [
@@ -3881,28 +3881,28 @@
               "page": "https://www.etvbharat.com/en/bharat/army-police-rescue-stranded-tourists-after-snow-slides-close-kashmirs-sonamarg-tunnel-enn26122701570"
             },
             {
-              "url": "https://newsvibesofindia.com/wp-content/uploads/2026/12/InShot_20261227_155441575-scaled.jpg",
-              "page": "https://newsvibesofindia.com/army-police-brave-blizzard-to-rescue-stranded-passengers-in-sonamarg/"
-            },
-            {
               "url": "https://i0.wp.com/www.morningkashmir.com/wp-content/uploads/2026/12/IMG-20261226-WA0007-scaled.jpg",
               "page": "https://www.morningkashmir.com/army-leads-joint-rescue-efforts-to-assist-stranded-tourists-at-sonamarg"
-            },
-            {
-              "url": "https://images.khabargaon.com//snowfall-in-soanmarg100kbjpeg_1798446437357.jpeg",
-              "page": "https://khabargaon.com/state/heavy-snowfall-in-kashmir-fifteen-feet-of-snow-in-sonamarg/41799"
             },
             {
               "url": "https://english.bombaysamachar.com/wp-content/uploads/2026/12/sonmarg-snowfall.webp",
               "page": "https://english.bombaysamachar.com/india-news/sonmarg-snowfall-today/"
             },
             {
-              "url": "https://indianews.in/wp-content/uploads/2026/12/ghaziabad-murder-case-1.jpg",
-              "page": "https://indianews.in/indianews/sonamarg-tunnel-avalanche-road-closed-tourists-stranded-army-rescue-operation-jammu-kashmir-936856/"
-            },
-            {
               "url": "https://akm-img-a-in.tosshub.com/aajtak/images/story/202612/6b31511db4219-sonamarg-avalanche-heavy-snowfall-275540573-16x9.png",
               "page": "https://www.aajtak.in/india/jammu-kashmir/story/sonamarg-avalanche-heavy-snowfall-hotel-buried-rescue-video-ntc-drmt-rpti-2732525-2026-12-27"
+            },
+            {
+              "url": "https://newsvibesofindia.com/wp-content/uploads/2026/12/InShot_20261227_155441575-scaled.jpg",
+              "page": "https://newsvibesofindia.com/army-police-brave-blizzard-to-rescue-stranded-passengers-in-sonamarg/"
+            },
+            {
+              "url": "https://images.khabargaon.com//snowfall-in-soanmarg100kbjpeg_1798446437357.jpeg",
+              "page": "https://khabargaon.com/state/heavy-snowfall-in-kashmir-fifteen-feet-of-snow-in-sonamarg/41799"
+            },
+            {
+              "url": "https://indianews.in/wp-content/uploads/2026/12/ghaziabad-murder-case-1.jpg",
+              "page": "https://indianews.in/indianews/sonamarg-tunnel-avalanche-road-closed-tourists-stranded-army-rescue-operation-jammu-kashmir-936856/"
             }
           ],
           "pagesAt": "2026-12-28T10:32:14.121Z",
@@ -5375,11 +5375,11 @@
           "caption": "data/editions/2026-12-28-midday/caption-india-15-moving.txt",
           "alts": "",
           "coverKey": "1|A hotel under the snow",
-          "drawn": "2026-12-28T10:42:32.569Z",
+          "drawn": "2026-12-28T10:55:36.643Z",
           "seconds": 44,
           "checked": null,
           "motion": {
-            "made": "2026-12-28T10:42:32.569Z",
+            "made": "2026-12-28T10:55:36.643Z",
             "script": "One of them had asked, in a video, if help would come after they were dead.",
             "headline": "Snow buries a hotel’s ground floor in Sonamarg, and tourists reach safety",
             "figures": [],
@@ -5388,7 +5388,7 @@
             "cut": 3,
             "form": 21,
             "signOff": "Follow us for more.",
-            "asked": "[\"6b31511db4219-sonamarg\",null,null]",
+            "asked": "[\"6b31511db4219-sonamarg\",[{\"match\":\"sonmarg-snowfall.webp\",\"say\":1,\"word\":\"It\"},{\"match\":\"6b31511db4219-sonamarg\",\"say\":1,\"word\":\"buried\",\"again\":true},{\"match\":\"1200-675-28446372-543\",\"say\":2,\"word\":\"went\"},{\"match\":\"IMG-20261226-WA0007\",\"say\":4,\"word\":\"soldiers\"},{\"match\":\"1200-675-28446372-543\",\"say\":5,\"word\":\"Srinagar\",\"again\":true}],null,{\"cut\":[{\"match\":\"sonmarg-snowfall.webp\",\"box\":[0.08,0,0.84,0.73]}]},{\"only\":[\"6b31511db4219-sonamarg\",\"1200-675-28446372-543\",\"IMG-20261226-WA0007\",\"sonmarg-snowfall.webp\"]}]",
             "pagesAt": "2026-12-28T10:32:14.121Z",
             "send": "someone who is in Kashmir now",
             "better": [
@@ -5401,22 +5401,22 @@
             "measured": {
               "shot": 3.33,
               "wpm": 175,
-              "sharp": 1200,
+              "sharp": 1008,
               "asks": 2,
-              "mine": 0.42,
+              "mine": 0.3,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 1.65,
+              "stir": 2.78,
               "quiet": true
             },
             "hook": "A tourist asked if help would come only after they died.",
             "strap": {
               "where": "Kashmir",
-              "on": 1,
-              "opens": 0
+              "on": 2,
+              "opens": 3
             },
             "heard": 0.9649267246718521,
             "look": "paper",
@@ -5425,59 +5425,67 @@
             "shown": [
               [
                 0,
-                0
+                3
               ],
               [
                 4.2,
-                1
+                2
               ],
               [
                 7.4,
-                6
+                4
               ],
               [
                 10.3,
-                2
+                3
               ],
               [
                 13.6,
                 3
               ],
               [
-                16.3,
-                4
-              ],
-              [
-                18.7,
-                5
-              ],
-              [
-                21.5,
+                16.8,
                 0
               ],
               [
+                18.7,
+                0
+              ],
+              [
+                21.5,
+                3
+              ],
+              [
                 23.9,
-                7
+                5
               ],
               [
                 27,
-                8
+                6
               ],
               [
-                30.2,
-                8
+                29.5,
+                6
               ],
               [
-                33,
-                8
+                31.4,
+                1
+              ],
+              [
+                33.7,
+                1
               ],
               [
                 35.6,
-                9
+                7
               ],
               [
-                38.5,
-                1
+                37.7,
+                0
+              ],
+              [
+                39.4,
+                0
               ]
             ],
             "partsAt": [
@@ -5525,8 +5533,7 @@
                     "label": "Soldiers and police",
                     "icon": "users"
                   }
-                ],
-                "stay": true
+                ]
               },
               {
                 "say": 5,
@@ -5545,41 +5552,29 @@
                 "middle": "0303010181870703"
               },
               {
-                "url": "https://newsvibesofindia.com/wp-content/uploads/2026/12/InShot_20261227_155441575-scaled.jpg",
-                "pageUrl": "https://newsvibesofindia.com/army-police-brave-blizzard-to-rescue-stranded-passengers-in-sonamarg/",
-                "look": "d373e3e1e33f1f1f",
-                "middle": "99f3e06061373f3f"
-              },
-              {
                 "url": "https://i0.wp.com/www.morningkashmir.com/wp-content/uploads/2026/12/IMG-20261226-WA0007-scaled.jpg",
                 "pageUrl": "https://www.morningkashmir.com/army-leads-joint-rescue-efforts-to-assist-stranded-tourists-at-sonamarg",
                 "look": "93afa7e7e4e6f6f7",
                 "middle": "4ac9456553535369"
               },
               {
-                "url": "https://images.khabargaon.com//snowfall-in-soanmarg100kbjpeg_1798446437357.jpeg",
-                "pageUrl": "https://khabargaon.com/state/heavy-snowfall-in-kashmir-fifteen-feet-of-snow-in-sonamarg/41799",
-                "look": "8f17700d4dd2f226",
-                "middle": "2a3af14a0a35a4cb"
-              },
-              {
                 "url": "https://english.bombaysamachar.com/wp-content/uploads/2026/12/sonmarg-snowfall.webp",
                 "pageUrl": "https://english.bombaysamachar.com/india-news/sonmarg-snowfall-today/",
-                "look": "002341f262383139",
-                "middle": "04c12373c0dc787c"
+                "look": "882563c4f6e26278",
+                "middle": "0c83d042f3c180de"
               },
               {
-                "url": "https://indianews.in/wp-content/uploads/2026/12/ghaziabad-murder-case-1.jpg",
-                "pageUrl": "https://indianews.in/indianews/sonamarg-tunnel-avalanche-road-closed-tourists-stranded-army-rescue-operation-jammu-kashmir-936856/",
-                "look": "fcffff7f7f7dc5c5",
-                "middle": "ffdfdffffff6d686"
+                "url": "https://akm-img-a-in.tosshub.com/aajtak/images/story/202612/6b31511db4219-sonamarg-avalanche-heavy-snowfall-275540573-16x9.png",
+                "pageUrl": "https://www.aajtak.in/india/jammu-kashmir/story/sonamarg-avalanche-heavy-snowfall-hotel-buried-rescue-video-ntc-drmt-rpti-2732525-2026-12-27",
+                "look": "051980dc95fd7f27",
+                "middle": "031810333666ffc3"
               }
             ],
             "ear": {
-              "heard": 0.983,
+              "heard": 0.975,
               "bad": []
             },
-            "tries": 2
+            "tries": 3
           }
         },
         {
@@ -11865,6 +11860,6 @@
     "4 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T10:14:26.763Z",
-  "revisedAt": "2026-12-28T10:54:58.190Z",
+  "revisedAt": "2026-12-28T10:55:36.643Z",
   "checkedAt": "2026-12-28T10:14:26.763Z"
 }
