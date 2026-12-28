@@ -1,0 +1,446 @@
+{
+  "id": "2026-12-28-breaking-2102",
+  "kind": "breaking",
+  "builtAt": "2026-12-28T21:02:02.787Z",
+  "pool": 2092,
+  "feedErrors": [
+    "barandbench: answered, with no stories in it",
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2092,
+    "published": 1,
+    "refused": 1980,
+    "consideredNotChosen": 111,
+    "byRule": {
+      "older than the window": {
+        "count": 1947,
+        "samples": [
+          {
+            "title": "Ousted PM Sheikh Hasina vows to try again after failed attempt to return to Bangladesh",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+            "source": "BBC News"
+          },
+          {
+            "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+            "source": "BBC News"
+          },
+          {
+            "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
+            "source": "BBC News"
+          },
+          {
+            "title": "Serbia's student-led movement declares victory in presidential election",
+            "source": "BBC News"
+          },
+          {
+            "title": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
+            "source": "BBC News"
+          },
+          {
+            "title": "Funeral held for Hezbollah commander killed in Israeli strike",
+            "source": "BBC News"
+          },
+          {
+            "title": "Japan executes man who stabbed 19 people in a care home",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 16,
+        "samples": [
+          {
+            "title": "US prepared for Cuba retaliation that never came",
+            "source": "Reuters"
+          },
+          {
+            "title": "US prepared for Cuba retaliation that never came",
+            "source": "Reuters"
+          },
+          {
+            "title": "US prepared for Cuba retaliation that never came",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "News Archives for Culture - 2026-12-28",
+            "source": "Dawn"
+          },
+          {
+            "title": "Food safety inspections during New Year celebrations",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Eight Anganwadi students hospitalised after ‘consuming milk’ in Guntur district",
+            "source": "The Hindu"
+          },
+          {
+            "title": "16th Hockey India Sr Women National Championship: Punjab & Odisha will play final in Kolkata tomorrow",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Resolve disputes of three shrines, UP Sikh bodies to Takht, SGPC",
+            "source": "The Tribune"
+          }
+        ]
+      },
+      "not news": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "Here’s what to know about the US military strikes on Cuba",
+            "source": "AP News"
+          },
+          {
+            "title": "World reacts to US military attack on Cuba",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "US strikes Cuba LIVE: US government seeking to 'exterminate' Cuba, says Cuban president Diaz-Canel",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Winter Session of Parliament Day 5 updates: Not ashamed to be called 'vanvasi', says Minister Oram; Rahul Gandhi accuses Modi government of attacking Adivasi rights",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Winter Session of Parliament Day 5 LIVE: Not ashamed to be called 'vanvasi', says Minister Oram; Rahul Gandhi accuses Modi government of attacking Adivasi rights",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Top 10 predictions for technology companies in 2027",
+            "source": "EY"
+          },
+          {
+            "title": "Jefferson Health could fall out of Independence Blue Cross’ network this week. Here’s what to know",
+            "source": "Billy Penn at WHYY"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "Patiala Page",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Monday Night Club",
+            "source": "BBC Sport"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Storm Set to Batter US Northeast, Canceling Hundreds of Flights",
+            "source": "Mint"
+          },
+          {
+            "title": "Storm Slamming US Northeast Upends Travel, Knocks Out Power",
+            "source": "Mint"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Telangana CM Revanth Reddy assures journalists on house sites, Press Club land lease",
+            "source": "The Hindu"
+          },
+          {
+            "title": "FPI outflows don't indicate weakness in Indian market: MoS Finance",
+            "source": "Business Standard"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "LiveLaw High Courts Daily Highlights: December 28, 2026",
+            "source": "LiveLaw"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "ACS Backs Routine PSA Screening. Should We?",
+            "source": "Medscape"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 23,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 5,
+    "cna-asia": 15,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 0,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 2,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 18,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 20,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Trump claims Cuba posed ‘direct threat’ to US as he defends airstrikes",
+          "display": "Trump claims Cuba posed ‘direct threat’ to US as he defends airstrikes",
+          "original": "Trump claims Cuba posed ‘direct threat’ to US as he defends airstrikes",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Guardian",
+                "title": "Trump claims Cuba posed ‘direct threat’ to US as he defends airstrikes",
+                "link": "https://www.theguardian.com/us-news/2026/dec/28/trump-cuba-press-conference",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Financial Times",
+                "title": "Trump claims Cuba had ‘unbelievably sophisticated’ weapons",
+                "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOcTdzRWtBYkljNjk3YWRSVFdQR0hIVk5zMDB0TGRvcHFDRmpPVFFNZlRGWHBhcktsc2Q0Ry1URVJTN3VFemZOelNaZlZzWmNQZlFoeWo1Z3BkdnRxd2ZWalhhVG9ZUUFCV3dhVS1EZEJUYlZ0VVBFSlZJdGtBTWVYdGZfZlQ?oc=5",
+                "owner": "Nikkei",
+                "funding": "commercial",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Reuters",
+                "title": "Trump calls Cuba 'direct threat' to US after ordering overnight attacks on Havana",
+                "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPSmN0ZVBEYU9RbDg4aU9CTmxUN1VQeGdIeUpZRll1eXFHc3o1Wk9fQlBlUzRSLVJRZ3pyOUdBTE1PM1E0S05kc0x5MlpZZWxWcjNBbXdZTTNSVzg2QjVVU3lGTWI3cVhmV0FzeklHOHAyTTRGcUhOSVZFZWRLazJaOWgwNmRkMTNGSlZjWlltbDduaEpJQk1pUzVxTXdoTFg0ZWVhYllidFAydm1RbFpvdE9B?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "Told only by British outlets (The Guardian, Financial Times, Reuters) — no outlet from any other country is among the sources."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": "US bombs Havana's port, and Trump warns Cuba not to strike back (reel)",
+          "source": "The Guardian · Reuters · Financial Times",
+          "sourceNames": [
+            "The Guardian",
+            "Reuters",
+            "Financial Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Scott Trust",
+            "Thomson Reuters (Trust Principles)",
+            "Nikkei"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "trust",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "x",
+              "by": "DiazCanelB",
+              "url": "https://x.com/DiazCanelB/status/2137504816989352413",
+              "page": "The Guardian",
+              "whose": "other"
+            },
+            {
+              "on": "x",
+              "by": "SecRubio",
+              "url": "https://x.com/SecRubio/status/2113731069518434519",
+              "page": "The Guardian",
+              "whose": "other"
+            }
+          ],
+          "link": "https://www.theguardian.com/us-news/2026/dec/28/trump-cuba-press-conference",
+          "summary": "US president says ‘all options’ are on the table after he launched military attacks on naval shipyard in Havana",
+          "summaryFrom": "standfirst",
+          "details": [
+            "US president says ‘all options’ are on the table after he launched military attacks on naval shipyard in Havana",
+            "In a press conference at his Mar-a-Lago resort in Florida on Monday morning, the US president warned his officials were only prepared to talk to the regime in Havana for a short period of time.",
+            "Addressing reporters, Trump claimed that the US military conducted airstrikes on a naval shipyard in Havana overnight because the Cuban regime had begun developing and positioning weapons toward US soil."
+          ],
+          "readFrom": "The Guardian",
+          "more": [
+            [
+              "Cuba’s president, Miguel Díaz-Canel, disputed allegations that Cuba had acquired and developed weapons.",
+              "“Cuba’s leaders should understand just how serious we are,” Trump said.",
+              "In his first televised address since the strike, Cuban president Miguel Díaz-Canel said his country would “never attack” the US or “any other nation”, but added: “We will never give up our sovereign right to defend ourselves.”"
+            ],
+            [
+              "Marco Rubio, US secretary of state, has presented the Cuban regime with “the outline of our vision for how to achieve a new and free future for the Cuban people”, Trump told reporters.",
+              "The strikes on Havana come after months of boiling tensions between US leaders and the Cuban regime.",
+              "Trump and other US leaders, such as Rubio, had been pressuring Cuba by cutting off its access to fuel, trade and banking."
+            ]
+          ],
+          "feedImage": "https://i.guim.co.uk/img/media/1d793026c3ea309ac4e5240f1243528a1d1fd6a0/458_0_4583_3667/master/4583.jpg?width=140&quality=85&auto=format&fit=max&s=826fc2c91026f09e29ef14eed11b008c",
+          "sources": [
+            {
+              "link": "https://www.theguardian.com/us-news/2026/dec/28/trump-cuba-press-conference",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/1d793026c3ea309ac4e5240f1243528a1d1fd6a0/458_0_4583_3667/master/4583.jpg?width=140&quality=85&auto=format&fit=max&s=826fc2c91026f09e29ef14eed11b008c"
+            },
+            {
+              "link": "https://www.theguardian.com/world/2026/dec/28/trump-justification-cuba-strike-danger-us-analysis",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/b8ea7523e34f9d7b48ad7ae32b12ac6ba4e323a2/1009_0_4383_3507/master/4383.jpg?width=140&quality=85&auto=format&fit=max&s=8c7ea3dd2c0c0a8484bf6a0d594a9154"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPSmN0ZVBEYU9RbDg4aU9CTmxUN1VQeGdIeUpZRll1eXFHc3o1Wk9fQlBlUzRSLVJRZ3pyOUdBTE1PM1E0S05kc0x5MlpZZWxWcjNBbXdZTTNSVzg2QjVVU3lGTWI3cVhmV0FzeklHOHAyTTRGcUhOSVZFZWRLazJaOWgwNmRkMTNGSlZjWlltbDduaEpJQk1pUzVxTXdoTFg0ZWVhYllidFAydm1RbFpvdE9B?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOcTdzRWtBYkljNjk3YWRSVFdQR0hIVk5zMDB0TGRvcHFDRmpPVFFNZlRGWHBhcktsc2Q0Ry1URVJTN3VFemZOelNaZlZzWmNQZlFoeWo1Z3BkdnRxd2ZWalhhVG9ZUUFCV3dhVS1EZEJUYlZ0VVBFSlZJdGtBTWVYdGZfZlQ?oc=5",
+              "source": "Financial Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-28T19:50:09.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 17.05,
+          "photoError": "every candidate failed to download (only 3 KB — furniture, not a photograph; HTTP 401; HTTP 401; only 6 KB — furniture, not a photograph)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump claims Cuba posed ‘direct threat’ to US as he defends airstrikes”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Trump claims Cuba posed ‘direct threat’ to US as he defends airstrikes",
+          "files": [
+            "data/editions/2026-12-28-breaking-2102/world/1/slide-1.jpg",
+            "data/editions/2026-12-28-breaking-2102/world/1/slide-2.jpg",
+            "data/editions/2026-12-28-breaking-2102/world/1/slide-3.jpg",
+            "data/editions/2026-12-28-breaking-2102/world/1/slide-4.jpg",
+            "data/editions/2026-12-28-breaking-2102/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-28-breaking-2102/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-28-breaking-2102/world/1/small.jpg",
+          "drawn": "2026-12-28T21:02:11.523Z",
+          "alts": "data/editions/2026-12-28-breaking-2102/world/1/alt.json",
+          "caption": "data/editions/2026-12-28-breaking-2102/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Trump claims Cuba posed ‘direct threat’ to U…\" — Told only by British outlets (The Guardian, Financial Times, Reuters) — no outlet from any other country is among the sources.",
+    "\"Trump claims Cuba posed ‘direct threat’ to U…\" looks like a story you already posted today (“US bombs Havana's port, and Trump warns Cuba not to strike back (reel)”). Posting it would be a second post about the same thing.",
+    "no photo — every candidate failed to download (only 3 KB — furniture, not a photograph; HTTP 401; HTTP 401; only 6 KB — furniture, not a photograph)",
+    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it"
+  ]
+}
