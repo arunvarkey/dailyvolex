@@ -3027,15 +3027,15 @@
           "ask": "Which of these could you do?",
           "send": "someone who never gives up",
           "picturePages": [
-            "now:https://gulfnews.com/world/asia/india/indian-woman-sets-guinness-world-record-for-longest-haired-living-woman-1.500635301",
-            "now:https://www.etvbharat.com/en/bharat/uttarakhand-haldwani-renu-dhariyal-sets-guinness-world-record-for-longest-hair-enn26080902564",
-            "now:https://www.newsx.com/regionals/uttarakhand-woman-makes-history-with-guinness-world-record-for-longest-hair-258285/",
-            "now:https://newsable.asianetnews.com/karnataka-news/watch-guinness-world-record-karnataka-artist-amar-kale-creates-giant-turmeric-chilli-powder-painting-articleshow-99qugdf",
+            "https://www.guinnessworldrecords.com/news/2026/8/indian-woman-takes-record-for-longest-hair-with-beautiful-raven-tresses-almost-9-ft-long",
+            "https://www.newsx.com/regionals/uttarakhand-woman-makes-history-with-guinness-world-record-for-longest-hair-258285/",
+            "https://english.gujaratsamachar.com/news/lifestyle-fashion/uttarakhand-woman-renu-dhariyal-sets-guinness-world-record-with-nearly-9-foot-long-hair-35448286369",
+            "https://www.guinnessworldrecords.com/world-records/462498-largest-spice-painting",
+            "https://newsable.asianetnews.com/karnataka-news/watch-guinness-world-record-karnataka-artist-amar-kale-creates-giant-turmeric-chilli-powder-painting-articleshow-99qugdf",
             "now:https://www.etvbharat.com/en/state/mangaluru-konkani-singing-marathon-guinness-world-record-enn26111603898",
             "now:https://www.thegoan.net/goa-news/historic-konkani-sings-its-way-into-guinness-record/157139.html",
-            "now:https://www.heraldgoa.in/goa/12-days-12-hrs-12-mins-mandd-sobhann-enters-guinness-world-records/495744/",
-            "now:https://thebetterindia.com/changemakers/sufiya-sufi-guinness-world-record-kanyakumari-to-kashmir-run-challenging-herself-persistence-12207230",
-            "now:https://dnn24.com/sufiya-sufi-ran-the-length-of-india-in-record-breaking-69-days"
+            "https://thebetterindia.com/changemakers/sufiya-sufi-guinness-world-record-kanyakumari-to-kashmir-run-challenging-herself-persistence-12207230",
+            "https://dnn24.com/sufiya-sufi-ran-the-length-of-india-in-record-breaking-69-days"
           ],
           "scenes": [
             {
@@ -3107,7 +3107,47 @@
               "url": "https://imgs.etvbharat.com/etvbharat/prod-images/16-11-2026/1200-675-28121649-825-28121649-1794823698935.jpg",
               "page": "https://www.etvbharat.com/en/state/mangaluru-konkani-singing-marathon-guinness-world-record-enn26111603898"
             }
-          ]
+          ],
+          "pagesAt": "2026-12-28T08:00:07.659Z",
+          "pictureAt": [
+            {
+              "match": "newsx.com",
+              "say": 1,
+              "word": "Renu",
+              "again": true
+            },
+            {
+              "match": "asianetnews",
+              "say": 3,
+              "word": "Amar",
+              "again": true
+            },
+            {
+              "match": "16-11-2026",
+              "say": 4,
+              "word": "Mangaluru",
+              "again": true
+            },
+            {
+              "match": "157139_ZZ",
+              "say": 4,
+              "word": "song",
+              "again": true
+            },
+            {
+              "match": "thebetterindia",
+              "say": 5,
+              "word": "Sufiya",
+              "again": true
+            },
+            {
+              "match": "dnn24.com",
+              "say": 5,
+              "word": "foot",
+              "again": true
+            }
+          ],
+          "openWith": "newsx.com"
         }
       ],
       "posts": [
