@@ -467,7 +467,8 @@
           "noPhoto": true,
           "photoPassed": [
             "https://www.indiatoday.in/india/law-news/story/bengal-trucker-rubel-sheikh-encounter-calcutta-high-court-reopens-2nd-autopsy-demand-seeks-report-3070033-2026-12-28?utm_source=rss",
-            "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/rubel-sheikh-calcutta-high-court-second-autopsy-hindu-muslim-exhumed-post-mortem-nadia-school-van-ac-280319362-16x9_1.png?VersionId=jNhdKuzFjDTVNoybg0hSDBWdAphp1vEv"
+            "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/rubel-sheikh-calcutta-high-court-second-autopsy-hindu-muslim-exhumed-post-mortem-nadia-school-van-ac-280319362-16x9_1.png?VersionId=jNhdKuzFjDTVNoybg0hSDBWdAphp1vEv",
+            "https://www.puberkalom.com/storage/2026/12/1798272820054.webp"
           ],
           "photoError": "no picture — the owner’s choice",
           "coverLine": "A driver's death goes back to court",
@@ -558,10 +559,6 @@
               "icon": "file-text"
             }
           ],
-          "moving": {
-            "at": "2026-12-28T10:28:53.589Z",
-            "made": "india-1-moving"
-          },
           "hadPictures": [
             {
               "url": "https://muslimmirror.com/wp-content/uploads/2026/12/939721771_1907753776887962_1566935627072809700_n.webp",
@@ -584,13 +581,65 @@
               "page": "https://bartamanpatrika.com/news/bus-strike-in-protest-against-the-encounter-of-rubel-sheikh-psc-examinees-to-face-difficulties-on-sunday"
             },
             {
-              "url": "https://www.puberkalom.com/storage/2026/12/1798272820054.webp",
-              "page": "https://www.puberkalom.com/drivers-strike-protest-rubel-encounter-bengal"
-            },
-            {
               "url": "https://static.asianetnews.com/images/w-1280,h-720,format-jpg,imgid-01marjm8hfb2fgnzt6qkdsne1v,imgname-whatsapp-image-2026-12-26-at-12.14.12-pm--1--1798268658223.jpeg",
               "page": "https://bangla.asianetnews.com/west-bengal/rubel-sheikh-encounter-sparks-protest-and-road-blockade/articleshow-zn2ut0e"
             }
+          ],
+          "onlyPictures": [
+            "939721771_1907753776887962",
+            "28440608-96",
+            "Mj2bd6pvXIE22f4l",
+            "Fl9UaFLR0aefFsNz",
+            "imgname-whatsapp-image-2026-12-26-at-12.14.12"
+          ],
+          "pictureCut": [
+            {
+              "match": "939721771_1907753776887962",
+              "box": [
+                0.22,
+                0,
+                0.38,
+                1
+              ]
+            }
+          ],
+          "openWith": "939721771_1907753776887962",
+          "pictureAt": [
+            {
+              "match": "Mj2bd6pvXIE22f4l",
+              "say": 1,
+              "word": "Rubel"
+            },
+            {
+              "match": "939721771_1907753776887962",
+              "say": 1,
+              "word": "arrested"
+            },
+            {
+              "match": "imgname-whatsapp-image-2026-12-26-at-12.14.12",
+              "say": 2,
+              "word": "Two"
+            },
+            {
+              "match": "939721771_1907753776887962",
+              "say": 3,
+              "word": "But",
+              "again": true
+            },
+            {
+              "match": "Fl9UaFLR0aefFsNz",
+              "say": 3,
+              "word": "drivers"
+            },
+            {
+              "match": "28440608-96",
+              "say": 3,
+              "word": "stopped"
+            }
+          ],
+          "photoPassedLooks": [
+            "dac585357a5a5fdc",
+            "1d06066679582d3d"
           ]
         }
       ],
@@ -614,249 +663,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "india-1-moving",
-          "of": "india-1",
-          "story": "Calcutta High Court reopens plea for second autopsy of driver shot by police",
-          "files": [
-            "data/editions/2026-12-28-breaking-0933/india/1/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-28-breaking-0933/india/1/moving-cover.jpg",
-          "poster": "data/editions/2026-12-28-breaking-0933/india/1/moving-cover.jpg",
-          "small": "data/editions/2026-12-28-breaking-0933/india/1/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-28-breaking-0933/caption-india-1-moving.txt",
-          "alts": "",
-          "coverKey": "1|A driver's death goes back to court",
-          "drawn": "2026-12-28T10:28:53.589Z",
-          "seconds": 44,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-28T10:28:53.589Z",
-            "script": "The judges will read the first autopsy report before deciding on a second one.",
-            "headline": "Calcutta High Court reopens plea for second autopsy of driver shot by police",
-            "figures": [],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 21,
-            "signOff": "Follow us for more.",
-            "asked": "[null,null,null]",
-            "pagesAt": "2026-12-28T10:11:56.716Z",
-            "send": "someone who drives for a living",
-            "better": [
-              "The opening comes closer to a face and keeps the whole of it, hair to chin",
-              "An animal, a building or a thing that is named is shown as it is named",
-              "A few people counted stand in a row, and no date runs off the page",
-              "Nobody's face is on the screen under words about a crime",
-              "No advert, no logo and no chart is taken for a photograph"
-            ],
-            "measured": {
-              "shot": 3.31,
-              "wpm": 175,
-              "sharp": 1200,
-              "asks": 2,
-              "mine": 0.45,
-              "twoshot": 1,
-              "dated": 0,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 8.37,
-              "quiet": false
-            },
-            "hook": "A court wants to know what happened before he was buried.",
-            "heard": 0.9876543209876543,
-            "look": "paper",
-            "mood": "justice",
-            "music": "news bed, urgent",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                4.1,
-                1
-              ],
-              [
-                6.3,
-                2
-              ],
-              [
-                8.1,
-                3
-              ],
-              [
-                10.7,
-                7
-              ],
-              [
-                13,
-                7
-              ],
-              [
-                14.8,
-                4
-              ],
-              [
-                17.6,
-                8
-              ],
-              [
-                19.9,
-                8
-              ],
-              [
-                22.3,
-                5
-              ],
-              [
-                24.7,
-                6
-              ],
-              [
-                28,
-                0
-              ],
-              [
-                31.2,
-                9
-              ],
-              [
-                34.2,
-                9
-              ],
-              [
-                37.5,
-                10
-              ],
-              [
-                39.4,
-                10
-              ]
-            ],
-            "partsAt": [
-              0.4,
-              4.4,
-              14.8,
-              22.3,
-              30.5,
-              37.1
-            ],
-            "narration": "A court wants to know what happened before he was buried. Rubel Sheikh, a truck driver in West Bengal, was arrested on December 23, after his truck hit a school van and two children and its driver died. Two days later the police shot him dead, and they say he had snatched an officer's gun on the way to a hospital and opened fire. But his family says he was tortured in custody, and drivers of buses and trucks have stopped work in many districts over his death. On Sunday a judge refused the family a second autopsy, and on Monday two others set that aside. They will read the report of the first one, and then decide.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "school",
-                "kind": "list",
-                "title": "The crash on December 23",
-                "items": [
-                  {
-                    "label": "Two children died",
-                    "icon": "school"
-                  },
-                  {
-                    "label": "The van driver died",
-                    "icon": "bus"
-                  }
-                ],
-                "stay": true
-              },
-              {
-                "say": 2,
-                "word": "snatched",
-                "kind": "list",
-                "title": "What the police say",
-                "items": [
-                  {
-                    "label": "He took an officer’s gun",
-                    "icon": "shield"
-                  },
-                  {
-                    "label": "He opened fire",
-                    "icon": "triangle-alert"
-                  }
-                ],
-                "stay": true
-              },
-              {
-                "say": 4,
-                "word": "judge",
-                "kind": "list",
-                "title": "Two days in court",
-                "items": [
-                  {
-                    "label": "Sunday: refused",
-                    "icon": "ban"
-                  },
-                  {
-                    "label": "Monday: reopened",
-                    "icon": "scale"
-                  }
-                ],
-                "stay": true
-              },
-              {
-                "say": 5,
-                "word": "report",
-                "kind": "number",
-                "big": "The first report",
-                "small": "is read before a second is decided",
-                "icon": "file-text"
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://muslimmirror.com/wp-content/uploads/2026/12/939721771_1907753776887962_1566935627072809700_n.webp",
-                "pageUrl": "https://muslimmirror.com/calcutta-high-court-reserves-order-on-plea-for-second-post-mortem-of-rubel-sheikh/",
-                "look": "a6a4c6a7ac1d1d1d",
-                "middle": "c7662767d75f5f1e"
-              },
-              {
-                "url": "https://imgs.etvbharat.com/etvbharat/prod-images/26-12-2026/1200-675-28440608-96-28440608-1798284620018.jpg",
-                "pageUrl": "https://www.etvbharat.com/en/state/driver-encounter-sparks-transport-workers-protest-in-west-bengal-commuters-stranded-as-buses-remain-off-roads-enn26122602412",
-                "look": "3311555ade9c9a3c",
-                "middle": "db1236191b1d366e"
-              },
-              {
-                "url": "https://cdn.bartamanpatrika.com/images/2026/12/27/Mj2bd6pvXIE22f4l_original.webp",
-                "pageUrl": "https://bartamanpatrika.com/news/protests-over-the-encounter-continue-across-districts-bus-and-truck-services-halted",
-                "look": "001e47aff4da220c",
-                "middle": "006626cf65b96002"
-              },
-              {
-                "url": "https://cdn.bartamanpatrika.com/images/2026/12/26/Fl9UaFLR0aefFsNz_original.webp",
-                "pageUrl": "https://bartamanpatrika.com/news/truck-and-bus-drivers-protest-rubel-sheikh-encounter-across-bengal-demand-justice",
-                "look": "f8acb8b232b327a7",
-                "middle": "ee6a6858d1696d63"
-              },
-              {
-                "url": "https://cdn.bartamanpatrika.com/images/2026/12/27/0eaBGuFJUfRYmiy5_original.webp",
-                "pageUrl": "https://bartamanpatrika.com/news/bus-strike-in-protest-against-the-encounter-of-rubel-sheikh-psc-examinees-to-face-difficulties-on-sunday",
-                "look": "86b66666e4c23239",
-                "middle": "23676b4b64a4f4d8"
-              },
-              {
-                "url": "https://www.puberkalom.com/storage/2026/12/1798272820054.webp",
-                "pageUrl": "https://www.puberkalom.com/drivers-strike-protest-rubel-encounter-bengal",
-                "look": "dac585357a5a5fdc",
-                "middle": "1d06066679582d3d"
-              },
-              {
-                "url": "https://static.asianetnews.com/images/w-1280,h-720,format-jpg,imgid-01marjm8hfb2fgnzt6qkdsne1v,imgname-whatsapp-image-2026-12-26-at-12.14.12-pm--1--1798268658223.jpeg",
-                "pageUrl": "https://bangla.asianetnews.com/west-bengal/rubel-sheikh-encounter-sparks-protest-and-road-blockade/articleshow-zn2ut0e",
-                "look": "1919933574d01000",
-                "middle": "18185a63db281000"
-              }
-            ],
-            "ear": {
-              "heard": 1,
-              "bad": []
-            },
-            "tries": 2
-          }
         }
       ]
     }
@@ -866,6 +672,6 @@
     "no photo — no picture — the owner’s choice",
     "Feeds that failed: france24: HTTP 403; moneycontrol: answered, with no stories in it"
   ],
-  "revisedAt": "2026-12-28T10:28:53.589Z",
+  "revisedAt": "2026-12-28T10:30:06.965Z",
   "checkedAt": "2026-12-28T09:33:10.370Z"
 }
