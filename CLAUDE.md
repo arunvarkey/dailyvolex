@@ -153,13 +153,24 @@ The rules below win over them, and nothing is ever made up.
   "please clear everything everyday and bring the new ones"). Each shows when it came in, the newest is first, and one not
   posted a day later is deleted (`lib/board.mjs`, `expired`; `motion.mjs --expired`). New ones are always being made: a
   place left empty is filled with today's news, never with yesterday's.
+- **What Instagram's numbers say** (28 December 2026, the first day they could be read, the owner: "i want you to learn everyhting and i want our
+  posts to have million views … why are we not suceeding"; 115 Reels of ours, and 1,200 of 35 big pages):
+  - **People leave in the first three seconds, and that decides it.** Instagram shows each Reel to about 110 people. Where fewer than 47 in 100 had
+    left by then, 7 of 28 were shown to a thousand more; where over 55 had, none of 58. The middle one of ours: 55. The first aim is under 45, and
+    a middle Reel of 1,000 views, where it is 120. `node automation/learnt.mjs --days 3` says it every morning, with the best and the worst.
+  - **No Reel is drawn from end to end** (77 in 100 left the 21 of them, 53 the photographed ones; none travelled), and every one has three photographs
+    of its news at least (76 left where there were one or two). Rules about money and forms go on cards: 80 left those (four Reels).
+  - **The opening is one thing happening that can be seen, in 9 to 11 words**: "They dug in Tamil Nadu, and found stairs going down" (33 left), "The snow came down on
+    their houses in the night" (37). Not "An old number could get you logged out", "Which mental health app can you trust?", "You will soon see if that
+    discount is real" (72 to 91). A question only where the thing itself is strange: "How did an Indian insect get into this 700-year-old book?"
+  - **What travels on the big pages**: sport, the police and the courts, one person's story, weather and disaster go far most often; science, animals and
+    money least. A first line with a number beats a question by 20 to 11. Put up between 9 am and 5 pm India more often than in the evening. By
+    their captions many of the furthest are a real moment caught on film, which photographs are not: film of the news that may be used is worth looking for.
 - **What our numbers say** (27 December 2026: "we are not getting view now we need to learn form insights"; again on 3 January):
   - **Facebook shows the first six Reels of a day**, counted from 1:30 pm India: about 200 views for the first two, 20 to 45 for
     the next four, 0 to 3 for the twenty-odd after them, three days running. So the day's best six go first, from then on: a
     result or a record, an animal, a big event with one clear photograph. Holding the rest back from Facebook waits for the owner's word (`REELS_A_DAY`).
   - **Two sports Reels every day, one of them India's**: on Threads the middle one had 40 views (15 of them), every other desk's 7 or 8.
-  - **Photographs before drawings**: a Reel drawn from end to end had 1 view on Facebook where a photographed one had 15, and half as
-    many on Threads. One a day at most, and only for what costs or saves everybody money.
   - Sent all at once or apart: no difference on any of the three.
 - **Post now, Schedule, Delete** on every post in the app (the same day). A delete
   carries its reason: `feedback.mjs --waiting` prints it. Answer each one with what
@@ -191,10 +202,8 @@ The rules below win over them, and nothing is ever made up.
   Facebook's own page, 2026-12-24: "Creators receive the greatest distribution when
   they primarily post content that is created by them … avoid reposting videos from
   other platforms"; ours was a quarter). The owner's own film is worth most.
-- **No honest photograph, but useful to people** (a rule about money, an exam, prices):
-  the Reel is drawn from end to end by us (`scenes.mjs --plate`, 2026-12-24). Never for one
-  person's story. The kind may go by itself since 2026-12-25 ("Also i want you to start posting
-  by yourself"); what it says can still make it wait.
+- **No honest photograph, but useful to people** (a rule about money, an exam, prices): words on cards. (It was a Reel drawn from end to end by us
+  from 24 to 28 December 2026; the numbers above ended it.)
 - **The voice is the one with the most views on our own account** ("the voice should
   be the one with the highest view on instagram … our account", 2026-12-22): Chatterbox
   after the presenter, with feeling (`presenter-whole-feel`), which read the Gurugram

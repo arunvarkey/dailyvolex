@@ -215,8 +215,12 @@ export function whyStill(m) {
    Reel in six points, as four drawings and it count for five "pictures" (28 December 2026, passed and taken back). "try to get more pictures" is the
    owner's (22 December); and what is drawn, or shows little, was watched least (27 December). Not of a Reel drawn end to end, which has none. Pure. */
 export const PHOTOS_LEAST = 3;
+/* …nor one drawn from end to end, since the first day Instagram's own numbers could be read (28 December 2026): of 78 Reels, 77 people in a
+   hundred had left the 21 drawn ones within three seconds, 53 the photographed; and none of the drawn was shown to more than its first hundred. */
+export const whyDrawn = story => (story?.plate ? 'it is drawn from end to end: 77 in 100 people left such Reels in the first three seconds, and none was ever shown to more than its first hundred — words on cards, or real photographs' : null);
 export function whyFew(m, story) {
-  const shown = m?.pictures || []; if (!shown.length || story?.plate || shown.some(x => x?.clip || x?.own || x?.plate)) return null;
+  if (whyDrawn(story)) return whyDrawn(story);
+  const shown = m?.pictures || []; if (!shown.length || shown.some(x => x?.clip || x?.own)) return null;
   return shown.length < PHOTOS_LEAST ? `only ${shown.length} photograph${shown.length > 1 ? 's' : ''} in it, where ${PHOTOS_LEAST} are wanted: more pages to look on (scenes.mjs --pages), or no Reel (motion.mjs --drop --all)` : null;
 }
 /* What a script is like to listen to, from its words alone: how long its

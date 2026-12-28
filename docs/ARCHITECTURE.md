@@ -4284,6 +4284,12 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    gigabyte of films. It and the hourly reading of comments now copy everything but films and pictures (nine seconds, tried), ask six posts at a time and up to
    120 a day. The same key has leave to read and answer what is said on the Facebook Page, so `comment.mjs` asks with it before the one that posts there.
 
+260. **The first morning Instagram could be read (28 December 2026).** 120 posts, with how many left in three seconds. Each Reel is shown to some 110 people, and
+   to a thousand more only where they stay: `learnt.mjs --days` says who did, day by day. Drawn Reels are refused (`whyDrawn`, lib/better.mjs). The study of
+   other pages now says what far-travelled Reels have in common and names no page (`learntOf`, study.mjs). And the ranking had learnt its first lesson wrong
+   within the hour: four Indian stories without a share, of 440 people, had marked home news down by a third. Nothing is learnt now of a kind that so few have
+   seen that five shares could not be expected of it (`MIN_EXPECTED`, lib/performance.mjs); that weight was put back.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

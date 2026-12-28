@@ -48,6 +48,8 @@ is right.
 Before writing, load where the session has them: `short-form-video-script`,
 `storytelling-and-narrative`, `hook-writer`, `reels-script`. Then:
 
+0. **What kept people, and what lost them** (CLAUDE.md, "What Instagram's numbers say"; `node automation/learnt.mjs --days 3` for the newest): one thing
+   happening that can be seen, named plainly, 9 to 11 words. "this", "an old number", "you will soon see" and "which … can you trust?" lost 7 to 9 in 10.
 1. **Five hooks of different kinds** — a surprise, a question, a number, a
    person, a turn. Keep the one a stranger must hear the end of. 11 words or
    fewer, true, not the headline.
@@ -107,10 +109,8 @@ sentence that begins with a word the last one ended on.
   Those of the place itself, in its own language, first; not a small site that rewrites the wires, whose pictures
   are made or from a library.
 - **Before telling a story for a Reel, ask what a camera could have seen of it.** A software accident, talks, a ruling
-  about nobody known: the papers have logos and stock art. If it is useful to whoever hears it — money, a rule, an exam,
-  prices, the weather to come — it is **drawn from end to end**: `scenes.mjs --plate "shield,indian-rupee,smartphone|teal"`
-  and a drawing for every sentence (docs/ARCHITECTURE.md, 165; `node automation/by-hand/drawn.mjs <story.json> frame` shows it before it has a
-  voice). Otherwise it is cards, no Reel. A 5 Ws needs a picture of the news
+  about nobody known: the papers have logos and stock art. Then it is **cards, no Reel**, however useful it is. (From 24 to 28 December such
+  a one was drawn from end to end; 77 in 100 left within three seconds, and `scenes.mjs --plate` now refuses it.) A 5 Ws needs a picture of the news
   as well. Two were told, made and thrown away on 2026-12-24 (an AI's virtual wedding; a school bus whose only
   photograph was of hurt children).
 - **Somebody named that no picture is of**: a drawing on that sentence with `"stay": true`, so that nobody else's face is

@@ -27,6 +27,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { load, saveInPlace, validate } from './lib/edition.mjs';
 import { find } from './lib/revise.mjs';
 import { whyNotScenes, whyNotPlate, pinned } from './lib/scenes.mjs';
+import { whyDrawn } from './lib/better.mjs';
 import { tooNear, takePassBack } from './lib/motion.mjs';
 import { reportFor } from './reports.mjs';
 import { serve } from './render.mjs';
@@ -70,6 +71,7 @@ export async function main() {
   if (!story) throw new Error(`there is no ${post} in ${id}`);
   // The poster is set before the drawings are read: a Reel with no photograph may have more of them.
   const kit = async () => ({ maps: await json('automation/explain/maps.json'), icons: (await json('automation/explain/icons.json')).icons });
+  if (plate?.trim() && !arg('anyway')) throw new Error(`not set on ${post}: ${whyDrawn({ plate })} (--anyway "why" where the owner has asked for it)`);
   if (plate != null) {
     const [icons, tone, place] = plate.split('|').map(x => x.trim()), [map, region] = String(place || '').split(':');
     if (plate.trim()) { story.plate = { icons: icons.split(',').map(x => x.trim()).filter(Boolean), tone, ...(region ? { map, id: region } : {}) }; delete story.noReel; } else delete story.plate;

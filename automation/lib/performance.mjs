@@ -43,6 +43,10 @@ export const MIN_POSTS = 12;
    this many do not — you cannot compare against nothing. */
 export const MIN_PER_SIGNAL = 4;
 
+/* …nor until so many shares would have been expected of what was seen of either side: at three in a thousand, four Reels shown to a
+   hundred people each say nothing by having none. */
+export const MIN_EXPECTED = 5;
+
 /* How far a weight may travel from the judgement it started at. */
 export const WEIGHT_FLOOR = 0.5;
 export const WEIGHT_CEIL  = 2.0;
@@ -79,7 +83,7 @@ export function learn(ledger, { previous = {}, minPosts = MIN_POSTS,
                                 minPerSignal = MIN_PER_SIGNAL,
                                 rate = LEARNING_RATE } = {}) {
   const rows = (ledger?.posted || [])
-    .map(e => ({ reasons: e.shareReasons || [], rate: shareRate(e) }))
+    .map(e => ({ reasons: e.shareReasons || [], rate: shareRate(e), reach: Number(e.insights?.reach) || 0 }))
     .filter(r => r.rate != null);
 
   const base = { weights: { ...previous }, sample: rows.length, signals: {},
@@ -108,6 +112,13 @@ export function learn(ledger, { previous = {}, minPosts = MIN_POSTS,
       detail[signal] = { withCount: withIt.length, withoutCount: without.length,
                          weight: previous[signal] ?? 1,
                          why: 'too few either side to compare' };
+      continue;
+    }
+
+    /* Nor is a kind judged that too few people have seen for a share to be looked for. */
+    const looked = l => l.reduce((n, r) => n + r.reach, 0) * overall / 1000;
+    if (Math.min(looked(withIt), looked(without)) < MIN_EXPECTED) {
+      detail[signal] = { withCount: withIt.length, withoutCount: without.length, weight: previous[signal] ?? 1, why: 'too few people have seen one side of it' };
       continue;
     }
 

@@ -5688,6 +5688,13 @@ await (async () => {
 
 /* Measurements are written into the record as it stands, by media id — not
    by writing back the copy the measuring started from. */
+ok('nothing is learnt of a kind so little seen that no share could be looked for', (() => {
+  // 28 December 2026, the first morning with numbers: four Indian stories, 440 people, no share, and home news was marked down by a third.
+  const row = (reasons, shares, reach) => ({ shareReasons: reasons, insights: { reach, shares, saved: 0 } });
+  const few = learn({ posted: [...Array(4)].map(() => row(['home'], 0, 110)).concat([...Array(20)].map((_, i) => row([], i % 3 ? 0 : 1, 110))) });
+  const many = learn({ posted: [...Array(20)].map(() => row(['home'], 0, 1100)).concat([...Array(20)].map(() => row([], 4, 1100))) });
+  return !('home' in few.weights) && /too few people/.test(few.signals.home.why) && many.weights.home < 1;
+})());
 ok('a measurement lands beside the post it measured, and nowhere else', (() => {
   const ledger = { posted: [
     { title: 'New, posted while the measuring ran', mediaId: '3' },
@@ -13069,8 +13076,8 @@ ok('and the word above the headline follows the desk',
 /* One portrait for 42 seconds, passed and taken back (2026-12-28). */
 {
   const { whyFew } = await import('./lib/better.mjs'), pic = u => ({ url: u }), src = readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8');
-  ok('a Reel with fewer than three photographs is refused, and one drawn end to end or with a film in it is not', /only 1 photograph in it/.test(whyFew({ pictures: [pic('a')] }, {})) && /only 2 photographs/.test(whyFew({ pictures: [pic('a'), pic('b')] }, {})) && !whyFew({ pictures: [pic('a'), pic('b'), pic('c')] }, {})
-    && !whyFew({ pictures: [pic('a')] }, { plate: { icons: [] } }) && !whyFew({ pictures: [pic('a'), { url: 'v', clip: true }] }, {}) && !whyFew({ pictures: [] }, {}) && /whyFew\(m, story\) \? \[whyFew/.test(src) && /whyFew\(p\.motion, story\) && !arg\('anyway'\) && !passedBefore\(p\)\) throw/.test(src));
+  ok('a Reel with fewer than three photographs is refused, and one drawn from end to end; one with a film in it is not', /only 1 photograph in it/.test(whyFew({ pictures: [pic('a')] }, {})) && /only 2 photographs/.test(whyFew({ pictures: [pic('a'), pic('b')] }, {})) && !whyFew({ pictures: [pic('a'), pic('b'), pic('c')] }, {})
+    && /drawn from end to end/.test(whyFew({ pictures: [{ url: 'drawn:lock', plate: true }] }, { plate: { icons: [] } })) && /whyDrawn\(\{ plate \}\)/.test(readFileSync(new URL('./scenes.mjs', import.meta.url), 'utf8')) && !whyFew({ pictures: [pic('a'), { url: 'v', clip: true }] }, {}) && !whyFew({ pictures: [] }, {}) && /whyFew\(m, story\) \? \[whyFew/.test(src) && /whyFew\(p\.motion, story\) && !arg\('anyway'\) && !passedBefore\(p\)\) throw/.test(src));
 }
 /* A fire on one half and the burnt house on the other, on a card (2026-12-28). */
 {
