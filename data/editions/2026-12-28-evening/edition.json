@@ -889,7 +889,7 @@
               "box": [
                 0,
                 0.15,
-                0.64,
+                0.435,
                 0.55
               ]
             },
@@ -5464,7 +5464,7 @@
         },
         {
           "headline": "High Court quashes order granting custody parole to Amritpal Singh",
-          "display": "High Court quashes order granting custody parole to Amritpal Singh",
+          "display": "High Court cancels jailed MP Amritpal Singh’s parole to attend Parliament",
           "original": "High Court quashes order granting custody parole to Amritpal Singh",
           "truncated": false,
           "lostAttribution": false,
@@ -5572,14 +5572,17 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “High Court quashes order granting custody parole to Amritpal Singh”.",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “High Court cancels jailed MP Amritpal Singh’s parole to attend Parliament”.",
           "noPhoto": true,
           "photoPassed": [
             "https://www.tribuneindia.com/news/punjab/punjab-government-to-move-high-court-against-custody-parole-to-khadoor-sahib-mp-amritpal/",
             "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWMyMGY3YzAwLTAyODQtMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc="
           ],
           "photoError": "no picture — the owner’s choice",
-          "revised": 1
+          "revised": 3,
+          "ours": "His lawyer told the court that he would stay in Delhi and not come to Punjab.",
+          "theirHeadline": "High Court quashes order granting custody parole to Amritpal Singh",
+          "ownHeadline": true
         },
         {
           "headline": "CM Joseph Vijay to lead all-party T.N. delegation to meet PM on Mekedatu dam issue",
@@ -5726,7 +5729,7 @@
         },
         {
           "headline": "‘Deeply concerning’: India calls for restraint, dialogue after US strikes against Cuba",
-          "display": "‘Deeply concerning’: India calls for restraint, dialogue after US strikes against Cuba",
+          "display": "India calls the US strikes on Cuba deeply concerning, and asks for restraint",
           "original": "‘Deeply concerning’: India calls for restraint, dialogue after US strikes against Cuba",
           "truncated": false,
           "lostAttribution": false,
@@ -5836,7 +5839,7 @@
           "score": 8.65,
           "addedAt": "2026-12-28T14:34:38.073Z",
           "photo": {
-            "path": "work/photos/india/photo-india-28.jpg",
+            "path": "work/photos/india/own-2026-12-28-evening-india-27.jpg",
             "credit": "Photo: Hindustan Times",
             "license": "publisher",
             "pageUrl": "https://www.hindustantimes.com/india-news/deeply-concerning-india-urges-restrain-and-dialogue-in-first-reaction-to-us-strikes-in-cuba-101798465212880.html",
@@ -5849,7 +5852,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “‘Deeply concerning’: India calls for restraint, dialogue after US strikes against Cuba”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India calls the US strikes on Cuba deeply concerning, and asks for restraint”. The card carries the photograph published with the report.",
+          "theirHeadline": "‘Deeply concerning’: India calls for restraint, dialogue after US strikes against Cuba",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "Cuba has not struck back, and says it wants to avoid a wider fight."
         }
       ],
       "posts": [
@@ -8347,7 +8354,7 @@
         {
           "kind": "carousel",
           "id": "india-25",
-          "story": "High Court quashes order granting custody parole to Amritpal Singh",
+          "story": "High Court cancels jailed MP Amritpal Singh’s parole to attend Parliament",
           "files": [
             "data/editions/2026-12-28-evening/india/25/slide-1.jpg",
             "data/editions/2026-12-28-evening/india/25/slide-2.jpg",
@@ -8357,7 +8364,7 @@
           ],
           "cover": "data/editions/2026-12-28-evening/india/25/slide-1.jpg",
           "small": "data/editions/2026-12-28-evening/india/25/small.jpg",
-          "drawn": "2026-12-28T14:37:12.742Z",
+          "drawn": "2026-12-28T14:42:58.420Z",
           "alts": "data/editions/2026-12-28-evening/india/25/alt.json",
           "caption": "data/editions/2026-12-28-evening/caption-india-25.txt",
           "commentOn": "",
@@ -8367,7 +8374,7 @@
         {
           "kind": "carousel",
           "id": "india-27",
-          "story": "‘Deeply concerning’: India calls for restraint, dialogue after US strikes against Cuba",
+          "story": "India calls the US strikes on Cuba deeply concerning, and asks for restraint",
           "files": [
             "data/editions/2026-12-28-evening/india/27/slide-1.jpg",
             "data/editions/2026-12-28-evening/india/27/slide-2.jpg",
@@ -8377,7 +8384,7 @@
           ],
           "cover": "data/editions/2026-12-28-evening/india/27/slide-1.jpg",
           "small": "data/editions/2026-12-28-evening/india/27/small.jpg",
-          "drawn": "2026-12-28T14:35:07.847Z",
+          "drawn": "2026-12-28T14:42:41.318Z",
           "alts": "data/editions/2026-12-28-evening/india/27/alt.json",
           "caption": "data/editions/2026-12-28-evening/caption-india-27.txt",
           "commentOn": "",
@@ -13581,7 +13588,196 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Tom Blundell holds up unwashed towel from 2019 after another MCG hundred - Watch”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Tom Blundell holds up unwashed towel from 2019 after another MCG hundred - Watch”. The card carries the photograph published with the report.",
+          "withdrawn": "told again in full as a story of our own"
+        },
+        {
+          "headline": "Blundell’s third Test century in Australia, a first for a New Zealander",
+          "display": "Blundell’s third Test century in Australia, a first for a New Zealander",
+          "original": "Towelled up: Blundell ton puts Black Caps in box seat",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "conflicts": [],
+          "followsUp": null,
+          "source": "cricket.com.au · ABC News · Wisden · The Daily Star",
+          "sourceNames": [
+            "cricket.com.au",
+            "ABC News",
+            "Wisden",
+            "The Daily Star"
+          ],
+          "corroboration": 4,
+          "link": "https://www.cricket.com.au/news/4628603/match-report-australia-v-new-zealand-day-three-mcg-boxing-day-test-stats-highlights-latest-news-tom-blundell-century-towell",
+          "summary": "Tom Blundell was 111 not out at the end of the third day in Melbourne on Monday, with New Zealand 346 for seven, 118 runs ahead of Australia.",
+          "summaryFrom": "article",
+          "details": [
+            "Tom Blundell was 111 not out at the end of the third day in Melbourne on Monday, with New Zealand 346 for seven, 118 runs ahead of Australia.",
+            "He came in with New Zealand at 136 for five, still 92 runs behind.",
+            "After reaching his hundred he held up an old towel, the one he had in 2019 when he made 121 on the same ground."
+          ],
+          "more": [
+            [
+              "Katey Martin, a former New Zealand player, said on television that he has not washed it since. Blundell has not confirmed that.",
+              "New Zealand lead the series of four Tests 1-0."
+            ]
+          ],
+          "sources": [
+            {
+              "source": "cricket.com.au",
+              "title": "Towelled up: Blundell ton puts Black Caps in box seat",
+              "link": "https://www.cricket.com.au/news/4628603/match-report-australia-v-new-zealand-day-three-mcg-boxing-day-test-stats-highlights-latest-news-tom-blundell-century-towell"
+            },
+            {
+              "source": "ABC News",
+              "title": "Tom Blundell sets New Zealand record with century as Australia's attack battles again",
+              "link": "https://www.abc.net.au/news/2026-12-28/australia-vs-new-zealand-boxing-day-test-live-updates-day-three/107534726"
+            },
+            {
+              "source": "Wisden",
+              "title": "Explained: The Old Towel Celebration By Tom Blundell After His Third Ton In Australia",
+              "link": "https://www.wisden.com/series/australia-vs-new-zealand-m-202627/cricket-news/explained-the-old-towel-celebration-by-tom-blundell-after-his-third-ton-in-australia"
+            },
+            {
+              "source": "The Daily Star",
+              "title": "Blundell waves seven-year-old 'unwashed' towel to celebrate another MCG ton",
+              "link": "https://www.thedailystar.net/sports/cricket/news/blundell-waves-seven-year-old-unwashed-towel-celebrate-another-mcg-ton-4371771"
+            }
+          ],
+          "titles": [
+            "Towelled up: Blundell ton puts Black Caps in box seat",
+            "Tom Blundell sets New Zealand record with century as Australia's attack battles again",
+            "Explained: The Old Towel Celebration By Tom Blundell After His Third Ton In Australia",
+            "Blundell waves seven-year-old 'unwashed' towel to celebrate another MCG ton"
+          ],
+          "published": "2026-12-28T09:30:00Z",
+          "section": "sports",
+          "tier": "lead",
+          "score": 10,
+          "addedAt": "2026-12-28T14:42:12.203Z",
+          "layout": "breaking",
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Blundell’s third Test century in Australia, a first for a New Zealander”.",
+          "ours": "He marked it with the towel he had with him for his 2019 hundred in Melbourne.",
+          "ownHeadline": true,
+          "coverLine": "The towel from 2019",
+          "hook": "He made a hundred, and then held up an old towel.",
+          "told": [
+            "Tom Blundell keeps wicket for New Zealand, and it was with him in 2019 too, when he scored 121 on this same ground in Melbourne.",
+            "A former player, Katey Martin, says that he has not washed it in seven years, though he has not confirmed it.",
+            "But on Monday they needed him badly: five men had gone for 136, and Australia were still 92 runs ahead.",
+            "He was dropped twice, batted on until the close, and was 111 not out, with a lead of 118.",
+            "It is his third Test century in that country, which no other New Zealander has managed, and they lead the series 1-0."
+          ],
+          "whole": {
+            "news": "He was dropped twice, batted on until the close, and was 111 not out, with a lead of 118.",
+            "matters": "It is his third Test century in that country, which no other New Zealander has managed, and they lead the series 1-0."
+          },
+          "toldAt": "2026-12-28T14:42:12.203Z",
+          "looked": [
+            {
+              "say": "On Monday, December 28, 2026, the third day of the third Test in Melbourne, Tom Blundell was 111 not out, and New Zealand 346 for seven, 118 runs ahead of Australia.",
+              "from": [
+                "https://www.abc.net.au/news/2026-12-28/australia-vs-new-zealand-boxing-day-test-live-updates-day-three/107534726",
+                "https://www.cricket.com.au/news/4628603/match-report-australia-v-new-zealand-day-three-mcg-boxing-day-test-stats-highlights-latest-news-tom-blundell-century-towell"
+              ]
+            },
+            {
+              "say": "New Zealand were 136 for five, 92 runs behind Australia's 228, when Blundell came in.",
+              "from": [
+                "https://www.abc.net.au/news/2026-12-28/australia-vs-new-zealand-boxing-day-test-live-updates-day-three/107534726",
+                "https://www.cricket.com.au/news/4628603/match-report-australia-v-new-zealand-day-three-mcg-boxing-day-test-stats-highlights-latest-news-tom-blundell-century-towell"
+              ]
+            },
+            {
+              "say": "He was dropped twice, on 75 and 87.",
+              "from": [
+                "https://rnz.co.nz/news/sport/3377286/live-black-caps-v-australia-third-test-day-3",
+                "https://www.abc.net.au/news/2026-12-28/quick-hits-australia-new-zealand-boxing-day-test-day-three/107534822"
+              ]
+            },
+            {
+              "say": "After his hundred he held up an old towel, the same one he had with him in 2019, when he made 121 in the Boxing Day Test at the same ground. That is seven years ago.",
+              "from": [
+                "https://www.wisden.com/series/australia-vs-new-zealand-m-202627/cricket-news/explained-the-old-towel-celebration-by-tom-blundell-after-his-third-ton-in-australia",
+                "https://www.thedailystar.net/sports/cricket/news/blundell-waves-seven-year-old-unwashed-towel-celebrate-another-mcg-ton-4371771"
+              ]
+            },
+            {
+              "say": "Katey Martin, a former New Zealand cricketer, said on television that he has not washed it since. Blundell has not confirmed it.",
+              "from": [
+                "https://crickettimes.com/2026/12/aus-vs-nz-watch-tom-blundell-celebrates-historic-century-with-an-unwashed-towel-in-mcg-test/",
+                "https://www.sportstiger.com/cricket/tom-blundell-pulls-out-seven-year-old-unwashed-towel-after-mcg-century-against-australia/"
+              ]
+            },
+            {
+              "say": "It is his third Test century in Australia. No other New Zealander has made three there.",
+              "from": [
+                "https://www.abc.net.au/news/2026-12-28/australia-vs-new-zealand-boxing-day-test-live-updates-day-three/107534726",
+                "https://crickettimes.com/2026/12/aus-vs-nz-watch-tom-blundell-celebrates-historic-century-with-an-unwashed-towel-in-mcg-test/"
+              ]
+            },
+            {
+              "say": "Tom Blundell is New Zealand's wicketkeeper. New Zealand lead the four-Test series 1-0.",
+              "from": [
+                "https://www.cricket.com.au/news/4628603/match-report-australia-v-new-zealand-day-three-mcg-boxing-day-test-stats-highlights-latest-news-tom-blundell-century-towell",
+                "https://www.icc-cricket.com/tournaments/world-test-championship/news/new-zealand-grind-with-the-bat-to-move-ahead-in-melbourne"
+              ]
+            }
+          ],
+          "ask": "What do you keep for luck?",
+          "send": "someone with a lucky shirt",
+          "picturePages": [
+            "now:https://www.cricket.com.au/news/4628603/match-report-australia-v-new-zealand-day-three-mcg-boxing-day-test-stats-highlights-latest-news-tom-blundell-century-towell",
+            "now:https://www.abc.net.au/news/2026-12-28/australia-vs-new-zealand-boxing-day-test-live-updates-day-three/107534726",
+            "now:https://www.abc.net.au/news/2026-12-28/quick-hits-australia-new-zealand-boxing-day-test-day-three/107534822",
+            "now:https://www.thedailystar.net/sports/cricket/news/blundell-waves-seven-year-old-unwashed-towel-celebrate-another-mcg-ton-4371771",
+            "now:https://timesofindia.indiatimes.com/sports/cricket/news/tom-blundell-holds-up-unwashed-towel-from-2019-after-another-mcg-hundred-watch/articleshow/137110381.cms",
+            "now:https://www.wisden.com/series/australia-vs-new-zealand-m-202627/cricket-news/explained-the-old-towel-celebration-by-tom-blundell-after-his-third-ton-in-australia",
+            "now:https://crickettimes.com/2026/12/aus-vs-nz-watch-tom-blundell-celebrates-historic-century-with-an-unwashed-towel-in-mcg-test/",
+            "now:https://www.sportstiger.com/cricket/tom-blundell-pulls-out-seven-year-old-unwashed-towel-after-mcg-century-against-australia/",
+            "now:https://www.icc-cricket.com/tournaments/world-test-championship/news/new-zealand-grind-with-the-bat-to-move-ahead-in-melbourne",
+            "now:https://rnz.co.nz/news/sport/3377286/live-black-caps-v-australia-third-test-day-3",
+            "now:https://www.freepressjournal.in/sports/tom-blundells-emotional-mcg-celebration-goes-viral-the-incredible-story-behind-his-lucky-towel"
+          ],
+          "scenes": [
+            {
+              "say": 1,
+              "word": "2019",
+              "kind": "number",
+              "big": "121 runs",
+              "small": "his hundred in Melbourne in 2019",
+              "icon": "trophy"
+            },
+            {
+              "say": 3,
+              "word": "five",
+              "kind": "number",
+              "big": "136 for five",
+              "small": "and 92 runs behind",
+              "icon": "triangle-alert"
+            },
+            {
+              "say": 4,
+              "word": "111",
+              "kind": "number",
+              "big": "111 not out",
+              "small": "and New Zealand 118 in front",
+              "icon": "trending-up"
+            },
+            {
+              "say": 5,
+              "word": "third",
+              "kind": "number",
+              "big": "Three hundreds",
+              "small": "by one New Zealander in Australia",
+              "icon": "medal"
+            }
+          ],
+          "byHand": true,
+          "stat": null,
+          "backdrop": "editorial"
         }
       ],
       "posts": [
@@ -14215,18 +14411,19 @@
         },
         {
           "kind": "carousel",
-          "id": "sports-5",
-          "story": "Tom Blundell holds up unwashed towel from 2019 after another MCG hundred - Watch",
+          "id": "sports-6",
+          "story": "Blundell’s third Test century in Australia, a first for a New Zealander",
           "files": [
-            "data/editions/2026-12-28-evening/sports/5/slide-1.jpg",
-            "data/editions/2026-12-28-evening/sports/5/slide-2.jpg",
-            "data/editions/2026-12-28-evening/sports/5/slide-3.jpg"
+            "data/editions/2026-12-28-evening/sports/6/slide-1.jpg",
+            "data/editions/2026-12-28-evening/sports/6/slide-2.jpg",
+            "data/editions/2026-12-28-evening/sports/6/slide-3.jpg",
+            "data/editions/2026-12-28-evening/sports/6/slide-4.jpg"
           ],
-          "cover": "data/editions/2026-12-28-evening/sports/5/slide-1.jpg",
-          "small": "data/editions/2026-12-28-evening/sports/5/small.jpg",
-          "drawn": "2026-12-28T14:35:10.742Z",
-          "alts": "data/editions/2026-12-28-evening/sports/5/alt.json",
-          "caption": "data/editions/2026-12-28-evening/caption-sports-5.txt",
+          "cover": "data/editions/2026-12-28-evening/sports/6/slide-1.jpg",
+          "small": "data/editions/2026-12-28-evening/sports/6/small.jpg",
+          "drawn": "2026-12-28T14:42:16.311Z",
+          "alts": "data/editions/2026-12-28-evening/sports/6/alt.json",
+          "caption": "data/editions/2026-12-28-evening/caption-sports-6.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -16209,9 +16406,9 @@
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
     "INTERNATIONAL: \"Airlines cancel flights to Cuba and keep out…\" — Reuters and The Straits Times carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
-    "7 of 38 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "6 of 38 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "toppedAt": "2026-12-28T14:39:46.132Z",
-  "revisedAt": "2026-12-28T14:38:39.142Z",
-  "checkedAt": "2026-12-28T14:32:36.756Z"
+  "toppedAt": "2026-12-28T14:42:12.203Z",
+  "revisedAt": "2026-12-28T14:42:53.206Z",
+  "checkedAt": "2026-12-28T14:42:12.203Z"
 }
