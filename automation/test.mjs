@@ -11093,7 +11093,7 @@ ok('and the word above the headline follows the desk',
       return one.hair < 0.28 && one.chin > 0.36 && one.chin < 0.42 && /most = tall \? Math\.max\(1\.03, 850/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8')) && one.at === 0.58 && one.top < 0.3 && Math.abs(two.at - 0.5) < 0.01 && low.top > 0.42 && MO.heldOnFaces([]) === null && MO.heldOnFaces(null) === null
         && MO.heldOnFaces([f(0.5, 0.2, 0.08)]) === null && MO.heldOnFaces([f(0.1, 0.3), f(0.9, 0.3)]) === null && MO.heldOnFaces([0.2, 0.35, 0.5, 0.65].map(x => f(x, 0.3))) === null
         && MO.heldOnFaces([f(0.3, 0.3, 0.3), f(0.9, 0.2, 0.1)]).at === 0.3 && MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', faces: [one] }).faces[0] === one
-        && /faces: facesIn\(r\.pics\.map\(p => \(p\.plate \|\| p\.clip \? null : p\.path\)\)\)/.test(src) && /catch \{ say\('  faces: the finder is not here/.test(src) && /face_detection_full_range\.tflite/.test(py) && existsSync(join(TEST_ROOT, 'automation/models/face_detection_full_range.tflite'))
+        && /faces = facesIn\(r\.pics\.map\(p => \(p\.plate \|\| p\.clip \? null : p\.path\)\)\)/.test(src) && /catch \{ say\('  faces: the finder is not here/.test(src) && /face_detection_full_range\.tflite/.test(py) && existsSync(join(TEST_ROOT, 'automation/models/face_detection_full_range.tflite'))
         && /DV_FACES=\$HOME\/faces\/bin\/python/.test(yml) && /name: The face finder\n[^\n]*\n\s+continue-on-error: true/.test(yml); })());
     ok('a cover is cut round the face in its picture, or where it was said by hand, and is of the picture the Reel opens on', await (async () => {
       const C = await import('./lib/covers.mjs'), html = readFileSync(join(TEST_ROOT, 'automation/cover-frame.html'), 'utf8'), code = html.slice(html.indexOf('function fill('), html.indexOf('function desk()'));
@@ -12659,6 +12659,14 @@ ok('and the word above the headline follows the desk',
   const M2 = await import('./motion.mjs'), asked = [{ match: 'a.jpg', say: 1, word: 'Aditya' }, { match: 'b.jpg', say: 1, word: 'steel' }, { match: 'a.jpg', say: 2, word: 'Now' }], her = { url: 'https://x.com/a.jpg' };
   const twice = MO.shotPlan(tl, [{ open: true }, { cue: { say: 1, word: 'Aditya' }, set: true, more: [{ say: 2, word: 'Now' }] }, { cue: { say: 1, word: 'steel' }, set: true }]);
   ok('a picture set on words twice comes in both times', M2.cuesFor(asked, her).map(x => x.say).join() === '1,2' && M2.cueFor(asked, her).say === 1 && twice.find(c => c.at >= 12)?.pic === 1 && twice.filter(c => c.at >= 12 && c.at < 16).every(c => c.pic === 1) && twice.some(c => c.pic === 2 && c.at < 12), JSON.stringify(twice));
+}
+
+/* Marcus Rashford before a full stand: his face was too small to hold a shot on, and the opening's nearer one cut the top of his head off (2026-12-28). */
+{
+  const MO = await import('./lib/motion.mjs'), f = (x, y, h) => ({ x, y, w: h * 0.7, h, score: 0.8 }), wide = [f(0.55, 0.2, 0.09), f(0.2, 0.3, 0.05), f(0.8, 0.4, 0.04)], head = MO.headOf(wide);
+  const s = MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', faces: [null], heads: [head] }), page = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8');
+  ok('a small face, clearly nearer than any other, keeps its whole head in the opening’s nearer shot', MO.heldOnFaces(wide) === null && head.hair < 0.1 && head.chin > 0.24 && s.heads[0] === head && /head = \(S\.faces \|\| \[\]\)\[OPEN\] \?\? \(S\.heads \|\| \[\]\)\[OPEN\]/.test(page), JSON.stringify(head));
+  ok('a crowd has no head to keep, nor has a picture with nobody in it', MO.headOf([f(0.2, 0.3, 0.06), f(0.5, 0.3, 0.055)]) === null && MO.headOf([f(0.2, 0.3, 0.02)]) === null && MO.headOf([]) === null && MO.headOf(null) === null);
 }
 
 /* Seven posters, graphics and marked pictures got into films in one day, none with anything in its address to know it by (2026-12-28). */

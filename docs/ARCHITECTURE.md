@@ -4168,6 +4168,11 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     all of that day's posters known, and of the photographs passed only an advertisement refused; shirts, banners, lorries and shop signs
     stay. One named by hand (`--only`) has been looked at and is not read. Where there is no reader, pictures are chosen as they were.
 
+234. **A small face keeps its whole head too** (28 December 2026). The opening's nearer shot was held to the head in it since the day before
+    (`hair`, `chin`), but only for a face of an eighth of the picture or more. Marcus Rashford before a full stand is a tenth, so the shot was
+    framed as if nobody were in it, and the top of his head was gone. `headOf` gives the head of whoever is clearly nearer than all the
+    others, however small, for that shot alone; a crowd has none.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -342,7 +342,8 @@ export function facesIn(paths, python = process.env.DV_FACES || 'python3') {
   const r = spawnSync(python, [join(ROOT, 'automation/lib/faces.py'), ...asked], { encoding: 'utf8', timeout: 90000, maxBuffer: 1 << 22 });
   try {
     const found = JSON.parse(String(r.stdout || '').trim().split('\n').pop()); let k = 0;
-    const out = paths.map(p => (p ? heldOnFaces(found[k++]) : null));
+    const seen = paths.map(p => (p ? found[k++] : null)), out = seen.map(f => (f ? heldOnFaces(f) : null));
+    out.heads = seen.map(f => (f ? headOf(f) : null));   // for the opening's nearer shot, where no face is big enough to hold every shot on
     say(`  faces: held on in ${out.filter(Boolean).length} of ${asked.length} pictures`);
     return out;
   } catch { say('  faces: the finder is not here; framed by the colour of skin'); return none; }
@@ -1086,9 +1087,10 @@ async function makeAll(jobs, outDir) {
         const ours = r.story.scenes || [], where = r.story.where || r.pics.where || null, checked = newsroomsOf(r.story);
         // It counts only where it is seen: never on an old picture (motion-frame.html, whereFrom).
         const whereShown = where && (r.story.plate || tl.cuts.some(c => c.at >= (tl.hook?.until || 0) - 0.01 && c.at < tl.endAt && r.pics[c.pic] && !r.pics[c.pic].file && !oldPicture(r.story, r.pics[c.pic].url))) ? where : null;
+        const faces = facesIn(r.pics.map(p => (p.plate || p.clip ? null : p.path)));
         const s = specOf(r.view, { desk, open: opening, photo: web[0], photos: [...web, ...ours.map(() => null)], scenes: [...web.map(() => null), ...ours.map((sc, i) => beating(tl, sc, r.pics.length + i))], files: r.pics.map(p => !!p.file || oldPicture(r.story, p.url)),
           straps: r.pics.map(p => p.who || (p.file && (p.role || p.person) ? { name: p.name, role: p.role || '' } : null)), timeline: tl, look: r.story.plate ? 'frame' : look,
-          faces: facesIn(r.pics.map(p => (p.plate || p.clip ? null : p.path))),
+          faces, heads: faces.heads || null,
           holds: r.pics.map(p => (r.story.pictureHold || []).find(x => String(p.url || '').includes(x.match))?.at ?? null), tops: r.pics.map(p => (r.story.pictureHold || []).find(x => String(p.url || '').includes(x.match))?.top ?? null),
           clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by, fps: p.fps || 30, own: !!p.own } : null)),
           where, ask: endingOf(r.story), checked, calm: variant === 'sombre', marks: markedAt(wholeOf(r.story), r.told, tl.voice.partsAt) });

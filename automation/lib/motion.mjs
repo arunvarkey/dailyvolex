@@ -1361,8 +1361,17 @@ export function heldOnFaces(faces) {
   // (…and where the head itself begins and ends, for the opening's nearer shot: it cut a forehead off, K Jayakumar's, 2026-12-27.)
   return { hair: r3(in01(hair)), chin: r3(in01(chin)), at: r3(in01((from + to) / 2)), top: r3(in01(Math.max(Math.min(0.42, (hair - 0.02) / 0.4), (chin + 0.05 - 0.6) / 0.4))) };
 }
+/* The head of whoever a wide photograph is of, their face too small to hold every shot on: { hair, chin }, 0 to 1 down the picture. For the
+   opening's nearer shot only: Marcus Rashford, all of him before a full stand, lost the top of his head in it (2026-12-28). One face
+   clearly nearer than any other, or null: a crowd has none. A little more is left above it, for a head thrown back. Pure. */
+export const HEAD_LEAST = 0.04, HEAD_LIKE = 0.7;
+export function headOf(faces) {
+  const [one, next] = [...(faces || [])].sort((a, b) => b.h - a.h), in01 = x => Math.max(0, Math.min(1, x));
+  if (!one || one.h < HEAD_LEAST || (next && next.h > HEAD_LIKE * one.h)) return null;
+  return { hair: r3(in01(one.y - one.h * 1.2)), chin: r3(in01(one.y + one.h * 0.6)) };
+}
 
-export function spec(story, { scenes = null, desk, photo, photos = null, files = null, straps = null, holds = null, tops = null, faces = null, timeline: tl = null, look = 'paper', clips = null, where = null, ask = null, open = null, marks = null, checked = 0, calm = false }) {
+export function spec(story, { scenes = null, desk, photo, photos = null, files = null, straps = null, holds = null, tops = null, faces = null, heads = null, timeline: tl = null, look = 'paper', clips = null, where = null, ask = null, open = null, marks = null, checked = 0, calm = false }) {
   const nums = hookOf(story);
   return {
     // Where it happened, as television puts it on the first shot (motion-frame.html, drawWhere).
@@ -1372,7 +1381,7 @@ export function spec(story, { scenes = null, desk, photo, photos = null, files =
     clips: clips || [], scenes: scenes || [],
     desk: String(desk || '').toUpperCase(),
     headline: story.display || story.headline,
-    numbers: nums, stack: stacked(nums), photo, photos: photos || [photo], files: files || [], straps: straps || [], holds: holds || [], tops: tops || [], faces: faces || [], focusY: 0.42,
+    numbers: nums, stack: stacked(nums), photo, photos: photos || [photo], files: files || [], straps: straps || [], holds: holds || [], tops: tops || [], faces: faces || [], heads: heads || [], focusY: 0.42,
     timeline: tl || timeline(story),
   };
 }
