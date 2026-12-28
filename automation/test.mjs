@@ -11659,6 +11659,8 @@ ok('and the word above the headline follows the desk',
     ok('what one party says of another\'s act is not breaking; what was done is', await (async () => {
       const { wordsOnly } = await import('./lib/select.mjs'), src = readFileSync(join(TEST_ROOT, 'automation/shortlist.mjs'), 'utf8');
       return wordsOnly(['Britain voices concern over US strikes on Cuba, urges respect for international law', 'Macron calls US strikes on Cuba a violation of international law', "International condemnation of US strikes on Cuba grows as EU urges 'rapid de-escalation'"])
+        && wordsOnly(['Trump claims Cuba posed ‘direct threat’ to US as he defends airstrikes', 'Trump claims Cuba had ‘unbelievably sophisticated’ weapons', "Trump calls Cuba 'direct threat' to US after ordering overnight attacks on Havana"])
+        && !wordsOnly(["Serbia's student-backed Radomir Saičić claims decisive election victory"]) && !wordsOnly(['Sahaja Yamalapalli claims fifth singles trophy', 'Yamalapalli defends her Pune title'])
         && !wordsOnly(['Cuba cuts diplomatic ties with US after attack, vows to respond forcefully', 'Cuba condemns strike, severs ties']) && !wordsOnly(['Trump says US has launched strikes on Cuba’s drone and missile program'])
         && !wordsOnly(['7 killed as gunmen fire on vehicles in Manipur', 'Chief minister condemns attack']) && !wordsOnly(['Officials urge thousands to evacuate as fire nears town']) && !wordsOnly(['Sheikh Hasina turns back at the border']) && !wordsOnly([])
         && /if \(wordsOnly\(titles\)\)/.test(src); })());

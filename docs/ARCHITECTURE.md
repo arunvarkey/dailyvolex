@@ -4270,7 +4270,8 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    newsrooms' reports of three countries, so its card had Britain's headline over France's president, and France's words under it. The strike was told
    when it happened, and Cuba's breaking off of relations as the new story it was; what others say of it is no breaking news. `wordsOnly` (lib/select.mjs)
    keeps it from the breaking watch when most of its headlines are words and none says that something was done; the day's list may still weigh it. Of the
-   266 stories kept it finds three: this one, the UN chief's of the same afternoon, and India's.
+   267 stories kept it finds four: this one, the UN chief's of the same afternoon, India's, and the American president's defence of his own strike,
+   which came an hour after the rule was first made and was let through until it was widened.
 
 ## What still grows
 
