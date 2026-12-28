@@ -4160,6 +4160,14 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     Told the same day: a rescue by a navy is looked for on the pages of its own country and language (eleven pages, five clean photographs);
     the handout with the navy's mark, a poster and another newsroom's map were left out.
 
+233. **Every picture is read before it is taken** (28 December 2026). In one morning seven pictures that no Reel may show got into four films:
+    three posters with a headline across them, two clubs' names on a graphic, a rescue with another newsroom's logo, a map, a strip of Tamil.
+    Each was found by eye and cost a film made again, twelve minutes. Nothing in their addresses told them. `lib/letters.mjs` reads what is
+    written on each (tesseract, free, English, Hindi and Tamil) at one size: three big words, three in a line, or seven at all is a poster, a
+    graphic or a map; “news”, “live”, a web address or the page's own name is a mark. Measured on the 308 cells of five days' picture sheets:
+    all of that day's posters known, and of the photographs passed only an advertisement refused; shirts, banners, lorries and shop signs
+    stay. One named by hand (`--only`) has been looked at and is not read. Where there is no reader, pictures are chosen as they were.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

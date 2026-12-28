@@ -12661,6 +12661,21 @@ ok('and the word above the headline follows the desk',
   ok('a picture set on words twice comes in both times', M2.cuesFor(asked, her).map(x => x.say).join() === '1,2' && M2.cueFor(asked, her).say === 1 && twice.find(c => c.at >= 12)?.pic === 1 && twice.filter(c => c.at >= 12 && c.at < 16).every(c => c.pic === 1) && twice.some(c => c.pic === 2 && c.at < 12), JSON.stringify(twice));
 }
 
+/* Seven posters, graphics and marked pictures got into films in one day, none with anything in its address to know it by (2026-12-28). */
+{
+  const LT = await import('./lib/letters.mjs'), at = (word, y, h, x = 0.1) => ({ word, x, y, w: 0.1, h });
+  const poster = ['LIVE', 'MEGHALAYA', 'REACH', 'ASSAM'].map((w, i) => at(w, i ? 0.8 : 0.6, i ? 0.069 : 0.02)), clubs = ['MANCHESTER', 'UNITED', 'NOTTINGHAM', 'FOREST'].map(w => at(w, 0.76, 0.067));
+  const strip = ['ONEINDIA', 'TAMIL', 'SPECIAL', 'SERIES'].map(w => at(w, 0.05, 0.034)), map = 'INDIA Area SRI LANKA Elephant Sri Lanka News'.split(' ').map((w, i) => at(w, i / 10, 0.023));
+  ok('a poster, a graphic of two clubs, a strip of words and another newsroom’s map are known by what is written on them', [poster, clubs, strip, map].every(l => /^a poster, a graphic or a map/.test(LT.lettered(l) || '')), JSON.stringify([poster, clubs, strip, map].map(l => LT.lettered(l))));
+  ok('a newsroom’s mark is known, by its word or by the name of its page', /marked/.test(LT.lettered([at('CYBER', 0.05, 0.024), at('NEWS', 0.08, 0.023)]) || '') && /marked/.test(LT.lettered([at('Dinakaran', 0.05, 0.02)], { host: 'www.dinakaran.com' }) || '') && /marked/.test(LT.lettered([at('VAVEL.COM', 0.05, 0.03)]) || ''));
+  ok('a shirt, a banner, a lorry, a hotel and a cheque are photographs', [[at('Snapdragon', 0.5, 0.071)], [at('SENIOR', 0.2, 0.036), at('WOMEN', 0.2, 0.1)], [at('TOYOTA', 0.4, 0.05), at('NSCDC', 0.6, 0.05)], [at('HOTEL', 0.1, 0.035), at('DEY', 0.1, 0.032)], [at('CLUB', 0.1, 0.028), at('gofundme', 0.4, 0.085), at('Dollars', 0.6, 0.025)], []].every(l => LT.lettered(l) === null) && LT.lettered(null) === null);
+  const row = (level, conf, text, x = 0, y = 0, w = 100, h = 50) => [level, 1, 1, 1, 1, 1, x, y, w, h, conf, text].join('\t');
+  const read = LT.wordsFrom([row(1, -1, '', 0, 0, 1000, 500), row(5, 96, 'ASSAM', 100, 400), row(5, 41, 'xvii'), row(5, 97, 'ab'), row(5, 93, 'நேரடி'), row(5, 62, 'களத்தி')].join('\n'));
+  ok('what the reader is unsure of is not counted, and Tamil and Hindi are read as well', read.map(w => w.word).join() === 'ASSAM,நேரடி' && read[0].h === 0.1 && read[0].x === 0.1, JSON.stringify(read));
+  const src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'), yml = readFileSync(join(TEST_ROOT, '.github/workflows/motion.yml'), 'utf8');
+  ok('every picture is read before it is taken, but for one named by hand, and the builder has the reader', /onlyPictures \|\| \[\]\)\.some\(x => url\.includes\(x\)\) \? null : lettered\(wordsOn\(out\)/.test(src) && /apt-get install[^\n]*tesseract-ocr /.test(yml) && /tesseract-ocr-hin tesseract-ocr-tam/.test(yml));
+}
+
 /* Divers of July 2017 stood under "off Kirinda … on Saturday": the elephant pulled out of the sea in Sri Lanka (2026-12-28). */
 {
   const MO = await import('./lib/motion.mjs'), cap = (at, text) => ({ at, words: text.split(' ') });

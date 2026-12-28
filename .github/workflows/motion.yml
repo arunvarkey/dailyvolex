@@ -149,6 +149,15 @@ jobs:
           python3 -m venv "$HOME/faces"
           "$HOME/faces/bin/pip" install --quiet ai-edge-litert==2.5.0 numpy pillow
           echo "DV_FACES=$HOME/faces/bin/python" >> "$GITHUB_ENV"
+      # What is written on a photograph (automation/lib/letters.mjs): a poster, a graphic, another newsroom's mark. Without it the pictures
+      # are chosen as they were.
+      - name: The reader of lettering
+        if: needs.plan.outputs.make == 'yes'
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends tesseract-ocr tesseract-ocr-eng tesseract-ocr-hin tesseract-ocr-tam
       - name: Make them in the ElevenLabs voice
         id: eleven
         if: needs.plan.outputs.make == 'yes' && env.DV_VOICE != 'presenter-whole-feel'

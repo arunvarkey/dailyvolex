@@ -60,6 +60,7 @@ import { imagesFromArticle, isFurniture, biggerVariants } from './lib/articleima
 import { waitsFor, toMind, nextAt, sayTime, asTold } from './lib/auto.mjs';
 import { finder, nameIn, willNotBeRead } from './lib/roundabout.mjs';
 import { fetchFeed } from './lib/rss.mjs';
+import { lettered, wordsOn } from './lib/letters.mjs';
 import { isPng, pngsLast, PNG_WHILE, coverageFeeds, otherReports, isStockish, isPlate, plateAsked, fileWanted, fileByAddress } from './lib/newspics.mjs';
 import { downloadImage } from './lib/imagery.mjs';
 import { askX } from './lib/embed.mjs';
@@ -619,6 +620,9 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
         // (Not one named by hand: a fossil is photographed on white, and the skull of Gokak was passed over for it, 2026-12-27.)
         if (seam?.bare && !only.length) { found.pop(); say(`  pictures: ${g.who || 'a newsroom'} — ${seam.bare}: passed over`); continue; }
         if (seam?.joined) { found.pop(); say(`  pictures: ${g.who || 'a newsroom'} — two pictures made into one (a join at ${seam.at}, ${seam.score}× · ${seam.strong}): passed over`); break; }
+        // (Not one named by hand, which has been looked at: scenes.mjs --only.)
+        const letters = (story.onlyPictures || []).some(x => url.includes(x)) ? null : lettered(wordsOn(out), { host: URL.canParse(g.pageUrl || url) ? new URL(g.pageUrl || url).hostname : '' });
+        if (letters) { found.pop(); say(`  pictures: ${g.who || 'a newsroom'} — ${letters}: passed over`); break; }
         if (seam) say(`  pictures: ${g.who || 'a newsroom'} — its middle: ${seam.score}× · ${seam.strong} at ${seam.at}`);
         say(`  pictures: ${g.who || 'a newsroom'} — ${distinctPictures(found).length > before ? 'taken' : 'the same photograph as one taken, or too small'}`);
         break;
