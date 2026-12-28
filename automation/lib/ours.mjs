@@ -27,7 +27,7 @@ export const OURS_MAX = 180;
 // Words a summary that takes a side, or shouts, is made of.
 const LOADED = /\b(?:should|must|shocking(?:ly)?|outrageous|disgrace(?:ful)?|brutal|slams?|destroy(?:s|ed)?|epic|finally|sadly|thankfully|unfortunately|amazing|stunning|massive|huge|historic|landmark|bombshell|explosive|shameful|heroic|evil|corrupt|deserve[sd]?|clearly|obviously|of course)\b/i;
 // Names that may start a sentence or stand without being in the story.
-export const PLAIN = new Set(['A', 'An', 'The', 'In', 'On', 'At', 'Of', 'For', 'As', 'By', 'It', 'Its', 'This', 'That', 'These', 'Those',
+export const PLAIN = new Set(['A', 'An', 'The', 'Nobody', 'In', 'On', 'At', 'Of', 'For', 'As', 'By', 'It', 'Its', 'This', 'That', 'These', 'Those',
   'After', 'Before', 'With', 'Without', 'From', 'Over', 'Under', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine',
   'Ten', 'One', 'Police', 'Court', 'Government', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday',
   // Words a sentence starts with that are nobody's name.
@@ -77,7 +77,7 @@ export function whyNotOurs(line, story) {
   if (strayFigures.length) why.push(`${strayFigures.join(', ')} ${strayFigures.length === 1 ? 'is' : 'are'} not in the story's own reports`);
   // Every name in it is one they printed: a capitalised word not at the start.
   const words = text.replace(/[.,;:()]/g, ' ').split(/\s+/).filter(Boolean);
-  const strayNames = [...new Set(words.map(w => w.replace(/'s$/, '')).filter(w => /^[A-Z][a-zA-Z'-]+$/.test(w) && !PLAIN.has(w)
+  const strayNames = [...new Set(words.map(w => w.replace(/'s$|(?<=s)'$/, '')).filter(w => /^[A-Z][a-zA-Z'-]+$/.test(w) && !PLAIN.has(w)
     && !new RegExp(`\\b${w.replace(/[-']/g, m => '\\' + m)}`, 'i').test(pool)
     // A month they wrote short: "Dec 12" is December.
     && !(MONTHS.has(w) && new RegExp(`\\b${w.slice(0, 3)}t?\\b`).test(pool))))];

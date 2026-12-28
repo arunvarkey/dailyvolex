@@ -10374,6 +10374,9 @@ ok('and the word above the headline follows the desk',
     /45 is not in the story's own reports/.test(said('Rescuers are still searching for 45 miners after the blast at the Chinakuri colliery.')));
   ok('a name the reports do not have is refused, and named',
     /Asansol is not named in the story's own reports/.test(said('Rescuers are still searching for 40 miners after the blast in Asansol at the colliery.')));
+  ok("a plural's apostrophe, and a sentence that begins with Nobody, are not names the reports lack (the Houthis' television, 2026-12-28)", (() => {
+    const st = { headline: 'A market in Taiz is hit', details: ['Television run by the Houthis counted 11 dead.'] };
+    return !/not named/.test(O.whyNotOurs("Nobody outside has checked the Houthis' count of the dead at the market.", st)) && /Omanis is not named/.test(O.whyNotOurs("Nobody outside has checked the Omanis' count of the dead at the market.", st)); })());
   ok('a line that takes a side or shouts, quotes, asks, runs on, or speaks for the channel is refused',
     /“shocking” takes a side/.test(said('A shocking blast at the Chinakuri colliery has left 18 dead and 40 still trapped.'))
     && /quotes somebody/.test(said('The company said “eight have been recovered” after the blast at the Chinakuri colliery.'))
