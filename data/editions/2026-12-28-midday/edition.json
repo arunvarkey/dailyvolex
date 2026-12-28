@@ -3382,7 +3382,21 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "pagesAt": "2026-12-28T09:57:03.843Z"
+          "pagesAt": "2026-12-28T09:57:03.843Z",
+          "moving": {
+            "at": "2026-12-28T10:35:02.255Z",
+            "made": "india-13-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://cms.patrika.com/wp-content/uploads/2026/12/raisen-tigress-rescued-by-21333104.webp",
+              "page": "https://www.patrika.com/raisen-news/raisen-tigress-rescued-by-experts-prt-21333104"
+            },
+            {
+              "url": "https://cdn.mediawala.in/wp-content/uploads/2026/12/IMG-20261227-WA0036.jpg",
+              "page": "https://mediawala.in/tigress-reaches-near-a-school-in-urdan-village-raisen-children-saved-thanks-to-a-teachers-quick-thinking/"
+            }
+          ]
         },
         {
           "headline": "At least 11 die as snow and rain shut Jammu and Kashmir’s highway and airport",
@@ -5401,6 +5415,211 @@
             ],
             "ear": {
               "heard": 0.992,
+              "bad": []
+            },
+            "tries": 1
+          }
+        },
+        {
+          "kind": "video",
+          "id": "india-13-moving",
+          "of": "india-13",
+          "story": "Seven are safe after a young tigress walks into a Madhya Pradesh home",
+          "files": [
+            "data/editions/2026-12-28-midday/india/13/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-28-midday/india/13/moving-cover.jpg",
+          "poster": "data/editions/2026-12-28-midday/india/13/moving-cover.jpg",
+          "small": "data/editions/2026-12-28-midday/india/13/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-28-midday/caption-india-13-moving.txt",
+          "alts": "",
+          "coverKey": "1|A tigress in the kitchen",
+          "drawn": "2026-12-28T10:35:02.255Z",
+          "seconds": 43,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-28T10:35:02.255Z",
+            "script": "The young tigress had first come near a village school, where a teacher shut 17 children in a classroom.",
+            "headline": "Seven are safe after a young tigress walks into a Madhya Pradesh home",
+            "figures": [
+              "7"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 21,
+            "signOff": "What would you have done?",
+            "asked": "[null,null,null]",
+            "pagesAt": "2026-12-28T09:57:03.843Z",
+            "send": "someone who leaves the door open",
+            "better": [
+              "The opening comes closer to a face and keeps the whole of it, hair to chin",
+              "An animal, a building or a thing that is named is shown as it is named",
+              "A few people counted stand in a row, and no date runs off the page",
+              "Nobody's face is on the screen under words about a crime",
+              "No advert, no logo and no chart is taken for a photograph"
+            ],
+            "measured": {
+              "shot": 3.2,
+              "wpm": 181,
+              "sharp": 640,
+              "asks": 2,
+              "mine": 0.33,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 5.45,
+              "quiet": false
+            },
+            "hook": "He locked a tigress in his own kitchen.",
+            "heard": 0.9329238743712428,
+            "look": "paper",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                2.8,
+                1
+              ],
+              [
+                4.8,
+                2
+              ],
+              [
+                6.6,
+                2
+              ],
+              [
+                8.3,
+                0
+              ],
+              [
+                11.3,
+                1
+              ],
+              [
+                14,
+                0
+              ],
+              [
+                16.3,
+                3
+              ],
+              [
+                18.5,
+                3
+              ],
+              [
+                20.7,
+                1
+              ],
+              [
+                23.9,
+                4
+              ],
+              [
+                26.9,
+                0
+              ],
+              [
+                29.5,
+                1
+              ],
+              [
+                32.3,
+                0
+              ],
+              [
+                35.2,
+                1
+              ],
+              [
+                37.7,
+                5
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              3.2,
+              11.3,
+              20.7,
+              26.9,
+              33.3
+            ],
+            "narration": "He locked a tigress in his own kitchen. Deepak Meena, a farmer in Madhya Pradesh, bolted the door from outside, and the seven people of his family got to safety. She is only eight months old, and had come from the next village, where a teacher shut 17 children in a classroom to keep them safe. But now there was a tigress in the kitchen, so the foresters opened part of the roof and put her to sleep. They think she has lost her mother, and a team stayed on, in case the older tigress came looking. The young one is now in a national park in Bhopal, and the farmer will be honoured on Republic Day.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Madhya",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "mp",
+                    "label": "Raisen, Madhya Pradesh",
+                    "ll": [
+                      23.33,
+                      77.79
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "17",
+                "kind": "number",
+                "big": "17 children",
+                "small": "kept safe in a classroom",
+                "icon": "school"
+              },
+              {
+                "say": 3,
+                "word": "opened",
+                "kind": "list",
+                "title": "How they got her out",
+                "items": [
+                  {
+                    "label": "Part of the roof opened"
+                  },
+                  {
+                    "label": "The tigress put to sleep"
+                  },
+                  {
+                    "label": "Taken to a park in Bhopal"
+                  }
+                ]
+              },
+              {
+                "say": 5,
+                "word": "Republic",
+                "kind": "number",
+                "big": "January 26",
+                "small": "the farmer will be honoured",
+                "icon": "medal"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://cms.patrika.com/wp-content/uploads/2026/12/raisen-tigress-rescued-by-21333104.webp",
+                "pageUrl": "https://www.patrika.com/raisen-news/raisen-tigress-rescued-by-experts-prt-21333104",
+                "look": "72bebb3f373f1f0f",
+                "middle": "babe393f370f371f"
+              },
+              {
+                "url": "https://cdn.mediawala.in/wp-content/uploads/2026/12/IMG-20261227-WA0036.jpg",
+                "pageUrl": "https://mediawala.in/tigress-reaches-near-a-school-in-urdan-village-raisen-children-saved-thanks-to-a-teachers-quick-thinking/",
+                "look": "ecfabdac9cacace5",
+                "middle": "ccfb5da61e6e24a4"
+              }
+            ],
+            "ear": {
+              "heard": 1,
               "bad": []
             },
             "tries": 1
@@ -11268,6 +11487,6 @@
     "4 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T10:14:26.763Z",
-  "revisedAt": "2026-12-28T10:31:10.730Z",
+  "revisedAt": "2026-12-28T10:35:02.255Z",
   "checkedAt": "2026-12-28T10:14:26.763Z"
 }
