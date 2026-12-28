@@ -33,7 +33,9 @@ export const PLAIN = new Set(['A', 'An', 'The', 'Nobody', 'In', 'On', 'At', 'Of'
   // Words a sentence starts with that are nobody's name.
   'They', 'Their', 'Them', 'He', 'His', 'Him', 'She', 'Her', 'There', 'Here', 'When', 'While', 'But', 'And', 'Also', 'So', 'Yet',
   'Some', 'Many', 'More', 'Most', 'All', 'Both', 'Each', 'Every', 'No', 'Not', 'Now', 'Still', 'Later', 'Earlier', 'Since', 'Until',
-  'If', 'Who', 'What', 'Where', 'Why', 'How', 'Which', 'Whose', 'Could', 'Would', 'Workers', 'Drivers', 'Officials', 'Authorities', 'Rescuers', 'Residents', 'People']);
+  'If', 'Who', 'What', 'Where', 'Why', 'How', 'Which', 'Whose', 'Could', 'Would', 'Workers', 'Drivers', 'Officials', 'Authorities', 'Rescuers', 'Residents', 'People',
+  // Refused as names no report had: "Your train may have a new number" and "Nor is he alone" (2026-12-28).
+  'You', 'Your', 'We', 'Our', 'Nor', 'Neither', 'Either', 'Only', 'Even', 'Just', 'Then', 'Once', 'Because', 'Though', 'Although', 'Unless', 'Instead', 'Another', 'Other', 'Others', 'Few', 'Several', 'Nothing', 'Nowhere', 'Somebody', 'Someone', 'Something', 'Everybody', 'Everyone', 'Anyone', 'Anybody']);
 
 const MONTHS = new Set(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']);
 

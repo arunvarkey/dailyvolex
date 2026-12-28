@@ -12355,6 +12355,10 @@ ok('and the word above the headline follows the desk',
     && HM.whyNotNew(made, { posted: [{ kind: 'video', title: 'A huge mosaic turns up at Alexander’s school (reel)' }] }).length === 1
     && HM.whyNotNew(made, { near: [{ headline: 'Something else', link: 'https://www.one.example/a' }] }).length === 1
     && !HM.whyNotNew(made, { posted: [{ kind: 'video', title: 'Trains stop over fog (reel)' }], near: [{ headline: 'Trains stop over fog', link: 'https://n.example/1' }] }).length);
+  /* "Your train may have a new number" was refused: nobody called Your was in the reports (2026-12-28). A name is still a name. */
+{ const ON = await import('./lib/ours.mjs');
+  ok('a word a sentence begins with is nobody’s name', !ON.whyNotOurs('Your train may have a new number from January 1 on the railway.', { headline: 'Trains get a new number from January 1 on the railway' }).some(w => /not named/.test(w))
+    && ON.whyNotOurs('Yusuf may have a new train number from January 1 on the railway.', { headline: 'Trains get a new number from January 1 on the railway' }).some(w => /Yusuf is not named/.test(w))); }
   /* Cuba's answer to the bombing was refused as "on offer already": the bombing, whose Reel had gone out, stood in the same day's list (2026-12-28). */
   { const old = { headline: 'Trains stop over fog', link: made.sources[0].link }, row = { kind: 'video', title: 'Trains stop over fog (reel)', posted: '2026-12-28T09:31:00Z' }, next = { ...made, development: 'The trains run again.', published: '2026-12-28T11:30:00Z' };
     ok('what is new since a Reel that went out may be told beside it, and beside one not posted yet it may not', !HM.whyNotNew(next, { posted: [row], near: [old] }).length
