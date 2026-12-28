@@ -867,9 +867,19 @@
           "openWith": "Special-Trains.jpg",
           "pictureAt": [
             {
+              "match": "train-101125-down",
+              "say": 1,
+              "word": "Southern"
+            },
+            {
               "match": "Pamban_Bridge_Train",
               "say": 1,
               "word": "starts"
+            },
+            {
+              "match": "Kannur_-_Trivandrum",
+              "say": 2,
+              "word": "Kerala"
             },
             {
               "match": "Meenakshi_Express",
@@ -887,7 +897,34 @@
           "moving": {
             "at": "2026-12-28T13:29:11.602Z",
             "made": "india-2-moving"
-          }
+          },
+          "onlyPictures": [
+            "train-101125-down",
+            "Special-Trains.jpg",
+            "Meenakshi_Express",
+            "Pamban_Bridge_Train",
+            "Kannur_-_Trivandrum"
+          ],
+          "pictureCut": [
+            {
+              "match": "Kannur_-_Trivandrum",
+              "box": [
+                0,
+                0.15,
+                0.64,
+                0.55
+              ]
+            },
+            {
+              "match": "Meenakshi_Express",
+              "box": [
+                0,
+                0,
+                0.92,
+                0.88
+              ]
+            }
+          ]
         },
         {
           "headline": "INDIA bloc to collectively decide NCP (SP)'s future in alliance: Prithviraj Chavan",
