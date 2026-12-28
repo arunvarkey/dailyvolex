@@ -2779,23 +2779,13 @@
           "tier": "lead",
           "score": 16.1,
           "addedAt": "2026-12-28T05:41:32.080Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-16.jpg",
-            "credit": "Photo: NDTV",
-            "license": "publisher",
-            "pageUrl": "https://www.ndtv.com/delhi-news/delhi-fire-woman-among-2-killed-in-fire-at-delhi-guest-house-12519587#publisher=newsstand",
-            "query": "(the feed)",
-            "url": "https://c.ndtvimg.com/2026-12/cmgrq0vws_delhi-kabir-nagar-guest-house_625x300_28_December_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Two die as fire spreads through a guest house in Kabir Nagar, Delhi”. The card carries the photograph published with the report.",
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Two die as fire spreads through a guest house in Kabir Nagar, Delhi”.",
           "ours": "If an e-rickshaw did start it, this is the city's second such fire in a month.",
-          "revised": 8,
+          "revised": 9,
           "looked": [
             {
               "say": "Two people, a woman of 33 and a man of 42, died in a fire at Muskan Guest House, Kabir Nagar, northeast Delhi, reported at about 1:20 am on Monday, December 28, 2026. Seven were hurt.",
@@ -2918,13 +2908,17 @@
             "https://images.theindiadaily.com/uploadimage/library/16_9/16_9_5/delhi-guest-house-fire-india-daily-377288487.jpg",
             "https://images.khabargaon.com//delhi-fire-servicejpg_1798433982820.jpg",
             "https://indianews.in/wp-content/uploads/2026/12/delhi-guest-house-fire.jpg",
-            "https://www.thehindu.com/news/cities/Delhi/fire-in-oyo-guest-house-in-kabir-nagar-delhi/article71863862.ece"
+            "https://www.thehindu.com/news/cities/Delhi/fire-in-oyo-guest-house-in-kabir-nagar-delhi/article71863862.ece",
+            "https://www.ndtv.com/delhi-news/delhi-fire-woman-among-2-killed-in-fire-at-delhi-guest-house-12519587#publisher=newsstand",
+            "https://c.ndtvimg.com/2026-12/cmgrq0vws_delhi-kabir-nagar-guest-house_625x300_28_December_26.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
           ],
           "photoPassedLooks": [
             "6e4e4e4c4c645c74",
             "c7cfcfcc46ca5a56"
           ],
-          "noReel": "two honest photographs only: the others carry a channel's mark, or are of a fire that cannot be shown to be this one"
+          "noReel": "two honest photographs only: the others carry a channel's mark, or are of a fire that cannot be shown to be this one",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice"
         },
         {
           "headline": "Mata Vaishno Devi pilgrimage resumes after 3-day suspension due to inclement weather",
@@ -4036,7 +4030,7 @@
           ],
           "cover": "data/editions/2026-12-28/india/15/slide-1.jpg",
           "small": "data/editions/2026-12-28/india/15/small.jpg",
-          "drawn": "2026-12-28T06:18:51.513Z",
+          "drawn": "2026-12-28T06:21:00.432Z",
           "alts": "data/editions/2026-12-28/india/15/alt.json",
           "caption": "data/editions/2026-12-28/caption-india-15.txt",
           "commentOn": "",
@@ -9365,6 +9359,7 @@
     "INDIA: \"An American who once ran for US president sl…\" — The headline states this as fact; News18 reports it as somebody’s claim: “Who Is 'Lucifer Everylove'? US Presidential Candidate With Anti-Trump Past Now Jailed In India”.",
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: also carried by Hindustan Times — not counted as corroboration.",
     "INTERNATIONAL: also carried by South China Morning Post — not counted as corroboration.",
     "INTERNATIONAL: \"Russian attacks kill at least 12 in Ukraine,…\" — The headline states this as fact; The Telegraph reports it as somebody’s claim: “‘Russian drone’ crashes into Polish village”.",
@@ -9379,9 +9374,9 @@
     "TECHNOLOGY: \"Nature and thousands of science papers go of…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "Feeds that failed: newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it; gnews-sports: HTTP 429",
-    "8 of 20 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "7 of 20 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-28T06:18:36.099Z",
+  "revisedAt": "2026-12-28T06:20:56.170Z",
   "checkedAt": "2026-12-28T05:41:32.080Z",
   "toppedAt": "2026-12-28T05:41:32.080Z"
 }

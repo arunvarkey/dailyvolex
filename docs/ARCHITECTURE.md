@@ -4196,6 +4196,9 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 238. **Three photographs, or no Reel** (28 December 2026). "More pictures" counted the drawings, so a Reel with one portrait shown eleven times
     was better than the last in six points, and was passed; it was taken back minutes later, by eye. `whyFew` (`lib/better.mjs`) refuses one
     with fewer than three, unless it is drawn end to end or has a film of the thing in it. `--anyway` is there for a day with nothing else.
+239. **No joined pictures on a card either** (28 December 2026). The Reel builder had refused two pictures made into one since the week before;
+    the cards were taken off by hand, list after list. `seamOf` is in `lib/seam.mjs` now and `render.mjs` asks it too. Of 272 cards it finds
+    five: three joined pictures that had stood, a politician before a wall of portraits, and one lectern, wrongly.
 
 ## What still grows
 

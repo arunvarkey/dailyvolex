@@ -49,7 +49,7 @@ import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
 import { expired } from './lib/board.mjs';
 import { candidates, stale, bareOf, openingOf, namesThem, namesAnother, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  notFound, isPicture, distinctPictures, samePhoto, shownBefore, bitsOf, passedOver, hadPictures, keptPictures, underTheBlamed, numbersOn, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, ruledOf, isRuled, RULED, RULED_H, borderOf, BORDER_W, BORDER_H, splitOf, isSplit, heldOnFaces, headOf } from './lib/motion.mjs';
+  notFound, isPicture, distinctPictures, samePhoto, shownBefore, bitsOf, passedOver, hadPictures, keptPictures, underTheBlamed, numbersOn, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, borderOf, BORDER_W, BORDER_H, heldOnFaces, headOf } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { whoLeads } from './lib/tags.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
@@ -64,6 +64,7 @@ import { lettered, wordsOn } from './lib/letters.mjs';
 import { isPng, pngsLast, PNG_WHILE, coverageFeeds, otherReports, isStockish, isPlate, plateAsked, fileWanted, fileByAddress } from './lib/newspics.mjs';
 import { downloadImage, WIKIMEDIA } from './lib/imagery.mjs';
 import { fromElsewhere } from './lib/countries.mjs';
+import { seamOf } from './lib/seam.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
 import { neverShown, outOfPlace, stripsOf, STRIPS_W, STRIPS_H, signOffOf, cutFor, faceIn, askedOf, oldPicture, fromOlderPage, markedAt, newsroomsOf, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
@@ -367,18 +368,6 @@ function lift(p) {
   const out = p.path.replace(/(\.\w+)$/, '-lit$1');
   if (spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', p.path, '-vf', `eq=gamma=${by}`, '-q:v', '2', out]).status === 0 && existsSync(out)) { p.path = out; say(`  a dark picture lifted, gamma ${by}`); }
 }
-/* Whether a picture is two set side by side, or one over the other (lib/motion.mjs, splitOf, stackOf). */
-const SEAM_W = 160, SEAM_H = 120;
-function seamOf(file) {
-  const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', `scale=${SEAM_W}:${SEAM_H},format=gray`, '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 22 });
-  if (r.status !== 0) return null;
-  const side = splitOf(r.stdout, SEAM_W, SEAM_H), over = stackOf(r.stdout, SEAM_W, SEAM_H);
-  const box = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', file], { encoding: 'utf8' }).stdout?.trim().split(',').map(Number) || [];
-  const bare = nothingToSee(r.stdout, { width: box[0], height: box[1], across: SEAM_W });
-  const big = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', `scale=${RULED}:${RULED_H},format=gray`, '-frames:v', '1', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 22 }), line = big.status === 0 ? ruledOf(big.stdout) : null;
-  return { ...(isStack(over) && !isSplit(side) ? { ...over, joined: true } : { ...side, joined: isSplit(side) }), ...(isRuled(line) ? { joined: true, score: line.down, strong: line.across, at: 'a white line' } : {}), ...(bare ? { bare } : {}) };
-}
-
 /* A picture as the page will draw it: a JPEG no wider than 1600. */
 /* Cut first and made smaller after: a photograph 3,840 across was brought down to 1,600, then its blurred sides came off, and 720 of it were
    left to fill a screen of 1,080 (the man of 81, 2026-12-27). */

@@ -11981,7 +11981,7 @@ ok('and the word above the headline follows the desk',
   const d = stackOf(over, w, h), f = stackOf(land, w, h);
   ok('two pictures set one over the other are seen as well; a horizon with something standing on it is not',
     isStack(d) && Math.abs(d.at - 0.52) < 0.03 && !isStack(f) && !isStack(stackOf(busy, w, h)) && !isStack({ score: 4.2, strong: 0.82 }) && stackOf(null, w, h) === null
-    && /isStack\(over\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')), JSON.stringify({ d, f }));
+    && /isStack\(over\)/.test(readFileSync(join(TEST_ROOT, 'automation/lib/seam.mjs'), 'utf8')), JSON.stringify({ d, f }));
   ok('one face twice on the same white cloth is two pictures, and a poster in a frame of six is none; a man on his lawn is one',
     isSplit({ at: 0.5, score: 3.2, strong: 0.44, half: { at: 0.5, score: 3.2, strong: 0.44, beside: 2.72 }, edge: { at: 0.5, score: 3.2, strong: 0.44, beside: 2.72 } })
     && isStack({ at: 0.63, score: 4.5, strong: 0.69, half: { at: 0.5, score: 1.6, strong: 0.27, beside: 0.81 }, edge: { at: 0.63, score: 4.5, strong: 0.69, beside: 4.3 } })
@@ -12652,7 +12652,7 @@ ok('and the word above the headline follows the desk',
   const MO = await import('./lib/motion.mjs'), w = MO.RULED, h = MO.RULED_H, pic = white => Uint8Array.from({ length: w * h }, (_, i) => (white(i % w, Math.floor(i / w)) ? 255 : 30 + ((i * 37) % 170)));
   const down = pic(x => x > 238 && x < 242), frame = pic((x, y) => (y === 50 || y === 51) && x > 20 && x < 440), net = pic((x, y) => y > 60 && y < 64 && x % 10 < 6), wall = pic(x => x > 240), post = pic((x, y) => x > 238 && x < 242 && y > 200);
   ok('two pictures joined by a thin white line are known for what they are; a net, a white wall and a post are not', [down, frame].every(g => MO.isRuled(MO.ruledOf(g))) && ![net, wall, post].some(g => MO.isRuled(MO.ruledOf(g))) && !MO.isRuled(MO.ruledOf(null))
-    && /isRuled\(line\) \? \{ joined: true/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')), JSON.stringify([down, frame, net, wall, post].map(g => MO.ruledOf(g))));
+    && /isRuled\(line\) \? \{ joined: true/.test(readFileSync(join(TEST_ROOT, 'automation/lib/seam.mjs'), 'utf8')), JSON.stringify([down, frame, net, wall, post].map(g => MO.ruledOf(g))));
 }
 
 /* Aditya Mittal, named in the first words after the hook, was seen six seconds later (2026-12-24). */
@@ -12959,6 +12959,11 @@ ok('and the word above the headline follows the desk',
   const { whyFew } = await import('./lib/better.mjs'), pic = u => ({ url: u }), src = readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8');
   ok('a Reel with fewer than three photographs is refused, and one drawn end to end or with a film in it is not', /only 1 photograph in it/.test(whyFew({ pictures: [pic('a')] }, {})) && /only 2 photographs/.test(whyFew({ pictures: [pic('a'), pic('b')] }, {})) && !whyFew({ pictures: [pic('a'), pic('b'), pic('c')] }, {})
     && !whyFew({ pictures: [pic('a')] }, { plate: { icons: [] } }) && !whyFew({ pictures: [pic('a'), { url: 'v', clip: true }] }, {}) && !whyFew({ pictures: [] }, {}) && /whyFew\(m, story\) \? \[whyFew/.test(src) && /whyFew\(p\.motion, story\) && !arg\('anyway'\) && !passedBefore\(p\)\) throw/.test(src));
+}
+/* A fire on one half and the burnt house on the other, on a card (2026-12-28). */
+{
+  const { seamOf } = await import('./lib/seam.mjs'), src = readFileSync(new URL('./render.mjs', import.meta.url), 'utf8');
+  ok('two pictures made into one are passed over for a card too, before it is held as a small one, and a file that is not there is no fault', /if \(seam\?\.joined\) \{ failures\.push\([^\n]*continue; \}\n\s+const small = tooSmall/.test(src) && !/^import [^\n]*seam\.mjs/m.test(src) && seamOf('/nowhere/at-all.jpg') === null);
 }
 /* A guest house in Delhi stood on its card between two black bars (2026-12-28). */
 {

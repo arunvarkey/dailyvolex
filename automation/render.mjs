@@ -408,6 +408,10 @@ export async function imageFor(story, index, opts, dir = '') {
         failures.push(`${size.width}×${size.height}, square — a badge, not a photograph`);
         continue;
       }
+      /* Two pictures made into one, passed over for a card as for a Reel (lib/seam.mjs). Not held: a card with no picture is a better card.
+         Brought in here and not above, as it leans on files that lean on this one. Where nothing can look (no ffmpeg), nothing is said. */
+      const seam = await import('./lib/seam.mjs').then(m => m.seamOf(dest)).catch(() => null);
+      if (seam?.joined) { failures.push(`two pictures made into one (a join at ${seam.at})`); continue; }
       const small = tooSmall(size);
       if (small) { failures.push(small); hold(got); continue; }
 
