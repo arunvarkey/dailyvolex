@@ -11618,7 +11618,7 @@
           "stat": null,
           "backdrop": "editorial",
           "moving": {
-            "at": "2026-12-28T16:04:32.442Z",
+            "at": "2026-12-28T16:22:14.115Z",
             "made": "world-16-moving"
           },
           "hadPictures": [
@@ -12786,11 +12786,11 @@
           "caption": "data/editions/2026-12-28-evening/caption-world-16-moving.txt",
           "alts": "",
           "coverKey": "1|Cuba cuts its ties",
-          "drawn": "2026-12-28T16:04:32.442Z",
-          "seconds": 42,
+          "drawn": "2026-12-28T16:22:14.115Z",
+          "seconds": 44,
           "checked": null,
           "motion": {
-            "made": "2026-12-28T16:04:32.442Z",
+            "made": "2026-12-28T16:22:14.115Z",
             "script": "American diplomats will be given a date to go, and flights bringing deported Cubans home are stopped.",
             "headline": "Cuba cuts its ties with the US after the strike on Havana",
             "figures": [],
@@ -12799,7 +12799,7 @@
             "cut": 3,
             "form": 21,
             "signOff": "Follow us for more.",
-            "asked": "[null,null,null]",
+            "asked": "[\"ed1b27c0\",[{\"match\":\"ed1b27c0\",\"say\":1,\"word\":\"Foreign\"},{\"match\":\"261228-cuba-rs\",\"say\":1,\"word\":\"bombed\"},{\"match\":\"MMSRMDN2VZ\",\"say\":2,\"word\":\"happened\"},{\"match\":\"261228-cuba-rs\",\"say\":3,\"word\":\"ordinary\",\"again\":true},{\"match\":\"7320bc5e\",\"say\":4,\"word\":\"President\"},{\"match\":\"MMSRMDN2VZ\",\"say\":5,\"word\":\"person\",\"again\":true},{\"match\":\"7320bc5e\",\"say\":5,\"word\":\"Trump\",\"again\":true}],null,{\"only\":[\"ed1b27c0\",\"7320bc5e\",\"261228-cuba-rs\",\"MMSRMDN2VZ\"]}]",
             "send": "someone who follows world news",
             "better": [
               "The opening comes closer to a face and keeps the whole of it, hair to chin",
@@ -12809,27 +12809,27 @@
               "No advert, no logo and no chart is taken for a photograph"
             ],
             "measured": {
-              "shot": 3.4,
-              "wpm": 164,
+              "shot": 3.22,
+              "wpm": 171,
               "sharp": 1024,
               "asks": 2,
-              "mine": 0.28,
+              "mine": 0.37,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 8.92,
+              "stir": 9.05,
               "quiet": false
             },
             "hook": "Cuba is telling America's diplomats to go home.",
             "strap": {
               "where": "Havana",
-              "on": 1,
+              "on": 0,
               "opens": 0
             },
             "heard": 0.976911976911977,
-            "look": "paper",
+            "look": "top",
             "mood": "conflict",
             "music": "news bed, urgent",
             "shown": [
@@ -12838,75 +12838,75 @@
                 0
               ],
               [
-                3.6,
-                1
-              ],
-              [
-                6.8,
-                2
-              ],
-              [
-                9.2,
-                3
-              ],
-              [
-                12,
+                3.4,
                 0
               ],
               [
-                13.8,
-                4
+                6.5,
+                0
               ],
               [
-                15.5,
-                4
-              ],
-              [
-                17.3,
-                1
-              ],
-              [
-                20.7,
+                9.6,
                 2
               ],
               [
-                23.5,
+                11.5,
+                3
+              ],
+              [
+                14.6,
+                4
+              ],
+              [
+                17.5,
+                4
+              ],
+              [
+                20.4,
+                2
+              ],
+              [
+                22.5,
                 5
               ],
               [
-                26.7,
+                24.6,
+                5
+              ],
+              [
+                26.4,
+                1
+              ],
+              [
+                28.3,
+                1
+              ],
+              [
+                30.2,
+                6
+              ],
+              [
+                32.8,
                 3
               ],
               [
-                29.4,
-                6
-              ],
-              [
-                31.9,
-                6
-              ],
-              [
-                34,
-                0
-              ],
-              [
-                36.4,
+                35.1,
                 1
               ],
               [
-                38.2,
-                1
+                38.3,
+                7
               ]
             ],
             "partsAt": [
               0.4,
-              4,
-              12,
-              20.7,
-              27.7,
-              34
+              3.8,
+              11.5,
+              19.7,
+              26.4,
+              32.8
             ],
-            "narration": "Cuba is telling America's diplomats to go home. Foreign Minister Bruno Rodríguez broke off relations with the United States on Monday, hours after it bombed the port of Havana. It has happened before: they were cut in 1961, and it took 54 years until the embassies opened again, in 2015. But this time ordinary people feel it at once, because the flights bringing deported Cubans back to the island are stopped too. President Trump says the strike took out Cuba's offensive weapons, while the minister says that it never had any. One person was hurt, Cuba says, and it is asking the United Nations to meet urgently.",
+            "narration": "Cuba is telling America's diplomats to go home. Foreign Minister Bruno Rodríguez broke off relations with the United States on Monday, hours after it bombed the port of Havana. It has happened before: they were cut in 1961, and it took 54 years until the embassies opened again, in 2015. But this time ordinary people feel it at once, because the flights bringing deported Cubans back to the island are stopped too. President Trump says the strike took out Cuba's offensive weapons, while the minister says that it never had any. One person was hurt, Cuba says, and Trump warns that he is not finished if talks fail, while Cuba denies there have been any.",
             "scenes": [
               {
                 "say": 2,
@@ -12925,7 +12925,8 @@
                     "y": "2026",
                     "t": "Cut once more"
                   }
-                ]
+                ],
+                "stay": true
               },
               {
                 "say": 3,
@@ -12933,11 +12934,12 @@
                 "kind": "number",
                 "big": "No flights",
                 "small": "for Cubans being sent back",
-                "icon": "plane"
+                "icon": "plane",
+                "stay": true
               },
               {
                 "say": 4,
-                "word": "weapons",
+                "word": "offensive",
                 "kind": "list",
                 "title": "What each side says",
                 "items": [
@@ -12949,6 +12951,20 @@
                   }
                 ],
                 "stay": true
+              },
+              {
+                "say": 5,
+                "word": "denies",
+                "kind": "list",
+                "title": "Have they talked?",
+                "items": [
+                  {
+                    "label": "Trump: yes, and not finished"
+                  },
+                  {
+                    "label": "Cuba: no, not at all"
+                  }
+                ]
               }
             ],
             "pictures": [
@@ -17127,6 +17143,6 @@
     "6 of 38 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T15:38:31.015Z",
-  "revisedAt": "2026-12-28T16:07:30.568Z",
+  "revisedAt": "2026-12-28T16:22:14.115Z",
   "checkedAt": "2026-12-28T15:38:31.015Z"
 }
