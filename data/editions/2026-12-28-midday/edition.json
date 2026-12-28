@@ -3368,7 +3368,8 @@
                 {
                   "label": "Taken to a park in Bhopal"
                 }
-              ]
+              ],
+              "stay": true
             },
             {
               "say": 5,
@@ -3405,18 +3406,18 @@
               "page": "https://www.ind24.tv/madhya-pradesh/raisen-tiger-reaches-school-teacher-locks-children-inside-for-three-hours"
             }
           ],
-          "openWith": "IMG-20261227-WA0036",
+          "openWith": "raisen-tigress-rescued-by-21333104",
           "pictureAt": [
             {
               "match": "IMG-20261227-WA0036",
               "say": 1,
-              "word": "bolted",
-              "again": true
+              "word": "outside"
             },
             {
               "match": "raisen-tigress-rescued-by",
               "say": 2,
-              "word": "She"
+              "word": "She",
+              "again": true
             },
             {
               "match": "6b30fab397487-raisen",
@@ -3465,6 +3466,13 @@
                 0.62,
                 1
               ]
+            }
+          ],
+          "pictureHold": [
+            {
+              "match": "raisen-tigress-rescued-by-21333104",
+              "at": 0.55,
+              "top": 0.55
             }
           ]
         },
