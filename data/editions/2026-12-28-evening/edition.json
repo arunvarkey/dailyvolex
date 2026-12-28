@@ -716,7 +716,8 @@
           "noPhoto": true,
           "photoPassed": [
             "https://www.news18.com/india/southern-railway-new-timetable-from-january-1-74-trains-to-run-faster-70-get-new-numbers-check-full-list-10486218.html",
-            "https://images.news18.com/ibnlive/uploads/2026/12/1797248012_train-2026-09-2e4aa4675755f4752d2d35cafdf66b6b-1200x800.jpg"
+            "https://images.news18.com/ibnlive/uploads/2026/12/1797248012_train-2026-09-2e4aa4675755f4752d2d35cafdf66b6b-1200x800.jpg",
+            "https://www.dinakaran.com/sortd-service/imaginary/v22-01/jpg/large/high?url=cHVibGlzaC1kaW5ha2FyYW4tY29tLXByb2Qtc29ydGQvbWVkaWEyNTg1YmJjMC0wMTY2LTExZjItOTIxMC1kOTQyOWRlODFkZjYuanBn"
           ],
           "photoError": "no picture — the owner’s choice",
           "looked": [
@@ -742,17 +743,18 @@
               ]
             }
           ],
-          "pagesAt": "2026-12-28T12:15:41.078Z",
+          "pagesAt": "2026-12-28T12:54:29.640Z",
           "picturePages": [
             "https://www.dailythanthi.com/news/sirappukatturaigal/new-timetable-for-southern-railway-from-the-new-year-speed-increased-for-77-trains",
-            "https://www.dinakaran.com/news/trains_speed_travel_time_stops_announcement",
             "https://www.madhyamam.com/travel/news/74-trains-to-run-faster-from-january-1-1585818",
             "https://www.sathyamonline.com/news/news-keralam/kottayam-12954005",
             "https://www.thedailyjagran.com/india/news/southern-railway-update-70-express-superfast-and-passenger-trains-to-get-new-numbers-from-jan-1-check-list-10341616",
-            "https://www.news18.com/india/southern-railway-new-timetable-from-january-1-74-trains-to-run-faster-70-get-new-numbers-check-full-list-10486218.html",
             "https://tamil.oneindia.com/news/chennai/from-january-1-travel-time-to-be-reduced-for-77-trains-including-rameswaram-chennai-egmore-express-856307.html",
-            "https://www.maalaimalar.com/news/tamilnadu/southern-railway-releases-new-timetablespeed-of-77-trains-to-increase-starting-from-the-1st",
-            "https://indtoday.com/southern-railway-to-speed-up-77-trains-from-jan-1/"
+            "https://indtoday.com/southern-railway-to-speed-up-77-trains-from-jan-1/",
+            "https://en.wikipedia.org/wiki/Jan_Shatabdi_Express",
+            "https://en.wikipedia.org/wiki/Southern_Railway_zone",
+            "https://en.wikipedia.org/wiki/Rameswaram–Tirupathi_Meenakshi_Express",
+            "https://en.wikipedia.org/wiki/Pamban_Bridge"
           ],
           "coverLine": "70 trains, new numbers",
           "hook": "Your train may have a new number from January 1.",
@@ -847,7 +849,12 @@
               "page": "https://indtoday.com/southern-railway-to-speed-up-77-trains-from-jan-1/",
               "file": true
             }
-          ]
+          ],
+          "photoPassedLooks": [
+            "b9f2b0bc1e6670f1",
+            "7cf4f45657aae862"
+          ],
+          "openWith": "Special-Trains.jpg"
         },
         {
           "headline": "INDIA bloc to collectively decide NCP (SP)'s future in alliance: Prithviraj Chavan",
@@ -7489,17 +7496,12 @@
             },
             {
               "say": 4,
-              "word": "only",
-              "kind": "list",
-              "title": "How she could come back",
-              "items": [
-                {
-                  "label": "Bangladesh: handed over by India"
-                },
-                {
-                  "label": "Hasina: by herself, another day"
-                }
-              ]
+              "word": "clashes",
+              "kind": "number",
+              "big": "At least seven",
+              "small": "killed in clashes on Monday",
+              "icon": "triangle-alert",
+              "stay": true
             }
           ],
           "byHand": true,
@@ -7508,35 +7510,14 @@
           "pagesAt": "2026-12-28T07:45:14.254Z",
           "pictureAt": [
             {
-              "match": "1e8b452716470dbda",
-              "say": 1,
-              "word": "Monday",
-              "again": true
-            },
-            {
-              "match": "6b320dbcb3448",
-              "say": 1,
-              "word": "going"
-            },
-            {
-              "match": "hasina-news.jpg",
-              "say": 2,
-              "word": "She"
-            },
-            {
-              "match": "c01ef7bf4359",
-              "say": 2,
-              "word": "nobody"
-            },
-            {
-              "match": "ac74cfdfdcd2373",
+              "match": "ac74cfdfdcd2373f",
               "say": 4,
-              "word": "trucks"
+              "word": "Dhaka"
             },
             {
-              "match": "137100724",
+              "match": "sheikh-hasina-breaks-down",
               "say": 5,
-              "word": "tears"
+              "word": "She"
             }
           ],
           "pictureHold": [
