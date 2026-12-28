@@ -7267,7 +7267,7 @@
           "stat": null,
           "backdrop": "editorial",
           "moving": {
-            "at": "2026-12-28T05:10:16.032Z",
+            "at": "2026-12-28T05:20:38.579Z",
             "made": "science-2-moving"
           },
           "hadPictures": [
@@ -7368,11 +7368,11 @@
           "caption": "data/editions/2026-12-28/caption-science-2-moving.txt",
           "alts": "",
           "coverKey": "1|Wally, nine million years old",
-          "drawn": "2026-12-28T05:10:16.032Z",
+          "drawn": "2026-12-28T05:20:38.579Z",
           "seconds": 44,
           "checked": null,
           "motion": {
-            "made": "2026-12-28T05:10:16.032Z",
+            "made": "2026-12-28T05:20:38.579Z",
             "script": "It took volunteers ten years to free the skull from about 600 pounds of rock.",
             "headline": "A 9-million-year-old whale skull goes on show near the beach it came from",
             "figures": [
@@ -7384,7 +7384,7 @@
             "cut": 3,
             "form": 21,
             "signOff": "What is the oldest thing you have ever seen?",
-            "asked": "[\"wally-whale-skull-on-display\",[{\"match\":\"WallytheWhale109\",\"say\":2,\"word\":\"rock\"},{\"match\":\"charles_skill1\",\"say\":3,\"word\":\"Inside\"},{\"match\":\"wally-whale-skull-on-display\",\"say\":5,\"word\":\"anybody\"}],null,[{\"match\":\"wally-whale-skull-on-display\",\"at\":0.5,\"top\":0}]]",
+            "asked": "[\"wally-whale-skull-on-display\",[{\"match\":\"charles_skill1\",\"say\":1,\"word\":\"Its\"},{\"match\":\"WallytheWhale109\",\"say\":2,\"word\":\"rock\"},{\"match\":\"charles_skill1\",\"say\":3,\"word\":\"Inside\"},{\"match\":\"wally-whale-skull-on-display\",\"say\":4,\"word\":\"It\"},{\"match\":\"wally-whale-skull-on-display\",\"say\":4,\"word\":\"kind\"},{\"match\":\"WallytheWhale109\",\"say\":4,\"word\":\"name\"}],null,[{\"match\":\"wally-whale-skull-on-display\",\"at\":0.5,\"top\":0}]]",
             "send": "someone who loves fossils",
             "better": [
               "The opening comes closer to a face and keeps the whole of it, hair to chin",
@@ -7398,7 +7398,7 @@
               "wpm": 164,
               "sharp": 900,
               "asks": 2,
-              "mine": 0.31,
+              "mine": 0.37,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
@@ -7409,7 +7409,7 @@
             },
             "hook": "After nine million years, this whale has come home.",
             "heard": 0.957157357892652,
-            "look": "frame",
+            "look": "paper",
             "mood": "hope",
             "music": "news bed, light",
             "shown": [
@@ -7419,11 +7419,11 @@
               ],
               [
                 3.7,
-                0
+                4
               ],
               [
                 5.9,
-                2
+                4
               ],
               [
                 8.2,
@@ -7463,19 +7463,19 @@
               ],
               [
                 28.5,
-                0
-              ],
-              [
-                31,
-                2
-              ],
-              [
-                32.8,
-                2
-              ],
-              [
-                34.6,
                 1
+              ],
+              [
+                30.7,
+                1
+              ],
+              [
+                32.4,
+                3
+              ],
+              [
+                35.4,
+                8
               ],
               [
                 37.8,
@@ -7532,7 +7532,7 @@
               },
               {
                 "say": 5,
-                "word": "marine",
+                "word": "see",
                 "kind": "years",
                 "items": [
                   {
@@ -7586,7 +7586,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 2
+            "tries": 3
           }
         }
       ]
@@ -7609,7 +7609,7 @@
     "Feeds that failed: newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it; gnews-sports: HTTP 429",
     "5 of 16 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-28T05:10:16.032Z",
+  "revisedAt": "2026-12-28T05:20:38.579Z",
   "checkedAt": "2026-12-28T04:31:59.358Z",
   "toppedAt": "2026-12-28T04:31:59.358Z"
 }
