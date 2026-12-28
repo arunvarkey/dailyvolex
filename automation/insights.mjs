@@ -38,6 +38,30 @@ function arg(name, fallback) {
 }
 const FLAG = n => process.argv.includes(`--${n}`);
 
+/* Two kinds of key read Instagram's numbers. One comes of a Facebook login and asks graph.facebook.com; it needs a Facebook Page that our
+   Instagram is linked to, which ours is not to be seen with ("You don't have any Instagram accounts", the owner, 27 and 28 December 2026).
+   The other comes of an Instagram login, needs no Page at all, begins with "IG", and is answered by graph.instagram.com alone. */
+const INSTAGRAM = 'https://graph.instagram.com/v27.0';
+export const isInstagramLogin = token => /^IG/.test(String(token || '').trim());
+export const graphOf = token => (isInstagramLogin(token) ? INSTAGRAM : GRAPH);
+
+/* Our own posts as an Instagram-login key knows them: the letters in a post's address → its number. The number the record keeps was given to
+   the key that posts, by another door; the address is the same through both. Empty, with why, where it is refused. */
+const lettersOf = url => /instagram\.com\/(?:[\w.]+\/)?(?:reel|reels|p|tv)\/([\w-]+)/.exec(String(url || ''))?.[1] || null;
+export async function ownPosts(token, { fetchImpl = fetch, pages = 5 } = {}) {
+  const ids = {}; let url = `${graphOf(token)}/me/media?fields=id,permalink&limit=100&access_token=${encodeURIComponent(token)}`, why = null;
+  for (let i = 0; i < pages && url; i++) {
+    try {
+      const j = await (await fetchImpl(url)).json();
+      if (j?.error) { why = redact(j.error.message, token); break; }
+      for (const m of j?.data || []) { const at = lettersOf(m?.permalink); if (at && m.id) ids[at] = String(m.id); }
+      url = j?.paging?.next || null;
+    } catch (e) { why = redact(e?.message || String(e), token); break; }
+  }
+  return { ids, why };
+}
+export const idThere = (entry, ids) => ids[lettersOf(entry?.permalink)] || entry?.mediaId;
+
 /* Never print the token: this runs in CI and its log is readable. */
 function redact(s, token) {
   let out = String(s || '').replace(/access_token=[^&\s]+/gi, 'access_token=***');
@@ -54,7 +78,7 @@ const OF_A_REEL = { ig_reels_avg_watch_time: ['watched', ms => +(ms / 1000).toFi
 export async function insightsFor(mediaId, token, { fetchImpl = fetch, reel = false } = {}) {
   const out = {};
   const wanted = ['reach', 'shares', 'saved', 'likes', 'comments', 'views'];
-  const url = `${GRAPH}/${encodeURIComponent(mediaId)}/insights`
+  const url = `${graphOf(token)}/${encodeURIComponent(mediaId)}/insights`
     + `?metric=${wanted.join(',')}&access_token=${encodeURIComponent(token)}`;
   try {
     const res = await fetchImpl(url);
@@ -68,7 +92,7 @@ export async function insightsFor(mediaId, token, { fetchImpl = fetch, reel = fa
     if (!Object.keys(out).length && json?.error) {
       for (const m of wanted) {
         try {
-          const r = await fetchImpl(`${GRAPH}/${encodeURIComponent(mediaId)}/insights`
+          const r = await fetchImpl(`${graphOf(token)}/${encodeURIComponent(mediaId)}/insights`
             + `?metric=${m}&access_token=${encodeURIComponent(token)}`);
           const j = await r.json();
           const v = j?.data?.[0]?.values?.[0]?.value;
@@ -81,7 +105,7 @@ export async function insightsFor(mediaId, token, { fetchImpl = fetch, reel = fa
     // How long a Reel is watched, in seconds, and how many went past it in the first three: asked for by themselves, so that a no costs nothing.
     if (reel) for (const [m, [as, say]] of Object.entries(OF_A_REEL)) {
       try {
-        const j = await (await fetchImpl(`${GRAPH}/${encodeURIComponent(mediaId)}/insights?metric=${m}&access_token=${encodeURIComponent(token)}`)).json();
+        const j = await (await fetchImpl(`${graphOf(token)}/${encodeURIComponent(mediaId)}/insights?metric=${m}&access_token=${encodeURIComponent(token)}`)).json();
         const v = j?.data?.[0]?.values?.[0]?.value;
         if (v != null && Number.isFinite(Number(v))) out[as] = say(Number(v));
       } catch { /* one missing metric is not a failure */ }
@@ -296,8 +320,10 @@ async function main() {
   } else {
     console.log(`Asking Instagram about ${due.length} post(s)…`);
     let got = 0;
+    const { ids, why: noList } = isInstagramLogin(token) ? await ownPosts(token) : { ids: {}, why: null };
+    if (isInstagramLogin(token)) console.log(`  by the Instagram login: ${Object.keys(ids).length} of our posts seen${noList ? ` (${noList})` : ''}`);
     for (const entry of due) {
-      const { insights, error } = await insightsFor(entry.mediaId, token, { reel: entry.kind === 'video' });
+      const { insights, error } = await insightsFor(idThere(entry, ids), token, { reel: entry.kind === 'video' });
       if (insights) {
         entry.insights = insights;
         got++;
@@ -319,8 +345,9 @@ async function main() {
     const measured = due.filter(e => e.mediaId && (e.insights || e.fbInsights || e.threadsInsights))
       .map(e => ({ mediaId: e.mediaId, ...(e.insights ? { insights: e.insights } : {}),
         ...(e.fbInsights ? { fbInsights: e.fbInsights } : {}), ...(e.threadsInsights ? { threadsInsights: e.threadsInsights } : {}) }));
-    if (token) {
-      const { counts, why } = await publicCountsOf((ledger.posted || []).slice(0, 90).map(r => r.mediaId), token), all = Object.values(counts);
+    const openly = isInstagramLogin(token) ? process.env.IG_ACCESS_TOKEN : token;   // what anybody sees is asked by the numbers the record keeps
+    if (openly) {
+      const { counts, why } = await publicCountsOf((ledger.posted || []).slice(0, 90).map(r => r.mediaId), openly), all = Object.values(counts);
       console.log(`Instagram's public numbers: ${all.length} post(s), ${all.filter(c => c.views != null).length} with views${why ? ` (${why})` : ''}`);
       if (all.length) measured.push({ public: counts });
     }

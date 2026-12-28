@@ -63,8 +63,8 @@ export function toLookAt(media, n) {
 }
 
 async function main() {
-  // A key for reading only, where the owner has made one: the one that posts is then not used here.
-  const key = process.env.IG_STATS_TOKEN || process.env.IG_ACCESS_TOKEN, me = process.env.IG_USER_ID, out = arg('out', 'work/study'), films = Number(arg('films', 4));
+  // A key for reading only, where the owner has made one: the one that posts is then not used here. (Not one of an Instagram login: it is told of nobody else's account.)
+  const stats = /^IG/.test(process.env.IG_STATS_TOKEN || '') ? null : process.env.IG_STATS_TOKEN, key = stats || process.env.IG_ACCESS_TOKEN, me = process.env.IG_USER_ID, out = arg('out', 'work/study'), films = Number(arg('films', 4));
   if (!key || !me) throw new Error('needs IG_USER_ID and IG_ACCESS_TOKEN');
   await mkdir(join(out, 'strips'), { recursive: true });
   /* --ours: only our own page, as anybody sees it, views and all — asked for by its name, the one way they are said to a key that may not

@@ -4273,6 +4273,13 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    267 stories kept it finds four: this one, the UN chief's of the same afternoon, India's, and the American president's defence of his own strike,
    which came an hour after the rule was first made and was let through until it was widened.
 
+258. **A key that needs no Facebook Page.** 28 December 2026: the owner was asked for the third time to make a reading key by the Facebook login, and met two
+   walls: the two permissions are not in the list until the app is given them, and "you don't have any Instagram accounts", because our Instagram is not
+   linked to the Page they hold. Neither is needed. Facebook's views are read already without `read_insights`; and an app with "API setup with Instagram
+   login" makes a key from the Instagram account itself, with `instagram_business_manage_insights`. It begins "IG", lasts 60 days, and is asked of
+   graph.instagram.com, where our posts are found by their addresses (`ownPosts`, insights.mjs). The study of other accounts still uses the posting key:
+   an Instagram login is told of nobody else. One app holds one of the two setups, so it is an app of its own, and the one that posts is not touched.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

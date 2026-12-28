@@ -5653,6 +5653,18 @@ await (async () => {
     ok('a Reel is asked how long it was watched, in seconds; a card is not, and a no to one number costs none of the others',
       a.insights.views === 1201 && a.insights.watched === 8.9 && !('skipped' in a.insights) && n === 3 && asked.length === 4 && !('watched' in b.insights));
   }
+  {
+    // The owner, 28 December 2026: "these 2 are not there … and it says we dont have an instagram account". A key of an Instagram login needs neither a Page nor those two.
+    const IN = await import('./insights.mjs'), KEY = 'IGAAsecretkey123', seen = [];
+    const fetchImpl = async u => { seen.push(u); return { json: async () => (/me\/media/.test(u) && !/after/.test(u) ? { data: [{ id: '77', permalink: 'https://www.instagram.com/reel/DhgjSyVOg-q/' }], paging: { next: 'https://graph.instagram.com/v27.0/me/media?after=x' } }
+      : /me\/media/.test(u) ? { data: [{ id: '78', permalink: 'https://www.instagram.com/p/Abc_1/' }] } : { data: [{ name: 'views', values: [{ value: 1201 }] }] }) }; };
+    const { ids, why } = await IN.ownPosts(KEY, { fetchImpl }), at = IN.idThere({ mediaId: '1', permalink: 'https://www.instagram.com/reel/DhgjSyVOg-q/' }, ids);
+    const got = await IN.insightsFor(at, KEY, { fetchImpl }), last = seen.at(-1);
+    ok('a key made by an Instagram login is asked of Instagram itself, and finds our posts by their address', ids.Abc_1 === '78' && why === null && at === '77' && got.insights.views === 1201 && last.startsWith('https://graph.instagram.com/')
+      && last.includes('/77/insights') && IN.idThere({ mediaId: '1', permalink: 'https://www.instagram.com/reel/other/' }, ids) === '1' && IN.graphOf('EAAx').startsWith('https://graph.facebook.com/'));
+    const no = await IN.ownPosts(KEY, { fetchImpl: async () => ({ json: async () => ({ error: { message: `expired access_token=${KEY}` } }) }) });
+    ok('and one that is refused says why, never the key', !Object.keys(no.ids).length && /expired/.test(no.why) && !no.why.includes(KEY));
+  }
   const made = madeOf({ sections: [{ id: 'world', posts: [{ id: 'world-1' }, { id: 'world-1-moving', seconds: 33, motion: { hook: 'This forest is here because one man hated weeds.', pictures: [{ url: 'a' }, { url: 'a' }, { url: 'b' }], measured: { shot: 2.9, wpm: 180 }, form: 19 } }] }] }, 'world-1-moving');
   ok('how a Reel was made is kept in a line', made.desk === 'world' && made.seconds === 33 && made.hook === 9 && made.pictures === 2 && made.drawn === false && made.wpm === 180 && madeOf({ sections: [] }, 'x') === null, JSON.stringify(made));
   const row = (desk, views) => ({ made: { desk, seconds: 33, hook: 9, words: 'x' }, v: views, posted: '2026-12-26T03:30:00Z' });
