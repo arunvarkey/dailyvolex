@@ -27,7 +27,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { load, saveInPlace, validate } from './lib/edition.mjs';
 import { find } from './lib/revise.mjs';
 import { whyNotScenes, whyNotPlate, pinned } from './lib/scenes.mjs';
-import { tooNear } from './lib/motion.mjs';
+import { tooNear, takePassBack } from './lib/motion.mjs';
 import { reportFor } from './reports.mjs';
 import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
@@ -138,6 +138,8 @@ export async function main() {
     const near = cues != null || set ? tooNear(story) : [];
     if (near.length) throw new Error(near.join('; '));
     delete story.movingTried;   // looked for once in twelve hours — but not when what it is made of has just been put right
+    const back = takePassBack(edition, post, { held: (await json('data/held.json').catch(() => ({}))).held || [], posted: (await json('data/ledger.json').catch(() => ({}))).posted || [] });
+    if (back) console.log(`🟠 ${back} had been passed: the pass is taken back, and it is made again with this. Look at it again`);
     await saveInPlace(ROOT, edition);
     const wrong = validate(await load(ROOT, id));
     if (wrong.length) throw new Error(`the edition is not fit to offer after the change: ${wrong.join('; ')}`);

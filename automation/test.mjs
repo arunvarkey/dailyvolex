@@ -11050,6 +11050,13 @@ ok('and the word above the headline follows the desk',
       return /\? null : \(S\.holds \|\| \[\]\)\[i\] \?\? \(whole\(img, i\) \? null : \(S\.faces/.test(src) && !/files \|\| \[\]\)\[i\] \|\| CLIPS/.test(src) && MO.askedOf(h) !== MO.askedOf({}) && MO.askedOf({}) === '[null,null,null]'
         && MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', holds: [0.25], tops: [0] }).holds[0] === 0.25 && MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', tops: [0] }).tops[0] === 0
         && /const topOf = pic => \(S\.tops \|\| \[\]\)\[pic\] \?\? \(S\.faces \|\| \[\]\)\[pic\]\?\.top \?\? S\.focusY/.test(src) && /fy0 = \(S\.tops \|\| \[\]\)\[OPEN\] \?\?/.test(src) && /fy = tall && over > 1 && \(S\.tops \|\| \[\]\)\[OPEN\] == null \? [^\n]* : fy0;/.test(src); })());
+    ok('a Reel already passed, whose pictures are moved by hand, loses its pass and is made again; one that is out or lined up stands', (() => {
+      const ed = () => ({ id: 'e', sections: [{ id: 'science', stories: [{ headline: 'A white panda', pictureHold: [{ match: 'abcdef', at: 0.4, top: 0.5 }] }],
+        posts: [{ id: 'science-1', story: 'A white panda' }, { id: 'science-1-moving', of: 'science-1', kind: 'video', checked: '2026-12-28T13:07:00Z', alone: '2026-12-28T13:07:00Z', motion: { narration: 'x', asked: MO.askedOf({}) } }] }] });
+      const a = ed(), b = ed(), c = ed(), d = ed(); d.sections[0].posts[1].motion.asked = MO.askedOf(d.sections[0].stories[0]); const film = e => e.sections[0].posts[1];
+      return MO.takePassBack(a, 'science-1') === 'science-1-moving' && film(a).checked === null && !('alone' in film(a)) && MO.takePassBack(d, 'science-1') === null && !!film(d).checked
+        && MO.takePassBack(b, 'science-1', { posted: [{ edition: 'e', post: 'science-1-moving' }] }) === null && !!film(b).checked && MO.takePassBack(c, 'science-1', { held: [{ edition: 'e', posts: [{ id: 'science-1-moving' }] }] }) === null && !!film(c).alone
+        && /takePassBack\(edition, post,/.test(readFileSync(join(TEST_ROOT, 'automation/scenes.mjs'), 'utf8')); })());
     ok('a near shot of a picture held by hand is held where it was said to be, not at its top', (() => {
       const src = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), code = src.slice(src.indexOf('function still(cut, img, pic, e, f) {'), src.indexOf('function shots(t) {'));
       const at = (S, f) => new Function('S', 'PERSON', 'W', 'PHOTO_H', 'clamp', code + ';return m => still({ move: m }, { width: 600, height: 720 }, 0, 0.5, ' + f + ').fy')(S, [], 880, 880, x => Math.max(0, Math.min(1, x)));

@@ -1123,6 +1123,18 @@ export const oldPicture = (story, url) => !story?.plate && (story?.pictureOld ||
    was found: the search for other newsrooms came upon the same page first, and a ship of 2020 opened a Reel unmarked (2026-12-26). Pure. */
 const pageKey = u => { try { const x = new URL(u); return x.hostname.replace(/^(?:www|m|amp)\./, '') + x.pathname.replace(/\/+$/, ''); } catch { return null; } };
 export const fromOlderPage = (story, page) => { const k = pageKey(page); return !!k && (story?.picturePages || []).some(p => !/^(?:now|gallery):/.test(p) && pageKey(p) === k); };
+/* A Reel already passed, whose pictures were then moved by hand, was never made again: "not of one looked at and passed" (above) was for a
+   later rule, and the white panda's eyes, put right at once, waited in a queue it was not in (2026-12-28). Its pass is taken back here, and the
+   job sees it. One that is out, or lined up to go, is left as it is. The id of the Reel, or null. */
+export function takePassBack(edition, postId, { held = [], posted = [] } = {}) {
+  const sec = (edition?.sections || []).find(x => (x.posts || []).some(p => p.id === postId)), of = sec?.posts.find(p => p.id === postId);
+  const story = of && (sec.stories || []).find(st => (st.display || st.headline) === of.story), p = sec?.posts.find(x => isMoving(x) && x.of === postId);
+  if (!story || !p?.checked || p.motion?.narration == null) return null;
+  if ((posted || []).some(r => r.edition === edition.id && r.post === p.id) || (held || []).some(e => e?.edition === edition.id && (e.posts || []).some(x => x.id === p.id))) return null;
+  if (askedOf(story) === (p.motion.asked ?? askedOf({})) && (story.pagesAt || null) === (p.motion.pagesAt || null)) return null;
+  p.checked = null; delete p.alone;
+  return p.id;
+}
 export function stale(edition, { held = [], posted = [], voice = null, sound = null, form = null, cut = null } = {}) {
   const out = [];
   const gone = id => (posted || []).some(r => r.edition === edition.id && r.post === id)

@@ -4247,6 +4247,8 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 
 251. **A close shot keeps to where a hand put it (28 December).** "His eyes are pink" was said over the ears of the white panda: a near shot stays at the top of a photograph, where heads are, unless the page found a face — and it finds none on an animal. What `scenes.mjs --hold "part|across|down"` says is now taken for known in every shot, not in the opening alone (`motion-frame.html`, `still`).
 
+252. **Pictures moved after a Reel was passed take its pass back (28 December).** The panda's and the turtle's films were passed for the evening, and then put right by hand; nothing made them again, because a Reel looked at and passed is not made again for where its pictures go. Moving them *is* the reason, so `scenes.mjs` now takes the pass back and says so (`takePassBack`, `lib/motion.mjs`); one that is out, or lined up to go, is left as it is.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
