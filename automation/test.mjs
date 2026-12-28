@@ -10787,7 +10787,7 @@ ok('and the word above the headline follows the desk',
     return MO.strapOn(cuts([[0, 0], [3.9, 1], [5.8, 3], [9, 0]]), 4, o) === 1 && MO.strapOn(cuts([[0, 0], [3.9, 0], [5.8, 3]]), 4, o) === 0
       && MO.strapOn(cuts([[0, 0], [3.9, 3], [6, 1]]), 4, o) === 1 && MO.strapOn(cuts([[0, 0], [3.9, 3], [9, 1]]), 4, o) === null
       && MO.strapOn(cuts([[0, 2], [3, 2], [6, 3], [9, 1]]), 4, o) === 1 && MO.strapOn(cuts([[0, 2], [3, 2]]), 4, o) === null
-      && /m\.strap\.on === m\.strap\.opens/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'));
+      && /m\.strap\.on === m\.strap\.opens/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')) && /story\.where === 'none' \? null/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'));
   })());
   ok('the place and the day are never on an old picture: they wait for the first photograph of the day, and where there is none are not shown', (() => {
     const page = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), code = page.slice(page.indexOf('function whereFrom()'), page.indexOf('function drawWhere(t)'));
@@ -10803,7 +10803,7 @@ ok('and the word above the headline follows the desk',
   ok('the place a story happened is on its first shot, as television puts it, when a place is known',
     MO.spec({ display: 'x' }, { photo: 'a', where: 'Kangpokpi' }).where === 'KANGPOKPI' && MO.spec({ display: 'x' }, { photo: 'a' }).where === null
     && /function drawWhere\(t\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'))
-    && /where = r\.story\.where \|\| r\.pics\.where \|\| null/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
+    && /where = r\.story\.where === 'none' \? null : r\.story\.where \|\| r\.pics\.where \|\| null/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
   /* 2026-12-20: "make a different reel each time". */
   ok('each Reel takes the look after the last one made, and the page is told which',
     MO.nextLook(null) === 'paper' && MO.nextLook('paper') === 'top' && MO.nextLook('top') === 'frame' && MO.nextLook('frame') === 'paper'

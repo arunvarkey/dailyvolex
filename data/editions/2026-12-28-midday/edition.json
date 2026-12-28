@@ -2746,11 +2746,9 @@
           "ask": "What is the smallest thing you have ever made?",
           "send": "someone with steady hands",
           "picturePages": [
-            "now:https://www.etamilnews.com/wp-content/uploads/2026/12/kinnas-sathanai.jpg",
-            "now:https://images.samaa.tv/images/tinyship.jpg?part=man",
-            "now:https://images.samaa.tv/images/tinyship.jpg?part=ship",
-            "now:https://es.clickpetroleoegas.com.br/wp-content/uploads/2026/12/artista-indio-barco-en-botella-mas-pequeno-guinness.jpg",
-            "now:https://guinnessrecord.org.ua/es/curiosidades/1608-un-barco-del-tama%C3%B1o-de-una-pastilla-un-artista-indio-crea-el-barco-en-botella-m%C3%A1s-peque%C3%B1o.html"
+            "gallery:https://es.clickpetroleoegas.com.br/artista-indio-barco-en-botella-mas-pequeno-guinness-davila",
+            "now:https://guinnessrecord.org.ua/es/curiosidades/1608-un-barco-del-tama%C3%B1o-de-una-pastilla-un-artista-indio-crea-el-barco-en-botella-m%C3%A1s-peque%C3%B1o.html",
+            "now:https://images.samaa.tv/images/tinyship.jpg?part=man"
           ],
           "scenes": [
             {
@@ -2759,21 +2757,24 @@
               "kind": "number",
               "big": "2 cm",
               "small": "is how long the bottle is",
-              "icon": "ship"
+              "icon": "ship",
+              "stay": true
             },
             {
               "say": 2,
-              "word": "millimetre",
+              "word": "neck",
               "kind": "number",
               "big": "1 mm",
               "small": "is how wide its neck is",
-              "icon": "anchor"
+              "icon": "anchor",
+              "stay": true
             },
             {
               "say": 3,
               "word": "needle",
               "kind": "list",
               "title": "How the ship went in",
+              "stay": true,
               "items": [
                 {
                   "label": "19 pieces, one at a time"
@@ -2839,29 +2840,12 @@
               "page": "https://mayacomunicacion.com.mx/vinod-sivaraj-barco-en-botella-mas-pequeno/"
             }
           ],
-          "pagesAt": "2026-12-28T08:10:40.457Z",
+          "pagesAt": "2026-12-28T08:30:25.312Z",
           "pictureAt": [
             {
               "match": "part=man",
               "say": 1,
               "word": "Sivaraj",
-              "again": true
-            },
-            {
-              "match": "part=ship",
-              "say": 2,
-              "word": "masts"
-            },
-            {
-              "match": "artista-indio-barco",
-              "say": 3,
-              "word": "pieces",
-              "again": true
-            },
-            {
-              "match": "kinnas-sathanai",
-              "say": 4,
-              "word": "smallest",
               "again": true
             },
             {
@@ -2873,37 +2857,17 @@
           ],
           "openWith": "kinnas-sathanai",
           "onlyPictures": [
-            "kinnas-sathanai",
-            "part=man",
-            "part=ship",
-            "artista-indio-barco",
-            "guinnessrecord.org"
+            "clickpetroleoegas",
+            "guinnessrecord.org",
+            "part=man"
           ],
           "pictureCut": [
-            {
-              "match": "kinnas-sathanai",
-              "box": [
-                0,
-                0,
-                0.495,
-                1
-              ]
-            },
             {
               "match": "part=man",
               "box": [
                 0.535,
                 0,
                 0.465,
-                1
-              ]
-            },
-            {
-              "match": "part=ship",
-              "box": [
-                0,
-                0,
-                0.522,
                 1
               ]
             }
@@ -2976,16 +2940,16 @@
           "hook": "Her hair is longer than your front door is tall.",
           "told": [
             "Renu Dhariyal, from Uttarakhand, has let it grow since 2015, and at 271.5 centimetres it is now the longest on any living woman.",
-            "But hers is not the strangest world record to come to India this year.",
-            "In Dharwad, Amar Kale painted a picture twice the size of a badminton court, and he did it with chilli and turmeric.",
+            "But hers is not the strangest record to come to India this year: in Dharwad, Amar Kale painted a picture twice the size of a badminton court, with chilli and turmeric.",
             "In Mangaluru, people sang in Konkani for 12 days and 12 hours, one song after another, day and night.",
-            "And Sufiya Sufi went from Kanyakumari to Kashmir on foot, running, in 68 days and 23 hours, so what these records share is patience."
+            "And Sufiya Sufi ran from Kanyakumari to Kashmir, 4,167 kilometres, in 68 days and 23 hours.",
+            "What all of them took, more than anything, is patience."
           ],
           "whole": {
             "news": "Renu Dhariyal, from Uttarakhand, has let it grow since 2015, and at 271.5 centimetres it is now the longest on any living woman.",
-            "matters": "And Sufiya Sufi went from Kanyakumari to Kashmir on foot, running, in 68 days and 23 hours, so what these records share is patience."
+            "matters": "What all of them took, more than anything, is patience."
           },
-          "toldAt": "2026-12-28T07:35:14.133Z",
+          "toldAt": "2026-12-28T08:30:14.955Z",
           "looked": [
             {
               "say": "Renu Dhariyal of Haldwani, Uttarakhand, has the longest hair on a living woman, 271.5 cm; she has let it grow since 2015. Guinness announced it in August 2026.",
@@ -3033,15 +2997,9 @@
           "ask": "Which of these could you do?",
           "send": "someone who never gives up",
           "picturePages": [
-            "https://www.guinnessworldrecords.com/news/2026/8/indian-woman-takes-record-for-longest-hair-with-beautiful-raven-tresses-almost-9-ft-long",
-            "https://www.newsx.com/regionals/uttarakhand-woman-makes-history-with-guinness-world-record-for-longest-hair-258285/",
-            "https://english.gujaratsamachar.com/news/lifestyle-fashion/uttarakhand-woman-renu-dhariyal-sets-guinness-world-record-with-nearly-9-foot-long-hair-35448286369",
-            "https://www.guinnessworldrecords.com/world-records/462498-largest-spice-painting",
-            "https://newsable.asianetnews.com/karnataka-news/watch-guinness-world-record-karnataka-artist-amar-kale-creates-giant-turmeric-chilli-powder-painting-articleshow-99qugdf",
+            "https://imgs.etvbharat.com/etvbharat/prod-images/09-08-2026/1200-675-27350455-thumbnail-16x9-hair-aspera.jpg",
             "now:https://www.etvbharat.com/en/state/mangaluru-konkani-singing-marathon-guinness-world-record-enn26111603898",
-            "now:https://www.thegoan.net/goa-news/historic-konkani-sings-its-way-into-guinness-record/157139.html",
-            "https://thebetterindia.com/changemakers/sufiya-sufi-guinness-world-record-kanyakumari-to-kashmir-run-challenging-herself-persistence-12207230",
-            "https://dnn24.com/sufiya-sufi-ran-the-length-of-india-in-record-breaking-69-days"
+            "now:https://www.thegoan.net/goa-news/historic-konkani-sings-its-way-into-guinness-record/157139.html"
           ],
           "scenes": [
             {
@@ -3049,6 +3007,7 @@
               "word": "271.5",
               "kind": "bars",
               "title": "How long is that?",
+              "stay": true,
               "items": [
                 {
                   "label": "A front door",
@@ -3061,24 +3020,26 @@
               ]
             },
             {
-              "say": 3,
-              "word": "badminton",
+              "say": 2,
+              "word": "Dharwad",
               "kind": "number",
               "big": "2 courts",
               "small": "of badminton, painted in spices",
-              "icon": "hammer"
+              "icon": "hammer",
+              "stay": true
             },
             {
               "say": 4,
-              "word": "12",
+              "word": "Sufiya",
               "kind": "number",
-              "big": "12 days",
-              "small": "of singing, day and night",
-              "icon": "clock"
+              "big": "4,167 km",
+              "small": "run in 68 days and 23 hours",
+              "icon": "route",
+              "stay": true
             },
             {
               "say": 5,
-              "word": "patience",
+              "word": "took",
               "kind": "list",
               "title": "What it took",
               "items": [
@@ -3124,46 +3085,61 @@
               "file": true
             }
           ],
-          "pagesAt": "2026-12-28T08:00:07.659Z",
+          "pagesAt": "2026-12-28T08:30:25.165Z",
           "pictureAt": [
             {
-              "match": "newsx.com",
+              "match": "hair-aspera",
               "say": 1,
               "word": "Renu",
               "again": true
             },
             {
-              "match": "asianetnews",
-              "say": 3,
-              "word": "Amar",
+              "match": "hair-aspera",
+              "say": 2,
+              "word": "hers",
               "again": true
             },
             {
               "match": "16-11-2026",
-              "say": 4,
+              "say": 3,
               "word": "Mangaluru",
               "again": true
             },
             {
               "match": "157139_ZZ",
-              "say": 4,
-              "word": "song",
-              "again": true
-            },
-            {
-              "match": "thebetterindia",
-              "say": 5,
-              "word": "Sufiya",
-              "again": true
-            },
-            {
-              "match": "dnn24.com",
-              "say": 5,
-              "word": "foot",
-              "again": true
+              "say": 3,
+              "word": "song"
             }
           ],
-          "openWith": "newsx.com"
+          "openWith": "hair-aspera",
+          "photoPassed": [
+            "https://www.guinnessworldrecords.com/world-records/images/462498-largest-spice-painting-header.jpg",
+            "https://www.newsx.com/wp-content/uploads/2026/08/whatsapp-image-2026-07-25-at-92447-am.jpeg"
+          ],
+          "photoPassedLooks": [
+            "3032386c48425223",
+            "f0f0dade99d998e0",
+            "30686cece4ec8289",
+            "686c6cece4e4cc8a"
+          ],
+          "revised": 1,
+          "where": "none",
+          "onlyPictures": [
+            "hair-aspera",
+            "16-11-2026",
+            "157139_ZZ"
+          ],
+          "pictureCut": [
+            {
+              "match": "hair-aspera",
+              "box": [
+                0,
+                0,
+                0.66,
+                1
+              ]
+            }
+          ]
         }
       ],
       "posts": [
@@ -8512,6 +8488,6 @@
     "4 of 20 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T08:01:01.726Z",
-  "revisedAt": "2026-12-28T08:28:15.777Z",
+  "revisedAt": "2026-12-28T08:30:14.956Z",
   "checkedAt": "2026-12-28T08:01:01.726Z"
 }

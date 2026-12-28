@@ -13,6 +13,7 @@
  *   node automation/scenes.mjs --edition <id> --post india-3 --crop "part of the picture's address|0,0.4,1,0.6;;…"   the only part of it that is shown (left, top, width, height, 0 to 1), in the film, on the cover and on the last page: for somebody in it who is not to be seen. With --only, so that nobody else's copy comes in whole. Never to take a mark off
  *   node automation/scenes.mjs --edition <id> --post india-3 --old "part,part"   a picture older than the news though its page is of the news: shown as FILE; "all" for a forecast, whose pictures are all of another time
  *   node automation/scenes.mjs --edition <id> --post india-3 --where "Kuwait City · Wednesday"   where and when it happened, on the first picture after the opening line
+ *        --where none: no place at all, for a story of several, where the first one named would stand on a photograph of another
  *   node automation/scenes.mjs --edition <id> --post india-3 --plate "shield,indian-rupee,smartphone|teal"   a Reel drawn from end to end, for a story no honest photograph is to be had of: the poster it opens on (the thing itself, then what goes with it; a colour; and "|india:br" for a place behind it). Every sentence has its drawing first (--set). "" takes it off
  *   node automation/scenes.mjs --edition <id> --post india-3 --clear
  *   node automation/scenes.mjs --edition <id> --post india-3 --look work/scene   draws each, to be looked at first
@@ -117,7 +118,7 @@ export async function main() {
   if (files != null) { story.filesAlso = files.split(',').map(x => x.trim()).filter(Boolean); if (story.filesAlso.some(n => ![story.hook, ...(story.told || [])].join(' ').includes(n))) throw new Error('--file: a name the telling says'); if (!story.filesAlso.length) delete story.filesAlso; }
   if (old != null) { story.pictureOld = old.split(',').map(x => x.trim()).filter(Boolean); if (story.pictureOld.some(x => x !== 'all' && x.length < 6)) throw new Error('--old: more of each address than that, or "all"'); if (!story.pictureOld.length) delete story.pictureOld; }
   if (where != null) {
-    const bad = where.trim() ? whyNotWhere(where, story) : []; if (bad.length) throw new Error(`--where: ${bad.join('; ')}`);
+    const bad = where.trim() && where.trim() !== 'none' ? whyNotWhere(where, story) : []; if (bad.length) throw new Error(`--where: ${bad.join('; ')}`);
     if (where.trim()) story.where = where.trim(); else delete story.where;
   }
   if (open) { if (open.length < 6) throw new Error('--open: more of its address than that'); story.openWith = open; }

@@ -1079,7 +1079,7 @@ async function makeAll(jobs, outDir) {
         const desk = r.edition.kind === 'breaking' ? 'BREAKING NEWS' : r.story.category || r.section.label;
         // (A drawn Reel is a card on its own colour, whatever the turn: its colours are what differ from one to the next.)
         const turn = nextLook(look); if (!r.story.plate) look = turn;
-        const ours = r.story.scenes || [], where = r.story.where || r.pics.where || null, checked = newsroomsOf(r.story);
+        const ours = r.story.scenes || [], where = r.story.where === 'none' ? null : r.story.where || r.pics.where || null, checked = newsroomsOf(r.story);
         // It counts only where it is seen: never on an old picture (motion-frame.html, whereFrom).
         const whereShown = where && (r.story.plate || tl.cuts.some(c => c.at >= (tl.hook?.until || 0) - 0.01 && c.at < tl.endAt && r.pics[c.pic] && !r.pics[c.pic].file && !oldPicture(r.story, r.pics[c.pic].url))) ? where : null;
         const whereOn = whereShown && !r.story.plate ? strapOn(tl.cuts, tl.hook ? tl.hook.until + HOOK_LIFT / 2 : 0.35, { old: i => !!r.pics[i] && (!!r.pics[i].file || oldPicture(r.story, r.pics[i].url)), drawn: i => i >= r.pics.length }) : null;

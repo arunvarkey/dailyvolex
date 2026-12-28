@@ -4219,6 +4219,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 244. **The small ones stay out** (28 December 2026). Ten photographs of Sheikh Hasina at the border, and two of them 800 across: "Sharper
     pictures" counts the smallest, so the film was refused for two nobody would have missed. With five of 1,000 or more (`sharpOnes`)
     the smaller are left out before the film is made, never the one it opens on. The builder's log now says how wide each one is.
+245. **A stranger under a record holder's name** (28 December 2026, seen before it was passed). A newsroom's page on the woman with 271.5 cm
+    of hair gave a portrait whose hair ended at the waist: most likely the writer's own, by the page's foot. No check of ours can tell;
+    the eye that reads each picture against its sentence did ("her hair is longer than your door", over hair that is not). In the same
+    film "UTTARAKHAND" stood on singers in Mangaluru: `scenes.mjs --where none` takes the strap off a story of several places.
 
 ## What still grows
 
