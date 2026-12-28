@@ -8522,11 +8522,46 @@
               "url": "https://www.new-facts.eu/wp-content/uploads/2026/12/leverkusen-wohnhaus-eingestuerzt-1200x900.jpg",
               "page": "https://www.new-facts.eu/blaulicht-deutschlandweit/2026/12/28/leverkusen-wohnhaus-eingestuerzt-vermisste/749721/"
             }
+          ],
+          "onlyPictures": [
+            "images/864969",
+            "fbe47765-0643-4e06-9836-0a127a5f143b",
+            "wohnhaus-in-leverkusen-eingestuerzt_16zu9",
+            "406/43092406"
+          ],
+          "pictureAt": [
+            {
+              "match": "fbe47765-0643",
+              "say": 1,
+              "word": "It"
+            },
+            {
+              "match": "eingestuerzt_16zu9",
+              "say": 1,
+              "word": "explosion"
+            },
+            {
+              "match": "406/43092406",
+              "say": 2,
+              "word": "Four"
+            },
+            {
+              "match": "images/864969",
+              "say": 3,
+              "word": "But",
+              "again": true
+            },
+            {
+              "match": "fbe47765-0643",
+              "say": 4,
+              "word": "A",
+              "again": true
+            }
           ]
         },
         {
           "headline": "Israel kills Hezbollah’s military chief in a strike close to Beirut",
-          "display": "Israel kills Hezbollah’s military chief in a strike close to Beirut",
+          "display": "Israel kills Hezbollah’s military chief, Mohammad Ali Sharaf, in Lebanon",
           "original": "Senior Hezbollah commander killed in Israeli strike",
           "truncated": false,
           "lostAttribution": false,
@@ -8591,23 +8626,23 @@
           "score": 10,
           "addedAt": "2026-12-28T11:26:00.424Z",
           "layout": "breaking",
-          "alt": "A news card from @dailyvolex, headed WORLD. It reads: “Israel kills Hezbollah’s military chief in a strike close to Beirut”.",
+          "alt": "A news card from @dailyvolex, headed WORLD. It reads: “Israel kills Hezbollah’s military chief, Mohammad Ali Sharaf, in Lebanon”.",
           "ours": "No strike had come so close to Lebanon's capital since the ceasefire in June.",
           "ownHeadline": true,
           "coverLine": "The closest strike since June",
           "hook": "No strike had come this close to Beirut since June.",
           "told": [
-            "Late on Saturday an Israeli strike south of the city killed Mohammad Ali Sharaf, the military chief of the armed group Hezbollah.",
-            "Israel says that it struck him to remove an immediate threat, and Lebanon's health ministry says that three people were killed and two wounded.",
-            "But it did not end there, because on Sunday Israel struck the Bekaa region as well, in the east of Lebanon.",
-            "There has been a ceasefire since June, brokered by the United States.",
-            "Hezbollah now says that it is keeping all its options on the table, and Lebanon's president calls it a dangerous escalation."
+            "Late on Saturday Israel killed Mohammad Ali Sharaf, the military chief of the armed group Hezbollah, just south of the city.",
+            "It says that he was an immediate threat, and Lebanon's health ministry says that three people died and two were wounded.",
+            "But it did not end there, because on Sunday its planes hit the Bekaa region as well, in the east of the country.",
+            "All this comes under a ceasefire that the United States brokered.",
+            "Hezbollah now says that it is keeping every option open, and Lebanon's president calls the attacks a dangerous escalation."
           ],
           "whole": {
-            "news": "Late on Saturday an Israeli strike south of the city killed Mohammad Ali Sharaf, the military chief of the armed group Hezbollah.",
-            "matters": "Hezbollah now says that it is keeping all its options on the table, and Lebanon's president calls it a dangerous escalation."
+            "news": "Late on Saturday Israel killed Mohammad Ali Sharaf, the military chief of the armed group Hezbollah, just south of the city.",
+            "matters": "Hezbollah now says that it is keeping every option open, and Lebanon's president calls the attacks a dangerous escalation."
           },
-          "toldAt": "2026-12-28T11:26:00.424Z",
+          "toldAt": "2026-12-28T11:52:46.571Z",
           "looked": [
             {
               "say": "An Israeli strike late on Saturday, December 26, 2026, south of Beirut, killed Mohammad Ali Sharaf, known as Abu Issa, the military chief of Hezbollah. The group confirmed it.",
@@ -8667,7 +8702,7 @@
             },
             {
               "say": 3,
-              "word": "Lebanon",
+              "word": "Bekaa",
               "kind": "map",
               "map": "world",
               "marks": [
@@ -8685,9 +8720,24 @@
               "say": 4,
               "word": "ceasefire",
               "kind": "number",
-              "big": "June 2026",
-              "small": "the ceasefire began",
+              "big": "Since June",
+              "small": "there is a ceasefire",
               "icon": "handshake"
+            },
+            {
+              "say": 5,
+              "word": "Hezbollah",
+              "kind": "list",
+              "title": "What they say now",
+              "items": [
+                {
+                  "label": "Hezbollah: every option open"
+                },
+                {
+                  "label": "The president: an escalation"
+                }
+              ],
+              "stay": true
             }
           ],
           "byHand": true,
@@ -8729,6 +8779,42 @@
             {
               "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AP26360447869738-1798356449.jpg",
               "page": "https://www.aljazeera.com/news/2026/12/27/israel-kills-hezbollah-commander-lebanon-protests-suspended-what-we-know"
+            }
+          ],
+          "revised": 2,
+          "onlyPictures": [
+            "images/00259323-1600",
+            "reuters_6b305698",
+            "413664f0-f25e-5c88",
+            "hezbollah-says-senior-military-chief-killed"
+          ],
+          "pictureAt": [
+            {
+              "match": "reuters_6b305698",
+              "say": 1,
+              "word": "Late"
+            },
+            {
+              "match": "413664f0-f25e-5c88",
+              "say": 1,
+              "word": "military"
+            },
+            {
+              "match": "hezbollah-says-senior",
+              "say": 2,
+              "word": "It"
+            },
+            {
+              "match": "images/00259323-1600",
+              "say": 3,
+              "word": "But",
+              "again": true
+            },
+            {
+              "match": "reuters_6b305698",
+              "say": 4,
+              "word": "All",
+              "again": true
             }
           ]
         }
@@ -9451,7 +9537,7 @@
         {
           "kind": "carousel",
           "id": "world-12",
-          "story": "Israel kills Hezbollah’s military chief in a strike close to Beirut",
+          "story": "Israel kills Hezbollah’s military chief, Mohammad Ali Sharaf, in Lebanon",
           "files": [
             "data/editions/2026-12-28-midday/world/12/slide-1.jpg",
             "data/editions/2026-12-28-midday/world/12/slide-2.jpg",
@@ -9460,7 +9546,7 @@
           ],
           "cover": "data/editions/2026-12-28-midday/world/12/slide-1.jpg",
           "small": "data/editions/2026-12-28-midday/world/12/small.jpg",
-          "drawn": "2026-12-28T11:26:04.350Z",
+          "drawn": "2026-12-28T11:52:41.513Z",
           "alts": "data/editions/2026-12-28-midday/world/12/alt.json",
           "caption": "data/editions/2026-12-28-midday/caption-world-12.txt",
           "commentOn": "",
@@ -9702,7 +9788,7 @@
           "kind": "video",
           "id": "world-12-moving",
           "of": "world-12",
-          "story": "Israel kills Hezbollah’s military chief in a strike close to Beirut",
+          "story": "Israel kills Hezbollah’s military chief, Mohammad Ali Sharaf, in Lebanon",
           "files": [
             "data/editions/2026-12-28-midday/world/12/moving.mp4"
           ],
@@ -13517,6 +13603,6 @@
     "4 of 28 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T11:26:00.424Z",
-  "revisedAt": "2026-12-28T11:51:32.648Z",
+  "revisedAt": "2026-12-28T11:52:46.572Z",
   "checkedAt": "2026-12-28T11:26:00.424Z"
 }
