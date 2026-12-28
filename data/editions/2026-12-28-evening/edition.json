@@ -717,7 +717,9 @@
           "photoPassed": [
             "https://www.news18.com/india/southern-railway-new-timetable-from-january-1-74-trains-to-run-faster-70-get-new-numbers-check-full-list-10486218.html",
             "https://images.news18.com/ibnlive/uploads/2026/12/1797248012_train-2026-09-2e4aa4675755f4752d2d35cafdf66b6b-1200x800.jpg",
-            "https://www.dinakaran.com/sortd-service/imaginary/v22-01/jpg/large/high?url=cHVibGlzaC1kaW5ha2FyYW4tY29tLXByb2Qtc29ydGQvbWVkaWEyNTg1YmJjMC0wMTY2LTExZjItOTIxMC1kOTQyOWRlODFkZjYuanBn"
+            "https://www.dinakaran.com/sortd-service/imaginary/v22-01/jpg/large/high?url=cHVibGlzaC1kaW5ha2FyYW4tY29tLXByb2Qtc29ydGQvbWVkaWEyNTg1YmJjMC0wMTY2LTExZjItOTIxMC1kOTQyOWRlODFkZjYuanBn",
+            "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/12052_Dadar_Madgaon_Jan_Shatabdi_Express_at_Madgaon_Station.jpg/1920px-12052_Dadar_Madgaon_Jan_Shatabdi_Express_at_Madgaon_Station.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+            "https://images.indianexpress.com/2026/12/railway-timetable.jpg"
           ],
           "photoError": "no picture — the owner’s choice",
           "looked": [
@@ -743,15 +745,13 @@
               ]
             }
           ],
-          "pagesAt": "2026-12-28T12:54:29.640Z",
+          "pagesAt": "2026-12-28T13:17:54.767Z",
           "picturePages": [
-            "https://www.dailythanthi.com/news/sirappukatturaigal/new-timetable-for-southern-railway-from-the-new-year-speed-increased-for-77-trains",
-            "https://www.madhyamam.com/travel/news/74-trains-to-run-faster-from-january-1-1585818",
-            "https://www.sathyamonline.com/news/news-keralam/kottayam-12954005",
-            "https://www.thedailyjagran.com/india/news/southern-railway-update-70-express-superfast-and-passenger-trains-to-get-new-numbers-from-jan-1-check-list-10341616",
+            "https://en.wikipedia.org/wiki/Kozhikode%E2%80%93Thiruvananthapuram_Jan_Shatabdi_Express",
+            "https://en.wikipedia.org/wiki/Kannur%E2%80%93Thiruvananthapuram_Jan_Shatabdi_Express",
             "https://tamil.oneindia.com/news/chennai/from-january-1-travel-time-to-be-reduced-for-77-trains-including-rameswaram-chennai-egmore-express-856307.html",
             "https://indtoday.com/southern-railway-to-speed-up-77-trains-from-jan-1/",
-            "https://en.wikipedia.org/wiki/Jan_Shatabdi_Express",
+            "https://www.sathyamonline.com/news/news-keralam/kottayam-12954005",
             "https://en.wikipedia.org/wiki/Southern_Railway_zone",
             "https://en.wikipedia.org/wiki/Rameswaram–Tirupathi_Meenakshi_Express",
             "https://en.wikipedia.org/wiki/Pamban_Bridge"
@@ -862,13 +862,36 @@
           ],
           "photoPassedLooks": [
             "b9f2b0bc1e6670f1",
-            "7cf4f45657aae862"
+            "7cf4f45657aae862",
+            "8d2c765c72e29836",
+            "16c7e95672c21c71",
+            "000103074f9b877f",
+            "000000119f3947de"
           ],
           "openWith": "Special-Trains.jpg",
           "moving": {
             "at": "2026-12-28T13:16:55.715Z",
             "made": "india-2-moving"
-          }
+          },
+          "pictureAt": [
+            {
+              "match": "Pamban_Bridge_Train",
+              "say": 1,
+              "word": "starts"
+            },
+            {
+              "match": "Meenakshi_Express",
+              "say": 3,
+              "word": "But"
+            }
+          ],
+          "pictureHold": [
+            {
+              "match": "Meenakshi_Express",
+              "at": 0.25,
+              "top": 0.1
+            }
+          ]
         },
         {
           "headline": "INDIA bloc to collectively decide NCP (SP)'s future in alliance: Prithviraj Chavan",
@@ -9198,7 +9221,7 @@
           "coverKey": "1|As far as the gate",
           "drawn": "2026-12-28T13:12:42.246Z",
           "seconds": 44,
-          "checked": null,
+          "checked": "2026-12-28T13:17:39.748Z",
           "motion": {
             "made": "2026-12-28T13:12:42.246Z",
             "script": "At least seven people were killed in clashes in Bangladesh on the day she came to the border.",
@@ -9428,19 +9451,22 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 2
+            "tries": 2,
+            "whole": true
           },
           "against": {
             "better": [
               "More pictures",
-              "Sharper pictures",
-              "Quicker cuts",
-              "More of it our own work"
+              "An opening line that is not the headline again",
+              "Nothing said twice",
+              "Where and when, on the first picture"
             ],
             "best": [
               "Shorter",
               "A quicker opening line",
               "Bigger pictures",
+              "Sharper pictures",
+              "Quicker cuts",
               "Bigger words",
               "A clearer voice",
               "A steadier speaking pace",
@@ -9449,8 +9475,6 @@
               "Told as a story, one thing running into the next",
               "Nothing too long for one breath",
               "Plainer words",
-              "An opening line that is not the headline again",
-              "Nothing said twice",
               "An opening that fills the screen",
               "No empty moment after the opening line",
               "Numbers that stand out",
@@ -9468,7 +9492,6 @@
               "Words you can read ahead of the voice",
               "Times said as people say them",
               "No shot that waits",
-              "Where and when, on the first picture",
               "What is new and why it matters, marked",
               "No picture too dark to see",
               "How many newsrooms it was checked against",
@@ -9481,7 +9504,8 @@
               "Who to send it to, by the story",
               "An opening held on the person",
               "A whole face in the opening",
-              "Counts and dates that fit the page"
+              "Counts and dates that fit the page",
+              "More of it our own work"
             ],
             "behind": []
           }
