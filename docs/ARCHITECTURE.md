@@ -4227,6 +4227,13 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     and a half later. The breaking watch looks every quarter of an hour, but not while a breaking story is waiting for an answer, and a road
     accident from 11 am was: it did not look for three hours. It looks on now until three are waiting (`BREAKING_AT_ONCE`).
 
+247. **One person's picture under another's words** (28 December 2026). The golf Reel showed Shubhankar Sharma's swing as the
+    voice said "Kshitij Naveed Kaul had started … in front": the photograph came from a page headed with the rival's name, and
+    the builder lays pictures in the order they come. `underAnother` (lib/motion.mjs) reads whose it is from the file's own name
+    (red) or its page's address (orange, a hint), and the review names the sentence. Measured on the 45 Reels that keep their
+    times: three told, one of them wrong. Who is in a picture is never settled from a face: one that nobody names stands
+    under words about the play, not under a person's.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

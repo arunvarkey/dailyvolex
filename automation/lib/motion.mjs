@@ -321,6 +321,26 @@ export function namesThem(url, who) {
   const slug = `-${slugOf(at)}-`;
   return slug.includes(`-${slugOf(who.name)}-`) && !/-(?:squads?|teams?|announce\w*|vs|versus|and|with|collage)-/.test(slug) && !(who.others || []).some(o => slugOf(o).length > 3 && slug.includes(`-${slugOf(o)}-`));
 }
+/* A picture of one of the people in it, under words that are about another: Shubhankar Sharma's swing, from a page headed with his
+   name, stood over "Kshitij Naveed Kaul had started … in front" and over "It is his first title since August 2025" (28 December
+   2026). Whose picture it is: the name in the file's own, or the first in its page's address. It may stand where that person is
+   named; anywhere else the listener takes them for the one the story is about. Its page alone is a hint (`sure` false): the
+   page of a man shot by the police shows the drivers who stopped work for him. `shown`: [seconds, picture]; `partsAt`: when each
+   part is said, the opening line first; `lead`: whoLeads(). Told to whoever looks. Pure. */
+export function underAnother(pictures = [], shown = [], partsAt = [], story = {}, lead = null) {
+  if (!lead?.name || !partsAt.length) return [];
+  const lines = [story.hook || '', ...(story.told || [])], people = new Map(), NAME = /((?:\b[\p{Ll}]+\s+)?)(\p{Lu}[\p{L}'’-]+(?:\s+\p{Lu}[\p{L}'’-]+)+)/gu;
+  for (const line of lines) for (const [, before, name] of line.matchAll(NAME)) people.set(name, people.get(name) || !/^(?:the|in|at|from|near|of|to|across|for)\s+$/i.test(before));
+  const clean = a => { let at = String(a || ''); try { at = decodeURIComponent(at); } catch {} return `-${slugOf(at)}`; };
+  const names = [...people].filter(([, person]) => person).map(([name]) => name).filter(n => !slugOf(lead.name).includes(slugOf(n)) && !slugOf(n).includes(slugOf(lead.name)));
+  const whose = p => { const file = clean(String(p?.url || '').split(/[?#]/)[0].split('/').pop()), page = clean(p?.pageUrl), all = [lead.name, ...names], first = slug => all.map(n => [n, slug.indexOf(`-${slugOf(n)}`)]).filter(([, i]) => i >= 0).sort((a, b) => a[1] - b[1])[0]?.[0]; return first(file) ? { who: first(file), sure: true } : first(page) ? { who: first(page), sure: false } : null; };
+  const out = [];
+  pictures.forEach((p, i) => {
+    const { who, sure } = whose(p) || {}; if (!who || who === lead.name) return;
+    for (const [t, k] of shown) if (k === i) { const n = Math.max(0, partsAt.filter(x => x <= t + 0.2).length - 1), line = lines[n] || ''; if (!line.includes(who) && !out.some(o => o.picture === i && o.line === line)) out.push({ picture: i, who, sure, line }); }
+  });
+  return out;
+}
 /* A picture whose own name is somebody the story does not speak of: "18015-vaidehi-chaudhari-source-ht.webp" stood over
    "a first tennis title", Sahaja Yamalapalli's, because the page it was on named them both (2026-12-27). Two words side by
    side in the file's name and in its page's address, neither of them in the story. Told to whoever looks. Pure. */

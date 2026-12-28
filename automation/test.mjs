@@ -12905,6 +12905,16 @@ ok('and the word above the headline follows the desk',
 
 /* Vaidehee Chaudhari's picture over Sahaja Yamalapalli's title, off a page that named them both (2026-12-27). */
 {
+  // The golfer's rival under the golfer's words (28 December 2026).
+  const { underAnother } = await import('./lib/motion.mjs'), lead = { name: 'Kshitij Naveed Kaul', others: [] };
+  const story = { hook: 'Six holes left, three shots behind, and he still won.', told: ['Kshitij Naveed Kaul had started the last day of the Tata Open in front.', 'But his rival, Shubhankar Sharma, went past him.', 'It is his first title since August 2025.'] };
+  const pics = [{ url: 'https://a.com/prize.jpg', pageUrl: 'https://a.com/kshitij-naveed-kauls-late-birdie-blitz-at-tata-open/' }, { url: 'https://b.com/Shubhankar-Sharma.jpg', pageUrl: 'https://b.com/x' }, { url: 'https://a.com/WhatsApp-Image.jpeg', pageUrl: 'https://a.com/shubhankar-sharma-displays-affinity-for-tata-open/' }];
+  const over = shown => underAnother(pics, shown, [0.4, 5, 10, 15], story, lead).map(x => [x.picture, x.sure, story.told.indexOf(x.line)]);
+  ok('a picture of the rival, by its own name, is told of under the winner’s words', JSON.stringify(over([[0, 0], [5, 1], [10, 1], [15, 0]])) === '[[1,true,0]]');
+  ok('… one whose page is headed with his name is a hint', JSON.stringify(over([[0, 0], [5, 0], [10, 2], [15, 2]])) === '[[2,false,2]]');
+  ok('… and nothing is said where he is named, of the winner’s own, of a place, or with nobody the story is about', !over([[0, 0], [5, 0], [10, 1], [15, 0]]).length && !underAnother(pics, [[5, 1]], [0.4, 5], story, null).length && !underAnother(pics, [[5, 1]], [], story, lead).length);
+}
+{
   const { namesAnother } = await import('./lib/motion.mjs'), page = 'https://www.indiasportshub.com/articles/vaidehee-chaudhari-sahaja-yamalapalli-lead-18-strong-indian-challenge-at-pune-itf-w35';
   const story = { headline: 'Sahaja Yamalapalli wins in Pune, her first tennis title since 2024', told: ['She is Sahaja Yamalapalli of India.'], details: ['She beat Victoria Milovanova of Russia.'] };
   ok('a picture whose own name is somebody the story does not speak of is told of', namesAnother('https://d.net/website-cms/18015-vaidehi-chaudhari-source-ht-1797588135786-large.webp', page, story) === 'vaidehi chaudhari'
