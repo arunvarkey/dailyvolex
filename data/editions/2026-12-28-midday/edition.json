@@ -3746,16 +3746,16 @@
           "told": [
             "It was from Sonamarg, in Kashmir, where more than ten feet of snow fell and buried a hotel's ground floor, so that nobody could get out.",
             "At one hotel the power failed, and a man of 22 from Meerut went to his car to charge his phone, but the snow covered it, and he died.",
-            "Then an avalanche shut the tunnel on the road to Srinagar.",
             "But people opened their homes to strangers, hotels let them stay for free, and soldiers and police went in to bring them out.",
-            "The administration says all are safe now, and will go on to Srinagar once the road is clear."
+            "The administration says they are safe, but 12 avalanches have come down on the road to Srinagar.",
+            "So it has to be cleared before they can go on."
           ],
           "whole": {
-            "news": "The administration says all are safe now, and will go on to Srinagar once the road is clear.",
+            "news": "The administration says they are safe, but 12 avalanches have come down on the road to Srinagar.",
             "matters": "But people opened their homes to strangers, hotels let them stay for free, and soldiers and police went in to bring them out."
           },
           "development": "tourists caught in the snow at Sonamarg, a hotel's ground floor buried, and the stranded moved to safety on Monday",
-          "toldAt": "2026-12-28T10:14:38.365Z",
+          "toldAt": "2026-12-28T10:57:16.514Z",
           "looked": [
             {
               "say": "Heavy snow buried the ground floor of a hotel in Sonamarg, Kashmir, and blocked its exits, trapping guests.",
@@ -3805,6 +3805,20 @@
                 "https://freepresskashmir.news/2026/12/28/kashmir-snowfall-locals-turn-rescuers-open-homes-to-stranded-tourists/",
                 "https://www.greaterkashmir.com/srinagar/hoteliers-club-seeks-cms-intervention-to-evacuate-tourists-stranded-in-sonamarg-12955409"
               ]
+            },
+            {
+              "say": "Twelve avalanches have come down on the road on both sides of the Sonamarg tunnel, and it is shut, the chief minister, Omar Abdullah, said on Monday, December 28.",
+              "from": [
+                "https://kashmirobserver.net/2026/12/28/no-one-warned-of-13-feet-snow-in-sonamarg-omar-abdullah/",
+                "https://www.nationpress.com/national/omar-sonamarg-evacuation-a-major-challenge"
+              ]
+            },
+            {
+              "say": "12 avalanches have blocked the road on both sides of the Sonamarg tunnel, the chief minister, Omar Abdullah, said on Monday.",
+              "from": [
+                "https://kashmirobserver.net/2026/12/28/no-one-warned-of-13-feet-snow-in-sonamarg-omar-abdullah/",
+                "https://www.nationpress.com/national/omar-sonamarg-evacuation-a-major-challenge"
+              ]
             }
           ],
           "send": "someone who is in Kashmir now",
@@ -3830,16 +3844,15 @@
               "icon": "snowflake"
             },
             {
-              "say": 3,
-              "word": "tunnel",
+              "say": 2,
+              "word": "power",
               "kind": "number",
-              "big": "The tunnel",
-              "small": "shut by an avalanche",
-              "icon": "route",
-              "stay": true
+              "big": "No power",
+              "small": "at one of the hotels",
+              "icon": "zap-off"
             },
             {
-              "say": 4,
+              "say": 3,
               "word": "opened",
               "kind": "list",
               "title": "Who helped them",
@@ -3859,18 +3872,18 @@
               ]
             },
             {
-              "say": 5,
-              "word": "safe",
+              "say": 4,
+              "word": "12",
               "kind": "number",
-              "big": "All safe",
-              "small": "the administration says",
-              "icon": "shield"
+              "big": "12 avalanches",
+              "small": "have come down on the road",
+              "icon": "mountain"
             }
           ],
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "revised": 1,
+          "revised": 5,
           "moving": {
             "at": "2026-12-28T10:55:36.643Z",
             "made": "india-15-moving"
@@ -3943,13 +3956,13 @@
             },
             {
               "match": "IMG-20261226-WA0007",
-              "say": 4,
+              "say": 3,
               "word": "soldiers"
             },
             {
               "match": "1200-675-28446372-543",
               "say": 5,
-              "word": "Srinagar",
+              "word": "So",
               "again": true
             }
           ]
@@ -11860,6 +11873,6 @@
     "4 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T10:14:26.763Z",
-  "revisedAt": "2026-12-28T10:55:36.643Z",
+  "revisedAt": "2026-12-28T10:57:16.515Z",
   "checkedAt": "2026-12-28T10:14:26.763Z"
 }
