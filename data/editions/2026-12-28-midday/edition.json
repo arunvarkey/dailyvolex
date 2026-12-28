@@ -8586,20 +8586,20 @@
           "alt": "A news card from @dailyvolex, headed WORLD. It reads: “At least one dies as a block of flats collapses in Leverkusen, Germany”.",
           "ours": "Neighbours heard a loud explosion, and people who live there say the building had no gas.",
           "ownHeadline": true,
-          "coverLine": "It blew up, with no gas",
-          "hook": "It blew up at night, and it had no gas line.",
+          "coverLine": "It blew up at night",
+          "hook": "Their homes blew up at night, and nobody knows why.",
           "told": [
             "It was a block of flats in Leverkusen, in western Germany, where neighbours heard a loud explosion at about half past three on Monday morning.",
             "Four storeys came down, at least one person died and four were hurt, and about 300 rescuers searched the rubble for the missing.",
             "But people who live there say there was no gas in the building, which was heated from outside.",
             "A minister who went to see it said that the blast seems to have come from above, not from below.",
-            "So nobody can say yet what it was that blew up."
+            "The cause will only be looked for once the search for people is over."
           ],
           "whole": {
             "news": "Four storeys came down, at least one person died and four were hurt, and about 300 rescuers searched the rubble for the missing.",
-            "matters": "So nobody can say yet what it was that blew up."
+            "matters": "The cause will only be looked for once the search for people is over."
           },
-          "toldAt": "2026-12-28T11:25:12.796Z",
+          "toldAt": "2026-12-28T12:04:43.588Z",
           "looked": [
             {
               "say": "A four-storey block of flats in the Alkenrath district of Leverkusen, in western Germany, collapsed at about 3:30 am on Monday, December 28, 2026, after neighbours reported a loud explosion.",
@@ -8687,11 +8687,12 @@
             },
             {
               "say": 5,
-              "word": "nobody",
+              "word": "cause",
               "kind": "number",
               "big": "The cause",
               "small": "is not known yet",
-              "icon": "search"
+              "icon": "search",
+              "stay": true
             }
           ],
           "byHand": true,
@@ -8769,7 +8770,8 @@
               "word": "A",
               "again": true
             }
-          ]
+          ],
+          "revised": 3
         },
         {
           "headline": "Israel kills Hezbollah’s military chief in a strike close to Beirut",
@@ -14209,6 +14211,6 @@
     "4 of 31 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T12:01:42.969Z",
-  "revisedAt": "2026-12-28T12:03:49.961Z",
+  "revisedAt": "2026-12-28T12:04:43.589Z",
   "checkedAt": "2026-12-28T12:01:42.969Z"
 }
