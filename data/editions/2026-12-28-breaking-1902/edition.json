@@ -1,0 +1,485 @@
+{
+  "id": "2026-12-28-breaking-1902",
+  "kind": "breaking",
+  "builtAt": "2026-12-28T19:02:22.083Z",
+  "pool": 2052,
+  "feedErrors": [
+    "cbc-world: HTTP 429",
+    "gnews-nation: HTTP 429",
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2052,
+    "published": 1,
+    "refused": 1855,
+    "consideredNotChosen": 196,
+    "byRule": {
+      "older than the window": {
+        "count": 1795,
+        "samples": [
+          {
+            "title": "Ousted PM Sheikh Hasina vows to try again after failed attempt to return to Bangladesh",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+            "source": "BBC News"
+          },
+          {
+            "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+            "source": "BBC News"
+          },
+          {
+            "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
+            "source": "BBC News"
+          },
+          {
+            "title": "Serbia's student-led movement declares victory in presidential election",
+            "source": "BBC News"
+          },
+          {
+            "title": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
+            "source": "BBC News"
+          },
+          {
+            "title": "Funeral held for Hezbollah commander killed in Israeli strike",
+            "source": "BBC News"
+          },
+          {
+            "title": "Japan executes man who stabbed 19 people in a care home",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 35,
+        "samples": [
+          {
+            "title": "The moon and sun team up for another banner year of space spectaculars in 2027",
+            "source": "AP News"
+          },
+          {
+            "title": "Trump: Cuba was ‘a direct threat to our homeland’",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "News Archives for Celebrity - 2026-12-28",
+            "source": "Dawn"
+          },
+          {
+            "title": "News Archives for Culture - 2026-12-28",
+            "source": "Dawn"
+          },
+          {
+            "title": "News Archives for Culture - 2026-12-28",
+            "source": "Dawn"
+          },
+          {
+            "title": "Government school student felicitated for securing third place in national-level billiards competition",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Eight Anganwadi students hospitalised after ‘consuming milk’ in Guntur district",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Toofan play to combat drug abuse",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "not news": {
+        "count": 9,
+        "samples": [
+          {
+            "title": "What we know so far about US strikes on Cuba",
+            "source": "Reuters"
+          },
+          {
+            "title": "US stocks fall following US strikes on Cuba, pullback in big tech stocks",
+            "source": "AP News"
+          },
+          {
+            "title": "World reacts to US military attack on Cuba",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "What we know so far about US strikes on Cuba",
+            "source": "Reuters"
+          },
+          {
+            "title": "WATCH: Satellite investigations reveal Houthis' wider strategy to take control of Bab al-Mandeb",
+            "source": "Dawn"
+          },
+          {
+            "title": "Winter Session of Parliament Day 5 LIVE: Rahul Gandhi accuses Modi government of attacking Adivasi rights; Rajya Sabha passes Railways (Amendment) Bill",
+            "source": "The Hindu"
+          },
+          {
+            "title": "US-Cuba Tensions Live Updates: Trump Warns Cuba With \"Crippling\" Attacks If It Retaliates To US Strikes",
+            "source": "NDTV"
+          },
+          {
+            "title": "Top 10 predictions for technology companies in 2027",
+            "source": "EY"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Opinion: The Politics Surrounding Sheikh Hasina's Return, BNP's Dilemma, And India's Balancing Act",
+            "source": "NDTV"
+          },
+          {
+            "title": "Opinion | Pakistan's Disinformation Network (Part 2) - Real Faces, Fake Voices: Pak-Linked Deepfakes Against India’s Military Leadership",
+            "source": "News18"
+          },
+          {
+            "title": "Opinion | Pakistan's Disinformation Network (Part 1) - The 24-Hour Playbook: When ‘Unrelated’ Accounts Post The Same Content",
+            "source": "News18"
+          },
+          {
+            "title": "Editorial: Indian science, a mixed progress report",
+            "source": "Telangana Today"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Smart PDS ration card: How to apply, download, check application status online",
+            "source": "Mint"
+          },
+          {
+            "title": "Rajya Sabha passes Railways (Amendment) Bill",
+            "source": "Mint"
+          },
+          {
+            "title": "Tukaram Mundhe-led FDA suspends 71 food licences: Bangalore Iyengar Bakery, Mumbai eateries among those hit",
+            "source": "Mint"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Kabristans will go to Pak: Yogi accuses SP of spending temple funds on graveyards",
+            "source": "India Today"
+          },
+          {
+            "title": "‘A huge honour’: PM Modi praises Bihar woman whose startup grew from ₹15 lakh to ₹3.5 crore",
+            "source": "Mint"
+          },
+          {
+            "title": "100 Ambulances, 4×4 Vehicles Sanctioned for Snowbound Areas: Health Minister",
+            "source": "Kashmir Life"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live News",
+            "source": "NDTV"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Meet Pranav Venkatesh - India's second-ever FIDE Rapid World Champion",
+            "source": "ESPN India"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Opinion | Pakistan's Disinformation Network (Part 3) - From Hostel Rumour To Cross-Border Propaganda: How Pak-Linked Accounts Rewrote LPU Protest",
+            "source": "News18"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "New Year’s Predictions: 29 Business School Thought Leaders On What Lies Ahead In 2027",
+            "source": "Poets&Quants"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 23,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 0,
+    "cna-asia": 15,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 0,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 1,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 6,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 18,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 20,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Manipur violence: 7 Naga people killed, 1 injured in suspected militant attack",
+          "display": "Manipur violence: 7 Naga people killed, 1 injured in suspected militant attack",
+          "original": "Manipur violence: 7 Naga people killed, 1 injured in suspected militant attack",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "Manipur violence: 7 Naga people killed, 1 injured in suspected militant attack",
+                "link": "https://timesofindia.indiatimes.com/india/manipur-violence-7-naga-people-killed-1-injured-in-suspected-militant-attack-in-kamjong/articleshow/137117761.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "NDTV",
+                "title": "7 From Naga Community Killed In Ambush In Manipur's Kamjong, 2 Injured",
+                "link": "https://www.ndtv.com/india-news/7-from-naga-community-killed-in-ambush-in-manipurs-kamjong-2-injured-12523578#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "7 killed in gunfire in Manipur’s Kamjong district, says police official",
+                "link": "https://www.hindustantimes.com/india-news/7-killed-in-gunfire-in-manipur-s-kamjong-district-says-police-official-101798471194134.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "7 killed, 1 injured as suspected militants fire on vehicles in Manipur's Kamjong",
+                "link": "https://www.deccanherald.com/india/manipur/7-killed-1-injured-as-suspected-militants-fire-on-vehicles-in-manipurs-kamjong-4270523",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; NDTV states it as fact: “7 From Naga Community Killed In Ambush In Manipur's Kamjong, 2 Injured”.",
+              "The headline says 1 injured; NDTV says 2. Figures like this move — check which is latest."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · Times of India · Hindustan Times",
+          "sourceNames": [
+            "NDTV",
+            "Times of India",
+            "Hindustan Times",
+            "Deccan Herald"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Bennett, Coleman & Co",
+            "HT Media / KK Birla family",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat",
+            "it happened where the readers are"
+          ],
+          "passOn": true,
+          "link": "https://timesofindia.indiatimes.com/india/manipur-violence-7-naga-people-killed-1-injured-in-suspected-militant-attack-in-kamjong/articleshow/137117761.cms",
+          "summary": "7 killed, 1 injured as suspected militants fire on vehicles in Manipur's Kamjong",
+          "summaryFrom": "headline",
+          "details": [
+            "7 killed, 1 injured as suspected militants fire on vehicles in Manipur's Kamjong"
+          ],
+          "feedImage": "https://static.toiimg.com/photo/msid-137118238,imgsize-134486.cms",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/india-news/7-from-naga-community-killed-in-ambush-in-manipurs-kamjong-2-injured-12523578#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/9r0olxdrq_manipur-attack-injured_625x300_28_December_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/india/manipur-violence-7-naga-people-killed-1-injured-in-suspected-militant-attack-in-kamjong/articleshow/137117761.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-137118238,imgsize-134486.cms"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/7-killed-in-gunfire-in-manipur-s-kamjong-district-says-police-official-101798471194134.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/28/1600x900/Manipur-s-Kamjong-district_1798476151481_mW4N_1798476151680_o49E_33f40a0e-fb68-4adf-b3c0-fe2412edaeb6_CypC.jpg"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/manipur/7-killed-1-injured-as-suspected-militants-fire-on-vehicles-in-manipurs-kamjong-4270523",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-28/yhqja1kc/iStock-1481903146.jpg"
+            }
+          ],
+          "published": "2026-12-28T17:52:23.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 19.6,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/india-news/7-from-naga-community-killed-in-ambush-in-manipurs-kamjong-2-injured-12523578#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-12/9r0olxdrq_manipur-attack-injured_625x300_28_December_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Manipur violence: 7 Naga people killed, 1 injured in suspected militant attack”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Manipur violence: 7 Naga people killed, 1 injured in suspected militant attack",
+          "files": [
+            "data/editions/2026-12-28-breaking-1902/india/1/slide-1.jpg",
+            "data/editions/2026-12-28-breaking-1902/india/1/slide-2.jpg",
+            "data/editions/2026-12-28-breaking-1902/india/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-28-breaking-1902/india/1/slide-1.jpg",
+          "small": "data/editions/2026-12-28-breaking-1902/india/1/small.jpg",
+          "drawn": "2026-12-28T19:02:41.964Z",
+          "alts": "data/editions/2026-12-28-breaking-1902/india/1/alt.json",
+          "caption": "data/editions/2026-12-28-breaking-1902/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Manipur violence: 7 Naga people killed, 1 in…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “7 From Naga Community Killed In Ambush In Manipur's Kamjong, 2 Injured”.",
+    "\"Manipur violence: 7 Naga people killed, 1 in…\" — The headline says 1 injured; NDTV says 2. Figures like this move — check which is latest.",
+    "Feeds that failed: cbc-world: HTTP 429; gnews-nation: HTTP 429; newslaundry: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
