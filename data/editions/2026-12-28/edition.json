@@ -1745,7 +1745,7 @@
           "backdrop": null,
           "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Three more mines are found joined to the one that blew up in Meghalaya”. The card carries the photograph published with the report.",
           "ours": "Meghalaya’s police found no bodies there: they had been taken home to Assam.",
-          "revised": 3,
+          "revised": 23,
           "theirHeadline": "Rescue teams discover 3 more mines affected by Meghalaya blast",
           "ownHeadline": true,
           "looked": [
@@ -1755,8 +1755,141 @@
                 "https://english.varthabharati.in/india/meghalaya-coal-mine-blast-death-toll-of-assam-workers-rises-to-10-several-feared-trapped-2301761",
                 "https://www.sentinelassam.com/breakingnews/meghalaya-mine-blast-bodies-of-8-assam-workers-to-undergo-post-mortem-in-assam"
               ]
+            },
+            {
+              "say": "At least ten workers from Assam were killed on December 24 when an illegal coal mine blew up in Thlangmoui, in the East Jaintia Hills of Meghalaya; Assam's police say their bodies came home.",
+              "from": [
+                "https://goachronicle.com/toll-of-assam-workers-killed-in-meghalaya-illegal-coal-mine-blast-rises-to-10/",
+                "https://nenow.in/north-east-news/meghalaya/meghalaya-mine-blast-ndrf-search-yields-no-breakthrough-assam-death-toll-reaches-10.html"
+              ]
+            },
+            {
+              "say": "The police team that went to the mine found nobody there, dead or alive, and no machines; Meghalaya's police say no body has been recovered.",
+              "from": [
+                "https://theshillongtimes.com/2026/12/27/blood-coal-bodies-moved-mine-site-cleared/",
+                "https://highlandpost.com/sit-constituted-to-probe-thlangmoui-mining-blast-in-ejh-no-body-recovered-so-far/"
+              ]
+            },
+            {
+              "say": "A relative of one of the dead says that whoever ran the mine sent the bodies to Assam and did not tell the police.",
+              "from": [
+                "https://goachronicle.com/toll-of-assam-workers-killed-in-meghalaya-illegal-coal-mine-blast-rises-to-10/",
+                "https://thefederal.com/category/states/north-east/meghalaya/meghalaya-illegal-coal-mine-blast-families-allege-bodies-moved-assam-267591"
+              ]
+            },
+            {
+              "say": "Three more mines joined to the one that blew up have been found, and nobody knows how many people were inside them.",
+              "from": [
+                "https://www.newsbytesapp.com/news/india/discovery-of-additional-mines-in-meghalaya-blast/story",
+                "https://nenow.in/north-east-news/meghalaya/meghalaya-mine-blast-ndrf-search-yields-no-breakthrough-assam-death-toll-reaches-10.html"
+              ]
+            },
+            {
+              "say": "Rat-hole coal mining, in tunnels so low that people crawl, has been banned in Meghalaya since 2014.",
+              "from": [
+                "https://scroll.in/latest/1097998/meghalaya-rat-hole-mine-blast-toll-rises-to-eight",
+                "https://www.newsbytesapp.com/news/india/discovery-of-additional-mines-in-meghalaya-blast/story"
+              ]
+            },
+            {
+              "say": "In February 2026 a blast in another illegal mine in the East Jaintia Hills, at Thangsko, killed at least 25 people.",
+              "from": [
+                "https://theshillongtimes.com/2026/02/07/thangsko-mine-tragedy-death-toll-mounts-to-25-two-owners-arrested/",
+                "https://www.newsonair.gov.in/death-toll-rises-to-30-in-illegal-coal-mine-explosion-in-meghalayas-east-jaintia-hills"
+              ]
             }
-          ]
+          ],
+          "coverLine": "The mine they found empty",
+          "hook": "The police found the mine empty, and the dead already home.",
+          "send": "someone from the north-east",
+          "told": [
+            "It was an illegal coal mine in Thlangmoui, in Meghalaya, and at least ten workers from Assam died when it blew up on December 24.",
+            "The officers who went there found nobody, alive or dead: the count comes from Assam, where the bodies had come home.",
+            "One relative says whoever ran the mine sent them across the state border and told no one.",
+            "Three more mines joined to it have now been found, and nobody knows how many people were inside.",
+            "Mines like this have been banned since 2014, and in February another in the same hills killed at least 25."
+          ],
+          "toldAt": "2026-12-28T02:49:20.024Z",
+          "whole": {
+            "news": "Three more mines joined to it have now been found, and nobody knows how many people were inside.",
+            "matters": "Mines like this have been banned since 2014, and in February another in the same hills killed at least 25."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "Thlangmoui",
+              "kind": "map",
+              "map": "india",
+              "marks": [
+                {
+                  "id": "ml",
+                  "label": "Thlangmoui, Meghalaya",
+                  "ll": [
+                    25.32,
+                    92.4
+                  ]
+                }
+              ]
+            },
+            {
+              "say": 2,
+              "word": "found",
+              "kind": "list",
+              "title": "What the police say",
+              "stay": true,
+              "items": [
+                {
+                  "label": "Meghalaya: no bodies there",
+                  "icon": "search"
+                },
+                {
+                  "label": "Assam: ten bodies came home",
+                  "icon": "house"
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "Three",
+              "kind": "number",
+              "big": "3 more mines",
+              "small": "joined to the one that blew up",
+              "icon": "mountain"
+            },
+            {
+              "say": 5,
+              "word": "2014",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "2014",
+                  "t": "mines like this are banned"
+                },
+                {
+                  "y": "February 2026",
+                  "t": "at least 25 die in one"
+                },
+                {
+                  "y": "December 2026",
+                  "t": "at least 10 more"
+                }
+              ]
+            }
+          ],
+          "pagesAt": "2026-12-28T02:49:10.510Z",
+          "picturePages": [
+            "now:https://nenow.in/north-east-news/meghalaya/meghalaya-mine-blast-ndrf-search-yields-no-breakthrough-assam-death-toll-reaches-10.html",
+            "now:https://theshillongtimes.com/2026/12/27/blood-coal-bodies-moved-mine-site-cleared/",
+            "now:https://meghalayamonitor.com/police-confirm-illegal-blasting-coal-mining-at-thlangmoui-in-east-jaintia-hills/",
+            "now:https://northeastlivetv.com/topnews/meghalaya-coal-mine-blast-mystery-deepens-as-families-claim-13-dead-police-reach-assam-to-verify-claims/",
+            "now:https://www.newsbytesapp.com/news/india/discovery-of-additional-mines-in-meghalaya-blast/story",
+            "now:https://www.sentinelassam.com/breakingnews/meghalaya-mine-blast-bodies-of-8-assam-workers-to-undergo-post-mortem-in-assam",
+            "now:https://thefederal.com/category/states/north-east/meghalaya/meghalaya-illegal-coal-mine-blast-families-allege-bodies-moved-assam-267591",
+            "now:https://highlandpost.com/sit-constituted-to-probe-thlangmoui-mining-blast-in-ejh-no-body-recovered-so-far/",
+            "now:https://scroll.in/latest/1097998/meghalaya-rat-hole-mine-blast-toll-rises-to-eight",
+            "now:https://dailypioneer.com/india/meghalaya-coal-mine-blast-death-toll-rises-to-10"
+          ],
+          "where": "East Jaintia Hills · This week"
         },
         {
           "headline": "Cricketer Mohammad Shami joins BJP ally RLD ahead of Uttar Pradesh polls",
@@ -4287,7 +4420,7 @@
     "Feeds that failed: newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it; gnews-sports: HTTP 429",
     "6 of 12 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-28T02:46:00.516Z",
+  "revisedAt": "2026-12-28T02:49:20.024Z",
   "checkedAt": "2026-12-28T02:47:53.338Z",
   "toppedAt": "2026-12-28T02:47:53.338Z"
 }
