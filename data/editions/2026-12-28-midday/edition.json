@@ -7245,7 +7245,7 @@
           "scenes": [
             {
               "say": 2,
-              "word": "Hobart",
+              "word": "across",
               "kind": "map",
               "map": "world",
               "marks": [
@@ -7289,13 +7289,15 @@
                   "label": "His boat",
                   "n": 6
                 }
-              ]
+              ],
+              "stay": true
             },
             {
               "say": 5,
               "word": "main",
               "kind": "list",
               "title": "Two prizes",
+              "stay": true,
               "items": [
                 {
                   "label": "First to arrive: Tribeca Loyal"
@@ -7354,7 +7356,57 @@
               "url": "https://live-production.wcms.abc-cdn.net.au/86528fad067086a9fbf2c80041ffc416?impolicy=wcms_crop_resize&cropH=946&cropW=1419&xPos=40&yPos=0&width=1200&height=800",
               "page": "https://www.abc.net.au/news/2026-12-28/sydney-hobart-day-three/107538978"
             }
-          ]
+          ],
+          "photoPassed": [
+            "https://live-production.wcms.abc-cdn.net.au/86528fad067086a9fbf2c80041ffc416?impolicy=wcms_crop_resize&cropH=946&cropW=1419&xPos=40&yPos=0&width=1200&height=800",
+            "https://live-production.wcms.abc-cdn.net.au/d7dfa9bf2ec2d98013c9dd0a20a23d5b?impolicy=wcms_crop_resize&cropH=3333&cropW=5000&xPos=0&yPos=0&width=1200&height=800"
+          ],
+          "photoPassedLooks": [
+            "c9c9e5c4c480e2c0",
+            "cccca6a63242a584",
+            "275f1b5b323e9b86",
+            "67bb39b9fad51514"
+          ],
+          "pictureAt": [
+            {
+              "match": "e7078e2f",
+              "say": 1,
+              "word": "Anthony"
+            },
+            {
+              "match": "7caeacff",
+              "say": 1,
+              "word": "Hobart"
+            },
+            {
+              "match": "c511790f",
+              "say": 1,
+              "word": "talk"
+            },
+            {
+              "match": "346688de",
+              "say": 2,
+              "word": "December"
+            },
+            {
+              "match": "1888e339",
+              "say": 3,
+              "word": "Monday"
+            },
+            {
+              "match": "cae330aa072f",
+              "say": 3,
+              "word": "Loyal"
+            },
+            {
+              "match": "e6c7b0c5",
+              "say": 4,
+              "word": "boat",
+              "again": true
+            }
+          ],
+          "where": "Hobart · Monday",
+          "openWith": "0f3b1864f06ffa56"
         }
       ],
       "posts": [
