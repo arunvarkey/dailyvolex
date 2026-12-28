@@ -5043,7 +5043,25 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "chart"
+          "backdrop": "chart",
+          "moving": {
+            "at": "2026-12-28T04:26:04.932Z",
+            "made": "world-9-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://www.al-monitor.com/sites/default/files/styles/social_media_share/public/2026-12/2026-12-27T163257Z_1_LYNXMPEMBQ0AH_RTROPTP_3_IRAN-CRISIS-YEMEN-TAIZ.JPG?h=c9f93661&itok=naPu3Ddw",
+              "page": "https://www.al-monitor.com/originals/2026/12/least-18-killed-saudi-strike-yemen-houthi-run-tv-reports"
+            },
+            {
+              "url": "https://www.nation.com.pk/print_images/large/2026-12-28/11-killed-reported-saudi-strike-yemen-market-1798404266-7005.jpg",
+              "page": "https://www.nation.com.pk/28-Dec-2026/11-killed-reported-saudi-strike-yemen-market"
+            },
+            {
+              "url": "https://www.middleeasteye.net/sites/default/files/2026-12/Displaced%20Palestinians%20gather%20to%20receive%20a%20hot%20meal%20distributed%20by%20a%20charity%20kitchen%20at%20the%20Nuseirat%20refugee%20camp%20in%20the%20central%20Gaza%20Strip%20on%20December%2026%2C%202026%20afp.jpg",
+              "page": "https://www.middleeasteye.net/live-blog/live-blog-update/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports"
+            }
+          ]
         }
       ],
       "posts": [
@@ -5176,6 +5194,224 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-9-moving",
+          "of": "world-9",
+          "story": "A market in Taiz, Yemen, is hit, and each side blames the other",
+          "files": [
+            "data/editions/2026-12-28/world/9/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-28/world/9/moving-cover.jpg",
+          "poster": "data/editions/2026-12-28/world/9/moving-cover.jpg",
+          "small": "data/editions/2026-12-28/world/9/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-28/caption-world-9-moving.txt",
+          "alts": "",
+          "coverKey": "1|The market nobody admits hitting",
+          "drawn": "2026-12-28T04:26:04.932Z",
+          "seconds": 38,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-28T04:26:04.932Z",
+            "script": "Nobody outside the war has yet been able to say whose missile fell on it.",
+            "headline": "A market in Taiz, Yemen, is hit, and each side blames the other",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 21,
+            "signOff": "Follow us for more.",
+            "asked": "[null,null,null]",
+            "send": "someone who reads world news",
+            "better": [
+              "The opening comes closer to a face and keeps the whole of it, hair to chin",
+              "An animal, a building or a thing that is named is shown as it is named",
+              "A few people counted stand in a row, and no date runs off the page",
+              "Nobody's face is on the screen under words about a crime",
+              "No advert, no logo and no chart is taken for a photograph"
+            ],
+            "measured": {
+              "shot": 3.18,
+              "wpm": 175,
+              "sharp": 800,
+              "asks": 2,
+              "mine": 0.35,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 9.36,
+              "quiet": false
+            },
+            "hook": "People were at a market, and nobody agrees who hit it.",
+            "heard": 0.961038961038961,
+            "look": "top",
+            "mood": "conflict",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.8,
+                1
+              ],
+              [
+                5.7,
+                1
+              ],
+              [
+                8,
+                3
+              ],
+              [
+                10,
+                3
+              ],
+              [
+                11.8,
+                2
+              ],
+              [
+                13.7,
+                2
+              ],
+              [
+                15.6,
+                4
+              ],
+              [
+                17.6,
+                5
+              ],
+              [
+                19.3,
+                5
+              ],
+              [
+                21.1,
+                0
+              ],
+              [
+                23.8,
+                1
+              ],
+              [
+                25.6,
+                2
+              ],
+              [
+                27.6,
+                2
+              ],
+              [
+                30.2,
+                6
+              ],
+              [
+                33.4,
+                0
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.1,
+              11.8,
+              17.3,
+              23.8,
+              27.3
+            ],
+            "narration": "People were at a market, and nobody agrees who hit it. This was Sunday afternoon at the Mafraq market in Yemen, near the city of Taiz, which the Houthis have besieged since October. The Houthis' own television counted 11 dead at first, and later at least 18. It says that Saudi Arabia did it, while Yemen's government says one of the Houthis' own missiles came down there. Nobody outside the war has confirmed either account. And it is not the first: markets in Taiz were struck in September and in November too, and people still have to go out and buy food.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Taiz",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "ye",
+                    "label": "Taiz, Yemen",
+                    "ll": [
+                      13.579,
+                      44.021
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "18",
+                "kind": "number",
+                "big": "At least 18",
+                "small": "dead, by the Houthis’ own count",
+                "icon": "users"
+              },
+              {
+                "say": 3,
+                "word": "Saudi",
+                "kind": "list",
+                "title": "Who did it?",
+                "items": [
+                  {
+                    "label": "Houthis: Saudi Arabia",
+                    "icon": "message-square"
+                  },
+                  {
+                    "label": "Government: a Houthi missile",
+                    "icon": "message-square"
+                  }
+                ]
+              },
+              {
+                "say": 5,
+                "word": "September",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "September",
+                    "t": "A market is hit"
+                  },
+                  {
+                    "y": "November",
+                    "t": "Another"
+                  },
+                  {
+                    "y": "December",
+                    "t": "The Mafraq market"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://www.al-monitor.com/sites/default/files/styles/social_media_share/public/2026-12/2026-12-27T163257Z_1_LYNXMPEMBQ0AH_RTROPTP_3_IRAN-CRISIS-YEMEN-TAIZ.JPG?h=c9f93661&itok=naPu3Ddw",
+                "pageUrl": "https://www.al-monitor.com/originals/2026/12/least-18-killed-saudi-strike-yemen-houthi-run-tv-reports",
+                "look": "2026822323212999",
+                "middle": "d28191d2c2cacd0c"
+              },
+              {
+                "url": "https://www.nation.com.pk/print_images/large/2026-12-28/11-killed-reported-saudi-strike-yemen-market-1798404266-7005.jpg",
+                "pageUrl": "https://www.nation.com.pk/28-Dec-2026/11-killed-reported-saudi-strike-yemen-market",
+                "look": "6476664958585878",
+                "middle": "c3d3c28cd89ad8f8"
+              },
+              {
+                "url": "https://www.middleeasteye.net/sites/default/files/2026-12/Displaced%20Palestinians%20gather%20to%20receive%20a%20hot%20meal%20distributed%20by%20a%20charity%20kitchen%20at%20the%20Nuseirat%20refugee%20camp%20in%20the%20central%20Gaza%20Strip%20on%20December%2026%2C%202026%20afp.jpg",
+                "pageUrl": "https://www.middleeasteye.net/live-blog/live-blog-update/eleven-killed-saudi-strike-yemen-houthi-run-tv-reports",
+                "look": "3d3d3835764d1f37",
+                "middle": "7e7e7cf6b70f3737"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -6523,7 +6759,7 @@
     "Feeds that failed: newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it; gnews-sports: HTTP 429",
     "5 of 14 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-28T04:24:32.630Z",
+  "revisedAt": "2026-12-28T04:26:04.932Z",
   "checkedAt": "2026-12-28T04:08:05.707Z",
   "toppedAt": "2026-12-28T04:08:05.707Z"
 }
