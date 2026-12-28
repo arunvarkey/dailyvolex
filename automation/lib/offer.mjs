@@ -547,15 +547,19 @@ export function outOfDate(open = [], lastChange = () => null) {
  *
  *   posted      the record shows this edition went out — close the offer
  *   too old     three hours on, it is not breaking — close it, unposted
- *   otherwise   it is still waiting, and the watch waits with it
+ *   otherwise   it is still waiting; with three of them the watch waits too
+ *
+ * One used to be enough, and on 2026-12-28 it was: a road accident from 11 am India lay unanswered as the United States
+ * bombed Havana at 12:30, the watch never looked, and the owner had to ask. The next big story does not wait for the last.
+ * (data/offered.json keeps the same one from being offered twice.)
  *
  * `open` is [{ number, body, createdAt }]. Pure.
  */
-export const BREAKING_OFFER_HOURS = 3;
+export const BREAKING_OFFER_HOURS = 3, BREAKING_AT_ONCE = 3;
 
 export function breakingOffers(open = [], ledgerRows = [], now = Date.now()) {
   const close = [];
-  let busy = false;
+  let waiting = 0;
   for (const issue of open || []) {
     if (!issue || issue.number == null) continue;
     const id = editionIdIn(issue.body);
@@ -564,9 +568,9 @@ export function breakingOffers(open = [], ledgerRows = [], now = Date.now()) {
     } else if (now - Date.parse(issue.createdAt || '') > BREAKING_OFFER_HOURS * 3600000) {
       close.push({ number: issue.number, comment: `${BREAKING_OFFER_HOURS} hours on, this is no longer breaking.`
         + ' Closing the offer. Nothing was posted from it.' });
-    } else busy = true;
+    } else waiting++;
   }
-  return { busy, close };
+  return { busy: waiting >= BREAKING_AT_ONCE, waiting, close };
 }
 
 /* The open offer for this very edition, if there is one.

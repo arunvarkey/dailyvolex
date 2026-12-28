@@ -505,8 +505,8 @@ async function cmdBreaking() {
   const out = breakingOffers(Array.isArray(open) ? open : [], ledger.posted || []);
   await write(arg('out', 'work/breaking.json'), out);
   await output({ busy: out.busy ? 'yes' : 'no' });
-  console.log(out.busy ? 'a breaking story is still waiting for an answer'
-    : `nothing breaking is waiting${out.close.length ? ` — closing ${out.close.map(c => '#' + c.number).join(', ')}` : ''}`);
+  console.log(out.busy ? `${out.waiting} breaking stories are still waiting for an answer`
+    : `${out.waiting ? `${out.waiting} breaking waiting, and the watch looks on` : 'nothing breaking is waiting'}${out.close.length ? ` — closing ${out.close.map(c => '#' + c.number).join(', ')}` : ''}`);
 }
 
 /* Is an edition overdue, and should whatever has just woken start the

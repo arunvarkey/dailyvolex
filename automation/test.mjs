@@ -6181,9 +6181,9 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
     [{ edition: '2026-12-05-breaking-0930', post: 'india-1' }], now);
   ok('a breaking offer whose story went out is closed, and the watch is free to look',
     posted.busy === false && posted.close.map(c => c.number).join() === '98' && /Posted/.test(posted.close[0].comment));
-  ok('one still waiting keeps the watch waiting',
-    (() => { const w = breakingOffers([{ number: 98, body: body('2026-12-05-breaking-0930'), createdAt: '2026-12-05T09:30:53Z' }], [], now);
-      return w.busy === true && w.close.length === 0; })());
+  ok('one or two still waiting do not stop the watch from looking; three do',
+    (() => { const one = n => ({ number: n, body: body('2026-12-05-breaking-0930'), createdAt: '2026-12-05T09:30:53Z' }), w = k => breakingOffers(Array.from({ length: k }, (_, i) => one(98 + i)), [], now);
+      return w(1).busy === false && w(2).busy === false && w(2).waiting === 2 && w(3).busy === true && w(3).close.length === 0; })());
   ok('three hours on it is not breaking: closed unposted, and said so',
     (() => { const w = breakingOffers([{ number: 98, body: body('2026-12-05-breaking-0930'), createdAt: '2026-12-05T06:30:00Z' }], [], now);
       return w.busy === false && /Nothing was posted/.test(w.close[0].comment); })());

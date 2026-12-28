@@ -377,7 +377,7 @@ ok('the breaking watch is never given the Instagram secrets',
   !JSON.stringify(docs['watch.yml']).includes('IG_'));
 ok('the breaking watch only renders and opens an issue',
   !JSON.stringify(docs['watch.yml']).includes('publish.mjs'));
-ok('the breaking watch backs off while a breaking story is waiting — and only then',
+ok('the breaking watch backs off while breaking stories are waiting (three: lib/offer.mjs) — and only then',
   /labels: 'awaiting-approval,breaking'/.test(JSON.stringify(docs['watch.yml']).replace(/\\/g, ''))
   && (docs['watch.yml']?.jobs?.watch?.steps || [])
        .some(st => /busy == 'no'/.test(st.if || '')),

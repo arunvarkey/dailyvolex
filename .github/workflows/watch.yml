@@ -64,7 +64,8 @@ jobs:
         run: node automation/clock.mjs --start auto.yml
 
       # Stop before doing anything expensive if the owner has not dealt with
-      # the last BREAKING story. A queue of unanswered alerts is not a feed,
+      # the last THREE breaking stories (one was enough until 2026-12-28, when
+      # it hid the bombing of Havana; lib/offer.mjs, BREAKING_AT_ONCE). A queue of unanswered alerts is not a feed,
       # and opening more of them does not make the news more likely to be
       # read.
       #
@@ -92,7 +93,7 @@ jobs:
       # one used to stay open behind it — which stopped the watch for good.
       # One that was posted, or is three hours old, is finished with:
       # lib/offer.mjs says which, and whether anything is still waiting.
-      - name: Stop if a breaking story is already waiting for approval
+      - name: Stop if three breaking stories are already waiting for approval
         id: pending
         run: |
           git fetch -q origin main

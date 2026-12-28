@@ -4223,6 +4223,9 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     of hair gave a portrait whose hair ended at the waist: most likely the writer's own, by the page's foot. No check of ours can tell;
     the eye that reads each picture against its sentence did ("her hair is longer than your door", over hair that is not). In the same
     film "UTTARAKHAND" stood on singers in Mangaluru: `scenes.mjs --where none` takes the strap off a story of several places.
+246. **The bombing nobody was told of** (28 December 2026). The United States struck Havana at 12:30 pm India, and the owner asked for it an hour
+    and a half later. The breaking watch looks every quarter of an hour, but not while a breaking story is waiting for an answer, and a road
+    accident from 11 am was: it did not look for three hours. It looks on now until three are waiting (`BREAKING_AT_ONCE`).
 
 ## What still grows
 
