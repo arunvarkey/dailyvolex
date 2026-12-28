@@ -17946,26 +17946,15 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "moving": {
-            "at": "2026-12-28T22:34:20.418Z",
-            "made": "science-6-moving"
-          },
           "hadPictures": [
             {
               "url": "https://www.nasa.gov/wp-content/uploads/2026/12/sls-short-stack-roll-out-dec-2026.jpg",
               "page": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-rolls-to-pad-for-tanking-test/"
             },
             {
-              "url": "https://bc.gmg.io/image/upload/q_auto,c_lfill,w_1440,h_2560,f_webp/media/exco/content/playlist_79de7344-ae7f-4658-9b16-cd87fb586b75_214d02ac-9624-4485-a8a3-200f1ac76bf3_79de7344-ae7f-4658-9b16-cd87fb586b75_premium_production/thumbnail-1080.webp?api_key=clickorlando_488cff2bcc157b2e",
-              "page": "https://www.clickorlando.com/news/space-news/2026/12/28/nasas-short-stack-artemis-iii-rocket-begins-slow-crawl-to-launch-pad/"
-            },
-            {
-              "url": "https://i0.wp.com/astig.ph/wp-content/uploads/2026/12/kv_artemis_iii_sls_rollout_2026.jpg",
-              "page": "https://astig.ph/nasa-artemis-iii-sls-rollout-pad-39b-tanking-test-2026/"
-            },
-            {
               "url": "https://images.jkn.co.kr/data/images/full/118/70/1187067.jpg?v=1798467979&width=1200&aspect_ratio=40:21",
-              "page": "https://news.jkn.co.kr/editions/english/post/1204644"
+              "page": "https://news.jkn.co.kr/editions/english/post/1204644",
+              "file": true
             },
             {
               "url": "https://cdn.mos.cms.futurecdn.net/uuo9JUTbfQ6ENcAsLdN52n-1920-80.jpg",
@@ -17976,20 +17965,23 @@
               "page": "https://www.space.com/space-exploration/artemis/short-stack-of-giant-sls-rocket-rolls-out-space-photo-of-the-day-for-dec-28-2026"
             },
             {
-              "url": "https://dailygalaxy.com/wp-content/uploads/2026/12/NASA-Rolls-Out-%E2%80%98Short-Stack-Artemis-III-Rocket-To-The-Launch-Pad-For-The-First-Time-scaled-1.png.webp",
-              "page": "https://dailygalaxy.com/2026/12/nasa-artemis-iii-rocket-to-the-launch-pad/"
-            },
-            {
               "url": "https://dailygalaxy.com/wp-content/uploads/2026/12/NASAs-Artemis-III-Rocket-Heads-To-The-Pad-For-A-Critical-Fueling-Test-scaled-1.png.webp",
               "page": "https://dailygalaxy.com/2026/12/artemis-iii-rocket-heads-pad-fueling-test/"
             },
             {
               "url": "https://dailygalaxy.com/wp-content/uploads/2026/12/NHQ20260116_admin_0001large-scaled-1.jpg.webp",
-              "page": "https://dailygalaxy.com/2026/12/artemis-iii-rocket-heads-pad-fueling-test/"
+              "page": "https://dailygalaxy.com/2026/12/artemis-iii-rocket-heads-pad-fueling-test/",
+              "file": true
             },
             {
               "url": "https://media.pubninja.com/articles/brand-7/covers/1798436032237_e7019e2172ea.jpg",
-              "page": "https://starlust.org/artemis-iii-nasa-to-move-sls-rocket-short-stack-to-launch-pad-today-heres-how-to-watch-it/"
+              "page": "https://starlust.org/artemis-iii-nasa-to-move-sls-rocket-short-stack-to-launch-pad-today-heres-how-to-watch-it/",
+              "file": true
+            },
+            {
+              "url": "https://kubrick.htvapps.com/vidthumb/88ebc5cc-0731-4d67-81e1-c1186437b57f/f5c14d2d-e636-44ba-ad21-40c759f9670a.jpg?crop=0.808xw%3A0.806xh%3B0.101xw%2C0&resize=1200%3A*",
+              "page": "https://wesh.com/article/artemis-iii-rocket-rollout-kennedy-space-center/74798340",
+              "file": true
             }
           ],
           "photoPassed": [
@@ -18041,7 +18033,11 @@
               "say": 5,
               "word": "Then"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-28T22:46:29.626Z",
+            "made": "science-6-moving"
+          }
         }
       ],
       "posts": [
@@ -18715,11 +18711,11 @@
           "caption": "data/editions/2026-12-28-evening/caption-science-6-moving.txt",
           "alts": "",
           "coverKey": "1|One mile an hour",
-          "drawn": "2026-12-28T22:34:20.418Z",
+          "drawn": "2026-12-28T22:46:29.626Z",
           "seconds": 43,
           "checked": null,
           "motion": {
-            "made": "2026-12-28T22:34:20.418Z",
+            "made": "2026-12-28T22:46:29.626Z",
             "script": "Hydrogen leaks held up both Artemis rockets that flew before this one.",
             "headline": "NASA’s Artemis III rocket heads for its pad, to find out if a leak is cured",
             "figures": [],
@@ -18728,7 +18724,7 @@
             "cut": 3,
             "form": 21,
             "signOff": "Would you fly on this rocket?",
-            "asked": "[null,null,null]",
+            "asked": "[null,[{\"match\":\"MRc36MGxSMhPzwzEwB23eH\",\"say\":1,\"word\":\"It\"},{\"match\":\"1798436032237\",\"say\":1,\"word\":\"giant\"},{\"match\":\"1187067\",\"say\":1,\"word\":\"launch\"},{\"match\":\"uuo9JUTbfQ6ENcAsLdN52n\",\"say\":2,\"word\":\"because\"},{\"match\":\"NHQ20260116\",\"say\":3,\"word\":\"Hydrogen\"},{\"match\":\"NASAs-Artemis-III-Rocket-Heads\",\"say\":5,\"word\":\"Then\"}],null,{\"old\":[\"1187067\",\"NHQ20260116\",\"1798436032237\"]}]",
             "send": "someone who loves rockets",
             "better": [
               "The opening comes closer to a face and keeps the whole of it, hair to chin",
@@ -18738,11 +18734,11 @@
               "No advert, no logo and no chart is taken for a photograph"
             ],
             "measured": {
-              "shot": 3.3,
+              "shot": 3.16,
               "wpm": 168,
-              "sharp": 1200,
+              "sharp": 1034,
               "asks": 2,
-              "mine": 0.28,
+              "mine": 0.41,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
@@ -18754,11 +18750,11 @@
             "hook": "This Moon rocket travels slower than you walk.",
             "strap": {
               "where": "Florida",
-              "on": 1,
+              "on": 3,
               "opens": 0
             },
             "heard": 0.9682539682539683,
-            "look": "top",
+            "look": "frame",
             "mood": "hope",
             "music": "news bed, light",
             "shown": [
@@ -18768,31 +18764,31 @@
               ],
               [
                 3.3,
-                1
-              ],
-              [
-                5.2,
-                1
-              ],
-              [
-                7,
-                2
-              ],
-              [
-                9.4,
                 3
               ],
               [
+                5.9,
+                3
+              ],
+              [
+                8.3,
+                6
+              ],
+              [
+                10.3,
+                1
+              ],
+              [
                 12.7,
-                10
+                8
               ],
               [
                 14.6,
-                11
+                9
               ],
               [
                 17.7,
-                4
+                2
               ],
               [
                 20.8,
@@ -18800,27 +18796,27 @@
               ],
               [
                 23.6,
-                12
+                10
               ],
               [
                 26.7,
-                6
+                11
               ],
               [
                 29,
-                13
+                11
               ],
               [
                 32.1,
-                7
+                11
               ],
               [
                 35.1,
-                8
+                4
               ],
               [
                 37.8,
-                9
+                4
               ]
             ],
             "partsAt": [
@@ -18853,7 +18849,8 @@
                   {
                     "label": "The Orion capsule"
                   }
-                ]
+                ],
+                "stay": false
               },
               {
                 "say": 3,
@@ -18865,7 +18862,7 @@
               },
               {
                 "say": 4,
-                "word": "2027",
+                "word": "January",
                 "kind": "years",
                 "items": [
                   {
@@ -18880,7 +18877,8 @@
                     "y": "2028",
                     "t": "The landing, NASA hopes"
                   }
-                ]
+                ],
+                "stay": true
               }
             ],
             "pictures": [
@@ -18891,22 +18889,11 @@
                 "middle": "a9a9a9a90d646464"
               },
               {
-                "url": "https://bc.gmg.io/image/upload/q_auto,c_lfill,w_1440,h_2560,f_webp/media/exco/content/playlist_79de7344-ae7f-4658-9b16-cd87fb586b75_214d02ac-9624-4485-a8a3-200f1ac76bf3_79de7344-ae7f-4658-9b16-cd87fb586b75_premium_production/thumbnail-1080.webp?api_key=clickorlando_488cff2bcc157b2e",
-                "pageUrl": "https://www.clickorlando.com/news/space-news/2026/12/28/nasas-short-stack-artemis-iii-rocket-begins-slow-crawl-to-launch-pad/",
-                "look": "724bceccd89cac78",
-                "middle": "cfc6cc4c58989c80"
-              },
-              {
-                "url": "https://i0.wp.com/astig.ph/wp-content/uploads/2026/12/kv_artemis_iii_sls_rollout_2026.jpg",
-                "pageUrl": "https://astig.ph/nasa-artemis-iii-sls-rollout-pad-39b-tanking-test-2026/",
-                "look": "12d293939b393031",
-                "middle": "191939393978f0f0"
-              },
-              {
                 "url": "https://images.jkn.co.kr/data/images/full/118/70/1187067.jpg?v=1798467979&width=1200&aspect_ratio=40:21",
                 "pageUrl": "https://news.jkn.co.kr/editions/english/post/1204644",
                 "look": "070f0b1f1319573f",
-                "middle": "030f282e2d2c2337"
+                "middle": "030f282e2d2c2337",
+                "file": true
               },
               {
                 "url": "https://cdn.mos.cms.futurecdn.net/uuo9JUTbfQ6ENcAsLdN52n-1920-80.jpg",
@@ -18921,12 +18908,6 @@
                 "middle": "6e289938bcdcf470"
               },
               {
-                "url": "https://dailygalaxy.com/wp-content/uploads/2026/12/NASA-Rolls-Out-%E2%80%98Short-Stack-Artemis-III-Rocket-To-The-Launch-Pad-For-The-First-Time-scaled-1.png.webp",
-                "pageUrl": "https://dailygalaxy.com/2026/12/nasa-artemis-iii-rocket-to-the-launch-pad/",
-                "look": "878e464b0316064f",
-                "middle": "070b0726243113a6"
-              },
-              {
                 "url": "https://dailygalaxy.com/wp-content/uploads/2026/12/NASAs-Artemis-III-Rocket-Heads-To-The-Pad-For-A-Critical-Fueling-Test-scaled-1.png.webp",
                 "pageUrl": "https://dailygalaxy.com/2026/12/artemis-iii-rocket-heads-pad-fueling-test/",
                 "look": "1d8e370f0f6fc7c7",
@@ -18936,13 +18917,22 @@
                 "url": "https://dailygalaxy.com/wp-content/uploads/2026/12/NHQ20260116_admin_0001large-scaled-1.jpg.webp",
                 "pageUrl": "https://dailygalaxy.com/2026/12/artemis-iii-rocket-heads-pad-fueling-test/",
                 "look": "230f0f231747c6c4",
-                "middle": "692d0f6393938786"
+                "middle": "692d0f6393938786",
+                "file": true
               },
               {
                 "url": "https://media.pubninja.com/articles/brand-7/covers/1798436032237_e7019e2172ea.jpg",
                 "pageUrl": "https://starlust.org/artemis-iii-nasa-to-move-sls-rocket-short-stack-to-launch-pad-today-heres-how-to-watch-it/",
                 "look": "37d8d0c8f0f08c2a",
-                "middle": "616464cce8b22d8d"
+                "middle": "616464cce8b22d8d",
+                "file": true
+              },
+              {
+                "url": "https://kubrick.htvapps.com/vidthumb/88ebc5cc-0731-4d67-81e1-c1186437b57f/f5c14d2d-e636-44ba-ad21-40c759f9670a.jpg?crop=0.808xw%3A0.806xh%3B0.101xw%2C0&resize=1200%3A*",
+                "pageUrl": "https://wesh.com/article/artemis-iii-rocket-rollout-kennedy-space-center/74798340",
+                "look": "b0e9d4c4ececac88",
+                "middle": "38e43226a6666484",
+                "file": true
               }
             ],
             "ear": {
@@ -19094,6 +19084,6 @@
     "6 of 41 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T22:16:31.584Z",
-  "revisedAt": "2026-12-28T22:34:20.418Z",
+  "revisedAt": "2026-12-28T22:46:29.626Z",
   "checkedAt": "2026-12-28T22:16:31.584Z"
 }
