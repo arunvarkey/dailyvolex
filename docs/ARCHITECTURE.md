@@ -4241,6 +4241,8 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     A collapse in Leverkusen that morning was missed too, and why is not known: no list kept a trace of it (only samples of
     what is refused are kept). THE WORLD (docs/HOURLY.md) is what found both.
 
+249. **What is new since a Reel that went out may stand beside it (28 December).** Cuba's answer to the bombing of Havana was refused as "on offer already", because the bombing itself, posted three hours before, was still in the day's list. A story marked as a new development is now let past one whose own Reel went out before it (`whyNotNew`, `lib/handmade.mjs`); beside one not posted yet it is still refused, and that one is told anew instead.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

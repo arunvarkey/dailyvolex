@@ -63,7 +63,10 @@ export function whyNotFit(s, story, { maps = {}, icons = {} } = {}) {
 export function whyNotNew(story, { posted = [], near = [], off = [] } = {}) {
   const same = off.find(x => [x.display, x.headline].some(h => h && h === (story.display || story.headline)));
   const out = reelOut(story, posted, toldAlready), pages = new Set(story.sources.map(x => pageOf(x.link)));
-  const twin = near.find(x => [x.link, ...(x.sources || []).map(y => y.link)].some(u => u && pages.has(pageOf(u)))
-    || [story.headline, story.original].some(h => toldAlready(h, [x.headline, x.original, x.display].filter(Boolean).map(title => ({ title })))));
+  /* A real new development of a story whose own Reel went out before it is not that story again: Cuba's answer was refused because the bombing it
+     answers, posted three hours earlier, still stood in the day's list (2026-12-28). One not posted yet is told anew in its own place instead. */
+  const before = x => story.development && posted.length && !!reelOut({ ...x, development: undefined }, posted.filter(r => Date.parse(r.posted) < Date.parse(story.published)), toldAlready);
+  const twin = near.find(x => !before(x) && [x.link, ...(x.sources || []).map(y => y.link)].some(u => u && pages.has(pageOf(u)))
+    || !before(x) && [story.headline, story.original].some(h => toldAlready(h, [x.headline, x.original, x.display].filter(Boolean).map(title => ({ title })))));
   return [...(out ? [`a Reel of it went out already: “${String(out.title).replace(/\s*\(reel\)$/, '')}”`] : []), ...(twin ? [`it is on offer already: “${twin.display || twin.headline}”`] : []), ...(same ? ['one taken off has this very headline, and its cards would be drawn from that one: word it another way'] : [])];
 }

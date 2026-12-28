@@ -12355,6 +12355,11 @@ ok('and the word above the headline follows the desk',
     && HM.whyNotNew(made, { posted: [{ kind: 'video', title: 'A huge mosaic turns up at Alexander’s school (reel)' }] }).length === 1
     && HM.whyNotNew(made, { near: [{ headline: 'Something else', link: 'https://www.one.example/a' }] }).length === 1
     && !HM.whyNotNew(made, { posted: [{ kind: 'video', title: 'Trains stop over fog (reel)' }], near: [{ headline: 'Trains stop over fog', link: 'https://n.example/1' }] }).length);
+  /* Cuba's answer to the bombing was refused as "on offer already": the bombing, whose Reel had gone out, stood in the same day's list (2026-12-28). */
+  { const old = { headline: 'Trains stop over fog', link: made.sources[0].link }, row = { kind: 'video', title: 'Trains stop over fog (reel)', posted: '2026-12-28T09:31:00Z' }, next = { ...made, development: 'The trains run again.', published: '2026-12-28T11:30:00Z' };
+    ok('what is new since a Reel that went out may be told beside it, and beside one not posted yet it may not', !HM.whyNotNew(next, { posted: [row], near: [old] }).length
+      && HM.whyNotNew(next, { posted: [], near: [old] }).length === 1 && HM.whyNotNew({ ...next, development: undefined }, { posted: [row], near: [old] }).length === 1
+      && HM.whyNotNew(next, { posted: [{ ...row, posted: '2026-12-28T11:45:00Z' }], near: [old] }).length === 1); }
   ok('one told again is not given the headline of the one taken off, whose lines its cards would be drawn from', HM.whyNotNew(made, { off: [{ headline: made.display || made.headline, withdrawn: 'wrong' }] }).length === 1
     && !HM.whyNotNew(made, { off: [{ headline: 'Another altogether', withdrawn: 'wrong' }] }).length);
   const tool = readFileSync(join(TEST_ROOT, 'automation/from-story.mjs'), 'utf8');
