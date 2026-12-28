@@ -2516,12 +2516,12 @@
           "ask": "Does a bus come to your village?",
           "send": "someone who is still unmarried",
           "picturePages": [
-            "now:https://www.patrika.com/tonk-news/human-angle-story-tonk-bus-does-not-come-village-that-boys-remain-unmarried-unique-complaint-hear-minister-surprised-21246021",
-            "now:https://www.amarujala.com/rajasthan/tonk-sankhana-village-bus-service-marriage-proposals-tina-dabi-2026-12-21",
-            "now:https://www.prabhatkhabar.com/education/ias-tina-dabi-viral-news-tonk-district-villagers-unique-demand",
-            "now:https://www.prabhatkhabar.com/education/ias-tina-dabi-viral-video-villager-bus-service-demand-tonk",
+            "https://en.wikipedia.org/wiki/Rajasthan_State_Road_Transport_Corporation",
+            "https://en.wikipedia.org/wiki/File:RSRTC_Volvo_Bus_Jodhpur_To_Delhi.jpg",
+            "https://en.wikipedia.org/wiki/Tonk%2C_India",
             "now:https://www.ibc24.in/country/viral-news-rajasthans-tonk-villagers-placed-an-unusual-demand-before-the-female-collector-3866057.html",
-            "now:https://haldwanilive.com/rajasthan-tonk-village-bus-service-marriage-problem/"
+            "now:https://haldwanilive.com/rajasthan-tonk-village-bus-service-marriage-problem/",
+            "now:https://www.amarujala.com/rajasthan/tonk-sankhana-village-bus-service-marriage-proposals-tina-dabi-2026-12-21"
           ],
           "scenes": [
             {
@@ -2564,6 +2564,20 @@
                   "label": "A family to meet the groom"
                 }
               ]
+            },
+            {
+              "say": 5,
+              "word": "two",
+              "kind": "list",
+              "title": "What the village waits for",
+              "items": [
+                {
+                  "label": "A regular bus"
+                },
+                {
+                  "label": "Marriage proposals"
+                }
+              ]
             }
           ],
           "byHand": true,
@@ -2603,7 +2617,18 @@
             "2f2d8d9d188cb0b6",
             "28b230546468e8b8",
             "a9a1a127e6eee4e4"
-          ]
+          ],
+          "pagesAt": "2026-12-28T07:45:14.351Z",
+          "pictureAt": [
+            {
+              "match": "RSRTC_",
+              "say": 2,
+              "word": "bus",
+              "again": true
+            }
+          ],
+          "where": "Sankhana · December 17",
+          "openWith": "Viral-News-Rajasthan-Tonk"
         },
         {
           "headline": "A Chennai artist builds the world's smallest ship in a bottle",
@@ -5678,7 +5703,7 @@
           "details": [
             "Sheikh Hasina came to the crossing at Petrapole, in West Bengal, on Monday, but could not enter Bangladesh.",
             "Bangladesh had put trucks across the road. It says she can come back only if India hands her over.",
-            "Reports differ on why she turned back. She says that she will try again, on a day she has yet to name."
+            "She turned back in tears, and says that she will try again next month. Reports differ on why she could not cross."
           ],
           "more": [
             [
@@ -5736,14 +5761,14 @@
             "She had ruled it for 15 years when students rose against her in 2024, and since she fled nobody had seen her in public.",
             "A court there sentenced her to death for the crackdown, in which the United Nations says up to 1,400 people were killed; she denies ordering it.",
             "But Bangladesh will take her only if India hands her over, and it had put trucks across the road.",
-            "She never got across, and now she says she will try again."
+            "She turned back in tears, and now she says she will try again next month."
           ],
           "whole": {
-            "news": "On Monday Sheikh Hasina went to Petrapole, on India's side of the border, saying she was going home to Bangladesh that day.",
+            "news": "She turned back in tears, and now she says she will try again next month.",
             "matters": "But Bangladesh will take her only if India hands her over, and it had put trucks across the road."
           },
           "development": "She went to the crossing on Monday and could not enter Bangladesh; she says that she will try again.",
-          "toldAt": "2026-12-28T07:24:56.653Z",
+          "toldAt": "2026-12-28T07:45:01.348Z",
           "looked": [
             {
               "say": "Sheikh Hasina went to the Petrapole crossing on Monday, December 28, 2026, saying that she would return to Bangladesh that day, but could not enter it and turned back.",
@@ -5788,20 +5813,33 @@
                 "https://www.aljazeera.com/news/2025/11/17/tension-high-as-bangladesh-tribunal-convicts-ex-pm-hasina",
                 "https://www.npr.org/2025/11/17/g-s1-98112/bangladesh-sheikh-hasina-verdict"
               ]
+            },
+            {
+              "say": "Sheikh Hasina was in tears as she turned back from the border at Petrapole on Monday, December 28, 2026.",
+              "from": [
+                "https://m.economictimes.com/news/international/world-news/sheikh-hasina-breaks-down-in-tears-at-india-border-as-bangladesh-blocks-her-return-says-will-try-again/articleshow/137100724.cms",
+                "https://najarbandi.in/sheikh-hasina-returns-from-petrapole-border/"
+              ]
+            },
+            {
+              "say": "She says that she will try again next month to enter Bangladesh.",
+              "from": [
+                "https://openthemagazine.com/world/sheikh-hasinas-bangladesh-return-bid-hits-a-wall-i-will-try-again-again-and-again",
+                "https://www.aajtak.in/india/news/story/sheikh-hasina-bangladesh-return-petrapole-benapole-border-next-month-plan-ntc-mnrd-smsr-2733025-2026-12-28"
+              ]
             }
           ],
           "send": "someone from Bengal",
           "picturePages": [
-            "now:https://www.tribuneindia.com/news/world/will-return-today-sheikh-hasina-enters-immigration-centre-at-petrapole-calls-for-lifting-of-awami-league-ban",
-            "now:https://www.tribuneindia.com/news/world/special-response-battalion-deployed-in-benapole-for-special-operation-amid-hasinas-planned-return",
-            "now:https://www.tribuneindia.com/news/world/dont-care-what-is-in-my-destiny-will-return-to-my-country-today-sheikh-hasina-steadfast-on-return-home",
             "now:https://www.thewall.in/west-bengal/hasina-returning-from-zero-point-stalled-at-petrapole-benapole-border-amid-unrest/tid/212944",
-            "now:https://tv9bangla.com/india/sheikh-hasina-denied-entry-at-bangladesh-return-from-zero-point-1371695.html",
-            "now:https://sangbad.net/news/26869",
-            "now:https://www.puberkalom.com/hasina-fails-to-re-enter-bangladesh-petrapole",
-            "now:https://najarbandi.in/sheikh-hasina-returns-from-petrapole-border/",
-            "now:https://www.dailywaadaa.com/bangladesh/2026/12/28/dateline-benapole-a-dictator-plots-a-return",
-            "now:https://www.onmanorama.com/news/world/2026/12/28/sheikh-hasina-border-return-tensions.html"
+            "now:https://m.economictimes.com/news/international/world-news/sheikh-hasina-breaks-down-in-tears-at-india-border-as-bangladesh-blocks-her-return-says-will-try-again/articleshow/137100724.cms",
+            "now:https://www.aajtak.in/india/news/story/sheikh-hasina-bangladesh-return-petrapole-benapole-border-next-month-plan-ntc-mnrd-smsr-2733025-2026-12-28",
+            "now:https://www.dailyexcelsior.com/back-in-frame-after-2-years-hasina-arrives-at-petrapole-border-ahead-of-planned-return-to-bangladesh/",
+            "now:https://uk.news.yahoo.com/ousted-bangladesh-pm-sheikh-hasina-055641405.html",
+            "https://www.moneycontrol.com/world/will-sheikh-hasina-be-arrested-or-stopped-at-border-4-possible-scenarios-as-she-plans-bangladesh-return-article-14112129.html",
+            "now:https://www.newsdrum.in/international/sheikh-hasina-petrapole-i-will-return-today-bangladesh-seals-benapole-12955969",
+            "now:https://www.tribuneindia.com/news/world/special-response-battalion-deployed-in-benapole-for-special-operation-amid-hasinas-planned-return",
+            "now:https://openthemagazine.com/world/sheikh-hasinas-bangladesh-return-bid-hits-a-wall-i-will-try-again-again-and-again"
           ],
           "scenes": [
             {
@@ -5866,29 +5904,48 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "pagesAt": "2026-12-28T07:25:08.317Z",
+          "pagesAt": "2026-12-28T07:45:14.254Z",
           "pictureAt": [
             {
-              "match": "cHJvZC1zb3J0ZC9tZWRpYWI0YzNiZjYwLTAyODUt",
+              "match": "YWU0OTRkOGUwLTAyODYt",
               "say": 1,
-              "word": "Monday",
-              "again": true
+              "word": "Monday"
             },
             {
-              "match": "cHJvZC1zb3J0ZC9tZWRpYTVmMTFmNDkwLTAyNzgt",
+              "match": "6b320dbcb3448",
+              "say": 1,
+              "word": "going"
+            },
+            {
+              "match": "hasina-news.jpg",
+              "say": 2,
+              "word": "She"
+            },
+            {
+              "match": "c01ef7bf4359",
+              "say": 2,
+              "word": "nobody"
+            },
+            {
+              "match": "YTVmMTFmNDkwLTAyNzgt",
               "say": 4,
               "word": "trucks"
+            },
+            {
+              "match": "137100724",
+              "say": 5,
+              "word": "tears"
             }
           ],
           "pictureHold": [
             {
-              "match": "cHJvZC1zb3J0ZC9tZWRpYWI0YzNiZjYwLTAyODUt",
+              "match": "statics.thewall.in",
               "at": 0.45,
               "top": 0
             }
           ],
           "where": "Petrapole, West Bengal · Monday",
-          "openWith": "cHJvZC1zb3J0ZC9tZWRpYWI0YzNiZjYwLTAyODUt",
+          "openWith": "statics.thewall.in",
           "moving": {
             "at": "2026-12-28T07:43:12.968Z",
             "made": "world-9-moving"
@@ -5934,6 +5991,26 @@
               "url": "https://s.yimg.com/lo/mysterio/api/c01ef7bf4359833b60cc398906363e2a0e70df36f71983a1c0cdb981c10086d8/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_independent_577%2Ff95af905bb33e425324fd4113994ce47.jpg",
               "page": "https://uk.news.yahoo.com/ousted-bangladesh-pm-sheikh-hasina-055641405.html"
             }
+          ],
+          "photoPassed": [
+            "https://img.mathrubhumi.com/view/acePublic/alias/contentid/1w26rvc8odo8qfwv2vh/0/latest-news-60-png.jpeg?$p=f162f31&f=16%3A9&w=1200&q=1",
+            "https://cdn3.wionews.com/prod/wion/images/2026/20261228/image-1798427100006.jpg?imwidth=1200&imheight=900",
+            "https://images.firstpost.com/uploads/2026/12/bangla1-2026-12-3b39d852b4fad1704f129cb32988e2c3.jpg?im=FitAndFill,width=1200,height=675",
+            "https://images.tv9bangla.com/wp-content/uploads/2026/12/Hasina-Return-India.jpg"
+          ],
+          "photoPassedLooks": [
+            "0d0b091a565441b3",
+            "6c4c983933335170",
+            "0b1d3d7d97ace817",
+            "290d7cfcb26acd13",
+            "1736263636775756",
+            "37d393f36b6bbbbb",
+            "91935d4959454745",
+            "5ab9b59c1a83d387"
+          ],
+          "revised": 3,
+          "pictureOld": [
+            "hasina-news.jpg"
           ]
         }
       ],
@@ -6007,7 +6084,7 @@
           ],
           "cover": "data/editions/2026-12-28-midday/world/9/slide-1.jpg",
           "small": "data/editions/2026-12-28-midday/world/9/small.jpg",
-          "drawn": "2026-12-28T07:25:00.613Z",
+          "drawn": "2026-12-28T07:45:18.856Z",
           "alts": "data/editions/2026-12-28-midday/world/9/alt.json",
           "caption": "data/editions/2026-12-28-midday/caption-world-9.txt",
           "commentOn": "",
@@ -8107,6 +8184,6 @@
     "4 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T07:35:14.133Z",
-  "revisedAt": "2026-12-28T07:43:12.968Z",
+  "revisedAt": "2026-12-28T07:45:01.348Z",
   "checkedAt": "2026-12-28T07:35:14.133Z"
 }
