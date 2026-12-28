@@ -11050,6 +11050,10 @@ ok('and the word above the headline follows the desk',
       return /\? null : \(S\.holds \|\| \[\]\)\[i\] \?\? \(whole\(img, i\) \? null : \(S\.faces/.test(src) && !/files \|\| \[\]\)\[i\] \|\| CLIPS/.test(src) && MO.askedOf(h) !== MO.askedOf({}) && MO.askedOf({}) === '[null,null,null]'
         && MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', holds: [0.25], tops: [0] }).holds[0] === 0.25 && MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', tops: [0] }).tops[0] === 0
         && /const topOf = pic => \(S\.tops \|\| \[\]\)\[pic\] \?\? \(S\.faces \|\| \[\]\)\[pic\]\?\.top \?\? S\.focusY/.test(src) && /fy0 = \(S\.tops \|\| \[\]\)\[OPEN\] \?\?/.test(src) && /fy = tall && over > 1 && \(S\.tops \|\| \[\]\)\[OPEN\] == null \? [^\n]* : fy0;/.test(src); })());
+    ok('a near shot of a picture held by hand is held where it was said to be, not at its top', (() => {
+      const src = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8'), code = src.slice(src.indexOf('function still(cut, img, pic, e, f) {'), src.indexOf('function shots(t) {'));
+      const at = (S, f) => new Function('S', 'PERSON', 'W', 'PHOTO_H', 'clamp', code + ';return m => still({ move: m }, { width: 600, height: 720 }, 0, 0.5, ' + f + ').fy')(S, [], 880, 880, x => Math.max(0, Math.min(1, x)));
+      return ['closeL', 'closeR', 'nearL', 'nearR', 'closer', 'named'].every(m => at({ tops: [0.5] }, 0.5)(m) === 0.5 && at({}, 0.42)(m) === 0.14); })());
     ok('of a picture with somebody in it who is not to be seen, only the part said by hand is shown, everywhere; and nobody else\'s copy comes in whole', (() => {
       const st = { pictureCut: [{ match: 'dogpic-1', box: [0, 0.44, 1, 0.56] }] }, src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'), tool = readFileSync(join(TEST_ROOT, 'automation/scenes.mjs'), 'utf8');
       return MO.cutFor(st, 'https://x.org/dogpic-1.jpg?w=1200')?.[1] === 0.44 && MO.cutFor(st, 'https://x.org/other.jpg') === null && MO.cutFor({}, 'https://x.org/dogpic-1.jpg') === null

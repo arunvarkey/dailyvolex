@@ -4245,6 +4245,8 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 
 250. **A Reel is put in within seconds again (28 December).** A finished film waited ten minutes to be saved, and three more behind it six each, while the next batch could not start. The run works in a copy that holds one commit; when a merge had landed on main meanwhile, `git fetch` followed its other parent back past the start of that copy, and brought down every picture the channel ever made. The save steps now fetch the newest commit alone (`--depth=1`, `motion.yml`, `reports.yml`, `push-data.sh` where the copy is a run's). Tried on a small copy with a merge in it: one commit where it had been the whole line.
 
+251. **A close shot keeps to where a hand put it (28 December).** "His eyes are pink" was said over the ears of the white panda: a near shot stays at the top of a photograph, where heads are, unless the page found a face — and it finds none on an animal. What `scenes.mjs --hold "part|across|down"` says is now taken for known in every shot, not in the opening alone (`motion-frame.html`, `still`).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

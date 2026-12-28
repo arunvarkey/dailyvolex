@@ -202,7 +202,8 @@ function still(cut, img, pic, e, f) {
   const long = img.width / img.height > 1.45;
   // A near shot keeps to the upper part of the picture, where heads are: the soldier's son stood without his (2026-12-22).
   // (Where the face was found, that is where it keeps to: low in the picture, turned aside or not.)
-  const known = (S.faces || [])[pic] != null, head = known ? f : Math.min(f, 0.14);
+  // Said by hand (scenes.mjs --hold), it is known as well: “His eyes are pink” was said over a white panda's ears (2026-12-28).
+  const known = (S.faces || [])[pic] != null || (S.tops || [])[pic] != null, head = known ? f : Math.min(f, 0.14);
   // The poster of a drawn Reel is one thing in the middle of a page: nearer to it, and never past it.
   if (S.plate && !(S.scenes || [])[pic]) { const l = /L$|across/.test(cut.move), r = /R$|back/.test(cut.move); return { img, pic, zoom: (l || r ? 1.14 : 1.02) + 0.07 * e, fx: 0.5 + (l ? -1 : r ? 1 : 0) * (0.28 - 0.2 * e), fy: 0.4, still: true }; }
   switch (cut.move) {
