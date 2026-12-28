@@ -5654,6 +5654,11 @@ await (async () => {
       a.insights.views === 1201 && a.insights.watched === 8.9 && !('skipped' in a.insights) && n === 3 && asked.length === 4 && !('watched' in b.insights));
   }
   {
+    { const { learntOf } = await import('./study.mjs'), at = '2026-12-28T13:00:00Z', reel = (view_count, caption) => ({ media_product_type: 'REELS', view_count, like_count: 1, caption, timestamp: at });
+      const page = k => ({ username: 'secretname' + k, media: [...Array(9)].map((_, i) => reel(100 * k, 'A minister said something')).concat(reel(1000 * k, 'How did a tiger get in? @somebody saw it')) });
+      const l = learntOf([page(1), page(500), { username: 'few', media: [reel(1, 'x')] }], { least: 2 });
+      ok('what went far is learnt across pages of every size, and no page is named', l.reels === 20 && l.every.far === 10 && l.ways['first line'][0].is === 'a question' && l.ways['first line'][0].far === 100 && l.ways.about.find(x => x.is === 'animals')?.middle === 10
+        && l.best[0].times === 10 && !/secretname|@somebody/.test(JSON.stringify(l)), JSON.stringify(l.ways.about)); }
     { const { inTurns } = await import('./insights.mjs'), done = []; let now = 0, most = 0;
       await inTurns([1, 2, 3, 4, 5, 6, 7, 8], 3, async x => { most = Math.max(most, ++now); await new Promise(r => setTimeout(r, 2)); now--; done.push(x); });
       ok('posts are asked about a few at a time, each once', most === 3 && done.sort().join('') === '12345678'); }

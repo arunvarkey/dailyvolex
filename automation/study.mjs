@@ -62,6 +62,30 @@ export function toLookAt(media, n) {
   return [...best.map(m => ({ ...m, times: score(m) / mid, best: true })), ...usual.map(m => ({ ...m, times: score(m) / mid }))];
 }
 
+/* What the Reels that went far beyond their own page's usual have in common, across all the pages together and naming none: each Reel is
+   set beside the middle one of its own page, so a page of ten million and one of ten thousand count alike. (The owner, 28 December 2026:
+   "make sure you learn from other instagram profiles".) Pure. */
+export function learntOf(accounts, { least = 25 } = {}) {
+  const all = [];
+  for (const a of accounts || []) {
+    const reels = (a.media || []).filter(m => m.media_product_type === 'REELS' && (m.view_count > 0 || m.like_count > 0));
+    const by = reels.filter(m => m.view_count > 0).length > reels.length / 2 ? 'view_count' : 'like_count', mid = median(reels.map(m => m[by] || 0));
+    if (reels.length < 8 || !mid) continue;
+    for (const m of reels) if (m[by] > 0) all.push({ times: m[by] / mid, line: String(m.caption || '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?।])\s/)[0], caption: String(m.caption || ''), at: m.timestamp, seconds: m.seconds });
+  }
+  const hour = r => new Date(Date.parse(r.at) + 19800e3).getUTCHours(), w = r => r.line.split(/\s+/).filter(Boolean).length, tags = r => (r.caption.match(/#/g) || []).length;
+  const about = { animals: /tiger|elephant|dog|cat|bird|snake|leopard|lion|animal|whale|shark/i, 'police or court': /police|court|arrest|jail|accused|murder/i, politics: /minister|\bPM\b|election|parliament|congress|\bBJP\b|president|trump/i, sport: /cricket|match|wicket|goal|kohli|rohit|dhoni|IPL|football|world cup/i,
+    'film and stars': /film|movie|actor|actress|trailer|bollywood|song|singer/i, money: /₹|rupee|crore|lakh|price|tax|bank|salary|\$/i, 'weather or disaster': /rain|flood|snow|storm|fire|quake|landslide|heat/i, 'one person\'s story': /\b(?:he|she|his|her|man|woman|mother|father|boy|girl|year-old)\b/i, science: /scientist|space|nasa|isro|planet|study|research/i };
+  const ways = { hour: r => (hour(r) < 9 ? 'before 9 am India' : hour(r) < 13 ? '9 am to 1 pm' : hour(r) < 17 ? '1 to 5 pm' : hour(r) < 21 ? '5 to 9 pm' : 'after 9 pm'), 'first line': r => (/\?/.test(r.line) ? 'a question' : /\d/.test(r.line) ? 'a number in it' : 'neither'),
+    'first line, words': r => (w(r) <= 6 ? '6 or fewer' : w(r) <= 12 ? '7 to 12' : w(r) <= 20 ? '13 to 20' : 'more'), hashtags: r => (tags(r) === 0 ? 'none' : tags(r) <= 5 ? '1 to 5' : 'more than 5'), caption: r => (r.caption.length < 150 ? 'short' : r.caption.length < 600 ? 'middling' : 'long'),
+    language: r => (/[\u0900-\u0D7F]/.test(r.caption) ? 'an Indian script in it' : 'English letters only') };
+  const say = l => ({ n: l.length, middle: +median(l.map(r => r.times)).toFixed(2), far: +(100 * l.filter(r => r.times >= 3).length / l.length).toFixed(1) });
+  const out = {};
+  for (const [k, f] of Object.entries(ways)) { const g = {}; for (const r of all) (g[f(r)] ??= []).push(r); out[k] = Object.entries(g).filter(([, l]) => l.length >= least).map(([is, l]) => ({ is, ...say(l) })).sort((a, b) => b.far - a.far); }
+  out.about = Object.entries(about).map(([is, re]) => [is, all.filter(r => re.test(r.caption.slice(0, 200)))]).filter(([, l]) => l.length >= least).map(([is, l]) => ({ is, ...say(l) })).sort((a, b) => b.far - a.far);
+  return { reels: all.length, every: all.length ? say(all) : null, ways: out, best: [...all].sort((a, b) => b.times - a.times).slice(0, 40).map(r => ({ times: +r.times.toFixed(1), line: r.line.replace(/@[\w.]+/g, '@…').slice(0, 130) })) };
+}
+
 async function main() {
   // A key for reading only, where the owner has made one: the one that posts is then not used here. (Not one of an Instagram login: it is told of nobody else's account.)
   const stats = /^IG/.test(process.env.IG_STATS_TOKEN || '') ? null : process.env.IG_STATS_TOKEN, key = stats || process.env.IG_ACCESS_TOKEN, me = process.env.IG_USER_ID, out = arg('out', 'work/study'), films = Number(arg('films', 4));
@@ -118,6 +142,12 @@ async function main() {
     try { ours.month = await ask(`${me}/insights`, { metric: 'reach,views,profile_views,accounts_engaged,follows_and_unfollows', period: 'day', metric_type: 'total_value', since: String(Math.floor(Date.now() / 1000) - 14 * 86400), until: String(Math.floor(Date.now() / 1000)) }, key); } catch (e) { ours.monthWhy = e.message; }
   } catch (e) { console.log(`ours: not read — ${e.message}`); }
 
+  const learnt = learntOf(accounts);
+  if (learnt.reels) {
+    console.log(`LEARNT from ${learnt.reels} Reels of ${accounts.length} pages: ${learnt.every.far}% went three times past their page's middle`);
+    for (const [k, l] of Object.entries(learnt.ways)) console.log(`LEARNT ${k}: ${l.map(x => `${x.is} ${x.far}% (middle ${x.middle}, ${x.n})`).join(' · ')}`);
+    for (const b of learnt.best) console.log(`LEARNT BEST ${b.times} times | ${b.line}`);
+  }
   const jobs = accounts.flatMap(a => toLookAt(a.media, films).map((m, i) => ({ a, m, i })));
   if (ours) jobs.push(...toLookAt(ours.media, films).map((m, i) => ({ a: ours, m, i })));
   let next = 0;
