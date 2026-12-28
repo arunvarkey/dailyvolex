@@ -7509,17 +7509,17 @@
           "hook": "Cuba has answered America, and so far only in words.",
           "told": [
             "Its president, Miguel Díaz-Canel, says that one person was hurt when the port of Havana was bombed early on Monday.",
-            "He calls it limited but completely unjustified, and says that his forces are fully ready to fight off another attack.",
-            "But in the same statement he promises to do everything possible to stop this from growing, while keeping the right to defend his country.",
-            "US officials say that no more strikes are planned either, unless Havana hits back.",
+            "He calls the attack limited but completely unjustified, and says that his forces are fully ready to fight off another.",
+            "But in Miami, Cuban Americans came out in the night with flags, pots and pans, to cheer for it.",
+            "US officials say no more strikes are planned unless Cuba hits back, and he promises to do everything possible to keep this from growing.",
             "So what comes next hangs on whether either of them moves first."
           ],
           "whole": {
-            "news": "But in the same statement he promises to do everything possible to stop this from growing, while keeping the right to defend his country.",
+            "news": "He calls the attack limited but completely unjustified, and says that his forces are fully ready to fight off another.",
             "matters": "So what comes next hangs on whether either of them moves first."
           },
           "development": "Cuba's president answered the American strike: one person hurt, his forces ready, and a promise to try to avoid an escalation.",
-          "toldAt": "2026-12-28T12:01:42.969Z",
+          "toldAt": "2026-12-28T12:32:02.928Z",
           "looked": [
             {
               "say": "Cuban President Miguel Díaz-Canel said one person was injured in the US strike on Havana on December 28, 2026.",
@@ -7555,6 +7555,13 @@
                 "https://www.cbsnews.com/news/cuba-us-military-strikes/",
                 "https://www.nbcchicago.com/news/national-international/live-updates-us-launches-strike-against-cuba/4033419/"
               ]
+            },
+            {
+              "say": "In Miami, Cuban Americans gathered in the night with flags, pots and pans to celebrate the US strike.",
+              "from": [
+                "https://www.local10.com/news/local/2026/12/28/cuban-americans-celebrate-outside-versailles-in-miami-after-trump-announces-military-strike-on-cuba/",
+                "https://www.wesh.com/article/miami-celebrates-us-strikes-cuba/74801961"
+              ]
             }
           ],
           "send": "someone who follows world news",
@@ -7577,35 +7584,45 @@
               "word": "one",
               "kind": "number",
               "big": "One person hurt",
-              "small": "Cuba's president says",
-              "icon": "hospital"
+              "small": "Cuba’s president says",
+              "icon": "hospital",
+              "stay": true
+            },
+            {
+              "say": 2,
+              "word": "forces",
+              "kind": "number",
+              "big": "Ready to fight",
+              "small": "he says of his forces",
+              "icon": "shield"
             },
             {
               "say": 3,
-              "word": "statement",
-              "kind": "list",
-              "title": "What Cuba says",
-              "items": [
+              "word": "Miami",
+              "kind": "map",
+              "map": "world",
+              "marks": [
                 {
-                  "label": "Its forces: ready to fight"
-                },
-                {
-                  "label": "Its wish: to stop it growing"
+                  "id": "us",
+                  "label": "Miami",
+                  "ll": [
+                    25.77,
+                    -80.2
+                  ]
                 }
-              ],
-              "stay": true
+              ]
             },
             {
               "say": 4,
               "word": "no",
               "kind": "list",
-              "title": "What the US says",
+              "title": "What each side says",
               "items": [
                 {
-                  "label": "No more strikes for now"
+                  "label": "The US: no more for now"
                 },
                 {
-                  "label": "Unless Cuba hits back"
+                  "label": "Cuba: it will try to stop this"
                 }
               ],
               "stay": true
@@ -7659,7 +7676,45 @@
               "url": "https://s.yimg.com/lo/mysterio/api/d2b80559b71846b6fc4c46de3d601feb1981ccd7657c91c6dc56f9fa04a3891f/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_independent_577%2Fa7e8e3e736de1107026486d29253b459.jpg",
               "page": "https://au.news.yahoo.com/us-cuba-strikes-latest-trump-072256677.html"
             }
-          ]
+          ],
+          "revised": 2,
+          "onlyPictures": [
+            "images/864977",
+            "MMSRMDN2VZHCRCRKZ6NQ7LXVHQ",
+            "lc-img-79731019",
+            "lc-img-cc8eb94e",
+            "lc-img-8be896a4",
+            "lc-img-8d02e86d"
+          ],
+          "openWith": "MMSRMDN2VZHCRCRKZ6NQ7LXVHQ",
+          "pictureAt": [
+            {
+              "match": "lc-img-8be896a4",
+              "say": 1,
+              "word": "Its"
+            },
+            {
+              "match": "images/864977",
+              "say": 2,
+              "word": "He"
+            },
+            {
+              "match": "lc-img-79731019",
+              "say": 3,
+              "word": "night"
+            },
+            {
+              "match": "lc-img-cc8eb94e",
+              "say": 3,
+              "word": "cheer"
+            },
+            {
+              "match": "lc-img-8d02e86d",
+              "say": 5,
+              "word": "So"
+            }
+          ],
+          "where": "Havana · Monday"
         }
       ],
       "posts": [
@@ -11088,6 +11143,6 @@
     "1 of 9 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T12:01:42.969Z",
-  "revisedAt": "2026-12-28T12:31:03.710Z",
+  "revisedAt": "2026-12-28T12:32:02.929Z",
   "checkedAt": "2026-12-28T12:01:42.969Z"
 }
