@@ -2373,6 +2373,11 @@
             {
               "url": "https://thenewsmill.com/wp-content/uploads/2026/12/500-farmers-protest-in-mayiladuthurai-seeking-drought-relief.jpg",
               "page": "https://thenewsmill.com/2026/12/500-farmers-protest-in-mayiladuthurai-seeking-drought-relief/"
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Mettur_dam.jpg/1920px-Mettur_dam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Mettur_Dam",
+              "file": true
             }
           ],
           "photoPassed": [
@@ -2418,7 +2423,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-28T04:01:22.448Z",
+            "at": "2026-12-28T04:24:32.630Z",
             "made": "india-13-moving"
           }
         },
@@ -3339,11 +3344,11 @@
           "caption": "data/editions/2026-12-28/caption-india-13-moving.txt",
           "alts": "",
           "coverKey": "1|Rice, watered by tanker",
-          "drawn": "2026-12-28T04:01:22.448Z",
+          "drawn": "2026-12-28T04:24:32.630Z",
           "seconds": 45,
           "checked": null,
           "motion": {
-            "made": "2026-12-28T04:01:22.448Z",
+            "made": "2026-12-28T04:24:32.630Z",
             "script": "Tamil Nadu’s farmers want ₹35,000 for every acre they have lost.",
             "headline": "Tamil Nadu farmers water withering rice from tankers as drought is declared",
             "figures": [
@@ -3354,7 +3359,7 @@
             "cut": 3,
             "form": 21,
             "signOff": "Is rice getting dearer where you live?",
-            "asked": "[null,[{\"match\":\"Mettur_Dam\",\"say\":1,\"word\":\"dam\"},{\"match\":\"1724611-thanjavur\",\"say\":3,\"word\":\"withering\"}],null,{\"where\":\"Tamil Nadu · This month\"}]",
+            "asked": "[null,[{\"match\":\"Mettur_Dam\",\"say\":1,\"word\":\"dam\"},{\"match\":\"1724611-thanjavur\",\"say\":3,\"word\":\"withering\"},{\"match\":\"500-farmers-protest\",\"say\":3,\"word\":\"say\"},{\"match\":\"500-farmers-protest\",\"say\":5,\"word\":\"rupees\"}],null,{\"where\":\"Tamil Nadu · This month\"}]",
             "pagesAt": "2026-12-28T03:40:48.845Z",
             "send": "someone who eats rice every day",
             "better": [
@@ -3365,11 +3370,11 @@
               "No advert, no logo and no chart is taken for a photograph"
             ],
             "measured": {
-              "shot": 3.2,
+              "shot": 3.33,
               "wpm": 173,
               "sharp": 1200,
               "asks": 2,
-              "mine": 0.37,
+              "mine": 0.33,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
@@ -3380,7 +3385,7 @@
             },
             "hook": "They are watering rice fields from tanker lorries.",
             "heard": 0.9494620811287479,
-            "look": "top",
+            "look": "frame",
             "mood": "alarm",
             "music": "news bed, urgent",
             "shown": [
@@ -3390,19 +3395,19 @@
               ],
               [
                 3.1,
+                4
+              ],
+              [
+                5.1,
+                4
+              ],
+              [
+                7.5,
                 3
               ],
               [
-                6.3,
-                2
-              ],
-              [
-                8.7,
-                0
-              ],
-              [
-                11.6,
-                2
+                10.3,
+                3
               ],
               [
                 13.7,
@@ -3410,11 +3415,11 @@
               ],
               [
                 16.9,
-                4
+                5
               ],
               [
                 18.7,
-                4
+                5
               ],
               [
                 20.7,
@@ -3426,30 +3431,30 @@
               ],
               [
                 25,
-                5
-              ],
-              [
-                27.6,
-                5
-              ],
-              [
-                29.6,
                 6
               ],
               [
-                31.5,
-                6
-              ],
-              [
-                33.4,
+                26.8,
                 2
               ],
               [
-                35.8,
+                29.6,
+                7
+              ],
+              [
+                31.5,
+                7
+              ],
+              [
+                33.4,
                 0
               ],
               [
-                38.4,
+                36.2,
+                2
+              ],
+              [
+                39.1,
                 2
               ]
             ],
@@ -3523,13 +3528,20 @@
                 "pageUrl": "https://thenewsmill.com/2026/12/500-farmers-protest-in-mayiladuthurai-seeking-drought-relief/",
                 "look": "81c1836353c8fcf4",
                 "middle": "880849c191dcf4f4"
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Mettur_dam.jpg/1920px-Mettur_dam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Mettur_Dam",
+                "look": "4f0d981c78261c5e",
+                "middle": "db043cbff5671e9f",
+                "file": true
               }
             ],
             "ear": {
               "heard": 0.975,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -6449,7 +6461,7 @@
     "Feeds that failed: newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it; gnews-sports: HTTP 429",
     "5 of 14 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-28T04:23:02.942Z",
+  "revisedAt": "2026-12-28T04:24:32.630Z",
   "checkedAt": "2026-12-28T04:08:05.707Z",
   "toppedAt": "2026-12-28T04:08:05.707Z"
 }
