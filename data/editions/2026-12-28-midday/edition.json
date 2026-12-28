@@ -3093,7 +3093,21 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-28T07:59:11.214Z",
+            "made": "india-12-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://static.prudentmedia.in/thegoan/uploads/news/157139_ZZ-KONKANI.jpeg",
+              "page": "https://www.thegoan.net/goa-news/historic-konkani-sings-its-way-into-guinness-record/157139.html"
+            },
+            {
+              "url": "https://imgs.etvbharat.com/etvbharat/prod-images/16-11-2026/1200-675-28121649-825-28121649-1794823698935.jpg",
+              "page": "https://www.etvbharat.com/en/state/mangaluru-konkani-singing-marathon-guinness-world-record-enn26111603898"
+            }
+          ]
         }
       ],
       "posts": [
@@ -4377,6 +4391,218 @@
             ],
             "ear": {
               "heard": 0.991,
+              "bad": []
+            },
+            "tries": 1
+          }
+        },
+        {
+          "kind": "video",
+          "id": "india-12-moving",
+          "of": "india-12",
+          "story": "Nearly nine feet of hair, and other world records India set in 2026",
+          "files": [
+            "data/editions/2026-12-28-midday/india/12/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-28-midday/india/12/moving-cover.jpg",
+          "poster": "data/editions/2026-12-28-midday/india/12/moving-cover.jpg",
+          "small": "data/editions/2026-12-28-midday/india/12/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-28-midday/caption-india-12-moving.txt",
+          "alts": "",
+          "coverKey": "1|271.5 centimetres of hair",
+          "drawn": "2026-12-28T07:59:11.214Z",
+          "seconds": 44,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-28T07:59:11.214Z",
+            "script": "Renu Dhariyal of Uttarakhand has let her hair grow since 2015, and it is 271.5 cm long.",
+            "headline": "Nearly nine feet of hair, and other world records India set in 2026",
+            "figures": [
+              "9"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 21,
+            "signOff": "Which of these could you do?",
+            "asked": "[null,null,null]",
+            "send": "someone who never gives up",
+            "better": [
+              "The opening comes closer to a face and keeps the whole of it, hair to chin",
+              "An animal, a building or a thing that is named is shown as it is named",
+              "A few people counted stand in a row, and no date runs off the page",
+              "Nobody's face is on the screen under words about a crime",
+              "No advert, no logo and no chart is taken for a photograph"
+            ],
+            "measured": {
+              "shot": 3.3,
+              "wpm": 166,
+              "sharp": 945,
+              "asks": 2,
+              "mine": 0.34,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 3.94,
+              "quiet": false
+            },
+            "hook": "Her hair is longer than your front door is tall.",
+            "strap": {
+              "where": "Uttarakhand",
+              "on": 1,
+              "opens": 0
+            },
+            "heard": 0.9171173982386797,
+            "look": "frame",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.1,
+                1
+              ],
+              [
+                5.2,
+                1
+              ],
+              [
+                7,
+                2
+              ],
+              [
+                10.3,
+                0
+              ],
+              [
+                13.1,
+                1
+              ],
+              [
+                16,
+                0
+              ],
+              [
+                18,
+                0
+              ],
+              [
+                20.7,
+                3
+              ],
+              [
+                23.1,
+                3
+              ],
+              [
+                25.9,
+                4
+              ],
+              [
+                28.9,
+                1
+              ],
+              [
+                31.6,
+                0
+              ],
+              [
+                34.2,
+                1
+              ],
+              [
+                36.8,
+                0
+              ],
+              [
+                38.9,
+                5
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              3.4,
+              13.1,
+              17.1,
+              24.5,
+              31.6
+            ],
+            "narration": "Her hair is longer than your front door is tall. Renu Dhariyal, from Uttarakhand, has let it grow since 2015, and at 271.5 centimetres it is now the longest on any living woman. But hers is not the strangest world record to come to India this year. In Dharwad, Amar Kale painted a picture twice the size of a badminton court, and he did it with chilli and turmeric. In Mangaluru, people sang in Konkani for 12 days and 12 hours, one song after another, day and night. And Sufiya Sufi went from Kanyakumari to Kashmir on foot, running, in 68 days and 23 hours, so what these records share is patience.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "271.5",
+                "kind": "bars",
+                "title": "How long is that?",
+                "items": [
+                  {
+                    "label": "A front door",
+                    "n": 210
+                  },
+                  {
+                    "label": "Her hair",
+                    "n": 271.5
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "badminton",
+                "kind": "number",
+                "big": "2 courts",
+                "small": "of badminton, painted in spices",
+                "icon": "hammer"
+              },
+              {
+                "say": 4,
+                "word": "12",
+                "kind": "number",
+                "big": "12 days",
+                "small": "of singing, day and night",
+                "icon": "clock"
+              },
+              {
+                "say": 5,
+                "word": "patience",
+                "kind": "list",
+                "title": "What it took",
+                "items": [
+                  {
+                    "label": "The hair: since 2015"
+                  },
+                  {
+                    "label": "The run: 68 days"
+                  },
+                  {
+                    "label": "The song: 12 days"
+                  },
+                  {
+                    "label": "The painting: 10 hours"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://static.prudentmedia.in/thegoan/uploads/news/157139_ZZ-KONKANI.jpeg",
+                "pageUrl": "https://www.thegoan.net/goa-news/historic-konkani-sings-its-way-into-guinness-record/157139.html",
+                "look": "620f1e1e18383d06",
+                "middle": "0f0e1f1e18383c3e"
+              },
+              {
+                "url": "https://imgs.etvbharat.com/etvbharat/prod-images/16-11-2026/1200-675-28121649-825-28121649-1794823698935.jpg",
+                "pageUrl": "https://www.etvbharat.com/en/state/mangaluru-konkani-singing-marathon-guinness-world-record-enn26111603898",
+                "look": "b8bf6f1b1b272305",
+                "middle": "787aefba9a4a4ad1"
+              }
+            ],
+            "ear": {
+              "heard": 1,
               "bad": []
             },
             "tries": 1
@@ -7985,6 +8211,6 @@
     "4 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T07:35:14.133Z",
-  "revisedAt": "2026-12-28T07:56:10.359Z",
+  "revisedAt": "2026-12-28T07:59:11.214Z",
   "checkedAt": "2026-12-28T07:35:14.133Z"
 }
