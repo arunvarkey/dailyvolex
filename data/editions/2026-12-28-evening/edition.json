@@ -11437,14 +11437,14 @@
             "It has happened before: they were cut in 1961, and it took 54 years until the embassies opened again, in 2015.",
             "But this time ordinary people feel it at once, because the flights bringing deported Cubans back to the island are stopped too.",
             "President Trump says the strike took out Cuba's offensive weapons, while the minister says that it never had any.",
-            "One person was hurt, Cuba says, and it is asking the United Nations to meet urgently."
+            "One person was hurt, Cuba says, and Trump warns that he is not finished if talks fail, while Cuba denies there have been any."
           ],
           "whole": {
             "news": "Foreign Minister Bruno Rodríguez broke off relations with the United States on Monday, hours after it bombed the port of Havana.",
             "matters": "But this time ordinary people feel it at once, because the flights bringing deported Cubans back to the island are stopped too."
           },
           "development": "Cuba broke off diplomatic relations with the United States hours after the strike, and stopped the flights that bring deported Cubans home.",
-          "toldAt": "2026-12-28T15:38:31.015Z",
+          "toldAt": "2026-12-28T16:06:13.877Z",
           "looked": [
             {
               "say": "Cuban Foreign Minister Bruno Rodríguez announced on Monday, December 28, 2026, that Cuba is breaking off diplomatic relations with the United States.",
@@ -11501,6 +11501,20 @@
                 "https://www.local10.com/news/world/2026/12/28/diaz-canel-reports-1-injured-during-us-strike-in-havana/",
                 "https://jbiznews.com/cuba-president-diaz-canel-combat-ready-one-injured-us-strike/"
               ]
+            },
+            {
+              "say": "Trump said on Monday that the United States is not finished with Cuba if talks fail.",
+              "from": [
+                "https://www.inquisitr.com/cuba-severs-diplomatic-ties-us-airstrikes/",
+                "https://www.yahoo.com/news/politics/live/trump-says-he-ordered-us-to-launch-precision-strike-on-cuba-live-updates-143038679.html"
+              ]
+            },
+            {
+              "say": "Cuba's foreign minister denies that there have been any talks with the United States before, during or after the strike.",
+              "from": [
+                "https://havanatimes.org/news/cuba-breaks-diplomatic-relations-with-the-united-states/",
+                "https://www.timesofisrael.com/liveblog_entry/cuban-foreign-minister-denies-any-talks-with-washington"
+              ]
             }
           ],
           "send": "someone who follows world news",
@@ -11537,7 +11551,8 @@
                   "y": "2026",
                   "t": "Cut once more"
                 }
-              ]
+              ],
+              "stay": true
             },
             {
               "say": 3,
@@ -11545,11 +11560,12 @@
               "kind": "number",
               "big": "No flights",
               "small": "for Cubans being sent back",
-              "icon": "plane"
+              "icon": "plane",
+              "stay": true
             },
             {
               "say": 4,
-              "word": "weapons",
+              "word": "offensive",
               "kind": "list",
               "title": "What each side says",
               "items": [
@@ -11561,6 +11577,20 @@
                 }
               ],
               "stay": true
+            },
+            {
+              "say": 5,
+              "word": "denies",
+              "kind": "list",
+              "title": "Have they talked?",
+              "items": [
+                {
+                  "label": "Trump: yes, and not finished"
+                },
+                {
+                  "label": "Cuba: no, not at all"
+                }
+              ]
             }
           ],
           "byHand": true,
@@ -11587,6 +11617,54 @@
               "url": "https://www.local10.com/resizer/v2/MMSRMDN2VZHCRCRKZ6NQ7LXVHQ.jpg?auth=2a64c18777362b6673d3bbb397974c95dd0332898c375f93c03628832b4eef32&width=1200",
               "page": "https://www.local10.com/news/world/2026/12/28/diaz-canel-reports-1-injured-during-us-strike-in-havana/"
             }
+          ],
+          "revised": 3,
+          "pictureAt": [
+            {
+              "match": "ed1b27c0",
+              "say": 1,
+              "word": "Foreign"
+            },
+            {
+              "match": "261228-cuba-rs",
+              "say": 1,
+              "word": "bombed"
+            },
+            {
+              "match": "MMSRMDN2VZ",
+              "say": 2,
+              "word": "happened"
+            },
+            {
+              "match": "261228-cuba-rs",
+              "say": 3,
+              "word": "ordinary",
+              "again": true
+            },
+            {
+              "match": "7320bc5e",
+              "say": 4,
+              "word": "President"
+            },
+            {
+              "match": "MMSRMDN2VZ",
+              "say": 5,
+              "word": "person",
+              "again": true
+            },
+            {
+              "match": "7320bc5e",
+              "say": 5,
+              "word": "Trump",
+              "again": true
+            }
+          ],
+          "openWith": "ed1b27c0",
+          "onlyPictures": [
+            "ed1b27c0",
+            "7320bc5e",
+            "261228-cuba-rs",
+            "MMSRMDN2VZ"
           ]
         }
       ],
@@ -17028,6 +17106,6 @@
     "6 of 38 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T15:38:31.015Z",
-  "revisedAt": "2026-12-28T16:04:32.442Z",
+  "revisedAt": "2026-12-28T16:06:13.877Z",
   "checkedAt": "2026-12-28T15:38:31.015Z"
 }
