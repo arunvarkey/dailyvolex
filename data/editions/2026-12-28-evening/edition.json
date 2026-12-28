@@ -11599,16 +11599,18 @@
           "ask": "What would you name him?",
           "send": "someone who loves pandas",
           "picturePages": [
-            "now:https://petapixel.com/2026/12/21/camera-traps-capture-first-known-white-giant-panda-to-survive-into-adulthood/",
-            "now:https://fstoppers.com/nature/camera-traps-tracked-rare-white-giant-panda-adulthood-over-seven-years-906117",
             "now:https://phys.org/news/2026-12-rare-white-giant-panda-odds.html",
+            "now:https://petapixel.com/2026/12/21/camera-traps-capture-first-known-white-giant-panda-to-survive-into-adulthood/",
             "now:https://www.science.org/content/article/first-all-white-adult-panda-spotted-wild",
             "now:https://www.sohu.com/a/1115224411_121948415",
             "now:https://news.qq.com/rain/a/20261215A08YJ200",
-            "now:https://impactful.ninja/worlds-only-known-all-white-giant-panda-survives-into-adulthood",
             "now:https://asiadaily.org/news/23976/",
-            "now:https://www.urdupoint.com/weird/en/story/405.html",
-            "now:https://www.express-gazette.com/science-space/rare-albino-giant-panda-found-alive-seven-years-after-first-camera-trap-sighting-289467"
+            "now:https://www.aol.co.uk/articles/rare-white-panda-china-makes-050046000.html",
+            "now:https://www.dukagjini.com/en/2026/12/chinas-white-panda-survives-adulthood/",
+            "now:https://www.guancha.cn/politics/2026_05_23_818112.shtml",
+            "now:https://news.china.com/socialgd/10000169/20260522/49509690.html",
+            "now:https://app.xinhuanet.com/news/article.html?articleId=202605225ac8391b7b7b491d850d5d92256fb1c8",
+            "now:https://m.gdzjdaily.com.cn/p/2962891.html"
           ],
           "scenes": [
             {
@@ -11639,7 +11641,8 @@
                 {
                   "label": "Not known: no test yet"
                 }
-              ]
+              ],
+              "stay": true
             },
             {
               "say": 5,
@@ -11647,7 +11650,8 @@
               "kind": "number",
               "big": "July 2024",
               "small": "a second white one, seen once",
-              "icon": "paw-print"
+              "icon": "paw-print",
+              "stay": true
             }
           ],
           "byHand": true,
@@ -11683,6 +11687,33 @@
             {
               "url": "https://asiadaily.org/media/uploads/2026/12/23976-1201182318.webp",
               "page": "https://asiadaily.org/news/23976/"
+            }
+          ],
+          "photoPassed": [
+            "https://impactful.ninja/wp-content/uploads/2026/12/Impactful.Ninja-All-White-Giant-Panda.jpg",
+            "https://cdn.fstoppers.com/styles/full/s3/media/2026/12/21/wolong-cangwanggou-camera-map.jpg?itok=F-WgsMMC",
+            "https://scx2.b-cdn.net/gfx/news/2026/rare-white-giant-panda.jpg"
+          ],
+          "photoPassedLooks": [
+            "0307070f1f190b4e",
+            "0b03870f3d1c0d0f",
+            "0e062664c0c4c4ec",
+            "0e0726e4c084c4ec",
+            "f9d2333165746179",
+            "dd99797863f5e06c"
+          ],
+          "pagesAt": "2026-12-28T12:32:59.396Z",
+          "openWith": "afa712656f5d4fe48f3e3945cfd27334",
+          "pictureAt": [
+            {
+              "match": "23976-1201182318",
+              "say": 3,
+              "word": "ears"
+            },
+            {
+              "match": "4314a9411f03470a91d89b19e6e92964",
+              "say": 4,
+              "word": "His"
             }
           ]
         }
