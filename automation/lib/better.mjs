@@ -322,12 +322,16 @@ export function pageOf(url) {
    the midday list; the evening list carried the story, under our headline by
    then, and its Reel was made again and sent to the owner as new. Every
    headline the story has had is tried against what was posted (`same`:
-   select.mjs, toldAlready), and its reports' addresses. Pure. */
+   select.mjs, toldAlready), and its reports' addresses.
+   "A real new development (a verdict, a rescue, a new death toll) is a new story" (CLAUDE.md): one written by hand may say what has changed
+   (`development`), and then no Reel that went out before it happened stands in its way; one that went out after it does. Sheikh Hasina at the
+   border could not be told, as her plan to come had been (28 December 2026). Pure. */
 export function reelOut(story, posted, same) {
+  const since = story?.development ? Date.parse(story.published) : NaN;
   const page = pageOf;
   const heads = [story?.headline, story?.original, story?.display, ...(story?.framing?.versions || []).map(v => v?.title)].filter(Boolean);
   const pages = new Set([story?.link, ...(story?.sources || []).map(s => s?.link)].filter(Boolean).map(page));
-  return (posted || []).filter(r => r?.kind === 'video' && r.section !== 'roundup').find(r => {
+  return (posted || []).filter(r => r?.kind === 'video' && r.section !== 'roundup' && !(Date.parse(r.posted) < since)).find(r => {
     const title = String(r.title || '').replace(/\s*\(reel\)$/, '');
     return (r.more && pages.has(page(r.more))) || (title && heads.some(h => same(h, [{ title }])));
   }) || null;

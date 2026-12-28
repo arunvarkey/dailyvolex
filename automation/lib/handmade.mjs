@@ -25,6 +25,7 @@ export function whyNotComplete(s) {
   if (!(s?.details || []).length) why.push('no details for its cards');
   if (!(s?.told || []).length || !s.told[s.news - 1] || !s.told[s.matters - 1]) why.push('no telling, or it does not say which sentence is the news and which is why it matters');
   if (s?.published != null && Number.isNaN(Date.parse(s.published))) why.push('its day (published) cannot be read');
+  if (s?.development != null && (String(s.development).trim().length < 25 || !s.published)) why.push('development: what has happened since the Reel that went out, in a sentence, and when (published)');
   return why;
 }
 
@@ -37,6 +38,7 @@ export function storyOf(s, now = new Date()) {
     titles: s.sources.map(x => x.title), published: s.published || at, section: s.section || 'india', tier: 'lead', score: 10, addedAt: at, layout: 'breaking',
     alt: `A news card from @dailyvolex, headed ${kicker}. It reads: “${s.headline}”.`,
     ours: s.ours, ownHeadline: true, coverLine: s.cover, hook: s.hook, told: s.told, whole: { news: s.told[s.news - 1], matters: s.told[s.matters - 1] },
+    ...(s.development ? { development: String(s.development).trim() } : {}),
     toldAt: at, looked: (s.facts || []).map(f => ({ say: f.say, from: f.from })), ...(s.ask ? { ask: s.ask } : {}), ...(s.send ? { send: s.send } : {}), ...(s.pages?.length ? { picturePages: s.pages } : {}),
     ...(s.scenes?.length ? { scenes: s.scenes } : {}), ...(s.plate ? { plate: s.plate } : {}), byHand: true,
   };

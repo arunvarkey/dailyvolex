@@ -12974,6 +12974,13 @@ ok('and the word above the headline follows the desk',
   const close = heldOnFaces([{ x: 0.524, y: 0.588, w: 0.753, h: 0.58, score: 0.69 }]), usual = heldOnFaces([{ x: 0.5, y: 0.3, w: 0.2, h: 0.25, score: 0.9 }]);
   ok('a head taller than the window is held on its middle, brow to mouth, and not on its chin', close.top > 0.4 && close.top < 0.6 && usual.top < 0.2);
 }
+/* Sheikh Hasina at the border, after two Reels of her plan to come (2026-12-28). */
+{
+  const { reelOut } = await import('./lib/better.mjs'), { whyNotComplete } = await import('./lib/handmade.mjs'), same = (h, l) => l.some(x => /Hasina/.test(h) && /Hasina/.test(x.title));
+  const plan = { kind: 'video', title: 'Hasina plans to return on Monday (reel)', posted: '2026-12-26T09:00:00Z' }, there = { kind: 'video', title: 'Hasina is at the border (reel)', posted: '2026-12-28T09:00:00Z' }, st = { headline: 'Hasina is seen in public', published: '2026-12-28T06:00:00Z' };
+  ok('a real new development is a new story: a Reel from before it does not stand in its way, one from after it does, and without it said nothing changes', reelOut(st, [plan], same) === plan && reelOut({ ...st, development: 'She has come to the border and spoken there.' }, [plan], same) === null
+    && reelOut({ ...st, development: 'She has come to the border and spoken there.' }, [plan, there], same) === there && whyNotComplete({ development: 'New.' }).some(w => /^development/.test(w)) && !whyNotComplete({ published: st.published, development: 'She has come to the border and spoken there.' }).some(w => /^development/.test(w)));
+}
 /* A guest house in Delhi stood on its card between two black bars (2026-12-28). */
 {
   const { barsIn } = await import('./lib/imagery.mjs'), W = 200, H = 120, draw = f => Uint8Array.from({ length: W * H }, (_, i) => f(i % W, Math.floor(i / W))), lit = (x, y) => 60 + (x * 7 + y * 13) % 120;

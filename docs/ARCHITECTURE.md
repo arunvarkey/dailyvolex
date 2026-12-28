@@ -4203,6 +4203,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     picture was taken; "Summer in Bethlehem" is a film. In an entertainment story a place always said inside such a name is not one
     (`placeSaid`). In the same film a portrait taken close was held on its chin: `heldOnFaces` now holds a head taller than the window on
     its middle.
+241. **What has changed, said** (28 December 2026). `reelOut` keeps a story from getting a second Reel by its words, and by its words Sheikh Hasina
+    at the border was her plan to come there. A story written by hand (`from-story.mjs`) may carry `development`, a sentence on what has
+    happened since: no Reel from before its `published` stands in its way then. It is for what the owner's rule names, a new thing, and
+    not for telling the same one again.
 
 ## What still grows
 
