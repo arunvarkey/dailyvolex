@@ -2746,15 +2746,10 @@
           "ask": "What is the smallest thing you have ever made?",
           "send": "someone with steady hands",
           "picturePages": [
-            "now:https://www.dtnext.in/news/chennai/chennai-artist-sets-guinness-record-with-pill-sized-ship-in-a-bottle",
-            "now:https://www.msn.com/en-in/news/other/chennai-artists-record-breaking-ship-in-a-bottle-is-so-tiny-it-fits-inside-an-engagement-ring/ar-AA2jEX2A",
-            "now:https://www.samaa.tv/2087362919-indian-artist-creates-world-s-tiniest-ship-in-a-bottle",
-            "now:https://3news.com/news/odd-but-true/odd-but-true-friday-18-december-2026",
-            "now:https://www.dailythanthi.com/news/tamilnadu/a-tamil-person-has-set-a-world-record-by-creating-the-worlds-smallest-ship-inside-a-pill-sized-glass-bottle",
-            "now:https://www.etamilnews.com/ship-in-pill-sized-bottle-guinness-world-record/",
-            "now:https://es.clickpetroleoegas.com.br/artista-indio-barco-en-botella-mas-pequeno-guinness-davila",
-            "now:https://mayacomunicacion.com.mx/vinod-sivaraj-barco-en-botella-mas-pequeno/",
-            "now:https://www.businesstoday.in/india/story/indias-guinness-world-records-2026-from-worlds-largest-spice-painting-to-underwater-tricolour-575775-2026-12-27"
+            "now:https://www.etamilnews.com/wp-content/uploads/2026/12/kinnas-sathanai.jpg",
+            "now:https://images.samaa.tv/images/tinyship.jpg?part=man",
+            "now:https://images.samaa.tv/images/tinyship.jpg?part=ship",
+            "now:https://es.clickpetroleoegas.com.br/wp-content/uploads/2026/12/artista-indio-barco-en-botella-mas-pequeno-guinness.jpg"
           ],
           "scenes": [
             {
@@ -2837,6 +2832,74 @@
             {
               "url": "https://i0.wp.com/mayacomunicacion.com.mx/wp-content/uploads/2026/12/35559852.jpeg",
               "page": "https://mayacomunicacion.com.mx/vinod-sivaraj-barco-en-botella-mas-pequeno/"
+            }
+          ],
+          "pagesAt": "2026-12-28T07:57:14.894Z",
+          "pictureAt": [
+            {
+              "match": "part=man",
+              "say": 1,
+              "word": "Sivaraj",
+              "again": true
+            },
+            {
+              "match": "part=ship",
+              "say": 2,
+              "word": "masts"
+            },
+            {
+              "match": "artista-indio-barco",
+              "say": 3,
+              "word": "pieces",
+              "again": true
+            },
+            {
+              "match": "kinnas-sathanai",
+              "say": 4,
+              "word": "smallest",
+              "again": true
+            },
+            {
+              "match": "part=man",
+              "say": 5,
+              "word": "records",
+              "again": true
+            }
+          ],
+          "openWith": "kinnas-sathanai",
+          "onlyPictures": [
+            "kinnas-sathanai",
+            "part=man",
+            "part=ship",
+            "artista-indio-barco"
+          ],
+          "pictureCut": [
+            {
+              "match": "kinnas-sathanai",
+              "box": [
+                0,
+                0,
+                0.495,
+                1
+              ]
+            },
+            {
+              "match": "part=man",
+              "box": [
+                0.535,
+                0,
+                0.465,
+                1
+              ]
+            },
+            {
+              "match": "part=ship",
+              "box": [
+                0,
+                0,
+                0.522,
+                1
+              ]
             }
           ]
         },
