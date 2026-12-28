@@ -3785,7 +3785,21 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "revised": 1
+          "revised": 1,
+          "moving": {
+            "at": "2026-12-28T10:31:10.730Z",
+            "made": "india-15-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://imgs.etvbharat.com/etvbharat/prod-images/27-12-2026/1200-675-28446372-543-28446372-1798374847669.jpg",
+              "page": "https://www.etvbharat.com/en/bharat/army-police-rescue-stranded-tourists-after-snow-slides-close-kashmirs-sonamarg-tunnel-enn26122701570"
+            },
+            {
+              "url": "https://akm-img-a-in.tosshub.com/aajtak/images/story/202612/6b31511db4219-sonamarg-avalanche-heavy-snowfall-275540573-16x9.png",
+              "page": "https://www.aajtak.in/india/jammu-kashmir/story/sonamarg-avalanche-heavy-snowfall-hotel-buried-rescue-video-ntc-drmt-rpti-2732525-2026-12-27"
+            }
+          ]
         }
       ],
       "posts": [
@@ -5193,6 +5207,200 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-15-moving",
+          "of": "india-15",
+          "story": "Snow buries a hotel’s ground floor in Sonamarg, and tourists reach safety",
+          "files": [
+            "data/editions/2026-12-28-midday/india/15/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-28-midday/india/15/moving-cover.jpg",
+          "poster": "data/editions/2026-12-28-midday/india/15/moving-cover.jpg",
+          "small": "data/editions/2026-12-28-midday/india/15/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-28-midday/caption-india-15-moving.txt",
+          "alts": "",
+          "coverKey": "1|A hotel under the snow",
+          "drawn": "2026-12-28T10:31:10.730Z",
+          "seconds": 44,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-28T10:31:10.730Z",
+            "script": "One of them had asked, in a video, if help would come after they were dead.",
+            "headline": "Snow buries a hotel’s ground floor in Sonamarg, and tourists reach safety",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 21,
+            "signOff": "Follow us for more.",
+            "asked": "[null,null,null]",
+            "send": "someone who is in Kashmir now",
+            "better": [
+              "The opening comes closer to a face and keeps the whole of it, hair to chin",
+              "An animal, a building or a thing that is named is shown as it is named",
+              "A few people counted stand in a row, and no date runs off the page",
+              "Nobody's face is on the screen under words about a crime",
+              "No advert, no logo and no chart is taken for a photograph"
+            ],
+            "measured": {
+              "shot": 3.33,
+              "wpm": 175,
+              "sharp": 1047,
+              "asks": 2,
+              "mine": 0.29,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 1.65,
+              "quiet": true
+            },
+            "hook": "A tourist asked if help would come only after they died.",
+            "strap": {
+              "where": "Kashmir",
+              "on": 1,
+              "opens": 0
+            },
+            "heard": 0.9649267246718521,
+            "look": "top",
+            "mood": "grief",
+            "music": "news bed, sombre",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.2,
+                1
+              ],
+              [
+                7.4,
+                2
+              ],
+              [
+                10.3,
+                0
+              ],
+              [
+                13.6,
+                1
+              ],
+              [
+                16.3,
+                0
+              ],
+              [
+                18.7,
+                1
+              ],
+              [
+                21.5,
+                0
+              ],
+              [
+                23.9,
+                3
+              ],
+              [
+                27,
+                4
+              ],
+              [
+                30.2,
+                1
+              ],
+              [
+                33,
+                0
+              ],
+              [
+                35.6,
+                5
+              ],
+              [
+                38.5,
+                1
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.6,
+              13.6,
+              23.2,
+              27,
+              34.5
+            ],
+            "narration": "A tourist asked if help would come only after they died. It was from Sonamarg, in Kashmir, where more than ten feet of snow fell and buried a hotel's ground floor, so that nobody could get out. At one hotel the power failed, and a man of 22 from Meerut went to his car to charge his phone, but the snow covered it, and he died. Then an avalanche shut the tunnel on the road to Srinagar. But people opened their homes to strangers, hotels let them stay for free, and soldiers and police went in to bring them out. The administration says all are safe now, and will go on to Srinagar once the road is clear.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "feet",
+                "kind": "number",
+                "big": "More than 10 feet",
+                "small": "of snow on Sonamarg",
+                "icon": "snowflake"
+              },
+              {
+                "say": 3,
+                "word": "tunnel",
+                "kind": "number",
+                "big": "The tunnel",
+                "small": "shut by an avalanche",
+                "icon": "route"
+              },
+              {
+                "say": 4,
+                "word": "opened",
+                "kind": "list",
+                "title": "Who helped them",
+                "items": [
+                  {
+                    "label": "People, with their homes",
+                    "icon": "house"
+                  },
+                  {
+                    "label": "Hotels, with free rooms",
+                    "icon": "building-2"
+                  },
+                  {
+                    "label": "Soldiers and police",
+                    "icon": "users"
+                  }
+                ]
+              },
+              {
+                "say": 5,
+                "word": "safe",
+                "kind": "number",
+                "big": "All safe",
+                "small": "the administration says",
+                "icon": "shield"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://imgs.etvbharat.com/etvbharat/prod-images/27-12-2026/1200-675-28446372-543-28446372-1798374847669.jpg",
+                "pageUrl": "https://www.etvbharat.com/en/bharat/army-police-rescue-stranded-tourists-after-snow-slides-close-kashmirs-sonamarg-tunnel-enn26122701570",
+                "look": "8707070303074787",
+                "middle": "0303010181870703"
+              },
+              {
+                "url": "https://akm-img-a-in.tosshub.com/aajtak/images/story/202612/6b31511db4219-sonamarg-avalanche-heavy-snowfall-275540573-16x9.png",
+                "pageUrl": "https://www.aajtak.in/india/jammu-kashmir/story/sonamarg-avalanche-heavy-snowfall-hotel-buried-rescue-video-ntc-drmt-rpti-2732525-2026-12-27",
+                "look": "051980dc95fd7f27",
+                "middle": "031810333666ffc3"
+              }
+            ],
+            "ear": {
+              "heard": 0.992,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -11056,6 +11264,6 @@
     "4 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T10:14:26.763Z",
-  "revisedAt": "2026-12-28T10:19:50.678Z",
+  "revisedAt": "2026-12-28T10:31:10.730Z",
   "checkedAt": "2026-12-28T10:14:26.763Z"
 }
