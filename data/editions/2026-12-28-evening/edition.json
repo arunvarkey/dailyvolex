@@ -710,7 +710,7 @@
           "backdrop": "editorial",
           "alt": "A news card from @dailyvolex, headed INDIA. It reads: “More than 70 Southern Railway trains get faster from January 1”.",
           "ours": "If you have a ticket for January, check the number of your train before you leave.",
-          "revised": 10,
+          "revised": 11,
           "theirHeadline": "Southern Railway New Timetable From January 1: 74 Trains To Run Faster, 70 Get New Numbers; Check Full List",
           "ownHeadline": true,
           "noPhoto": true,
@@ -756,18 +756,18 @@
             "https://en.wikipedia.org/wiki/Rameswaram–Tirupathi_Meenakshi_Express",
             "https://en.wikipedia.org/wiki/Pamban_Bridge"
           ],
-          "coverLine": "70 trains, new numbers",
-          "hook": "Your train may have a new number from January 1.",
+          "coverLine": "95 minutes faster",
+          "hook": "A train from Rameswaram gets 95 minutes faster on January 1.",
           "ask": "Which train do you take home?",
           "send": "someone who goes home by train",
           "told": [
             "Southern Railway runs through Tamil Nadu and Kerala, and that day its timetable changes, with a new number for about 70 trains.",
             "Kerala's two Janshatabdi trains are among them, the one to Kannur and the one to Kozhikode, and they will not be superfast any more.",
-            "But more than 70 get quicker, and the one from Rameswaram to Tirupati saves 95 minutes.",
+            "But more than 70 get quicker, and none saves as much as that one, which goes on to Tirupati.",
             "A few of the changes come in the week after.",
             "So if you have booked already, look it up again before you leave for the station."
           ],
-          "toldAt": "2026-12-28T14:16:00.644Z",
+          "toldAt": "2026-12-28T23:40:57.040Z",
           "whole": {
             "news": "Southern Railway runs through Tamil Nadu and Kerala, and that day its timetable changes, with a new number for about 70 trains.",
             "matters": "So if you have booked already, look it up again before you leave for the station."
@@ -799,7 +799,7 @@
             },
             {
               "say": 3,
-              "word": "95",
+              "word": "saves",
               "kind": "number",
               "big": "95 minutes",
               "small": "saved, Rameswaram to Tirupati",
@@ -864,12 +864,12 @@
             "000103074f9b877f",
             "000000119f3947de"
           ],
-          "openWith": "Special-Trains.jpg",
+          "openWith": "Pamban_Bridge_Train",
           "pictureHold": [
             {
-              "match": "Meenakshi_Express",
-              "at": 0.25,
-              "top": 0.1
+              "match": "Pamban_Bridge_Train",
+              "at": 0.74,
+              "top": 0.35
             }
           ],
           "moving": {
@@ -908,11 +908,6 @@
               "match": "train-101125-down",
               "say": 1,
               "word": "Southern"
-            },
-            {
-              "match": "Pamban_Bridge_Train",
-              "say": 1,
-              "word": "timetable"
             },
             {
               "match": "Kannur_-_Trivandrum",
@@ -7856,7 +7851,7 @@
           "coverKey": "1|70 trains, new numbers",
           "drawn": "2026-12-28T14:57:46.077Z",
           "seconds": 38,
-          "checked": "2026-12-28T15:03:35.160Z",
+          "checked": null,
           "motion": {
             "made": "2026-12-28T14:57:46.077Z",
             "script": "If you have a ticket for January, check the number of your train before you leave.",
@@ -8115,8 +8110,7 @@
               "Sharper pictures",
               "Where and when, on the first picture"
             ]
-          },
-          "alone": "2026-12-28T15:03:35.160Z"
+          }
         },
         {
           "kind": "carousel",
@@ -17475,7 +17469,7 @@
           "ours": "Every one alive today comes from fewer than 30 birds that were rescued on Guam before a snake took the rest.",
           "ownHeadline": true,
           "coverLine": "Back after 36 years",
-          "hook": "This bird was gone from the wild for 36 years.",
+          "hook": "After 36 years of none, 14 of these birds fly free.",
           "told": [
             "It is the sihek, the kingfisher of Guam, a Pacific island where a snake brought in by accident had finished it off by 1988.",
             "But fewer than 30 were rescued in time, and all those alive today, under 150 in the whole world, come from them.",
@@ -17745,7 +17739,8 @@
             "https://s.yimg.com/lo/mysterio/api/e2dfb7d555abf11f8d7367fda0456b456c9ca0046e1cec762f8fd05b105c5cca/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fktvi_articles_498%2F8b21d2a6e7f99fe0b02ebfc2eeb6532c.jpg_up.jpg",
             "https://s.yimg.com/lo/mysterio/api/b566778d0b3e4c23d56869fac976281aefc5b05a3acb4321565687cf2e359ea1/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fktvi_articles_498%2Fd21bd32a1d4bb4f1f54170d8d2e48932.jpg",
             "https://nationalzoo.si.edu/sites/default/files/styles/wide/public/2024-08/Mames.JPG?h=c101e91c&itok=7lvLnHUp"
-          ]
+          ],
+          "revised": 1
         },
         {
           "headline": "NASA’s Artemis III rocket heads for its pad, to find out if a leak is cured",
@@ -19150,6 +19145,6 @@
     "6 of 41 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T22:16:31.584Z",
-  "revisedAt": "2026-12-28T22:46:29.626Z",
+  "revisedAt": "2026-12-28T23:40:57.041Z",
   "checkedAt": "2026-12-28T22:16:31.584Z"
 }
