@@ -14443,8 +14443,7 @@
               "kind": "number",
               "big": "13 rounds",
               "small": "and not a game lost",
-              "icon": "trophy",
-              "stay": true
+              "icon": "trophy"
             },
             {
               "say": 4,
@@ -14523,14 +14522,32 @@
             }
           ],
           "photoPassed": [
-            "https://assets.thehansindia.com/h-upload/2026/12/27/1740544-sports.jpg"
+            "https://assets.thehansindia.com/h-upload/2026/12/27/1740544-sports.jpg",
+            "https://cbin.b-cdn.net/img/AH/ahmad-khagan-01maxjyg_01MAXJYG18SZF3ZJS495PJYPT8_1200x800.jpeg"
           ],
           "photoPassedLooks": [
             "333aa1968e9cdc5c",
-            "f0ece0131f1b1b9a"
+            "f0ece0131f1b1b9a",
+            "535974975909c949",
+            "9199b6323808158d"
           ],
           "pagesAt": "2026-12-28T17:32:14.400Z",
           "pictureAt": [
+            {
+              "match": "pranav-6.jpg",
+              "say": 1,
+              "word": "V"
+            },
+            {
+              "match": "wrb-2026-d01-top-boards",
+              "say": 1,
+              "word": "Istanbul"
+            },
+            {
+              "match": "pragg-carlsen-handshake",
+              "say": 2,
+              "word": "against"
+            },
             {
               "match": "72f35e98",
               "say": 3,
@@ -14540,6 +14557,12 @@
               "match": "72f35e98",
               "say": 4,
               "word": "Carlsen",
+              "again": true
+            },
+            {
+              "match": "pranav-6.jpg",
+              "say": 4,
+              "word": "young",
               "again": true
             }
           ],
@@ -14555,26 +14578,45 @@
               "top": 0.28
             },
             {
-              "match": "PranavVenkatesh_2022",
-              "at": 0.57,
-              "top": 0.27
-            },
-            {
               "match": "27k5yg",
               "at": 0.45,
               "top": 0.3
+            },
+            {
+              "match": "pragg-carlsen-handshake",
+              "at": 0.24,
+              "top": 0.35
+            },
+            {
+              "match": "pranav-6.jpg",
+              "at": 0.6,
+              "top": 0.3
+            },
+            {
+              "match": "wrb-2026-d01-top-boards",
+              "at": 0.45,
+              "top": 0.5
             }
           ],
           "pictureOld": [
             "img_1798476641981",
-            "27k5yg"
+            "27k5yg",
+            "72f35e98",
+            "pranav-6.jpg"
           ],
           "where": "none",
           "openWith": "img_1798476641981",
           "moving": {
             "at": "2026-12-28T17:50:30.969Z",
             "made": "sports-7-moving"
-          }
+          },
+          "onlyPictures": [
+            "72f35e98",
+            "img_1798476641981",
+            "pragg-carlsen-handshake",
+            "pranav-6.jpg",
+            "wrb-2026-d01-top-boards"
+          ]
         }
       ],
       "posts": [
