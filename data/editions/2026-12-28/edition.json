@@ -5734,21 +5734,18 @@
           "tier": "notable",
           "score": 9.7,
           "addedAt": "2026-12-28T05:41:32.080Z",
-          "photo": {
-            "path": "work/photos/world/photo-world-12.jpg",
-            "credit": "Photo: NDTV",
-            "license": "publisher",
-            "pageUrl": "https://www.ndtv.com/world-news/california-gurdwara-shooting-7-injured-in-shooting-at-california-gurdwara-suspect-arrested-12519730#publisher=newsstand",
-            "query": "(the feed)",
-            "url": "https://c.ndtvimg.com/2026-12/rupg7g4sw_san-joaquin-county-sheriff_625x300_28_December_26.jpeg",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “At Least 7 Injured In Shooting At California Gurdwara, One Suspect Arrested”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “At Least 7 Injured In Shooting At California Gurdwara, One Suspect Arrested”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.ndtv.com/world-news/california-gurdwara-shooting-7-injured-in-shooting-at-california-gurdwara-suspect-arrested-12519730#publisher=newsstand",
+            "https://c.ndtvimg.com/2026-12/rupg7g4sw_san-joaquin-county-sheriff_625x300_28_December_26.jpeg"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1
         },
         {
           "headline": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
@@ -5865,7 +5862,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles”. The card carries the photograph published with the report.",
+          "withdrawn": "a government's own claim of success in the war; nothing seen from outside it"
         }
       ],
       "posts": [
@@ -6295,29 +6293,9 @@
           ],
           "cover": "data/editions/2026-12-28/world/11/slide-1.jpg",
           "small": "data/editions/2026-12-28/world/11/small.jpg",
-          "drawn": "2026-12-28T05:41:58.582Z",
+          "drawn": "2026-12-28T05:43:57.411Z",
           "alts": "data/editions/2026-12-28/world/11/alt.json",
           "caption": "data/editions/2026-12-28/caption-world-11.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-12",
-          "story": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
-          "files": [
-            "data/editions/2026-12-28/world/12/slide-1.jpg",
-            "data/editions/2026-12-28/world/12/slide-2.jpg",
-            "data/editions/2026-12-28/world/12/slide-3.jpg",
-            "data/editions/2026-12-28/world/12/slide-4.jpg",
-            "data/editions/2026-12-28/world/12/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-28/world/12/slide-1.jpg",
-          "small": "data/editions/2026-12-28/world/12/small.jpg",
-          "drawn": "2026-12-28T05:42:03.738Z",
-          "alts": "data/editions/2026-12-28/world/12/alt.json",
-          "caption": "data/editions/2026-12-28/caption-world-12.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -6638,7 +6616,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “MegaSpeed’s former head charged in $161m Nvidia chip diversion plot”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “MegaSpeed’s former head charged in $161m Nvidia chip diversion plot”. The card carries the photograph published with the report.",
+          "withdrawn": "one newsroom only, and somebody accused is named in it"
         }
       ],
       "posts": [
@@ -6657,24 +6636,6 @@
           "drawn": "2026-12-28T02:44:56.900Z",
           "alts": "data/editions/2026-12-28/tech/2/alt.json",
           "caption": "data/editions/2026-12-28/caption-tech-2.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "tech-3",
-          "story": "MegaSpeed’s former head charged in $161m Nvidia chip diversion plot",
-          "files": [
-            "data/editions/2026-12-28/tech/3/slide-1.jpg",
-            "data/editions/2026-12-28/tech/3/slide-2.jpg",
-            "data/editions/2026-12-28/tech/3/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-28/tech/3/slide-1.jpg",
-          "small": "data/editions/2026-12-28/tech/3/small.jpg",
-          "drawn": "2026-12-28T05:42:06.860Z",
-          "alts": "data/editions/2026-12-28/tech/3/alt.json",
-          "caption": "data/editions/2026-12-28/caption-tech-3.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -7289,7 +7250,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Punjab end long wait for senior women’s national hockey crown”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Punjab end long wait for senior women’s national hockey crown”. The card carries the photograph published with the report.",
+          "withdrawn": "told already, with its Reel: 2026-12-27-evening sports-7"
         }
       ],
       "posts": [
@@ -7619,26 +7581,6 @@
             ]
           },
           "alone": "2026-12-28T04:24:01.938Z"
-        },
-        {
-          "kind": "carousel",
-          "id": "sports-3",
-          "story": "Punjab end long wait for senior women’s national hockey crown",
-          "files": [
-            "data/editions/2026-12-28/sports/3/slide-1.jpg",
-            "data/editions/2026-12-28/sports/3/slide-2.jpg",
-            "data/editions/2026-12-28/sports/3/slide-3.jpg",
-            "data/editions/2026-12-28/sports/3/slide-4.jpg",
-            "data/editions/2026-12-28/sports/3/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-28/sports/3/slide-1.jpg",
-          "small": "data/editions/2026-12-28/sports/3/small.jpg",
-          "drawn": "2026-12-28T05:42:11.524Z",
-          "alts": "data/editions/2026-12-28/sports/3/alt.json",
-          "caption": "data/editions/2026-12-28/caption-sports-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
         }
       ]
     },
@@ -8401,7 +8343,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Alcohol-related liver disease surges in over-60s in England, requiring more hospital care”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Alcohol-related liver disease surges in over-60s in England, requiring more hospital care”. The card carries the photograph published with the report.",
+          "withdrawn": "one newsroom only"
         }
       ],
       "posts": [
@@ -8716,26 +8659,6 @@
             ]
           },
           "alone": "2026-12-28T05:21:16.965Z"
-        },
-        {
-          "kind": "carousel",
-          "id": "science-3",
-          "story": "Alcohol-related liver disease surges in over-60s in England, requiring more hospital care",
-          "files": [
-            "data/editions/2026-12-28/science/3/slide-1.jpg",
-            "data/editions/2026-12-28/science/3/slide-2.jpg",
-            "data/editions/2026-12-28/science/3/slide-3.jpg",
-            "data/editions/2026-12-28/science/3/slide-4.jpg",
-            "data/editions/2026-12-28/science/3/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-28/science/3/slide-1.jpg",
-          "small": "data/editions/2026-12-28/science/3/small.jpg",
-          "drawn": "2026-12-28T05:42:20.563Z",
-          "alts": "data/editions/2026-12-28/science/3/alt.json",
-          "caption": "data/editions/2026-12-28/caption-science-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
         }
       ]
     },
@@ -8860,31 +8783,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Trump says US Federal Reserve more ‘dangerous’ enemy than China or Russia”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Trump says US Federal Reserve more ‘dangerous’ enemy than China or Russia”. The card carries the photograph published with the report.",
+          "withdrawn": "a politician's attack on an institution, and nothing that has changed for people"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "business-1",
-          "story": "Trump says US Federal Reserve more ‘dangerous’ enemy than China or Russia",
-          "files": [
-            "data/editions/2026-12-28/business/1/slide-1.jpg",
-            "data/editions/2026-12-28/business/1/slide-2.jpg",
-            "data/editions/2026-12-28/business/1/slide-3.jpg",
-            "data/editions/2026-12-28/business/1/slide-4.jpg",
-            "data/editions/2026-12-28/business/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-28/business/1/slide-1.jpg",
-          "small": "data/editions/2026-12-28/business/1/small.jpg",
-          "drawn": "2026-12-28T05:42:25.773Z",
-          "alts": "data/editions/2026-12-28/business/1/alt.json",
-          "caption": "data/editions/2026-12-28/caption-business-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
@@ -8901,15 +8804,13 @@
     "INTERNATIONAL: \"A policeman is shot dead in Bangladesh on th…\" — The headline keeps this as somebody’s account; CNA states it as fact: “Bangladesh cop killed as Hasina faces arrest on return”.",
     "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INTERNATIONAL: \"At Least 7 Injured In Shooting At California…\" — Told only by Indian outlets (NDTV, Times of India) — no outlet from any other country is among the sources.",
+    "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "TECHNOLOGY: \"Nature and thousands of science papers go of…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "TECHNOLOGY: \"MegaSpeed’s former head charged in $161m Nvi…\" has only ONE newsroom behind it.",
-    "SCIENCE & HEALTH: \"Alcohol-related liver disease surges in over…\" has only ONE newsroom behind it.",
-    "BUSINESS: \"Trump says US Federal Reserve more ‘dangerou…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Donald Trump calls Fed the ‘biggest’ U.S. enemy over China or Russia”.",
     "Feeds that failed: newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it; gnews-sports: HTTP 429",
-    "14 of 25 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "8 of 20 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-28T05:20:38.579Z",
+  "revisedAt": "2026-12-28T05:43:53.977Z",
   "checkedAt": "2026-12-28T04:31:59.358Z",
   "toppedAt": "2026-12-28T05:41:32.080Z"
 }
