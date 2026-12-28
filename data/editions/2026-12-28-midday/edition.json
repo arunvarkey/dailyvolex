@@ -2868,10 +2868,14 @@
               "again": true
             },
             {
-              "match": "artista-indio-barco-en-botella-mas-pequeno-guinness.jpg",
+              "match": "01m9ykymptk4zx5v5z7jfafsyb",
               "say": 3,
-              "word": "pieces",
-              "again": true
+              "word": "pieces"
+            },
+            {
+              "match": "01m9ykym3x1nvjva7f1xh0pata",
+              "say": 4,
+              "word": "five"
             },
             {
               "match": "kinnas-sathanai",
@@ -2911,6 +2915,13 @@
                 0.465,
                 1
               ]
+            }
+          ],
+          "pictureHold": [
+            {
+              "match": "pequeno-guinness.jpg",
+              "at": 0.55,
+              "top": 0.6
             }
           ]
         },
