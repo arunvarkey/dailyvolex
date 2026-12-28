@@ -3331,7 +3331,7 @@
           "scenes": [
             {
               "say": 1,
-              "word": "Madhya",
+              "word": "Deepak",
               "kind": "map",
               "map": "india",
               "marks": [
@@ -3347,7 +3347,7 @@
             },
             {
               "say": 2,
-              "word": "17",
+              "word": "classroom",
               "kind": "number",
               "big": "17 children",
               "small": "kept safe in a classroom",
@@ -3372,7 +3372,7 @@
             },
             {
               "say": 5,
-              "word": "Republic",
+              "word": "farmer",
               "kind": "number",
               "big": "January 26",
               "small": "the farmer will be honoured",
@@ -3408,20 +3408,48 @@
           "openWith": "IMG-20261227-WA0036",
           "pictureAt": [
             {
+              "match": "IMG-20261227-WA0036",
+              "say": 1,
+              "word": "bolted",
+              "again": true
+            },
+            {
+              "match": "raisen-tigress-rescued-by",
+              "say": 2,
+              "word": "She"
+            },
+            {
+              "match": "6b30fab397487-raisen",
+              "say": 2,
+              "word": "where"
+            },
+            {
+              "match": "IMG-20261227-WA0036",
+              "say": 3,
+              "word": "But",
+              "again": true
+            },
+            {
               "match": "raisen-tigress-rescued-by",
               "say": 4,
-              "word": "They"
+              "word": "They",
+              "again": true
+            },
+            {
+              "match": "IMG-20261227-WA0036",
+              "say": 5,
+              "word": "The",
+              "again": true
             }
           ],
           "onlyPictures": [
             "raisen-tigress-rescued-by-21333104",
             "IMG-20261227-WA0036",
-            "tosshub.com/aajtak",
-            "ind24.tv"
+            "6b30fab397487-raisen-tiger-news"
           ],
           "pictureCut": [
             {
-              "match": "tosshub.com/aajtak",
+              "match": "6b30fab397487-raisen-tiger-news",
               "box": [
                 0,
                 0,
@@ -3430,11 +3458,11 @@
               ]
             },
             {
-              "match": "ind24.tv",
+              "match": "IMG-20261227-WA0036",
               "box": [
-                0.44,
+                0.1,
                 0,
-                0.56,
+                0.62,
                 1
               ]
             }
