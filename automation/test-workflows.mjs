@@ -339,6 +339,12 @@ ok('the job plans first, and fetches a voice only when there is a Reel to make',
     && /env\.DV_VOICE == 'presenter-whole-feel'/.test(onyx.if) && /open_say\.py presenter-whole-feel/.test(onyx.env.DV_SAY) && /steps\.eleven\.outcome == 'failure'/.test(onyx.if)
     && eleven.id === 'eleven' && eleven['continue-on-error'] === true && steps.indexOf(eleven) < steps.indexOf(onyx);
 })());
+/* Ten minutes to put one Reel in, 28 December: `git fetch` in a run's one-commit copy went back through the whole history because a merge had landed. */
+ok('a run that puts its work on the newest main fetches that one commit, not the history', (() => {
+  const runs = Object.values(docs).flatMap(d => Object.values(d?.jobs || {})).flatMap(j => j.steps || []).map(st => st.run).filter(r => typeof r === 'string');
+  return runs.filter(r => /git reset -q --hard origin\/main/.test(r) && /git push/.test(r)).every(r => /git fetch -q --depth=1 origin main/.test(r) && !/git fetch -q origin main/.test(r))
+    && /is-shallow-repository.*--depth=1/.test(fs.readFileSync(join(ROOT, 'automation/push-data.sh'), 'utf8'));
+})());
 ok('each Reel is put into the newest copy of its list: main fetched again just before, every time it tries', (() => {
   const steps = ['plan', 'motion'].flatMap(j => docs['motion.yml']?.jobs?.[j]?.steps || []);
   const safe = (cmd, says) => { const st = steps.find(x => cmd.test(x.run || '')), run = st?.run || '';
@@ -435,7 +441,7 @@ ok('every workflow publishes through the retrying push helper', (() => {
      is made again on the newest main each time it tries (the moving Reels
      job: re-parenting a changed list onto a newer one, as the helper does,
      would put back the copy it started from). */
-  const redoes = r => /for i in/.test(r) && /git fetch -q origin main && git reset -q --hard origin\/main/.test(r)
+  const redoes = r => /for i in/.test(r) && /git fetch -q --depth=1 origin main && git reset -q --hard origin\/main/.test(r)
     && r.indexOf('git reset') < r.indexOf('git push');
   const pushes = runs.filter(r => /git push/.test(r) && !redoes(r));
   return pushes.length === 0 && runs.some(r => /push-data\.sh/.test(r));

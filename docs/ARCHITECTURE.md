@@ -4243,6 +4243,8 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 
 249. **What is new since a Reel that went out may stand beside it (28 December).** Cuba's answer to the bombing of Havana was refused as "on offer already", because the bombing itself, posted three hours before, was still in the day's list. A story marked as a new development is now let past one whose own Reel went out before it (`whyNotNew`, `lib/handmade.mjs`); beside one not posted yet it is still refused, and that one is told anew instead.
 
+250. **A Reel is put in within seconds again (28 December).** A finished film waited ten minutes to be saved, and three more behind it six each, while the next batch could not start. The run works in a copy that holds one commit; when a merge had landed on main meanwhile, `git fetch` followed its other parent back past the start of that copy, and brought down every picture the channel ever made. The save steps now fetch the newest commit alone (`--depth=1`, `motion.yml`, `reports.yml`, `push-data.sh` where the copy is a run's). Tried on a small copy with a merge in it: one commit where it had been the whole line.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

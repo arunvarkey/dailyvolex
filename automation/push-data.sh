@@ -136,7 +136,9 @@ for attempt in 1 2 3 4 5; do
     exit 0
   fi
   echo "push rejected (attempt $attempt) — re-parenting onto the current main"
-  if ! git fetch -q origin main; then
+  # Only the newest commit where this copy holds only the newest (a run's checkout): with a merge among what landed meanwhile, git
+  # goes back past where the copy begins, for every picture the channel ever made. A Reel took ten minutes to put in (2026-12-28).
+  if ! git fetch -q $([ "$(git rev-parse --is-shallow-repository)" = true ] && echo --depth=1) origin main; then
     echo "could not fetch origin/main" >&2
     sleep $((attempt * 3))
     continue

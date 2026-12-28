@@ -81,7 +81,7 @@ jobs:
           git config user.email "noreply@github.com"
           node automation/motion.mjs --covers
           for i in 1 2 3 4 5; do
-            git fetch -q origin main && git reset -q --hard origin/main
+            git fetch -q --depth=1 origin main && git reset -q --hard origin/main
             node automation/motion.mjs --attach-covers
             git add -A data/editions
             if git diff --cached --quiet; then echo "nothing to put in"; exit 0; fi
@@ -195,7 +195,8 @@ jobs:
           git config user.name "dailyvolex-bot"
           git config user.email "noreply@github.com"
           for i in 1 2 3 4 5 6 7 8; do
-            git fetch -q origin main && git reset -q --hard origin/main
+            # --depth=1: without it, a merge that landed meanwhile brought the channel's whole history down, ten minutes of it (2026-12-28).
+            git fetch -q --depth=1 origin main && git reset -q --hard origin/main
             node automation/motion.mjs --attach
             git add -A data/editions
             if git diff --cached --quiet; then echo "nothing to put in"; exit 0; fi
