@@ -14415,18 +14415,17 @@
           "ask": "Who taught you to play chess?",
           "send": "someone who plays chess",
           "picturePages": [
+            "now:https://www.tribuneindia.com/news/sports/pranav-venkatesh-crowned-2026-world-rapid-champion-becomes-second-indian-after-viswanathan-anand",
+            "now:https://thenewsmill.com/2026/12/pranav-venkatesh-wins-2026-world-rapid-chess-championship/",
+            "now:https://www.dailyprabhat.com/pranav-venkatesh-crowned-2026-world-rapid-champion-becomes-second-indian-after-viswanathan-anand/",
+            "now:https://www.maalaimalar.com/sports/unbeaten-pranav-pulls-off-stunning-world-rapid-triumph",
+            "now:https://www.dinamalar.com/news/sports-others/chess-prannoy-humpy-shine-at-world-rapid-championships/4416008",
             "now:https://www.deccanherald.com/sports/other-sports/unbeaten-grandmaster-pranav-pulls-off-stunning-world-rapid-triumph-follows-viswanathan-anands-footsteps-4270538",
-            "now:https://www.espn.in/espn/story/_/id/50893135/arjun-erigaisi-praggnanandhaa-koneru-humpy-vaishali-action-world-rapid-blitz-championships-indian-sports-live-december-27",
-            "now:https://businessupturn.com/nation/indias-v-pranav-wins-world-rapid-chess-championship-in-istanbul/",
-            "now:https://inshorts.com/en/news/india-s-20-year-old-pranav-v-wins-world-rapid-chess-championship-1798476705760",
             "now:https://www.vg.no/sport/i/8PBaPr/magnus-carlsen-tapte-vm-gullet",
-            "now:https://www.thehansindia.com/sports/praggnanandhaa-erigaisi-share-world-rapid-lead-with-carlsen-humpy-storms-into-joint-second-1156617",
-            "now:https://ddindia.co.in/2026/12/praggnanandhaa-erigaisi-share-world-rapid-lead-with-carlsen-humpy-storms-into-joint-second/",
-            "now:https://www.chess.com/news/view/2026-fide-world-rapid-chess-championship-day-2",
-            "now:https://www.fide.com/fide-world-rapid-championship-2026-day-2-15-year-old-im-khagan-ahmad-leads-the-open-lagno-dominates-the-women/",
-            "now:https://worldchess.com/watch/fide-world-rapid-championship-2026",
-            "https://www.washingtontimes.com/news/2025/mar/11/indias-venkatesh-pranav-fits-mold-new-world-junior-chess-champ/",
-            "https://www.newsonair.gov.in/indian-grandmaster-pranav-venkatesh-becomes-world-junior-chess-champion-2025/",
+            "now:https://chessbase.in/news/fide-world-rapid-championship-2026-day-2-report",
+            "now:https://chessbase.in/news/the-instructive-game-between-praggnanandhaa-and-magnus-carlsen-at-world-rapid-2026",
+            "now:https://airpress.kz/sport/pranav-chempion-mira-rapid-obognal-karlsena/",
+            "now:https://inshorts.com/en/news/india-s-20-year-old-pranav-v-wins-world-rapid-chess-championship-1798476705760",
             "https://en.wikipedia.org/wiki/Pranav_V"
           ],
           "scenes": [
@@ -14444,7 +14443,8 @@
               "kind": "number",
               "big": "13 rounds",
               "small": "and not a game lost",
-              "icon": "trophy"
+              "icon": "trophy",
+              "stay": true
             },
             {
               "say": 4,
@@ -14458,11 +14458,12 @@
                 {
                   "label": "Carlsen: 9.5 points"
                 }
-              ]
+              ],
+              "stay": true
             },
             {
               "say": 5,
-              "word": "2003",
+              "word": "countrymen",
               "kind": "years",
               "items": [
                 {
@@ -14477,7 +14478,8 @@
                   "y": "2026",
                   "t": "V Pranav"
                 }
-              ]
+              ],
+              "stay": true
             }
           ],
           "byHand": true,
@@ -14509,7 +14511,56 @@
               "page": "https://en.wikipedia.org/wiki/Pranav_V",
               "file": true
             }
-          ]
+          ],
+          "photoPassed": [
+            "https://assets.thehansindia.com/h-upload/2026/12/27/1740544-sports.jpg"
+          ],
+          "photoPassedLooks": [
+            "333aa1968e9cdc5c",
+            "f0ece0131f1b1b9a"
+          ],
+          "pagesAt": "2026-12-28T17:32:14.400Z",
+          "pictureAt": [
+            {
+              "match": "72f35e98",
+              "say": 3,
+              "word": "Magnus"
+            },
+            {
+              "match": "72f35e98",
+              "say": 4,
+              "word": "Carlsen",
+              "again": true
+            }
+          ],
+          "pictureHold": [
+            {
+              "match": "72f35e98",
+              "at": 0.62,
+              "top": 0.25
+            },
+            {
+              "match": "img_1798476641981",
+              "at": 0.62,
+              "top": 0.28
+            },
+            {
+              "match": "PranavVenkatesh_2022",
+              "at": 0.57,
+              "top": 0.27
+            },
+            {
+              "match": "27k5yg",
+              "at": 0.45,
+              "top": 0.3
+            }
+          ],
+          "pictureOld": [
+            "img_1798476641981",
+            "27k5yg"
+          ],
+          "where": "none",
+          "openWith": "img_1798476641981"
         }
       ],
       "posts": [
