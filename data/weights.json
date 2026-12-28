@@ -1,7 +1,19 @@
 {
-  "weights": {},
-  "sample": 0,
-  "learned": false,
-  "signals": {},
-  "updated": "2026-12-28T23:13:48.184Z"
+  "weights": {
+    "it happened where the readers are": 0.67
+  },
+  "sample": 120,
+  "learned": true,
+  "signals": {
+    "it happened where the readers are": {
+      "withCount": 4,
+      "withoutCount": 116,
+      "withRate": 0,
+      "withoutRate": 3.19,
+      "observed": 0,
+      "was": 1,
+      "weight": 0.67
+    }
+  },
+  "updated": "2026-12-28T23:33:37.865Z"
 }
