@@ -873,7 +873,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-28T14:38:39.142Z",
+            "at": "2026-12-28T14:57:46.077Z",
             "made": "india-2-moving"
           },
           "onlyPictures": [
@@ -7847,11 +7847,11 @@
           "caption": "data/editions/2026-12-28-evening/caption-india-2-moving.txt",
           "alts": "",
           "coverKey": "1|70 trains, new numbers",
-          "drawn": "2026-12-28T14:38:39.142Z",
+          "drawn": "2026-12-28T14:57:46.077Z",
           "seconds": 38,
           "checked": null,
           "motion": {
-            "made": "2026-12-28T14:38:39.142Z",
+            "made": "2026-12-28T14:57:46.077Z",
             "script": "If you have a ticket for January, check the number of your train before you leave.",
             "headline": "More than 70 Southern Railway trains get faster from January 1",
             "figures": [
@@ -7862,7 +7862,7 @@
             "cut": 3,
             "form": 21,
             "signOff": "Which train do you take home?",
-            "asked": "[\"Special-Trains.jpg\",[{\"match\":\"train-101125-down\",\"say\":1,\"word\":\"Southern\"},{\"match\":\"Pamban_Bridge_Train\",\"say\":1,\"word\":\"timetable\"},{\"match\":\"Kannur_-_Trivandrum\",\"say\":2,\"word\":\"Kerala\"},{\"match\":\"Meenakshi_Express\",\"say\":3,\"word\":\"But\"}],null,[{\"match\":\"Meenakshi_Express\",\"at\":0.25,\"top\":0.1}],{\"where\":\"none\"},{\"cut\":[{\"match\":\"Kannur_-_Trivandrum\",\"box\":[0,0.15,0.64,0.55]},{\"match\":\"Meenakshi_Express\",\"box\":[0,0,0.92,0.88]}]},{\"only\":[\"train-101125-down\",\"Special-Trains.jpg\",\"Meenakshi_Express\",\"Pamban_Bridge_Train\",\"Kannur_-_Trivandrum\"]}]",
+            "asked": "[\"Special-Trains.jpg\",[{\"match\":\"train-101125-down\",\"say\":1,\"word\":\"Southern\"},{\"match\":\"Pamban_Bridge_Train\",\"say\":1,\"word\":\"timetable\"},{\"match\":\"Kannur_-_Trivandrum\",\"say\":2,\"word\":\"Kerala\"},{\"match\":\"Meenakshi_Express\",\"say\":3,\"word\":\"But\"}],null,[{\"match\":\"Meenakshi_Express\",\"at\":0.25,\"top\":0.1}],{\"where\":\"none\"},{\"cut\":[{\"match\":\"Kannur_-_Trivandrum\",\"box\":[0,0.15,0.435,0.55]},{\"match\":\"Meenakshi_Express\",\"box\":[0,0,0.92,0.88]}]},{\"only\":[\"train-101125-down\",\"Special-Trains.jpg\",\"Meenakshi_Express\",\"Pamban_Bridge_Train\",\"Kannur_-_Trivandrum\"]}]",
             "pagesAt": "2026-12-28T13:17:54.767Z",
             "send": "someone who goes home by train",
             "better": [
@@ -7875,7 +7875,7 @@
             "measured": {
               "shot": 3.26,
               "wpm": 173,
-              "sharp": 1200,
+              "sharp": 834,
               "asks": 2,
               "mine": 0.33,
               "twoshot": 1,
@@ -7888,7 +7888,7 @@
             },
             "hook": "Your train may have a new number from January 1.",
             "heard": 0.9243055555555556,
-            "look": "top",
+            "look": "paper",
             "mood": "serious",
             "music": "news bed, standard",
             "shown": [
@@ -8041,8 +8041,8 @@
               {
                 "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Kannur_-_Trivandrum_Janshatabdi_Express.jpg/1920px-Kannur_-_Trivandrum_Janshatabdi_Express.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                 "pageUrl": "https://en.wikipedia.org/wiki/Kannur%E2%80%93Thiruvananthapuram_Jan_Shatabdi_Express",
-                "look": "0010c04918c36175",
-                "middle": "0030c085ada1b6b2",
+                "look": "000cf025ab68747c",
+                "middle": "000ef2252b68a4ac",
                 "file": true
               }
             ],
@@ -8050,7 +8050,7 @@
               "heard": 0.99,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         },
         {
@@ -16432,6 +16432,6 @@
     "6 of 38 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T14:42:12.203Z",
-  "revisedAt": "2026-12-28T14:44:00.050Z",
+  "revisedAt": "2026-12-28T14:57:46.077Z",
   "checkedAt": "2026-12-28T14:42:12.203Z"
 }
