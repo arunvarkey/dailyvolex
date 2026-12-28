@@ -48,7 +48,7 @@ import { serve } from './render.mjs';
 import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
 import { expired } from './lib/board.mjs';
-import { candidates, stale, bareOf, openingOf, namesThem, namesAnother, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
+import { candidates, stale, bareOf, openingOf, namesThem, namesAnother, fromElsewhere, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
   notFound, isPicture, distinctPictures, samePhoto, shownBefore, bitsOf, passedOver, hadPictures, keptPictures, underTheBlamed, numbersOn, dhash, isVideoPage, stackOf, isStack, nothingToSee, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, ruledOf, isRuled, RULED, RULED_H, borderOf, BORDER_W, BORDER_H, splitOf, isSplit, heldOnFaces, headOf } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { whoLeads } from './lib/tags.mjs';
@@ -602,6 +602,7 @@ async function picturesFor(edition, story, post, key, { told = [], desk = '' } =
     tries.forEach(u => seen.add(u));
     if (tries.some(isStockish)) { say(`  pictures: ${g.who || 'a newsroom'} — a stock or library picture, passed over`); continue; }
     if (tries.some(u => isPlate(u) && !plateAsked(story, u))) { say(`  pictures: ${g.who || 'a page'} — a journal's plate, with letters on it: passed over (scenes.mjs --only or --crop names one that shows the thing)`); continue; }
+    { const there = g.file ? null : tries.filter(u => !(story.onlyPictures || []).some(x => u.includes(x))).map(u => fromElsewhere(u, story)).find(Boolean); if (there) { say(`  pictures: ${g.who || 'a newsroom'} — its own name says ${there.join(' and ')}, where the story is not: passed over`); continue; } }
     // (Not the news's own of today, but its page may be one asked for as a file picture, further on: a frog found in April, 2026-12-25.)
     if (!g.file && tries.some(u => fileByAddress(u, story.published))) { tries.forEach(u => seen.delete(u)); say(`  pictures: ${g.who || 'a newsroom'} — put up a week or more before the story, a file picture: passed over`); continue; }
     for (const url of tries) {

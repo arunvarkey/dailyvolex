@@ -4183,6 +4183,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     publisher's server, and as DailyVolex, for Wikimedia's, which blocks the first kind. The lead picture of a Wikipedia article named by hand
     is taken in the same loop as the newsrooms' and was asked for as a browser, once: the Mettur Dam was refused ("429") in two films, and
     protesters stood under the words about the river. The address decides now, and it is asked three times.
+236. **A picture that says another country** (28 December 2026). A live page's picture is of whatever leads that day, and such pages are not
+    opened; but one named by hand is, and Middle East Eye's gave the Reel of a market struck in Taiz a queue for food in Gaza, three times. The
+    file's own name said so. `fromElsewhere` reads the countries in it (`lib/countries.mjs`) and passes over one that names a country the
+    story does not, when the story names one. Of 499 pictures it stops that one; a file picture asked for by hand is not asked.
 
 ## What still grows
 

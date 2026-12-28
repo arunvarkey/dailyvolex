@@ -12863,6 +12863,16 @@ ok('and the word above the headline follows the desk',
     && ['By Monday Singapore was under water.', 'By New Year Singapore will have charged two people.', 'By Christmas Eve Singapore had charged them.', 'By order of the court Singapore is to pay.', 'By Gao Yuan and others.'].every(x => w(x) === x));
 }
 
+/* A queue for food in Gaza in a Reel of a market struck in Yemen (2026-12-28). */
+{
+  const { fromElsewhere } = await import('./lib/motion.mjs'), yemen = { headline: 'A market in Taiz, Yemen, is hit, and each side blames the other', told: ['It says that Saudi Arabia did it.'] };
+  const gaza = 'https://m.net/sites/default/files/2026-12/Displaced%20Palestinians%20gather%20to%20receive%20a%20hot%20meal%20distributed%20by%20a%20charity%20kitchen.jpg';
+  ok('a picture whose own name says another country than the story is passed over, and one that says none, or its own, is not', fromElsewhere(gaza, yemen)?.join() === 'Palestine'
+    && !fromElsewhere('https://a.com/2026-12-27T163257Z_1_RTROPTP_3_IRAN-CRISIS-YEMEN-TAIZ.JPG', yemen) && !fromElsewhere('https://a.com/11-killed-reported-saudi-strike.jpg', yemen) && !fromElsewhere('https://a.com/live/gaza/19265-7005.jpg', yemen)
+    && !fromElsewhere('https://a.com/rashford-england.jpg', { headline: 'Rashford scores for Manchester United at last' }) && !fromElsewhere('https://a.com/dinner-turkey.jpg', yemen)
+    && /g\.file \? null : tries\.filter/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')) && /namesAnother, fromElsewhere, spec as specOf/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')));
+}
+
 /* Vaidehee Chaudhari's picture over Sahaja Yamalapalli's title, off a page that named them both (2026-12-27). */
 {
   const { namesAnother } = await import('./lib/motion.mjs'), page = 'https://www.indiasportshub.com/articles/vaidehee-chaudhari-sahaja-yamalapalli-lead-18-strong-indian-challenge-at-pune-itf-w35';
