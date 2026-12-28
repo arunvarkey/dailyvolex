@@ -4147,6 +4147,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 230. **Three people in a row** (27 December). One voter in three was to be drawn, and the three stood one above another, the last cut off and the words
      under them gone: any count of one to four did. Each is as wide as it is drawn now. And Serbia's outline is a claim about Kosovo: not drawn.
 
+231. **Five better, form 21** (28 December). From five Reels stopped the evening before: the opening's nearer shot keeps the whole head, hair to
+     chin (`heldOnFaces` says where they are; motion-frame.html, `most`), what is named is shown, a few people stand in a row, no face stands
+     under a crime's words, and no advert or logo passes for a photograph. `work/openshot.mjs` draws an opening from a kept voice in seconds.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

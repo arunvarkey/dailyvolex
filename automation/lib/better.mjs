@@ -77,6 +77,14 @@ export const BETTER = {
       'A picture with blurred sides is cut to the picture itself',
       'The voice asks the last question aloud, so that people answer it',
     ] },
+    // Each from a Reel stopped before it was sent, the evening before: Jayakumar's, the hoofed animal's, one voter in three, Serbia's president, the hockey champions'.
+    21: { on: '2026-12-28', what: [
+      'The opening comes closer to a face and keeps the whole of it, hair to chin',
+      'An animal, a building or a thing that is named is shown as it is named',
+      'A few people counted stand in a row, and no date runs off the page',
+      'Nobody\'s face is on the screen under words about a crime',
+      'No advert, no logo and no chart is taken for a photograph',
+    ] },
   },
   five: {
     4: { on: '2026-12-22', what: [
@@ -186,6 +194,9 @@ export const POINTS = [
   { key: 'jump', say: 'The word that matters jumps as it is said', step: 1, best: { news: 1 } },
   { key: 'whom', say: 'Who to send it to, by the story', step: 1, best: { news: 1 } },
   { key: 'steady', say: 'An opening held on the person', step: 1, best: { news: 1 } },
+  // Two of the five of 28 December (form 21); the other three are looked for by the review and the picture finder.
+  { key: 'brow', say: 'A whole face in the opening', step: 1, best: { news: 1 } },
+  { key: 'inrow', say: 'Counts and dates that fit the page', step: 1, best: { news: 1 } },
   /* How much of its time is of our own making: drawn by us, or the owner's film. The owner sent Facebook's own page the same
      evening: "Creators receive the greatest distribution when they primarily post content that is created by them." Of
      the 24 Reels out in two days it was a quarter; four drawings make it two fifths. */
@@ -236,7 +247,7 @@ const count = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 const SIZES = { news: f => ({ ...(f >= 18 ? { size: 880, type: 102 } : f >= 12 ? { size: 850, type: 98 } : { size: 620, type: 78 }),
   ...(f >= 13 ? { open: 1920, figure: 147, person: 1, blank: 0 } : { open: 1180, figure: f >= 12 ? 98 : 78, person: 0, blank: 0.35 }),
   ...Object.fromEntries(['exact', 'cued', 'line', 'closer', 'last'].map(k => [k, f >= 14 ? 1 : 0])),
-  ...Object.fromEntries(['once', 'nearer', 'ground', 'ahead', 'clock'].map(k => [k, f >= 15 ? 1 : 0])), ...Object.fromEntries(['marked', 'lifted'].map(k => [k, f >= 16 ? 1 : 0])), ...Object.fromEntries(['jump', 'steady'].map(k => [k, f >= 18 ? 1 : 0])), ...Object.fromEntries(['landing', 'round', 'sent'].map(k => [k, f >= 17 ? 1 : 0])) }), five: f => (f >= 5 ? { size: 590, type: 88 } : { size: 500, type: 64 }) };
+  ...Object.fromEntries(['once', 'nearer', 'ground', 'ahead', 'clock'].map(k => [k, f >= 15 ? 1 : 0])), ...Object.fromEntries(['marked', 'lifted'].map(k => [k, f >= 16 ? 1 : 0])), ...Object.fromEntries(['jump', 'steady'].map(k => [k, f >= 18 ? 1 : 0])), ...Object.fromEntries(['brow', 'inrow'].map(k => [k, f >= 21 ? 1 : 0])), ...Object.fromEntries(['landing', 'round', 'sent'].map(k => [k, f >= 17 ? 1 : 0])) }), five: f => (f >= 5 ? { size: 590, type: 88 } : { size: 500, type: 64 }) };
 
 /* What only the making knows, kept with the Reel (motion.measured). `asks`:
    2 a question written for it, or none allowed (people were hurt); 1 the general one. */
