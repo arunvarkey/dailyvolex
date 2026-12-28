@@ -710,7 +710,7 @@
           "backdrop": "editorial",
           "alt": "A news card from @dailyvolex, headed INDIA. It reads: “More than 70 Southern Railway trains get faster from January 1”.",
           "ours": "If you have a ticket for January, check the number of your train before you leave.",
-          "revised": 7,
+          "revised": 8,
           "theirHeadline": "Southern Railway New Timetable From January 1: 74 Trains To Run Faster, 70 Get New Numbers; Check Full List",
           "ownHeadline": true,
           "noPhoto": true,
@@ -753,7 +753,75 @@
             "https://tamil.oneindia.com/news/chennai/from-january-1-travel-time-to-be-reduced-for-77-trains-including-rameswaram-chennai-egmore-express-856307.html",
             "https://www.maalaimalar.com/news/tamilnadu/southern-railway-releases-new-timetablespeed-of-77-trains-to-increase-starting-from-the-1st",
             "https://indtoday.com/southern-railway-to-speed-up-77-trains-from-jan-1/"
-          ]
+          ],
+          "coverLine": "70 trains, new numbers",
+          "hook": "Your train may have a new number from January 1.",
+          "ask": "Which train do you take home?",
+          "send": "someone who goes home by train",
+          "told": [
+            "Southern Railway, which runs the trains of Tamil Nadu and Kerala, starts a new timetable that day, and about 70 of them change number.",
+            "Kerala's two Janshatabdi trains are among them, from Kannur and from Kozhikode to Thiruvananthapuram, and they stop being superfast as well.",
+            "But more than 70 get quicker, and the one from Rameswaram to Tirupati saves the most time, 95 minutes.",
+            "Most of the numbers change on that very day, and the rest within a week.",
+            "So if you have booked for January already, look your train up again before you leave for the station."
+          ],
+          "toldAt": "2026-12-28T12:16:23.034Z",
+          "whole": {
+            "news": "Southern Railway, which runs the trains of Tamil Nadu and Kerala, starts a new timetable that day, and about 70 of them change number.",
+            "matters": "So if you have booked for January already, look your train up again before you leave for the station."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "70",
+              "kind": "number",
+              "big": "About 70 trains",
+              "small": "get a new number",
+              "icon": "tickets"
+            },
+            {
+              "say": 2,
+              "word": "Kannur",
+              "kind": "map",
+              "map": "india",
+              "marks": [
+                {
+                  "id": "kl",
+                  "label": "Kerala",
+                  "ll": [
+                    10.5,
+                    76.4
+                  ]
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "95",
+              "kind": "number",
+              "big": "95 minutes",
+              "small": "saved, Rameswaram to Tirupati",
+              "icon": "clock"
+            },
+            {
+              "say": 5,
+              "word": "look",
+              "kind": "list",
+              "title": "Before you leave",
+              "items": [
+                {
+                  "label": "The number of your train",
+                  "icon": "tickets"
+                },
+                {
+                  "label": "The time it goes",
+                  "icon": "clock"
+                }
+              ],
+              "stay": true
+            }
+          ],
+          "where": "none"
         },
         {
           "headline": "INDIA bloc to collectively decide NCP (SP)'s future in alliance: Prithviraj Chavan",
@@ -11631,6 +11699,6 @@
     "3 of 29 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T12:07:28.469Z",
-  "revisedAt": "2026-12-28T12:15:40.806Z",
+  "revisedAt": "2026-12-28T12:16:23.035Z",
   "checkedAt": "2026-12-28T12:07:28.469Z"
 }
