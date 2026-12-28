@@ -7375,7 +7375,7 @@
             },
             {
               "say": 3,
-              "word": "clams",
+              "word": "scientists",
               "kind": "list",
               "title": "Inside the skull",
               "items": [
@@ -7389,7 +7389,7 @@
             },
             {
               "say": 5,
-              "word": "see",
+              "word": "marine",
               "kind": "years",
               "items": [
                 {
@@ -7434,6 +7434,31 @@
             {
               "url": "https://www.beachconnection.net/news/charles_skill1.jpg",
               "page": "https://www.beachconnection.net/news/9-million-year-old-whale-skull-resides-oregon-charleston.php"
+            }
+          ],
+          "pictureAt": [
+            {
+              "match": "WallytheWhale109",
+              "say": 2,
+              "word": "rock"
+            },
+            {
+              "match": "charles_skill1",
+              "say": 3,
+              "word": "Inside"
+            },
+            {
+              "match": "wally-whale-skull-on-display",
+              "say": 5,
+              "word": "anybody"
+            }
+          ],
+          "openWith": "wally-whale-skull-on-display",
+          "pictureHold": [
+            {
+              "match": "wally-whale-skull-on-display",
+              "at": 0.5,
+              "top": 0
             }
           ]
         }
