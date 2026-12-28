@@ -873,7 +873,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-28T14:57:46.077Z",
+            "at": "2026-12-28T23:54:40.995Z",
             "made": "india-2-moving"
           },
           "onlyPictures": [
@@ -7848,12 +7848,12 @@
           "small": "data/editions/2026-12-28-evening/india/2/moving-cover-small.jpg",
           "caption": "data/editions/2026-12-28-evening/caption-india-2-moving.txt",
           "alts": "",
-          "coverKey": "1|70 trains, new numbers",
-          "drawn": "2026-12-28T14:57:46.077Z",
-          "seconds": 38,
+          "coverKey": "1|95 minutes faster",
+          "drawn": "2026-12-28T23:54:40.995Z",
+          "seconds": 39,
           "checked": null,
           "motion": {
-            "made": "2026-12-28T14:57:46.077Z",
+            "made": "2026-12-28T23:54:40.995Z",
             "script": "If you have a ticket for January, check the number of your train before you leave.",
             "headline": "More than 70 Southern Railway trains get faster from January 1",
             "figures": [
@@ -7864,7 +7864,7 @@
             "cut": 3,
             "form": 21,
             "signOff": "Which train do you take home?",
-            "asked": "[\"Special-Trains.jpg\",[{\"match\":\"train-101125-down\",\"say\":1,\"word\":\"Southern\"},{\"match\":\"Pamban_Bridge_Train\",\"say\":1,\"word\":\"timetable\"},{\"match\":\"Kannur_-_Trivandrum\",\"say\":2,\"word\":\"Kerala\"},{\"match\":\"Meenakshi_Express\",\"say\":3,\"word\":\"But\"}],null,[{\"match\":\"Meenakshi_Express\",\"at\":0.25,\"top\":0.1}],{\"where\":\"none\"},{\"cut\":[{\"match\":\"Kannur_-_Trivandrum\",\"box\":[0,0.15,0.435,0.55]},{\"match\":\"Meenakshi_Express\",\"box\":[0,0,0.92,0.88]}]},{\"only\":[\"train-101125-down\",\"Special-Trains.jpg\",\"Meenakshi_Express\",\"Pamban_Bridge_Train\",\"Kannur_-_Trivandrum\"]}]",
+            "asked": "[\"Pamban_Bridge_Train\",[{\"match\":\"train-101125-down\",\"say\":1,\"word\":\"Southern\"},{\"match\":\"Kannur_-_Trivandrum\",\"say\":2,\"word\":\"Kerala\"},{\"match\":\"Meenakshi_Express\",\"say\":3,\"word\":\"But\"}],null,[{\"match\":\"Pamban_Bridge_Train\",\"at\":0.74,\"top\":0.35}],{\"where\":\"none\"},{\"cut\":[{\"match\":\"Kannur_-_Trivandrum\",\"box\":[0,0.15,0.435,0.55]},{\"match\":\"Meenakshi_Express\",\"box\":[0,0,0.92,0.88]}]},{\"only\":[\"train-101125-down\",\"Special-Trains.jpg\",\"Meenakshi_Express\",\"Pamban_Bridge_Train\",\"Kannur_-_Trivandrum\"]}]",
             "pagesAt": "2026-12-28T13:17:54.767Z",
             "send": "someone who goes home by train",
             "better": [
@@ -7875,91 +7875,95 @@
               "No advert, no logo and no chart is taken for a photograph"
             ],
             "measured": {
-              "shot": 3.26,
-              "wpm": 173,
+              "shot": 2.94,
+              "wpm": 174,
               "sharp": 834,
               "asks": 2,
-              "mine": 0.33,
+              "mine": 0.34,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 7.53,
+              "stir": 5.78,
               "quiet": false
             },
-            "hook": "Your train may have a new number from January 1.",
-            "heard": 0.9243055555555556,
+            "hook": "A train from Rameswaram gets 95 minutes faster on January 1.",
+            "heard": 0.9192583732057417,
             "look": "paper",
             "mood": "serious",
             "music": "news bed, standard",
             "shown": [
               [
                 0,
-                1
-              ],
-              [
-                3.5,
-                0
-              ],
-              [
-                5.9,
-                0
-              ],
-              [
-                7.7,
                 3
               ],
               [
-                9.7,
+                5.4,
+                0
+              ],
+              [
+                8,
+                0
+              ],
+              [
+                9.8,
+                0
+              ],
+              [
+                11.5,
                 5
               ],
               [
-                12.7,
+                14.4,
                 4
               ],
               [
-                15.9,
+                16.2,
+                4
+              ],
+              [
+                17.9,
                 6
               ],
               [
-                18.5,
+                20.6,
                 1
               ],
               [
-                20.8,
+                23,
                 2
               ],
               [
-                22.6,
-                2
-              ],
-              [
-                24.3,
+                25.1,
                 7
               ],
               [
-                27.3,
-                1
+                26.8,
+                7
               ],
               [
-                29.4,
-                1
+                28.8,
+                3
               ],
               [
-                31.7,
+                30.9,
+                3
+              ],
+              [
+                33.1,
                 8
               ]
             ],
             "partsAt": [
               0.4,
-              3.9,
-              12.7,
-              20.8,
-              27.3,
-              30.1
+              5.7,
+              14.4,
+              23,
+              28.8,
+              31.5
             ],
-            "narration": "Your train may have a new number from January 1. Southern Railway runs through Tamil Nadu and Kerala, and that day its timetable changes, with a new number for about 70 trains. Kerala's two Janshatabdi trains are among them, the one to Kannur and the one to Kozhikode, and they will not be superfast any more. But more than 70 get quicker, and the one from Rameswaram to Tirupati saves 95 minutes. A few of the changes come in the week after. So if you have booked already, look it up again before you leave for the station.",
+            "narration": "A train from Rameswaram gets 95 minutes faster on January 1. Southern Railway runs through Tamil Nadu and Kerala, and that day its timetable changes, with a new number for about 70 trains. Kerala's two Janshatabdi trains are among them, the one to Kannur and the one to Kozhikode, and they will not be superfast any more. But more than 70 get quicker, and none saves as much as that one, which goes on to Tirupati. A few of the changes come in the week after. So if you have booked already, look it up again before you leave for the station.",
             "scenes": [
               {
                 "say": 1,
@@ -7987,7 +7991,7 @@
               },
               {
                 "say": 3,
-                "word": "95",
+                "word": "saves",
                 "kind": "number",
                 "big": "95 minutes",
                 "small": "saved, Rameswaram to Tirupati",
@@ -8052,8 +8056,7 @@
               "heard": 0.99,
               "bad": []
             },
-            "tries": 2,
-            "whole": true
+            "tries": 1
           },
           "against": {
             "better": [
@@ -19145,6 +19148,6 @@
     "6 of 41 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T22:16:31.584Z",
-  "revisedAt": "2026-12-28T23:40:57.041Z",
+  "revisedAt": "2026-12-28T23:54:40.995Z",
   "checkedAt": "2026-12-28T22:16:31.584Z"
 }
