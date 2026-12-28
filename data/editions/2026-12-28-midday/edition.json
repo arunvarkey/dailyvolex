@@ -3820,8 +3820,7 @@
                   "label": "Soldiers and police",
                   "icon": "users"
                 }
-              ],
-              "stay": true
+              ]
             },
             {
               "say": 5,
@@ -3871,7 +3870,53 @@
             }
           ],
           "pagesAt": "2026-12-28T10:32:14.121Z",
-          "openWith": "6b31511db4219-sonamarg"
+          "openWith": "6b31511db4219-sonamarg",
+          "onlyPictures": [
+            "6b31511db4219-sonamarg",
+            "1200-675-28446372-543",
+            "IMG-20261226-WA0007",
+            "sonmarg-snowfall.webp"
+          ],
+          "pictureCut": [
+            {
+              "match": "sonmarg-snowfall.webp",
+              "box": [
+                0.08,
+                0,
+                0.84,
+                0.73
+              ]
+            }
+          ],
+          "pictureAt": [
+            {
+              "match": "sonmarg-snowfall.webp",
+              "say": 1,
+              "word": "It"
+            },
+            {
+              "match": "6b31511db4219-sonamarg",
+              "say": 1,
+              "word": "buried",
+              "again": true
+            },
+            {
+              "match": "1200-675-28446372-543",
+              "say": 2,
+              "word": "went"
+            },
+            {
+              "match": "IMG-20261226-WA0007",
+              "say": 4,
+              "word": "soldiers"
+            },
+            {
+              "match": "1200-675-28446372-543",
+              "say": 5,
+              "word": "Srinagar",
+              "again": true
+            }
+          ]
         }
       ],
       "posts": [
