@@ -11501,6 +11501,10 @@ ok('and the word above the headline follows the desk',
         && !isStockish('https://x.example/uploads/2026/12/ai-summit-delhi-crowd.jpg')
         && !isStockish('https://x.example/uploads/2026/12/air-india-hangar-fire.jpg');
     })());
+    ok('the front of a station\'s own video is no photograph of the news', await (async () => {
+      const { isStockish } = await import('./lib/newspics.mjs');
+      return isStockish('https://bc.gmg.io/image/upload/q_auto,c_lfill,w_1440,h_2560,f_webp/media/exco/content/playlist_79de7344-ae7f-4658-9b16-cd87fb586b75_214d02ac.jpg') && !isStockish('https://x.example/2026/12/playlists-of-the-year-singer.jpg');
+    })());
     ok('a picture its newsroom named for the wounded or the dead is not chosen; a boat brought back is', await (async () => {
       const { isStockish } = await import('./lib/newspics.mjs');
       return isStockish('https://c.ndtvimg.com/2026-12/9r0olxdrq_manipur-attack-injured_625x300_28_December_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720')

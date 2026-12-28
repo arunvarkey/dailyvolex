@@ -17911,7 +17911,8 @@
                 {
                   "label": "The Orion capsule"
                 }
-              ]
+              ],
+              "stay": false
             },
             {
               "say": 3,
@@ -17923,7 +17924,7 @@
             },
             {
               "say": 4,
-              "word": "2027",
+              "word": "January",
               "kind": "years",
               "items": [
                 {
@@ -17938,7 +17939,8 @@
                   "y": "2028",
                   "t": "The landing, NASA hopes"
                 }
-              ]
+              ],
+              "stay": true
             }
           ],
           "byHand": true,
@@ -17988,6 +17990,56 @@
             {
               "url": "https://media.pubninja.com/articles/brand-7/covers/1798436032237_e7019e2172ea.jpg",
               "page": "https://starlust.org/artemis-iii-nasa-to-move-sls-rocket-short-stack-to-launch-pad-today-heres-how-to-watch-it/"
+            }
+          ],
+          "photoPassed": [
+            "https://dailygalaxy.com/wp-content/uploads/2026/12/NASA-Rolls-Out-%E2%80%98Short-Stack-Artemis-III-Rocket-To-The-Launch-Pad-For-The-First-Time-scaled-1.png.webp",
+            "https://i0.wp.com/astig.ph/wp-content/uploads/2026/12/kv_artemis_iii_sls_rollout_2026.jpg",
+            "https://bc.gmg.io/image/upload/q_auto,c_lfill,w_1440,h_2560,f_webp/media/exco/content/playlist_79de7344-ae7f-4658-9b16-cd87fb586b75_214d02ac-9624-4485-a8a3-200f1ac76bf3_79de7344-ae7f-4658-9b16-cd87fb586b75_premium_production/thumbnail-1080.webp?api_key=clickorlando_488cff2bcc157b2e"
+          ],
+          "photoPassedLooks": [
+            "878e464b0316064f",
+            "070b0726243113a6",
+            "12d293939b393031",
+            "191939393978f0f0",
+            "724bceccd89cac78",
+            "cfc6cc4c58989c80"
+          ],
+          "pictureOld": [
+            "1187067",
+            "NHQ20260116",
+            "1798436032237"
+          ],
+          "pictureAt": [
+            {
+              "match": "MRc36MGxSMhPzwzEwB23eH",
+              "say": 1,
+              "word": "It"
+            },
+            {
+              "match": "1798436032237",
+              "say": 1,
+              "word": "giant"
+            },
+            {
+              "match": "1187067",
+              "say": 1,
+              "word": "launch"
+            },
+            {
+              "match": "uuo9JUTbfQ6ENcAsLdN52n",
+              "say": 2,
+              "word": "because"
+            },
+            {
+              "match": "NHQ20260116",
+              "say": 3,
+              "word": "Hydrogen"
+            },
+            {
+              "match": "NASAs-Artemis-III-Rocket-Heads",
+              "say": 5,
+              "word": "Then"
             }
           ]
         }
