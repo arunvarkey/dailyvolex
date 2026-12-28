@@ -249,6 +249,12 @@ export function applyMeasured(ledger, measured = []) {
   return n;
 }
 
+/* Six at a time: one after another, fifty posts took three minutes and more than fifty would not have fitted in the job. */
+export async function inTurns(list, n, each) {
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(n, list.length) }, async () => { while (next < list.length) await each(list[next++]); }));
+}
+
 async function main() {
   // The key that only reads, where the owner has made one: the one that posts is then not asked.
   const token = process.env.IG_STATS_TOKEN || process.env.IG_ACCESS_TOKEN;
@@ -298,7 +304,7 @@ async function main() {
   const fbToken = process.env.FB_ACCESS_TOKEN, threadsToken = process.env.THREADS_ACCESS_TOKEN;
   if (due.length && (fbToken || threadsToken)) {
     console.log(`Asking Facebook and Threads about the same post(s)…`);
-    for (const entry of due) {
+    await inTurns(due, 6, async entry => {
       const said = [];
       if (fbToken && entry.fbId) {
         const { insights, error } = await facebookInsightsFor(entry.fbId, fbToken);
@@ -311,7 +317,7 @@ async function main() {
         said.push(insights ? `threads views ${insights.views ?? '?'} · likes ${insights.likes ?? '?'}` : `threads — ${error}`);
       }
       if (said.length) console.log(`  ${String(entry.title || '').slice(0, 44)}  ${said.join(' | ')}`);
-    }
+    });
   }
   if (!token) {
     console.log('No IG_ACCESS_TOKEN set — nothing to measure yet.');
@@ -322,19 +328,19 @@ async function main() {
     let got = 0;
     const { ids, why: noList } = isInstagramLogin(token) ? await ownPosts(token) : { ids: {}, why: null };
     if (isInstagramLogin(token)) console.log(`  by the Instagram login: ${Object.keys(ids).length} of our posts seen${noList ? ` (${noList})` : ''}`);
-    for (const entry of due) {
+    await inTurns(due, 6, async entry => {
       const { insights, error } = await insightsFor(idThere(entry, ids), token, { reel: entry.kind === 'video' });
       if (insights) {
         entry.insights = insights;
         got++;
         console.log(`  ${String(entry.title || '').slice(0, 44)}`
-          + `  reach ${insights.reach ?? '?'}`
+          + `  views ${insights.views ?? '?'} · reach ${insights.reach ?? '?'}${insights.watched ? ` · watched ${insights.watched} s` : ''}`
           + ` · shares ${insights.shares ?? '?'}`
           + ` · saves ${insights.saved ?? '?'}`);
       } else {
         console.log(`  ${String(entry.title || '').slice(0, 44)}  — ${error}`);
       }
-    }
+    });
     console.log(`measured ${got} of ${due.length}`);
   }
 

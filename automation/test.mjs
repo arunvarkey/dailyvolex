@@ -5654,6 +5654,9 @@ await (async () => {
       a.insights.views === 1201 && a.insights.watched === 8.9 && !('skipped' in a.insights) && n === 3 && asked.length === 4 && !('watched' in b.insights));
   }
   {
+    { const { inTurns } = await import('./insights.mjs'), done = []; let now = 0, most = 0;
+      await inTurns([1, 2, 3, 4, 5, 6, 7, 8], 3, async x => { most = Math.max(most, ++now); await new Promise(r => setTimeout(r, 2)); now--; done.push(x); });
+      ok('posts are asked about a few at a time, each once', most === 3 && done.sort().join('') === '12345678'); }
     // The owner, 28 December 2026: "these 2 are not there … and it says we dont have an instagram account". A key of an Instagram login needs neither a Page nor those two.
     const IN = await import('./insights.mjs'), KEY = 'IGAAsecretkey123', seen = [];
     const fetchImpl = async u => { seen.push(u); return { json: async () => (/me\/media/.test(u) && !/after/.test(u) ? { data: [{ id: '77', permalink: 'https://www.instagram.com/reel/DhgjSyVOg-q/' }], paging: { next: 'https://graph.instagram.com/v27.0/me/media?after=x' } }

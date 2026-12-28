@@ -36,6 +36,15 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Without the films and the pictures, which are not read here: a gigabyte of them took a minute and a half on
+          # a good day and hung for eight on 28 December 2026, while the owner waited for the first Instagram numbers.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/trial/
+            !/data/editions/**/*.jpg
+            !/data/editions/**/*.mp4
 
       - uses: actions/setup-node@v4
         with:
@@ -51,7 +60,7 @@ jobs:
           FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
         run: |
-          node automation/insights.mjs --after-hours "${{ inputs.after-hours || '24' }}" \
+          node automation/insights.mjs --after-hours "${{ inputs.after-hours || '24' }}" --limit 120 \
             --out work/measured.json
 
       # Written into the record as it stands on main at that moment, not into

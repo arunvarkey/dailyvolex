@@ -4280,6 +4280,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    graph.instagram.com, where our posts are found by their addresses (`ownPosts`, insights.mjs). The study of other accounts still uses the posting key:
    an Instagram login is told of nobody else. One app holds one of the two setups, so it is an app of its own, and the one that posts is not touched.
 
+259. **The measuring is small and quick.** 28 December 2026: the reading key was saved at 23:20, and the job that was to use it hung for eight minutes copying a
+   gigabyte of films. It and the hourly reading of comments now copy everything but films and pictures (nine seconds, tried), ask six posts at a time and up to
+   120 a day. The same key has leave to read and answer what is said on the Facebook Page, so `comment.mjs` asks with it before the one that posts there.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

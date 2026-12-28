@@ -122,8 +122,11 @@ async function graph(base, path, params, method = 'GET') {
   return json;
 }
 const keys = () => ({ ig: process.env.IG_ACCESS_TOKEN || '', igUser: process.env.IG_USER_ID || '', fb: process.env.FB_ACCESS_TOKEN || '',
+  // The owner's newer key, made 28 December 2026 with leave to read and to answer what is said on the Page, which the one that posts there has not.
+  // (One of an Instagram login, "IG…", knows no Page.)
+  page: /^IG/.test(process.env.IG_STATS_TOKEN || '') ? '' : process.env.IG_STATS_TOKEN || '',
   th: process.env.THREADS_ACCESS_TOKEN || '', thUser: process.env.THREADS_USER_ID || '' });
-const said = (e, k) => C.redact(String(e?.message || e), k.ig, k.fb, k.th);
+const said = (e, k) => C.redact(String(e?.message || e), k.ig, k.fb, k.th, k.page);
 
 /* Who the channel is, on each platform — so its own comments are known. */
 async function accounts(k) {
@@ -133,12 +136,15 @@ async function accounts(k) {
     out.instagram = { token: k.ig, me: {} };
     try { if (k.igUser) out.instagram.me = { username: (await ask(GRAPH, k.igUser, { fields: 'username', access_token: k.ig })).username }; } catch { /* asked below */ }
   }
-  if (k.fb || k.ig) {
-    try {
-      const { findPage } = await import('./lib/facebook.mjs');
-      const page = await findPage(k.fb || k.ig, k.igUser || null, { get: (p, q) => ask(GRAPH, p, q), own: !!k.fb });
-      out.facebook = page.why ? { why: page.why } : { token: page.token, me: { id: page.id } };
-    } catch (e) { out.facebook = { why: said(e, k) }; }
+  if (k.page || k.fb || k.ig) {
+    const { findPage } = await import('./lib/facebook.mjs');
+    for (const [key, own] of [[k.page, true], [k.fb || k.ig, !!k.fb]]) {
+      if (!key || out.facebook?.token) continue;
+      try {
+        const page = await findPage(key, k.igUser || null, { get: (p, q) => ask(GRAPH, p, q), own });
+        out.facebook = page.why ? { why: page.why } : { token: page.token, me: { id: page.id } };
+      } catch (e) { out.facebook = { why: said(e, k) }; }
+    }
   }
   if (k.th) {
     try {

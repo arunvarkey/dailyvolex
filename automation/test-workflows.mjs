@@ -1020,6 +1020,11 @@ ok('measuring what was posted cannot post', (() => {
     && !/IG_USER_ID/.test(JSON.stringify(docs['insights.yml']));
 })(), 'the loop reads; only approve.yml and auto.yml write to the account');
 
+/* 28 December 2026: the first Instagram numbers were waited for while the job copied a gigabyte of films it never opens, for eight minutes. */
+ok('measuring and the reading of comments copy neither films nor pictures', [docs['insights.yml']?.jobs?.measure, docs['comments.yml']?.jobs?.read].every(j => {
+  const w = (j?.steps || []).find(st => /actions\/checkout/.test(st.uses || ''))?.with || {};
+  return w['sparse-checkout-cone-mode'] === false && /^\/\*$/m.test(w['sparse-checkout']) && /^!\/data\/editions\/\*\*\/\*\.mp4$/m.test(w['sparse-checkout']) && !/edition\.json|ledger/.test(w['sparse-checkout']);
+}));
 ok('what the numbers mean is decided by a module, not the workflow', (() => {
   const steps = docs['insights.yml']?.jobs?.measure?.steps || [];
   const bodies = steps.map(st => `${st.run || ''}${st.with?.script || ''}`).join('\n');
