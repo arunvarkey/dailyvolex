@@ -12474,7 +12474,7 @@ ok('and the word above the headline follows the desk',
 {
   const { madeUp } = await import('./motion.mjs');
   ok('a picture whose address says a computer made it is never taken, even where that is wrapped inside another address; a newsroom\'s own is',
-    ['https://img.biggo.com/x/fit/1200/0/sm/0/aHR0cHM6Ly9pbWcuYmdvLm9uZS9uZXdzLWltYWdlL2FpX2dlbmVyYXRlZC8yMDI2LTEyLzdlNDRjYWY5.jpg', 'https://cdn-cabinet.ua.news/uploads/images/china_fines_ga_1798014382206.webp', 'https://a.example/Gemini_Generated_Image_abc.png', 'https://a.example/i?u=https%3A%2F%2Fb.example%2Fai-generated%2F1.jpg'].every(madeUp)
+    ['https://english.revoi.in/wp-content/uploads/2026/12/Winter-Mountain-Rescue-Mission-1.png', 'https://img.biggo.com/x/fit/1200/0/sm/0/aHR0cHM6Ly9pbWcuYmdvLm9uZS9uZXdzLWltYWdlL2FpX2dlbmVyYXRlZC8yMDI2LTEyLzdlNDRjYWY5.jpg', 'https://cdn-cabinet.ua.news/uploads/images/china_fines_ga_1798014382206.webp', 'https://a.example/Gemini_Generated_Image_abc.png', 'https://a.example/i?u=https%3A%2F%2Fb.example%2Fai-generated%2F1.jpg'].every(madeUp)
     && !['https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTIxNWJkZmUwLWZlM2YtMTFmMS1iN2EyLTFkODBiNWVkMDQxMy5qcGc=', 'https://th-i.thgim.com/public/incoming/a0g2aa/article71848517.ece/alternates/LANDSCAPE_1200/11908_19_11_2026_18_54_11_1_DSC_4086.JPEG', 'https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/7131/live/021d8bf0-f940-11f1-8195-9b194497d3ab.jpg', 'https://cassette.sphdigital.com.sg/image/straitstimes/fdd423af3e1d8ba40e6e122ad0ca16fa672f580c4658879454c0479517c2b423?t=og', 'https://i.example/air-generation-plant.jpg'].some(madeUp));
 }
 
