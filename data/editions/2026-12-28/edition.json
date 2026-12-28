@@ -787,21 +787,11 @@
           "section": "india",
           "tier": "notable",
           "score": 8.55,
-          "photo": {
-            "path": "work/photos/india/own-2026-12-28-india-3.jpg",
-            "credit": "Photo: Times of India",
-            "license": "publisher",
-            "pageUrl": "https://timesofindia.indiatimes.com/tv/news/kannada/bigg-boss-kannada-13-winner-dhanush-manjunath-lifts-the-trophy-takes-home-rs-50-lakh/articleshow/137086399.cms",
-            "query": "(the feed)",
-            "url": "https://static.toiimg.com/photo/msid-137086600,imgsize-631606.cms",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Dhanush Manjunath, a cyclist with a Guinness record, wins Bigg Boss Kannada”. The card carries the photograph published with the report.",
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Dhanush Manjunath, a cyclist with a Guinness record, wins Bigg Boss Kannada”.",
           "more": [
             [
               "He came into the show through Agnipariksha, a round in which ordinary people are picked.",
@@ -810,7 +800,7 @@
           ],
           "theirHeadline": "Bigg Boss Kannada 13 winner: Dhanush lifts the trophy; Asiya is runner-up",
           "ownHeadline": true,
-          "revised": 27,
+          "revised": 28,
           "ours": "Dhanush was the only finalist who came in through the round for the public.",
           "looked": [
             {
@@ -912,14 +902,14 @@
               ]
             }
           ],
-          "pagesAt": "2026-12-28T03:42:40.608Z",
+          "pagesAt": "2026-12-28T04:14:55.414Z",
           "picturePages": [
-            "now:https://www.indiatvnews.com/entertainment/tv/bigg-boss-kannada-13-winner-dhanush-manjunath-lifts-the-trophy-wins-rs-50-lakh-and-brand-new-car-defeats-aasiya-firdose-2026-12-27-1063005",
-            "now:https://www.newsbytesapp.com/news/entertainment/manjunath-wins-bigg-boss-kannada-season-13-after-112-days/tldr",
-            "https://newsable.asianetnews.com/entertainment/bigg-boss-kannada-13-dhanush-faces-fan-backlash-over-cycling-guinness-world-record-partner-hemanth-articleshow-a5381vw",
+            "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-duo-cycle-24000-km-for-a-cause-1094354.html",
+            "https://www.syllad.com/youths-pedalling-for-creating-world-records-reached-west-jaintia-hills/",
             "https://www.guinnessworldrecords.com/world-records/554711-longest-journey-by-bicycle-in-a-single-country-team",
-            "https://menafn.com/1112081503/Bigg-Boss-Kannada-13-Dhanush-Faces-Fan-Backlash-Over-Cycling-Guinness-World-Record-Partner-Hemanth",
-            "https://leaderbiography.com/dhanush-manjunath/"
+            "https://leaderbiography.com/dhanush-manjunath/",
+            "now:https://udayavani.com/entertainment/bigg-boss-kannada-13-winner-dhanush-manjunath-lifts-trophy-takes-home-rs-50-lakh-and-car-982225?lang=en",
+            "now:https://goachronicle.com/dhanush-manjunath-wins-bigg-boss-kannada-season-13-aasiya-firdose-finishes-runner-up/"
           ],
           "moving": {
             "at": "2026-12-28T04:13:37.303Z",
@@ -940,7 +930,14 @@
               "page": "https://leaderbiography.com/dhanush-manjunath/",
               "file": true
             }
-          ]
+          ],
+          "noPhoto": true,
+          "photoPassed": [
+            "https://timesofindia.indiatimes.com/tv/news/kannada/bigg-boss-kannada-13-winner-dhanush-manjunath-lifts-the-trophy-takes-home-rs-50-lakh/articleshow/137086399.cms",
+            "https://static.toiimg.com/photo/msid-137086600,imgsize-631606.cms"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "openWith": "92708385"
         },
         {
           "headline": "Jaipur child porn case: US man sent to 3-day police custody, wife jailed for 15 days",
@@ -2692,7 +2689,7 @@
           ],
           "cover": "data/editions/2026-12-28/india/3/slide-1.jpg",
           "small": "data/editions/2026-12-28/india/3/small.jpg",
-          "drawn": "2026-12-28T03:42:58.899Z",
+          "drawn": "2026-12-28T04:15:05.472Z",
           "alts": "data/editions/2026-12-28/india/3/alt.json",
           "caption": "data/editions/2026-12-28/caption-india-3.txt",
           "commentOn": "",
@@ -6601,6 +6598,7 @@
   "warnings": [
     "INDIA: \"An American who once ran for US president sl…\" — The headline states this as fact; News18 reports it as somebody’s claim: “Who Is 'Lucifer Everylove'? US Presidential Candidate With Anti-Trump Past Now Jailed In India”.",
     "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: also carried by South China Morning Post — not counted as corroboration.",
     "INTERNATIONAL: \"Russian attacks kill at least 12 in Ukraine,…\" — The headline states this as fact; The Telegraph reports it as somebody’s claim: “‘Russian drone’ crashes into Polish village”.",
     "INTERNATIONAL: also carried by CNA — not counted as corroboration.",
@@ -6612,9 +6610,9 @@
     "TECHNOLOGY: \"Nature and thousands of science papers go of…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "Feeds that failed: newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it; gnews-sports: HTTP 429",
-    "6 of 14 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "5 of 14 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-28T04:13:37.303Z",
+  "revisedAt": "2026-12-28T04:15:00.920Z",
   "checkedAt": "2026-12-28T04:08:05.707Z",
   "toppedAt": "2026-12-28T04:08:05.707Z"
 }
