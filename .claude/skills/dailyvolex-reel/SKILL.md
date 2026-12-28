@@ -126,6 +126,9 @@ sentence that begins with a word the last one ended on.
   old one), `list` (what a paper opens, each with its icon; things to do in turn are numbered with `"steps": true`), `map` (a state or a country; a town in one with its
   `ll: [latitude, longitude]`; never a disputed border, and no view
   with Jammu and Kashmir in it). `--look work/scene` draws them first: look.
+- **Nobody is on screen as the voice says what an animal or a thing is** (28 December 2026, seen before it was sent): "It is an early
+  baleen whale … and its name is Wally" was said over the student who had cleaned the skull. Read each caption and its picture as one
+  sentence, "this is …": where that would be an insult, or a joke at somebody, put the thing itself there (`--at`).
 - **Someone being tested, treated or searched is never on screen as the voice says who was ill or guilty**
   (Kenya, 2026-12-23: a man having his temperature taken, under "a traveller who had caught it"). Put a map or a
   figure on that sentence.
