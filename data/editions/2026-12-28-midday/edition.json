@@ -6374,7 +6374,6 @@
               "word": "Havana",
               "kind": "map",
               "map": "world",
-              "stay": false,
               "marks": [
                 {
                   "id": "cu",
@@ -6394,7 +6393,7 @@
               "stay": true,
               "items": [
                 {
-                  "label": "Oil: blocked since January"
+                  "label": "Oil: nearly all blocked"
                 },
                 {
                   "label": "Power: off 12 hours a day"
@@ -6412,7 +6411,7 @@
                   "label": "Cuba: no justification"
                 },
                 {
-                  "label": "US lawmakers: illegal"
+                  "label": "US lawmakers: not without a vote"
                 }
               ]
             },
@@ -6515,7 +6514,7 @@
             {
               "match": "261228-cuba-rs-3e8ffd",
               "say": 4,
-              "word": "president",
+              "word": "leader",
               "again": true
             },
             {
