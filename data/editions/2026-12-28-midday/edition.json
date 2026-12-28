@@ -3384,7 +3384,7 @@
           "backdrop": "editorial",
           "pagesAt": "2026-12-28T09:57:03.843Z",
           "moving": {
-            "at": "2026-12-28T10:35:02.255Z",
+            "at": "2026-12-28T10:54:58.190Z",
             "made": "india-13-moving"
           },
           "hadPictures": [
@@ -3395,6 +3395,14 @@
             {
               "url": "https://cdn.mediawala.in/wp-content/uploads/2026/12/IMG-20261227-WA0036.jpg",
               "page": "https://mediawala.in/tigress-reaches-near-a-school-in-urdan-village-raisen-children-saved-thanks-to-a-teachers-quick-thinking/"
+            },
+            {
+              "url": "https://akm-img-a-in.tosshub.com/aajtak/images/story/202612/6b30fab397487-raisen-tiger-news-274658574-16x9.jpg",
+              "page": "https://www.aajtak.in/madhya-pradesh/story/raisen-tigress-enters-village-teacher-saves-school-children-rescue-lclcn-strc-2732378-2026-12-27"
+            },
+            {
+              "url": "https://www.ind24.tv/storage/uploads/2026/12/0c10143ea74e7b5c42332269f3cf196f.jpg",
+              "page": "https://www.ind24.tv/madhya-pradesh/raisen-tiger-reaches-school-teacher-locks-children-inside-for-three-hours"
             }
           ],
           "openWith": "IMG-20261227-WA0036",
@@ -5560,11 +5568,11 @@
           "caption": "data/editions/2026-12-28-midday/caption-india-13-moving.txt",
           "alts": "",
           "coverKey": "1|A tigress in the kitchen",
-          "drawn": "2026-12-28T10:35:02.255Z",
+          "drawn": "2026-12-28T10:54:58.190Z",
           "seconds": 43,
           "checked": null,
           "motion": {
-            "made": "2026-12-28T10:35:02.255Z",
+            "made": "2026-12-28T10:54:58.190Z",
             "script": "The young tigress had first come near a village school, where a teacher shut 17 children in a classroom.",
             "headline": "Seven are safe after a young tigress walks into a Madhya Pradesh home",
             "figures": [
@@ -5575,7 +5583,7 @@
             "cut": 3,
             "form": 21,
             "signOff": "What would you have done?",
-            "asked": "[null,null,null]",
+            "asked": "[\"IMG-20261227-WA0036\",[{\"match\":\"raisen-tigress-rescued-by\",\"say\":4,\"word\":\"They\"}],null,{\"cut\":[{\"match\":\"tosshub.com/aajtak\",\"box\":[0,0,0.5,1]},{\"match\":\"ind24.tv\",\"box\":[0.44,0,0.56,1]}]},{\"only\":[\"raisen-tigress-rescued-by-21333104\",\"IMG-20261227-WA0036\",\"tosshub.com/aajtak\",\"ind24.tv\"]}]",
             "pagesAt": "2026-12-28T09:57:03.843Z",
             "send": "someone who leaves the door open",
             "better": [
@@ -5588,7 +5596,7 @@
             "measured": {
               "shot": 3.2,
               "wpm": 181,
-              "sharp": 640,
+              "sharp": 573,
               "asks": 2,
               "mine": 0.33,
               "twoshot": 1,
@@ -5596,34 +5604,34 @@
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 5.45,
+              "stir": 2.73,
               "quiet": false
             },
             "hook": "He locked a tigress in his own kitchen.",
             "heard": 0.9329238743712428,
-            "look": "paper",
+            "look": "top",
             "mood": "serious",
             "music": "news bed, standard",
             "shown": [
               [
                 0,
-                0
-              ],
-              [
-                2.8,
                 1
               ],
               [
-                4.8,
+                2.8,
                 2
+              ],
+              [
+                4.8,
+                4
               ],
               [
                 6.6,
-                2
+                4
               ],
               [
                 8.3,
-                0
+                3
               ],
               [
                 11.3,
@@ -5631,23 +5639,23 @@
               ],
               [
                 14,
-                0
+                2
               ],
               [
                 16.3,
-                3
+                5
               ],
               [
                 18.5,
-                3
+                5
               ],
               [
                 20.7,
-                1
+                3
               ],
               [
                 23.9,
-                4
+                6
               ],
               [
                 26.9,
@@ -5655,19 +5663,19 @@
               ],
               [
                 29.5,
-                1
-              ],
-              [
-                32.3,
                 0
               ],
               [
-                35.2,
+                32.3,
                 1
               ],
               [
+                35.2,
+                2
+              ],
+              [
                 37.7,
-                5
+                7
               ]
             ],
             "partsAt": [
@@ -5742,13 +5750,25 @@
                 "pageUrl": "https://mediawala.in/tigress-reaches-near-a-school-in-urdan-village-raisen-children-saved-thanks-to-a-teachers-quick-thinking/",
                 "look": "ecfabdac9cacace5",
                 "middle": "ccfb5da61e6e24a4"
+              },
+              {
+                "url": "https://akm-img-a-in.tosshub.com/aajtak/images/story/202612/6b30fab397487-raisen-tiger-news-274658574-16x9.jpg",
+                "pageUrl": "https://www.aajtak.in/madhya-pradesh/story/raisen-tigress-enters-village-teacher-saves-school-children-rescue-lclcn-strc-2732378-2026-12-27",
+                "look": "789d55454226644e",
+                "middle": "789d54454226644e"
+              },
+              {
+                "url": "https://www.ind24.tv/storage/uploads/2026/12/0c10143ea74e7b5c42332269f3cf196f.jpg",
+                "pageUrl": "https://www.ind24.tv/madhya-pradesh/raisen-tiger-reaches-school-teacher-locks-children-inside-for-three-hours",
+                "look": "43c3c1c186535914",
+                "middle": "43c3c1c186535914"
               }
             ],
             "ear": {
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -11753,6 +11773,6 @@
     "4 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T10:14:26.763Z",
-  "revisedAt": "2026-12-28T10:54:12.447Z",
+  "revisedAt": "2026-12-28T10:54:58.190Z",
   "checkedAt": "2026-12-28T10:14:26.763Z"
 }
