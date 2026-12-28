@@ -836,15 +836,6 @@
               "file": true
             },
             {
-              "url": "https://images.indianexpress.com/2026/12/railway-timetable.jpg",
-              "page": "https://indianexpress.com/article/india/southern-railway-new-timetable-january-2027-74-trains-speed-up-11023892/"
-            },
-            {
-              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/12052_Dadar_Madgaon_Jan_Shatabdi_Express_at_Madgaon_Station.jpg/1920px-12052_Dadar_Madgaon_Jan_Shatabdi_Express_at_Madgaon_Station.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-              "page": "https://en.wikipedia.org/wiki/Jan_Shatabdi_Express",
-              "file": true
-            },
-            {
               "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Meenakshi_Express.jpg/1920px-Meenakshi_Express.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
               "page": "https://en.wikipedia.org/wiki/Rameswaram–Tirupathi_Meenakshi_Express",
               "file": true
@@ -852,6 +843,11 @@
             {
               "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Pamban_Bridge_Train_Passing.jpg/1920px-Pamban_Bridge_Train_Passing.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
               "page": "https://en.wikipedia.org/wiki/Pamban_Bridge",
+              "file": true
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Kannur_-_Trivandrum_Janshatabdi_Express.jpg/1920px-Kannur_-_Trivandrum_Janshatabdi_Express.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Kannur%E2%80%93Thiruvananthapuram_Jan_Shatabdi_Express",
               "file": true
             },
             {
@@ -869,10 +865,6 @@
             "000000119f3947de"
           ],
           "openWith": "Special-Trains.jpg",
-          "moving": {
-            "at": "2026-12-28T13:16:55.715Z",
-            "made": "india-2-moving"
-          },
           "pictureAt": [
             {
               "match": "Pamban_Bridge_Train",
@@ -891,7 +883,11 @@
               "at": 0.25,
               "top": 0.1
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-28T13:29:11.602Z",
+            "made": "india-2-moving"
+          }
         },
         {
           "headline": "INDIA bloc to collectively decide NCP (SP)'s future in alliance: Prithviraj Chavan",
@@ -6579,11 +6575,11 @@
           "caption": "data/editions/2026-12-28-evening/caption-india-2-moving.txt",
           "alts": "",
           "coverKey": "1|70 trains, new numbers",
-          "drawn": "2026-12-28T13:16:55.715Z",
+          "drawn": "2026-12-28T13:29:11.602Z",
           "seconds": 39,
           "checked": null,
           "motion": {
-            "made": "2026-12-28T13:16:55.715Z",
+            "made": "2026-12-28T13:29:11.602Z",
             "script": "If you have a ticket for January, check the number of your train before you leave.",
             "headline": "More than 70 Southern Railway trains get faster from January 1",
             "figures": [
@@ -6594,8 +6590,8 @@
             "cut": 3,
             "form": 21,
             "signOff": "Which train do you take home?",
-            "asked": "[\"Special-Trains.jpg\",null,null,{\"where\":\"none\"}]",
-            "pagesAt": "2026-12-28T12:54:29.640Z",
+            "asked": "[\"Special-Trains.jpg\",[{\"match\":\"Pamban_Bridge_Train\",\"say\":1,\"word\":\"starts\"},{\"match\":\"Meenakshi_Express\",\"say\":3,\"word\":\"But\"}],null,[{\"match\":\"Meenakshi_Express\",\"at\":0.25,\"top\":0.1}],{\"where\":\"none\"}]",
+            "pagesAt": "2026-12-28T13:17:54.767Z",
             "send": "someone who goes home by train",
             "better": [
               "The opening comes closer to a face and keeps the whole of it, hair to chin",
@@ -6620,7 +6616,7 @@
             },
             "hook": "Your train may have a new number from January 1.",
             "heard": 0.925297619047619,
-            "look": "paper",
+            "look": "top",
             "mood": "serious",
             "music": "news bed, standard",
             "shown": [
@@ -6630,51 +6626,51 @@
               ],
               [
                 3.6,
-                2
-              ],
-              [
-                6.4,
                 0
               ],
               [
-                8.3,
+                5.7,
                 0
               ],
               [
-                10.3,
-                6
-              ],
-              [
-                13.2,
+                7.5,
                 3
               ],
               [
-                16.2,
-                7
-              ],
-              [
-                19.3,
-                4
-              ],
-              [
-                22.3,
+                10.3,
                 5
               ],
               [
+                13.2,
+                4
+              ],
+              [
+                16.2,
+                6
+              ],
+              [
+                19.3,
+                1
+              ],
+              [
+                22.3,
+                2
+              ],
+              [
                 25.6,
-                8
+                7
               ],
               [
                 29,
-                1
+                0
               ],
               [
                 30.9,
-                1
+                0
               ],
               [
                 32.8,
-                9
+                8
               ]
             ],
             "partsAt": [
@@ -6753,19 +6749,6 @@
                 "file": true
               },
               {
-                "url": "https://images.indianexpress.com/2026/12/railway-timetable.jpg",
-                "pageUrl": "https://indianexpress.com/article/india/southern-railway-new-timetable-january-2027-74-trains-speed-up-11023892/",
-                "look": "000103074f9b877f",
-                "middle": "000000119f3947de"
-              },
-              {
-                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/12052_Dadar_Madgaon_Jan_Shatabdi_Express_at_Madgaon_Station.jpg/1920px-12052_Dadar_Madgaon_Jan_Shatabdi_Express_at_Madgaon_Station.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-                "pageUrl": "https://en.wikipedia.org/wiki/Jan_Shatabdi_Express",
-                "look": "8d2c765c72e29836",
-                "middle": "16c7e95672c21c71",
-                "file": true
-              },
-              {
                 "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Meenakshi_Express.jpg/1920px-Meenakshi_Express.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                 "pageUrl": "https://en.wikipedia.org/wiki/Rameswaram–Tirupathi_Meenakshi_Express",
                 "look": "3e9b192b3b6a46ec",
@@ -6777,6 +6760,13 @@
                 "pageUrl": "https://en.wikipedia.org/wiki/Pamban_Bridge",
                 "look": "01603c0e939988c6",
                 "middle": "00c03b4e31149984",
+                "file": true
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Kannur_-_Trivandrum_Janshatabdi_Express.jpg/1920px-Kannur_-_Trivandrum_Janshatabdi_Express.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Kannur%E2%80%93Thiruvananthapuram_Jan_Shatabdi_Express",
+                "look": "07010027c9c8d081",
+                "middle": "030040658c9c9020",
                 "file": true
               }
             ],
@@ -12774,6 +12764,6 @@
     "3 of 29 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T12:07:28.469Z",
-  "revisedAt": "2026-12-28T13:16:55.715Z",
+  "revisedAt": "2026-12-28T13:29:11.602Z",
   "checkedAt": "2026-12-28T12:07:28.469Z"
 }
