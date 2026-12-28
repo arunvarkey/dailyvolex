@@ -3154,7 +3154,11 @@
                 1
               ]
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-28T08:50:43.119Z",
+            "made": "india-12-moving"
+          }
         }
       ],
       "posts": [
@@ -4427,6 +4431,213 @@
               "bad": []
             },
             "tries": 4
+          }
+        },
+        {
+          "kind": "video",
+          "id": "india-12-moving",
+          "of": "india-12",
+          "story": "Nearly nine feet of hair, and other world records India set in 2026",
+          "files": [
+            "data/editions/2026-12-28-midday/india/12/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-28-midday/india/12/moving-cover.jpg",
+          "poster": "data/editions/2026-12-28-midday/india/12/moving-cover.jpg",
+          "small": "data/editions/2026-12-28-midday/india/12/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-28-midday/caption-india-12-moving.txt",
+          "alts": "",
+          "coverKey": "1|271.5 centimetres of hair",
+          "drawn": "2026-12-28T08:50:43.119Z",
+          "seconds": 45,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-28T08:50:43.119Z",
+            "script": "Renu Dhariyal of Uttarakhand has let her hair grow since 2015, and it is 271.5 cm long.",
+            "headline": "Nearly nine feet of hair, and other world records India set in 2026",
+            "figures": [
+              "9"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 21,
+            "signOff": "Which of these could you do?",
+            "asked": "[\"hair-aspera\",[{\"match\":\"hair-aspera\",\"say\":1,\"word\":\"Renu\",\"again\":true},{\"match\":\"hair-aspera\",\"say\":2,\"word\":\"hers\",\"again\":true},{\"match\":\"16-11-2026\",\"say\":3,\"word\":\"Mangaluru\",\"again\":true},{\"match\":\"157139_ZZ\",\"say\":3,\"word\":\"song\"}],null,{\"where\":\"none\"},{\"cut\":[{\"match\":\"hair-aspera\",\"box\":[0,0,0.66,1]}]},{\"only\":[\"hair-aspera\",\"16-11-2026\",\"157139_ZZ\"]}]",
+            "pagesAt": "2026-12-28T08:30:25.165Z",
+            "send": "someone who never gives up",
+            "better": [
+              "The opening comes closer to a face and keeps the whole of it, hair to chin",
+              "An animal, a building or a thing that is named is shown as it is named",
+              "A few people counted stand in a row, and no date runs off the page",
+              "Nobody's face is on the screen under words about a crime",
+              "No advert, no logo and no chart is taken for a photograph"
+            ],
+            "measured": {
+              "shot": 3.41,
+              "wpm": 159,
+              "sharp": 945,
+              "asks": 2,
+              "mine": 0.59,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 4.12,
+              "quiet": false
+            },
+            "hook": "Her hair is longer than your front door is tall.",
+            "heard": 0.9022408097733816,
+            "look": "top",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                2.9,
+                0
+              ],
+              [
+                4.6,
+                0
+              ],
+              [
+                6.7,
+                2
+              ],
+              [
+                9.6,
+                2
+              ],
+              [
+                12.6,
+                0
+              ],
+              [
+                15.7,
+                3
+              ],
+              [
+                18.7,
+                3
+              ],
+              [
+                21.6,
+                1
+              ],
+              [
+                23.3,
+                1
+              ],
+              [
+                26.3,
+                1
+              ],
+              [
+                29,
+                4
+              ],
+              [
+                31.8,
+                4
+              ],
+              [
+                35.1,
+                4
+              ],
+              [
+                38.4,
+                5
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              3.3,
+              12.6,
+              21.6,
+              29,
+              38.1
+            ],
+            "narration": "Her hair is longer than your front door is tall. Renu Dhariyal, from Uttarakhand, has let it grow since 2015, and at 271.5 centimetres it is now the longest on any living woman. But hers is not the strangest record to come to India this year: in Dharwad, Amar Kale painted a picture twice the size of a badminton court, with chilli and turmeric. In Mangaluru, people sang in Konkani for 12 days and 12 hours, one song after another, day and night. And Sufiya Sufi ran from Kanyakumari to Kashmir, 4,167 kilometres, in 68 days and 23 hours. What all of them took, more than anything, is patience.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "271.5",
+                "kind": "bars",
+                "title": "How long is that?",
+                "stay": true,
+                "items": [
+                  {
+                    "label": "A front door",
+                    "n": 210
+                  },
+                  {
+                    "label": "Her hair",
+                    "n": 271.5
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "Dharwad",
+                "kind": "number",
+                "big": "2 courts",
+                "small": "of badminton, painted in spices",
+                "icon": "hammer",
+                "stay": true
+              },
+              {
+                "say": 4,
+                "word": "Sufiya",
+                "kind": "number",
+                "big": "4,167 km",
+                "small": "run in 68 days and 23 hours",
+                "icon": "route",
+                "stay": true
+              },
+              {
+                "say": 5,
+                "word": "took",
+                "kind": "list",
+                "title": "What it took",
+                "items": [
+                  {
+                    "label": "The hair: since 2015"
+                  },
+                  {
+                    "label": "The run: 68 days"
+                  },
+                  {
+                    "label": "The song: 12 days"
+                  },
+                  {
+                    "label": "The painting: 10 hours"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://static.prudentmedia.in/thegoan/uploads/news/157139_ZZ-KONKANI.jpeg",
+                "pageUrl": "https://www.thegoan.net/goa-news/historic-konkani-sings-its-way-into-guinness-record/157139.html",
+                "look": "620f1e1e18383d06",
+                "middle": "0f0e1f1e18383c3e"
+              },
+              {
+                "url": "https://imgs.etvbharat.com/etvbharat/prod-images/16-11-2026/1200-675-28121649-825-28121649-1794823698935.jpg",
+                "pageUrl": "https://www.etvbharat.com/en/state/mangaluru-konkani-singing-marathon-guinness-world-record-enn26111603898",
+                "look": "b8bf6f1b1b272305",
+                "middle": "787aefba9a4a4ad1"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
           }
         }
       ]
@@ -8919,6 +9130,6 @@
     "4 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-28T08:40:09.296Z",
-  "revisedAt": "2026-12-28T08:45:51.444Z",
+  "revisedAt": "2026-12-28T08:50:43.119Z",
   "checkedAt": "2026-12-28T08:40:09.296Z"
 }
