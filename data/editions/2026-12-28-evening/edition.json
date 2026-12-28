@@ -4652,7 +4652,13 @@
               "again": true
             }
           ],
-          "where": "none"
+          "where": "none",
+          "picturesKept": [
+            "https://akm-img-a-in.tosshub.com/aajtak/images/story/202612/6b3142314b517-olive-ridley-turtle-travels-over-7000-km-2752008-16x9.jpg",
+            "https://img-cdn.publive.online/filters:format(webp)/filters:format(webp)/english-betterindia/media/media_files/2026/10/08/olive-ridley-1-2026-06-29-15-28-13-2026-10-08-13-49-50.webp",
+            "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Lepidochelys-olivacea-K%C3%A9lonia-1.JPG/1920px-Lepidochelys-olivacea-K%C3%A9lonia-1.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+            "https://assets.thehansindia.com/h-upload/2026/12/11/1734191-tur.jpg"
+          ]
         },
         {
           "headline": "Parliament approves 3 GST amendment bills",
@@ -7166,7 +7172,7 @@
           "coverKey": "1|To Sri Lanka and back",
           "drawn": "2026-12-28T14:26:04.764Z",
           "seconds": 45,
-          "checked": null,
+          "checked": "2026-12-28T14:26:47.919Z",
           "motion": {
             "made": "2026-12-28T14:26:04.764Z",
             "script": "She was tagged at Gahirmatha on December 23, 2025, and now she is heading for it again.",
@@ -7363,18 +7369,17 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 3
+            "tries": 3,
+            "whole": true
           },
           "against": {
             "better": [
-              "More pictures",
-              "Nothing too long for one breath",
-              "An opening line that is not the headline again",
-              "Where and when, on the first picture"
+              "Nothing too long for one breath"
             ],
             "best": [
               "Shorter",
               "A quicker opening line",
+              "More pictures",
               "Bigger pictures",
               "Sharper pictures",
               "Quicker cuts",
@@ -7385,6 +7390,7 @@
               "A better ending",
               "Told as a story, one thing running into the next",
               "Plainer words",
+              "An opening line that is not the headline again",
               "Nothing said twice",
               "An opening that fills the screen",
               "No empty moment after the opening line",
@@ -7418,8 +7424,11 @@
               "Counts and dates that fit the page",
               "More of it our own work"
             ],
-            "behind": []
-          }
+            "behind": [
+              "Where and when, on the first picture"
+            ]
+          },
+          "alone": "2026-12-28T14:26:47.919Z"
         },
         {
           "kind": "video",
