@@ -1003,6 +1003,18 @@ ok('the finance gate only applies to finance feeds',
   && rejectionReason({ title: 'Claude cracks a 25-year NSA mystery and wins praise',
                        published: Date.now() }, { maxAgeHours: 24 }) === null);
 
+{
+  // News of the world on a money feed (28 December 2026): the strike near Beirut, and the one on Havana, were thrown away.
+  const { refiled, rankEligible: ranked } = await import('./lib/select.mjs'), mint = (title, over = {}) => ({ title, source: 'Mint', topic: 'business', leans: 'india', requireTopical: true, published: Date.now() - 600000, weight: 1, ...over });
+  const hard = [['Israel Kills Hezbollah Military Chief as Mideast Tensions Flare', 'world'], ["'Our strike on Cuba was completely successful': Trump announces US attack on Havana military facilities", 'world'],
+    ['Srinagar sees heaviest single-day snowfall in over a decade; all flights cancelled, highway shut, 7 dead', 'india'], ['Meghalaya rat-hole coal mine blast: At least 8 people from Assam feared dead, several trapped', 'india']];
+  ok('a strike, a disaster or a death on a money feed is news, on the desk its place says', hard.every(([t, desk]) => { const x = refiled(mint(t)); return !x.requireTopical && x.topic === desk && rejectionReason(x, {}) === null; }));
+  ok('… and what that feed has of weddings, brands and a politician’s telephone is still refused', ["Celebrity-led brands set for renewed momentum in 2027", "Himanta Biswa Sarma’s screen time more than twice global mobile average: Assam CM agrees he needs to cut it down", "Delhi HC's '8 PM' rule for weddings at Siri Fort, Qutub Golf Course: What changes for future bookings?"].every(t => rejectionReason(refiled(mint(t)), {}) === 'finance feed, not a finance story'));
+  ok('… and a story about money stays on its own desk, as does one from any other feed', refiled(mint('Oil prices rise as missile strikes on tankers continue')).topic === 'business' && refiled({ title: hard[0][0], topic: 'top', requireTopical: false }).topic === 'top');
+  const out = []; ranked([mint(hard[0][0]), mint('Celebrity-led brands set for renewed momentum in 2027')], { rejected: out });
+  ok('… and it is asked before a headline is refused', out.length === 1 && /Celebrity/.test(out[0].title));
+}
+
 ok('the log collects what was refused without running the filters twice', (() => {
   const now = Date.now();
   const mk = (title, extra = {}) => ({ title, source: 'X', topic: 'world',

@@ -4234,6 +4234,13 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     times: three told, one of them wrong. Who is in a picture is never settled from a face: one that nobody names stands
     under words about the play, not under a person's.
 
+248. **News of the world on a money feed** (28 December 2026). "Israel Kills Hezbollah Military Chief", "Srinagar sees heaviest
+    single-day snowfall … 7 dead" and "Trump announces US attack on Havana" were read, and refused as "finance feed, not a
+    finance story"; the first was never offered. `refiled` (lib/select.mjs) lets a headline of a strike, a disaster or a death
+    through that gate, on the desk its place says. Of the 35 kept in the month's refusals six pass, all six of them news.
+    A collapse in Leverkusen that morning was missed too, and why is not known: no list kept a trace of it (only samples of
+    what is refused are kept). THE WORLD (docs/HOURLY.md) is what found both.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

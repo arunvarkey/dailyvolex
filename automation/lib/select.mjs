@@ -1490,13 +1490,26 @@ export function rejectionReason(item, { now = Date.now(), maxAgeHours = 24, worl
   return null;
 }
 
+/* News of the world on a money feed. "Israel Kills Hezbollah Military Chief as Mideast Tensions Flare", "Srinagar sees
+   heaviest single-day snowfall in over a decade; … 7 dead" and "Trump announces US attack on Havana military facilities"
+   were all in hand on 27 and 28 December 2026, from a business paper's news feed, and all three were thrown away as "not a
+   finance story": the first was never offered at all, and the owner had to ask for the third. The gate is there for a money
+   feed's lifestyle pages. Where people were killed, a place was struck or something gave way, the story is let through, on
+   the desk its place says: every other rule still judges it. Pure. */
+const HARD_EVENT = /\b(?:kill(?:s|ed|ing)?|dead|dies|died|deaths?|death toll|air ?strikes?|strikes? on|attacks? on|attacked|bomb(?:s|ed|ing)|missiles?|troops|ceasefire|coup|avalanches?|earthquakes?|quake|landslides?|cyclone|hurricane|typhoon|tsunami|eruption|erupts|wildfires?|floods?|explosion|blast|collapses?|collapsed|derail(?:s|ed|ment)|stampede|crush|shooting|gunm[ae]n|hostages?|trapped|evacuat(?:e|es|ed|ion))\b/i;
+export function refiled(item) {
+  const title = item?.title || '';
+  if (!item?.requireTopical || isTopical(title) || !HARD_EVENT.test(title)) return item;
+  return { ...item, requireTopical: false, topic: namesAbroad(title) && !namesHome(title) ? 'world' : 'india', from: item.topic };
+}
+
 /* `rejected` is an optional array to collect what was refused, so a caller
    can report it without running the filters twice. */
 export function rankEligible(items, { now = Date.now(), maxAgeHours = 24, worldHours = 0,
                                       rejected = null, weights = null } = {}) {
   const fresh = [];
-  for (const item of items) {
-    const why = rejectionReason(item, { now, maxAgeHours, worldHours });
+  for (const raw of items) {
+    const item = refiled(raw), why = rejectionReason(item, { now, maxAgeHours, worldHours });
     if (why) {
       if (rejected) rejected.push({ reason: why, title: item.title, source: item.source });
       continue;
