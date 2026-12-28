@@ -4151,6 +4151,15 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      chin (`heldOnFaces` says where they are; motion-frame.html, `most`), what is named is shown, a few people stand in a row, no face stands
      under a crime's words, and no advert or logo passes for a photograph. `work/openshot.mjs` draws an opening from a kept voice in seconds.
 
+232. **An older picture never fills the sentence that says the day** (28 December 2026). A wild elephant was pulled out of the sea in Sri
+    Lanka, and its Reel had one clean photograph of it and four of the navy's rescue of July 2017, each marked FILE. The empty second under
+    “off Kirinda in the south of Sri Lanka, on Saturday” was filled with the next picture waiting: divers of 2017. `shotPlan` now knows which
+    pictures are older (`old`) and which sentence says the day of the news (`saysItsDay`: a weekday, a date, “this one”), and fills that one
+    with a picture of the news, seen before or not. Where every picture is an older one, the only one of the news is on
+    the screen already, or it was set there by hand (`--at`), nothing changes.
+    Told the same day: a rescue by a navy is looked for on the pages of its own country and language (eleven pages, five clean photographs);
+    the handout with the navy's mark, a poster and another newsroom's map were left out.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

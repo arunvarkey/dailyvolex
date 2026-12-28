@@ -471,6 +471,13 @@ export function faceIn(url, people) {
   return its.length === 1 && !all.some(n => n !== its[0] && n.toLowerCase().split(/\s+/).some(w => w.length > 4 && file.includes(w))) ? its[0] : null;
 }
 
+const ITS_DAY = /\b(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day|(?:january|february|march|april|may|june|july|august|september|october|november|december) \d{1,2}|this (?:one|time|week))\b/i;
+/** Whether the sentence being said at that second says the day of the news. */
+export function saysItsDay(tl, at) {
+  const starts = tl?.voice?.partsAt || [], k = starts.findLastIndex(x => x <= at + 0.05), from = starts[k] ?? 0, to = starts[k + 1] ?? Infinity;
+  return ITS_DAY.test((tl?.captions || []).filter(c => c.at >= from - 0.05 && c.at < to - 0.05).flatMap(c => c.words).join(' '));
+}
+
 /* The shots of a voiced Reel (the owner, 2026-12-19: "always try to get more
    pictures or videos"). The first holds the story's own photograph through
    the headline; after it, a cut each time a caption starts once the shot
@@ -533,9 +540,15 @@ export function shotPlan(tl, pictures = 1) {
     // (Not before its words: the picture a Reel opened on, asked for again at "30 burial urns", was used up in the first sentence, 2026-12-27.)
     const on = list[now], over = on?.cue && on.set && !on.whole && (held?.pic === now || said[now] <= at + 1e-6) ? overAt(held?.pic === now ? held.say : on.cue.say) : null, run = cuts.length - 1 - cuts.findLastIndex(c => c.pic !== now);
     if (over != null && at < over - 0.05 && run < 2) return now;
-    if (waiting.length) return waiting.shift();
+    /* An older picture never fills a sentence that says the day of the news: divers of July 2017, with FILE on them, stood under "off Kirinda
+       … on Saturday" (the elephant pulled out of the sea in Sri Lanka, 2026-12-28). One of the news does, seen before or not; where
+       there is no other than the one on the screen, or the picture was set there by hand, nothing changes. */
+    const fits = saysItsDay(tl, at) && list.some((p, i) => i !== now && p && !p.scene && !p.once && !p.old) ? i => !list[i]?.old : () => true;
+    const next = waiting.findIndex(fits);
+    if (next >= 0) return waiting.splice(next, 1)[0];
     // Everything due has been seen: back to one already shown, not the one on screen.
-    const seen = [...shown].filter(i => !list[i]?.scene && !list[i]?.once).sort((x, y) => x - y), k = seen.indexOf(now);
+    const seen = [...shown].filter(i => !list[i]?.scene && !list[i]?.once && fits(i)).sort((x, y) => x - y), k = seen.indexOf(now);
+    if (!seen.length && waiting.length) return waiting.shift();
     // After one of ours, the photograph longest unseen.
     const lastAt = i => cuts.reduce((a, c) => (c.pic === i ? c.at : a), -1);
     if (!seen.length) return [...shown].filter(i => !list[i]?.scene).sort((x, y) => lastAt(x) - lastAt(y))[0] ?? now;

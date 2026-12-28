@@ -12661,6 +12661,19 @@ ok('and the word above the headline follows the desk',
   ok('a picture set on words twice comes in both times', M2.cuesFor(asked, her).map(x => x.say).join() === '1,2' && M2.cueFor(asked, her).say === 1 && twice.find(c => c.at >= 12)?.pic === 1 && twice.filter(c => c.at >= 12 && c.at < 16).every(c => c.pic === 1) && twice.some(c => c.pic === 2 && c.at < 12), JSON.stringify(twice));
 }
 
+/* Divers of July 2017 stood under "off Kirinda … on Saturday": the elephant pulled out of the sea in Sri Lanka (2026-12-28). */
+{
+  const MO = await import('./lib/motion.mjs'), cap = (at, text) => ({ at, words: text.split(' ') });
+  const tl = { hookEnd: 3.6, endAt: 24, voice: { partsAt: [0, 3.8, 9.4, 16.7] }, captions: [cap(0.3, 'A patrol saw an elephant.'), cap(3.8, 'It was wild,'), cap(5.4, 'off Kirinda in the'), cap(7, 'south of Sri Lanka,'), cap(8.2, 'on Saturday.'),
+    cap(9.4, 'Elephants swim well,'), cap(11.2, 'with the trunk'), cap(12.4, 'held up,'), cap(14, 'but it wears them out.'), cap(16.7, 'In July 2017'), cap(18, 'one was found'), cap(20, 'far from land.')] };
+  const news = { open: true }, old = { old: true }, under = (cuts, from, to) => cuts.filter(c => c.at >= from - 0.05 && c.at < to - 0.05).map(c => c.pic);
+  const map = { scene: { say: 1, word: 'wild', kind: 'map' } }, one = MO.shotPlan(tl, [news, old, old, map]), two = MO.shotPlan(tl, [news, old, {}, old]), none = MO.shotPlan(tl, [{ open: true, old: true }, old, old]), asked = MO.shotPlan(tl, [news, { old: true, set: true, cue: { say: 1, word: 'off' } }, old]);
+  ok('an older picture does not fill the sentence that says the day of the news', under(one, 3.6, 9.4).join() === '3,0' && under(two, 3.6, 9.4).includes(2) && !under(two, 3.6, 9.4).some(i => i === 1 || i === 3), JSON.stringify([one, two]));
+  ok('it is seen after it, and nothing changes where every picture is an older one or it was set there by hand', [1, 2].every(i => under(one, 9.4, 24).includes(i)) && under(none, 3.6, 9.4).some(i => i > 0) && under(asked, 3.6, 9.4).includes(1), JSON.stringify([one, none, asked]));
+  ok('a year is not the day of the news; a weekday, a date and "this one" are', !MO.saysItsDay(tl, 17) && MO.saysItsDay(tl, 4) && ['on December 26 it', 'How this one got there'].every(t => MO.saysItsDay({ captions: [cap(1, t)], voice: { partsAt: [1] } }, 1))
+    && /oldPicture\(r\.story, p\.url\) \? \{ old: true \}/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
+}
+
 /* Hasina's Reel came back with three photographs of the six it had: the aggregator had been asked enough (2026-12-24). */
 {
   const MO = await import('./lib/motion.mjs');
