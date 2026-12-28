@@ -12666,6 +12666,8 @@ ok('and the word above the headline follows the desk',
   const MO = await import('./lib/motion.mjs'), f = (x, y, h) => ({ x, y, w: h * 0.7, h, score: 0.8 }), wide = [f(0.55, 0.2, 0.09), f(0.2, 0.3, 0.05), f(0.8, 0.4, 0.04)], head = MO.headOf(wide);
   const s = MO.spec({ headline: 'x', hook: 'h', told: ['a b c.'] }, { desk: 'x', photo: '/a.jpg', faces: [null], heads: [head] }), page = readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8');
   ok('a small face, clearly nearer than any other, keeps its whole head in the opening’s nearer shot', MO.heldOnFaces(wide) === null && head.hair < 0.1 && head.chin > 0.24 && s.heads[0] === head && /head = \(S\.faces \|\| \[\]\)\[OPEN\] \?\? \(S\.heads \|\| \[\]\)\[OPEN\]/.test(page), JSON.stringify(head));
+  const py = readFileSync(join(TEST_ROOT, 'automation/lib/faces.py'), 'utf8');
+  ok('where the finder sees nobody in the whole picture it looks again, nearer, at six parts of it, and is surer there', /if not found:\n\s+seen = \[\]\n\s+for px, py in PARTS:/.test(py) && /SURE_NEAR = 0\.5, 0\.6, 0\.7/.test(py) && /for f in look\(im\.crop\(box\), SURE_NEAR\)/.test(py));
   ok('a crowd has no head to keep, nor has a picture with nobody in it', MO.headOf([f(0.2, 0.3, 0.06), f(0.5, 0.3, 0.055)]) === null && MO.headOf([f(0.2, 0.3, 0.02)]) === null && MO.headOf([]) === null && MO.headOf(null) === null);
 }
 

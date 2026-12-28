@@ -4172,6 +4172,9 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     (`hair`, `chin`), but only for a face of an eighth of the picture or more. Marcus Rashford before a full stand is a tenth, so the shot was
     framed as if nobody were in it, and the top of his head was gone. `headOf` gives the head of whoever is clearly nearer than all the
     others, however small, for that shot alone; a crowd has none.
+    He was still not found, the same hour: the finder is given the picture at 192 dots, and a tenth of that is no face. Where it sees nobody it
+    now looks again at six overlapping parts of the picture, and must be surer (0.7). Of 222 pictures in which it had seen nobody, thirteen
+    got a face, every one a real one, and none large enough to change how the other shots are held.
 
 ## What still grows
 
