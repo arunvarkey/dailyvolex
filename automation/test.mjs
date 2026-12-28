@@ -12950,6 +12950,10 @@ ok('and the word above the headline follows the desk',
   ok('a picture a Reel had before is asked for three times, and a new one once', third === 'here' && waits.length === 2 && gave === 'gone' && once === 1);
 }
 
+{
+  const { isItsOwn } = await import('./motion.mjs'), st = { photo: { url: 'https://a.in/own.jpg' } };
+  ok("a Reel's first picture may be dropped where it is not the one on the story's card", isItsOwn({ url: 'https://a.in/own.jpg' }, st) && !isItsOwn({ url: 'https://b.in/other.jpg' }, st) && !isItsOwn({ url: 'https://b.in/other.jpg' }, {}) && /if \(isItsOwn\(pic, at\.story\)\) throw/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')));
+}
 /* A guest house in Delhi stood on its card between two black bars (2026-12-28). */
 {
   const { barsIn } = await import('./lib/imagery.mjs'), W = 200, H = 120, draw = f => Uint8Array.from({ length: W * H }, (_, i) => f(i % W, Math.floor(i / W))), lit = (x, y) => 60 + (x * 7 + y * 13) % 120;

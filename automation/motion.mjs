@@ -1391,7 +1391,7 @@ async function drop() {
   const pic = reel?.motion?.pictures?.[Number(arg('picture'))];
   if (!pic) throw new Error(`${movingIdOf(at.post.id)} has no picture ${arg('picture')}`);
   // A story with no picture of its own: its Reel's first picture is another newsroom's, passed over as any other.
-  if (Number(arg('picture')) === 0 && !bareOf(at.story)) throw new Error('picture 0 is the story’s own: take it off the story (revise.mjs --what nopicture)');
+  if (isItsOwn(pic, at.story)) throw new Error('picture 0 is the story’s own: take it off the story (revise.mjs --what nopicture)');
   at.story.photoPassed = [...new Set([...(at.story.photoPassed || []), pic.url])];
   // And by its look, so the same frame from another newsroom is passed over too.
   if (pic.look) at.story.photoPassedLooks = [...new Set([...(at.story.photoPassedLooks || []), pic.look, pic.middle].filter(Boolean))];
@@ -1401,6 +1401,9 @@ async function drop() {
   say(`${pic.url} passed over for “${at.post.story}”: ${comes ? 'its Reel is made again without it after the push' : '🟠 its Reel comes off, and none is made: the list is an earlier one. Say its telling again (told.mjs --say …) to have it made'}`);
 }
 
+/* A picture is the story's own where it has the address of the one on its card, not where it stands first: the guest house's own had been turned
+   away for its black bars, another newsroom's stood first, and that one could not be dropped (2026-12-28). Pure. */
+export const isItsOwn = (pic, story) => !bareOf(story) && (!story?.photo?.url || pic?.url === story.photo.url);
 /* The covers of Reels already on offer: drawn before a Reel had one of its
    own, or saying words changed since. Made on the builder, where the picture
    can be fetched again; the film gets it as its first frame. */
