@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28T12:32:09.088Z",
+  "at": "2026-12-28T13:32:36.217Z",
   "errors": [],
   "x": [
     {
@@ -7,26 +7,39 @@
       "on": "X",
       "rank": 1,
       "state": "on offer",
-      "newsrooms": 25,
+      "newsrooms": 27,
       "onOffer": [
+        {
+          "edition": "2026-12-28-evening",
+          "post": "india-24",
+          "headline": "US Strikes Cuba: Havana Military Facility Hit; Russia, Iran Condemn Attack"
+        },
         {
           "edition": "2026-12-28-evening",
           "post": "world-1",
           "headline": "Kremlin condemns US strike on Cuba, calling it ‘unprovoked’"
         },
         {
-          "edition": "2026-12-28-breaking-1232",
-          "post": "world-1",
-          "headline": "The US attack on Cuba: what, where and why it was carried out"
+          "edition": "2026-12-28-evening",
+          "post": "world-13",
+          "headline": "Skies over Cuba empty after US strikes, airspace bans"
         }
       ]
     },
     {
-      "name": "Trump",
+      "name": "#JagansRushikondaPalace",
       "on": "X",
       "rank": 2,
+      "state": "reported",
+      "newsrooms": 1,
+      "onOffer": []
+    },
+    {
+      "name": "Trump",
+      "on": "X",
+      "rank": 3,
       "state": "on offer",
-      "newsrooms": 26,
+      "newsrooms": 25,
       "onOffer": [
         {
           "edition": "2026-12-28-evening",
@@ -48,15 +61,23 @@
     {
       "name": "havana",
       "on": "X",
-      "rank": 3,
+      "rank": 4,
       "state": "unmatched",
+      "newsrooms": 0,
+      "onOffer": []
+    },
+    {
+      "name": "#JahaAapWahaASUS",
+      "on": "X",
+      "rank": 5,
+      "state": "not reported",
       "newsrooms": 0,
       "onOffer": []
     },
     {
       "name": "Bangladesh",
       "on": "X",
-      "rank": 4,
+      "rank": 6,
       "state": "on offer",
       "newsrooms": 23,
       "onOffer": [
@@ -68,47 +89,37 @@
       ]
     },
     {
-      "name": "शेख हसीना",
+      "name": "#Adivasi",
       "on": "X",
-      "rank": 5,
-      "state": "unmatched",
-      "newsrooms": 0,
-      "onOffer": []
+      "rank": 7,
+      "state": "on offer",
+      "newsrooms": 4,
+      "onOffer": [
+        {
+          "edition": "2026-12-28-evening",
+          "post": "india-22",
+          "headline": "Rahul Gandhi's \"You're Not Adivasi\" Attack, Minister's \"Don't Provoke\" Reply"
+        }
+      ]
     },
     {
       "name": "रमेश मीणा",
       "on": "X",
-      "rank": 6,
+      "rank": 8,
       "state": "unmatched",
       "newsrooms": 0,
       "onOffer": []
     },
     {
-      "name": "#AllPartyMeeting",
-      "on": "X",
-      "rank": 7,
-      "state": "reported",
-      "newsrooms": 2,
-      "onOffer": []
-    },
-    {
-      "name": "GULLU LETS SUCCESS SPEAK",
-      "on": "X",
-      "rank": 8,
-      "state": "not reported",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "#JahaAapWahaASUS",
+      "name": "शेख हसीना",
       "on": "X",
       "rank": 9,
-      "state": "not reported",
+      "state": "unmatched",
       "newsrooms": 0,
       "onOffer": []
     },
     {
-      "name": "#USMilitary",
+      "name": "venezuela",
       "on": "X",
       "rank": 10,
       "state": "unmatched",
@@ -116,31 +127,31 @@
       "onOffer": []
     },
     {
-      "name": "#realme17UltraAceCoolingTech",
+      "name": "#AllPartyMeeting",
       "on": "X",
       "rank": 11,
-      "state": "not reported",
-      "newsrooms": 0,
+      "state": "reported",
+      "newsrooms": 2,
       "onOffer": []
     },
     {
-      "name": "venezuela",
+      "name": "#KirenRijiju",
       "on": "X",
       "rank": 12,
-      "state": "unmatched",
-      "newsrooms": 0,
+      "state": "reported",
+      "newsrooms": 1,
+      "onOffer": []
+    },
+    {
+      "name": "David Bedingham",
+      "on": "X",
+      "rank": 13,
+      "state": "reported",
+      "newsrooms": 13,
       "onOffer": []
     },
     {
       "name": "राजीव राय",
-      "on": "X",
-      "rank": 13,
-      "state": "unmatched",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "The US",
       "on": "X",
       "rank": 14,
       "state": "unmatched",
@@ -148,23 +159,23 @@
       "onOffer": []
     },
     {
-      "name": "#HombaleFilms",
+      "name": "The US",
       "on": "X",
       "rank": 15,
-      "state": "reported",
-      "newsrooms": 1,
+      "state": "unmatched",
+      "newsrooms": 0,
       "onOffer": []
     },
     {
-      "name": "Chhatrapati Sambhaji Maharaj",
+      "name": "GULLU LETS SUCCESS SPEAK",
       "on": "X",
       "rank": 16,
-      "state": "reported",
-      "newsrooms": 1,
+      "state": "not reported",
+      "newsrooms": 0,
       "onOffer": []
     },
     {
-      "name": "सिंह हुड्डा",
+      "name": "संजय राउत",
       "on": "X",
       "rank": 17,
       "state": "unmatched",
@@ -172,60 +183,66 @@
       "onOffer": []
     },
     {
-      "name": "संजय राउत",
+      "name": "Chhatrapati Sambhaji Maharaj",
       "on": "X",
       "rank": 18,
-      "state": "unmatched",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "Sanjay Raut",
-      "on": "X",
-      "rank": 19,
       "state": "reported",
       "newsrooms": 1,
       "onOffer": []
     },
     {
-      "name": "भारतीय राष्ट्रीय कांग्रेस",
+      "name": "Taiwan",
+      "on": "X",
+      "rank": 19,
+      "state": "on offer",
+      "newsrooms": 7,
+      "onOffer": [
+        {
+          "edition": "2026-12-28-evening",
+          "post": "world-2",
+          "headline": "Taiwan rejects ‘erroneous remarks’ after Trump calls it part of China"
+        }
+      ]
+    },
+    {
+      "name": "Sanjay Raut",
       "on": "X",
       "rank": 20,
-      "state": "unmatched",
-      "newsrooms": 0,
+      "state": "reported",
+      "newsrooms": 1,
       "onOffer": []
     }
   ],
   "google": [
     {
-      "name": "ભાવ",
+      "name": "gold price forecast 2027",
       "on": "Google",
       "rank": 1,
-      "traffic": "200+",
+      "traffic": "500+",
       "state": "reported",
-      "newsrooms": 2,
+      "newsrooms": 16,
       "onOffer": []
     },
     {
-      "name": "lok sabha reply 8th pay",
+      "name": "শুভেন্দু অধিকারী",
       "on": "Google",
       "rank": 2,
       "traffic": "500+",
-      "state": "reported",
-      "newsrooms": 1,
-      "onOffer": []
-    },
-    {
-      "name": "ఎగ్జిబిషన్",
-      "on": "Google",
-      "rank": 3,
-      "traffic": "200+",
       "state": "not reported",
       "newsrooms": 0,
       "onOffer": []
     },
     {
-      "name": "కొరటాల శివ",
+      "name": "motilal oswal 2027 stock picks",
+      "on": "Google",
+      "rank": 3,
+      "traffic": "200+",
+      "state": "reported",
+      "newsrooms": 6,
+      "onOffer": []
+    },
+    {
+      "name": "ट्रक",
       "on": "Google",
       "rank": 4,
       "traffic": "200+",
@@ -234,25 +251,25 @@
       "onOffer": []
     },
     {
-      "name": "ryan rickelton",
+      "name": "न्यू झीलंड राष्ट्रीय क्रिकेट संघ",
       "on": "Google",
       "rank": 5,
       "traffic": "1000+",
-      "state": "not reported",
-      "newsrooms": 0,
+      "state": "reported",
+      "newsrooms": 3,
       "onOffer": []
     },
     {
-      "name": "hardik pandya doubtful ipl 2027",
+      "name": "ரிஷபம்",
       "on": "Google",
       "rank": 6,
-      "traffic": "500+",
+      "traffic": "200+",
       "state": "reported",
-      "newsrooms": 1,
+      "newsrooms": 6,
       "onOffer": []
     },
     {
-      "name": "dr manmohan singh",
+      "name": "ഹ്യുണ്ടായ്",
       "on": "Google",
       "rank": 7,
       "traffic": "200+",
@@ -261,16 +278,16 @@
       "onOffer": []
     },
     {
-      "name": "ఆంధ్రప్రదేశ్ ప్రభుత్వం",
+      "name": "क्रिकेट खिलाड़ी",
       "on": "Google",
       "rank": 8,
-      "traffic": "500+",
-      "state": "not reported",
-      "newsrooms": 0,
+      "traffic": "1000+",
+      "state": "reported",
+      "newsrooms": 1,
       "onOffer": []
     },
     {
-      "name": "मोतीलाल ओसवाल",
+      "name": "ರಾಮಲಿಂಗ ರೆಡ್ಡಿ",
       "on": "Google",
       "rank": 9,
       "traffic": "500+",
@@ -279,7 +296,7 @@
       "onOffer": []
     },
     {
-      "name": "2027 budget income tax expectations",
+      "name": "jk rowling",
       "on": "Google",
       "rank": 10,
       "traffic": "200+",
