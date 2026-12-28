@@ -186,7 +186,8 @@ jobs:
           DV_NET: '1'
           TQDM_DISABLE: '1'
         run: |
-          automation/voice-setup.sh
+          # Two minutes in eighteen runs of 28 December, and 24 in the nineteenth, with four films waiting behind it: given up on at six, and tried again.
+          timeout -k 10 360 automation/voice-setup.sh || timeout -k 10 900 automation/voice-setup.sh
           DV_VOICE=presenter-whole-feel node automation/motion.mjs --make
       # …and what it had made before it was given up on is put in all the same.
       - name: Put them in the newest lists

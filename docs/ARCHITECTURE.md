@@ -4249,6 +4249,8 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 
 252. **Pictures moved after a Reel was passed take its pass back (28 December).** The panda's and the turtle's films were passed for the evening, and then put right by hand; nothing made them again, because a Reel looked at and passed is not made again for where its pictures go. Moving them *is* the reason, so `scenes.mjs` now takes the pass back and says so (`takePassBack`, `lib/motion.mjs`); one that is out, or lined up to go, is left as it is.
 
+253. **A hung download does not hold every film (28 December).** Setting the voice up took two minutes in eighteen runs that day and 24 in the nineteenth, and the evening's films stood behind it. It is given up on after six minutes and tried once more (`motion.yml`).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

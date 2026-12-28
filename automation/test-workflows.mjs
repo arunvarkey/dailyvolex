@@ -339,6 +339,9 @@ ok('the job plans first, and fetches a voice only when there is a Reel to make',
     && /env\.DV_VOICE == 'presenter-whole-feel'/.test(onyx.if) && /open_say\.py presenter-whole-feel/.test(onyx.env.DV_SAY) && /steps\.eleven\.outcome == 'failure'/.test(onyx.if)
     && eleven.id === 'eleven' && eleven['continue-on-error'] === true && steps.indexOf(eleven) < steps.indexOf(onyx);
 })());
+/* A download hung for 24 minutes and every film behind it waited (28 December). */
+ok('setting the voice up is given up on after six minutes, and tried once more', (docs['motion.yml']?.jobs?.motion?.steps || []).some(st =>
+  /timeout -k 10 360 automation\/voice-setup\.sh \|\| timeout -k 10 900 automation\/voice-setup\.sh/.test(st.run || '') && (st.run || '').indexOf('voice-setup') < (st.run || '').indexOf('--make')));
 /* Ten minutes to put one Reel in, 28 December: `git fetch` in a run's one-commit copy went back through the whole history because a merge had landed. */
 ok('a run that puts its work on the newest main fetches that one commit, not the history', (() => {
   const runs = Object.values(docs).flatMap(d => Object.values(d?.jobs || {})).flatMap(j => j.steps || []).map(st => st.run).filter(r => typeof r === 'string');
