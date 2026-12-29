@@ -263,7 +263,7 @@
       "stories": [
         {
           "headline": "Elon Musk, Mark Zuckerberg, Sam Altman To Face US Congress For AI Hearing",
-          "display": "Elon Musk, Mark Zuckerberg, Sam Altman To Face US Congress For AI Hearing",
+          "display": "Musk, Zuckerberg and Altman are called before the US Congress on AI",
           "original": "Elon Musk, Mark Zuckerberg, Sam Altman To Face US Congress For AI Hearing",
           "truncated": false,
           "lostAttribution": false,
@@ -389,14 +389,18 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Elon Musk, Mark Zuckerberg, Sam Altman To Face US Congress For AI Hearing”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Musk, Zuckerberg and Altman are called before the US Congress on AI”.",
+          "theirHeadline": "Elon Musk, Mark Zuckerberg, Sam Altman To Face US Congress For AI Hearing",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "The hearing is on February 9, with the heads of Google and Anthropic as well."
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "Elon Musk, Mark Zuckerberg, Sam Altman To Face US Congress For AI Hearing",
+          "story": "Musk, Zuckerberg and Altman are called before the US Congress on AI",
           "files": [
             "data/editions/2026-12-29-breaking-2002/world/1/slide-1.jpg",
             "data/editions/2026-12-29-breaking-2002/world/1/slide-2.jpg",
@@ -405,7 +409,7 @@
           ],
           "cover": "data/editions/2026-12-29-breaking-2002/world/1/slide-1.jpg",
           "small": "data/editions/2026-12-29-breaking-2002/world/1/small.jpg",
-          "drawn": "2026-12-29T20:02:34.993Z",
+          "drawn": "2026-12-29T20:10:47.060Z",
           "alts": "data/editions/2026-12-29-breaking-2002/world/1/alt.json",
           "caption": "data/editions/2026-12-29-breaking-2002/caption-world-1.txt",
           "commentOn": "",
@@ -418,5 +422,7 @@
   "warnings": [
     "no photo — every candidate failed to download (only 4 KB — furniture, not a photograph; HTTP 401)",
     "Feeds that failed: ap-world: HTTP 429; gnews-world-topic: HTTP 429; dawn: HTTP 429; barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it"
-  ]
+  ],
+  "revisedAt": "2026-12-29T20:10:43.877Z",
+  "checkedAt": "2026-12-29T20:02:14.822Z"
 }

@@ -469,35 +469,16 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “'Imprisoned solely for political beliefs': Awami League condemns Mortaza's arrest”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “'Imprisoned solely for political beliefs': Awami League condemns Mortaza's arrest”. The card carries the photograph published with the report.",
+          "withdrawn": "A party's statement about an arrest: talk; the arrest is told in the Bangladesh story"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "world-1",
-          "story": "'Imprisoned solely for political beliefs': Awami League condemns Mortaza's arrest",
-          "files": [
-            "data/editions/2026-12-29-breaking-0400/world/1/slide-1.jpg",
-            "data/editions/2026-12-29-breaking-0400/world/1/slide-2.jpg",
-            "data/editions/2026-12-29-breaking-0400/world/1/slide-3.jpg",
-            "data/editions/2026-12-29-breaking-0400/world/1/slide-4.jpg",
-            "data/editions/2026-12-29-breaking-0400/world/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-29-breaking-0400/world/1/slide-1.jpg",
-          "small": "data/editions/2026-12-29-breaking-0400/world/1/small.jpg",
-          "drawn": "2026-12-29T04:01:11.987Z",
-          "alts": "data/editions/2026-12-29-breaking-0400/world/1/alt.json",
-          "caption": "data/editions/2026-12-29-breaking-0400/caption-world-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
-    "Feeds that failed: scmp: HTTP 429; newslaundry: answered, with no stories in it",
-    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "Feeds that failed: scmp: HTTP 429; newslaundry: answered, with no stories in it"
+  ],
+  "revisedAt": "2026-12-29T20:10:06.131Z",
+  "checkedAt": "2026-12-29T04:00:57.230Z"
 }

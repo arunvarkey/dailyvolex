@@ -294,7 +294,7 @@
       "stories": [
         {
           "headline": "'We haven't seen the evidence': Britain says it cannot support US strike on Cuba",
-          "display": "'We haven't seen the evidence': Britain says it cannot support US strike on Cuba",
+          "display": "Security Council meets on Cuba for three and a half hours and decides nothing",
           "original": "'We haven't seen the evidence': Britain says it cannot support US strike on Cuba",
           "truncated": false,
           "lostAttribution": false,
@@ -422,7 +422,7 @@
           "score": 9.9,
           "articlePhotoError": "U.S. News & World Report: the article declares no picture; The Straits Times: the article declares no picture",
           "photo": {
-            "path": "work/photos/world/photo-world-2.jpg",
+            "path": "work/photos/world/own-2026-12-29-breaking-1231-world-1.jpg",
             "credit": "Photo: Al Jazeera",
             "license": "publisher",
             "pageUrl": "https://www.aljazeera.com/video/newsfeed/2026/12/29/britain-cannot-support-us-strike-on-cuba-foreign-secretary-says?traffic_source=rss",
@@ -435,14 +435,125 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “'We haven't seen the evidence': Britain says it cannot support US strike on Cuba”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Security Council meets on Cuba for three and a half hours and decides nothing”. The card carries the photograph published with the report.",
+          "ours": "The council sat for three and a half hours and decided nothing.",
+          "revised": 10,
+          "looked": [
+            {
+              "say": "The UN Security Council met on Tuesday, December 29, at Cuba's request, a day after US airstrikes on a naval shipyard in Havana, and adjourned after about three and a half hours with no action.",
+              "from": [
+                "https://www.kcra.com/article/un-emergency-meeting-us-attack-cuba/74811038",
+                "https://www.cbc.ca/news/world/livestory/trump-us-cuba-strike-international-response-9.7476232"
+              ]
+            },
+            {
+              "say": "Britain's UN ambassador said the UK cannot support the US attack and called it an entirely unprovoked and unlawful use of force.",
+              "from": [
+                "https://www.kcra.com/article/un-emergency-meeting-us-attack-cuba/74811038",
+                "https://www.cbc.ca/news/world/livestory/trump-us-cuba-strike-international-response-9.7476232"
+              ]
+            },
+            {
+              "say": "Secretary-General António Guterres said the strikes violated international law and that all concerned must step back from further military action.",
+              "from": [
+                "https://www.kcra.com/article/un-emergency-meeting-us-attack-cuba/74811038",
+                "https://www.ms.now/liveblog/cuba-trump-rubio-strike-live-updates"
+              ]
+            },
+            {
+              "say": "The United States says the strikes answered a Cuban missile and drone programme, which Cuba denies.",
+              "from": [
+                "https://www.kcra.com/article/un-emergency-meeting-us-attack-cuba/74811038",
+                "https://www.cbc.ca/news/world/livestory/trump-us-cuba-strike-international-response-9.7476232"
+              ]
+            }
+          ],
+          "theirHeadline": "'We haven't seen the evidence': Britain says it cannot support US strike on Cuba",
+          "ownHeadline": true,
+          "coverLine": "Britain: the strike was unlawful",
+          "hook": "Britain told the UN that America's strike on Cuba was unlawful.",
+          "send": "someone who follows world news",
+          "told": [
+            "The Security Council met on Tuesday because Cuba asked it to, a day after American aircraft hit a naval shipyard in Havana.",
+            "America says it was destroying missiles and drones, which Cuba denies having.",
+            "Britain's ambassador said nothing had provoked the strike, and that London cannot support it, with no evidence shown.",
+            "The Secretary-General, António Guterres, told them it broke international law, and urged everyone to step back.",
+            "After about three and a half hours the council rose without deciding anything."
+          ],
+          "toldAt": "2026-12-29T20:10:15.408Z",
+          "whole": {
+            "news": "Britain's ambassador said nothing had provoked the strike, and that London cannot support it, with no evidence shown.",
+            "matters": "After about three and a half hours the council rose without deciding anything."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "Tuesday",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "Monday",
+                  "t": "US aircraft strike Havana"
+                },
+                {
+                  "y": "Tuesday",
+                  "t": "The Security Council meets"
+                }
+              ]
+            },
+            {
+              "say": 2,
+              "word": "missiles",
+              "kind": "list",
+              "title": "Two accounts",
+              "items": [
+                {
+                  "label": "US: a missile and drone programme"
+                },
+                {
+                  "label": "Cuba: there is none"
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "law",
+              "kind": "list",
+              "title": "What Guterres said",
+              "items": [
+                {
+                  "label": "It broke international law"
+                },
+                {
+                  "label": "Step back from more force"
+                }
+              ]
+            },
+            {
+              "say": 5,
+              "word": "three",
+              "kind": "number",
+              "big": "3½ hours",
+              "small": "and no decision by the council",
+              "icon": "clock"
+            }
+          ],
+          "pagesAt": "2026-12-29T20:09:47.310Z",
+          "picturePages": [
+            "now:https://www.kcra.com/article/un-emergency-meeting-us-attack-cuba/74811038",
+            "now:https://www.cbc.ca/news/world/livestory/trump-us-cuba-strike-international-response-9.7476232",
+            "now:https://www.ms.now/liveblog/cuba-trump-rubio-strike-live-updates",
+            "now:https://www.pbs.org/newshour/world/watch-live-united-nations-security-council-holds-emergency-meeting-on-u-s-strike-in-cuba",
+            "now:https://www.npr.org/2026/12/29/nx-s1-6095061/un-security-council-emergency-meeting-trump-cuba-attack",
+            "now:https://abc7ny.com/post/security-council-meet-us-strikes-cuba/20204161/"
+          ]
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "'We haven't seen the evidence': Britain says it cannot support US strike on Cuba",
+          "story": "Security Council meets on Cuba for three and a half hours and decides nothing",
           "files": [
             "data/editions/2026-12-29-breaking-1231/world/1/slide-1.jpg",
             "data/editions/2026-12-29-breaking-1231/world/1/slide-2.jpg",
@@ -450,7 +561,7 @@
           ],
           "cover": "data/editions/2026-12-29-breaking-1231/world/1/slide-1.jpg",
           "small": "data/editions/2026-12-29-breaking-1231/world/1/small.jpg",
-          "drawn": "2026-12-29T12:32:01.631Z",
+          "drawn": "2026-12-29T20:10:00.909Z",
           "alts": "data/editions/2026-12-29-breaking-1231/world/1/alt.json",
           "caption": "data/editions/2026-12-29-breaking-1231/caption-world-1.txt",
           "commentOn": "",
@@ -464,5 +575,7 @@
     "also carried by U.S. News & World Report — not counted as corroboration.",
     "Feeds that failed: gnews-world-gb: HTTP 429",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+  ],
+  "revisedAt": "2026-12-29T20:10:15.408Z",
+  "checkedAt": "2026-12-29T12:31:48.384Z"
 }
