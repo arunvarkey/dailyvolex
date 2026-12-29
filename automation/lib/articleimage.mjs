@@ -78,7 +78,7 @@ const NO_PICTURE_OF_ITS_OWN = new RegExp([
   /* …or a frame of anybody's video, saved off a screen:
      ".../2026/12/Screenshot-2026-12-09-at-13.01.27-1796821401.png" was the
      picture of a spokesman on 2026-12-09, enlarged until it blurred. */
-  '/screen[-_ ]?shot[-_ ]?\\d{4}',
+  '(?:^|[/_-])screen[-_ ]?shot[-_ ]?\\d{4}',   // "…/31e13d41-screenshot-2026-12-29-104240.webp": a frame of a speech, in Bangladesh's Reel (2026-12-29)
 ].join('|'), 'i');
 
 /* …and the newsrooms whose every picture is a graphic with their name on it:
@@ -103,14 +103,19 @@ const SHARE_CARD = /thenewsmill\.com\/tnm-og\//i;
    template for its social posts, a writer's profile picture. The Karnataka
    earthquake's Reel of 2026-12-22 cut to both ("…Social-Thumbnail-Template…",
    "5W1H-Profile-Pictures_Abhay…"). */
-const NOT_NEWS_BY_NAME = /(?:thumbnail[-_ ]?template|social[-_ ]?thumbnail|profile[-_ ]?pictures?|author[-_ ]?(?:photo|image|pic)|avatar)/i;
+const NOT_NEWS_BY_NAME = /(?:thumbnail[-_ ]?template|social[-_ ]?thumbnail|profile[-_ ]?pictures?|author[-_ ]?(?:bio[-_ ]?)?(?:photo|image|pic)|avatar)/i;
+/* …and a picture its newsroom serves with a mark laid over it: Channel NewsAsia's address for a photograph names the layer,
+   ".../fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/…", and it was on offer as the card of
+   Bangladesh's unrest and opened its Reel (2026-12-29). A mark is never cut off a picture to use it; the picture is left.
+   (The same night a reporter's own portrait, ".../author-bio-photo.jpg", stood in the spacewalk's Reel: the line above.) */
+const MARK_LAID_OVER = /[/,]l_[\w:.-]*watermark/i;
 
 export function isFurniture(url) {
   const path = String(url || '').split('?')[0];
   let host = '';
   try { host = new URL(String(url)).hostname; } catch { /* not an address: judged by its path */ }
   return FURNITURE.test(path) || NO_PICTURE_OF_ITS_OWN.test(path) || ITS_MARK_ON_IT.test(path) || GRAPHICS_ONLY.test(host)
-    || STAMPED.test(host) || SHARE_CARD.test(path) || NOT_NEWS_BY_NAME.test(path);
+    || STAMPED.test(host) || SHARE_CARD.test(path) || NOT_NEWS_BY_NAME.test(path) || MARK_LAID_OVER.test(path);
 }
 
 /* A picture a newsroom has put its own name on for sharing — and the same

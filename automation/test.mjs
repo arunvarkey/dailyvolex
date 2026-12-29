@@ -3691,6 +3691,13 @@ ok('furniture is skipped rather than returned', (() => {
 })());
 ok('a query string does not make a logo a photograph',
   isFurniture('https://x.com/logo.png?v=3'), 'the path is what is checked');
+// 29 December 2026: three pictures that were taken out of Reels by hand, each known by its own address.
+ok('a picture served with a mark laid over it, a screenshot with a name before the word, and a reporter\'s own portrait are not pictures of the news',
+  isFurniture('https://dam.mediacorp.sg/image/upload/s---IbBccSD--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/x.jpg')
+  && isFurniture('https://img.piri.net/mncropresize/1200/675/piri/ys-en/img/2026/12/29/31e13d41-screenshot-2026-12-29-104240.webp')
+  && isFurniture('https://torontosun.com/wp-content/uploads/sites/2/2026/12/author-bio-photo.jpg')
+  && !isFurniture('https://dam.mediacorp.sg/image/upload/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/x.jpg')
+  && !isFurniture('https://x.com/2026/12/watermarked-banknotes-seized.jpg'));
 
 /* The credit. A picture whose source cannot be named does not go on a card. */
 ok('the outlet is credited by name',
