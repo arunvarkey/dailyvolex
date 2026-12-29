@@ -13193,7 +13193,8 @@ ok('and the word above the headline follows the desk',
   const { weakOpening: weak } = await import('./lib/ours.mjs'), told = readFileSync(new URL('./told.mjs', import.meta.url), 'utf8'), hand = readFileSync(new URL('./from-story.mjs', import.meta.url), 'utf8');
   ok('an opening where one thing happens, in nine words or more, is taken', ['They dug in Tamil Nadu, and found stairs going down.', 'The snow came down on their houses in the night.', 'A camera in the forest caught something black in the night.', 'Two tiger cubs were found dead in a mustard field.'].every(h => !weak(h).length));
   ok('one that asks, speaks of “you”, is short, has nothing happen or points at nothing says so', weak('How do you get out of Kashmir today?').length === 4 && weak('These Santas came by sea.').length === 2 && weak('Until now, every UN leader has been a man.').length === 2 && weak('They need a hundred more beds in the old hospital.').length === 1);
-  ok('and it is refused, unless somebody says why this one is different', /weak\.length && !strange\) throw/.test(told) && /s\.strange \? \[\] : weakOpening/.test(hand));
+  ok('and it is refused, unless somebody says why this one is different', /weak\.length && !strange\) refused\.push/.test(told) && /s\.strange \? \[\] : weakOpening/.test(hand));
+  ok('everything wrong with a telling is said in one go, and nothing of it is kept', /const refused = \[\];/.test(told) && (told.match(/refused\.push\(/g) || []).length >= 6 && /if \(refused\.length\) throw new Error\(refused\.length > 1 \? `nothing is kept/.test(told) && told.indexOf('if (refused.length) throw') < told.indexOf('await saveInPlace(ROOT, edition)') && !/if \(why\.length\) throw new Error\(`the (?:cover|hook|question)/.test(told));
 }
 
 /* "At least two die as a block of flats collapses" had the quick bed of an alarm under it (2026-12-28). */

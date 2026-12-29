@@ -67,40 +67,44 @@ async function main() {
   // What the newsrooms' whole articles say may be told too, not only the lines the cards had room for.
   const read = (await reportFor(id, postId))?.paragraphs || [], known = { ...story, read };
   if (!story.ours) throw new Error(`${postId} has no line of ours yet: write it first (ours.mjs)`);
+  /* Everything wrong with what was written is said at once: a telling that was refused for its cover, then its
+     opening, then its question, then two sentences beginning alike took five goes to set (2026-12-29). Nothing is
+     kept unless all of it is right. */
+  const refused = [];
   if (cover) {
     const why = whyNotCover(cover, known);
-    if (why.length) throw new Error(`the cover line is not set on ${postId}: ${why.join('; ')}`);
-    story.coverLine = cover.replace(/\s+/g, ' ').trim();
+    if (why.length) refused.push(`the cover line is not set on ${postId}: ${why.join('; ')}`);
+    else story.coverLine = cover.replace(/\s+/g, ' ').trim();
   }
   if (hook) {
-    const why = whyNotOpening(hook, known);
-    if (why.length) throw new Error(`the hook is not set on ${postId}: ${why.join('; ')}`);
-    const weak = weakOpening(hook), strange = arg('strange');
-    if (weak.length && !strange) throw new Error(`the hook is not set on ${postId}: people leave openings like it. ${weak.join('; ')}. One thing happening that can be seen, 9 to 11 words; or --strange "why this one is different"`);
-    if (weak.length) console.log(`🟠 ${postId}: a weaker kind of opening, kept because: ${strange}`);
+    const why = whyNotOpening(hook, known), weak = weakOpening(hook), strange = arg('strange');
+    if (why.length) refused.push(`the hook is not set on ${postId}: ${why.join('; ')}`);
+    if (weak.length && !strange) refused.push(`the hook is not set on ${postId}: people leave openings like it. ${weak.join('; ')}. One thing happening that can be seen, 9 to 11 words; or --strange "why this one is different"`);
+    if (weak.length && strange) console.log(`🟠 ${postId}: a weaker kind of opening, kept because: ${strange}`);
     story.hook = hook.replace(/\s+/g, ' ').trim();
   }
   if (ask) {
     const why = whyNotAsk(ask, known);
     if (!questionFor(story.display || story.headline, theRest(story))) why.unshift('people were hurt in this story, or worse: nothing is asked under it');
-    if (why.length) throw new Error(`the question is not set on ${postId}: ${why.join('; ')}`);
-    story.ask = ask.replace(/\s+/g, ' ').trim();
+    if (why.length) refused.push(`the question is not set on ${postId}: ${why.join('; ')}`);
+    else story.ask = ask.replace(/\s+/g, ' ').trim();
   }
   if (send) {
     const why = whyNotSend(send, known);
-    if (why.length) throw new Error(`whom to send it to is not set on ${postId}: ${why.join('; ')}`);
-    story.send = send.replace(/\s+/g, ' ').trim();
+    if (why.length) refused.push(`whom to send it to is not set on ${postId}: ${why.join('; ')}`);
+    else story.send = send.replace(/\s+/g, ' ').trim();
   }
   if (clear) { delete story.send; delete story.told; delete story.coverLine; delete story.hook; delete story.ask; delete story.whole; }
   else if (say) {
     const told = sentencesOf(say);
     const why = [...whyNotTold(told, known), ...whyNotWhole(news, matters, told)];
-    if (why.length) throw new Error(`not set on ${postId}: ${why.join('; ')}`);
-    story.told = told; story.toldAt = new Date().toISOString();
+    if (why.length) refused.push(`the telling is not set on ${postId}: ${why.join('; ')}`);
+    else { story.told = told; story.toldAt = new Date().toISOString(); }
   } else if (news != null || matters != null) {
     const why = whyNotWhole(news, matters, story.told || []);
-    if (why.length) throw new Error(`not set on ${postId}: ${why.join('; ')}`);
+    if (why.length) refused.push(`not set on ${postId}: ${why.join('; ')}`);
   }
+  if (refused.length) throw new Error(refused.length > 1 ? `nothing is kept — ${refused.length} things to put right:\n  ${refused.join('\n  ')}` : refused[0]);
   if (news != null && matters != null && !clear) story.whole = { news: story.told[news - 1], matters: story.told[matters - 1] };
   if (!reelOnly) stamp(edition, story);
   await saveInPlace(ROOT, edition);

@@ -4340,6 +4340,13 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      parachute test came into its Reel. What could not be known by an address still has to be looked at: a pyre for a dead gibbon, a
      rally at a cricket ground, a storm of 2018, a man on rubble under a line about another man's death.
 
+268. **Everything wrong with a telling is said at once (29 December 2026).** A Reel on a health warning took five
+     goes to write: refused for a word on its cover, then for an opening in which nothing happened, then for asking
+     a question under a story where people were hurt, then for whom it was to be sent to, then for two sentences
+     beginning alike. Each refusal was right; the waste was hearing of them one at a time, as with a Reel's points
+     before `beside.mjs` (item 266). `told.mjs` now checks the cover, the opening, the question, the "send it to"
+     line and the sentences together, lists every refusal, and keeps nothing unless all of it is right.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
