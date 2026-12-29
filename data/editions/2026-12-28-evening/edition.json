@@ -2410,7 +2410,7 @@
         },
         {
           "headline": "Snow buries a hotel’s ground floor in Sonamarg, and tourists reach safety",
-          "display": "157 tourists get out of Sonamarg as the snow is cleared from the road",
+          "display": "Stranded tourists leave Sonamarg, and the highway opens after four days",
           "original": "Stranded Tourists Along Sonamarg Axis Shifted to Safety Amid Heavy Snowfall",
           "truncated": false,
           "lostAttribution": false,
@@ -2474,7 +2474,7 @@
           "score": 10,
           "addedAt": "2026-12-28T12:06:09.941Z",
           "layout": "breaking",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “157 tourists get out of Sonamarg as the snow is cleared from the road”.",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Stranded tourists leave Sonamarg, and the highway opens after four days”.",
           "ours": "They reached Gund on Monday evening in 24 vehicles, and more will leave as the road is cleared.",
           "ownHeadline": true,
           "coverLine": "Out of the snow",
@@ -2587,27 +2587,22 @@
           ],
           "send": "someone who is in Kashmir now",
           "picturePages": [
-            "now:https://kashmirlife.net/157-stranded-tourists-evacuated-from-sonamarg-rescue-operations-continue-467624/",
-            "now:https://www.aninews.in/news/national/general-news/157-tourists-evacuated-from-sonamarg-as-first-vehicles-cross-zero-point-after-snow-clearance-efforts20261229004852/",
-            "now:https://newsable.asianetnews.com/india/over-150-tourists-safely-evacuated-from-snowbound-sonamarg-region-articleshow-0d1o174",
-            "now:https://theglobalkashmir.com/sonamarg-evacuation-begins-157-stranded-tourists-moved-towards-gund-railways-facilitate-42000-passengers-amid-snow-fury/",
             "now:https://kimskashmir.com/157-tourists-evacuated-from-snowbound-sonamarg-as-rescue-operation-continues/",
-            "now:https://www.greaterkashmir.com/kashmir/157-tourists-evacuated-from-sonamarg-as-rescue-operation-makes-breakthrough-12958088",
-            "now:https://thekashmirhorizon.com/2026/12/29/over-200-tourists-rescued-from-avalanche-hit-sonamarg-157-moved-towards-gund/",
-            "now:https://thenewsmill.com/2026/12/first-vehicles-cross-zero-point-in-sonamarg-tourist-evacuation/",
-            "now:https://www.nationpress.com/national/sonamarg-evacuation-begins-after-13-ft-snowfall",
+            "now:https://www.aajtak.in/india/jammu-kashmir/story/sonamarg-avalanche-heavy-snowfall-hotel-buried-rescue-video-ntc-drmt-rpti-2732525-2026-12-27",
             "now:https://english.bombaysamachar.com/india-news/sonmarg-snowfall-today/",
+            "now:https://www.morningkashmir.com/army-leads-joint-rescue-efforts-to-assist-stranded-tourists-at-sonamarg",
             "now:https://www.etvbharat.com/en/bharat/army-police-rescue-stranded-tourists-after-snow-slides-close-kashmirs-sonamarg-tunnel-enn26122701570",
-            "now:https://www.heraldgoa.in/globe-nation/over-10-feet-of-snow-buries-sonamarg-tourists-left-stranded/500307"
+            "now:https://khabargaon.com/state/heavy-snowfall-in-kashmir-fifteen-feet-of-snow-in-sonamarg/41799",
+            "now:https://kashmirlife.net/157-stranded-tourists-evacuated-from-sonamarg-rescue-operations-continue-467624/"
           ],
           "scenes": [
             {
               "say": 1,
-              "word": "feet",
+              "word": "157",
               "kind": "number",
-              "big": "More than 10 feet",
-              "small": "of snow on Sonamarg",
-              "icon": "snowflake"
+              "big": "157 tourists",
+              "small": "brought out on Monday evening",
+              "icon": "car"
             },
             {
               "say": 2,
@@ -2645,7 +2640,7 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "revised": 15,
+          "revised": 16,
           "moving": {
             "at": "2026-12-29T01:13:00.319Z",
             "made": "india-11-moving"
@@ -2684,8 +2679,62 @@
               "page": "https://www.aajtak.in/india/jammu-kashmir/story/sonamarg-avalanche-heavy-snowfall-hotel-buried-rescue-video-ntc-drmt-rpti-2732525-2026-12-27"
             }
           ],
-          "pagesAt": "2026-12-29T00:55:14.223Z",
-          "carriedFrom": "2026-12-28-midday india-15"
+          "pagesAt": "2026-12-29T01:14:04.431Z",
+          "carriedFrom": "2026-12-28-midday india-15",
+          "pictureAt": [
+            {
+              "match": "6b31511db4219-sonamarg",
+              "say": 1,
+              "word": "buried",
+              "again": true
+            },
+            {
+              "match": "6b31511db4219-sonamarg",
+              "say": 3,
+              "word": "stay",
+              "again": true
+            },
+            {
+              "match": "sonmarg-snowfall.webp",
+              "say": 1,
+              "word": "shut"
+            },
+            {
+              "match": "1200-675-28446372-543",
+              "say": 2,
+              "word": "went"
+            },
+            {
+              "match": "snowfall-in-soanmarg",
+              "say": 4,
+              "word": "planes"
+            },
+            {
+              "match": "IMG-20261226-WA0007",
+              "say": 5,
+              "word": "Sonamarg"
+            }
+          ],
+          "openWith": "6579157F-39BD",
+          "onlyPictures": [
+            "6579157F-39BD",
+            "6b31511db4219-sonamarg",
+            "sonmarg-snowfall.webp",
+            "IMG-20261226-WA0007",
+            "1200-675-28446372-543",
+            "snowfall-in-soanmarg"
+          ],
+          "pictureCut": [
+            {
+              "match": "sonmarg-snowfall.webp",
+              "box": [
+                0.08,
+                0,
+                0.84,
+                0.73
+              ]
+            }
+          ]
         },
         {
           "headline": "Seven are safe after a young tigress walks into a Madhya Pradesh home",
@@ -6830,7 +6879,7 @@
         {
           "kind": "carousel",
           "id": "india-11",
-          "story": "157 tourists get out of Sonamarg as the snow is cleared from the road",
+          "story": "Stranded tourists leave Sonamarg, and the highway opens after four days",
           "files": [
             "data/editions/2026-12-28-evening/india/11/slide-1.jpg",
             "data/editions/2026-12-28-evening/india/11/slide-2.jpg",
@@ -6839,7 +6888,7 @@
           ],
           "cover": "data/editions/2026-12-28-evening/india/11/slide-1.jpg",
           "small": "data/editions/2026-12-28-evening/india/11/small.jpg",
-          "drawn": "2026-12-29T00:55:39.538Z",
+          "drawn": "2026-12-29T01:14:17.029Z",
           "alts": "data/editions/2026-12-28-evening/india/11/alt.json",
           "caption": "data/editions/2026-12-28-evening/caption-india-11.txt",
           "commentOn": "",
@@ -6850,7 +6899,7 @@
           "kind": "video",
           "id": "india-11-moving",
           "of": "india-11",
-          "story": "157 tourists get out of Sonamarg as the snow is cleared from the road",
+          "story": "Stranded tourists leave Sonamarg, and the highway opens after four days",
           "files": [
             "data/editions/2026-12-28-evening/india/11/moving.mp4"
           ],
@@ -19478,6 +19527,6 @@
     "6 of 42 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-29T01:10:32.267Z",
-  "revisedAt": "2026-12-29T01:13:00.319Z",
+  "revisedAt": "2026-12-29T01:14:13.525Z",
   "checkedAt": "2026-12-29T01:10:32.267Z"
 }
