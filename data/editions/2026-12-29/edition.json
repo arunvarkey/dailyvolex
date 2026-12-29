@@ -2943,7 +2943,29 @@
             "https://www.aljazeera.com/video/newsfeed/2026/12/28/75000-palestinians-killed-in-israels-genocidal-war-on-gaza?traffic_source=rss",
             "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798495120.jpg"
           ],
-          "photoError": "no picture — the owner’s choice"
+          "photoError": "no picture — the owner’s choice",
+          "moving": {
+            "at": "2026-12-29T03:12:41.276Z",
+            "made": "world-1-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2faf9b0cc8-1798287259.jpg",
+              "page": "https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail"
+            },
+            {
+              "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/2026-12-02T115802Z_1539397427_RC2KZOA49EHX_RTRMADP_3_ISRAEL-PALESTINIANS-GAZA-1796213569.jpg",
+              "page": "https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail"
+            },
+            {
+              "url": "https://newsimg.koreatimes.co.kr/2026/12/29/adfded54-ffd7-4be7-9874-b8319cf2466c.jpg",
+              "page": "https://www.koreatimes.co.kr/world/20261229/gaza-war-death-toll-reaches-75000-health-ministry"
+            },
+            {
+              "url": "https://assets.maestronewsroom.com/media/30f6532d-717b-4366-9158-9c455299fcd9/1789460482744-806c57bf139d4b17.jpg",
+              "page": "https://www.arabnews.com/middle-east/gaza-death-toll-reaches-75000-health-ministry-says-3018039"
+            }
+          ]
         },
         {
           "headline": "One dead, five wounded, after shooting at Sikh temple in California",
@@ -4262,6 +4284,207 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-1-moving",
+          "of": "world-1",
+          "story": "Gaza’s health ministry says 75,000 people have been killed since the war began",
+          "files": [
+            "data/editions/2026-12-29/world/1/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-29/world/1/moving-cover.jpg",
+          "poster": "data/editions/2026-12-29/world/1/moving-cover.jpg",
+          "small": "data/editions/2026-12-29/world/1/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-29/caption-world-1-moving.txt",
+          "alts": "",
+          "coverKey": "1|75,000 killed in Gaza",
+          "drawn": "2026-12-29T03:12:41.276Z",
+          "seconds": 40,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-29T03:12:41.276Z",
+            "script": "The ministry says the count leaves out those who died of cold, hunger or disease.",
+            "headline": "Gaza’s health ministry says 75,000 people have been killed since the war began",
+            "figures": [
+              "75,000"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 22,
+            "signOff": "Follow us for more.",
+            "asked": "[null,null,null]",
+            "pagesAt": "2026-12-29T02:56:06.276Z",
+            "send": "someone who should know this",
+            "better": [
+              "Real film of the news opens it, wherever there is any that everybody may use",
+              "Film goes on where it was under a closer shot, and does not begin again",
+              "Film is held on what it shows, not on the middle of the screen",
+              "The opening line says one thing that happened, never a question for its own sake",
+              "Where people die the music is quiet, however the headline puts it"
+            ],
+            "measured": {
+              "shot": 3.4,
+              "wpm": 168,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.38,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 5.87,
+              "quiet": true
+            },
+            "hook": "Gaza has now counted 75,000 people killed in the war.",
+            "heard": 0.9514285714285714,
+            "look": "paper",
+            "mood": "grief",
+            "music": "news bed, sombre",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.6,
+                1
+              ],
+              [
+                6.5,
+                1
+              ],
+              [
+                8.4,
+                4
+              ],
+              [
+                10.1,
+                4
+              ],
+              [
+                11.9,
+                2
+              ],
+              [
+                14,
+                5
+              ],
+              [
+                17.4,
+                3
+              ],
+              [
+                20.1,
+                0
+              ],
+              [
+                23.2,
+                1
+              ],
+              [
+                26,
+                2
+              ],
+              [
+                27.7,
+                6
+              ],
+              [
+                29.7,
+                6
+              ],
+              [
+                31.5,
+                3
+              ],
+              [
+                34.2,
+                7
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              5,
+              14,
+              23.2,
+              31.5
+            ],
+            "narration": "Gaza has now counted 75,000 people killed in the war. The latest was a health worker, killed on Monday in the north, where Israel's military says its soldiers had seen a suspect cross the line around their zone. Nearly half of all the dead are women and children, the health ministry says, and it leaves out those who died of cold, hunger or disease. But a ceasefire has been in force since October 2025, and more than 1,800 of them were killed after it began. Thousands more are still missing under the rubble, so nobody can say yet how many there really are.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "military",
+                "kind": "number",
+                "big": "75,000",
+                "small": "killed since October 2023",
+                "icon": "users"
+              },
+              {
+                "say": 2,
+                "word": "half",
+                "kind": "number",
+                "big": "47 percent",
+                "small": "of them are women and children",
+                "icon": "users"
+              },
+              {
+                "say": 3,
+                "word": "1,800",
+                "kind": "number",
+                "big": "Over 1,800",
+                "small": "killed since the ceasefire began",
+                "icon": "calendar"
+              },
+              {
+                "say": 4,
+                "word": "nobody",
+                "kind": "list",
+                "title": "Not in the count",
+                "items": [
+                  {
+                    "label": "Deaths from cold or hunger"
+                  },
+                  {
+                    "label": "Those still under the rubble"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2faf9b0cc8-1798287259.jpg",
+                "pageUrl": "https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail",
+                "look": "c0c981d193937131",
+                "middle": "908820909111e0a8"
+              },
+              {
+                "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/2026-12-02T115802Z_1539397427_RC2KZOA49EHX_RTRMADP_3_ISRAEL-PALESTINIANS-GAZA-1796213569.jpg",
+                "pageUrl": "https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail",
+                "look": "4dc3ceae8e8f0f2b",
+                "middle": "dc4b4f2f0f074f4b"
+              },
+              {
+                "url": "https://newsimg.koreatimes.co.kr/2026/12/29/adfded54-ffd7-4be7-9874-b8319cf2466c.jpg",
+                "pageUrl": "https://www.koreatimes.co.kr/world/20261229/gaza-war-death-toll-reaches-75000-health-ministry",
+                "look": "071791335d4d0737",
+                "middle": "03133270959657e3"
+              },
+              {
+                "url": "https://assets.maestronewsroom.com/media/30f6532d-717b-4366-9158-9c455299fcd9/1789460482744-806c57bf139d4b17.jpg",
+                "pageUrl": "https://www.arabnews.com/middle-east/gaza-death-toll-reaches-75000-health-ministry-says-3018039",
+                "look": "934757090f071717",
+                "middle": "3225ab084b171213"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -5175,7 +5398,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "7 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-29T03:11:33.858Z",
+  "revisedAt": "2026-12-29T03:12:41.276Z",
   "checkedAt": "2026-12-29T03:02:40.567Z",
   "toppedAt": "2026-12-29T03:02:40.567Z"
 }
