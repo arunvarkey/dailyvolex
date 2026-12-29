@@ -1008,6 +1008,8 @@ export const SOUND_FILE = 'moving-sound.m4a';
    the same kind of colour first: a page with a PNG or a black-and-white picture among its JPEGs came out with only the last
    one on it, the sheet being begun again wherever the kind changed (2026-12-24). */
 export const WHOLE_FILE = 'moving-pictures.jpg';
+// A trial's film has another name: the sheet was then written over the film itself, and two samples of the voice came back with no voice (29 December 2026).
+export const sheetFor = film => (/moving\.mp4$/.test(film) ? film.replace(/moving\.mp4$/, WHOLE_FILE) : film.replace(/\.mp4$/, '-pictures.jpg'));
 export async function wholeSheet(paths, into) {
   const dir = join(WORK, `whole-${process.pid}-${Date.now()}`); await mkdir(dir, { recursive: true });
   try {
@@ -1125,7 +1127,7 @@ async function makeAll(jobs, outDir) {
         await mkdir(dir.root, { recursive: true });
         const face = await coverFor(chrome, port, { story: r.story, desk, pics: r.pics });
         const seconds = await draw(chrome, port, s, dir.film, dir.cover, { audio, first: face.bytes });
-        const sheet = dir.film.replace(/moving\.mp4$/, WHOLE_FILE), sheeted = r.story.plate ? false : await wholeSheet(r.pics.map(p => p.path), sheet).catch(() => false);
+        const sheet = sheetFor(dir.film), sheeted = r.story.plate ? false : await wholeSheet(r.pics.map(p => p.path), sheet).catch(() => false);
         made.push({ ...(sheeted ? { sheet } : {}), coverKey: face.key, said: { voice: VOICE, pace: PACE, cut: CUT, told: r.told, signOff: r.signOff, variant, heard: r.heard ?? null, ...said },
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,

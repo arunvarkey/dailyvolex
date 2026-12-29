@@ -13163,5 +13163,10 @@ ok('and the word above the headline follows the desk',
   ok('people who die are a death, however it is written', moodOf({ headline: 'At least two die as a block of flats collapses in Leverkusen, Germany' }) === 'grief' && moodOf({ headline: 'The storms die down over Chennai' }) === 'alarm' && moodOf({ headline: 'A die-hard fan walks home from Kochi' }) !== 'grief');
 }
 
+{
+  const { sheetFor } = await import('./motion.mjs');
+  ok('the sheet of a film\'s pictures is never written over the film', sheetFor('a/india/3/moving.mp4') === 'a/india/3/moving-pictures.jpg' && sheetFor('trial/voice/x-india-8-soft.mp4') === 'trial/voice/x-india-8-soft-pictures.jpg');
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
