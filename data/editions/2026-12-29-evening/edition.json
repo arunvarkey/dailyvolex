@@ -5814,7 +5814,7 @@
           "backdrop": "editorial",
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Gaza’s health ministry says 75,000 people have been killed since the war began”.",
           "ours": "The ministry says the count leaves out those who died of cold, hunger or disease.",
-          "revised": 9,
+          "revised": 10,
           "looked": [
             {
               "say": "Gaza's health ministry said on Monday that 75,000 people have been killed since the war began in October 2023. The count leaves out deaths from cold, hunger and disease.",
@@ -5841,23 +5841,23 @@
           "theirHeadline": "Death toll in Gaza Strip reaches 75,000, health ministry says",
           "ownHeadline": true,
           "coverLine": "75,000 killed in Gaza",
-          "hook": "Gaza has now counted 75,000 people killed in the war.",
+          "hook": "A health worker's death took Gaza's count to 75,000.",
           "send": "someone who should know this",
           "told": [
-            "The latest was a health worker, killed on Monday in the north, where Israel's military says its soldiers had seen a suspect cross the line around their zone.",
+            "The worker was killed on Monday in the north, where Israel's military says its soldiers had seen a suspect cross the line around their zone.",
             "Nearly half of all the dead are women and children, the health ministry says, and it leaves out those who died of cold, hunger or disease.",
             "But a ceasefire has been in force since October 2025, and more than 1,800 of them were killed after it began.",
             "Thousands more are still missing under the rubble, so nobody can say yet how many there really are."
           ],
-          "toldAt": "2026-12-29T02:56:06.181Z",
+          "toldAt": "2026-12-29T19:37:45.620Z",
           "whole": {
-            "news": "The latest was a health worker, killed on Monday in the north, where Israel's military says its soldiers had seen a suspect cross the line around their zone.",
+            "news": "The worker was killed on Monday in the north, where Israel's military says its soldiers had seen a suspect cross the line around their zone.",
             "matters": "Thousands more are still missing under the rubble, so nobody can say yet how many there really are."
           },
           "scenes": [
             {
               "say": 1,
-              "word": "military",
+              "word": "seen",
               "kind": "number",
               "big": "75,000",
               "small": "killed since October 2023",
@@ -5906,7 +5906,8 @@
           "noPhoto": true,
           "photoPassed": [
             "https://www.aljazeera.com/video/newsfeed/2026/12/28/75000-palestinians-killed-in-israels-genocidal-war-on-gaza?traffic_source=rss",
-            "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798495120.jpg"
+            "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798495120.jpg",
+            "https://assets.maestronewsroom.com/media/30f6532d-717b-4366-9158-9c455299fcd9/1789460482744-806c57bf139d4b17.jpg"
           ],
           "photoError": "no picture — the owner’s choice",
           "moving": {
@@ -5932,7 +5933,24 @@
             }
           ],
           "carriedFrom": "2026-12-29-midday world-3",
-          "addedAt": "2026-12-29T12:06:10.388Z"
+          "addedAt": "2026-12-29T12:06:10.388Z",
+          "photoPassedLooks": [
+            "934757090f071717",
+            "3225ab084b171213"
+          ],
+          "pictureAt": [
+            {
+              "match": "RTRMADP_3_ISRAEL",
+              "say": 1,
+              "word": "worker",
+              "again": true
+            },
+            {
+              "match": "adfded54",
+              "say": 3,
+              "word": "ceasefire"
+            }
+          ]
         },
         {
           "headline": "One dead, five wounded, after shooting at Sikh temple in California",
@@ -6147,6 +6165,20 @@
               ]
             },
             {
+              "say": 3,
+              "word": "nothing",
+              "kind": "list",
+              "title": "What the sheriff's office says",
+              "items": [
+                {
+                  "label": "No sign Sikhs were the target"
+                },
+                {
+                  "label": "An isolated shooting"
+                }
+              ]
+            },
+            {
               "say": 4,
               "word": "fight",
               "kind": "years",
@@ -6203,7 +6235,14 @@
             }
           ],
           "carriedFrom": "2026-12-29-midday world-4",
-          "addedAt": "2026-12-29T12:06:13.255Z"
+          "addedAt": "2026-12-29T12:06:13.255Z",
+          "photoPassed": [
+            "https://kubrick.htvapps.com/vidthumb/5ef55472-bda5-4d81-8145-35713efe581b/914df473-dc8a-4ef7-a64e-47b4f514ceaf.jpg?crop=0.771xw%3A0.769xh%3B0.0927xw%2C0&resize=1200%3A*"
+          ],
+          "photoPassedLooks": [
+            "0fbfd2929b9fd9e4",
+            "1f6662507b1b9d87"
+          ]
         },
         {
           "headline": "US: Several killed after bomb cyclone batters East Coast; over 1,000 flights cancelled",
@@ -6335,7 +6374,7 @@
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “A bomb cyclone hits the US East Coast, and over 1,000 flights are cancelled”. The card carries the photograph published with the report.",
           "theirHeadline": "US: Several killed after bomb cyclone batters East Coast; over 1,000 flights cancelled",
           "ownHeadline": true,
-          "revised": 10,
+          "revised": 14,
           "ours": "It has brought heavy snow to the mountains, strong winds, rain and floods along the coast.",
           "looked": [
             {
@@ -6372,22 +6411,43 @@
                 "https://weather.com/2026/12/28/sports-recreation/ski/noreaster-bomb-cyclone-winds-flooding-northeast",
                 "https://www.archynewsy.com/east-coast-bomb-cyclone-cuts-power-half-million/"
               ]
+            },
+            {
+              "say": "The storm cut the power to more than 600,000 homes and businesses in the eastern United States.",
+              "from": [
+                "https://www.upi.com/Top_News/US/2026/12/28/bomb-cyclone-noreaster-storm-flood-watch/6641798476919",
+                "https://www.natureworldnews.com/articles/74728/20261228/bomb-cyclone-leaves-least-three-dead-600000-without-power-us-east-coast.htm"
+              ]
+            },
+            {
+              "say": "At least three people died, all of them killed by falling trees.",
+              "from": [
+                "https://www.accuweather.com/en/weather-news/bomb-cyclone-hammers-mid-atlantic-and-northeast-power-outages-top-750000/1981296",
+                "https://nglobenews.com/en/article/us-noreaster-bomb-cyclone-falling-trees-four-killed-2026-12-28"
+              ]
+            },
+            {
+              "say": "The storm moved north into New England overnight into Tuesday, when the power was still out for hundreds of thousands.",
+              "from": [
+                "https://www.accuweather.com/en/weather-news/bomb-cyclone-hammers-mid-atlantic-and-northeast-power-outages-top-750000/1981296",
+                "https://weather.com/2026/12/28/news/weather/liveblogs/east-coast-noreaster-updates"
+              ]
             }
           ],
           "coverLine": "The storm seen from space",
-          "hook": "A winter storm cut the power to 680,000 homes and businesses.",
+          "hook": "A winter storm cut the power to more than 600,000 homes.",
           "send": "someone who lives in New Jersey",
           "told": [
             "This is how it looked from space as the sun rose on Monday, spinning off the east coast of the United States.",
             "It is a bomb cyclone, so called because its pressure fell so fast, within a day.",
-            "More than two feet of snow lie in the mountains of Virginia, and at least three people have died, one when a tree fell on a car.",
+            "More than two feet of snow fell in the mountains of Virginia, and at least three people died under falling trees.",
             "But on the coast it was rain and wind, so New Jersey declared an emergency, and over a thousand flights were cancelled.",
-            "It moves north on Tuesday, and more trees and power lines may come down."
+            "The storm moved north into New England overnight, and on Tuesday the power was still out for many."
           ],
-          "toldAt": "2026-12-29T03:04:24.242Z",
+          "toldAt": "2026-12-29T19:37:24.613Z",
           "whole": {
-            "news": "More than two feet of snow lie in the mountains of Virginia, and at least three people have died, one when a tree fell on a car.",
-            "matters": "It moves north on Tuesday, and more trees and power lines may come down."
+            "news": "More than two feet of snow fell in the mountains of Virginia, and at least three people died under falling trees.",
+            "matters": "The storm moved north into New England overnight, and on Tuesday the power was still out for many."
           },
           "scenes": [
             {
@@ -6406,11 +6466,11 @@
             },
             {
               "say": 3,
-              "word": "two",
+              "word": "three",
               "kind": "number",
-              "big": "Over 2 feet",
-              "small": "of snow in the mountains",
-              "icon": "snowflake"
+              "big": "At least 3",
+              "small": "people killed by falling trees",
+              "icon": "tree-pine"
             },
             {
               "say": 4,
@@ -6424,7 +6484,7 @@
               "say": 5,
               "word": "power",
               "kind": "number",
-              "big": "680,000",
+              "big": "Over 600,000",
               "small": "homes and businesses lost power",
               "icon": "zap-off"
             }
@@ -6481,7 +6541,22 @@
             }
           ],
           "carriedFrom": "2026-12-29-midday world-5",
-          "addedAt": "2026-12-29T12:06:16.446Z"
+          "addedAt": "2026-12-29T12:06:16.446Z",
+          "photoPassed": [
+            "https://s.w-x.co/grayson2018_0.jpg?format=auto&optimize=medium&width=1200&quality=60"
+          ],
+          "photoPassedLooks": [
+            "c08308183e3e3e7f",
+            "80011c3c377efefd"
+          ],
+          "pictureAt": [
+            {
+              "match": "Sunrise_on",
+              "say": 1,
+              "word": "space",
+              "again": true
+            }
+          ]
         },
         {
           "headline": "Nasa astronauts begin third spacewalk to complete ISS cooling system repairs",
@@ -9647,5 +9722,5 @@
     "33 of 46 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-29T16:04:27.143Z",
-  "revisedAt": "2026-12-29T12:06:19.600Z"
+  "revisedAt": "2026-12-29T19:37:45.621Z"
 }
