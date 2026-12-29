@@ -4322,6 +4322,14 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      nothing of and since when (`lib/performance.mjs`, `notMeasured`). The lesson is older than this key: a run that learnt nothing must not look like one
      that did. A long key is made in Meta's Access Token Tool ("Extend Access Token"); the owner saves it as a secret, and it is never shown to anybody.
 
+266. **A Reel is set beside the last one before it is made again (29 December 2026).** `motion.mjs --checked` named the points a Reel was
+     behind in, and no more; so a telling was shortened, the film made again, and only then was it seen that a picture was 920 across
+     where 1,000 is wanted. `beside.mjs` prints every point with three numbers: this Reel's, the last one's, the best (`lib/better.mjs`,
+     `against`). The same evening: Instagram's comments had never been read, because the key that posts has no leave for them and the
+     owner's newer key was only tried for the Page (`lib/comments.mjs`, `keysFor`: the newer key first, then the one that posts); and a
+     film's sheet of frames is cut from a copy fetched once (`films.mjs`, `FETCH_WHOLE`), since one of Wikimedia's `.webm` files, asked
+     for second by second over the web, gave two frames of twelve.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -5688,6 +5688,14 @@ await (async () => {
 })();
 
 
+/* 29 December 2026: what a Reel is behind in was known one point at a time, and it was made again for each. */
+await (async () => {
+  const { pointSaid } = await import('./beside.mjs');
+  const said = pointSaid('Sharper pictures', { kind: 'news', sharp: 920 }, { sharp: 1034 });
+  ok('a point is said with what the Reel has, what the last one had, and the best', said === 'Sharper pictures [920 · the last one 1034 · best 1000]', said);
+  ok('a point of the first Reel of its kind is said without a last one', pointSaid('Shorter', { kind: 'news', seconds: 40 }, null) === 'Shorter [40 · the last one – · best 48]');
+})();
+
 /* 29 December 2026: Instagram's comments had never been read: the key that posts has no leave for them, and the newer key was not tried. */
 await (async () => {
   const { keysFor } = await import('./lib/comments.mjs');
