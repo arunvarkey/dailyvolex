@@ -480,9 +480,20 @@ async function freeFilms(story, key, dir) {
     const frames = join(dir, `${key}-film${i}`), name = f.url.split('/').pop();
     try {
       const paths = await askedThrice(async () => {
-        await rm(frames, { recursive: true, force: true }); await mkdir(frames, { recursive: true });
-        const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-user_agent', BOT_AGENT, '-ss', String(f.from), '-t', String(f.seconds), '-i', f.url, '-an', '-vf', `fps=${FREE_FPS},scale='min(1920,iw)':-2`, '-q:v', '3', join(frames, '%03d.jpg')], { encoding: 'utf8', timeout: 180000 });
-        const got = (await readdir(frames)).filter(x => x.endsWith('.jpg')).sort().map(x => join(frames, x));
+        const cut = async from => {
+          await rm(frames, { recursive: true, force: true }); await mkdir(frames, { recursive: true });
+          const r = spawnSync('ffmpeg', ['-y', '-v', 'error', ...(from === f.url ? ['-user_agent', BOT_AGENT] : []), '-ss', String(f.from), '-t', String(f.seconds), '-i', from, '-an', '-vf', `fps=${FREE_FPS},scale='min(1920,iw)':-2`, '-q:v', '3', join(frames, '%03d.jpg')], { encoding: 'utf8', timeout: 180000 });
+          return { r, got: (await readdir(frames)).filter(x => x.endsWith('.jpg')).sort().map(x => join(frames, x)) };
+        };
+        let { r, got } = await cut(f.url);
+        if (got.length < FREE_FPS) {
+          // Some films cannot be asked for from a second in their middle (Wikimedia's .webm: ISRO's parachute test gave no frame at 46 s,
+          // 29 December 2026). Such a one is fetched once, as far as the moment's end, and the moment cut from the copy.
+          const copy = join(dir, `${key}-film${i}-whole.${(/\.(webm|mp4|mov|ogv)(?:$|\?)/i.exec(f.url)?.[1] || 'mp4').toLowerCase()}`);
+          const had = spawnSync('ffmpeg', ['-y', '-v', 'error', '-user_agent', BOT_AGENT, '-i', f.url, '-t', String(f.from + f.seconds + 2), '-c', 'copy', copy], { encoding: 'utf8', timeout: 300000 });
+          if (had.status === 0) ({ r, got } = await cut(copy));
+          await rm(copy, { force: true });
+        }
         if (got.length < FREE_FPS) throw new Error(String(r.stderr || 'too short').trim().slice(0, 90));
         return got;
       });
