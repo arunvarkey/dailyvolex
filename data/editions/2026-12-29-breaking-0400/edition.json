@@ -1,0 +1,503 @@
+{
+  "id": "2026-12-29-breaking-0400",
+  "kind": "breaking",
+  "builtAt": "2026-12-29T04:00:57.230Z",
+  "pool": 2022,
+  "feedErrors": [
+    "scmp: HTTP 429",
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2022,
+    "published": 1,
+    "refused": 1857,
+    "consideredNotChosen": 164,
+    "byRule": {
+      "older than the window": {
+        "count": 1792,
+        "samples": [
+          {
+            "title": "Hasina's foiled homecoming tests India's gamble on Bangladesh",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+            "source": "BBC News"
+          },
+          {
+            "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+            "source": "BBC News"
+          },
+          {
+            "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
+            "source": "BBC News"
+          },
+          {
+            "title": "Serbia's student-led movement declares victory in presidential election",
+            "source": "BBC News"
+          },
+          {
+            "title": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
+            "source": "BBC News"
+          },
+          {
+            "title": "Funeral held for Hezbollah commander killed in Israeli strike",
+            "source": "BBC News"
+          },
+          {
+            "title": "Japan executes man who stabbed 19 people to death in a care home",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 36,
+        "samples": [
+          {
+            "title": "Trump’s Cuba allegations revive Cold War-era accusations against civil rights groups",
+            "source": "Reuters"
+          },
+          {
+            "title": "'Just Phase One, May Go All The Way': Trump's New Cuba Threat. Havana Replies",
+            "source": "NDTV"
+          },
+          {
+            "title": "Donald Trump’s Cuba allegations revive Cold War-era accusations against civil rights groups",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "News Archives for Sp Supplements - 2026-12-29",
+            "source": "Dawn"
+          },
+          {
+            "title": "Year of layoffs, stagnant pay for Keralam’s salaried class",
+            "source": "The Hindu"
+          },
+          {
+            "title": "'Just Phase One, May Go All The Way': Trump's New Cuba Threat. Havana Replies",
+            "source": "NDTV"
+          },
+          {
+            "title": "Cycling’s Brake in India: No competitive cycles produced, no R&D for skinsuits, no clean air to train & just one velodrome",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "New deals, realignments and friction: 8 foreign policy highlights from 2026, and what to watch for in 2027",
+            "source": "The Indian Express"
+          }
+        ]
+      },
+      "not news": {
+        "count": 11,
+        "samples": [
+          {
+            "title": "Live Updates: Trump Says Cuba Poses ‘Direct’ Threat to U.S. as He Seeks to Justify Strikes",
+            "source": "The New York Times"
+          },
+          {
+            "title": "U.S. attack on Cuba LIVE updates: Cuban leaders vow no surrender after U.S. airstrikes, thousands protest in Havana",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Live: UN Security Council to hold emergency meeting on US strikes on Cuba",
+            "source": "France 24"
+          },
+          {
+            "title": "Winter Session of Parliament Day 6 LIVE updates: Anti-doping, Railways Bills among three up for debate in Lok Sabha",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Daily Quiz: On founding day of Indian National Congress",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Stock Market LIVE Updates, Sensex Today: Sensex Likely To Open Flat, Asian Markets Advance",
+            "source": "NDTV"
+          },
+          {
+            "title": "India news Live Updates, 29 December 2026: Dense fog disrupts train services in Delhi, IMD issues warning across North India",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Live: Govt, Opposition set for Rajya Sabha showdown over tribal rights today",
+            "source": "India Today"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "'Steady erosion of India's global stature': Congress questions PM Modi over India's response to Cuba stri",
+            "source": "The Times of India"
+          },
+          {
+            "title": "They paid extra for premium economy seats on Emirates, were downgraded to economy after flight cancellati",
+            "source": "The Times of India"
+          },
+          {
+            "title": "He quit his Zoho job, sold his family's car still under EMI, and invested Rs 50,000 in business he barely",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Starting December 29, China restricts export of 'legged robots' and related technologies on Chinese Army'",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Turning setbacks into stepping stones: Shreyas Iyer rides the highs and lows of 2026 with optimism and se",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "Ohio",
+            "source": "AP News"
+          },
+          {
+            "title": "Doors widened",
+            "source": "Telegraph India"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Why There Must Be An SP-Congress Alliance in UP, the Sooner the Better",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "Why buy when you can subscribe? Korea's subscription economy expands beyond streaming.",
+            "source": "Korea JoongAng Daily"
+          },
+          {
+            "title": "Why BCCI must stop treating Test cricket like a travelling circus",
+            "source": "The Shillong Times"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Dense fog disrupts flights, trains in Delhi; IMD warns of very dense fog across northern plains",
+            "source": "Mint"
+          },
+          {
+            "title": "Weather warning today: IMD predicts fog and cold wave; Punjab, Haryana and western Uttar Pradesh under red warning",
+            "source": "Mint"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "'Not even a squeak?' Congress targets PM Modi over response to Cuba strikes",
+            "source": "Times of India"
+          },
+          {
+            "title": "Nadda hits out at opposition for ‘hijacking’ RS proceedings",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Man takes bath atop moving car on road; held after video goes viral",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "LiveLaw Madras High Court Weekly Roundup: December 21 - December 27, 2026",
+            "source": "LiveLaw"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Positive Breakout: These 4 stocks closed above their 200-DMAs",
+            "source": "Economic Times"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 23,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 3,
+    "cna-asia": 16,
+    "straitstimes-world": 40,
+    "scmp": 0,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 3,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 6,
+    "gnews-newsminute": 5,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 16,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 20,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "'Imprisoned solely for political beliefs': Awami League condemns Mortaza's arrest",
+          "display": "'Imprisoned solely for political beliefs': Awami League condemns Mortaza's arrest",
+          "original": "'Imprisoned solely for political beliefs': Awami League condemns Mortaza's arrest",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "'Imprisoned solely for political beliefs': Awami League condemns Mortaza's arrest",
+                "link": "https://timesofindia.indiatimes.com/world/south-asia/ex-bangladesh-cricket-captain-mashrafe-mortaza-arrested-awami-league-condemns-action/articleshow/137126499.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "ANI News",
+                "title": "\"An affront to nationalism, patriotism\": Bangladesh Awami League condemns arrest of former cricket captain Mashrafe Mortaza in Dhaka",
+                "link": "https://news.google.com/rss/articles/CBMilAJBVV95cUxQX0RMSnhYXzk1TjBpbUM0bmdMS0VCVWJIb2Y3TUpRRDQycHFfMDR5cnRoQkNLcDRoX19qNDE0Y0ZGYXZIa0RqSkluZnFMMUhYWjB1a0lFck1CelRPQXJYdlMwTjBMNTBpVkwwcUVvR2gxZTJNV2VZbTZmM3BCdG5qdjdWWGg0bmhQRkZGbHJIUTN5ZkRZMUtkOHBwZk9TWFNDLXJoRk8zcFE1R1dPZW5raGtaTXVHOG1TODl6R0tqUmRuekZsY2RabGFyWXZ1bkJ0T0VsNVR4czIxdHg2bkVKd2ZDTlFWbkJhM2cwZEYyTWFYNnB0SE81aUxHdGNyTXZGQWE1QVJuVlk5aHV6X0t6QjJsTUw?oc=5",
+                "owner": "ANI Media Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "‘Weaponisation of judiciary’: Awami League condemns ex-Bangladesh cricket captain Mashrafe Mortaza’s arrest",
+                "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPMUcwQkNLSkFJYm1DYl85cS01LW5Kd2k5Z2p4RjUzbmh3OWRiOVlWbGtjZXpXZ2UyZGdFRk8tQ2lYUlN2azdBRzZtS0RZMzdnZmQzUTlhVVJHTnJ5akd3amoxWV9JUjk0Nll0YWRhOTlUVnhjX0ltTkM4NFJsdno5SDFiRTJCVWV5cFhfMFhYcFRVdlBubmZuOTNnVE5uQ2RMejhxcHNRY01lS1ZKbnZNYWdXVGJpcjJhM1I1YVZTYnQ2Y2dMUFFrNThDeXRUZUVwVUpUbUtOMEphdGp2VlFRdndidkgxNlV2VDJzd1ZGMnZ2UHlv0gH6AUFVX3lxTFBLSlZqTEQ0aEtrUFdncWFVM3VEem5aVnY4VXlhQnBPcHdtVnNVWU5SNEMxeTFmTkVRXzZRdjZSYlJyYV81ekVQLVl5ZmllWEhzN09ZVXAyQ3pQUEY3S3F5VVRNc3ZvOHFwOWNBcGd4M01NWHhjWmxNTVhlekw4TmJTMUxwQS15RUFFWFJXcTNoNHJiSWJHNTZSR0J6ODVMUVNpeGx0Tm81cDZfb05ELUdrYk9BZWh2aTlIQWNwWjF1TVNOYkZMUTZ5Z3BoNlloSGl5R25RSFFNMFNDc2otczFQeVZwUzlSUVNONDVNOEZjQTJxcXYteVh2ZUE?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · ANI News · Hindustan Times",
+          "sourceNames": [
+            "Times of India",
+            "ANI News",
+            "Hindustan Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "ANI Media Pvt Ltd",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "footage": [
+            {
+              "on": "x",
+              "by": "albd1971",
+              "url": "https://x.com/albd1971/status/2137662160100884634",
+              "page": "Hindustan Times",
+              "whose": "other"
+            },
+            {
+              "on": "x",
+              "by": "ANI",
+              "url": "https://x.com/ANI/status/2137731842778571057",
+              "page": "Hindustan Times",
+              "whose": "agency"
+            }
+          ],
+          "link": "https://timesofindia.indiatimes.com/world/south-asia/ex-bangladesh-cricket-captain-mashrafe-mortaza-arrested-awami-league-condemns-action/articleshow/137126499.cms",
+          "summary": "The Bangladesh Awami League on Tuesday condemned the reported arrest of former Bangladesh cricket captain Mashrafe Mortaza, calling it an “affront” to the spirit of nationalism and patriotism.",
+          "summaryFrom": "article",
+          "details": [
+            "The Bangladesh Awami League on Tuesday condemned the reported arrest of former Bangladesh cricket captain Mashrafe Mortaza, calling it an “affront” to the spirit of nationalism and patriotism.",
+            "In a lengthy post on X, the party, which is banned in Bangladesh and led by former prime minister Sheikh Hasina, said Mortaza's arrest was not merely the detention of a former national cricket captain but an affront to the “values of selfless sacrifice he represented”."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "The party highlighted Mortaza's commitment to the country, saying he had repeatedly returned to the cricket field despite undergoing several surgeries.",
+              "It also accused the authorities of “political persecution” and “judicial harassment”, calling for an end to the “weaponisation of the judiciary against political opponents”.",
+              "The justice system, it said, must uphold the rule of law rather than become “an instrument of political vengeance”."
+            ],
+            [
+              "The 43-year-old cricketer is associated with Hasina's Awami League and was elected to Parliament from the Narail-2 constituency.",
+              "He entered politics in 2018, winning the seat on an Awami League ticket while serving as captain of the Bangladesh cricket team.",
+              "He retained the constituency in the January 2024 parliamentary elections."
+            ]
+          ],
+          "feedImage": "https://static.toiimg.com/photo/msid-137126626,imgsize-60660.cms",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/world/south-asia/ex-bangladesh-cricket-captain-mashrafe-mortaza-arrested-awami-league-condemns-action/articleshow/137126499.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-137126626,imgsize-60660.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMilAJBVV95cUxQX0RMSnhYXzk1TjBpbUM0bmdMS0VCVWJIb2Y3TUpRRDQycHFfMDR5cnRoQkNLcDRoX19qNDE0Y0ZGYXZIa0RqSkluZnFMMUhYWjB1a0lFck1CelRPQXJYdlMwTjBMNTBpVkwwcUVvR2gxZTJNV2VZbTZmM3BCdG5qdjdWWGg0bmhQRkZGbHJIUTN5ZkRZMUtkOHBwZk9TWFNDLXJoRk8zcFE1R1dPZW5raGtaTXVHOG1TODl6R0tqUmRuekZsY2RabGFyWXZ1bkJ0T0VsNVR4czIxdHg2bkVKd2ZDTlFWbkJhM2cwZEYyTWFYNnB0SE81aUxHdGNyTXZGQWE1QVJuVlk5aHV6X0t6QjJsTUw?oc=5",
+              "source": "ANI News",
+              "feedImage": null,
+              "article": "https://www.aninews.in/news/sports/cricket/an-affront-to-nationalism-patriotism-bangladesh-awami-league-condemns-arrest-of-former-cricket-captain-mashrafe-mortaza-in-dhaka20261229083617/"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPMUcwQkNLSkFJYm1DYl85cS01LW5Kd2k5Z2p4RjUzbmh3OWRiOVlWbGtjZXpXZ2UyZGdFRk8tQ2lYUlN2azdBRzZtS0RZMzdnZmQzUTlhVVJHTnJ5akd3amoxWV9JUjk0Nll0YWRhOTlUVnhjX0ltTkM4NFJsdno5SDFiRTJCVWV5cFhfMFhYcFRVdlBubmZuOTNnVE5uQ2RMejhxcHNRY01lS1ZKbnZNYWdXVGJpcjJhM1I1YVZTYnQ2Y2dMUFFrNThDeXRUZUVwVUpUbUtOMEphdGp2VlFRdndidkgxNlV2VDJzd1ZGMnZ2UHlv0gH6AUFVX3lxTFBLSlZqTEQ0aEtrUFdncWFVM3VEem5aVnY4VXlhQnBPcHdtVnNVWU5SNEMxeTFmTkVRXzZRdjZSYlJyYV81ekVQLVl5ZmllWEhzN09ZVXAyQ3pQUEY3S3F5VVRNc3ZvOHFwOWNBcGd4M01NWHhjWmxNTVhlekw4TmJTMUxwQS15RUFFWFJXcTNoNHJiSWJHNTZSR0J6ODVMUVNpeGx0Tm81cDZfb05ELUdrYk9BZWh2aTlIQWNwWjF1TVNOYkZMUTZ5Z3BoNlloSGl5R25RSFFNMFNDc2otczFQeVZwUzlSUVNONDVNOEZjQTJxcXYteVh2ZUE?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null,
+              "article": "https://www.hindustantimes.com/world-news/weaponisation-of-judiciary-awami-league-condemns-bangladesh-cricket-captain-mashrafe-mortaza-arrest-101798510067821.html"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNUkZZQnJLMlhEdzZDbVdZdDhxUGRFVVBSaXlFNTBNcTBuWTcybUhBVEVJQVhOOXdmVWcxamJ3SkVMTnRQa0VYRHlvVmI2WWcxcHU3b3pzQ1F0QjA5Y1U3eHZKaURucFlDTWJBNVVKUnpucjBuVG9BOVR6MjFTSnNyczlGYzJ6dGlrd2VMVV9QbUlTNTV3WldoU0pzSGRaNzVkeFBnQlVTMUhNRFpDcjFtUkJaOGJ3eFBxRFRBdXpZdmxReERUU3JaemVKTDNyTlU2MFc3azNmZ3Q5dlYwaWZhTXR1NkRTT01lbkxBMU56TUhwbmF3YnfSAfsBQVVfeXFMTzFFT2ZYSElpX2tyWUwyME9qY3lVWDFZSnpCNUEyZjdCY1lKT3RnWGdWZC1BdTZoaVZsMEFUU0Z6YmFuRmlfLWJOdF93UmwzclBEcVdVRnRXdWZNRnZVZVFEUzQ2NklVQjBLUWV1QjIxOHZERDlYSUdZMGpSdmR0ZkdfTzNjVjBuQndkN0F4djVnRlhkTlVaODdGbHBPcEM4Ny1vTEtDVlJXay0zSDBiTExHU2ZmUWk0NHRoREVWUFBOUDE3Q3U0QWtTMVBPemIyWElockQwekhweFBDZzB5dC1RcG03LUdCWHlKa2dDNl9XREI4V0RubnVMdE0?oc=5",
+              "source": "The Times of India",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-29T03:21:22.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 9.45,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/world/south-asia/ex-bangladesh-cricket-captain-mashrafe-mortaza-arrested-awami-league-condemns-action/articleshow/137126499.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-137126626,imgsize-60660.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “'Imprisoned solely for political beliefs': Awami League condemns Mortaza's arrest”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "'Imprisoned solely for political beliefs': Awami League condemns Mortaza's arrest",
+          "files": [
+            "data/editions/2026-12-29-breaking-0400/world/1/slide-1.jpg",
+            "data/editions/2026-12-29-breaking-0400/world/1/slide-2.jpg",
+            "data/editions/2026-12-29-breaking-0400/world/1/slide-3.jpg",
+            "data/editions/2026-12-29-breaking-0400/world/1/slide-4.jpg",
+            "data/editions/2026-12-29-breaking-0400/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-29-breaking-0400/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-29-breaking-0400/world/1/small.jpg",
+          "drawn": "2026-12-29T04:01:11.987Z",
+          "alts": "data/editions/2026-12-29-breaking-0400/world/1/alt.json",
+          "caption": "data/editions/2026-12-29-breaking-0400/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "Feeds that failed: scmp: HTTP 429; newslaundry: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
