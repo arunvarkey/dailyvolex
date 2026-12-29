@@ -4,6 +4,7 @@
  * Each line of .github/films-now is a story and the words to look for: "rocket | Artemis III rollout | 2026-12-01". It asks NASA's
  * library and Wikimedia Commons, prints what each film is and when it was taken, and draws a sheet of twelve moments of the newest,
  * with the second of each written down, so that they can be looked at before any is used. It offers nothing and posts nothing.
+ * A film found so is looked at closer by its address: "door | https://…~large.mp4 | 130-160", twelve moments of those thirty seconds.
  *
  *   node automation/films.mjs [--from .github/films-now] [--into trial/films] [--most 5]
  */
@@ -22,9 +23,9 @@ function lengthOf(url) {
   const r = spawnSync('ffprobe', ['-v', 'error', '-user_agent', AGENT, '-show_entries', 'format=duration:stream=width,height', '-of', 'json', url], { encoding: 'utf8', timeout: 60000 });
   try { const j = JSON.parse(r.stdout), v = (j.streams || []).find(s => s.width); return { seconds: Math.round(+j.format.duration), size: v ? `${v.width}×${v.height}` : '' }; } catch { return null; }
 }
-async function sheet(url, seconds, out, tmp) {
+async function sheet(url, seconds, out, tmp, start = 0) {
   await rm(tmp, { recursive: true, force: true }); await mkdir(tmp, { recursive: true });
-  const at = Array.from({ length: MOMENTS }, (_, k) => +((seconds * (k + 0.5)) / MOMENTS).toFixed(1));
+  const at = Array.from({ length: MOMENTS }, (_, k) => +(start + (seconds * (k + 0.5)) / MOMENTS).toFixed(1));
   at.forEach((t, k) => spawnSync('ffmpeg', ['-y', '-v', 'error', '-user_agent', AGENT, '-ss', String(t), '-i', url, '-frames:v', '1', '-vf', 'scale=480:270:force_original_aspect_ratio=decrease,pad=480:270:(ow-iw)/2:(oh-ih)/2', join(tmp, `${String(k).padStart(2, '0')}.jpg`)], { timeout: 90000 }));
   const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-pattern_type', 'glob', '-i', join(tmp, '*.jpg'), '-vf', 'tile=4x3:padding=6', '-frames:v', '1', '-q:v', '4', out], { encoding: 'utf8' });
   return r.status === 0 ? at : null;
@@ -36,6 +37,11 @@ async function main() {
   for (const line of lines) {
     const [name, words, since] = line.split('|').map(x => x.trim());
     if (!words) continue;
+    // A film already found, looked at closer: "rocket-door | https://…~large.mp4 | 130-160".
+    if (/^https:/.test(words)) {
+      const [a, b] = String(since || '0-12').split('-').map(Number), out = join(into, `${name}.jpg`), at = await sheet(words, b - a, out, 'work/films', a);
+      say(at ? `  SHEET ${out} | ${words} | at ${at.join(', ')}` : `  ${name}: no sheet`); continue;
+    }
     say(`\n== ${name}: ${words}${since ? `, since ${since}` : ''}`);
     let found = [];
     for (const q of words.split(' / ')) {
