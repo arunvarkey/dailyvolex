@@ -1,0 +1,49 @@
+name: Film that anybody may use
+
+# automation/films.mjs: NASA's library and Wikimedia Commons are asked for film of
+# a story, and a sheet of moments of each is put in trial/films to be looked at.
+# Nothing is offered and nothing is posted. This workflow holds no key.
+#
+# Write the stories in .github/films-now and push.
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/films-now']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dailyvolex-films
+  cancel-in-progress: false
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            automation
+            .github
+            trial/films
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: ffmpeg
+        run: ffmpeg -version >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg)
+      - run: node automation/films.mjs
+      - name: Put the sheets in
+        run: |
+          git config user.name "dailyvolex-bot"
+          git config user.email "noreply@github.com"
+          git add -A trial/films
+          if git diff --cached --quiet; then echo "nothing to put in"; exit 0; fi
+          git commit -q -m "Film that may be used: sheets to look at"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 4))
+          done
+          exit 1

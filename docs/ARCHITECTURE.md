@@ -4294,6 +4294,14 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    them, and stops at twelve; while fewer than half of the day's are India's, India's newest goes first. Of the first 115 Reels Instagram told us of, each was
    shown to about 110 people whatever the number that day, so fewer costs few views; what is won is the time for an opening people stay for.
 
+262. **Real film in a Reel (29 December 2026).** The films of 35 big pages were listened to and counted (`study.mjs`, `lib/filmfacts.py`): 42 that went at
+     least three times as far as their page's usual, 37 ordinary ones. It is not the pace (158 words a minute against 179; ours 177), nor the first word
+     (at once in all), nor the cuts (none in the first three seconds in either; ours cut four times in ten seconds where theirs cut once). What the
+     furthest have is somebody or something real, moving. So `automation/films.mjs` looks for film that is free for everybody (NASA's library, Wikimedia
+     Commons; `.github/films-now` says of what), draws a sheet of moments of each for somebody to look at, and `scenes.mjs --film "address|from|seconds"` puts a
+     moment in: the first of today's opens the Reel, photographs stand between, one older than the news says FILE and never opens. A newsroom's or a
+     wire's film is refused by its address. Film goes on under a closer shot where it was, and does not begin again.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -15,6 +15,7 @@
  *   node automation/scenes.mjs --edition <id> --post india-3 --where "Kuwait City · Wednesday"   where and when it happened, on the first picture after the opening line
  *        --where none: no place at all, for a story of several, where the first one named would stand on a photograph of another
  *   node automation/scenes.mjs --edition <id> --post india-3 --plate "shield,indian-rupee,smartphone|teal"   a Reel drawn from end to end, for a story no honest photograph is to be had of: the poster it opens on (the thing itself, then what goes with it; a colour; and "|india:br" for a place behind it). Every sentence has its drawing first (--set). "" takes it off
+ *   node automation/scenes.mjs --edition <id> --post india-3 --film "https://images-assets.nasa.gov/…~large.mp4|12|5;;…|40|4|file"   real film, free for everybody (automation/films.mjs finds it): from which second, for how many; "file" where it is older than the news. The first one of today's opens the Reel. "none" takes it off
  *   node automation/scenes.mjs --edition <id> --post india-3 --clear
  *   node automation/scenes.mjs --edition <id> --post india-3 --look work/scene   draws each, to be looked at first
  *
@@ -28,6 +29,7 @@ import { load, saveInPlace, validate } from './lib/edition.mjs';
 import { find } from './lib/revise.mjs';
 import { whyNotScenes, whyNotPlate, pinned } from './lib/scenes.mjs';
 import { whyDrawn } from './lib/better.mjs';
+import { filmsFrom, whyNotFilms } from './lib/freefilm.mjs';
 import { tooNear, takePassBack } from './lib/motion.mjs';
 import { reportFor } from './reports.mjs';
 import { serve } from './render.mjs';
@@ -65,8 +67,8 @@ async function look(scenes, into, size = [1080, 860]) {
 }
 
 export async function main() {
-  const id = arg('edition'), post = arg('post'), set = arg('set'), pages = arg('pages'), into = arg('look'), who = arg('who'), open = arg('open'), only = arg('only'), cues = arg('at'), files = arg('file'), holds = arg('hold'), old = arg('old'), where = arg('where'), crop = arg('crop'), plate = arg('plate'), clear = process.argv.includes('--clear');
-  if (!id || !post || (!set && !pages && !who && !open && !only && cues == null && files == null && holds == null && old == null && where == null && crop == null && plate == null && !clear && into == null)) throw new Error('usage: scenes.mjs --edition <id> --post <id> (--set \'[…]\' | --pages "url,url" | --at "part|sentence|word;;…" | --open part | --file "Name" | --look <folder> | --clear)');
+  const id = arg('edition'), post = arg('post'), set = arg('set'), pages = arg('pages'), into = arg('look'), who = arg('who'), open = arg('open'), only = arg('only'), cues = arg('at'), files = arg('file'), holds = arg('hold'), old = arg('old'), where = arg('where'), crop = arg('crop'), film = arg('film'), plate = arg('plate'), clear = process.argv.includes('--clear');
+  if (!id || !post || (!set && !pages && !who && !open && !only && cues == null && files == null && holds == null && old == null && where == null && crop == null && film == null && plate == null && !clear && into == null)) throw new Error('usage: scenes.mjs --edition <id> --post <id> (--set \'[…]\' | --pages "url,url" | --at "part|sentence|word;;…" | --open part | --file "Name" | --look <folder> | --clear)');
   const edition = await load(ROOT, id), at = find(edition, post), story = at?.story;
   if (!story) throw new Error(`there is no ${post} in ${id}`);
   // The poster is set before the drawings are read: a Reel with no photograph may have more of them.
@@ -89,6 +91,11 @@ export async function main() {
     if (JSON.stringify(urls) !== JSON.stringify(story.picturePages || [])) story.pagesAt = new Date().toISOString(); // and the Reel is made again with what stands there
     if (urls.length) story.picturePages = urls; else delete story.picturePages;
     delete story.picturesKept;   // more are wanted than the ones its Reel was passed with (lib/motion.mjs, keptPictures)
+  }
+  if (film != null) {
+    const films = film.trim() === 'none' ? [] : filmsFrom(film), why = whyNotFilms(films); if (why.length) throw new Error(`--film: ${why.join('; ')}`);
+    if (JSON.stringify(films) !== JSON.stringify(story.films || [])) story.pagesAt = new Date().toISOString();
+    if (films.length) story.films = films; else delete story.films;
   }
   if (who) {
     const [match, name, role, across] = who.split('|').map(x => x.trim()), told = [story.hook, ...(story.told || [])].join(' ');
@@ -135,7 +142,7 @@ export async function main() {
     if (story.pictureCut.length && !(story.onlyPictures || []).length) throw new Error('--crop needs --only as well: another newsroom\'s copy of the picture would be shown whole');
     if (!story.pictureCut.length) delete story.pictureCut;
   }
-  if (clear) { delete story.scenes; delete story.picturePages; delete story.pictureWho; delete story.openWith; delete story.onlyPictures; delete story.picturesKept; delete story.pictureAt; delete story.filesAlso; delete story.pictureHold; delete story.pictureOld; delete story.pictureCut; delete story.where; delete story.plate; }
+  if (clear) { delete story.scenes; delete story.picturePages; delete story.pictureWho; delete story.openWith; delete story.films; delete story.onlyPictures; delete story.picturesKept; delete story.pictureAt; delete story.filesAlso; delete story.pictureHold; delete story.pictureOld; delete story.pictureCut; delete story.where; delete story.plate; }
   if (set || pages != null || who || open || only || cues != null || files != null || holds != null || old != null || where != null || crop != null || plate != null || clear) {
     const near = cues != null || set ? tooNear(story) : [];
     if (near.length) throw new Error(near.join('; '));

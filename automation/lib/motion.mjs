@@ -780,6 +780,7 @@ export function keptPictures(story, post = null) {
 export function passedOver(story, url, pageUrl = null) {
   const passed = (story?.photoPassed || []).filter(Boolean);
   if (!passed.length) return false;
+  if (/#t=/.test(String(url))) return passed.includes(url);      // a moment of a film (lib/freefilm.mjs, filmKey): another moment of it is another picture
   if (passed.includes(url) || (pageUrl && passed.includes(pageUrl)) || passed.some(x => sameFile(x, url))) return true;
   const name = photoName(url);
   return !!name && passed.some(x => photoName(x) === name);

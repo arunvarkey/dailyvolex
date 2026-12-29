@@ -177,6 +177,14 @@ function groundFor(cut) {
 const topOf = pic => (S.tops || [])[pic] ?? (S.faces || [])[pic]?.top ?? S.focusY ?? 0.42;
 // Each cut lands a little close and settles in a quarter of a second, as a cut made by hand does.
 const SNAP = at => (at > 0 ? 0.09 : 0);
+/* Film goes on from where its last shot left it, and does not begin again under a closer one: how many seconds of it were seen before
+   this cut. Where too little is left for the shot, from its beginning. */
+function filmFrom(cut, pic, fr) {
+  if (cut.film != null) return cut.film;
+  const all = TL.cuts, long = c => ((all[all.indexOf(c) + 1] || {}).at ?? TL.total ?? c.at) - c.at;
+  const seen = all.filter(c => c.at < cut.at && c.pic % IMGS.length === pic).reduce((n, c) => n + long(c), 0), has = fr.length / ((S.clips[pic] || {}).fps || 30);
+  return (cut.film = seen + Math.min(1, long(cut)) <= has ? seen : 0);
+}
 function framing(cut, p, t = 0) {
   const pic = cut.pic % IMGS.length, img = IMGS[pic], f = topOf(pic), e = easeIO(p);
   /* A clip plays: its own frames, thirty a second from the cut, held on the
@@ -191,7 +199,7 @@ function framing(cut, p, t = 0) {
   }
   const fr = CLIPS[pic];
   if (fr && fr.length) {
-    const k = Math.min(fr.length - 1, Math.max(0, Math.floor((t - cut.at) * ((S.clips[pic] || {}).fps || 30))));
+    const k = Math.min(fr.length - 1, Math.max(0, Math.floor((t - cut.at + filmFrom(cut, pic, fr)) * ((S.clips[pic] || {}).fps || 30))));
     return { img: fr[k], pic, zoom: 1.0 + 0.03 * e, fx: 0.5, fy: 0.5 };
   }
   const n = SNAP(cut.at) * (1 - easeOut((t - cut.at) / 0.26)), shot = still(cut, img, pic, e, f);

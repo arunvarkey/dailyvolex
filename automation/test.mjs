@@ -13132,5 +13132,22 @@ ok('and the word above the headline follows the desk',
     && /not an image/.test(await tried(jpg, 'text/html')) && pictureIn(Uint8Array.from([0x89, 0x50, 0x4e, 0x47])) === 'png' && pictureIn(null) === null);
 }
 
+/* Real film in a Reel (29 December 2026: the furthest films of 35 big pages show something real happening; ours were photographs). */
+{
+  const F = await import('./lib/freefilm.mjs'), { passedOver } = await import('./lib/motion.mjs'), { openingOf } = await import('./lib/motion.mjs'), n = 'https://images-assets.nasa.gov/video/a/a~large.mp4';
+  const said = F.filmsFrom(`${n}|3|4;;${n}|40|5|file`), bad = u => F.whyNotFilms([{ url: u, from: 0, seconds: 4 }]).length > 0;
+  ok('film is used only from where it is free for everybody, a few seconds at a time', !F.whyNotFilms(said).length && said[1].file && !said[0].file && bad('https://www.newsroom.example/a.mp4') && bad('http://images-assets.nasa.gov/a.mp4')
+    && bad('https://images-assets.nasa.gov/page') && F.whyNotFilms([{ url: n, from: 0, seconds: 30 }]).length && F.whyNotFilms(Array(6).fill(said[0])).length);
+  const now = { url: 'now' }, old = { url: 'old', file: true }, a = { url: 'a' }, b = { url: 'b' }, order = (f, p) => F.filmsAmong(f, p).map(x => x.url).join(' ');
+  ok('film of the news opens the Reel, with photographs between; film older than it never does', order([now, old], [a, b]) === 'now a old b' && order([old], [a, b]) === 'a old b' && order([], [a]) === 'a' && order([now], []) === 'now'
+    && openingOf([{ own: true, light: 1 }, { light: 200 }]) === 0);
+  const k = said.map(F.filmKey); ok('a moment taken out takes no other moment of the film with it', passedOver({ photoPassed: [k[0]] }, k[0]) && !passedOver({ photoPassed: [k[0]] }, k[1]));
+  ok('NASA\'s and Wikimedia\'s answers are read', F.nasaFile(['http://images-assets.nasa.gov/video/A b/A b~mobile.mp4', 'http://images-assets.nasa.gov/video/A b/A b~large.mp4', 'x.srt']) === 'https://images-assets.nasa.gov/video/A%20b/A%20b~large.mp4'
+    && F.nasaFilms({ collection: { items: [{ href: 'http://x/collection.json', data: [{ nasa_id: 'A b', title: 'Roll', date_created: '2026-12-28T00:00:00Z' }] }] } })[0].on === '2026-12-28' && !F.nasaFilms(null).length
+    && F.commonsFilms({ query: { pages: { 1: { title: 'File:X.webm', videoinfo: [{ url: 'https://upload.wikimedia.org/x.webm?a', timestamp: '2026-12-28T00:00:00Z', width: 1920, height: 1080, duration: 9.6 }] } } } })[0].file === 'https://upload.wikimedia.org/x.webm');
+  const page = readFileSync(new URL('./motion-frame.html', import.meta.url), 'utf8'), made = readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8');
+  ok('film goes on under a closer shot from where it was, and its Reel keeps its photographs where the film cannot be had', /t - cut\.at \+ filmFrom\(cut, pic, fr\)/.test(page) && /filmsAmong\(await freeFilms\(/.test(made) && /if \(!NET \|\| !\(story\.films/.test(made));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

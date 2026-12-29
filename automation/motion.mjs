@@ -57,6 +57,7 @@ import { placeSaid, MOST_FILE, wikiTitle, leadOf, titlesFor, wikiQuery, filePict
 import { BOT_AGENT } from './lib/agent.mjs';
 import { score, wav } from './lib/score.mjs';
 import { imagesFromArticle, isFurniture, biggerVariants } from './lib/articleimage.mjs';
+import { filmKey, filmsAmong } from './lib/freefilm.mjs';
 import { waitsFor, toMind, nextAt, sayTime, asTold } from './lib/auto.mjs';
 import { finder, nameIn, willNotBeRead } from './lib/roundabout.mjs';
 import { fetchFeed } from './lib/rss.mjs';
@@ -469,6 +470,29 @@ async function ownClips(story, key, dir) {
   if (out.length) say(`  film: ${out.length} moments of the owner's own`);
   return out;
 }
+/* Film that is free for everybody (scenes.mjs --film; lib/freefilm.mjs): each moment asked for is cut straight out of the film where it
+   stands, thirty frames a second. One that cannot be had is said and left out: the photographs are there without it. */
+const FREE_FPS = 30;
+async function freeFilms(story, key, dir) {
+  const out = [];
+  for (const [i, f] of (story.films || []).entries()) {
+    if (passedOver(story, filmKey(f))) continue;       // taken out by whoever looked at it (motion.mjs --drop)
+    const frames = join(dir, `${key}-film${i}`), name = f.url.split('/').pop();
+    try {
+      const paths = await askedThrice(async () => {
+        await rm(frames, { recursive: true, force: true }); await mkdir(frames, { recursive: true });
+        const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-user_agent', BOT_AGENT, '-ss', String(f.from), '-t', String(f.seconds), '-i', f.url, '-an', '-vf', `fps=${FREE_FPS},scale='min(1920,iw)':-2`, '-q:v', '3', join(frames, '%03d.jpg')], { encoding: 'utf8', timeout: 180000 });
+        const got = (await readdir(frames)).filter(x => x.endsWith('.jpg')).sort().map(x => join(frames, x));
+        if (got.length < FREE_FPS) throw new Error(String(r.stderr || 'too short').trim().slice(0, 90));
+        return got;
+      });
+      const still = paths[Math.floor(paths.length / 2)];
+      out.push({ path: still, url: filmKey(f), pageUrl: null, ...sizeOf(still), hash: hashOf(still), middle: hashOf(still, true), thumb: thumbOf(still), clip: true, free: true, fps: FREE_FPS, frames: paths, by: '', ...(f.file ? { file: true } : {}) });
+      say(`  film: ${name} from ${f.from} s — ${paths.length} frames, ${out.at(-1).width}×${out.at(-1).height}`);
+    } catch (e) { say(`  film: ${name} from ${f.from} s — not had (${String(e?.message || e).slice(0, 100)})`); }
+  }
+  return out;
+}
 /* The one picture of a Reel drawn from end to end: the poster it opens on (lib/scenes.mjs, whyNotPlate). */
 export const PLATE_SIZE = [1440, 1560];
 async function plateFor(plate, into) {
@@ -482,7 +506,14 @@ async function plateFor(plate, into) {
   } finally { await closeChrome(chrome); server.close(); }
   return into;
 }
-async function picturesFor(edition, story, post, key, { told = [], desk = '' } = {}) {
+async function picturesFor(edition, story, post, key, asked = {}) {
+  const photos = await photographsFor(edition, story, post, key, asked);
+  if (!NET || !(story.films || []).length || story.plate) return photos;
+  const all = filmsAmong(await freeFilms(story, key, join(WORK, 'pics')), photos);
+  if (photos.where) all.where = photos.where;
+  return all;
+}
+async function photographsFor(edition, story, post, key, { told = [], desk = '' } = {}) {
   const dir = join(WORK, 'pics');
   await mkdir(dir, { recursive: true });
   if (story.plate) {
@@ -1064,11 +1095,11 @@ async function makeAll(jobs, outDir) {
         const said = r.kept ? { open: r.kept.open, close: r.kept.close, parts: r.kept.parts }
           : { open: r.open ? secs[r.open] || 0 : 0, close: secs[r.close] || 0, parts: r.told.map((text, i) => ({ seconds: secs[r.parts[i]] || 0,
             ...(heard?.[r.parts[i]] ? { times: alignWords(pieces(text).flat(), heard[r.parts[i]], secs[r.parts[i]]).times } : {}) })) };
-        const people = titlesFor(r.told, { desk: r.section?.id }), opening = openingOf(r.pics.map(p => ({ own: p.own, file: p.file, url: p.url, light: lightOf(p.path) })), r.story.openWith, whoLeads(r.story.display || r.story.headline));
+        const people = titlesFor(r.told, { desk: r.section?.id }), opening = openingOf(r.pics.map(p => ({ own: p.own || (p.free && !p.file), file: p.file, url: p.url, light: lightOf(p.path) })), r.story.openWith, whoLeads(r.story.display || r.story.headline));
         const tl = voicedTimeline(r.view, { open: said.open, close: said.close,
           ...(TOLD ? { rests: arcOf(r.told).map(a => a.rest) } : {}),
-          pictures: [...r.pics.map((p, i) => { const face = i && !p.who && !p.file && !p.own ? faceIn(p.url, people) : null, cue = cueFor(r.story.pictureAt, p), more = cuesFor(r.story.pictureAt, p).filter(x => x !== cue);
-            return { name: p.who?.name || (p.file ? p.name : face), once: cue ? !cue.again : !!(p.who || p.own || p.person || face), ...(more.length ? { more: more.map(x => ({ say: x.say, word: x.word })) } : {}), ...(cue ? { cue: { say: cue.say, word: cue.word }, ...(p.who || p.own || p.person || face ? {} : { set: true }) } : {}),
+          pictures: [...r.pics.map((p, i) => { const face = i && !p.who && !p.file && !p.own && !p.free ? faceIn(p.url, people) : null, cue = cueFor(r.story.pictureAt, p), more = cuesFor(r.story.pictureAt, p).filter(x => x !== cue);
+            return { name: p.who?.name || (p.file ? p.name : face), once: cue ? !cue.again : !!(p.who || p.own || p.free || p.person || face), ...(more.length ? { more: more.map(x => ({ say: x.say, word: x.word })) } : {}), ...(cue ? { cue: { say: cue.say, word: cue.word }, ...(p.who || p.own || p.person || face ? {} : { set: true }) } : {}),
               ...(p.who ? { whole: true } : {}), ...(p.file || oldPicture(r.story, p.url) ? { old: true } : {}), ...(i === opening ? { open: true } : {}) }; }), ...(r.story.scenes || []).map(scene => ({ scene: r.story.plate ? { ...scene, stay: true } : scene }))],
           parts: r.told.map((text, i) => ({ text, ...said.parts[i] })) });
         const mood = moodOf(r.story, r.section.id);
@@ -1088,7 +1119,7 @@ async function makeAll(jobs, outDir) {
           straps: r.pics.map(p => p.who || (p.file && (p.role || p.person) ? { name: p.name, role: p.role || '' } : null)), timeline: tl, look: r.story.plate ? 'frame' : look,
           faces, heads: faces.heads || null,
           holds: r.pics.map(p => (r.story.pictureHold || []).find(x => String(p.url || '').includes(x.match))?.at ?? null), tops: r.pics.map(p => (r.story.pictureHold || []).find(x => String(p.url || '').includes(x.match))?.top ?? null),
-          clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by, fps: p.fps || 30, own: !!p.own } : null)),
+          clips: r.pics.map(p => (p.clip ? { frames: p.frames.map(f => `/${f.slice(ROOT.length + 1)}`), by: p.by, fps: p.fps || 30, own: !!(p.own || p.free) } : null)),
           where, ask: endingOf(r.story), checked, calm: variant === 'sombre', marks: markedAt(wholeOf(r.story), r.told, tl.voice.partsAt) });
         const dir = outDir(r);
         await mkdir(dir.root, { recursive: true });
