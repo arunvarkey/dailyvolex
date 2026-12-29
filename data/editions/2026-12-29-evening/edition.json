@@ -982,7 +982,7 @@
             "gallery:https://commons.wikimedia.org/wiki/Category:Zoji_La"
           ],
           "moving": {
-            "at": "2026-12-29T21:35:23.452Z",
+            "at": "2026-12-29T22:00:02.065Z",
             "made": "india-3-moving"
           },
           "hadPictures": [
@@ -1003,11 +1003,6 @@
             {
               "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/SnowCutting.jpg/1920px-SnowCutting.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
               "page": "https://en.wikipedia.org/wiki/Zoji_La",
-              "file": true
-            },
-            {
-              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Kargil_War_Memorial%2C_Operation_Vijay.jpg/1920px-Kargil_War_Memorial%2C_Operation_Vijay.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-              "page": "https://en.wikipedia.org/wiki/Dras",
               "file": true
             },
             {
@@ -4768,11 +4763,11 @@
           "caption": "data/editions/2026-12-29-evening/caption-india-3-moving.txt",
           "alts": "",
           "coverKey": "1|Alive after four days under snow",
-          "drawn": "2026-12-29T21:35:23.452Z",
+          "drawn": "2026-12-29T22:00:02.065Z",
           "seconds": 36,
           "checked": null,
           "motion": {
-            "made": "2026-12-29T21:35:23.452Z",
+            "made": "2026-12-29T22:00:02.065Z",
             "script": "Another man, Nawaz, was found alive a day earlier, after three days under the snow.",
             "headline": "Buried in snow for four days, a driver is pulled out alive in Drass",
             "figures": [
@@ -4783,7 +4778,7 @@
             "cut": 3,
             "form": 22,
             "signOff": "Follow us for more.",
-            "asked": "[\"SnowCutting\",null,null,[{\"match\":\"2131739-jammu\",\"at\":0.72,\"top\":0.5}],{\"where\":\"none\"}]",
+            "asked": "[\"SnowCutting\",[{\"match\":\"Zojila_Road\",\"say\":1,\"word\":\"He\"},{\"match\":\"Drass_and_Tololing\",\"say\":1,\"word\":\"road\"},{\"match\":\"2131739-jammu\",\"say\":2,\"word\":\"search\",\"again\":true},{\"match\":\"SnowCutting\",\"say\":3,\"word\":\"On\",\"again\":true}],null,[{\"match\":\"2131739-jammu\",\"at\":0.72,\"top\":0.5}],{\"where\":\"none\"}]",
             "pagesAt": "2026-12-29T20:23:48.393Z",
             "send": "someone who drives mountain roads",
             "better": [
@@ -4809,7 +4804,7 @@
             },
             "hook": "Rescuers found him alive under ten feet of snow.",
             "heard": 0.9362433862433863,
-            "look": "frame",
+            "look": "top",
             "mood": "serious",
             "music": "news bed, standard",
             "shown": [
@@ -4819,51 +4814,51 @@
               ],
               [
                 3.6,
-                2
+                0
               ],
               [
                 6.4,
                 0
               ],
               [
-                9.5,
-                2
+                8.4,
+                0
               ],
               [
-                12,
+                11.1,
                 1
               ],
               [
                 14,
-                6
+                5
               ],
               [
                 17.4,
-                4
-              ],
-              [
-                20.1,
                 2
               ],
               [
+                19.3,
+                3
+              ],
+              [
                 22.5,
-                7
+                6
               ],
               [
                 24.2,
-                8
+                7
               ],
               [
                 26.9,
-                8
+                7
               ],
               [
                 29.2,
-                9
+                8
               ],
               [
                 31.2,
-                9
+                8
               ]
             ],
             "partsAt": [
@@ -4955,13 +4950,6 @@
                 "file": true
               },
               {
-                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Kargil_War_Memorial%2C_Operation_Vijay.jpg/1920px-Kargil_War_Memorial%2C_Operation_Vijay.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-                "pageUrl": "https://en.wikipedia.org/wiki/Dras",
-                "look": "cffff4734384240b",
-                "middle": "7ffef6734382a420",
-                "file": true
-              },
-              {
                 "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Drasvalley.JPG/1920px-Drasvalley.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
                 "pageUrl": "https://en.wikipedia.org/wiki/Dras",
                 "look": "6f7f1e82636f5c50",
@@ -4973,7 +4961,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 3
+            "tries": 4
           }
         },
         {
@@ -12186,6 +12174,6 @@
     "18 of 28 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-29T16:04:27.143Z",
-  "revisedAt": "2026-12-29T21:59:55.487Z",
+  "revisedAt": "2026-12-29T22:00:02.065Z",
   "checkedAt": "2026-12-29T16:04:27.143Z"
 }
