@@ -173,7 +173,9 @@ The rules below win over them, and nothing is ever made up.
 - **What our numbers say** (27 December 2026: "we are not getting view now we need to learn form insights"; again on 3 January):
   - **Facebook shows the first six Reels of a day**, counted from 1:30 pm India: about 200 views for the first two, 20 to 45 for
     the next four, 0 to 3 for the twenty-odd after them, three days running. So the day's best six go first, from then on: a
-    result or a record, an animal, a big event with one clear photograph. Holding the rest back from Facebook waits for the owner's word (`REELS_A_DAY`).
+    result or a record, an animal, a big event with one clear photograph. Since
+    29 December 2026 it is given those six and no more ("alright 6 for facebook", `REELS_A_DAY`): with 12 a day they are the ones at 5, 7 and
+    9 pm India, so the day's best are kept for those hours.
   - **Two sports Reels every day, one of them India's**: on Threads the middle one had 40 views (15 of them), every other desk's 7 or 8.
   - Sent all at once or apart: no difference on any of the three.
 - **Post now, Schedule, Delete** on every post in the app (the same day). A delete

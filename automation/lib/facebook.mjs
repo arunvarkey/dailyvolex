@@ -34,8 +34,8 @@ export const ALSO_ON_FACEBOOK = true;
  * from midnight in California (1:30 pm India), the views on the Page were, on the 24th: 213 256 116 15 58 45, then 0 6 8 0 11 0 5 0 …;
  * on the 25th: 168 320 43 3 47 39, then 5 1 18 7 9 …; on the 26th: 126 182 27 10 149 14, then 0 1 0 18. Of the 48 Reels after a day's
  * sixth, not one had more than 18, and the middle one had 3. A small Page is shown to people a few times a day, and what comes after is not shown.
- * So its six are to be the day's best, and the rest go to Instagram and Threads alone. It is switched on when the owner says so. */
-export const REELS_A_DAY = null;
+ * So its six are to be the day's best, and the rest go to Instagram and Threads alone. Switched on by the owner's word, 29 December 2026: "alright 6 for facebook". */
+export const REELS_A_DAY = 6;
 export const PAGE_DAY = 'America/Los_Angeles';
 const dayThere = t => new Date(t).toLocaleDateString('en-CA', { timeZone: PAGE_DAY });
 

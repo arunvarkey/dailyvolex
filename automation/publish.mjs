@@ -113,6 +113,8 @@ async function coverBytes(url) {
 /* What has gone out, as it is now: this run may have waited half an hour since it was handed its copy. */
 async function outAlready() {
   let text = null;
+  // (The tests hand it a record of their own: the real one is full by noon.)
+  if (process.env.OUT_ALREADY) try { return JSON.parse(await readFile(process.env.OUT_ALREADY, 'utf8')).posted || []; } catch { return []; }
   try {
     execFileSync('git', ['fetch', '-q', 'origin', 'main'], { timeout: 30000, stdio: 'ignore' });
     text = execFileSync('git', ['show', 'FETCH_HEAD:data/ledger.json'], { timeout: 30000, encoding: 'utf8', maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] });

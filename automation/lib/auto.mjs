@@ -206,7 +206,7 @@ export const sayHours = hours => (hours || []).map(h => clock(atOf(0 - IST, h), 
 export function noticeOf(turn, { repo = '', file = '' } = {}) {
   const plain = String(turn.head).replace(/[`<>@#[\]()*_|\\]/g, ' ').replace(/\s+/g, ' ').trim();
   return { title: `Going out at ${clock(turn.at, 'Asia/Kolkata')} India: ${plain}`.slice(0, 200),
-    body: [`**${plain}**`, `This Reel goes out by itself at **${sayTime(turn.at)}**, on Instagram, Facebook and Threads.`,
+    body: [`**${plain}**`, `This Reel goes out by itself at **${sayTime(turn.at)}**, on Instagram and Threads, and on Facebook if it is one of the first six there since 1:30 pm India.`,
       '**To stop it: close this message** (the button at the bottom). Nothing else to do if you are happy with it.',
       file && repo ? `Watch it first: https://raw.githubusercontent.com/${repo}/main/${file}` : '',
       `Auto-post is on. To turn it off, open the app, Reels, Auto-post.`].filter(Boolean).join('\n\n') };

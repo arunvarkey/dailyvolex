@@ -35,14 +35,15 @@ const story = { id: 'roundup-stories', kind: 'carousel', as: 'story', section: '
 const TOKEN = 'ACCOUNT-TOKEN-0123456789', PAGE = 'PAGE-TOKEN-0123456789', THREADS = 'THREADS-TOKEN-0123456789';
 const FBKEY = 'FACEBOOK-KEY-0123456789';
 
-function publish(kind, posts, { threads = false, threadsUser = '', fb = false } = {}) {
+function publish(kind, posts, { threads = false, threadsUser = '', fb = false, out = [] } = {}) {
+  writeFileSync(join(ROOT, W, 'out.json'), JSON.stringify({ posted: out }));
   const log = join(ROOT, W, 'meta.log'), receipt = `${W}/published.json`;
   rmSync(log, { force: true }); rmSync(join(ROOT, receipt), { force: true });
   writeFileSync(join(ROOT, W, 'plan.json'), JSON.stringify({ posts }));
   const r = spawnSync(process.execPath, ['--import', './automation/fixtures/fake-meta.mjs', 'automation/publish.mjs',
     '--plan', `${W}/plan.json`, '--record', receipt], { cwd: ROOT, encoding: 'utf8',
     env: { ...process.env, IG_USER_ID: 'IGUSER', IG_ACCESS_TOKEN: TOKEN, FAKE_META: kind, FAKE_META_LOG: log,
-      DV_ASK_AGAIN_MS: '5', THREADS_ACCESS_TOKEN: threads ? THREADS : '', THREADS_USER_ID: threadsUser, FB_ACCESS_TOKEN: fb ? FBKEY : '' } });
+      DV_ASK_AGAIN_MS: '5', OUT_ALREADY: `${W}/out.json`, THREADS_ACCESS_TOKEN: threads ? THREADS : '', THREADS_USER_ID: threadsUser, FB_ACCESS_TOKEN: fb ? FBKEY : '' } });
   const calls = existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)) : [];
   let receipts = []; try { receipts = JSON.parse(readFileSync(join(ROOT, receipt), 'utf8')); } catch { /* none */ }
   return { status: r.status, out: `${r.stdout}\n${r.stderr}`, calls, receipts };
@@ -147,6 +148,10 @@ const toThreads = calls => calls.filter(c => c.path.startsWith('threads:'));
     && /github\.io\/r\/data\/editions\/x\/india\/1\/clip\.mp4$/.test(film.file || '') && r.receipts[0].facebook?.permalink === 'https://www.facebook.com/dailyvolex/videos/1/',
     r.out.slice(-300));
   ok('the Page is given the Reel’s cover with the film, once', film.keys.includes('thumb') && r.calls.filter(c => c.path === 'page1/videos').length === 1);
+  // "alright 6 for facebook" (the owner, 29 December 2026)
+  const six = n => Array.from({ length: n }, () => ({ kind: 'video', fbId: '1', posted: new Date().toISOString() })), seventh = publish('user', [reel], { threads: true, out: six(6) });
+  ok('the seventh Reel of the Page\'s day goes to Instagram and Threads, and not there; the sixth goes everywhere; and holding it back is no failure', seventh.status === 0 && toPage(seventh.calls).length === 0 && seventh.receipts[0]?.mediaId === 'media1'
+    && toThreads(seventh.calls).length > 0 && !seventh.receipts[0].facebookError && /its 6 Reels of the day are out/.test(seventh.out) && toPage(publish('user', [reel], { out: six(5) }).calls).some(c => c.path === 'page1/videos'), seventh.out.slice(-300));
   const no = publish('nothumb', [reel]), asked = no.calls.filter(c => c.path === 'page1/videos');
   ok('if the Page will not take the cover, the film goes without it — one film, not two', no.status === 0 && asked.length === 2
     && asked[0].keys.includes('thumb') && !asked[1].keys.includes('thumb') && !!no.receipts[0].facebook?.id, no.out.slice(-300));
