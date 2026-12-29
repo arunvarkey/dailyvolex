@@ -4330,6 +4330,16 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      film's sheet of frames is cut from a copy fetched once (`films.mjs`, `FETCH_WHOLE`), since one of Wikimedia's `.webm` files, asked
      for second by second over the web, gave two frames of twelve.
 
+267. **Three pictures known by their addresses, and Wikipedia's asked for whole (29 December 2026).** An evening's Reels were looked at
+     and eleven pictures taken out by hand. Three could have been known without looking: Channel NewsAsia's address names the mark it lays
+     over a photograph (`l_mediacorp:cna:watermark`), a frame of a speech was called `…-screenshot-2026-12-29-…`, and a reporter's own
+     portrait `author-bio-photo.jpg` (`lib/articleimage.mjs`: `MARK_LAID_OVER`, the screenshot rule without its leading slash,
+     `NOT_NEWS_BY_NAME`). Two more were Wikipedia's 500-wide copies of good photographs, which held their Reels under "sharper pictures":
+     `biggerVariants` asks for 1,920 across and then for the photograph as it was sent in. And a film that cannot be asked for from a
+     second in its middle is fetched once and cut from the copy (`motion.mjs`, `freeFilms`): that is how ISRO's own film of the capsule's
+     parachute test came into its Reel. What could not be known by an address still has to be looked at: a pyre for a dead gibbon, a
+     rally at a cricket ground, a storm of 2018, a man on rubble under a line about another man's death.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
