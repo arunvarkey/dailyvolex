@@ -19,7 +19,7 @@
  *
  * It only reads. It has no way to post, follow, like or comment.
  */
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 
@@ -84,6 +84,14 @@ export function learntOf(accounts, { least = 25 } = {}) {
   for (const [k, f] of Object.entries(ways)) { const g = {}; for (const r of all) (g[f(r)] ??= []).push(r); out[k] = Object.entries(g).filter(([, l]) => l.length >= least).map(([is, l]) => ({ is, ...say(l) })).sort((a, b) => b.far - a.far); }
   out.about = Object.entries(about).map(([is, re]) => [is, all.filter(r => re.test(r.caption.slice(0, 200)))]).filter(([, l]) => l.length >= least).map(([is, l]) => ({ is, ...say(l) })).sort((a, b) => b.far - a.far);
   return { reels: all.length, every: all.length ? say(all) : null, ways: out, best: [...all].sort((a, b) => b.times - a.times).slice(0, 40).map(r => ({ times: +r.times.toFixed(1), line: r.line.replace(/@[\w.]+/g, '@…').slice(0, 130) })) };
+}
+
+/* The best films of every page beside its usual ones, and ours: the middle one of each number, and how many there were. Pure. */
+export function toldOf(rows) {
+  const kinds = [['theirs, the best', r => !r.ours && r.best], ['theirs, the usual', r => !r.ours && !r.best], ['ours', r => r.ours]], mid = l => { const v = l.filter(Number.isFinite); return v.length ? `${median(v)} (${v.length})` : '–'; };
+  const line = (what, f) => `${what}: ${kinds.map(([k, is]) => `${k} ${f(rows.filter(is))}`).join(' · ')}`, part = (l, is) => (l.length ? `${Math.round(100 * l.filter(is).length / l.length)}% of ${l.length}` : '–');
+  return [line('seconds long', l => mid(l.map(r => r.seconds))), line('somebody speaks', l => part(l, r => r.wpm)), line('first word, second', l => mid(l.map(r => r.first))), line('words a minute', l => mid(l.map(r => r.wpm))),
+    line('cuts in the first three seconds', l => mid(l.map(r => r.cuts3))), line('no cut in the first three', l => part(l.filter(r => r.cuts3 != null), r => r.cuts3 === 0)), line('cuts in ten seconds', l => mid(l.map(r => r.cuts))), line('how much the first second moves', l => mid(l.map(r => r.stir)))];
 }
 
 async function main() {
@@ -161,6 +169,16 @@ async function main() {
       Object.assign(at, { seconds: secs, strip: ok === null ? null : strip, times: Math.round(m.times * 10) / 10, looked: m.best ? 'best' : 'usual' });
     }
   }));
+  /* …and how each is told: the owner, 29 December 2026, "can you check other reels which has views and learn from them". The best of every
+     page beside its usual ones, and ours beside both; no page is named. */
+  await writeFile(join(out, 'films.json'), JSON.stringify(jobs.map((j, id) => ({ id, url: j.m.media_url }))));
+  const heard = await run('python3', ['automation/lib/filmfacts.py', join(out, 'films.json')], 30 * 60000);
+  if (heard) {
+    const facts = JSON.parse(heard.trim().split('\n').at(-1)), rows = jobs.map((j, id) => ({ ...(facts[id] || {}), best: !!j.m.best, times: j.m.times, ours: j.a === ours, seconds: j.a.media.find(x => x.permalink === j.m.permalink)?.seconds }));
+    for (const l of toldOf(rows)) console.log(`FILMS ${l}`);
+    for (const r of rows.filter(r => !r.ours && r.best && r.words).sort((a, b) => b.times - a.times).slice(0, 40)) console.log(`FILMS SAID ${r.times.toFixed(1)} times | ${r.lang} ${r.wpm} wpm, first word ${r.first} s, ${r.cuts3} cuts in 3 s | ${r.words}`);
+  } else console.log('FILMS were not listened to');
+  await rm(join(out, 'films.json'), { force: true });
   for (const a of [...accounts, ...(ours ? [ours] : [])]) for (const m of a.media) delete m.media_url;
   await writeFile(join(out, 'study.json'), JSON.stringify({ at: new Date().toISOString(), views: fields.includes('view_count'), accounts, ours }, null, 1));
   console.log(`${accounts.length} accounts, ${jobs.length} Reels looked at`);

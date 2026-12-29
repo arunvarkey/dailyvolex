@@ -5659,6 +5659,8 @@ await (async () => {
       const l = learntOf([page(1), page(500), { username: 'few', media: [reel(1, 'x')] }], { least: 2 });
       ok('what went far is learnt across pages of every size, and no page is named', l.reels === 20 && l.every.far === 10 && l.ways['first line'][0].is === 'a question' && l.ways['first line'][0].far === 100 && l.ways.about.find(x => x.is === 'animals')?.middle === 10
         && l.best[0].times === 10 && !/secretname|@somebody/.test(JSON.stringify(l)), JSON.stringify(l.ways.about)); }
+    { const { toldOf } = await import('./study.mjs'), l = toldOf([{ best: true, wpm: 200, first: 0.1, cuts3: 2, seconds: 20 }, { best: true, cuts3: 0, seconds: 30 }, { best: false, wpm: 150, first: 1, cuts3: 0, seconds: 60 }, { ours: true, best: true, wpm: 171, cuts3: 1, seconds: 40 }]);
+      ok('how the best films are told is set beside the usual ones, and ours', /somebody speaks: theirs, the best 50% of 2 · theirs, the usual 100% of 1 · ours 100% of 1/.test(l[1]) && /words a minute: theirs, the best 200 \(1\) · theirs, the usual 150 \(1\) · ours 171 \(1\)/.test(l[3]), l.join(' / ')); }
     { const { inTurns } = await import('./insights.mjs'), done = []; let now = 0, most = 0;
       await inTurns([1, 2, 3, 4, 5, 6, 7, 8], 3, async x => { most = Math.max(most, ++now); await new Promise(r => setTimeout(r, 2)); now--; done.push(x); });
       ok('posts are asked about a few at a time, each once', most === 3 && done.sort().join('') === '12345678'); }

@@ -31,6 +31,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_STATS_TOKEN: ${{ secrets.IG_STATS_TOKEN }}
+          HF_HUB_DISABLE_PROGRESS_BARS: '1'
         run: |
           # "ours" in the file that was touched: only our own page, a few seconds.
           if grep -q ours .github/study-now 2>/dev/null; then node automation/study.mjs --ours; exit 0; fi
@@ -38,6 +39,7 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y -qq --no-install-recommends ffmpeg
           fi
+          pip install --quiet faster-whisper numpy || true
           node automation/study.mjs --out work/study --say
       - uses: actions/upload-artifact@v4
         if: always()
