@@ -6992,24 +6992,14 @@
           "tier": "lead",
           "score": 17.05,
           "addedAt": "2026-12-29T16:04:27.143Z",
-          "photo": {
-            "path": "work/photos/world/own-2026-12-29-evening-world-12.jpg",
-            "credit": "Photo: CNA",
-            "license": "publisher",
-            "pageUrl": "https://www.channelnewsasia.com/asia/bangladesh-unrest-17-deaths-sheikh-hasina-arrests-6741456",
-            "query": "(the feed)",
-            "url": "https://dam.mediacorp.sg/image/upload/s---IbBccSD--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-29T151725Z_3_LYNXMPEMBS0T3_RTROPTP_3_BANGLADESH-POLITICS-HASINA.JPG?itok=7pPAGVv6",
-            "size": "830×468",
-            "edge": 830,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Clashes spread across a quarter of Bangladesh, and scores are arrested”. The card carries the photograph published with the report.",
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Clashes spread across a quarter of Bangladesh, and scores are arrested”.",
           "theirHeadline": "Deaths from Bangladesh unrest over Hasina rise to 17, ex-cricketer held",
           "ownHeadline": true,
-          "revised": 11,
+          "revised": 12,
           "ours": "She says the gates were locked against her, and Dhaka says she never tried to come in.",
           "looked": [
             {
@@ -7113,13 +7103,15 @@
               ]
             }
           ],
-          "pagesAt": "2026-12-29T19:52:09.025Z",
+          "pagesAt": "2026-12-29T20:22:09.415Z",
           "picturePages": [
-            "now:https://www.channelnewsasia.com/asia/bangladesh-unrest-17-deaths-sheikh-hasina-arrests-6741456",
             "now:https://www.scmp.com/news/asia/south-asia/article/3379713/deaths-rise-17-bangladesh-unrest-over-hasinas-failed-return",
+            "now:https://en.prothomalo.com/bangladesh/b0esqasg07",
+            "now:https://cyprus-mail.com/2026/12/29/deaths-from-bangladesh-unrest-over-hasina-rise-to-17-ex-cricketer-held",
+            "now:https://www.yahoo.com/news/articles/deaths-bangladesh-unrest-over-hasina-124858813.html",
+            "now:https://gulfnews.com/world/asia/fresh-arson-attacks-kill-nine-more-in-bangladesh-as-unrest-drags-on-1.1452833",
             "now:https://thediplomat.com/2026/12/ousted-prime-minister-sheikh-hasina-turns-back-at-border-says-bangladesh-denied-her-entry/",
             "now:https://en.bd-pratidin.com/national/2026/12/28/75419",
-            "now:https://en.yenisafak.com/world/bangladeshs-ousted-pm-hasina-abandons-return-attempt-at-border-3727280",
             "https://en.wikipedia.org/wiki/Sheikh_Hasina"
           ],
           "moving": {
@@ -7144,7 +7136,20 @@
               "page": "https://en.wikipedia.org/wiki/Sheikh_Hasina",
               "file": true
             }
-          ]
+          ],
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.channelnewsasia.com/asia/bangladesh-unrest-17-deaths-sheikh-hasina-arrests-6741456",
+            "https://dam.mediacorp.sg/image/upload/s---IbBccSD--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-29T151725Z_3_LYNXMPEMBS0T3_RTROPTP_3_BANGLADESH-POLITICS-HASINA.JPG?itok=7pPAGVv6",
+            "https://img.piri.net/mncropresize/1200/675/piri/ys-en/img/2026/12/29/31e13d41-screenshot-2026-12-29-104240.webp"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "photoPassedLooks": [
+            "9696968eb6a693b3",
+            "2763636563473129"
+          ],
+          "where": "none",
+          "openWith": "702b23d4"
         },
         {
           "headline": "Over 5,700 migrants died trying to reach Spain in 2026, aid group says",
@@ -7948,7 +7953,7 @@
           ],
           "cover": "data/editions/2026-12-29-evening/world/12/slide-1.jpg",
           "small": "data/editions/2026-12-29-evening/world/12/small.jpg",
-          "drawn": "2026-12-29T19:52:27.342Z",
+          "drawn": "2026-12-29T20:21:55.771Z",
           "alts": "data/editions/2026-12-29-evening/world/12/alt.json",
           "caption": "data/editions/2026-12-29-evening/caption-world-12.txt",
           "commentOn": "",
@@ -10440,6 +10445,7 @@
     "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INTERNATIONAL: also carried by U.S. News & World Report — not counted as corroboration.",
+    "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: \"More than 5,700 migrants died trying to reac…\" — The headline keeps this as somebody’s account; The Straits Times states it as fact: “Over 5,700 migrants dead or missing on routes to Spain in 2026: Aid group”.",
     "SPORTS: also carried by The Hindu — not counted as corroboration.",
     "SPORTS: \"Smriti Mandhana stretches her lead as the wo…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Mandhana extends lead at top of ODI rankings, Shafali climbs in T20Is”.",
@@ -10450,9 +10456,9 @@
     "BUSINESS: also carried by The Straits Times — not counted as corroboration.",
     "BUSINESS: no photo — every candidate failed to download (only 5 KB — furniture, not a photograph; HTTP 401)",
     "SCIENCE & HEALTH: \"England sees a fifth more heart attacks on D…\" — The headline keeps this as somebody’s account; The Independent states it as fact: “Twixmas heart attack warning as NHS sees New Year’s eve spike”.",
-    "19 of 28 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "18 of 28 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-29T16:04:27.143Z",
-  "revisedAt": "2026-12-29T20:21:06.432Z",
+  "revisedAt": "2026-12-29T20:21:50.477Z",
   "checkedAt": "2026-12-29T16:04:27.143Z"
 }
