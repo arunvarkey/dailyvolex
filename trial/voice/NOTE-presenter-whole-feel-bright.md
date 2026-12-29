@@ -6,7 +6,7 @@
   - picture 2: https://static.asianetnews.com/images/w-1280,h-720,format-jpg,imgid-external,imgname-image-b65a85cb-3e1e-49b5-b4cf-b37658e63a27.jpg
   - picture 3: https://thenewsmill.com/wp-content/uploads/2026/12/search-continues-at-second-meghalaya-coal-mine-no-bodies-found.jpg.webp
   - picture 4: https://nagalandtribune.in/wp-content/uploads/2026/12/Meghalaya-mine-blast-toll-rises-to-10-as-rescuers-find-three-more-interconnected-mines.png
-- 2026-12-28-evening-sports-7-presenter-whole-feel-bright.mp4 — “India’s V Pranav is the World Rapid chess champion, ahead of Magnus Carlsen”: voice presenter-whole-feel-bright, mood sport, music: our news bed, light, told in 6 sentences, 6 picture(s), 45.4 s
+- 2026-12-28-evening-sports-7-presenter-whole-feel-bright.mp4 — “India’s V Pranav is the World Rapid chess champion, ahead of Magnus Carlsen”: voice presenter-whole-feel-bright, mood sport, music: our news bed, light, told in 6 sentences, 6 picture(s), 45.7 s
   - picture 0 (FILE: undefined): https://akamai.vgc.no/v2/images/72f35e98-9624-300a-85c4-265b1f1f951d?format=auto&w=1080&s=94a15da914da298dc56a741190af4edc704c3aa2
   - picture 1 (FILE: undefined): https://media.inshorts.com/inshorts/images/v1/variants/jpg/l/2026/12_dec/28_mon/img_1798476641981_537.jpg
   - picture 2: https://cbin.b-cdn.net/img/PR/pragg-carlsen-handshake-01mawdv7_01MAWDV7VTM6G78YTHZ4CZ7DK4_1200x800.jpeg
