@@ -767,11 +767,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “\"Satya Sanatana Dharma founded on unity of entire world\": RSS chief Mohan Bhagwat calls for spreading Gita Path across West Bengal”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “\"Satya Sanatana Dharma founded on unity of entire world\": RSS chief Mohan Bhagwat calls for spreading Gita Path across West Bengal”. The card carries the photograph published with the report.",
+          "withdrawn": "A speech: what a leader told a gathering, not something that happened"
         },
         {
           "headline": "Two rescued after being trapped in snow for 4 days in Ladakh; four injured airlifted",
-          "display": "Two rescued after being trapped in snow for 4 days in Ladakh; four injured airlifted",
+          "display": "Buried in snow for four days, a driver is pulled out alive in Drass",
           "original": "Two rescued after being trapped in snow for 4 days in Ladakh; four injured airlifted",
           "truncated": false,
           "lostAttribution": false,
@@ -870,7 +871,7 @@
           "tier": "notable",
           "score": 8.7,
           "photo": {
-            "path": "work/photos/india/photo-india-4.jpg",
+            "path": "work/photos/india/own-2026-12-29-evening-india-3.jpg",
             "credit": "Photo: Daily Excelsior",
             "license": "publisher",
             "pageUrl": "https://www.dailyexcelsior.com/kashmiri-driver-rescued-after-being-trapped-in-snow-four-4-days-in-ladakh/",
@@ -883,7 +884,97 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Two rescued after being trapped in snow for 4 days in Ladakh; four injured airlifted”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Buried in snow for four days, a driver is pulled out alive in Drass”. The card carries the photograph published with the report.",
+          "theirHeadline": "Two rescued after being trapped in snow for 4 days in Ladakh; four injured airlifted",
+          "ownHeadline": true,
+          "revised": 5,
+          "ours": "Another man, Nawaz, was found alive a day earlier, after three days under the snow.",
+          "looked": [
+            {
+              "say": "Fayaz Ahmad Tantray is a truck driver, and rescuers dug through about 10 feet of snow to reach him.",
+              "from": [
+                "https://www.oneindia.com/india/buried-under-10-feet-of-snow-for-4-days-kashmir-truck-driver-fayaz-ahmad-found-alive-in-minamarg-8303253.html",
+                "https://www.thedailyjagran.com/india/news/kashmir-man-miraculous-rescue-pulled-alive-from-under-10-feet-of-snow-after-four-days-in-minamarg-watch-10341742"
+              ]
+            }
+          ],
+          "coverLine": "Alive after four days under snow",
+          "hook": "Ten feet down in an avalanche, rescuers found a truck driver alive.",
+          "send": "someone who drives mountain roads",
+          "told": [
+            "His name is Fayaz Ahmad Tantray, from Budgam in Kashmir, and avalanches buried him on Saturday at Minamarg, on the road from Srinagar to Leh.",
+            "Rescuers got 63 people out that day, but two had been killed, and the search went on.",
+            "On Monday they found a man named Nawaz, from Doda, who had lasted three days under the snow.",
+            "Then on Tuesday they reached Fayaz, on the fourth day after it came down.",
+            "They are still combing the slope, in case anyone else is trapped beneath it."
+          ],
+          "toldAt": "2026-12-29T19:46:14.647Z",
+          "whole": {
+            "news": "Then on Tuesday they reached Fayaz, on the fourth day after it came down.",
+            "matters": "They are still combing the slope, in case anyone else is trapped beneath it."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "63",
+              "kind": "number",
+              "big": "63 people",
+              "small": "pulled out on the first day",
+              "icon": "users"
+            },
+            {
+              "say": 3,
+              "word": "three",
+              "kind": "number",
+              "big": "3 days",
+              "small": "buried before Nawaz was found",
+              "icon": "snowflake"
+            },
+            {
+              "say": 4,
+              "word": "Tuesday",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "Saturday",
+                  "t": "Avalanches bury the road"
+                },
+                {
+                  "y": "Monday",
+                  "t": "Nawaz is found alive"
+                },
+                {
+                  "y": "Tuesday",
+                  "t": "Fayaz is found alive"
+                }
+              ]
+            },
+            {
+              "say": 5,
+              "word": "combing",
+              "kind": "list",
+              "title": "The search goes on",
+              "items": [
+                {
+                  "label": "Several agencies on the slope"
+                },
+                {
+                  "label": "In case anyone is still trapped"
+                }
+              ]
+            }
+          ],
+          "pagesAt": "2026-12-29T19:45:54.345Z",
+          "picturePages": [
+            "now:https://theprint.in/india/kashmiri-driver-rescued-after-being-trapped-in-snow-four-4-days-in-ladakh/3139184/",
+            "now:https://www.thehawk.in/news/india/kashmiri-driver-rescued-alive-after-remaining-buried-under-snow-for-four-days-in-ladakh",
+            "now:https://www.oneindia.com/india/buried-under-10-feet-of-snow-for-4-days-kashmir-truck-driver-fayaz-ahmad-found-alive-in-minamarg-8303253.html",
+            "now:https://thechenabtimes.com/2026/12/29/jammu-and-kashmir-budgam-driver-rescued-alive-after-four-days-trapped-under-snow-in-drass/",
+            "now:https://www.aajtak.in/science/story/kashmir-minimarg-avalanche-driver-fayaz-ahmad-rescued-alive-after-four-days-under-snow-rptc-2733883-2026-12-29",
+            "now:https://earthnews.in/two-rescued-after-four-days-under-snow-in-ladakh-four-injured-airlifted/",
+            "https://en.wikipedia.org/wiki/Zoji_La",
+            "https://en.wikipedia.org/wiki/Dras"
+          ]
         },
         {
           "headline": "UP Politics: Congress-SP Seat Sharing Deadlock",
@@ -1007,7 +1098,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “UP Politics: Congress-SP Seat Sharing Deadlock”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “UP Politics: Congress-SP Seat Sharing Deadlock”. The card carries the photograph published with the report.",
+          "withdrawn": "Party talk about seats: nothing has been decided"
         },
         {
           "headline": "Bangladesh signs agreement with Türkiye to buy six attack helicopters",
@@ -1332,7 +1424,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Chhattisgarh sets up 35-member panel to address OBC demands”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Chhattisgarh sets up 35-member panel to address OBC demands”.",
+          "withdrawn": "A committee is set up: nothing has happened yet"
         },
         {
           "headline": "India’s Electronics Exports Surge To Rs 4.24 Lakh Crore In 2025-26, Jitin Prasada Tells Lok Sabha",
@@ -1442,7 +1535,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "chart",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India’s Electronics Exports Surge To Rs 4.24 Lakh Crore In 2025-26, Jitin Prasada Tells Lok Sabha”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India’s Electronics Exports Surge To Rs 4.24 Lakh Crore In 2025-26, Jitin Prasada Tells Lok Sabha”.",
+          "withdrawn": "A government's own claim of success, read out in parliament"
         },
         {
           "headline": "Death due to heart attack at high altitude can qualify as employment accident: Himachal HC",
@@ -2555,7 +2649,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “\"Already Fathered 5\": M Kharge's Retort To RSS Chief's 3-Children Appeal”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “\"Already Fathered 5\": M Kharge's Retort To RSS Chief's 3-Children Appeal”. The card carries the photograph published with the report.",
+          "withdrawn": "A politician's retort: talk, not news"
         },
         {
           "headline": "Jaipur Child Exploitation Case: 500 GB Data, US Couple’s NGO Links Under Scanner",
@@ -2684,7 +2779,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Jaipur Child Exploitation Case: 500 GB Data, US Couple’s NGO Links Under Scanner”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Jaipur Child Exploitation Case: 500 GB Data, US Couple’s NGO Links Under Scanner”. The card carries the photograph published with the report.",
+          "withdrawn": "Children were harmed and the accused are named: not for a card"
         },
         {
           "headline": "Jharkhand SIR: Final electoral roll lists 2.30 crore voters, 45.27 lakh names deleted",
@@ -2927,7 +3023,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Ease Ayush visa rules to boost India's medical tourism, says House panel”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Ease Ayush visa rules to boost India's medical tourism, says House panel”. The card carries the photograph published with the report.",
+          "withdrawn": "A panel's suggestion: nothing has been decided"
         },
         {
           "headline": "J&K avalanche toll climbs to 23: Six more bodies recovered from snow-hit Gurez",
@@ -3173,7 +3270,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “CEC Gyanesh Kumar-led panel begins two-day Punjab poll preparedness review”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “CEC Gyanesh Kumar-led panel begins two-day Punjab poll preparedness review”. The card carries the photograph published with the report.",
+          "withdrawn": "A routine review visit: nothing has happened yet"
         },
         {
           "headline": "DRDO successfully tests advanced Pinaka long-range guided rocket, Rajnath Singh hails feat",
@@ -3391,7 +3489,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “DRDO successfully tests advanced Pinaka long-range guided rocket, Rajnath Singh hails feat”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “DRDO successfully tests advanced Pinaka long-range guided rocket, Rajnath Singh hails feat”. The card carries the photograph published with the report.",
+          "withdrawn": "A government's own claim of success, hailed by its minister"
         },
         {
           "headline": "Seven killed as ethnic violence flares in India’s Manipur",
@@ -3639,7 +3738,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Act against Youth Congress on Chutia community post: CM Himanta to Assam Police”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Act against Youth Congress on Chutia community post: CM Himanta to Assam Police”. The card carries the photograph published with the report.",
+          "withdrawn": "A chief minister's order against his opponents' post: one side's attack"
         },
         {
           "headline": "Irdai grants licence to Jio Allianz General Insurance to operate in India",
@@ -3805,7 +3905,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Irdai grants licence to Jio Allianz General Insurance to operate in India”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Irdai grants licence to Jio Allianz General Insurance to operate in India”. The card carries the photograph published with the report.",
+          "withdrawn": "Not among the day's best twelve: a licence for a company"
         }
       ],
       "posts": [
@@ -3831,28 +3932,8 @@
         },
         {
           "kind": "carousel",
-          "id": "india-2",
-          "story": "\"Satya Sanatana Dharma founded on unity of entire world\": RSS chief Mohan Bhagwat calls for spreading Gita Path across West Bengal",
-          "files": [
-            "data/editions/2026-12-29-evening/india/2/slide-1.jpg",
-            "data/editions/2026-12-29-evening/india/2/slide-2.jpg",
-            "data/editions/2026-12-29-evening/india/2/slide-3.jpg",
-            "data/editions/2026-12-29-evening/india/2/slide-4.jpg",
-            "data/editions/2026-12-29-evening/india/2/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-29-evening/india/2/slide-1.jpg",
-          "small": "data/editions/2026-12-29-evening/india/2/small.jpg",
-          "drawn": "2026-12-29T12:04:37.470Z",
-          "alts": "data/editions/2026-12-29-evening/india/2/alt.json",
-          "caption": "data/editions/2026-12-29-evening/caption-india-2.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-3",
-          "story": "Two rescued after being trapped in snow for 4 days in Ladakh; four injured airlifted",
+          "story": "Buried in snow for four days, a driver is pulled out alive in Drass",
           "files": [
             "data/editions/2026-12-29-evening/india/3/slide-1.jpg",
             "data/editions/2026-12-29-evening/india/3/slide-2.jpg",
@@ -3861,29 +3942,9 @@
           ],
           "cover": "data/editions/2026-12-29-evening/india/3/slide-1.jpg",
           "small": "data/editions/2026-12-29-evening/india/3/small.jpg",
-          "drawn": "2026-12-29T12:04:41.299Z",
+          "drawn": "2026-12-29T19:45:38.152Z",
           "alts": "data/editions/2026-12-29-evening/india/3/alt.json",
           "caption": "data/editions/2026-12-29-evening/caption-india-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-4",
-          "story": "UP Politics: Congress-SP Seat Sharing Deadlock",
-          "files": [
-            "data/editions/2026-12-29-evening/india/4/slide-1.jpg",
-            "data/editions/2026-12-29-evening/india/4/slide-2.jpg",
-            "data/editions/2026-12-29-evening/india/4/slide-3.jpg",
-            "data/editions/2026-12-29-evening/india/4/slide-4.jpg",
-            "data/editions/2026-12-29-evening/india/4/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-29-evening/india/4/slide-1.jpg",
-          "small": "data/editions/2026-12-29-evening/india/4/small.jpg",
-          "drawn": "2026-12-29T12:04:45.611Z",
-          "alts": "data/editions/2026-12-29-evening/india/4/alt.json",
-          "caption": "data/editions/2026-12-29-evening/caption-india-4.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -3922,46 +3983,6 @@
           "drawn": "2026-12-29T12:04:53.128Z",
           "alts": "data/editions/2026-12-29-evening/india/6/alt.json",
           "caption": "data/editions/2026-12-29-evening/caption-india-6.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-7",
-          "story": "Chhattisgarh sets up 35-member panel to address OBC demands",
-          "files": [
-            "data/editions/2026-12-29-evening/india/7/slide-1.jpg",
-            "data/editions/2026-12-29-evening/india/7/slide-2.jpg",
-            "data/editions/2026-12-29-evening/india/7/slide-3.jpg",
-            "data/editions/2026-12-29-evening/india/7/slide-4.jpg",
-            "data/editions/2026-12-29-evening/india/7/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-29-evening/india/7/slide-1.jpg",
-          "small": "data/editions/2026-12-29-evening/india/7/small.jpg",
-          "drawn": "2026-12-29T12:04:57.900Z",
-          "alts": "data/editions/2026-12-29-evening/india/7/alt.json",
-          "caption": "data/editions/2026-12-29-evening/caption-india-7.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-8",
-          "story": "India’s Electronics Exports Surge To Rs 4.24 Lakh Crore In 2025-26, Jitin Prasada Tells Lok Sabha",
-          "files": [
-            "data/editions/2026-12-29-evening/india/8/slide-1.jpg",
-            "data/editions/2026-12-29-evening/india/8/slide-2.jpg",
-            "data/editions/2026-12-29-evening/india/8/slide-3.jpg",
-            "data/editions/2026-12-29-evening/india/8/slide-4.jpg",
-            "data/editions/2026-12-29-evening/india/8/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-29-evening/india/8/slide-1.jpg",
-          "small": "data/editions/2026-12-29-evening/india/8/small.jpg",
-          "drawn": "2026-12-29T12:05:02.390Z",
-          "alts": "data/editions/2026-12-29-evening/india/8/alt.json",
-          "caption": "data/editions/2026-12-29-evening/caption-india-8.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -4262,46 +4283,6 @@
         },
         {
           "kind": "carousel",
-          "id": "india-13",
-          "story": "\"Already Fathered 5\": M Kharge's Retort To RSS Chief's 3-Children Appeal",
-          "files": [
-            "data/editions/2026-12-29-evening/india/13/slide-1.jpg",
-            "data/editions/2026-12-29-evening/india/13/slide-2.jpg",
-            "data/editions/2026-12-29-evening/india/13/slide-3.jpg",
-            "data/editions/2026-12-29-evening/india/13/slide-4.jpg",
-            "data/editions/2026-12-29-evening/india/13/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-29-evening/india/13/slide-1.jpg",
-          "small": "data/editions/2026-12-29-evening/india/13/small.jpg",
-          "drawn": "2026-12-29T13:03:58.138Z",
-          "alts": "data/editions/2026-12-29-evening/india/13/alt.json",
-          "caption": "data/editions/2026-12-29-evening/caption-india-13.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-14",
-          "story": "Jaipur Child Exploitation Case: 500 GB Data, US Couple’s NGO Links Under Scanner",
-          "files": [
-            "data/editions/2026-12-29-evening/india/14/slide-1.jpg",
-            "data/editions/2026-12-29-evening/india/14/slide-2.jpg",
-            "data/editions/2026-12-29-evening/india/14/slide-3.jpg",
-            "data/editions/2026-12-29-evening/india/14/slide-4.jpg",
-            "data/editions/2026-12-29-evening/india/14/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-29-evening/india/14/slide-1.jpg",
-          "small": "data/editions/2026-12-29-evening/india/14/small.jpg",
-          "drawn": "2026-12-29T13:04:04.743Z",
-          "alts": "data/editions/2026-12-29-evening/india/14/alt.json",
-          "caption": "data/editions/2026-12-29-evening/caption-india-14.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-15",
           "story": "Jharkhand SIR: Final electoral roll lists 2.30 crore voters, 45.27 lakh names deleted",
           "files": [
@@ -4316,26 +4297,6 @@
           "drawn": "2026-12-29T14:03:43.417Z",
           "alts": "data/editions/2026-12-29-evening/india/15/alt.json",
           "caption": "data/editions/2026-12-29-evening/caption-india-15.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-16",
-          "story": "Ease Ayush visa rules to boost India's medical tourism, says House panel",
-          "files": [
-            "data/editions/2026-12-29-evening/india/16/slide-1.jpg",
-            "data/editions/2026-12-29-evening/india/16/slide-2.jpg",
-            "data/editions/2026-12-29-evening/india/16/slide-3.jpg",
-            "data/editions/2026-12-29-evening/india/16/slide-4.jpg",
-            "data/editions/2026-12-29-evening/india/16/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-29-evening/india/16/slide-1.jpg",
-          "small": "data/editions/2026-12-29-evening/india/16/small.jpg",
-          "drawn": "2026-12-29T14:03:49.540Z",
-          "alts": "data/editions/2026-12-29-evening/india/16/alt.json",
-          "caption": "data/editions/2026-12-29-evening/caption-india-16.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -4362,45 +4323,6 @@
         },
         {
           "kind": "carousel",
-          "id": "india-18",
-          "story": "CEC Gyanesh Kumar-led panel begins two-day Punjab poll preparedness review",
-          "files": [
-            "data/editions/2026-12-29-evening/india/18/slide-1.jpg",
-            "data/editions/2026-12-29-evening/india/18/slide-2.jpg",
-            "data/editions/2026-12-29-evening/india/18/slide-3.jpg",
-            "data/editions/2026-12-29-evening/india/18/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-29-evening/india/18/slide-1.jpg",
-          "small": "data/editions/2026-12-29-evening/india/18/small.jpg",
-          "drawn": "2026-12-29T15:03:40.131Z",
-          "alts": "data/editions/2026-12-29-evening/india/18/alt.json",
-          "caption": "data/editions/2026-12-29-evening/caption-india-18.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-19",
-          "story": "DRDO successfully tests advanced Pinaka long-range guided rocket, Rajnath Singh hails feat",
-          "files": [
-            "data/editions/2026-12-29-evening/india/19/slide-1.jpg",
-            "data/editions/2026-12-29-evening/india/19/slide-2.jpg",
-            "data/editions/2026-12-29-evening/india/19/slide-3.jpg",
-            "data/editions/2026-12-29-evening/india/19/slide-4.jpg",
-            "data/editions/2026-12-29-evening/india/19/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-29-evening/india/19/slide-1.jpg",
-          "small": "data/editions/2026-12-29-evening/india/19/small.jpg",
-          "drawn": "2026-12-29T16:04:37.586Z",
-          "alts": "data/editions/2026-12-29-evening/india/19/alt.json",
-          "caption": "data/editions/2026-12-29-evening/caption-india-19.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-20",
           "story": "Seven killed as ethnic violence flares in India’s Manipur",
           "files": [
@@ -4413,46 +4335,6 @@
           "drawn": "2026-12-29T16:04:40.528Z",
           "alts": "data/editions/2026-12-29-evening/india/20/alt.json",
           "caption": "data/editions/2026-12-29-evening/caption-india-20.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-21",
-          "story": "Act against Youth Congress on Chutia community post: CM Himanta to Assam Police",
-          "files": [
-            "data/editions/2026-12-29-evening/india/21/slide-1.jpg",
-            "data/editions/2026-12-29-evening/india/21/slide-2.jpg",
-            "data/editions/2026-12-29-evening/india/21/slide-3.jpg",
-            "data/editions/2026-12-29-evening/india/21/slide-4.jpg",
-            "data/editions/2026-12-29-evening/india/21/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-29-evening/india/21/slide-1.jpg",
-          "small": "data/editions/2026-12-29-evening/india/21/small.jpg",
-          "drawn": "2026-12-29T16:04:46.204Z",
-          "alts": "data/editions/2026-12-29-evening/india/21/alt.json",
-          "caption": "data/editions/2026-12-29-evening/caption-india-21.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-22",
-          "story": "Irdai grants licence to Jio Allianz General Insurance to operate in India",
-          "files": [
-            "data/editions/2026-12-29-evening/india/22/slide-1.jpg",
-            "data/editions/2026-12-29-evening/india/22/slide-2.jpg",
-            "data/editions/2026-12-29-evening/india/22/slide-3.jpg",
-            "data/editions/2026-12-29-evening/india/22/slide-4.jpg",
-            "data/editions/2026-12-29-evening/india/22/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-29-evening/india/22/slide-1.jpg",
-          "small": "data/editions/2026-12-29-evening/india/22/small.jpg",
-          "drawn": "2026-12-29T16:04:51.678Z",
-          "alts": "data/editions/2026-12-29-evening/india/22/alt.json",
-          "caption": "data/editions/2026-12-29-evening/caption-india-22.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -5247,7 +5129,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Cuba’s Raúl Castro tells family to kill him rather than let US capture him: Report”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Cuba’s Raúl Castro tells family to kill him rather than let US capture him: Report”.",
+          "withdrawn": "One unnamed report of what a man told his family: not shown by anybody"
         },
         {
           "headline": "Gunmen kill at least 34 people in Mozambique church attack, Catholic charity says",
@@ -6628,7 +6511,7 @@
         },
         {
           "headline": "Nasa astronauts begin third spacewalk to complete ISS cooling system repairs",
-          "display": "Nasa astronauts begin third spacewalk to complete ISS cooling system repairs",
+          "display": "A third spacewalk gets the space station’s failed cooling pump running again",
           "original": "Nasa astronauts begin third spacewalk to complete ISS cooling system repairs",
           "truncated": false,
           "lostAttribution": false,
@@ -6715,7 +6598,7 @@
           "score": 8.25,
           "addedAt": "2026-12-29T14:03:31.805Z",
           "photo": {
-            "path": "work/photos/world/photo-world-10.jpg",
+            "path": "work/photos/world/own-2026-12-29-evening-world-9.jpg",
             "credit": "Photo: France 24",
             "license": "publisher",
             "pageUrl": "https://www.france24.com/en/science/20261229-two-astronauts-complete-third-spacewalk-to-fix-broken-iss-pump",
@@ -6728,7 +6611,118 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Nasa astronauts begin third spacewalk to complete ISS cooling system repairs”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “A third spacewalk gets the space station’s failed cooling pump running again”. The card carries the photograph published with the report.",
+          "theirHeadline": "Nasa astronauts begin third spacewalk to complete ISS cooling system repairs",
+          "ownHeadline": true,
+          "revised": 8,
+          "ours": "Anil Menon and Joshua Kutryk went outside for the third time since it failed.",
+          "looked": [
+            {
+              "say": "Ground teams started the pump after Menon and Kutryk connected four fluid lines in a spacewalk of 6 hours 27 minutes on December 29, NASA said.",
+              "from": [
+                "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today",
+                "https://tech.yahoo.com/science/articles/iss-astronauts-conduct-third-spacewalk-152951569.html"
+              ]
+            },
+            {
+              "say": "The pump, on one of the station's two cooling loops, failed on December 21, and equipment that was not essential was shut down.",
+              "from": [
+                "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today",
+                "https://www.wcpo.com/science-and-tech/space/astronauts-conduct-third-spacewalk-to-repair-iss-cooling-system"
+              ]
+            },
+            {
+              "say": "On December 27 the two had taken the failed pump off and bolted a spare in its place.",
+              "from": [
+                "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today",
+                "https://www.wcpo.com/science-and-tech/space/astronauts-conduct-third-spacewalk-to-repair-iss-cooling-system"
+              ]
+            },
+            {
+              "say": "The crew of seven stayed safe as the second cooling loop kept working; power to what was shut down is being restored over the coming days.",
+              "from": [
+                "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today",
+                "https://www.wcpo.com/science-and-tech/space/astronauts-conduct-third-spacewalk-to-repair-iss-cooling-system"
+              ]
+            }
+          ],
+          "coverLine": "The pump is running again",
+          "hook": "Two astronauts joined four pipes in space, and the pump started.",
+          "ask": "Could you work six hours in a spacesuit?",
+          "send": "someone who dreams of space",
+          "told": [
+            "They are Anil Menon of NASA and Joshua Kutryk of the Canadian Space Agency, on their third spacewalk since it failed on December 21.",
+            "It sits on one of the station's two cooling loops, so equipment that was not essential had to be shut down.",
+            "On the second walk they bolted in a spare, and on Tuesday they connected its fluid lines in six hours and 27 minutes.",
+            "Then the ground switched it on, and NASA says it is running.",
+            "All seven of the crew were safe throughout, because the other loop kept working, and the power now comes back bit by bit."
+          ],
+          "toldAt": "2026-12-29T19:50:05.374Z",
+          "whole": {
+            "news": "Then the ground switched it on, and NASA says it is running.",
+            "matters": "All seven of the crew were safe throughout, because the other loop kept working, and the power now comes back bit by bit."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "cooling",
+              "kind": "list",
+              "title": "What the failure did",
+              "items": [
+                {
+                  "label": "One of two cooling loops down"
+                },
+                {
+                  "label": "Non-essential equipment off"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "six",
+              "kind": "number",
+              "big": "6 h 27 min",
+              "small": "outside the station on Tuesday",
+              "icon": "clock"
+            },
+            {
+              "say": 4,
+              "word": "switched",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "December 21",
+                  "t": "The pump fails"
+                },
+                {
+                  "y": "December 27",
+                  "t": "A spare is bolted in"
+                },
+                {
+                  "y": "December 29",
+                  "t": "It starts"
+                }
+              ]
+            },
+            {
+              "say": 5,
+              "word": "seven",
+              "kind": "number",
+              "big": "7 crew",
+              "small": "safe the whole time",
+              "icon": "users"
+            }
+          ],
+          "pagesAt": "2026-12-29T19:49:54.334Z",
+          "picturePages": [
+            "now:https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today",
+            "now:https://www.space.com/space-exploration/international-space-station/watch-live-as-2-astronauts-finish-coolant-pump-fix-on-iss-spacewalk-today",
+            "now:https://tech.yahoo.com/science/articles/iss-astronauts-conduct-third-spacewalk-152951569.html",
+            "now:https://www.wcpo.com/science-and-tech/space/astronauts-conduct-third-spacewalk-to-repair-iss-cooling-system",
+            "now:https://nasawatch.com/2026/12/27/spare-iss-cooling-pump-installed-spacewalk/",
+            "https://en.wikipedia.org/wiki/Anil_Menon",
+            "https://en.wikipedia.org/wiki/Joshua_Kutryk"
+          ]
         },
         {
           "headline": "Houthis claim death toll from airstrike in Yemen's Mocha rises to 28",
@@ -7212,26 +7206,6 @@
         }
       ],
       "posts": [
-        {
-          "kind": "carousel",
-          "id": "world-1",
-          "story": "Cuba’s Raúl Castro tells family to kill him rather than let US capture him: Report",
-          "files": [
-            "data/editions/2026-12-29-evening/world/1/slide-1.jpg",
-            "data/editions/2026-12-29-evening/world/1/slide-2.jpg",
-            "data/editions/2026-12-29-evening/world/1/slide-3.jpg",
-            "data/editions/2026-12-29-evening/world/1/slide-4.jpg",
-            "data/editions/2026-12-29-evening/world/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-29-evening/world/1/slide-1.jpg",
-          "small": "data/editions/2026-12-29-evening/world/1/small.jpg",
-          "drawn": "2026-12-29T12:05:07.373Z",
-          "alts": "data/editions/2026-12-29-evening/world/1/alt.json",
-          "caption": "data/editions/2026-12-29-evening/caption-world-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
         {
           "kind": "carousel",
           "id": "world-2",
@@ -7804,7 +7778,7 @@
         {
           "kind": "carousel",
           "id": "world-9",
-          "story": "Nasa astronauts begin third spacewalk to complete ISS cooling system repairs",
+          "story": "A third spacewalk gets the space station’s failed cooling pump running again",
           "files": [
             "data/editions/2026-12-29-evening/world/9/slide-1.jpg",
             "data/editions/2026-12-29-evening/world/9/slide-2.jpg",
@@ -7812,7 +7786,7 @@
           ],
           "cover": "data/editions/2026-12-29-evening/world/9/slide-1.jpg",
           "small": "data/editions/2026-12-29-evening/world/9/small.jpg",
-          "drawn": "2026-12-29T14:03:53.403Z",
+          "drawn": "2026-12-29T19:49:37.300Z",
           "alts": "data/editions/2026-12-29-evening/world/9/alt.json",
           "caption": "data/editions/2026-12-29-evening/caption-world-9.txt",
           "commentOn": "",
@@ -8000,7 +7974,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Lions hold off late Giants surge for 17-10 victory”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Lions hold off late Giants surge for 17-10 victory”. The card carries the photograph published with the report.",
+          "withdrawn": "Not among the day's best twelve: a far-off league game"
         },
         {
           "headline": "ICC Rankings: Smriti Mandhana extends lead as No. 1 ODI batter",
@@ -8252,11 +8227,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Cristiano Ronaldo urges world leaders to ‘stop the wars’”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Cristiano Ronaldo urges world leaders to ‘stop the wars’”. The card carries the photograph published with the report.",
+          "withdrawn": "A footballer's appeal: talk, not news"
         },
         {
           "headline": "Asian Games double medallist Harmilan Bains trades running track for wrestling ring, earns WWE tryout call",
-          "display": "Asian Games double medallist Harmilan Bains trades running track for wrestling ring, earns WWE tryout call",
+          "display": "Harmilan Bains, double Asian Games medallist, gets a call from WWE",
           "original": "Asian Games double medallist Harmilan Bains trades running track for wrestling ring, earns WWE tryout call",
           "truncated": false,
           "lostAttribution": false,
@@ -8370,7 +8346,102 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Asian Games double medallist Harmilan Bains trades running track for wrestling ring, earns WWE tryout call”."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Harmilan Bains, double Asian Games medallist, gets a call from WWE”.",
+          "theirHeadline": "Asian Games double medallist Harmilan Bains trades running track for wrestling ring, earns WWE tryout call",
+          "ownHeadline": true,
+          "revised": 6,
+          "ours": "She won two silvers on the track in Hangzhou, and injuries kept her from the Paris Olympics.",
+          "looked": [
+            {
+              "say": "Harmilan Bains said in a video that she has been selected for WWE tryouts and that they start soon.",
+              "from": [
+                "https://thebridge.in/athletics/runner-harmilan-bains-selected-for-wwe-tryouts-58803",
+                "https://www.deccanchronicle.com/sports/double-asian-games-medallist-harmilan-bains-selected-for-wwe-tryouts-2018386"
+              ]
+            }
+          ],
+          "coverLine": "From the track to WWE",
+          "hook": "WWE has picked an Indian middle-distance runner for its wrestling tryouts.",
+          "ask": "Would you watch her wrestle?",
+          "send": "someone who loves athletics",
+          "told": [
+            "She is Harmilan Bains, who won silver in both the 800 and the 1500 metres at the Asian Games in Hangzhou.",
+            "Injuries then wrecked her run-up to the Paris Olympics, and she did not qualify.",
+            "Since then she has modelled and appeared on the television show Roadies.",
+            "On December 29 she said she had been selected for tryouts at WWE, the wrestling show seen around the world, and that they start soon.",
+            "A tryout is a test and not a contract, but she says she will bring a runner's dedication to the ring."
+          ],
+          "toldAt": "2026-12-29T19:47:56.759Z",
+          "whole": {
+            "news": "On December 29 she said she had been selected for tryouts at WWE, the wrestling show seen around the world, and that they start soon.",
+            "matters": "A tryout is a test and not a contract, but she says she will bring a runner's dedication to the ring."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "silver",
+              "kind": "number",
+              "big": "2 silvers",
+              "small": "800 m and 1500 m, Asian Games",
+              "icon": "medal"
+            },
+            {
+              "say": 2,
+              "word": "Paris",
+              "kind": "list",
+              "title": "What stopped her",
+              "items": [
+                {
+                  "label": "Injuries before Paris 2024"
+                },
+                {
+                  "label": "She did not qualify"
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "selected",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "Hangzhou",
+                  "t": "Two Asian Games silvers"
+                },
+                {
+                  "y": "2024",
+                  "t": "Misses the Paris Olympics"
+                },
+                {
+                  "y": "December 29",
+                  "t": "Picked for WWE tryouts"
+                }
+              ]
+            },
+            {
+              "say": 5,
+              "word": "contract",
+              "kind": "list",
+              "title": "What a tryout is",
+              "items": [
+                {
+                  "label": "A test, not a contract"
+                },
+                {
+                  "label": "It starts soon"
+                }
+              ]
+            }
+          ],
+          "pagesAt": "2026-12-29T19:47:35.644Z",
+          "picturePages": [
+            "now:https://www.hindustantimes.com/sports/others/asian-games-double-medallist-harmilan-bains-trades-running-track-for-wrestling-ring-earns-wwe-tryout-call",
+            "now:https://thebridge.in/athletics/runner-harmilan-bains-selected-for-wwe-tryouts-58803",
+            "now:https://www.deccanchronicle.com/sports/double-asian-games-medallist-harmilan-bains-selected-for-wwe-tryouts-2018386",
+            "now:https://www.thehawk.in/news/sports/asian-games-double-medallist-harmilan-bains-to-undergo-wwe-tryouts",
+            "now:https://www.nationpress.com/sports/harmilan-bains-heads-from-track-to-wwe-ring",
+            "https://en.wikipedia.org/wiki/Harmilan_Bains"
+          ]
         },
         {
           "headline": "Boxing Day Test: SA roar back with 191-run thrashing of England to level series",
@@ -8495,7 +8566,7 @@
         },
         {
           "headline": "South Africa's Markram fined after bat hits fan",
-          "display": "South Africa's Markram fined after bat hits fan",
+          "display": "Markram is fined after his thrown bat hits a fan, and South Africa win anyway",
           "original": "South Africa's Markram fined after bat hits fan",
           "truncated": false,
           "lostAttribution": false,
@@ -8625,7 +8696,7 @@
           "score": 10.1,
           "addedAt": "2026-12-29T16:04:27.143Z",
           "photo": {
-            "path": "work/photos/sports/photo-sports-7.jpg",
+            "path": "work/photos/sports/own-2026-12-29-evening-sports-6.jpg",
             "credit": "Photo: ESPNcricinfo",
             "license": "publisher",
             "pageUrl": "https://www.cricinfo.com/ci/content/story/1568761.html?ex_cid=OTC-RSS",
@@ -8638,28 +8709,97 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “South Africa's Markram fined after bat hits fan”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Markram is fined after his thrown bat hits a fan, and South Africa win anyway”. The card carries the photograph published with the report.",
+          "theirHeadline": "South Africa's Markram fined after bat hits fan",
+          "ownHeadline": true,
+          "revised": 4,
+          "ours": "He admitted it and was fined, and his side went on to level the series.",
+          "looked": [
+            {
+              "say": "South Africa beat England by 191 runs at Centurion on Tuesday to level the series 1-1, Kagiso Rabada and Anrich Nortje taking four wickets each; the last Test is at Newlands in Cape Town.",
+              "from": [
+                "https://thenational.co.za/sport/2026-12-29-rabada-and-nortje-bowl-proteas-to-crushing-191-run-victory-over-england-at-centurion/",
+                "https://abcnews.com/Sports/wireStory/paceman-rabada-wrecks-england-top-order-after-south-139230464"
+              ]
+            }
+          ],
+          "coverLine": "His bat hit a fan",
+          "hook": "A batter threw his bat in anger, and it hit a fan.",
+          "ask": "What would you have done in the stand?",
+          "send": "someone who follows cricket",
+          "told": [
+            "He is Aiden Markram of South Africa, out to the first ball of Jofra Archer's spell on the second evening at Centurion.",
+            "When he got to the dressing room he threw the bat, which bounced over a fence and struck an England supporter on the arm.",
+            "South Africa's team manager apologised at once, and Markram admitted it, so he is fined and takes one demerit point.",
+            "His side won all the same, by 191 runs, as Kagiso Rabada and Anrich Nortje took four wickets each.",
+            "So the series stands at one each, with the last Test to come in Cape Town."
+          ],
+          "toldAt": "2026-12-29T19:48:56.106Z",
+          "whole": {
+            "news": "South Africa's team manager apologised at once, and Markram admitted it, so he is fined and takes one demerit point.",
+            "matters": "His side won all the same, by 191 runs, as Kagiso Rabada and Anrich Nortje took four wickets each."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "threw",
+              "kind": "list",
+              "title": "What happened",
+              "items": [
+                {
+                  "label": "Out to the first ball"
+                },
+                {
+                  "label": "He threw his bat"
+                },
+                {
+                  "label": "It struck a supporter on the arm"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "fined",
+              "kind": "number",
+              "big": "1 demerit point",
+              "small": "four in two years bring a ban",
+              "icon": "scale"
+            },
+            {
+              "say": 4,
+              "word": "191",
+              "kind": "number",
+              "big": "191 runs",
+              "small": "South Africa's winning margin",
+              "icon": "trophy"
+            },
+            {
+              "say": 5,
+              "word": "series",
+              "kind": "list",
+              "title": "The series",
+              "items": [
+                {
+                  "label": "One Test each"
+                },
+                {
+                  "label": "The last is in Cape Town"
+                }
+              ]
+            }
+          ],
+          "pagesAt": "2026-12-29T19:48:56.215Z",
+          "picturePages": [
+            "now:https://www.bbc.co.uk/sport/cricket/articles/cq233ngvy10go",
+            "now:https://timesofindia.indiatimes.com/sports/cricket/news/boxing-day-test-south-africa-roar-back-with-191-run-thrashing-of-england-to-level-series-1-1/a",
+            "now:https://thenational.co.za/sport/2026-12-29-rabada-and-nortje-bowl-proteas-to-crushing-191-run-victory-over-england-at-centurion/",
+            "now:https://abcnews.com/Sports/wireStory/paceman-rabada-wrecks-england-top-order-after-south-139230464",
+            "https://en.wikipedia.org/wiki/Aiden_Markram",
+            "https://en.wikipedia.org/wiki/Centurion_Park"
+          ]
         }
       ],
       "posts": [
-        {
-          "kind": "carousel",
-          "id": "sports-1",
-          "story": "Lions hold off late Giants surge for 17-10 victory",
-          "files": [
-            "data/editions/2026-12-29-evening/sports/1/slide-1.jpg",
-            "data/editions/2026-12-29-evening/sports/1/slide-2.jpg",
-            "data/editions/2026-12-29-evening/sports/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-29-evening/sports/1/slide-1.jpg",
-          "small": "data/editions/2026-12-29-evening/sports/1/small.jpg",
-          "drawn": "2026-12-29T12:05:24.650Z",
-          "alts": "data/editions/2026-12-29-evening/sports/1/alt.json",
-          "caption": "data/editions/2026-12-29-evening/caption-sports-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
         {
           "kind": "carousel",
           "id": "sports-2",
@@ -8682,26 +8822,8 @@
         },
         {
           "kind": "carousel",
-          "id": "sports-3",
-          "story": "Cristiano Ronaldo urges world leaders to ‘stop the wars’",
-          "files": [
-            "data/editions/2026-12-29-evening/sports/3/slide-1.jpg",
-            "data/editions/2026-12-29-evening/sports/3/slide-2.jpg",
-            "data/editions/2026-12-29-evening/sports/3/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-29-evening/sports/3/slide-1.jpg",
-          "small": "data/editions/2026-12-29-evening/sports/3/small.jpg",
-          "drawn": "2026-12-29T13:04:09.156Z",
-          "alts": "data/editions/2026-12-29-evening/sports/3/alt.json",
-          "caption": "data/editions/2026-12-29-evening/caption-sports-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "sports-4",
-          "story": "Asian Games double medallist Harmilan Bains trades running track for wrestling ring, earns WWE tryout call",
+          "story": "Harmilan Bains, double Asian Games medallist, gets a call from WWE",
           "files": [
             "data/editions/2026-12-29-evening/sports/4/slide-1.jpg",
             "data/editions/2026-12-29-evening/sports/4/slide-2.jpg",
@@ -8711,7 +8833,7 @@
           ],
           "cover": "data/editions/2026-12-29-evening/sports/4/slide-1.jpg",
           "small": "data/editions/2026-12-29-evening/sports/4/small.jpg",
-          "drawn": "2026-12-29T14:03:58.560Z",
+          "drawn": "2026-12-29T19:47:51.709Z",
           "alts": "data/editions/2026-12-29-evening/sports/4/alt.json",
           "caption": "data/editions/2026-12-29-evening/caption-sports-4.txt",
           "commentOn": "",
@@ -8741,7 +8863,7 @@
         {
           "kind": "carousel",
           "id": "sports-6",
-          "story": "South Africa's Markram fined after bat hits fan",
+          "story": "Markram is fined after his thrown bat hits a fan, and South Africa win anyway",
           "files": [
             "data/editions/2026-12-29-evening/sports/6/slide-1.jpg",
             "data/editions/2026-12-29-evening/sports/6/slide-2.jpg",
@@ -8751,7 +8873,7 @@
           ],
           "cover": "data/editions/2026-12-29-evening/sports/6/slide-1.jpg",
           "small": "data/editions/2026-12-29-evening/sports/6/small.jpg",
-          "drawn": "2026-12-29T16:05:06.415Z",
+          "drawn": "2026-12-29T19:48:34.821Z",
           "alts": "data/editions/2026-12-29-evening/sports/6/alt.json",
           "caption": "data/editions/2026-12-29-evening/caption-sports-6.txt",
           "commentOn": "",
@@ -9086,7 +9208,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “MSMEs lifeline of Indian economy: Karnataka Governor”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “MSMEs lifeline of Indian economy: Karnataka Governor”. The card carries the photograph published with the report.",
+          "withdrawn": "A governor's speech: talk, not news"
         },
         {
           "headline": "Google says hackers stole code linked to Gemini AI models over Christmas",
@@ -9202,26 +9325,6 @@
         }
       ],
       "posts": [
-        {
-          "kind": "carousel",
-          "id": "business-1",
-          "story": "MSMEs lifeline of Indian economy: Karnataka Governor",
-          "files": [
-            "data/editions/2026-12-29-evening/business/1/slide-1.jpg",
-            "data/editions/2026-12-29-evening/business/1/slide-2.jpg",
-            "data/editions/2026-12-29-evening/business/1/slide-3.jpg",
-            "data/editions/2026-12-29-evening/business/1/slide-4.jpg",
-            "data/editions/2026-12-29-evening/business/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-29-evening/business/1/slide-1.jpg",
-          "small": "data/editions/2026-12-29-evening/business/1/small.jpg",
-          "drawn": "2026-12-29T14:04:03.682Z",
-          "alts": "data/editions/2026-12-29-evening/business/1/alt.json",
-          "caption": "data/editions/2026-12-29-evening/caption-business-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
         {
           "kind": "carousel",
           "id": "business-2",
@@ -9365,30 +9468,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Amitabh Bachchan reportedly offers Rs 200 crore to settle Jalsa ownership dispute, Ramola turns it down”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Amitabh Bachchan reportedly offers Rs 200 crore to settle Jalsa ownership dispute, Ramola turns it down”. The card carries the photograph published with the report.",
+          "withdrawn": "A family's property dispute, 'reportedly': gossip nobody has shown"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "entertainment-1",
-          "story": "Amitabh Bachchan reportedly offers Rs 200 crore to settle Jalsa ownership dispute, Ramola turns it down",
-          "files": [
-            "data/editions/2026-12-29-evening/entertainment/1/slide-1.jpg",
-            "data/editions/2026-12-29-evening/entertainment/1/slide-2.jpg",
-            "data/editions/2026-12-29-evening/entertainment/1/slide-3.jpg",
-            "data/editions/2026-12-29-evening/entertainment/1/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-29-evening/entertainment/1/slide-1.jpg",
-          "small": "data/editions/2026-12-29-evening/entertainment/1/small.jpg",
-          "drawn": "2026-12-29T14:04:07.946Z",
-          "alts": "data/editions/2026-12-29-evening/entertainment/1/alt.json",
-          "caption": "data/editions/2026-12-29-evening/caption-entertainment-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     },
     {
       "id": "science",
@@ -9543,24 +9627,10 @@
     }
   ],
   "warnings": [
-    "INDIA: also carried by Deccan Herald — not counted as corroboration.",
-    "INDIA: \"UP Politics: Congress-SP Seat Sharing Deadlo…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Samajwadi Party and Congress hit deadlock on seat sharing amid alliance tensions in Uttar Pradesh elections”.",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: no photo — every candidate failed to download (only 9 KB — furniture, not a photograph)",
-    "INDIA: \"India’s Electronics Exports Surge To Rs 4.24…\" — The headline keeps this as somebody’s account; ANI News states it as fact: “India's electronics exports surge nearly 30% to Rs 4.24 lakh crore in FY26 as manufacturing expands”.",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: \"Jaipur Child Exploitation Case: 500 GB Data,…\" — The second card says “massive” — a verdict on the event. It is the outlet’s word.",
-    "INDIA: \"Jaipur Child Exploitation Case: 500 GB Data,…\" — The headline keeps this as somebody’s account; The Tribune states it as fact: “Jaipur child abuse case: 40 GB data, videos of 25 children found on devices seized from US couple”.",
     "INDIA: \"Jharkhand SIR: Final electoral roll lists 2.…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Jharkhand final electoral roll lists 2.30 crore voters; 45.27 lakh names deleted”.",
-    "INDIA: also carried by www.thehawk.in — not counted as corroboration.",
-    "INDIA: \"DRDO successfully tests advanced Pinaka long…\" — The headline keeps this as somebody’s account; Lokmat Times states it as fact: “DRDO successfully test-fires Pinaka Long Range Guided Rocket from Chandipur”.",
-    "INDIA: \"Irdai grants licence to Jio Allianz General …\" — CNBC TV18 is owned by Reliance Industries, and this story is about “Jio”. It is not counted as an independent check.",
-    "INDIA: the only picture any outlet offered is 600×338 — smaller than the card, so it will look soft.",
-    "INTERNATIONAL: \"Cuba’s Raúl Castro tells family to kill him …\" — The headline keeps this as somebody’s account; The Telegraph states it as fact: “Raul Castro instructs family to kill him if US tries to take him alive”.",
-    "INTERNATIONAL: \"Cuba’s Raúl Castro tells family to kill him …\" — Told only by Indian outlets (The Indian Express, Hindustan Times) — no outlet from any other country is among the sources.",
-    "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
     "INTERNATIONAL: \"Gunmen kill at least 34 people in Mozambique…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “At least 34 killed in IS attack on church in northern Mozambique”.",
     "INTERNATIONAL: \"Gunmen kill at least 34 people in Mozambique…\" — The Straits Times and Reuters carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
@@ -9584,9 +9654,8 @@
     "TECHNOLOGY: no photo — no picture — the owner’s choice",
     "BUSINESS: also carried by The Straits Times — not counted as corroboration.",
     "BUSINESS: no photo — every candidate failed to download (only 5 KB — furniture, not a photograph; HTTP 401)",
-    "ENTERTAINMENT: \"Amitabh Bachchan reportedly offers Rs 200 cr…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Big B offers MASSIVE Rs 2 billion to settle Jalsa ownership dispute with Ramola Bachchan”.",
     "SCIENCE & HEALTH: \"Be vigilant for end-of-year heart attack spi…\" — The headline keeps this as somebody’s account; The Independent states it as fact: “Twixmas heart attack warning as NHS sees New Year’s eve spike”.",
-    "33 of 46 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "20 of 30 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-29T16:04:27.143Z",
   "revisedAt": "2026-12-29T19:45:41.679Z"
