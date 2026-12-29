@@ -6296,7 +6296,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-29T20:02:07.545Z",
+            "at": "2026-12-29T20:55:48.662Z",
             "made": "world-6-moving"
           },
           "openWith": "RTRMADP_3_ISRAEL"
@@ -8640,11 +8640,11 @@
           "caption": "data/editions/2026-12-29-evening/caption-world-6-moving.txt",
           "alts": "",
           "coverKey": "1|75,000 killed in Gaza",
-          "drawn": "2026-12-29T20:02:07.545Z",
+          "drawn": "2026-12-29T20:55:48.662Z",
           "seconds": 39,
           "checked": null,
           "motion": {
-            "made": "2026-12-29T20:02:07.545Z",
+            "made": "2026-12-29T20:55:48.662Z",
             "script": "The ministry says the count leaves out those who died of cold, hunger or disease.",
             "headline": "Gaza’s health ministry says 75,000 people have been killed since the war began",
             "figures": [
@@ -8656,7 +8656,7 @@
             "cut": 3,
             "form": 22,
             "signOff": "Follow us for more.",
-            "asked": "[null,[{\"match\":\"RTRMADP_3_ISRAEL\",\"say\":1,\"word\":\"worker\",\"again\":true},{\"match\":\"adfded54\",\"say\":3,\"word\":\"ceasefire\"}],null]",
+            "asked": "[\"RTRMADP_3_ISRAEL\",[{\"match\":\"RTRMADP_3_ISRAEL\",\"say\":1,\"word\":\"worker\",\"again\":true},{\"match\":\"adfded54\",\"say\":3,\"word\":\"ceasefire\"}],null]",
             "pagesAt": "2026-12-29T02:56:06.276Z",
             "send": "someone who should know this",
             "better": [
@@ -8677,18 +8677,18 @@
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 5.93,
+              "stir": 6.47,
               "quiet": true
             },
             "hook": "A health worker's death took Gaza's count to 75,000.",
             "heard": 0.9492063492063492,
-            "look": "paper",
+            "look": "frame",
             "mood": "grief",
             "music": "news bed, sombre",
             "shown": [
               [
                 0,
-                0
+                1
               ],
               [
                 4.2,
@@ -8696,7 +8696,7 @@
               ],
               [
                 6.8,
-                1
+                0
               ],
               [
                 9,
@@ -8716,11 +8716,11 @@
               ],
               [
                 16.7,
-                0
+                1
               ],
               [
                 19.1,
-                1
+                0
               ],
               [
                 21.2,
@@ -8740,7 +8740,7 @@
               ],
               [
                 29.6,
-                0
+                1
               ],
               [
                 32.8,
@@ -8823,7 +8823,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         },
         {
@@ -11651,6 +11651,6 @@
     "18 of 28 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-29T16:04:27.143Z",
-  "revisedAt": "2026-12-29T20:54:52.746Z",
+  "revisedAt": "2026-12-29T20:55:48.662Z",
   "checkedAt": "2026-12-29T16:04:27.143Z"
 }
