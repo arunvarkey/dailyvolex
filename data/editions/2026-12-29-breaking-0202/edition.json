@@ -252,7 +252,7 @@
       "stories": [
         {
           "headline": "Putin admits Russian missile crossed into Finland last week in an ‘unintentional’ incident",
-          "display": "Putin admits Russian missile crossed into Finland last week in an ‘unintentional’ incident",
+          "display": "Moscow blames a technical fault for the missile Finland shot down",
           "original": "Putin admits Russian missile crossed into Finland last week in an ‘unintentional’ incident",
           "truncated": false,
           "lostAttribution": false,
@@ -368,14 +368,145 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Putin admits Russian missile crossed into Finland last week in an ‘unintentional’ incident”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Moscow blames a technical fault for the missile Finland shot down”.",
+          "theirHeadline": "Putin admits Russian missile crossed into Finland last week in an ‘unintentional’ incident",
+          "ownHeadline": true,
+          "revised": 9,
+          "development": "On December 28 Putin confirmed that the missile was Russian, and said sorry to Finland.",
+          "ours": "Finland shot it down over a forest last week, and its president wants a full account from Moscow.",
+          "looked": [
+            {
+              "say": "Vladimir Putin told Finland's president, Alexander Stubb, on Monday that the missile was Russian and had flown in because of a technical fault. He said sorry for it, and called it unintentional.",
+              "from": [
+                "https://www.ynetnews.com/article/qoqi38tyv",
+                "https://www.washingtonpost.com/world/2026/12/28/putin-tells-finlands-president-malfunction-sent-missile-into-finnish-territory/"
+              ]
+            },
+            {
+              "say": "Finnish jets shot down the Russian cruise missile over a forest on Wednesday, December 23. It was the first such shooting-down over Finland since World War Two.",
+              "from": [
+                "https://www.spokesman.com/stories/2026/dec/28/putin-admits-russian-missile-strayed-into-finland-/",
+                "https://www.koreatimes.co.kr/world/20261229/putin-confirms-russian-missile-crossed-into-finland-last-week-in-unintentional-incident"
+              ]
+            },
+            {
+              "say": "Stubb says Russian forces had tried to shoot the missile down themselves, over Lake Ladoga, and failed.",
+              "from": [
+                "https://www.pbs.org/newshour/world/putin-calls-russian-missile-crossing-into-finland-an-unintentional-incident",
+                "https://www.france24.com/en/europe/20261228-putin-blames-technical-malfunction-russian-missile-finland-airspace-president-says"
+              ]
+            },
+            {
+              "say": "Stubb says there is no sign that it was aimed at Finland. Border officials of the two countries are to meet on Tuesday.",
+              "from": [
+                "https://www.themoscowtimes.com/2026/12/28/putin-blames-technical-malfunction-for-missile-entering-finland-in-call-with-a812625",
+                "https://www.scmp.com/news/world/europe/article/3379595/finnish-president-says-putin-blames-technical-malfunction-missile-entering-finland"
+              ]
+            },
+            {
+              "say": "Finland joined NATO in 2023. Its members promise to defend each other.",
+              "from": [
+                "https://abcnews.com/International/wireStory/putin-confirms-russian-missile-crossed-finland-week-unintentional-139215568",
+                "https://www.wbaltv.com/article/putin-russian-missile-finland-unintentional-incident/74804786"
+              ]
+            }
+          ],
+          "coverLine": "Putin says sorry to Finland",
+          "hook": "Putin said sorry to Finland for a Russian missile.",
+          "send": "someone who lives in Finland",
+          "told": [
+            "It flew in on December 23, and Finnish jets shot it down over a forest, the first time that had happened there since World War Two.",
+            "On Monday Vladimir Putin told Finland's president, Alexander Stubb, that it was a technical fault, and that nobody had meant it.",
+            "But Stubb says Russian forces had already tried to shoot it down themselves, over Lake Ladoga, and failed.",
+            "It matters because Finland is now in NATO, whose members promise to defend each other.",
+            "Stubb sees no sign that it was aimed at his country, and border officials from both sides meet on Tuesday."
+          ],
+          "toldAt": "2026-12-29T02:03:39.557Z",
+          "whole": {
+            "news": "On Monday Vladimir Putin told Finland's president, Alexander Stubb, that it was a technical fault, and that nobody had meant it.",
+            "matters": "It matters because Finland is now in NATO, whose members promise to defend each other."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "forest",
+              "kind": "number",
+              "big": "December 23",
+              "small": "the missile is shot down",
+              "icon": "plane"
+            },
+            {
+              "say": 2,
+              "word": "technical",
+              "kind": "list",
+              "title": "What Finland was told",
+              "items": [
+                {
+                  "label": "The missile was Russian"
+                },
+                {
+                  "label": "It was a technical fault"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "Ladoga",
+              "kind": "map",
+              "map": "world",
+              "marks": [
+                {
+                  "id": "fi",
+                  "label": "Finland",
+                  "ll": [
+                    62,
+                    26
+                  ]
+                },
+                {
+                  "id": "ru",
+                  "label": "Lake Ladoga",
+                  "ll": [
+                    60.8,
+                    31.5
+                  ]
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "NATO",
+              "kind": "list",
+              "title": "In NATO since 2023",
+              "items": [
+                {
+                  "label": "Finland is a member"
+                },
+                {
+                  "label": "They defend each other"
+                }
+              ]
+            }
+          ],
+          "pagesAt": "2026-12-29T02:04:05.969Z",
+          "picturePages": [
+            "now:https://www.pbs.org/newshour/world/putin-calls-russian-missile-crossing-into-finland-an-unintentional-incident",
+            "now:https://www.koreatimes.co.kr/world/20261229/putin-confirms-russian-missile-crossed-into-finland-last-week-in-unintentional-incident",
+            "now:https://www.wbaltv.com/article/putin-russian-missile-finland-unintentional-incident/74804786",
+            "now:https://www.ynetnews.com/article/qoqi38tyv",
+            "now:https://www.france24.com/en/europe/20261228-putin-blames-technical-malfunction-russian-missile-finland-airspace-president-says",
+            "now:https://www.themoscowtimes.com/2026/12/28/putin-blames-technical-malfunction-for-missile-entering-finland-in-call-with-a812625",
+            "now:https://www.scmp.com/news/world/europe/article/3379595/finnish-president-says-putin-blames-technical-malfunction-missile-entering-finland",
+            "now:https://abcnews.com/International/wireStory/putin-confirms-russian-missile-crossed-finland-week-unintentional-139215568",
+            "now:https://www.spokesman.com/stories/2026/dec/28/putin-admits-russian-missile-strayed-into-finland-/"
+          ]
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "Putin admits Russian missile crossed into Finland last week in an ‘unintentional’ incident",
+          "story": "Moscow blames a technical fault for the missile Finland shot down",
           "files": [
             "data/editions/2026-12-29-breaking-0202/world/1/slide-1.jpg",
             "data/editions/2026-12-29-breaking-0202/world/1/slide-2.jpg",
@@ -383,7 +514,7 @@
           ],
           "cover": "data/editions/2026-12-29-breaking-0202/world/1/slide-1.jpg",
           "small": "data/editions/2026-12-29-breaking-0202/world/1/small.jpg",
-          "drawn": "2026-12-29T02:02:31.898Z",
+          "drawn": "2026-12-29T02:03:51.285Z",
           "alts": "data/editions/2026-12-29-breaking-0202/world/1/alt.json",
           "caption": "data/editions/2026-12-29-breaking-0202/caption-world-1.txt",
           "commentOn": "",
@@ -394,8 +525,10 @@
     }
   ],
   "warnings": [
-    "\"Putin admits Russian missile crossed into Fi…\" — The headline keeps this as somebody’s account; Dawn states it as fact: “Putin admits Russian missile entered Finland”.",
+    "\"Moscow blames a technical fault for the miss…\" — The headline keeps this as somebody’s account; Dawn states it as fact: “Putin admits Russian missile entered Finland”.",
     "no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "Feeds that failed: reuters-world: HTTP 429; gnews-nation: HTTP 429; barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it"
-  ]
+  ],
+  "revisedAt": "2026-12-29T02:03:48.509Z",
+  "checkedAt": "2026-12-29T02:02:16.546Z"
 }
