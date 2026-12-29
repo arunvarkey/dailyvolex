@@ -982,7 +982,7 @@
             "gallery:https://commons.wikimedia.org/wiki/Category:Zoji_La"
           ],
           "moving": {
-            "at": "2026-12-29T20:42:23.227Z",
+            "at": "2026-12-29T21:06:29.899Z",
             "made": "india-3-moving"
           },
           "hadPictures": [
@@ -999,6 +999,21 @@
             {
               "url": "https://www.deccanchronicle.com/h-upload/2026/12/26/2131739-jammu-and-kashmir.jpg",
               "page": "https://www.asianage.com/nation/nine-killed-several-missing-as-avalanches-landslides-wreak-havoc-across-jk-and-ladakh-2017626"
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/SnowCutting.jpg/1920px-SnowCutting.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Zoji_La",
+              "file": true
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Kargil_War_Memorial%2C_Operation_Vijay.jpg/1920px-Kargil_War_Memorial%2C_Operation_Vijay.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Dras",
+              "file": true
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Drasvalley.JPG/1920px-Drasvalley.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Dras",
+              "file": true
             }
           ],
           "photoPassed": [
@@ -4897,11 +4912,11 @@
           "caption": "data/editions/2026-12-29-evening/caption-india-3-moving.txt",
           "alts": "",
           "coverKey": "1|Alive after four days under snow",
-          "drawn": "2026-12-29T20:42:23.227Z",
+          "drawn": "2026-12-29T21:06:29.899Z",
           "seconds": 36,
           "checked": null,
           "motion": {
-            "made": "2026-12-29T20:42:23.227Z",
+            "made": "2026-12-29T21:06:29.899Z",
             "script": "Another man, Nawaz, was found alive a day earlier, after three days under the snow.",
             "headline": "Buried in snow for four days, a driver is pulled out alive in Drass",
             "figures": [
@@ -4912,7 +4927,7 @@
             "cut": 3,
             "form": 22,
             "signOff": "Follow us for more.",
-            "asked": "[null,null,null]",
+            "asked": "[null,null,null,[{\"match\":\"2131739-jammu\",\"at\":0.72,\"top\":0.5}],{\"where\":\"none\"}]",
             "pagesAt": "2026-12-29T20:23:48.393Z",
             "send": "someone who drives mountain roads",
             "better": [
@@ -4929,21 +4944,16 @@
               "asks": 2,
               "mine": 0.43,
               "twoshot": 1,
-              "dated": 1,
+              "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 2.4,
+              "stir": 2.39,
               "quiet": false
             },
             "hook": "Rescuers found him alive under ten feet of snow.",
-            "strap": {
-              "where": "Srinagar",
-              "on": 2,
-              "opens": 2
-            },
             "heard": 0.9362433862433863,
-            "look": "top",
+            "look": "frame",
             "mood": "serious",
             "music": "news bed, standard",
             "shown": [
@@ -4969,11 +4979,11 @@
               ],
               [
                 14,
-                3
+                6
               ],
               [
                 17.4,
-                0
+                3
               ],
               [
                 20.1,
@@ -4981,23 +4991,23 @@
               ],
               [
                 22.5,
-                4
+                7
               ],
               [
                 24.2,
-                5
+                8
               ],
               [
                 26.9,
-                5
+                8
               ],
               [
                 29.2,
-                6
+                9
               ],
               [
                 31.2,
-                6
+                9
               ]
             ],
             "partsAt": [
@@ -5080,13 +5090,34 @@
                 "pageUrl": "https://www.asianage.com/nation/nine-killed-several-missing-as-avalanches-landslides-wreak-havoc-across-jk-and-ladakh-2017626",
                 "look": "ad0c7874e9c3f3e7",
                 "middle": "8d1c7a64e9c3f3e3"
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/SnowCutting.jpg/1920px-SnowCutting.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Zoji_La",
+                "look": "2298cc34e0606070",
+                "middle": "51148eb6e2d2f270",
+                "file": true
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Kargil_War_Memorial%2C_Operation_Vijay.jpg/1920px-Kargil_War_Memorial%2C_Operation_Vijay.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Dras",
+                "look": "cffff4734384240b",
+                "middle": "7ffef6734382a420",
+                "file": true
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Drasvalley.JPG/1920px-Drasvalley.JPG?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Dras",
+                "look": "6f7f1e82636f5c50",
+                "middle": "ffff1f01e16f9e90",
+                "file": true
               }
             ],
             "ear": {
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         },
         {
@@ -11810,6 +11841,6 @@
     "18 of 28 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-29T16:04:27.143Z",
-  "revisedAt": "2026-12-29T21:05:08.503Z",
+  "revisedAt": "2026-12-29T21:06:29.899Z",
   "checkedAt": "2026-12-29T16:04:27.143Z"
 }
