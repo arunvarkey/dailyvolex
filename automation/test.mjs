@@ -3691,6 +3691,13 @@ ok('furniture is skipped rather than returned', (() => {
 })());
 ok('a query string does not make a logo a photograph',
   isFurniture('https://x.com/logo.png?v=3'), 'the path is what is checked');
+// 29 December 2026: Wikipedia's 500-wide copies held two Reels under "sharper pictures".
+ok('a small copy of a Wikipedia photograph is asked for 1,920 across first, then whole; a big one is left as it is', (() => {
+  const v = biggerVariants('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/LVM3_M3%2C_OneWeb_India-2_campaign_04.webp/500px-LVM3_M3%2C_OneWeb_India-2_campaign_04.webp?utm_source=en.wikipedia.org');
+  return v[0] === 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/LVM3_M3%2C_OneWeb_India-2_campaign_04.webp/1920px-LVM3_M3%2C_OneWeb_India-2_campaign_04.webp?utm_source=en.wikipedia.org'
+    && v[1] === 'https://upload.wikimedia.org/wikipedia/commons/7/7f/LVM3_M3%2C_OneWeb_India-2_campaign_04.webp'
+    && !biggerVariants('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Clean_Room.jpg/1920px-Clean_Room.jpg').some(x => /wikimedia/.test(x));
+})());
 // 29 December 2026: three pictures that were taken out of Reels by hand, each known by its own address.
 ok('a picture served with a mark laid over it, a screenshot with a name before the word, and a reporter\'s own portrait are not pictures of the news',
   isFurniture('https://dam.mediacorp.sg/image/upload/s---IbBccSD--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/x.jpg')

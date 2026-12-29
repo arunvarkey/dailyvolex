@@ -455,6 +455,11 @@ export function biggerVariants(url) {
   // TownNews (hundreds of local papers): the whole photograph is kept, and ?crop= cuts a card from it — which took the
   // top off a woman's head in the pelican's Reel (2026-12-22).
   if (/^https?:\/\/bloximages\.[^/]*townnews\.com\/[^?]+\?(?:.*&)?crop=/i.test(u)) return [u.replace(/\?.*$/, '')];
+  // Wikipedia's pages show a photograph 500 across, or 960, and keep the whole of it one folder up: a 500-wide rocket held the
+  // capsule's Reel under "sharper pictures", and a 500-wide batter the thrown bat's (2026-12-29). A copy 1,920 across is asked for
+  // first (it is refused where the photograph is smaller than that), and then the photograph as it was sent in.
+  const wiki = /^(https?:\/\/(?:thumb|upload)\.wikimedia\.org\/wikipedia\/[\w-]+\/)thumb\/(\w\/\w\w\/[^/]+)\/(\d{2,4})px-[^/?]+/i.exec(u);
+  if (wiki && +wiki[3] < 1280) out.push(u.replace(/\/\d{2,4}px-/, '/1920px-'), `https://upload.wikimedia.org/wikipedia/${/wikipedia\/([\w-]+)\//.exec(u)[1]}/${wiki[2]}`);
   // Phys.org sends 800 across from its first shelf and keeps the whole photograph on another (Curiosity's selfie, 2026-12-27).
   const phys = /^https?:\/\/scx\d\.b-cdn\.net\/csz\/news\/\w+\/(\d{4}\/[^/?]+)$/i.exec(u);
   if (phys) out.push(`https://scx2.b-cdn.net/gfx/news/hires/${phys[1]}`);
