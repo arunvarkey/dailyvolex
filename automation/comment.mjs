@@ -132,9 +132,13 @@ const said = (e, k) => C.redact(String(e?.message || e), k.ig, k.fb, k.th, k.pag
 async function accounts(k) {
   const out = {};
   const ask = (base, p, q) => graph(base, p, q);
-  if (k.ig) {
-    out.instagram = { token: k.ig, me: {} };
-    try { if (k.igUser) out.instagram.me = { username: (await ask(GRAPH, k.igUser, { fields: 'username', access_token: k.ig })).username }; } catch { /* asked below */ }
+  if (k.ig || k.page) {
+    // The key that posts was never given leave to read what is said under a post; the owner's newer one was (28 December 2026).
+    // The newer one is asked first, and the older one where it does not answer: a dead key must not hide a working one (lib/comments.mjs, keysFor).
+    out.instagram = { token: k.ig || k.page, me: {} };
+    for (const key of C.keysFor('instagram', k)) {
+      try { if (k.igUser) { out.instagram.me = { username: (await ask(GRAPH, k.igUser, { fields: 'username', access_token: key })).username }; out.instagram.token = key; break; } } catch { /* the next one, or asked below */ }
+    }
   }
   if (k.page || k.fb || k.ig) {
     const { findPage } = await import('./lib/facebook.mjs');

@@ -351,3 +351,8 @@ export function redact(s, ...tokens) {
 }
 
 export { storyText };
+
+
+/* Which keys are tried for a platform's comments, in order. Instagram's are read with the owner's newer key first (it has
+   instagram_manage_comments; the one that posts has not), then with the one that posts. Pure. */
+export const keysFor = (platform, k = {}) => (platform === 'instagram' ? [k.page, k.ig] : platform === 'facebook' ? [k.page, k.fb || k.ig] : [k.th]).filter(Boolean);

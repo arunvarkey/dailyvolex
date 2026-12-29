@@ -5688,6 +5688,13 @@ await (async () => {
 })();
 
 
+/* 29 December 2026: Instagram's comments had never been read: the key that posts has no leave for them, and the newer key was not tried. */
+await (async () => {
+  const { keysFor } = await import('./lib/comments.mjs');
+  ok('Instagram comments are asked with the newer key first, then the one that posts', JSON.stringify(keysFor('instagram', { ig: 'a', page: 'b' })) === '["b","a"]' && JSON.stringify(keysFor('instagram', { ig: 'a', page: '' })) === '["a"]');
+  ok('Threads comments are asked with the Threads key alone', JSON.stringify(keysFor('threads', { ig: 'a', page: 'b', th: 'c' })) === '["c"]');
+})();
+
 /* 29 December 2026: the key that reads the numbers had run out, and the morning's figures stopped three days back without a word. */
 await (async () => {
   const { notMeasured } = await import('./lib/performance.mjs');
