@@ -494,7 +494,7 @@
             "https://en.wikipedia.org/wiki/Alexander_Stubb"
           ],
           "moving": {
-            "at": "2026-12-29T02:47:17.043Z",
+            "at": "2026-12-29T02:54:45.445Z",
             "made": "world-1-moving"
           },
           "hadPictures": [
@@ -621,11 +621,11 @@
           "caption": "data/editions/2026-12-29-breaking-0202/caption-world-1-moving.txt",
           "alts": "",
           "coverKey": "1|Putin says sorry to Finland",
-          "drawn": "2026-12-29T02:47:17.043Z",
+          "drawn": "2026-12-29T02:54:45.445Z",
           "seconds": 41,
           "checked": null,
           "motion": {
-            "made": "2026-12-29T02:47:17.043Z",
+            "made": "2026-12-29T02:54:45.445Z",
             "script": "Finland shot it down over a forest last week, and its president wants a full account from Moscow.",
             "headline": "Moscow blames a technical fault for the missile Finland shot down",
             "figures": [],
@@ -634,7 +634,7 @@
             "cut": 3,
             "form": 22,
             "signOff": "Follow us for more.",
-            "asked": "[\"28569b1c-c694\",[{\"match\":\"hn-435-flight\",\"say\":1,\"word\":\"It\"},{\"match\":\"kh101_Finland\",\"say\":1,\"word\":\"forest\"},{\"match\":\"f2376d84-4f7a\",\"say\":2,\"word\":\"Monday\"},{\"match\":\"ca52de1561c7\",\"say\":4,\"word\":\"matters\"},{\"match\":\"kh101_Finland\",\"say\":5,\"word\":\"aimed\",\"again\":true},{\"match\":\"hn-435-flight\",\"say\":3,\"word\":\"But\",\"again\":true}],null,{\"only\":[\"28569b1c-c694\",\"f2376d84-4f7a\",\"kh101_Finland\",\"ca52de1561c7\",\"hn-435-flight\",\"Alexander_Stubb_arrives\"]}]",
+            "asked": "[\"28569b1c-c694\",[{\"match\":\"hn-435-flight\",\"say\":1,\"word\":\"It\"},{\"match\":\"kh101_Finland\",\"say\":1,\"word\":\"forest\"},{\"match\":\"f2376d84-4f7a\",\"say\":2,\"word\":\"Monday\",\"again\":true},{\"match\":\"f2376d84-4f7a\",\"say\":3,\"word\":\"But\",\"again\":true},{\"match\":\"ca52de1561c7\",\"say\":4,\"word\":\"matters\"},{\"match\":\"kh101_Finland\",\"say\":5,\"word\":\"aimed\",\"again\":true}],null,[{\"match\":\"kh101_Finland\",\"at\":0.56,\"top\":0.7}],{\"only\":[\"28569b1c-c694\",\"f2376d84-4f7a\",\"kh101_Finland\",\"ca52de1561c7\",\"hn-435-flight\",\"Alexander_Stubb_arrives\"]}]",
             "pagesAt": "2026-12-29T02:25:59.770Z",
             "send": "someone who lives in Finland",
             "better": [
@@ -660,7 +660,7 @@
             },
             "hook": "Putin said sorry to Finland for a Russian missile.",
             "heard": 0.9377187627187628,
-            "look": "frame",
+            "look": "paper",
             "mood": "conflict",
             "music": "news bed, urgent",
             "shown": [
@@ -702,7 +702,7 @@
               ],
               [
                 19.9,
-                4
+                1
               ],
               [
                 22.3,
@@ -839,7 +839,7 @@
               "heard": 0.982,
               "bad": []
             },
-            "tries": 3
+            "tries": 4
           }
         }
       ]
@@ -850,6 +850,6 @@
     "no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "Feeds that failed: reuters-world: HTTP 429; gnews-nation: HTTP 429; barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it"
   ],
-  "revisedAt": "2026-12-29T02:47:17.043Z",
+  "revisedAt": "2026-12-29T02:54:45.445Z",
   "checkedAt": "2026-12-29T02:02:16.546Z"
 }
