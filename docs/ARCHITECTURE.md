@@ -4290,6 +4290,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
    within the hour: four Indian stories without a share, of 440 people, had marked home news down by a third. Nothing is learnt now of a kind that so few have
    seen that five shares could not be expected of it (`MIN_EXPECTED`, lib/performance.mjs); that weight was put back.
 
+261. **Twelve a day** (29 December 2026, the owner: "Yes, 12 best a day"). `choose` (lib/auto.mjs) counts the Reels out and lined up in India's day, whoever sent
+   them, and stops at twelve; while fewer than half of the day's are India's, India's newest goes first. Of the first 115 Reels Instagram told us of, each was
+   shown to about 110 people whatever the number that day, so fewer costs few views; what is won is the time for an opening people stay for.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

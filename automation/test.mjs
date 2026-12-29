@@ -12617,6 +12617,10 @@ ok('and the word above the headline follows the desk',
     && /only for before/.test(A.stillGoes({ state: on, said: { on: true }, notice: { state: 'open' }, owner: 'o', story: { goBy: day + '03:00:00Z' }, post: {}, now: day + '03:21:00Z' }).why)
     && !/only for before/.test(A.stillGoes({ state: on, said: { on: true }, notice: { state: 'open' }, owner: 'o', story: { goBy: day + '03:00:00Z' }, post: {}, now: day + '03:00:02Z' }).why)
     && !/only for before/.test(A.stillGoes({ state: on, said: { on: true }, notice: { state: 'open' }, owner: 'o', story: { goBy: day + '03:00:00Z' }, post: {}, now: day + '03:05:30Z' }).why));
+  { const gone = (n, section, at = day + '00:10:00Z') => Array.from({ length: n }, () => ({ at, section }));   // "Yes, 12 best a day" (the owner, 29 December 2026)
+    ok('no more than twelve go in one of India\'s days, the owner\'s own counted, and half are India\'s', go([reel('a', 'india'), reel('b', 'world')], { out: gone(12, 'world') }) === '' && go([reel('a', 'india'), reel('b', 'world')], { out: gone(11, 'world') }) === 'a'
+      && go([reel('a', 'india'), reel('b', 'world')], { out: gone(12, 'world', '2026-12-23T10:00:00Z') }) === 'a,b' && go([reel('w', 'world'), reel('s', 'sports'), reel('i', 'india')], { out: gone(3, 'world') }) === 'i,w'
+      && go([reel('w', 'world'), reel('s', 'sports'), reel('i', 'india')], { out: gone(4, 'india') }) === 'w,s' && /TWELVE_A_DAY/.test(readFileSync(join(TEST_ROOT, 'automation/auto.mjs'), 'utf8'))); }
   ok('what the owner lined up for the hour themselves counts', go([reel('a', 'india'), reel('b', 'world')], { lined: [day + '01:30:00Z'] }) === 'a' && go([reel('a', 'india')], { lined: [day + '01:30:00Z', day + '01:35:00Z'] }) === ''
     && go([reel('a', 'india')], { lined: [day + '13:30:00Z', day + '14:00:00Z'] }) === 'a');
   ok('one picked before is never picked again: it was stopped, or may be on Instagram all the same', go([reel('a', 'india'), reel('b', 'world')], { state: { slots: [{ at: 1, picks: [{ edition: '2026-12-24', post: 'a' }] }] } }) === 'b');

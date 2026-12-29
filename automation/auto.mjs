@@ -17,7 +17,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readJson } from './lib/store.mjs';
 import { lineUp, reelsOf } from './lib/board.mjs';
-import { EMPTY, asTold, choose, freeToGo, hourDue, nextHour, noticeOf, parseAsk, sayHours, sayTime, setTo, standing, stillGoes, stopFor, takeUp, toMind, waitsFor } from './lib/auto.mjs';
+import { EMPTY, asTold, choose, freeToGo, hourDue, nextHour, noticeOf, parseAsk, sayHours, sayTime, setTo, standing, stillGoes, stopFor, takeUp, toMind, waitsFor, TWELVE_A_DAY } from './lib/auto.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FILE = 'data/auto.json';
@@ -39,7 +39,10 @@ async function shelf(now) {
     const story = (s.stories || []).find(x => (x.display || x.headline) === post.story), why = waitsFor(story, post);
     return { ...r, why, waits: why.length > 0, old: !asTold(story, post), mind: toMind(story, post) };
   });
-  return { ready, lined: waiting.filter(w => w.kind !== 'cards' && !w.late).map(w => w.due) };
+  // The day's Reels, out and lined up, whoever sent them: no more than twelve go in a day (lib/auto.mjs, TWELVE_A_DAY).
+  const out = [...ledger.filter(r => r.kind === 'video' && r.posted).slice(0, 80).map(r => ({ at: r.posted, section: r.section })),
+    ...waiting.filter(w => w.kind !== 'cards' && !w.late).map(w => ({ at: w.due, section: w.section || String(w.post || w.id || '').replace(/-.*/, '') }))];
+  return { ready, lined: waiting.filter(w => w.kind !== 'cards' && !w.late).map(w => w.due), out };
 }
 
 const COMMANDS = {
@@ -67,8 +70,8 @@ const COMMANDS = {
     if (!said.on || !s.on || s.stopped || said.issue !== s.issue) return none('auto-post is off');
     const hour = hourDue({ ...s, hours: said.hours }, now);
     if (!hour) return none('no hour of it is near');
-    const { ready, lined } = await shelf(now), picks = choose({ ready, at: hour, each: said.each, lined, state: s });
-    if (!picks.length) return none(`nothing is ready to go by itself at ${sayTime(hour)}${lined.length ? ', or the owner has lined up their own' : ''}`);
+    const { ready, lined, out } = await shelf(now), picks = choose({ ready, at: hour, each: said.each, lined, state: s, out });
+    if (!picks.length) return none(`nothing is ready to go by itself at ${sayTime(hour)}${lined.length ? ', or the owner has lined up their own' : ''}${out.length >= TWELVE_A_DAY ? `, or the day has its ${TWELVE_A_DAY}` : ''}`);
     const t = takeUp(s, { hour, picks, now });
     for (const x of t.turns) if (!/^[A-Za-z0-9_.-]+$/.test(x.edition) || !/^[a-z]+-\d+(?:-[a-z0-9]+)*$/.test(x.post)) throw new Error(`${x.edition} ${x.post} is not a post's name`);
     await write(FILE, t.state);
@@ -104,11 +107,11 @@ const COMMANDS = {
 };
 
 async function nextUp() {
-  const now = Date.now(), s = await state(), { ready, lined } = await shelf(now), first = nextHour(s, now), h = nextHour(s, now, { open: true });
+  const now = Date.now(), s = await state(), { ready, lined, out } = await shelf(now), first = nextHour(s, now), h = nextHour(s, now, { open: true });
   const chosen = first !== h ? (s.slots || []).find(x => Date.parse(x.at) === first) : null;
   console.log(s.stopped ? `🔴 auto-post stopped itself ${sayTime(s.stopped.at)}: ${s.stopped.why}` : s.on ? `on: ${s.each} at ${sayHours(s.hours)} India; the next hour ${chosen ? 'to choose for ' : ''}is ${sayTime(h)}` : 'off (only the owner turns it on)');
   if (chosen) console.log(`chosen already for ${sayTime(first)}: ${chosen.picks.map(p => `${p.edition} ${p.post}`).join(', ') || 'nothing'}`);
-  const picks = choose({ ready, at: h ?? now, each: s.on ? s.each : 3, lined, state: s });
+  const picks = choose({ ready, at: h ?? now, each: s.on ? s.each : 3, lined, state: s, out });
   console.log(picks.length ? `next: look each up again before it goes —` : 'next: nothing is ready to go by itself');
   for (const r of picks) console.log(`  ${r.edition} ${r.id} — ${r.head}`);
   for (const r of ready) console.log(`${freeToGo(r, h ?? now) ? 'goes alone ' : r.waits ? 'waits      ' : 'not marked '} ${r.edition} ${r.id} — ${r.head}${r.waits ? ` (${r.why.map(w => `${w.what}: ${w.word}`).join('; ')})` : ''}`);

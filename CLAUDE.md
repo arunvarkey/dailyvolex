@@ -144,10 +144,14 @@ The rules below win over them, and nothing is ever made up.
 - **News goes out when it is ready** (2026-12-23: "whatever comes today we post
   today … there is no number to the post, send it as soon as it is ready, always,
   when there is a news we post it"). An approval posts at once, any hour; several
-  together, five minutes apart. No number a day, and nothing lined up for another
+  together, five minutes apart. Nothing lined up for another
   day. (Six a day at India's hours lasted a day and a half: it put Tuesday's news
   in Friday's.) So the reading comes first and fast: a story read and passed the
   hour it breaks is worth more than one made perfect by the evening.
+- **The 12 best Reels a day** (29 December 2026: "Yes, 12 best a day", to "Shall I cut down to the 12 best Reels a day?"; 25 to 32 had gone out, and the
+  numbers below say what each opening is worth). At least six of India, two of sport with one of them India's, the world only where it is big. The time
+  saved goes into the opening. Auto-post stops at twelve in India's day, the owner's own taps counted (`TWELVE_A_DAY`, `lib/auto.mjs`); a tap is never
+  held back, and news that breaks is still offered the hour it is ready.
 - **A Reel has 24 hours in the app** (2026-12-25: "The reels should show the time its posted in our app and the newer ones
   should come in the front if the reel is not posted by me in 24 hrs just delete it and make the next one"; that morning:
   "please clear everything everyday and bring the new ones"). Each shows when it came in, the newest is first, and one not

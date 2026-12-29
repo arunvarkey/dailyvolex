@@ -152,12 +152,19 @@ export const nextAt = (h, now = Date.now()) => { if (!/^([01]\d|2[0-3]):[0-5]\d$
    other, then the newest first, a second from another desk where there is one, and fewer by what the owner has
    already lined up for that hour themselves (`lined`, times). One picked before never is again (`state`): the owner
    stopped it, or it did not go out and may be on Instagram all the same. */
-export function choose({ ready = [], at, each = 1, lined = [], state = null }) {
+/* …and no more than TWELVE_A_DAY in one of India's days, those the owner sent themselves counted with them: "Yes, 12 best a day" (the owner,
+   29 December 2026, to "Shall I cut down to the 12 best Reels a day?"; 25 to 32 had gone out). Their own taps are never held back. Of the
+   twelve half at least are India's, so while fewer have been, India's newest goes first. `out`: { at, section } of the Reels out or lined up. */
+export const TWELVE_A_DAY = 12;
+export function choose({ ready = [], at, each = 1, lined = [], state = null, out: gone = [] }) {
   const t = ms(at), theirs = lined.filter(x => ms(x) >= t - 5 * MIN && ms(x) < t + 30 * MIN).length;
-  const want = Math.max(0, each - theirs), before = new Set((state?.slots || []).flatMap(x => x.picks || []).map(p => p.edition + '|' + p.post)),
+  const day = midnight(t), today = gone.filter(g => ms(g.at) >= day && ms(g.at) < day + DAY);
+  const want = Math.max(0, Math.min(each - theirs, TWELVE_A_DAY - today.length)), before = new Set((state?.slots || []).flatMap(x => x.picks || []).map(p => p.edition + '|' + p.post)),
     free = ready.filter(r => freeToGo(r, t) && !before.has(r.edition + '|' + r.id)).sort((a, b) => (a.by ? ms(a.by) : Infinity) - (b.by ? ms(b.by) : Infinity) || 0), out = [];
+  const home = () => today.concat(out).filter(x => x.section === 'india').length * 2 < today.length + out.length + 1;
   while (out.length < want && free.length) {
-    const i = free.findIndex(r => !out.some(o => o.section === r.section));
+    const india = !free[0].by && home() ? free.findIndex(r => !r.by && r.section === 'india' && !out.some(o => o.section === 'india')) : -1;
+    const i = india >= 0 ? india : free.findIndex(r => !out.some(o => o.section === r.section));
     out.push(free.splice(i < 0 ? 0 : i, 1)[0]);
   }
   return out;
