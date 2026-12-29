@@ -168,8 +168,7 @@ export function whyNotOpening(line, story) {
 }
 
 /* Where an opening line is like the ones people left. Counted on the 57 photographed Reels of 24 to 28 December 2026 whose numbers could be
-   read: with none of these signs 43 in 100 had gone by the third second, and 14 of 22 kept more than half; with one or more, 53 to 72, and
-   5 of 35. "They dug in Tamil Nadu, and found stairs going down" (33 left; 1,367 views); "How do you get out of Kashmir today?" (72 left).
+   read: with none of these signs 45 in 100 had gone by the third second (24 Reels); with one or more, 57 (33). "They dug in Tamil Nadu, and found stairs going down" (33 left; 1,367 views); "How do you get out of Kashmir today?" (72 left).
    The signs were chosen with the numbers in view, so they are measured again on what comes after (docs/HOURLY.md, EVERY MORNING).
    A question about something strange in itself may still be right (the insect in the 700-year-old book: 36 left): said by hand, `--strange`. Pure. */
 const HAPPENS = /\b(?:(?!need|speed|seed|feed|weed|breed|hundred|indeed)\p{L}{2,}ed|came|went|found|took|fell|broke|left|ran|won|lost|hit|dug|saw|gave|held|shot|sent|built|rose|cut|drove|swam|threw|caught|bought|sold|kept|made|got|said|told|let|put|blew|flew|grew|woke|died|stood|sank|set|beat|bit|burst|shook|stole|struck|swept|tore|wore|wrote|fought|froze|hid|led|met|paid|read|rode|sang|sat|spent|spoke|taught|thought|brought|began|became|chose|drew|ate|slid|spun|stuck|swung|wept|wound|had)\b/iu;

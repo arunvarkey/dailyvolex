@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { commonOf } from './lib/performance.mjs';
+import { weakOpening } from './lib/ours.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), at = process.argv.indexOf('--best'), best = at > 0 ? Number(process.argv[at + 1]) || 10 : 10;
 const rows = (JSON.parse(readFileSync(join(ROOT, 'data/ledger.json'), 'utf8')).posted || []).filter(r => r.kind === 'video');
 /* Whether people stay is what Instagram goes by (28 December 2026, the first 115 Reels it told us of): each is shown to about 110 people;
@@ -21,6 +22,11 @@ if (told.length) {
   const l = days ? [...new Set(told.map(day))].sort().slice(-days) : [...new Set(told.map(day))].sort();
   console.log('Instagram, who left within three seconds (under 47% is what travels):');
   for (const x of l) { const g = told.filter(r => day(r) === x); console.log(`  ${x}: ${mid(g.map(left))}% (${g.length} Reels) · views, the middle one ${mid(g.map(r => r.insights.views))} · past a thousand ${g.filter(r => r.insights.views >= 1000).length}`); }
+  // The five signs of an opening people leave (lib/ours.mjs, weakOpening), chosen on 24 to 28 December: do they hold on what came after?
+  for (const [name, is] of [['until 28 December, when they were chosen', r => day(r) <= '2026-12-28'], ['since', r => day(r) > '2026-12-28']]) {
+    const p = told.filter(r => is(r) && r.made?.words && !r.made.drawn), ok = p.filter(r => !weakOpening(r.made.words).length), not = p.filter(r => weakOpening(r.made.words).length);
+    if (p.length) console.log(`  openings, ${name}: with no weak sign ${mid(ok.map(left)) ?? '–'}% left (${ok.length}) · with one or more ${mid(not.map(left)) ?? '–'}% (${not.length})`);
+  }
   const g = told.filter(r => l.includes(day(r))).sort((a, b) => b.insights.views - a.insights.views);
   console.log('  the best:'); g.slice(0, 5).forEach(r => console.log(`   ${say(r)}`));
   console.log('  the most left:'); [...g].sort((a, b) => left(b) - left(a)).slice(0, 5).forEach(r => console.log(`   ${say(r)}`));

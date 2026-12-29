@@ -13157,5 +13157,11 @@ ok('and the word above the headline follows the desk',
   ok('and it is refused, unless somebody says why this one is different', /weak\.length && !strange\) throw/.test(told) && /s\.strange \? \[\] : weakOpening/.test(hand));
 }
 
+/* "At least two die as a block of flats collapses" had the quick bed of an alarm under it (2026-12-28). */
+{
+  const { moodOf } = await import('./lib/mood.mjs');
+  ok('people who die are a death, however it is written', moodOf({ headline: 'At least two die as a block of flats collapses in Leverkusen, Germany' }) === 'grief' && moodOf({ headline: 'The storms die down over Chennai' }) === 'alarm' && moodOf({ headline: 'A die-hard fan walks home from Kochi' }) !== 'grief');
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

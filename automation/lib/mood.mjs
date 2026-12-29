@@ -14,7 +14,7 @@
 
 const COURT = /\b(?:courts?|judges?|jailed|jail|prison|sentenc\w*|convict\w*|verdict|acquit\w*|bail|trial|guilty|tribunal|compensation|lawsuit|ruling|ruled)\b/i;
 const COURT_SHORT = /\b(?:HC|SC)\b/;   // "Gauhati HC orders…" — capitals only
-const DEATH = /\b(?:kill(?:s|ed|ing)?|dead|deaths?|died|dies|death toll|bodies|drown(?:s|ed|ing)?|massacre|mourn\w*|funeral|tragedy|perish\w*|fatal\w*|casualt(?:y|ies)|lost (?:their|his|her) lives)\b/i;
+const DEATH = /\b(?:kill(?:s|ed|ing)?|dead|deaths?|died|dies|die(?!-| down| hard| for)|death toll|bodies|drown(?:s|ed|ing)?|massacre|mourn\w*|funeral|tragedy|perish\w*|fatal\w*|casualt(?:y|ies)|lost (?:their|his|her) lives)\b/i;
 const CONFLICT = /\b(?:war|wars|airstrikes?|strikes? on|missiles?|troops|army|military|defen[cs]e|attacks?|attacked|bomb\w*|shelling|drones?|ceasefire|soldiers?|navy|militants?|terror\w*|insurgen\w*|invasion|nuclear|weapons?|warships?)\b/i;
 const CRIME = /\b(?:arrest\w*|police|charged|fraud|scam|brib\w*|smuggl\w*|raids?|seized|probe|investigat\w*|stolen|theft|robbery|custody)\b/i;
 const ALARM = /\b(?:storms?|floods?|flooding|cyclone|hurricane|typhoon|earthquake|quake|wildfires?|fire|blaze|landslides?|evacuat\w*|warning|alert|outbreak|epidemic|heatwave|drought|eruption|tsunami|crash\w*|collapse\w*|derail\w*|explosion|blast|missing|protests?|riots?|crisis)\b/i;
