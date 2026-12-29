@@ -1,0 +1,473 @@
+{
+  "id": "2026-12-29-breaking-1701",
+  "kind": "breaking",
+  "builtAt": "2026-12-29T17:01:03.089Z",
+  "pool": 2109,
+  "feedErrors": [
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2109,
+    "published": 1,
+    "refused": 1873,
+    "consideredNotChosen": 235,
+    "byRule": {
+      "older than the window": {
+        "count": 1809,
+        "samples": [
+          {
+            "title": "US strike on Havana in maps and images",
+            "source": "BBC News"
+          },
+          {
+            "title": "Democrats push war powers measure after Trump's strikes on Cuba",
+            "source": "BBC News"
+          },
+          {
+            "title": "Hasina's foiled homecoming tests India's gamble on Bangladesh",
+            "source": "BBC News"
+          },
+          {
+            "title": "One dead and five injured after California Sikh temple shooting",
+            "source": "BBC News"
+          },
+          {
+            "title": "Pope welcomes Chow Chow puppy Max to Vatican",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ukrainian pilot among four killed in plane crash near Nigerian airport",
+            "source": "BBC News"
+          },
+          {
+            "title": "Serbia's student-led movement declares victory in presidential election",
+            "source": "BBC News"
+          },
+          {
+            "title": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 43,
+        "samples": [
+          {
+            "title": "Mongolia enthrones an 11-year-old boy as its new spiritual leader, drawing China’s criticism",
+            "source": "AP News"
+          },
+          {
+            "title": "Rival leaders manoeuvre for power as Libya unity talks falter",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Iran sees ‘misunderstandings’ with Baghdad on militia control",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "2027 World Junior Championship schedule, results",
+            "source": "NHL.com"
+          },
+          {
+            "title": "What did Hasina achieve by trying to enter Bangladesh?",
+            "source": "DW"
+          },
+          {
+            "title": "BMTC to operate special bus services for New Year celebrations in Bengaluru",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Private defence is a right, revenge is not, Supreme Court on ‘encounter’ deaths",
+            "source": "The Hindu"
+          },
+          {
+            "title": "From electoral integrity to children’s internet access: Supreme Court’s defining judgments in 2026",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "not news": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "Gaza photographer: Wedding photos become reminders of life cut short",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Live Updates: Trump Says Cuba Poses ‘Direct’ Threat to U.S. as He Seeks to Justify Strikes",
+            "source": "The New York Times"
+          },
+          {
+            "title": "Winter Session of Parliament Day 6 LIVE updates: National Anti-Doping (Amendment) Bill passed in LS to criminalise supply and trafficking of banned Performance-enhancing drugs",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Watch: Delhi couple dies as SUV skids on icy road, plunges into gorge in Himachal's Kinnaur",
+            "source": "Times of India"
+          },
+          {
+            "title": "Inside Cuba's ruling circle: 7 faces who could decide what happens next",
+            "source": "Times of India"
+          },
+          {
+            "title": "Winter Session of Parliament Day 6 LIVE updates: National Anti-Doping (Amendment) Bill passed in LS to criminalise supply and trafficking of banned Performance-enhancing drugs",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Business Central Camp Fire Stories, Episode 2: MCP Servers, APIs, and Web Services in general…",
+            "source": "MSDynamicsWorld.com"
+          },
+          {
+            "title": "Cricket match squads | PUN vs AP, 3rd Quarter-Final (C1 v A2), Vijay Hazare Trophy Elite 2026-27",
+            "source": "Cricbuzz"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "WTC Final race: What does South Africa's Boxing Day Test win mean for India?",
+            "source": "Times of India"
+          },
+          {
+            "title": "Opinion | New guidelines on cardiovascular health are out. Here are 5 big changes.",
+            "source": "The Washington Post"
+          },
+          {
+            "title": "Opinion | California tries to immunize itself against AI in medicine",
+            "source": "The Washington Post"
+          },
+          {
+            "title": "WTC Final race: What does South Africa's Boxing Day Test win mean for India?",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Marco Rubio",
+            "source": "AP News"
+          },
+          {
+            "title": "Cricket",
+            "source": "AP News"
+          },
+          {
+            "title": "World News Quick Take",
+            "source": "Taipei Times"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Finland's president tells BBC how Putin apologised for downed Russian missile",
+            "source": "BBC News"
+          },
+          {
+            "title": "2026 Accomplishments at NYC Health + Hospitals",
+            "source": "NYC Health + Hospitals"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Who is Tina Yadav? Why Akhilesh Yadav’s daughter is drawing attention ahead of 2027 Uttar Pradesh elections",
+            "source": "Mint"
+          },
+          {
+            "title": "Trump visa curbs, AI layoffs and more: Why 72% of Indian techies want to switch careers from IT",
+            "source": "Mint"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Market Trading Guide: Motilal Oswal among 4 stocks to buy on Wednesday for strong returns",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "EAM Jaishankar praises Vikram Misri's tenure as foreign secretary",
+            "source": "Hindustan Times"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 27,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 40,
+    "dw-world": 11,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 3,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 1,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 12,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 20,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 19,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "'Baseless Allegations': India Rejects Dhaka's 'Carefully Staged' Claim, Says Hasina Chose To Return On Her Own",
+          "display": "'Baseless Allegations': India Rejects Dhaka's 'Carefully Staged' Claim, Says Hasina Chose To Return On Her Own",
+          "original": "'Baseless Allegations': India Rejects Dhaka's 'Carefully Staged' Claim, Says Hasina Chose To Return On Her Own",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "'Baseless Allegations': India Rejects Dhaka's 'Carefully Staged' Claim, Says Hasina Chose To Return On Her Own",
+                "link": "https://www.news18.com/india/baseless-allegations-india-rejects-dhakas-carefully-staged-claim-says-hasina-chose-to-return-on-her-own-ws-l-10488355.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "PRESS Insider",
+                "title": "India rejects Bangladesh’s claims over Hasina’s failed return bid",
+                "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQRGFqNFRxNE1rU2V0NVZUbDc0dHYyS3VpRWVXYWdzNF9xdkFGcmJld0Y1UkxZOXc3aE1BMmc0MlNzNkduc1lKd2FSMnp0X3dGYnVnMVJNaVRJYVJyVmZ5alNHODlqMWdvNmQzRW1wbFk3ZmlKakFlTW9nVVlTeS1xYnVxa1BiRzg?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "India Today",
+                "title": "Tensions rise as India and Bangladesh dispute Sheikh Hasina's return at the border",
+                "link": "https://www.indiatoday.in/india/video/tensions-rise-over-sheikh-hasinas-attempted-return-at-india-bangladesh-border-ytvd-3071157-2026-12-29?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Scroll",
+                "title": "Sheikh Hasina entered India legally, wanted to return to Bangladesh ‘of her own free will’, says MEA",
+                "link": "https://scroll.in/latest/1098089/sheikh-hasina-entered-india-legally-wanted-to-return-to-bangladesh-of-her-own-free-will-says-mea?utm_source=rss&utm_medium=public",
+                "owner": "Scroll Media",
+                "funding": "reader",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; India Today states it as fact: “Tensions rise as India and Bangladesh dispute Sheikh Hasina's return at the border”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": "Hasina turns back at the Bangladesh border, and says she will try again (reel)",
+          "source": "PRESS Insider · India Today · News18",
+          "sourceNames": [
+            "PRESS Insider",
+            "India Today",
+            "News18",
+            "Scroll"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "Living Media",
+            "Reliance Industries",
+            "Scroll Media"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate",
+            "reader"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.news18.com/india/baseless-allegations-india-rejects-dhakas-carefully-staged-claim-says-hasina-chose-to-return-on-her-own-ws-l-10488355.html",
+          "summary": "The MEA has rejected Dhaka's claims over Sheikh Hasina's failed bid to cross the Petrapole border, and said she turned back because of threats to her safety.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The MEA has rejected Dhaka's claims over Sheikh Hasina's failed bid to cross the Petrapole border, and said she turned back because of threats to her safety.",
+            "India on Tuesday hit back at Bangladesh over former Prime Minister Sheikh Hasina’s failed attempt to return home, saying she had made the decision “of her own free will\".",
+            "In a statement, the Ministry of External Affairs (MEA) said it had seen Dhaka’s remarks and “completely reject the baseless allegations contained therein\"."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "According to the MEA, Hasina wrote to the Foreign Secretary on December 24 about her plan to go back.",
+              "India said it immediately informed the Bangladeshi authorities.",
+              "She reached the Petrapole crossing in West Bengal on December 28."
+            ],
+            [
+              "The MEA said there were already serious fears for her safety, as arrests had been made in the state a day earlier.",
+              "“The gates were found locked and machete and gun wielding miscreants were pelting stones into Indian territory,\" the statement said.",
+              "Hasina then chose to return to the Indian side."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/09/Randhir-Jaiswal-Pakistan-Article-Abrogation-370-2026-09-5d69f50e6890a8fe11a741a37f8cba1b-1200x800.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQRGFqNFRxNE1rU2V0NVZUbDc0dHYyS3VpRWVXYWdzNF9xdkFGcmJld0Y1UkxZOXc3aE1BMmc0MlNzNkduc1lKd2FSMnp0X3dGYnVnMVJNaVRJYVJyVmZ5alNHODlqMWdvNmQzRW1wbFk3ZmlKakFlTW9nVVlTeS1xYnVxa1BiRzg?oc=5",
+              "source": "PRESS Insider",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.indiatoday.in/india/video/tensions-rise-over-sheikh-hasinas-attempted-return-at-india-bangladesh-border-ytvd-3071157-2026-12-29?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202612/indiabangladeshbordertensions-s0-original-sixteen-to-nine.jpg?VersionId=o7KhwEfnwePbvMMjffu3lG4PQTnBMGDy"
+            },
+            {
+              "link": "https://www.news18.com/india/baseless-allegations-india-rejects-dhakas-carefully-staged-claim-says-hasina-chose-to-return-on-her-own-ws-l-10488355.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/09/Randhir-Jaiswal-Pakistan-Article-Abrogation-370-2026-09-5d69f50e6890a8fe11a741a37f8cba1b-1200x800.jpg"
+            },
+            {
+              "link": "https://scroll.in/latest/1098089/sheikh-hasina-entered-india-legally-wanted-to-return-to-bangladesh-of-her-own-free-will-says-mea?utm_source=rss&utm_medium=public",
+              "source": "Scroll",
+              "feedImage": "https://sc0.blr1.cdn.digitaloceanspaces.com/article/191031-ebuzbzafmd-1686222819.jpg"
+            }
+          ],
+          "published": "2026-12-29T16:43:48.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 11.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: Scroll",
+            "license": "publisher",
+            "pageUrl": "https://scroll.in/latest/1098089/sheikh-hasina-entered-india-legally-wanted-to-return-to-bangladesh-of-her-own-free-will-says-mea?utm_source=rss&utm_medium=public",
+            "query": "(the feed)",
+            "url": "https://sc0.blr1.cdn.digitaloceanspaces.com/article/191031-ebuzbzafmd-1686222819.jpg",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'Baseless Allegations': India Rejects Dhaka's 'Carefully Staged' Claim, Says Hasina Chose To Return On Her Own”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "'Baseless Allegations': India Rejects Dhaka's 'Carefully Staged' Claim, Says Hasina Chose To Return On Her Own",
+          "files": [
+            "data/editions/2026-12-29-breaking-1701/india/1/slide-1.jpg",
+            "data/editions/2026-12-29-breaking-1701/india/1/slide-2.jpg",
+            "data/editions/2026-12-29-breaking-1701/india/1/slide-3.jpg",
+            "data/editions/2026-12-29-breaking-1701/india/1/slide-4.jpg",
+            "data/editions/2026-12-29-breaking-1701/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-29-breaking-1701/india/1/slide-1.jpg",
+          "small": "data/editions/2026-12-29-breaking-1701/india/1/small.jpg",
+          "drawn": "2026-12-29T17:01:10.520Z",
+          "alts": "data/editions/2026-12-29-breaking-1701/india/1/alt.json",
+          "caption": "data/editions/2026-12-29-breaking-1701/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"'Baseless Allegations': India Rejects Dhaka'…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Tensions rise as India and Bangladesh dispute Sheikh Hasina's return at the border”.",
+    "\"'Baseless Allegations': India Rejects Dhaka'…\" looks like a story you already posted today (“Hasina turns back at the Bangladesh border, and says she will try again (reel)”). Posting it would be a second post about the same thing.",
+    "Feeds that failed: newslaundry: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
