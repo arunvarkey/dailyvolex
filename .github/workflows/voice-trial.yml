@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        voice: [cosyvoice3, indextts25, presenter-whole-feel, presenter-whole-told, presenter-whole-studio, presenter-whole-turbo, indian-whole-studio]
+        voice: [cosyvoice3, indextts25, presenter-whole-feel, presenter-whole-feel-soft, presenter-whole-feel-bright, presenter-whole-told, presenter-whole-studio, presenter-whole-turbo, indian-whole-studio]
     steps:
       - uses: actions/checkout@v4
         with:
