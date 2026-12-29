@@ -85,6 +85,14 @@ export const BETTER = {
       'Nobody\'s face is on the screen under words about a crime',
       'No advert, no logo and no chart is taken for a photograph',
     ] },
+    // From what kept people on ours and on 35 big pages (the owner, the night before: "learn from them", "learn every trick"): lib/freefilm.mjs, lib/ours.mjs weakOpening.
+    22: { on: '2026-12-29', what: [
+      'Real film of the news opens it, wherever there is any that everybody may use',
+      'Film goes on where it was under a closer shot, and does not begin again',
+      'Film is held on what it shows, not on the middle of the screen',
+      'The opening line says one thing that happened, never a question for its own sake',
+      'Where people die the music is quiet, however the headline puts it',
+    ] },
   },
   five: {
     4: { on: '2026-12-22', what: [
