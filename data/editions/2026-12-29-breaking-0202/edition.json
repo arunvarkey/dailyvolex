@@ -429,7 +429,7 @@
           "scenes": [
             {
               "say": 1,
-              "word": "forest",
+              "word": "happened",
               "kind": "number",
               "big": "December 23",
               "small": "the missile is shot down",
@@ -526,6 +526,57 @@
               "url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/29/thumbs_b_c_5622ffbf2c9d123c0ef891548936bdb9.jpg",
               "page": "https://www.aa.com.tr/en/world/putin-admits-russian-missile-was-shot-down-over-finland-in-call-with-finnish-president/4174084"
             }
+          ],
+          "pictureWho": [
+            {
+              "match": "Alexander_Stubb_arrives",
+              "name": "Alexander Stubb",
+              "role": "President of Finland",
+              "at": 0.5
+            }
+          ],
+          "pictureAt": [
+            {
+              "match": "hn-435-flight",
+              "say": 1,
+              "word": "It"
+            },
+            {
+              "match": "kh101_Finland",
+              "say": 1,
+              "word": "forest"
+            },
+            {
+              "match": "f2376d84-4f7a",
+              "say": 2,
+              "word": "Monday"
+            },
+            {
+              "match": "ca52de1561c7",
+              "say": 4,
+              "word": "matters"
+            },
+            {
+              "match": "kh101_Finland",
+              "say": 5,
+              "word": "aimed",
+              "again": true
+            },
+            {
+              "match": "hn-435-flight",
+              "say": 3,
+              "word": "But",
+              "again": true
+            }
+          ],
+          "openWith": "28569b1c-c694",
+          "onlyPictures": [
+            "28569b1c-c694",
+            "f2376d84-4f7a",
+            "kh101_Finland",
+            "ca52de1561c7",
+            "hn-435-flight",
+            "Alexander_Stubb_arrives"
           ]
         }
       ],
