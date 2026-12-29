@@ -3156,8 +3156,117 @@
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “A bomb cyclone hits the US East Coast, and over 1,000 flights are cancelled”. The card carries the photograph published with the report.",
           "theirHeadline": "US: Several killed after bomb cyclone batters East Coast; over 1,000 flights cancelled",
           "ownHeadline": true,
-          "revised": 2,
-          "ours": "It has brought heavy snow to the mountains, strong winds, rain and floods along the coast."
+          "revised": 8,
+          "ours": "It has brought heavy snow to the mountains, strong winds, rain and floods along the coast.",
+          "looked": [
+            {
+              "say": "The storm left about 680,000 homes and businesses without power on Monday, December 28, 2026, most of them in Virginia and West Virginia.",
+              "from": [
+                "https://weather.com/2026/12/28/news/weather/liveblogs/east-coast-noreaster-updates",
+                "https://world-today-journal.com/yahoo-roughly-675-000-east-coast-customers-lost-power/"
+              ]
+            },
+            {
+              "say": "At least three people have died, two in western Virginia and one in southern New York, when a tree fell on a car. More than two feet of snow fell in the mountains of Virginia and West Virginia.",
+              "from": [
+                "https://abc17news.com/news/national-world/cnn-national/2026/12/28/bomb-cyclone-noreaster-dumps-2-feet-of-snow-knocks-out-power-for-600000-customers/",
+                "https://particle.news/story/bomb-cyclone-noreaster-pummels-east-coast-cutting-power-and-stranding-travelers"
+              ]
+            },
+            {
+              "say": "New Jersey declared an emergency, and more than a thousand flights in the United States were cancelled on Monday.",
+              "from": [
+                "https://www.yahoo.com/news/weather-news/article/bomb-cyclone-slams-east-coast-with-70-million-facing-high-winds-flooding-and-heavy-snowfall-163556048.html",
+                "https://www.hngn.com/articles/274261/20261228/bomb-cyclone-buries-appalachians-cuts-power-600000-east.htm"
+              ]
+            },
+            {
+              "say": "A storm is called a bomb cyclone when its pressure falls very fast, by 24 millibars or so within a day.",
+              "from": [
+                "https://www.accuweather.com/en/weather-news/bomb-cyclone-hammers-mid-atlantic-and-northeast-with-snow-flooding-and-power-outages/1981296",
+                "https://en.wikipedia.org/wiki/Explosive_cyclogenesis"
+              ]
+            },
+            {
+              "say": "It moves north along the coast on Tuesday, and more trees and power lines may come down. A satellite filmed it from space as the sun rose on Monday.",
+              "from": [
+                "https://weather.com/2026/12/28/sports-recreation/ski/noreaster-bomb-cyclone-winds-flooding-northeast",
+                "https://www.archynewsy.com/east-coast-bomb-cyclone-cuts-power-half-million/"
+              ]
+            }
+          ],
+          "coverLine": "The storm seen from space",
+          "hook": "A winter storm cut the power to 680,000 homes and businesses.",
+          "send": "someone who lives in New Jersey",
+          "told": [
+            "This is how it looked from space as the sun rose on Monday, spinning off the east coast of the United States.",
+            "It is a bomb cyclone, so called because its pressure fell so fast, within a day.",
+            "More than two feet of snow lie in the mountains of Virginia, and at least three people have died, one when a tree fell on a car.",
+            "But on the coast it was rain and wind, so New Jersey declared an emergency, and over a thousand flights were cancelled.",
+            "It moves north on Tuesday, and more trees and power lines may come down."
+          ],
+          "toldAt": "2026-12-29T03:04:24.242Z",
+          "whole": {
+            "news": "More than two feet of snow lie in the mountains of Virginia, and at least three people have died, one when a tree fell on a car.",
+            "matters": "It moves north on Tuesday, and more trees and power lines may come down."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "pressure",
+              "kind": "list",
+              "title": "Why a bomb cyclone",
+              "items": [
+                {
+                  "label": "Its pressure falls very fast"
+                },
+                {
+                  "label": "All within about a day"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "two",
+              "kind": "number",
+              "big": "Over 2 feet",
+              "small": "of snow in the mountains",
+              "icon": "snowflake"
+            },
+            {
+              "say": 4,
+              "word": "thousand",
+              "kind": "number",
+              "big": "Over 1,000",
+              "small": "flights cancelled on Monday",
+              "icon": "plane"
+            },
+            {
+              "say": 5,
+              "word": "power",
+              "kind": "number",
+              "big": "680,000",
+              "small": "homes and businesses lost power",
+              "icon": "zap-off"
+            }
+          ],
+          "pagesAt": "2026-12-29T03:04:24.341Z",
+          "picturePages": [
+            "now:https://abc17news.com/news/national-world/cnn-national/2026/12/28/bomb-cyclone-noreaster-dumps-2-feet-of-snow-knocks-out-power-for-600000-customers/",
+            "now:https://weather.com/2026/12/28/news/weather/liveblogs/east-coast-noreaster-updates",
+            "now:https://www.accuweather.com/en/weather-news/bomb-cyclone-hammers-mid-atlantic-and-northeast-with-snow-flooding-and-power-outages/1981296",
+            "now:https://www.yahoo.com/news/weather-news/articles/noreaster-rocks-east-coast-more-170729082.html",
+            "now:https://www.yahoo.com/news/weather-news/article/bomb-cyclone-slams-east-coast-with-70-million-facing-high-winds-flooding-and-heavy-snowfall-163556048.html",
+            "now:https://www.hngn.com/articles/274261/20261228/bomb-cyclone-buries-appalachians-cuts-power-600000-east.htm",
+            "now:https://justthenews.com/politics-policy/transportation/powerful-coastal-storm-cyclone-bomb-hits-east-coast-wind-rain"
+          ],
+          "films": [
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Sunrise_on_a_Powerful_Nor%E2%80%99easter_%28CIRA_2026-12-28_-_nolabels%29.webm",
+              "from": 0,
+              "seconds": 4.8
+            }
+          ]
         },
         {
           "headline": "Sudan recalls ambassador to Ethiopia over alleged RSF support",
@@ -4904,7 +5013,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "7 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-29T02:58:17.488Z",
+  "revisedAt": "2026-12-29T03:04:24.243Z",
   "checkedAt": "2026-12-29T03:02:40.567Z",
   "toppedAt": "2026-12-29T03:02:40.567Z"
 }
