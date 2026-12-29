@@ -113,10 +113,7 @@ def main():
     rate = model.sr
     # "-feel": more of the story's weight in the voice, and slower with it —
     # the owner's choice of the fourth round, "Use L" (2026-12-20).
-    # "-feel-soft", "-feel-bright": on trial since 29 December 2026 ("how you say the tone and the speed everhting matters"):
-    # a death and a cricket title were told in one tone, and only the music under them changed.
-    tones = {"-feel": (0.55, 0.38), "-feel-soft": (0.38, 0.48), "-feel-bright": (0.75, 0.32)}
-    feel = lambda voice: next((t for end, t in tones.items() if voice.endswith(end)), (EXAG, CFG)) if "CB_EXAG" not in os.environ else (EXAG, CFG)
+    feel = lambda voice: (0.55, 0.38) if voice.endswith("-feel") and "CB_EXAG" not in os.environ else (EXAG, CFG)
     say = lambda text, voice: model.generate(text, audio_prompt_path=os.path.join(
         refs, "ref-" + voice.removeprefix("cb_").split("-")[0] + ".wav"), exaggeration=feel(voice)[0], cfg_weight=feel(voice)[1]
     ).squeeze().cpu().numpy().astype(np.float32)

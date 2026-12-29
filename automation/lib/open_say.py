@@ -325,7 +325,10 @@ def speaker(engine, ref):
         torch.manual_seed(seed)
         m = ChatterboxTTS.from_pretrained(device="cpu")
         # "-told": a storyteller's reading, with more rise and fall (motion.mjs, arcOf gives it its slow start).
-        exaggeration, weight = {"feel": (0.55, 0.38), "studio": (0.55, 0.38), "told": (0.7, 0.32)}.get(engine.split("-")[-1], (0.4, 0.5))
+        exaggeration, weight = {"feel": (0.55, 0.38), "studio": (0.55, 0.38), "told": (0.7, 0.32),
+                                 # On trial, 29 December 2026 ("how you say the tone and the speed everhting matters", the owner): a death
+                                 # and a cricket title were told in one tone, and only the music under them changed.
+                                 "soft": (0.35, 0.5), "bright": (0.78, 0.3)}.get(engine.split("-")[-1], (0.4, 0.5))
 
         def say(text, take=0):
             torch.manual_seed(seed + 101 * take)
