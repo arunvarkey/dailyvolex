@@ -18203,18 +18203,18 @@
           "coverLine": "A small wrench in space",
           "hook": "A crowbar failed in space, so he tried a small wrench.",
           "told": [
-            "Anil Menon, an astronaut whose father is from Kerala, was outside the space station with a clamp that would not open.",
-            "On Christmas Eve the crowbar had not moved it, so a broken pump stayed in place, and one of the station's two cooling systems stayed off.",
-            "But on Sunday he put an L-shaped wrench in place of its handle, and the clamp opened.",
-            "He and Joshua Kutryk of Canada then fitted a new pump of about 350 kilograms, in six hours outside.",
-            "On Tuesday they go out again to join its four pipes, so that both systems can run."
+            "He is Anil Menon, an astronaut whose father is from Kerala, and he was outside the station with a clamp that would not open.",
+            "It had beaten him on Christmas Eve, which left a broken pump in there and one of the two cooling systems off.",
+            "But on Sunday he turned it with an L-shaped key where its handle had been, and it came loose.",
+            "With Joshua Kutryk of Canada he then fitted a new pump of about 350 kilograms, in six hours of work.",
+            "On Tuesday they go out again to join four pipes, so that everything can run."
           ],
           "whole": {
-            "news": "But on Sunday he put an L-shaped wrench in place of its handle, and the clamp opened.",
-            "matters": "On Tuesday they go out again to join its four pipes, so that both systems can run."
+            "news": "But on Sunday he turned it with an L-shaped key where its handle had been, and it came loose.",
+            "matters": "On Tuesday they go out again to join four pipes, so that everything can run."
           },
           "development": "The clamp that would not open on Christmas Eve was freed on December 27, and a new pump was put in.",
-          "toldAt": "2026-12-29T01:10:32.267Z",
+          "toldAt": "2026-12-29T01:30:37.143Z",
           "looked": [
             {
               "say": "Anil Menon of NASA and Joshua Kutryk of Canada installed a spare cooling pump outside the International Space Station on December 27, in six hours and nine minutes.",
@@ -18284,7 +18284,7 @@
             },
             {
               "say": 3,
-              "word": "wrench",
+              "word": "key",
               "kind": "list",
               "title": "What he tried",
               "items": [
@@ -18355,9 +18355,25 @@
               "word": "Anil"
             },
             {
+              "match": "dSgvraL9w7i8",
+              "say": 1,
+              "word": "clamp"
+            },
+            {
+              "match": "spacewalk-1.jpg",
+              "say": 2,
+              "word": "Christmas"
+            },
+            {
+              "match": "c89079cf575cc",
+              "say": 3,
+              "word": "Sunday",
+              "again": true
+            },
+            {
               "match": "261222~large.mp4#t=127.5",
               "say": 4,
-              "word": "He"
+              "word": "Joshua"
             },
             {
               "match": "UHD~large.mp4#t=266",
@@ -18405,6 +18421,29 @@
             {
               "url": "https://spaceandsky.com/wp-content/uploads/2026/12/space-station-spare-pump-installed-spacewalk-3.jpg",
               "page": "https://spaceandsky.com/space-station-spare-pump-installed-spacewalk/"
+            }
+          ],
+          "revised": 2,
+          "pictureOld": [
+            "1798450998496"
+          ],
+          "where": "none",
+          "openWith": "c89079cf575cc",
+          "onlyPictures": [
+            "c89079cf575cc",
+            "dSgvraL9w7i8",
+            "spacewalk-1.jpg",
+            "1798450998496"
+          ],
+          "pictureCut": [
+            {
+              "match": "c89079cf575cc",
+              "box": [
+                0,
+                0,
+                0.87,
+                1
+              ]
             }
           ]
         }
@@ -19852,6 +19891,6 @@
     "6 of 42 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-29T01:10:32.267Z",
-  "revisedAt": "2026-12-29T01:29:09.629Z",
+  "revisedAt": "2026-12-29T01:30:37.470Z",
   "checkedAt": "2026-12-29T01:10:32.267Z"
 }
