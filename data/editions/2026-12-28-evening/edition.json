@@ -18382,21 +18382,30 @@
             }
           ],
           "moving": {
-            "at": "2026-12-29T01:29:09.629Z",
+            "at": "2026-12-29T01:58:16.096Z",
             "made": "science-7-moving"
           },
           "hadPictures": [
-            {
-              "url": "https://media.telanganatoday.com/wp-content/uploads/2026/12/indian-american-astronaut-anil-menon-installs-spare-space-station-pump-85091023.jpg",
-              "page": "https://telanganatoday.com/indian-american-astronaut-anil-menon-installs-spare-space-station-pump"
-            },
             {
               "url": "https://cdn.mos.cms.futurecdn.net/dSgvraL9w7i8Hk3EtS7fzi-1920-80.jpg",
               "page": "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today"
             },
             {
               "url": "https://admin.cobrapost.com/uploads/1798450998496-7.jpg",
-              "page": "https://cobrapost.com/blog/indian-american-astronaut-anil-menon-installs-spare-space-station-pump"
+              "page": "https://cobrapost.com/blog/indian-american-astronaut-anil-menon-installs-spare-space-station-pump",
+              "file": true
+            },
+            {
+              "url": "https://s.yimg.com/lo/mysterio/api/c89079cf575cc18e8248d31473c87d287d073b26c6d798c6d7a6a579ebafa9e8/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fcbs_news_897%2F2c5e397a7948b7b54b2dfb24893f645c.jpg",
+              "page": "https://tech.yahoo.com/science/articles/spacewalkers-second-attempt-disconnect-jammed-133451415.html"
+            },
+            {
+              "url": "https://spaceandsky.com/wp-content/uploads/2026/12/space-station-spare-pump-installed-spacewalk-1.jpg",
+              "page": "https://spaceandsky.com/space-station-spare-pump-installed-spacewalk/"
+            },
+            {
+              "url": "https://media.telanganatoday.com/wp-content/uploads/2026/12/indian-american-astronaut-anil-menon-installs-spare-space-station-pump-85091023.jpg",
+              "page": "https://telanganatoday.com/indian-american-astronaut-anil-menon-installs-spare-space-station-pump"
             },
             {
               "url": "https://www.nasa.gov/wp-content/uploads/2026/12/blog-kutryk-useva-102-122726c.jpg",
@@ -18409,14 +18418,6 @@
             {
               "url": "https://s.yimg.com/lo/mysterio/api/b624fe772776b65c3823f30c7d087c58ccb77dc1875c675c1712345ef4579dbd/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fcbs_news_897%2Fd953921d14b49ad73b87ce90632e6b55.jpg",
               "page": "https://tech.yahoo.com/science/articles/spacewalkers-second-attempt-disconnect-jammed-133451415.html"
-            },
-            {
-              "url": "https://s.yimg.com/lo/mysterio/api/c89079cf575cc18e8248d31473c87d287d073b26c6d798c6d7a6a579ebafa9e8/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fcbs_news_897%2F2c5e397a7948b7b54b2dfb24893f645c.jpg",
-              "page": "https://tech.yahoo.com/science/articles/spacewalkers-second-attempt-disconnect-jammed-133451415.html"
-            },
-            {
-              "url": "https://spaceandsky.com/wp-content/uploads/2026/12/space-station-spare-pump-installed-spacewalk-1.jpg",
-              "page": "https://spaceandsky.com/space-station-spare-pump-installed-spacewalk/"
             },
             {
               "url": "https://spaceandsky.com/wp-content/uploads/2026/12/space-station-spare-pump-installed-spacewalk-3.jpg",
@@ -19480,11 +19481,11 @@
           "caption": "data/editions/2026-12-28-evening/caption-science-7-moving.txt",
           "alts": "",
           "coverKey": "1|A small wrench in space",
-          "drawn": "2026-12-29T01:29:09.629Z",
+          "drawn": "2026-12-29T01:58:16.096Z",
           "seconds": 43,
           "checked": null,
           "motion": {
-            "made": "2026-12-29T01:29:09.629Z",
+            "made": "2026-12-29T01:58:16.096Z",
             "script": "Anil Menon, whose father is from Kerala, opened it outside the space station on Sunday.",
             "headline": "Anil Menon frees a stuck part on the space station, and a new pump goes in",
             "figures": [],
@@ -19493,7 +19494,7 @@
             "cut": 3,
             "form": 21,
             "signOff": "What have you fixed with the wrong tool?",
-            "asked": "[null,[{\"match\":\"UHD~large.mp4#t=173.8\",\"say\":1,\"word\":\"Anil\"},{\"match\":\"261222~large.mp4#t=127.5\",\"say\":4,\"word\":\"He\"},{\"match\":\"UHD~large.mp4#t=266\",\"say\":5,\"word\":\"Tuesday\"}],null]",
+            "asked": "[\"c89079cf575cc\",[{\"match\":\"UHD~large.mp4#t=173.8\",\"say\":1,\"word\":\"Anil\"},{\"match\":\"dSgvraL9w7i8\",\"say\":1,\"word\":\"clamp\"},{\"match\":\"spacewalk-1.jpg\",\"say\":2,\"word\":\"Christmas\"},{\"match\":\"c89079cf575cc\",\"say\":3,\"word\":\"Sunday\",\"again\":true},{\"match\":\"261222~large.mp4#t=127.5\",\"say\":4,\"word\":\"Joshua\"},{\"match\":\"UHD~large.mp4#t=266\",\"say\":5,\"word\":\"Tuesday\"}],null,{\"old\":[\"1798450998496\"]},{\"where\":\"none\"},{\"cut\":[{\"match\":\"c89079cf575cc\",\"box\":[0,0,0.87,1]}]},{\"only\":[\"c89079cf575cc\",\"dSgvraL9w7i8\",\"spacewalk-1.jpg\",\"1798450998496\"]}]",
             "pagesAt": "2026-12-29T01:10:43.480Z",
             "send": "someone who can fix anything",
             "better": [
@@ -19504,104 +19505,99 @@
               "No advert, no logo and no chart is taken for a photograph"
             ],
             "measured": {
-              "shot": 3.24,
-              "wpm": 171,
-              "sharp": 1200,
+              "shot": 3.37,
+              "wpm": 170,
+              "sharp": 1044,
               "asks": 2,
-              "mine": 0.4,
+              "mine": 0.37,
               "twoshot": 1,
-              "dated": 1,
+              "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 7.51,
+              "stir": 5.17,
               "quiet": false
             },
             "hook": "A crowbar failed in space, so he tried a small wrench.",
-            "strap": {
-              "where": "Kerala",
-              "on": 2,
-              "opens": 0
-            },
-            "heard": 0.9575007036307346,
+            "heard": 0.9759502923976608,
             "look": "top",
             "mood": "hope",
             "music": "news bed, light",
             "shown": [
               [
                 0,
+                4
+              ],
+              [
+                4.3,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                10.4,
                 0
               ],
               [
-                4.2,
-                1
+                13.2,
+                6
               ],
               [
-                6.6,
-                1
-              ],
-              [
-                9.5,
-                2
-              ],
-              [
-                12.7,
-                4
-              ],
-              [
-                14.9,
-                4
+                15.1,
+                6
               ],
               [
                 17,
-                12
+                7
               ],
               [
-                19.2,
-                12
+                19.7,
+                4
               ],
               [
-                21.7,
-                13
+                22.1,
+                8
               ],
               [
-                23.5,
-                13
-              ],
-              [
-                26,
+                25.5,
                 3
               ],
               [
-                28,
+                27.4,
                 3
               ],
               [
-                29.8,
-                14
+                29.5,
+                9
               ],
               [
-                31.7,
-                14
+                31.6,
+                9
               ],
               [
-                34,
+                34.3,
                 5
               ],
               [
-                37.2,
-                15
+                36,
+                10
+              ],
+              [
+                37.8,
+                10
               ]
             ],
             "partsAt": [
               0.4,
               4.6,
-              11.6,
-              20.3,
-              26,
-              34
+              12.7,
+              19.7,
+              25.5,
+              34.3
             ],
-            "narration": "A crowbar failed in space, so he tried a small wrench. Anil Menon, an astronaut whose father is from Kerala, was outside the space station with a clamp that would not open. On Christmas Eve the crowbar had not moved it, so a broken pump stayed in place, and one of the station's two cooling systems stayed off. But on Sunday he put an L-shaped wrench in place of its handle, and the clamp opened. He and Joshua Kutryk of Canada then fitted a new pump of about 350 kilograms, in six hours outside. On Tuesday they go out again to join its four pipes, so that both systems can run.",
+            "narration": "A crowbar failed in space, so he tried a small wrench. He is Anil Menon, an astronaut whose father is from Kerala, and he was outside the station with a clamp that would not open. It had beaten him on Christmas Eve, which left a broken pump in there and one of the two cooling systems off. But on Sunday he turned it with an L-shaped key where its handle had been, and it came loose. With Joshua Kutryk of Canada he then fitted a new pump of about 350 kilograms, in six hours of work. On Tuesday they go out again to join four pipes, so that everything can run.",
             "scenes": [
               {
                 "say": 2,
@@ -19619,7 +19615,7 @@
               },
               {
                 "say": 3,
-                "word": "wrench",
+                "word": "key",
                 "kind": "list",
                 "title": "What he tried",
                 "items": [
@@ -19661,10 +19657,10 @@
             ],
             "pictures": [
               {
-                "url": "https://media.telanganatoday.com/wp-content/uploads/2026/12/indian-american-astronaut-anil-menon-installs-spare-space-station-pump-85091023.jpg",
-                "pageUrl": "https://telanganatoday.com/indian-american-astronaut-anil-menon-installs-spare-space-station-pump",
-                "look": "83d3534b03190307",
-                "middle": "2030109898180123"
+                "url": "https://cdn.mos.cms.futurecdn.net/dSgvraL9w7i8Hk3EtS7fzi-1920-80.jpg",
+                "pageUrl": "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today",
+                "look": "4d59da5c3cbc3c2c",
+                "middle": "9ebead1bb677ef9f"
               },
               {
                 "url": "https://images-assets.nasa.gov/video/jsc2026m000124-NASA_Astronaut_Anil_Menon_Training_Reel_July_1_2026_UHD/jsc2026m000124-NASA_Astronaut_Anil_Menon_Training_Reel_July_1_2026_UHD~large.mp4#t=173.8",
@@ -19676,10 +19672,11 @@
                 "by": ""
               },
               {
-                "url": "https://cdn.mos.cms.futurecdn.net/dSgvraL9w7i8Hk3EtS7fzi-1920-80.jpg",
-                "pageUrl": "https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today",
-                "look": "4d59da5c3cbc3c2c",
-                "middle": "9ebead1bb677ef9f"
+                "url": "https://admin.cobrapost.com/uploads/1798450998496-7.jpg",
+                "pageUrl": "https://cobrapost.com/blog/indian-american-astronaut-anil-menon-installs-spare-space-station-pump",
+                "look": "06130a1a1a9a1826",
+                "middle": "05380c1c18383cc9",
+                "file": true
               },
               {
                 "url": "https://images-assets.nasa.gov/video/jsc2026m000970_Space_Station_Astronauts_Record_Christmas_Message_261222/jsc2026m000970_Space_Station_Astronauts_Record_Christmas_Message_261222~large.mp4#t=127.5",
@@ -19691,10 +19688,10 @@
                 "by": ""
               },
               {
-                "url": "https://admin.cobrapost.com/uploads/1798450998496-7.jpg",
-                "pageUrl": "https://cobrapost.com/blog/indian-american-astronaut-anil-menon-installs-spare-space-station-pump",
-                "look": "06130a1a1a9a1826",
-                "middle": "05380c1c18383cc9"
+                "url": "https://s.yimg.com/lo/mysterio/api/c89079cf575cc18e8248d31473c87d287d073b26c6d798c6d7a6a579ebafa9e8/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fcbs_news_897%2F2c5e397a7948b7b54b2dfb24893f645c.jpg",
+                "pageUrl": "https://tech.yahoo.com/science/articles/spacewalkers-second-attempt-disconnect-jammed-133451415.html",
+                "look": "af7f7131a1e0e2f4",
+                "middle": "2feef2f040d0c134"
               },
               {
                 "url": "https://images-assets.nasa.gov/video/jsc2026m000124-NASA_Astronaut_Anil_Menon_Training_Reel_July_1_2026_UHD/jsc2026m000124-NASA_Astronaut_Anil_Menon_Training_Reel_July_1_2026_UHD~large.mp4#t=266",
@@ -19706,40 +19703,10 @@
                 "by": ""
               },
               {
-                "url": "https://www.nasa.gov/wp-content/uploads/2026/12/blog-kutryk-useva-102-122726c.jpg",
-                "pageUrl": "https://www.nasa.gov/blogs/spacestation/2026/12/27/second-spacewalk-begins-to-replace-failed-pump-module/",
-                "look": "cbeb7abc7c667a36",
-                "middle": "8adcd97ecbe5fd77"
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/d56bd0e6384149d5297036966530c7cb25b356cae771c00c573ee446c8c3cf72/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fcbs_news_897%2F428f4f91a34121df37e5fb5268a97f3e.jpg",
-                "pageUrl": "https://tech.yahoo.com/science/articles/spacewalkers-second-attempt-disconnect-jammed-133451415.html",
-                "look": "000161730f2f0c72",
-                "middle": "000141711f4d06f9"
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/b624fe772776b65c3823f30c7d087c58ccb77dc1875c675c1712345ef4579dbd/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fcbs_news_897%2Fd953921d14b49ad73b87ce90632e6b55.jpg",
-                "pageUrl": "https://tech.yahoo.com/science/articles/spacewalkers-second-attempt-disconnect-jammed-133451415.html",
-                "look": "5cae26246732e6a6",
-                "middle": "3ecfe5a3e2355363"
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/c89079cf575cc18e8248d31473c87d287d073b26c6d798c6d7a6a579ebafa9e8/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fcbs_news_897%2F2c5e397a7948b7b54b2dfb24893f645c.jpg",
-                "pageUrl": "https://tech.yahoo.com/science/articles/spacewalkers-second-attempt-disconnect-jammed-133451415.html",
-                "look": "9e7e7363e3e1c0a8",
-                "middle": "defde4e180a08368"
-              },
-              {
                 "url": "https://spaceandsky.com/wp-content/uploads/2026/12/space-station-spare-pump-installed-spacewalk-1.jpg",
                 "pageUrl": "https://spaceandsky.com/space-station-spare-pump-installed-spacewalk/",
                 "look": "0f234ece6c693e76",
                 "middle": "0f40998d8ecedad3"
-              },
-              {
-                "url": "https://spaceandsky.com/wp-content/uploads/2026/12/space-station-spare-pump-installed-spacewalk-3.jpg",
-                "pageUrl": "https://spaceandsky.com/space-station-spare-pump-installed-spacewalk/",
-                "look": "9634d49c1a98c4cc",
-                "middle": "33bbb3343919220e"
               }
             ],
             "ear": {
@@ -19891,6 +19858,6 @@
     "6 of 42 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-29T01:10:32.267Z",
-  "revisedAt": "2026-12-29T01:44:30.130Z",
+  "revisedAt": "2026-12-29T01:58:16.096Z",
   "checkedAt": "2026-12-29T01:10:32.267Z"
 }
