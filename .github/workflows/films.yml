@@ -34,7 +34,7 @@ jobs:
           node-version: '22'
       - name: ffmpeg
         run: ffmpeg -version >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg)
-      - run: node automation/films.mjs
+      - run: node automation/films.mjs --most 6
       - name: Put the sheets in
         run: |
           git config user.name "dailyvolex-bot"
