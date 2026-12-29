@@ -451,25 +451,15 @@
             },
             {
               "say": 3,
-              "word": "Ladoga",
-              "kind": "map",
-              "map": "world",
-              "marks": [
+              "word": "shoot",
+              "kind": "list",
+              "title": "What Stubb says",
+              "items": [
                 {
-                  "id": "fi",
-                  "label": "Finland",
-                  "ll": [
-                    62,
-                    26
-                  ]
+                  "label": "Russia fired at it first"
                 },
                 {
-                  "id": "ru",
-                  "label": "Lake Ladoga",
-                  "ll": [
-                    60.8,
-                    31.5
-                  ]
+                  "label": "Over its own lake, and missed"
                 }
               ]
             },
