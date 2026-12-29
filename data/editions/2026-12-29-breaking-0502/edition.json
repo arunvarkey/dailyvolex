@@ -508,7 +508,7 @@
           "alt": "A news card from @dailyvolex, headed INDIA. It reads: “One of the 17 Indians aboard the Ocean Freedom has died of his injuries”. The card carries the photograph published with the report.",
           "theirHeadline": "Indian Sailor Killed After Vessel Carrying 16 Others Targeted In Drone Attack Off UAE Coast",
           "ownHeadline": true,
-          "revised": 5,
+          "revised": 6,
           "ours": "The other 16 Indians on board are safe, and his body is being brought home.",
           "looked": [
             {
@@ -520,7 +520,7 @@
             }
           ],
           "coverLine": "Indian sailor killed at sea",
-          "hook": "A drone struck a ship near the UAE, and an Indian sailor died.",
+          "hook": "A drone hit a ship, killing an Indian sailor.",
           "send": "someone with family at sea",
           "told": [
             "He was Tudar Bellarmine Fernando, one of 17 Indians crewing the Ocean Freedom, and he died of his injuries after Monday's attack.",
@@ -606,7 +606,19 @@
               "page": "https://en.wikipedia.org/wiki/Khor_Fakkan",
               "file": true
             }
-          ]
+          ],
+          "photoPassed": [
+            "https://data1.ibtimes.co.in/en/full/843571/indian-seafarer-killed-drone-attack-vessel-carrying-17-indians-ship-diverted-uae.jpg"
+          ],
+          "photoPassedLooks": [
+            "f1909a43f2b6b6c1",
+            "c8783881e3636394"
+          ],
+          "pictureOld": [
+            "msid-137127839",
+            "ship_1798518745203"
+          ],
+          "openWith": "The_best_Hiking_path"
         }
       ],
       "posts": [
@@ -841,6 +853,6 @@
     "Feeds that failed: gnews-world-gb: HTTP 429; reuters-world-day: HTTP 429; scmp: timed out; newslaundry: answered, with no stories in it; gnews-wire: HTTP 429; gnews-sports: HTTP 429; gnews-entertainment: HTTP 429",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-29T20:55:48.662Z",
+  "revisedAt": "2026-12-29T20:58:01.489Z",
   "checkedAt": "2026-12-29T05:02:02.904Z"
 }
