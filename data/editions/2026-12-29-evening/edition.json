@@ -7140,7 +7140,7 @@
             "https://en.wikipedia.org/wiki/Joshua_Kutryk"
           ],
           "moving": {
-            "at": "2026-12-29T20:21:06.432Z",
+            "at": "2026-12-29T20:54:52.746Z",
             "made": "world-9-moving"
           },
           "hadPictures": [
@@ -7157,20 +7157,12 @@
               "page": "https://torontosun.com/news/canada/canadian-astronaut-joshua-kutryk-conducts-another-spacewalk/"
             },
             {
-              "url": "https://torontosun.com/wp-content/uploads/sites/2/2026/12/author-bio-photo.jpg",
-              "page": "https://torontosun.com/news/canada/canadian-astronaut-joshua-kutryk-conducts-another-spacewalk/"
-            },
-            {
               "url": "https://businessupturn.com/uploads/media/1798553847949-65ods7-images---2026-12-29t193124-212.webp",
               "page": "https://businessupturn.com/world/nasa-astronauts-anil-menon-joshua-kutryk-conduct-third-iss-spacewalk/"
             },
             {
               "url": "https://www.theglobeandmail.com/resizer/v2/WLNKVAS6TREWNLM5QTG2U5HX6U.jpg?auth=5a24134fc470702e0343c343bfd0e5bad5d363864e76afb7109508e9ea5c515f&width=1200&height=800&quality=80&smart=true",
               "page": "https://www.theglobeandmail.com/canada/article-canadian-astronaut-joshua-kutryk-spacewalk/"
-            },
-            {
-              "url": "https://i.cbc.ca/ais/343cfba6-001f-4162-81ab-a3de478f1f00,1798422809984/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C96%2C3744%2C2106%29%3B",
-              "page": "https://www.cbc.ca/news/science/joshua-kutryk-spacewalk-international-space-station-9.7475458"
             },
             {
               "url": "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:420,cw:1080,ch:1080,q:80,w:1080/dSgvraL9w7i8Hk3EtS7fzi.jpg",
@@ -7183,6 +7175,16 @@
             {
               "url": "https://s.yimg.com/lo/mysterio/api/e4ece0795bfd3ed80ea5a727732f0128da8a293083b6a0b72cc9807e29c1634e/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fafp.com%2F3bd05cc2018da6e0ed81c1123c44b7a4.jpg_up.jpg",
               "page": "https://tech.yahoo.com/science/articles/iss-astronauts-conduct-third-spacewalk-152951569.html"
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Col._Anil_Menon_USSF.jpg/1920px-Col._Anil_Menon_USSF.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Anil_Menon",
+              "file": true
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Josh_Kutryk_official_portrait.jpg/1920px-Josh_Kutryk_official_portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Joshua_Kutryk",
+              "file": true
             }
           ],
           "photoPassed": [
@@ -8838,20 +8840,20 @@
           "caption": "data/editions/2026-12-29-evening/caption-world-9-moving.txt",
           "alts": "",
           "coverKey": "1|The pump is running again",
-          "drawn": "2026-12-29T20:21:06.432Z",
-          "seconds": 44,
+          "drawn": "2026-12-29T20:54:52.746Z",
+          "seconds": 40,
           "checked": null,
           "motion": {
-            "made": "2026-12-29T20:21:06.432Z",
+            "made": "2026-12-29T20:54:52.746Z",
             "script": "Anil Menon and Joshua Kutryk went outside for the third time since it failed.",
-            "headline": "A third spacewalk gets the space station’s failed cooling pump running again",
+            "headline": "A third spacewalk gets the space station’s cooling loop running again",
             "figures": [],
             "voice": "presenter-whole-feel",
             "pace": 1,
             "cut": 3,
             "form": 22,
             "signOff": "Could you work six hours in a spacesuit?",
-            "asked": "[null,null,null]",
+            "asked": "[\"AFP-20261227\",null,null,{\"where\":\"The space station · December 27\"}]",
             "pagesAt": "2026-12-29T19:49:54.334Z",
             "send": "someone who dreams of space",
             "better": [
@@ -8862,21 +8864,26 @@
               "Where people die the music is quiet, however the headline puts it"
             ],
             "measured": {
-              "shot": 3.3,
-              "wpm": 175,
+              "shot": 3.29,
+              "wpm": 174,
               "sharp": 1014,
               "asks": 2,
-              "mine": 0.36,
+              "mine": 0.37,
               "twoshot": 1,
-              "dated": 0,
+              "dated": 1,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 5.26,
+              "stir": 5.31,
               "quiet": false
             },
-            "hook": "Two astronauts joined four pipes in space, and the pump started.",
-            "heard": 0.9719202898550724,
+            "hook": "Two astronauts joined four pipes, and the pump started.",
+            "strap": {
+              "where": "The space station · December 27",
+              "on": 1,
+              "opens": 0
+            },
+            "heard": 0.9649758454106281,
             "look": "paper",
             "mood": "science",
             "music": "news bed, standard",
@@ -8886,79 +8893,71 @@
                 0
               ],
               [
-                4.5,
+                4,
                 1
               ],
               [
-                6.5,
+                7.3,
                 2
               ],
               [
-                9.8,
+                10,
                 3
               ],
               [
-                12,
+                12.1,
+                3
+              ],
+              [
+                14.3,
+                10
+              ],
+              [
+                16.2,
+                10
+              ],
+              [
+                18.2,
                 4
               ],
               [
-                15.1,
-                10
-              ],
-              [
-                17,
-                10
-              ],
-              [
-                19,
+                20.5,
                 5
               ],
               [
-                21.4,
+                23.1,
                 6
               ],
               [
-                23.5,
-                6
-              ],
-              [
-                25.7,
+                24.8,
                 11
               ],
               [
-                27.6,
+                26.7,
                 11
               ],
               [
-                29.3,
+                28.4,
                 12
               ],
               [
-                32.6,
+                31.6,
                 13
               ],
               [
-                34.4,
-                13
-              ],
-              [
-                36.2,
-                7
-              ],
-              [
-                38,
+                34.5,
                 7
               ]
             ],
             "partsAt": [
               0.4,
-              4.8,
-              14.3,
-              20.9,
-              28.8,
-              32.6
+              4.4,
+              13.5,
+              20,
+              27.9,
+              31.6
             ],
-            "narration": "Two astronauts joined four pipes in space, and the pump started. They are Anil Menon of NASA and Joshua Kutryk of the Canadian Space Agency, on their third spacewalk since it failed on December 21. It sits on one of the station's two cooling loops, so equipment that was not essential had to be shut down. On the second walk they bolted in a spare, and on Tuesday they connected its fluid lines in six hours and 27 minutes. Then the ground switched it on, and NASA says it is running. All seven of the crew were safe throughout, because the other loop kept working, and the power now comes back bit by bit.",
+            "narration": "Two astronauts joined four pipes, and the pump started. They are Anil Menon of NASA and Joshua Kutryk of the Canadian Space Agency, on their third spacewalk since it failed on December 21. It sits on one of the station's two cooling loops, so equipment that was not essential had to be shut down. On the second walk they bolted in a spare, and on Tuesday they connected its fluid lines in six hours and 27 minutes. Then the ground switched it on, and NASA says it is running. All seven of the crew were safe throughout, as the other loop kept working.",
             "scenes": [
               {
                 "say": 2,
@@ -9030,12 +9029,6 @@
                 "middle": "9fbeac9dbb376f4f"
               },
               {
-                "url": "https://torontosun.com/wp-content/uploads/sites/2/2026/12/author-bio-photo.jpg",
-                "pageUrl": "https://torontosun.com/news/canada/canadian-astronaut-joshua-kutryk-conducts-another-spacewalk/",
-                "look": "f3f1e9d9d9d9d998",
-                "middle": "f0e0cc9cbc9c183c"
-              },
-              {
                 "url": "https://businessupturn.com/uploads/media/1798553847949-65ods7-images---2026-12-29t193124-212.webp",
                 "pageUrl": "https://businessupturn.com/world/nasa-astronauts-anil-menon-joshua-kutryk-conduct-third-iss-spacewalk/",
                 "look": "eeeeec6e657bb9b9",
@@ -9046,12 +9039,6 @@
                 "pageUrl": "https://www.theglobeandmail.com/canada/article-canadian-astronaut-joshua-kutryk-spacewalk/",
                 "look": "09d9393999f87874",
                 "middle": "0c1cdcdc9cbc6c64"
-              },
-              {
-                "url": "https://i.cbc.ca/ais/343cfba6-001f-4162-81ab-a3de478f1f00,1798422809984/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C96%2C3744%2C2106%29%3B",
-                "pageUrl": "https://www.cbc.ca/news/science/joshua-kutryk-spacewalk-international-space-station-9.7475458",
-                "look": "0c0c1c1f62634edc",
-                "middle": "2f9e363e80809696"
               },
               {
                 "url": "https://cdn.mos.cms.futurecdn.net/v2/t:0,l:420,cw:1080,ch:1080,q:80,w:1080/dSgvraL9w7i8Hk3EtS7fzi.jpg",
@@ -9070,10 +9057,24 @@
                 "pageUrl": "https://tech.yahoo.com/science/articles/iss-astronauts-conduct-third-spacewalk-152951569.html",
                 "look": "8acc7e75642e5e7d",
                 "middle": "19cafbf7e6679fdb"
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Col._Anil_Menon_USSF.jpg/1920px-Col._Anil_Menon_USSF.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Anil_Menon",
+                "look": "1f1f1f5bd9a6a5b9",
+                "middle": "1f1f1f5bd986a6b9",
+                "file": true
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Josh_Kutryk_official_portrait.jpg/1920px-Josh_Kutryk_official_portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Joshua_Kutryk",
+                "look": "0b0b1b2964cc293b",
+                "middle": "0b1f1b6964c40a2b",
+                "file": true
               }
             ],
             "ear": {
-              "heard": 1,
+              "heard": 0.99,
               "bad": []
             },
             "tries": 1
@@ -11650,6 +11651,6 @@
     "18 of 28 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-29T16:04:27.143Z",
-  "revisedAt": "2026-12-29T20:50:54.140Z",
+  "revisedAt": "2026-12-29T20:54:52.746Z",
   "checkedAt": "2026-12-29T16:04:27.143Z"
 }
