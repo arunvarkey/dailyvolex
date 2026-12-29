@@ -1,0 +1,409 @@
+{
+  "id": "2026-12-29-breaking-2202",
+  "kind": "breaking",
+  "builtAt": "2026-12-29T22:02:08.206Z",
+  "pool": 1971,
+  "feedErrors": [
+    "gnews-nation: HTTP 429",
+    "barandbench: answered, with no stories in it",
+    "newslaundry: answered, with no stories in it",
+    "gnews-tech: HTTP 429",
+    "gnews-sports: HTTP 429"
+  ],
+  "refusals": {
+    "read": 1971,
+    "published": 1,
+    "refused": 1888,
+    "consideredNotChosen": 82,
+    "byRule": {
+      "older than the window": {
+        "count": 1856,
+        "samples": [
+          {
+            "title": "Democrats push war powers measure after Trump's strikes on Cuba",
+            "source": "BBC News"
+          },
+          {
+            "title": "One dead and five injured after California Sikh temple shooting",
+            "source": "BBC News"
+          },
+          {
+            "title": "Eleven-year-old becomes Mongolia's top Buddhist leader",
+            "source": "BBC News"
+          },
+          {
+            "title": "Pope welcomes Chow Chow puppy Max to Vatican",
+            "source": "BBC News"
+          },
+          {
+            "title": "Three dead after storms in US northeast as West Coast braces for more severe weather",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ukrainian pilot among four killed in plane crash near Nigerian airport",
+            "source": "BBC News"
+          },
+          {
+            "title": "Serbia's student-led movement declares victory in presidential election",
+            "source": "BBC News"
+          },
+          {
+            "title": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 17,
+        "samples": [
+          {
+            "title": "Could Havana invoke Cuba’s ‘War of the Whole People’ doctrine?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Why a white man is fighting to keep a Caribbean island Black",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Heavy snow and ice across Scotland forecast to cause travel disruption",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Life goes on in Havana the day after",
+            "source": "NPR"
+          },
+          {
+            "title": "Pope Leo's household has a new member of the fold: Max the chow chow puppy",
+            "source": "CBC"
+          },
+          {
+            "title": "Data of millions of France property-owners stolen in cyberattack: Monitor",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Explainer-From Monroe to Donroe: Trump revives an old US doctrine",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Former Kolkata Mayor and Bengal Minister Firhad Hakim appears before CBI",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "not news": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "Equities end lower as AI worries, rising yields stir caution",
+            "source": "Reuters"
+          },
+          {
+            "title": "Yemen strike kills 28 people, Palestinian 10-year-old killed in Gaza, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "World News in Brief: More people displaced in Yemen, ‘dire’ conditions in rain-hit Gaza, WHO reports funding crisis",
+            "source": "UN News"
+          },
+          {
+            "title": "2026 FIDE Blitz World Championships Day 1: Niemann Leads World Blitz, Song Leads Women With 7-Game Streak",
+            "source": "Chess.com"
+          },
+          {
+            "title": "Video: Two F-16 fighter jets collide, catch fire on runway at US airport",
+            "source": "Times of India"
+          },
+          {
+            "title": "ASSA ABLOY's sale of PKI business unit to Vista Equity Partners completed",
+            "source": "TradingView"
+          },
+          {
+            "title": "IND-W vs SA-W T20I: Kapp, Tryon star as South Africa level series with 29-run win",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Australia stages 2nd-innings comeback vs New Zealand in 3rd cricket test at the MCG",
+            "source": "Japan Today"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Brigadier IJ Singh retd",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Tech Life",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Why your New Year's resolutions should focus on social connections",
+            "source": "Pique Newsmagazine"
+          },
+          {
+            "title": "Opinion | California tries to immunize itself against AI in medicine",
+            "source": "The Washington Post"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "State minister assures bank deposits secure amid cyberattack reports, digital wallet disruptions",
+            "source": "Dawn"
+          },
+          {
+            "title": "MoS Health and Family Welfare Prataprao Jadhav inaugurates New CGHS Wellness Centre in Thane",
+            "source": "Press Information Bureau"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "2 Minute Medicine Rewind December 28, 2026",
+            "source": "2 Minute Medicine"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 28,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 4,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 0,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 0,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 27,
+    "gnews-newsminute": 4,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 0,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 0,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 21,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 19,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say",
+          "display": "Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say",
+          "original": "EXCLUSIVE: Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "EXCLUSIVE: Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say",
+                "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQVhLNlBlZ2ZfYnlxZEFMVV8wUXpGTl9wQmlYZUVfZzM4NW9CN0MxU0Frc1EzOEFzNXJrSWMybWJ6N1pGc0t3X2IxNHFWT1NWaEpCQ0Z0aHN4SlY0czVTSnJkQzA0ZXF1SFRHN3VsU3BkUXlGR3RwSkNiRGlyWGx2amdjeEhvQkJmU1BoTEk1UVdTVkdodzBDMzlCYXRpa19KNGtYWGhRY0doTnFBd09fSFo2ZUZUUGU0ZDU1bQ?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say",
+                "link": "https://www.straitstimes.com/world/middle-east/trump-was-briefed-on-israeli-intelligence-asserting-a-cuba-drone-threat-sources-say",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "Why has Trump attacked Cuba now?",
+                "link": "https://www.aljazeera.com/video/inside-story/2026/12/29/why-has-trump-attacked-cuba-now?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Why has Trump attacked Cuba now?”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Al Jazeera · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "Al Jazeera",
+            "The Straits Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Government of Qatar",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "QA",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQVhLNlBlZ2ZfYnlxZEFMVV8wUXpGTl9wQmlYZUVfZzM4NW9CN0MxU0Frc1EzOEFzNXJrSWMybWJ6N1pGc0t3X2IxNHFWT1NWaEpCQ0Z0aHN4SlY0czVTSnJkQzA0ZXF1SFRHN3VsU3BkUXlGR3RwSkNiRGlyWGx2amdjeEhvQkJmU1BoTEk1UVdTVkdodzBDMzlCYXRpa19KNGtYWGhRY0doTnFBd09fSFo2ZUZUUGU0ZDU1bQ?oc=5",
+          "summary": "Western allies say the US strike violates international law.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Western allies say the US strike violates international law."
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQVhLNlBlZ2ZfYnlxZEFMVV8wUXpGTl9wQmlYZUVfZzM4NW9CN0MxU0Frc1EzOEFzNXJrSWMybWJ6N1pGc0t3X2IxNHFWT1NWaEpCQ0Z0aHN4SlY0czVTSnJkQzA0ZXF1SFRHN3VsU3BkUXlGR3RwSkNiRGlyWGx2amdjeEhvQkJmU1BoTEk1UVdTVkdodzBDMzlCYXRpa19KNGtYWGhRY0doTnFBd09fSFo2ZUZUUGU0ZDU1bQ?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/video/inside-story/2026/12/29/why-has-trump-attacked-cuba-now?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/middle-east/trump-was-briefed-on-israeli-intelligence-asserting-a-cuba-drone-threat-sources-say",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-29T21:43:43.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.05,
+          "articlePhotoError": "Reuters: the article declares no picture; The Straits Times: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/video/inside-story/2026/12/29/why-has-trump-attacked-cuba-now?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/image-1798575582.jpg",
+            "size": "1920×1080",
+            "edge": 1920,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say",
+          "files": [
+            "data/editions/2026-12-29-breaking-2202/world/1/slide-1.jpg",
+            "data/editions/2026-12-29-breaking-2202/world/1/slide-2.jpg",
+            "data/editions/2026-12-29-breaking-2202/world/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-29-breaking-2202/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-29-breaking-2202/world/1/small.jpg",
+          "drawn": "2026-12-29T22:02:13.372Z",
+          "alts": "data/editions/2026-12-29-breaking-2202/world/1/alt.json",
+          "caption": "data/editions/2026-12-29-breaking-2202/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Trump was briefed on Israeli intelligence as…\" — The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Why has Trump attacked Cuba now?”.",
+    "Feeds that failed: gnews-nation: HTTP 429; barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-tech: HTTP 429; gnews-sports: HTTP 429",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
