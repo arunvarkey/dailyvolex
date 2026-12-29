@@ -167,6 +167,11 @@ The rules below win over them, and nothing is ever made up.
   - **The opening is one thing happening that can be seen, in 9 to 11 words**: "They dug in Tamil Nadu, and found stairs going down" (33 left), "The snow came down on
     their houses in the night" (37). Not "An old number could get you logged out", "Which mental health app can you trust?", "You will soon see if that
     discount is real" (72 to 91). A question only where the thing itself is strange: "How did an Indian insect get into this 700-year-old book?"
+  - **Five signs of an opening people leave** (29 December 2026, 57 of ours): it asks, it says "you", it is under nine words, nothing happens in it, it begins
+    on "This", "Its", "There was". With none of them 43 in 100 left; with one, 53; with two or more, about 60. `told.mjs` refuses them (`--strange "why"` keeps one).
+  - **Real film beats photographs** (the same day; 79 films of 35 big pages, their best and their usual): the best are not said faster (158 words a minute, 179) nor cut
+    quicker; something real moves in them. `.github/films-now` looks for film that anybody may use (NASA's, Wikimedia's), its sheet is looked at, and
+    `scenes.mjs --film "address|from|seconds"` opens the Reel on it. Look for it for every story of space, weather, the sea, animals and big events abroad.
   - **What travels on the big pages**: sport, the police and the courts, one person's story, weather and disaster go far most often; science, animals and
     money least. A first line with a number beats a question by 20 to 11. Put up between 9 am and 5 pm India more often than in the evening. By
     their captions many of the furthest are a real moment caught on film, which photographs are not: film of the news that may be used is worth looking for.

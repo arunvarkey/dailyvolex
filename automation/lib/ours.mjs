@@ -167,6 +167,24 @@ export function whyNotOpening(line, story) {
   return why;
 }
 
+/* Where an opening line is like the ones people left. Counted on the 57 photographed Reels of 24 to 28 December 2026 whose numbers could be
+   read: with none of these signs 43 in 100 had gone by the third second, and 14 of 22 kept more than half; with one or more, 53 to 72, and
+   5 of 35. "They dug in Tamil Nadu, and found stairs going down" (33 left; 1,367 views); "How do you get out of Kashmir today?" (72 left).
+   The signs were chosen with the numbers in view, so they are measured again on what comes after (docs/HOURLY.md, EVERY MORNING).
+   A question about something strange in itself may still be right (the insect in the 700-year-old book: 36 left): said by hand, `--strange`. Pure. */
+const HAPPENS = /\b(?:(?!need|speed|seed|feed|weed|breed|hundred|indeed)\p{L}{2,}ed|came|went|found|took|fell|broke|left|ran|won|lost|hit|dug|saw|gave|held|shot|sent|built|rose|cut|drove|swam|threw|caught|bought|sold|kept|made|got|said|told|let|put|blew|flew|grew|woke|died|stood|sank|set|beat|bit|burst|shook|stole|struck|swept|tore|wore|wrote|fought|froze|hid|led|met|paid|read|rode|sang|sat|spent|spoke|taught|thought|brought|began|became|chose|drew|ate|slid|spun|stuck|swung|wept|wound|had)\b/iu;
+export const HOOK_LONG_ENOUGH = 9;
+export function weakOpening(line) {
+  const text = flat(line), n = text.split(' ').filter(Boolean).length, why = [];
+  if (/\?$/.test(text)) why.push('it asks (59 in 100 left those, 50 the rest)');
+  if (/\b(?:you|your)\b/i.test(text)) why.push('it is about “you”, not about what happened (59 and 51)');
+  if (n < HOOK_LONG_ENOUGH) why.push(`it is ${n} words; ${HOOK_LONG_ENOUGH} to 11 say who and what (57 and 52)`);
+  if (!HAPPENS.test(text)) why.push('nothing happens in it (58 and 48)');
+  const points = text.match(/^(?:its?|these|those|this|there (?:was|were|is|are)|some|until)\b/i);
+  if (points) why.push(`it begins on “${points[0]}”, which points at something not seen yet (61 and 52)`);
+  return why;
+}
+
 /* What is wrong with the question a Reel ends on (story.ask): about this story
    and nobody else's — "Would you have turned the plane around?" — where every
    post ended on "What do you make of this?" (the owner, 2026-12-22: five

@@ -4302,6 +4302,12 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      moment in: the first of today's opens the Reel, photographs stand between, one older than the news says FILE and never opens. A newsroom's or a
      wire's film is refused by its address. Film goes on under a closer shot where it was, and does not begin again.
 
+263. **The openings people left (29 December 2026).** Five signs were counted on our own 57 photographed Reels whose numbers could be read: it asks, it says
+     "you", it has under nine words, nothing happens in it, it begins on a word that points at something not seen yet ("These", "Its", "There was"). With none,
+     43 in 100 had gone by the third second and 14 of 22 kept more than half; with any, 53 to 72, and 5 of 35. So `weakOpening` (`lib/ours.mjs`) refuses such a
+     hook where one is set (`told.mjs`, `from-story.mjs`), unless `--strange` says why this one is different: "How did an Indian insect get into this 700-year-old
+     book?" asks, and kept 64. The signs were chosen with the numbers in view: whether they hold is seen on the Reels from 29 December on.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

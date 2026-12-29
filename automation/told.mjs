@@ -3,7 +3,7 @@
  *
  *   node automation/told.mjs --edition <id> --post india-3 --say "First sentence. Second sentence. …"
  *   node automation/told.mjs --edition <id> --post india-3 --clear
- *   … --hook "One short sentence."   said first, alone on the screen
+ *   … --hook "One short sentence."   said first, alone on the screen; one like the openings people left is refused (lib/ours.mjs, weakOpening), or kept with --strange "why"
  *   … --ask "Would you have turned the plane around?"   the question its Reel ends on, and its caption
  *   … --send "someone going to Kashmir"   whom its last page and its caption ask for it to be sent to
  *   … --news 5 --matters 4   which of its sentences is the news, and which says why it matters (or answers the
@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { load, saveInPlace, validate } from './lib/edition.mjs';
 import { find, whyNot, stamp } from './lib/revise.mjs';
-import { whyNotTold, whyNotCover, whyNotOpening, whyNotAsk, whyNotSend, whyNotWhole, whyNotLooked, lettersIn, toLookUp } from './lib/ours.mjs';
+import { whyNotTold, whyNotCover, whyNotOpening, weakOpening, whyNotAsk, whyNotSend, whyNotWhole, whyNotLooked, lettersIn, toLookUp } from './lib/ours.mjs';
 import { reportFor } from './reports.mjs';
 import { movingIdOf } from './lib/motion.mjs';
 import { fiveIdOf } from './lib/explain.mjs';
@@ -75,6 +75,9 @@ async function main() {
   if (hook) {
     const why = whyNotOpening(hook, known);
     if (why.length) throw new Error(`the hook is not set on ${postId}: ${why.join('; ')}`);
+    const weak = weakOpening(hook), strange = arg('strange');
+    if (weak.length && !strange) throw new Error(`the hook is not set on ${postId}: people leave openings like it. ${weak.join('; ')}. One thing happening that can be seen, 9 to 11 words; or --strange "why this one is different"`);
+    if (weak.length) console.log(`🟠 ${postId}: a weaker kind of opening, kept because: ${strange}`);
     story.hook = hook.replace(/\s+/g, ' ').trim();
   }
   if (ask) {

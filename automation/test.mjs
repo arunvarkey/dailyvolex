@@ -13149,5 +13149,13 @@ ok('and the word above the headline follows the desk',
   ok('film goes on under a closer shot from where it was, and its Reel keeps its photographs where the film cannot be had', /t - cut\.at \+ filmFrom\(cut, pic, fr\)/.test(page) && /filmsAmong\(await freeFilms\(/.test(made) && /if \(!NET \|\| !\(story\.films/.test(made));
 }
 
+/* The openings people left, and the ones they stayed for (57 photographed Reels, 24 to 28 December 2026). */
+{
+  const { weakOpening: weak } = await import('./lib/ours.mjs'), told = readFileSync(new URL('./told.mjs', import.meta.url), 'utf8'), hand = readFileSync(new URL('./from-story.mjs', import.meta.url), 'utf8');
+  ok('an opening where one thing happens, in nine words or more, is taken', ['They dug in Tamil Nadu, and found stairs going down.', 'The snow came down on their houses in the night.', 'A camera in the forest caught something black in the night.', 'Two tiger cubs were found dead in a mustard field.'].every(h => !weak(h).length));
+  ok('one that asks, speaks of “you”, is short, has nothing happen or points at nothing says so', weak('How do you get out of Kashmir today?').length === 4 && weak('These Santas came by sea.').length === 2 && weak('Until now, every UN leader has been a man.').length === 2 && weak('They need a hundred more beds in the old hospital.').length === 1);
+  ok('and it is refused, unless somebody says why this one is different', /weak\.length && !strange\) throw/.test(told) && /s\.strange \? \[\] : weakOpening/.test(hand));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
