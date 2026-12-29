@@ -6568,7 +6568,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-29T20:01:08.461Z",
+            "at": "2026-12-29T20:41:32.191Z",
             "made": "world-8-moving"
           },
           "hadPictures": [
@@ -7953,11 +7953,11 @@
           "caption": "data/editions/2026-12-29-evening/caption-world-8-moving.txt",
           "alts": "",
           "coverKey": "1|The storm seen from space",
-          "drawn": "2026-12-29T20:01:08.461Z",
+          "drawn": "2026-12-29T20:41:32.191Z",
           "seconds": 42,
           "checked": null,
           "motion": {
-            "made": "2026-12-29T20:01:08.461Z",
+            "made": "2026-12-29T20:41:32.191Z",
             "script": "It has brought heavy snow to the mountains, strong winds, rain and floods along the coast.",
             "headline": "A bomb cyclone hits the US East Coast, and over 1,000 flights are cancelled",
             "figures": [
@@ -7968,7 +7968,7 @@
             "cut": 3,
             "form": 22,
             "signOff": "Follow us for more.",
-            "asked": "[null,[{\"match\":\"Sunrise_on\",\"say\":1,\"word\":\"space\",\"again\":true}],null]",
+            "asked": "[null,[{\"match\":\"Sunrise_on\",\"say\":1,\"word\":\"space\",\"again\":true}],null,{\"where\":\"US East Coast · Monday\"}]",
             "pagesAt": "2026-12-29T03:04:24.341Z",
             "send": "someone who lives in New Jersey",
             "better": [
@@ -7994,12 +7994,12 @@
             },
             "hook": "A winter storm cut the power to more than 600,000 homes.",
             "strap": {
-              "where": "Virginia",
+              "where": "US East Coast · Monday",
               "on": 0,
               "opens": 0
             },
             "heard": 0.9772727272727272,
-            "look": "paper",
+            "look": "frame",
             "mood": "conflict",
             "music": "news bed, urgent",
             "shown": [
@@ -8171,7 +8171,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         },
         {
@@ -11257,6 +11257,6 @@
     "18 of 28 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-29T16:04:27.143Z",
-  "revisedAt": "2026-12-29T20:38:50.268Z",
+  "revisedAt": "2026-12-29T20:41:32.191Z",
   "checkedAt": "2026-12-29T16:04:27.143Z"
 }
