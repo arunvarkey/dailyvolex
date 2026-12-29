@@ -4314,6 +4314,14 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      under the light one, each line goes to the voice with its tone (`lines.json`, `tone`; `open_say.py`, `TONES`, `tone_of`), and it is kept with the film
      (`moving-voice.json`), so that a Reel made again for its pictures keeps a voice already in the right tone and says an older one again.
 
+265. **A key that stops reading says so (29 December 2026).** The key that only reads Instagram's numbers (`IG_STATS_TOKEN`) was saved on the 28th as the short
+     kind, good for about two hours. The next morning's measuring asked about 120 posts, was refused 120 times ("Session has expired"), kept what Facebook and
+     Threads said, and ended green; the day's report would have been read off three-day-old figures. Now the measuring run checks that key every day after it
+     has kept what it learnt (`insights.yml`, the step `key`; `token-check.mjs --key IG_STATS_TOKEN --warn-days 10`): dead, or under ten days left, fails the
+     run, and the issue that opens says which key and that posting is not affected. `learnt.mjs` says first, in red, how many Reels Instagram has told us
+     nothing of and since when (`lib/performance.mjs`, `notMeasured`). The lesson is older than this key: a run that learnt nothing must not look like one
+     that did. A long key is made in Meta's Access Token Tool ("Extend Access Token"); the owner saves it as a secret, and it is never shown to anybody.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

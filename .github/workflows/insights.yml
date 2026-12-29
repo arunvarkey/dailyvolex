@@ -73,6 +73,26 @@ jobs:
           automation/push-shared.sh "Measured posts $(date -u +%Y-%m-%d)" -- \
             node automation/insights.mjs --apply work/measured.json
 
+      # 29 December 2026: the key that reads the numbers had been saved the day before as the short kind, which
+      # lasts about two hours. This run asked Instagram about 120 posts, was refused 120 times, and ended green;
+      # nobody knew for a day that nothing was being measured. Whatever Facebook and Threads said is kept first
+      # (the step above); then a key that is dead, or has under ten days left, fails the run, and the report below
+      # opens an issue that says so. A network wobble (4) is not a dead key.
+      - name: See that the key which reads the numbers still works
+        id: key
+        env:
+          IG_STATS_TOKEN: ${{ secrets.IG_STATS_TOKEN }}
+        run: |
+          set +e
+          OUT=$(node automation/token-check.mjs --key IG_STATS_TOKEN --warn-days 10)
+          CODE=$?
+          set -e
+          echo "$OUT"
+          if [ "$CODE" = 2 ] || [ "$CODE" = 3 ]; then
+            echo "note=The key that reads Instagram's numbers (IG_STATS_TOKEN) needs renewing: $(echo "$OUT" | grep -v '^state=' | grep -v '^days=' | head -1) Until it is, no views are measured. Posting is not affected." >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
       # Unattended automation that fails quietly is not automation.
       - name: Report the run
         if: always()
@@ -81,4 +101,4 @@ jobs:
         with:
           status: ${{ job.status }}
           token: ${{ secrets.GITHUB_TOKEN }}
-          note: 'Nothing was posted. The ranking is running on its previous weights.'
+          note: ${{ steps.key.outputs.note || 'Nothing was posted. The ranking is running on its previous weights.' }}

@@ -20,7 +20,10 @@ const GRAPH = 'https://graph.facebook.com/v21.0';
    (debug_token, me) in the same shape. A Threads key shown to Facebook's
    graph is simply refused, which would read as "not usable". */
 const THREADS = 'https://graph.threads.net/v1.0';
-export const GRAPH_OF = { IG_ACCESS_TOKEN: GRAPH, FB_ACCESS_TOKEN: GRAPH, THREADS_ACCESS_TOKEN: THREADS };
+/* IG_STATS_TOKEN is the key that only reads the numbers (28 December 2026). The first one saved was the short kind,
+   good for about two hours: the next morning's measuring came back empty under a green tick. It is checked every
+   day by the measuring run itself (insights.yml), which fails where it is dead or nearly out. */
+export const GRAPH_OF = { IG_ACCESS_TOKEN: GRAPH, FB_ACCESS_TOKEN: GRAPH, THREADS_ACCESS_TOKEN: THREADS, IG_STATS_TOKEN: GRAPH };
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(`--${name}`);

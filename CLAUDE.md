@@ -113,6 +113,10 @@ The rules below win over them, and nothing is ever made up.
   2026-12-22: "why are you following uk time"): "9:30 pm India (4 pm UK)".
   The owner reads on a phone and is not technical.
 - Say nothing when there is nothing to say.
+- **Numbers that never came are said before the ones that did** (29 December 2026: the key that
+  reads Instagram's numbers ran out in two hours, and nothing said so for a day). When
+  `learnt.mjs` opens with 🔴, the report says that first, with what the owner has to do, and
+  gives no "yesterday" figure that is really three days old.
 
 - **The app is looked at as the owner sees it** ("I cant find the reel in dv" … "nothing
   works properly", 2026-12-23): after a change to it, and before telling the owner to tap

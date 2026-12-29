@@ -75,7 +75,9 @@ ok('a bare token quoted in an API error is redacted', !/SECRETTOKEN123/.test(JSO
   ok('a Threads key is asked of Threads and reads its days', r.state==='ok' && asked.length>0
     && asked.every(u => u.startsWith('https://graph.threads.net/')), asked.join(' '));
   ok('the Facebook and Instagram keys are still asked of Facebook', GRAPH_OF.IG_ACCESS_TOKEN.startsWith('https://graph.facebook.com/')
-    && GRAPH_OF.FB_ACCESS_TOKEN === GRAPH_OF.IG_ACCESS_TOKEN); }
+    && GRAPH_OF.FB_ACCESS_TOKEN === GRAPH_OF.IG_ACCESS_TOKEN);
+  // 28 December 2026: the key that only reads the numbers was saved as the short kind and was dead in two hours.
+  ok('the key that reads the numbers can be checked too', GRAPH_OF.IG_STATS_TOKEN === GRAPH_OF.IG_ACCESS_TOKEN); }
 
 globalThis.fetch = realFetch;
 console.log(`\n${pass} passed, ${fail} failed`);

@@ -188,3 +188,13 @@ export function commonOf(rows, views, { least = 4 } = {}) {
     return [k, Object.entries(g).filter(([, l]) => l.length >= least).map(([v, l]) => ({ is: v, n: l.length, middle: mid(l) })).sort((a, b) => b.middle - a.middle)];
   })) };
 }
+
+/* Reels that Instagram ought to have told us of by now, and has not: posted more than a day and a half ago, within the last six
+   days, with no numbers beside them. 29 December 2026: the key that reads the numbers had run out the evening before, the
+   morning's measuring came back empty, and the day's report would have been read off three-day-old figures as if they were
+   yesterday's. Whoever reads the numbers (learnt.mjs) says this first, in red. */
+export function notMeasured(rows, now = Date.now()) {
+  const due = (rows || []).filter(r => r.kind === 'video' && Date.parse(r.posted) && now - Date.parse(r.posted) > 36 * 3600e3
+    && now - Date.parse(r.posted) < 6 * 86400e3 && !Number.isFinite(r.insights?.views));
+  return { n: due.length, since: due.length ? new Date(Math.min(...due.map(r => Date.parse(r.posted))) + 19800e3).toISOString().slice(0, 10) : null };
+}

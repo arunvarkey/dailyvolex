@@ -5688,6 +5688,16 @@ await (async () => {
 })();
 
 
+/* 29 December 2026: the key that reads the numbers had run out, and the morning's figures stopped three days back without a word. */
+await (async () => {
+  const { notMeasured } = await import('./lib/performance.mjs');
+  const now = Date.parse('2026-12-29T20:00:00Z'), at = h => new Date(now - h * 3600e3).toISOString();
+  const rows = [{ kind: 'video', posted: at(50) }, { kind: 'video', posted: at(40), insights: { views: 3 } }, { kind: 'video', posted: at(20) }, { kind: 'photo', posted: at(60) }, { kind: 'video', posted: at(200) }];
+  const g = notMeasured(rows, now);
+  ok('a Reel a day and a half old with no numbers is said to be unmeasured; a fresh one, an old one and a photograph are not', g.n === 1 && g.since === '2026-12-27', JSON.stringify(g));
+  ok('nothing is said where every Reel that is due has its numbers', notMeasured(rows.filter(r => r.insights || r.kind !== 'video'), now).n === 0);
+})();
+
 /* Measurements are written into the record as it stands, by media id — not
    by writing back the copy the measuring started from. */
 ok('nothing is learnt of a kind so little seen that no share could be looked for', (() => {

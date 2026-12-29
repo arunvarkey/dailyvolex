@@ -1043,6 +1043,14 @@ ok('a post is left to settle before it is measured', (() => {
   return steps.some(st => /--after-hours/.test(st.run || ''));
 })(), 'an hours-old reach figure is how far a post has got, not how far it went');
 
+/* 29 December 2026: Instagram refused all 120 questions because the reading key had run out, and the run ended green. */
+ok('a dead or nearly dead reading key fails the measuring, after what was learnt is kept and before the run is reported', (() => {
+  const steps = docs['insights.yml']?.jobs?.measure?.steps || [];
+  const kept = steps.findIndex(st => /--apply/.test(st.run || '')), key = steps.findIndex(st => /token-check\.mjs --key IG_STATS_TOKEN/.test(st.run || '')), told = steps.findIndex(st => /report-run/.test(st.uses || ''));
+  return kept >= 0 && key > kept && told > key && /exit 1/.test(steps[key].run) && /"\$CODE" = 2/.test(steps[key].run) && /"\$CODE" = 3/.test(steps[key].run) && !/"\$CODE" = 4/.test(steps[key].run)
+    && /steps\.key\.outputs\.note/.test(String(steps[told].with?.note)) && steps[told].if === 'always()';
+})(), 'a key that stops reading is the owner’s to renew, and only an issue tells them');
+
 ok('the insights run reports itself like every other', (() => {
   const steps = docs['insights.yml']?.jobs?.measure?.steps || [];
   return steps.some(st => /report-run/.test(st.uses || ''));

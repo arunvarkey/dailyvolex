@@ -9,7 +9,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { commonOf } from './lib/performance.mjs';
+import { commonOf, notMeasured } from './lib/performance.mjs';
 import { weakOpening } from './lib/ours.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), at = process.argv.indexOf('--best'), best = at > 0 ? Number(process.argv[at + 1]) || 10 : 10;
 const rows = (JSON.parse(readFileSync(join(ROOT, 'data/ledger.json'), 'utf8')).posted || []).filter(r => r.kind === 'video');
@@ -18,6 +18,9 @@ const rows = (JSON.parse(readFileSync(join(ROOT, 'data/ledger.json'), 'utf8')).p
 const left = r => r.insights?.skipped, day = r => new Date(Date.parse(r.posted) + 19800e3).toISOString().slice(0, 10), mid = l => { const v = l.filter(Number.isFinite).sort((a, b) => a - b); return v.length ? Math.round(v[v.length >> 1]) : null; };
 const told = rows.filter(r => Number.isFinite(left(r))), say = r => `${String(Math.round(left(r))).padStart(4)}% left  ${String(r.insights.views).padStart(5)} views  ${r.insights.watched ?? '?'} s  ${r.edition} ${r.post} — ${r.made?.words || r.title}`;
 const d = process.argv.indexOf('--days'), days = d > 0 ? Number(process.argv[d + 1]) || 3 : 0;
+// Numbers that never came are said before the ones that did: a morning's report read off old figures is worse than none.
+const gap = notMeasured(rows);
+if (gap.n) console.log(`🔴 Instagram has told us nothing of ${gap.n} Reel(s) posted since ${gap.since} (India): the key that reads the numbers is not working, or the measuring did not run. The figures below stop before them.`);
 if (told.length) {
   const l = days ? [...new Set(told.map(day))].sort().slice(-days) : [...new Set(told.map(day))].sort();
   console.log('Instagram, who left within three seconds (under 47% is what travels):');
