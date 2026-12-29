@@ -549,7 +549,14 @@
             {
               "match": "f2376d84-4f7a",
               "say": 2,
-              "word": "Monday"
+              "word": "Monday",
+              "again": true
+            },
+            {
+              "match": "f2376d84-4f7a",
+              "say": 3,
+              "word": "But",
+              "again": true
             },
             {
               "match": "ca52de1561c7",
@@ -561,12 +568,6 @@
               "say": 5,
               "word": "aimed",
               "again": true
-            },
-            {
-              "match": "hn-435-flight",
-              "say": 3,
-              "word": "But",
-              "again": true
             }
           ],
           "openWith": "28569b1c-c694",
@@ -577,6 +578,13 @@
             "ca52de1561c7",
             "hn-435-flight",
             "Alexander_Stubb_arrives"
+          ],
+          "pictureHold": [
+            {
+              "match": "kh101_Finland",
+              "at": 0.56,
+              "top": 0.7
+            }
           ]
         }
       ],
