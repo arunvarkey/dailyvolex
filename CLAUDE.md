@@ -220,6 +220,10 @@ The rules below win over them, and nothing is ever made up.
   after the presenter, with feeling (`presenter-whole-feel`), which read the Gurugram
   fire's Reel: 1,201 views, 1,059 viewers, 9 seconds watched on average, by 22 December.
   Changed only when another voice's Reels are watched more.
+- **Its tone goes with the news** (29 December 2026: "how you say the tone and the speed everything matters"; the owner then heard a mine disaster and a
+  chess title each told two ways and chose by ear: "Use 2 and 4"). The same voice, **softer for sad news** (a death: the quiet music) and **brighter for good
+  news and sport** (the light music); everything else as before (`toneFor`, `motion.mjs`; `TONES`, `lib/open_say.py`). The morning numbers say whether people
+  stay longer for it.
 - It is clear, like a newsreader, and a bit faster than it was ("i want
   the person speaking to be a bit faster", 2026-12-22): **as fast as our most watched
   Reel** ("match it with the speed of the highest liked video i mean speech", the same

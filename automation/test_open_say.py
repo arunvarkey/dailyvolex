@@ -97,3 +97,8 @@ heard_all = [["by", 25.28], ["25", 25.44], ["runs.", 26.24]]
 check("a goodbye the last listener left out of the whole film, heard by itself, is put back, and nothing is heard twice",
       with_ending(heard_all, [["runs.", 1.32], ["Follow", 2.68], ["us", 3.16]], 25.0) == heard_all + [["Follow", 27.68], ["us", 28.16]]
       and with_ending([["more.", 29.6]], [["for", 4.4], ["more.", 4.64]], 25.0) == [["more.", 29.6]])
+
+from open_say import TONES, tone_of  # noqa: E402
+check("a Reel is told softer for sad news and brighter for good news, as the owner chose by ear, and the rest as before",
+      tone_of({"tone": "soft"}) == "soft" and tone_of({"tone": "bright"}) == "bright" and tone_of({"tone": "loud"}) is None and tone_of({}) is None
+      and TONES["soft"][0] < 0.55 < TONES["bright"][0])

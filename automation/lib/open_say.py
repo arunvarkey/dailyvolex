@@ -265,6 +265,18 @@ def load(path, rate=RATE):
     return np.frombuffer(raw, dtype=np.float32).copy()
 
 
+# The tone a Reel is told in, by its news (motion.mjs, toneFor). The owner, 29 December 2026, after hearing a mine disaster and a chess
+# title each told both ways: "Use 2 and 4": the softer for sad news, the brighter for good. How much feeling, and how closely the
+# reading keeps to the presenter's own.
+TONES = {"soft": (0.35, 0.5), "bright": (0.78, 0.3)}
+
+
+def tone_of(item):
+    """The tone asked for a line, or None for the usual one. Pure."""
+    t = (item or {}).get("tone")
+    return t if t in TONES else None
+
+
 def speaker(engine, ref):
     """A function that says one text in the presenter's voice, at RATE; another `take` is another reading."""
     seed = int(os.environ.get("CB_SEED", "7"))
@@ -325,15 +337,16 @@ def speaker(engine, ref):
         torch.manual_seed(seed)
         m = ChatterboxTTS.from_pretrained(device="cpu")
         # "-told": a storyteller's reading, with more rise and fall (motion.mjs, arcOf gives it its slow start).
-        exaggeration, weight = {"feel": (0.55, 0.38), "studio": (0.55, 0.38), "told": (0.7, 0.32),
-                                 # On trial, 29 December 2026 ("how you say the tone and the speed everhting matters", the owner): a death
-                                 # and a cricket title were told in one tone, and only the music under them changed.
-                                 "soft": (0.35, 0.5), "bright": (0.78, 0.3)}.get(engine.split("-")[-1], (0.4, 0.5))
+        ways = {"feel": (0.55, 0.38), "studio": (0.55, 0.38), "told": (0.7, 0.32), **TONES}
+        usual = ways.get(engine.split("-")[-1], (0.4, 0.5))
 
         def say(text, take=0):
             torch.manual_seed(seed + 101 * take)
+            # The tone of the Reel being said (main, tone_of): softer for a death, brighter for good news; the usual one for the rest.
+            exaggeration, weight = TONES.get(say.tone, usual)
             x = m.generate(text, audio_prompt_path=ref, exaggeration=exaggeration, cfg_weight=weight)
             return quicker(resample(x.squeeze().cpu().numpy().astype(np.float32), m.sr), SPEED)
+        say.tone = None
         return say
     sys.exit(f"no such voice: {engine}")
 
@@ -391,6 +404,7 @@ def main():
     for key, parts in reels.items():
         parts.sort(key=lambda p: p[0])
         items = [it for _, it in parts]
+        say.tone = tone_of(items[0])
         for run in chunks_of([it["text"] for it in items], RUN_WORDS):
             told = [items[i] for i in run]
             x, heard, score = take(say, listen, " ".join(it["text"] for it in told))
@@ -405,6 +419,7 @@ def main():
     for item in todo:
         if id(item) in whole:
             continue
+        say.tone = tone_of(item)
         x, _, _ = best_take(say, listen, item["text"])
         x = levelled(x)
         write(item["out"], x, RATE)

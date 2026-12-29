@@ -839,7 +839,7 @@ async function sayWell(reels, also = null) {
   if (!again.length) return { secs, heard };
   say(`  said again in another take, a line not heard as written: ${again.map(x => x.r.post.id).join(', ')}`);
   const second = out => out.replace(/-p(\d+)\.wav$/, '-take2-p$1.wav');
-  const redo = again.flatMap(x => x.texts.map((text, i) => ({ text: forSpeech(text), voice: VOICE, out: second(x.outs[i]) })));
+  const redo = again.flatMap(x => x.texts.map((text, i) => ({ text: forSpeech(text), voice: VOICE, out: second(x.outs[i]), ...(x.r.tone ? { tone: x.r.tone } : {}) })));
   const secs2 = await sayAll(redo, { CB_SEED: '11' }); await shaped(again, x => x.outs.map(second), secs2);
   const heard2 = (await hearAll(redo)) || {};
   for (const x of again) {
@@ -1024,8 +1024,11 @@ export function keepSound(film, { run = spawnSync } = {}) {
   const p = run('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', film, '-vn', '-c:a', 'copy', sound], { encoding: 'utf8' });
   return p.status === 0 && existsSync(sound);
 }
+/* The tone a Reel is told in (lib/open_say.py, TONES): softer under the quiet music of a death, brighter under the light music of good
+   news or sport, the usual one for the rest. The owner, 29 December 2026, having heard each both ways: "Use 2 and 4". Pure. */
+export const toneFor = variant => (variant === 'sombre' ? 'soft' : variant === 'light' ? 'bright' : null);
 export function sameVoice(kept, { told, voice, variant = null, signOff = SIGN_OFF }) {
-  return !!kept && (kept.signOff || SIGN_OFF) === signOff && kept.voice === voice && kept.pace === PACE && kept.cut === CUT && JSON.stringify(kept.told) === JSON.stringify(told) && (!variant || kept.variant === variant)
+  return !!kept && (!variant || (kept.tone || null) === toneFor(variant)) && (kept.signOff || SIGN_OFF) === signOff && kept.voice === voice && kept.pace === PACE && kept.cut === CUT && JSON.stringify(kept.told) === JSON.stringify(told) && (!variant || kept.variant === variant)
     && (kept.parts || []).length === told.length && kept.parts.every(p => p.seconds > 0) && kept.close > 0;
 }
 async function keptVoice(at, told, key, variant, signOff) {
@@ -1066,7 +1069,8 @@ async function makeAll(jobs, outDir) {
     const was = (at.section.posts || []).find(p => p.id === movingIdOf(at.post.id))?.motion;
     const kept = j.fresh || badlySaid(was) ? null : await keptVoice(at, told, key, variantFor(moodOf(at.story, at.section.id), { breaking: edition.kind === 'breaking' }), signOffOf(at.story, endingOf(at.story)));
     if (kept) say(`  ${j.post}: its voice is kept; only the pictures are new`);
-    ready.push({ ...j, ...at, edition, key, pics, view, kept, ...(kept ? { heard: kept.heard } : {}),
+    const tone = j.trial && /-(?:soft|bright)$/.test(VOICE) ? null : toneFor(variantFor(moodOf(at.story, at.section.id), { breaking: edition.kind === 'breaking' }));
+    ready.push({ ...j, ...at, edition, key, pics, view, kept, tone, ...(kept ? { heard: kept.heard } : {}),
       // A hook is a better opening than being told that it is breaking news; the strap says so.
       open: edition.kind === 'breaking' && !at.story.hook ? join(WORK, `${key}-open.wav`) : null,
       told, parts: told.map((_, i) => join(WORK, `${key}-p${i}.wav`)), signOff: signOffOf(at.story, endingOf(at.story)), close: join(WORK, `${key}-close.wav`) });
@@ -1076,8 +1080,8 @@ async function makeAll(jobs, outDir) {
   const fresh = ready.filter(r => !r.kept);
   const lines = [...fresh.flatMap(r => [
     ...(r.open ? [{ text: OPENER, voice: VOICE, out: r.open }] : []),
-    ...r.told.map((text, i) => ({ text: forSpeech(text), voice: VOICE, out: r.parts[i] })),
-    { text: forSpeech(r.signOff), voice: VOICE, out: r.close }])];
+    ...r.told.map((text, i) => ({ text: forSpeech(text), voice: VOICE, out: r.parts[i], ...(r.tone ? { tone: r.tone } : {}) })),
+    { text: forSpeech(r.signOff), voice: VOICE, out: r.close, ...(r.tone ? { tone: r.tone } : {}) }])];
   /* Listened to (the owner, 2026-12-20: "i want improvement in everything"):
      the captions are put on the words as they are said, and a Reel whose
      voice garbled or cut short a line is said again (sayWell). */
@@ -1128,11 +1132,11 @@ async function makeAll(jobs, outDir) {
         const face = await coverFor(chrome, port, { story: r.story, desk, pics: r.pics });
         const seconds = await draw(chrome, port, s, dir.film, dir.cover, { audio, first: face.bytes });
         const sheet = sheetFor(dir.film), sheeted = r.story.plate ? false : await wholeSheet(r.pics.map(p => p.path), sheet).catch(() => false);
-        made.push({ ...(sheeted ? { sheet } : {}), coverKey: face.key, said: { voice: VOICE, pace: PACE, cut: CUT, told: r.told, signOff: r.signOff, variant, heard: r.heard ?? null, ...said },
+        made.push({ ...(sheeted ? { sheet } : {}), coverKey: face.key, said: { voice: VOICE, pace: PACE, cut: CUT, told: r.told, signOff: r.signOff, variant, ...((r.kept ? r.kept.tone : r.tone) ? { tone: r.kept ? r.kept.tone : r.tone } : {}), heard: r.heard ?? null, ...said },
           edition: r.edition.id, section: r.section.id, of: r.post.id, story: r.post.story, film: dir.film, cover: dir.cover,
           seconds, mood, music: `news bed, ${variant}`, pictures: r.pics.length,
           motion: { script: scriptOf(r.story), headline: r.story.display || r.story.headline, figures: s.numbers.map(n => n.n),
-                    voice: VOICE, pace: PACE, cut: CUT, form: FORM, signOff: r.signOff, asked: askedOf(r.story), ...(r.story.pagesAt ? { pagesAt: r.story.pagesAt } : {}), ...(r.story.send ? { send: r.story.send } : {}), better: betterOf('news', FORM), measured: { ...measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story), where: whereShown, checked, drawn: !!r.story.plate, ours: [...r.pics.map((p, i) => (p.own || p.plate ? i : -1)), ...ours.map((_, i) => r.pics.length + i)].filter(i => i >= 0) }), stir: stirOf(dir.film), quiet: variant === 'sombre' }, hook: r.story.hook || null, ...(whereOn != null ? { strap: { where, on: whereOn, opens: tl.cuts[0]?.pic ?? 0 } } : {}), heard: r.heard ?? null, look: r.story.plate ? 'frame' : look, mood, music: `news bed, ${variant}`, shown: (tl.cuts || []).map(c => [Math.round(c.at * 10) / 10, c.pic]), partsAt: (tl.voice?.partsAt || []).map(x => Math.round(x * 10) / 10), narration: r.told.join(' '), ...(ours.length ? { scenes: ours } : {}), ...(r.story.plate ? { plate: r.story.plate } : {}),
+                    voice: VOICE, ...((r.kept ? r.kept.tone : r.tone) ? { tone: r.kept ? r.kept.tone : r.tone } : {}), pace: PACE, cut: CUT, form: FORM, signOff: r.signOff, asked: askedOf(r.story), ...(r.story.pagesAt ? { pagesAt: r.story.pagesAt } : {}), ...(r.story.send ? { send: r.story.send } : {}), better: betterOf('news', FORM), measured: { ...measure('news', { tl, words: r.told.join(' ').split(/\s+/).length, widths: r.pics.map(p => p.width).filter(Boolean), asks: asksOf(r.story), where: whereShown, checked, drawn: !!r.story.plate, ours: [...r.pics.map((p, i) => (p.own || p.plate ? i : -1)), ...ours.map((_, i) => r.pics.length + i)].filter(i => i >= 0) }), stir: stirOf(dir.film), quiet: variant === 'sombre' }, hook: r.story.hook || null, ...(whereOn != null ? { strap: { where, on: whereOn, opens: tl.cuts[0]?.pic ?? 0 } } : {}), heard: r.heard ?? null, look: r.story.plate ? 'frame' : look, mood, music: `news bed, ${variant}`, shown: (tl.cuts || []).map(c => [Math.round(c.at * 10) / 10, c.pic]), partsAt: (tl.voice?.partsAt || []).map(x => Math.round(x * 10) / 10), narration: r.told.join(' '), ...(ours.length ? { scenes: ours } : {}), ...(r.story.plate ? { plate: r.story.plate } : {}),
                     pictures: r.pics.map(p => ({ url: p.url, pageUrl: p.pageUrl, ...(p.hash ? { look: lookOf(p.hash), middle: lookOf(p.middle) } : {}), ...(p.file || oldPicture(r.story, p.url) ? { file: true, name: p.name } : {}), ...(p.who ? { who: p.who.name, whoAt: p.who.at } : {}), ...(p.clip ? { clip: true, by: p.by } : {}) })) },
         });
         say(`  ${r.edition.id} ${r.post.id}: ${Math.round(seconds)} s, ${r.pics.length} picture(s), ${mood}, news bed ${variant}, the ${look} look`);

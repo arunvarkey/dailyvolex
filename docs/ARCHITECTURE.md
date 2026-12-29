@@ -4308,6 +4308,12 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      hook where one is set (`told.mjs`, `from-story.mjs`), unless `--strange` says why this one is different: "How did an Indian insect get into this 700-year-old
      book?" asks, and kept 64. The signs were chosen with the numbers in view: whether they hold is seen on the Reels from 29 December on, and `learnt.mjs --days 3` says it every morning.
 
+264. **The tone of the voice goes with the news (29 December 2026).** A death and a cricket title were told in one tone; only the music under them changed. Two
+     tones of the same voice were tried on the same two Reels (`voice-trial.yml`; the first samples came back silent, because a trial's sheet of pictures was
+     written over the film itself: `sheetFor`), and the owner chose by ear: "Use 2 and 4". So `toneFor` gives a Reel `soft` under the sombre bed and `bright`
+     under the light one, each line goes to the voice with its tone (`lines.json`, `tone`; `open_say.py`, `TONES`, `tone_of`), and it is kept with the film
+     (`moving-voice.json`), so that a Reel made again for its pictures keeps a voice already in the right tone and says an older one again.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

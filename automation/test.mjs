@@ -10720,7 +10720,7 @@ ok('and the word above the headline follows the desk',
       ok('a story read whole is cut back into its sentences at its pauses, in runs of at most seventy words, each line known by its Reel',
         r.status === 0 && /^ok\n\[\[0\], \[1, 2\]\] \('2026-12-20-world-6', 2\) \(None, None\)/.test(r.stdout), r.stdout + r.stderr);
       const o = spawnSync('python3', [join(TEST_ROOT, 'automation/test_open_say.py')], { encoding: 'utf8', cwd: TEST_ROOT });
-      ok('the voice listens to each run and says it again until it is heard whole; runs are cut where the sentences were heard to meet', o.status === 0 && (o.stdout.match(/^PASS/gm) || []).length === 15, o.stdout + o.stderr);
+      ok('the voice listens to each run and says it again until it is heard whole; runs are cut where the sentences were heard to meet', o.status === 0 && (o.stdout.match(/^PASS/gm) || []).length === 16, o.stdout + o.stderr);
     } else console.log('SKIP  the voice\'s cutting, as numpy is not here');
   }
   /* 2026-12-20: "it still sounds like ai" — and a voice reading "Rs 92.5 cr" as it is printed is one reason. */
@@ -13166,6 +13166,17 @@ ok('and the word above the headline follows the desk',
 {
   const { sheetFor } = await import('./motion.mjs');
   ok('the sheet of a film\'s pictures is never written over the film', sheetFor('a/india/3/moving.mp4') === 'a/india/3/moving-pictures.jpg' && sheetFor('trial/voice/x-india-8-soft.mp4') === 'trial/voice/x-india-8-soft-pictures.jpg');
+}
+
+/* "Use 2 and 4" (the owner, 29 December 2026, of a mine disaster and a chess title each told in two tones). */
+{
+  const { toneFor, sameVoice, PACE, CUT } = await import('./motion.mjs'), { variantFor } = await import('./lib/newsbed.mjs'), src = readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8'), py = readFileSync(new URL('./lib/open_say.py', import.meta.url), 'utf8');
+  const kept = { voice: 'v', pace: PACE, cut: CUT, told: ['One.'], variant: 'sombre', parts: [{ seconds: 2 }], close: 1 };
+  ok('sad news is told in the softer tone, good news and sport in the brighter, the rest as before', toneFor(variantFor('grief')) === 'soft' && toneFor(variantFor('sport')) === 'bright' && toneFor(variantFor('hope')) === 'bright'
+    && toneFor(variantFor('alarm')) === null && toneFor(variantFor('serious')) === null && toneFor(variantFor('conflict')) === null);
+  ok('a voice kept from before the tones is said again in its tone when its Reel is made again; one in the right tone is kept', !sameVoice(kept, { told: ['One.'], voice: 'v', variant: 'sombre' }) && sameVoice({ ...kept, tone: 'soft' }, { told: ['One.'], voice: 'v', variant: 'sombre' })
+    && sameVoice({ ...kept, variant: 'standard' }, { told: ['One.'], voice: 'v', variant: 'standard' }));
+  ok('the tone goes with every line to the voice, and is kept with the film', /out: r\.parts\[i\], \.\.\.\(r\.tone \? \{ tone: r\.tone \}/.test(src) && /say\.tone = tone_of\(items\[0\]\)/.test(py) && /TONES\.get\(say\.tone, usual\)/.test(py));
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
