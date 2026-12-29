@@ -143,7 +143,7 @@ export async function main() {
     if (!story.pictureCut.length) delete story.pictureCut;
   }
   if (clear) { delete story.scenes; delete story.picturePages; delete story.pictureWho; delete story.openWith; delete story.films; delete story.onlyPictures; delete story.picturesKept; delete story.pictureAt; delete story.filesAlso; delete story.pictureHold; delete story.pictureOld; delete story.pictureCut; delete story.where; delete story.plate; }
-  if (set || pages != null || who || open || only || cues != null || files != null || holds != null || old != null || where != null || crop != null || plate != null || clear) {
+  if (set || pages != null || who || open || only || cues != null || files != null || holds != null || old != null || where != null || crop != null || film != null || plate != null || clear) {
     const near = cues != null || set ? tooNear(story) : [];
     if (near.length) throw new Error(near.join('; '));
     delete story.movingTried;   // looked for once in twelve hours — but not when what it is made of has just been put right
