@@ -1018,13 +1018,16 @@
           ],
           "photoPassed": [
             "https://akm-img-a-in.tosshub.com/aajtak/images/story/202612/6b3371dfe1131-miracle-survival--minimarg-avalanche-293958741-16x9.jpg?size=1200:720",
-            "https://imagesvs.oneindia.com/img/2026/12/snowfall3-34551798546907.jpg"
+            "https://imagesvs.oneindia.com/img/2026/12/snowfall3-34551798546907.jpg",
+            "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Kargil_War_Memorial%2C_Operation_Vijay.jpg/1920px-Kargil_War_Memorial%2C_Operation_Vijay.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
           ],
           "photoPassedLooks": [
             "eecce8602169d9d8",
             "c6c8e8702129c998",
             "e287874e5e9c38d9",
-            "c981421b391fda3c"
+            "c981421b391fda3c",
+            "cffff4734384240b",
+            "7ffef6734382a420"
           ],
           "pictureHold": [
             {
@@ -1034,7 +1037,31 @@
             }
           ],
           "where": "none",
-          "openWith": "SnowCutting"
+          "openWith": "SnowCutting",
+          "pictureAt": [
+            {
+              "match": "Zojila_Road",
+              "say": 1,
+              "word": "He"
+            },
+            {
+              "match": "Drass_and_Tololing",
+              "say": 1,
+              "word": "road"
+            },
+            {
+              "match": "2131739-jammu",
+              "say": 2,
+              "word": "search",
+              "again": true
+            },
+            {
+              "match": "SnowCutting",
+              "say": 3,
+              "word": "On",
+              "again": true
+            }
+          ]
         },
         {
           "headline": "UP Politics: Congress-SP Seat Sharing Deadlock",
