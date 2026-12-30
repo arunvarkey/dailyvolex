@@ -26,7 +26,7 @@ const MIN = 60000, HOUR = 60 * MIN, IST = 330 * MIN, DAY = 24 * HOUR;
 const ms = t => (t instanceof Date ? t.getTime() : typeof t === 'number' ? t : new Date(t).getTime());
 
 /* The hours the app offers, India's. Any hour or half hour may be written. */
-export const OFFERED = ['07:00', '09:00', '13:00', '17:00', '19:00', '21:00'];
+export const OFFERED = ['07:00', '09:00', '13:00', '15:00', '17:00', '19:00', '21:00'];   // 3 pm: "yes add 3 pm to the posting times" (the owner, 30 December 2026)
 export const MOST_HOURS = 6;          // a day
 export const MOST_EACH = 3;           // Reels at each
 export const MOST_A_DAY = 12;
@@ -57,7 +57,7 @@ export function parseAsk(title, body = '') {
   const bad = hours.filter(h => !/^([01]\d|2[0-3]):(00|30)$/.test(h));
   if (!hours.length) return { error: 'it says no hour to post at' };
   if (bad.length) return { error: `${bad.join(', ')} is not an hour that can be read` };
-  if (hours.length > MOST_HOURS) return { error: `that is ${hours.length} hours a day, and ${MOST_HOURS} is the most` };
+  if (hours.length > MOST_HOURS) return { error: `that is ${hours.length} hours a day, and ${MOST_HOURS} is the most: take one off` };
   const each = said('each') === '' ? 1 : Number(said('each').trim());
   if (!Number.isInteger(each) || each < 1 || each > MOST_EACH) return { error: `how many at each hour is a number from 1 to ${MOST_EACH}` };
   if (each * hours.length > MOST_A_DAY) return { error: `that is ${each * hours.length} a day, and ${MOST_A_DAY} is the most` };

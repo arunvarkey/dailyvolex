@@ -12638,6 +12638,9 @@ ok('and the word above the headline follows the desk',
   const day = '2026-12-24T', asked = A.parseAsk('/auto on', 'hours: 07:00, 19:00\neach: 2\n\nTurned on from the app.');
   ok('the owner\'s words set the switch: the hours, and how many', asked.on === true && asked.hours.join() === '07:00,19:00' && asked.each === 2 && A.parseAsk('/Auto off').on === false
     && A.parseAsk('/auto on', 'hours: 19:00').each === 1);
+  ok('3 pm is offered, and goes in when another hour comes out ("yes add 3 pm to the posting times", 30 December 2026)', A.OFFERED.includes('15:00')
+    && A.parseAsk('/auto on', 'hours: 07:00, 09:00, 15:00, 17:00, 19:00, 21:00\neach: 2').hours.join() === '07:00,09:00,15:00,17:00,19:00,21:00'
+    && /7 hours a day, and 6 is the most: take one off/.test(A.parseAsk('/auto on', 'hours: ' + A.OFFERED.join(', ') + '\neach: 1').error));
   ok('and words that cannot be read change nothing', ['hours: 7pm', 'hours: 19:15', '', 'hours: 07:00\neach: 9', 'hours: 01:00, 02:00, 03:00, 04:00, 05:00, 06:00, 07:00'].every(b => A.parseAsk('/auto on', b).error)
     && A.parseAsk('/auto').error && A.parseAsk('/approve top').error);
   const issue = (number, title, user, at, body = 'hours: 07:00') => ({ number, title, user, at, body });

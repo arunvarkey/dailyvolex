@@ -1871,7 +1871,7 @@ const S = {
   exportClock: null,      // set per frame while exporting a file
   exporting: false,
   videoFile: null,
-  build: (window.BUILD='2026-12-26-b'),   // shown in Export, so a stale cached page is obvious
+  build: (window.BUILD='2026-12-30-a'),   // shown in Export, so a stale cached page is obvious
   cancelExport: false,
   exportAudio: true,      // keeping the sound in the file is NOT the same as
                           // hearing it in the preview; one toggle did both, so
@@ -6366,7 +6366,7 @@ function dvAutoSheet(A, state) {
   const el = document.createElement('div'); el.className = 'dv-sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Auto-post');
   const hours = new Set(state?.hours?.length ? state.hours : ['07:00', '19:00']); let each = state?.hours?.length ? state.each || 1 : 1;
   const all = [...new Set([...A.OFFERED, ...hours])].sort();
-  el.innerHTML = `<div class="dv-sheet-in"><h3>When should they go out?</h3><p class="dv-sheet-head">India time. Pick as many as you like.</p>
+  el.innerHTML = `<div class="dv-sheet-in"><h3>When should they go out?</h3><p class="dv-sheet-head">India time. Pick up to ${A.MOST_HOURS}.</p>
     <div class="dv-chips">${all.map(h => `<button type="button" data-h="${dvEsc(h)}">${dvEsc(A.sayHours([h]))}</button>`).join('')}</div>
     <p class="dv-sheet-head">How many each time?</p>
     <div class="dv-chips">${[1, 2, 3].map(n => `<button type="button" data-n="${n}">${n}</button>`).join('')}</div>
