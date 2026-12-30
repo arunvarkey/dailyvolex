@@ -4438,7 +4438,7 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     the hour, and the hour has not been tried on its own yet. Instagram's own numbers stop on
     28 December: its reading key ran out, which only the owner can renew. *Changed that day:* one of the two Reels at each hour is the
     world's where one is ready (`choose`, `lib/auto.mjs`), and each list gets three of the world's told as Reels, two that can go by
-    themselves. *Not mended:* nobody answers the question a Reel ends on; we cannot read or answer comments (no leave for it).
+    themselves. *Not mended:* nobody answers the question a Reel ends on; we cannot read or answer comments (no leave for it; wrong, see 281).
 
 275. **A Reel waiting for a tap is overtaken in three hours (30 December 2026).** The prisoner exchange was told at 2:30 pm UTC as "the
     biggest exchange of the war reaches its last stage", which every report then said. By 5:23 pm the check's own search had it otherwise:
