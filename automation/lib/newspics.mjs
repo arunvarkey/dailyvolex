@@ -241,4 +241,16 @@ export { hostOf };
    things side by side, a map or a family tree as often as a photograph: a geologist's map stood under "weighs a kilo or two" (27 December).
    Where one of them does show the thing, it is named (scenes.mjs --only or --crop, the part of it that shows). Pure. */
 export const isPlate = url => /(?:\.[fg]\d{3,4}|[._-]fig(?:ure)?[-_]?\d{1,2}(?:[-_]html)?)(?:[-_](?:lg|large|full|o))?\.(?:webp|jpe?g|png|gif)$/i.test(String(url || '').split('?')[0]);
+/* A print or a painting of long ago, off the page of an old hospital: Hogarth's wall painting at Barts, an engraving of 1844 with
+   "foundation stone laid 11th June, 1844" in its name, stood in a Reel of this week's heart attacks as though they were photographs of the
+   place (30 December 2026, seen before it was sent). By the file's own name: how it was made, or a date before 1900 said as a date —
+   not a camera's number ("IMG_1765"), not a width ("1844px"). What it is, or null. One asked for by name is kept (plateAsked). Pure. */
+const OLD_ART = /(?<![a-z])(?:engraving|engraved|etching|lithograph|woodcut|aquatint|mezzotint|watercolou?r|oil[ _-]on[ _-]canvas|painting|painted[ _-]by|fresco|mural|wellcome[ _-]?[lmv]\d{5,})(?![a-z])/i;
+const OLD_DATE = /(?:january|february|march|april|may|june|july|august|september|october|november|december|circa|c\.|\bin|\bof|,)[ _,.-]+(1[5-8]\d\d)(?!\d|px)/i;
+export function oldPrint(url) {
+  let file = String(url || '').split(/[?#]/)[0].split('/').pop() || ''; try { file = decodeURIComponent(file); } catch {}
+  file = file.replace(/^\d+px-/, '').replace(/\.[a-z]{3,4}$/i, '');
+  const made = file.match(OLD_ART); if (made) return made[0].toLowerCase().replace(/[_-]+/g, ' ');
+  const year = file.match(OLD_DATE); return year ? `of ${year[1]}` : null;
+}
 export const plateAsked = (story, url) => [...(story?.onlyPictures || []), ...(story?.pictureCut || []).map(x => x.match)].some(x => x && String(url || '').includes(x));

@@ -13030,10 +13030,22 @@ ok('and the word above the headline follows the desk',
 {
   const { fromElsewhere } = await import('./lib/countries.mjs'), yemen = { headline: 'A market in Taiz, Yemen, is hit, and each side blames the other', told: ['It says that Saudi Arabia did it.'] };
   const gaza = 'https://m.net/sites/default/files/2026-12/Displaced%20Palestinians%20gather%20to%20receive%20a%20hot%20meal%20distributed%20by%20a%20charity%20kitchen.jpg';
+  ok('a print or a painting of long ago is no photograph of the place: known by how its name says it was made, or by a date before 1900 said as a date', await (async () => {
+    const { oldPrint } = await import('./lib/newspics.mjs'), W = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/', src = readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8');
+    return oldPrint(W + '9/9a/Brompton_Hospital%3B_foundation_stone_laid_11th_June%2C_1844._Wellcome_M0009899.jpg/1920px-Brompton_Hospital%3B_foundation_stone_laid_11th_June%2C_1844._Wellcome_M0009899.jpg') === 'wellcome m0009899'
+      && oldPrint('https://x.example/St_Thomas_Hospital,_June_1871.jpg') === 'of 1871' && oldPrint('https://x.example/Engraving_of_the_Royal_Infirmary.jpg') === 'engraving' && oldPrint('https://x.example/The_Pool_of_Bethesda_painting.jpg') === 'painting'
+      && !oldPrint('https://x.example/IMG_1765.jpg') && !oldPrint(W + '4/4f/Barts-main-entrance.jpg/1844px-Barts-main-entrance.jpg') && !oldPrint('https://upload.wikimedia.org/wikipedia/commons/5/52/Royal_Papworth_Hospital_nearer_completion_-_geograph.org.uk_-_5828667.jpg')
+      && !oldPrint('https://x.example/Shafali_Verma_in_2025.jpg') && !oldPrint('https://x.example/Kushinagar_International_Airport_2021.jpg') && !oldPrint('https://x.example/2026/12/1816013-hajo-eviction.jpg')
+      && /tries\.filter\(u => !plateAsked\(story, u\)\)\.map\(oldPrint\)\.find\(Boolean\)/.test(src); })());
+  ok('a file picture off a page named by hand is asked where it is from too: an army exercise in Iraq and a hospital in the United States are not England\'s', (() => {
+    const hearts = { headline: 'England sees a fifth more heart attacks on December 30 and 31, NHS warns', told: ['In England, hospitals take in nearly a fifth more heart attack and cardiac arrest patients on December 30 and 31.'] };
+    return fromElsewhere('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Emergency_medicine_simulation_training_exercise_in_Balad%2C_Iraq.jpg/1920px-Emergency_medicine_simulation_training_exercise_in_Balad%2C_Iraq.jpg', hearts)?.join() === 'Iraq'
+      && !!fromElsewhere('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/A_hospital_emergency_department_entrance_in_the_United_States.jpg/1920px-A_hospital_emergency_department_entrance_in_the_United_States.jpg', hearts)
+      && !fromElsewhere('https://upload.wikimedia.org/wikipedia/commons/5/52/Royal_Papworth_Hospital_nearer_completion_-_geograph.org.uk_-_5828667.jpg', hearts); })());
   ok('a picture whose own name says another country than the story is passed over, and one that says none, or its own, is not', fromElsewhere(gaza, yemen)?.join() === 'Palestine'
     && !fromElsewhere('https://a.com/2026-12-27T163257Z_1_RTROPTP_3_IRAN-CRISIS-YEMEN-TAIZ.JPG', yemen) && !fromElsewhere('https://a.com/11-killed-reported-saudi-strike.jpg', yemen) && !fromElsewhere('https://a.com/live/gaza/19265-7005.jpg', yemen)
     && !fromElsewhere('https://a.com/rashford-england.jpg', { headline: 'Rashford scores for Manchester United at last' }) && !fromElsewhere('https://a.com/dinner-turkey.jpg', yemen)
-    && /g\.file \? null : tries\.filter/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')) && /import \{ fromElsewhere \} from '\.\/lib\/countries\.mjs'/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')));
+    && /g\.file && !g\.named \? null : tries\.filter/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')) && /import \{ fromElsewhere \} from '\.\/lib\/countries\.mjs'/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')));
 }
 
 /* Vaidehee Chaudhari's picture over Sahaja Yamalapalli's title, off a page that named them both (2026-12-27). */

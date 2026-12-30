@@ -93,6 +93,14 @@ export const BETTER = {
       'The opening line says one thing that happened, never a question for its own sake',
       'Where people die the music is quiet, however the headline puts it',
     ] },
+    // From an evening of Reels looked at before they were sent (29 to 30 December): lib/motion.mjs toneFor, lib/countries.mjs fromElsewhere, lib/newspics.mjs oldPrint, lib/articleimage.mjs biggerVariants, motion.mjs freeFilms.
+    23: { on: '2026-12-30', what: [
+      'The voice is softer for sad news and brighter for good news',
+      'A file picture named for another country than the story\'s is not shown',
+      'An engraving or a painting of long ago is not shown as the place today',
+      'Wikipedia\'s photographs are shown whole and sharp, not as small copies',
+      'Film that anybody may use is fetched whole first, so it runs smoothly',
+    ] },
   },
   five: {
     4: { on: '2026-12-22', what: [

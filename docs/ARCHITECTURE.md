@@ -4347,6 +4347,17 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      before `beside.mjs` (item 266). `told.mjs` now checks the cover, the opening, the question, the "send it to"
      line and the sentences together, lists every refusal, and keeps nothing unless all of it is right.
 
+269. **Two more pictures known by their names, and the form of 30 December (30 December 2026).** A Reel on England's
+     year-end heart attacks was given the pages of hospitals to find file pictures on. The page of "emergency
+     department" gave an entrance in the United States and an army's exercise in Iraq; the pages of old hospitals
+     gave Hogarth's wall painting and an engraving of 1844. All were seen and taken out by hand before anything
+     was sent. Now `fromElsewhere` (lib/countries.mjs) is asked of a file picture off a page named by hand too,
+     not only of a newsroom's; and `oldPrint` (lib/newspics.mjs) passes over a print or painting by how its name
+     says it was made, or by a date before 1900 said as a date. One asked for by name (`--only`) is kept. The same
+     evening a Reel on a cricketer's ranking took a basketball match and an Ashes photograph from other pages
+     that a search had turned up: `--only` names the pictures of this news when that happens. Form 23 names the
+     five: the voice by the news, these two, Wikipedia's photographs whole, free film fetched once.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

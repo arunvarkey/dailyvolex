@@ -62,7 +62,7 @@ import { waitsFor, toMind, nextAt, sayTime, asTold } from './lib/auto.mjs';
 import { finder, nameIn, willNotBeRead } from './lib/roundabout.mjs';
 import { fetchFeed } from './lib/rss.mjs';
 import { lettered, wordsOn } from './lib/letters.mjs';
-import { isPng, pngsLast, PNG_WHILE, coverageFeeds, otherReports, isStockish, isPlate, plateAsked, fileWanted, fileByAddress } from './lib/newspics.mjs';
+import { isPng, pngsLast, PNG_WHILE, coverageFeeds, otherReports, isStockish, isPlate, plateAsked, oldPrint, fileWanted, fileByAddress } from './lib/newspics.mjs';
 import { downloadImage, WIKIMEDIA } from './lib/imagery.mjs';
 import { fromElsewhere } from './lib/countries.mjs';
 import { seamOf } from './lib/seam.mjs';
@@ -634,8 +634,11 @@ async function photographsFor(edition, story, post, key, { told = [], desk = '' 
     }
     tries.forEach(u => seen.add(u));
     if (tries.some(isStockish)) { say(`  pictures: ${g.who || 'a newsroom'} — a stock or library picture, passed over`); continue; }
+    { const old = tries.filter(u => !plateAsked(story, u)).map(oldPrint).find(Boolean); if (old) { say(`  pictures: ${g.who || 'a page'} — a print or a painting of long ago (${old}), not a photograph of the place: passed over (scenes.mjs --only names one that is wanted)`); continue; } }
     if (tries.some(u => isPlate(u) && !plateAsked(story, u))) { say(`  pictures: ${g.who || 'a page'} — a journal's plate, with letters on it: passed over (scenes.mjs --only or --crop names one that shows the thing)`); continue; }
-    { const there = g.file ? null : tries.filter(u => !(story.onlyPictures || []).some(x => u.includes(x))).map(u => fromElsewhere(u, story)).find(Boolean); if (there) { say(`  pictures: ${g.who || 'a newsroom'} — its own name says ${there.join(' and ')}, where the story is not: passed over`); continue; } }
+    /* A file picture off a page named by hand is asked too: the page of "emergency department" gave one in the United States and an army's
+       exercise in Iraq to a Reel about hospitals in England (2026-12-30, seen before it was sent). Not a picture named itself, nor one asked for (--only). */
+    { const there = g.file && !g.named ? null : tries.filter(u => !(story.onlyPictures || []).some(x => u.includes(x))).map(u => fromElsewhere(u, story)).find(Boolean); if (there) { say(`  pictures: ${g.who || 'a newsroom'} — its own name says ${there.join(' and ')}, where the story is not: passed over`); continue; } }
     // (Not the news's own of today, but its page may be one asked for as a file picture, further on: a frog found in April, 2026-12-25.)
     if (!g.file && tries.some(u => fileByAddress(u, story.published))) { tries.forEach(u => seen.delete(u)); say(`  pictures: ${g.who || 'a newsroom'} — put up a week or more before the story, a file picture: passed over`); continue; }
     for (const url of tries) {
