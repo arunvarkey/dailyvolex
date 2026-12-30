@@ -4437,6 +4437,15 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     world's where one is ready (`choose`, `lib/auto.mjs`), and each list gets three of the world's told as Reels, two that can go by
     themselves. *Not mended:* nobody answers the question a Reel ends on; we cannot read or answer comments (no leave for it).
 
+275. **A Reel waiting for a tap is overtaken in three hours (30 December 2026).** The prisoner exchange was told at 2:30 pm UTC as "the
+    biggest exchange of the war reaches its last stage", which every report then said. By 5:23 pm the check's own search had it otherwise:
+    350 had gone home from each side, as many were due the next day, and a Ukrainian lawmaker had said another exchange was planned for
+    7 January. The Reel was retold from the new reports and sent again in place of the first, before the owner had tapped it. Two things
+    learnt in the remaking: each rebuild looks for pictures afresh and brought two that did not belong (a president, over words about a
+    lawmaker; a block of flats hit by a missile), so once a Reel's pictures have been looked at they are fixed by their own addresses
+    (`scenes.mjs --only`, each part long enough to name one picture); and a story that says "last", "final" or "the end of" about something
+    still going on is looked up again at every check while it waits, as the counts of the dead already are.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
