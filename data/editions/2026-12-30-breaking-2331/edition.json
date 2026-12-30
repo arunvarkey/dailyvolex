@@ -418,7 +418,7 @@
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Nick Park, who made Wallace and Gromit, is knighted in the New Year honours”. The card carries the photograph published with the report.",
           "theirHeadline": "Wallace & Gromit creator Nick Park knighted in King Charles’ New Year honours",
           "ownHeadline": true,
-          "revised": 6,
+          "revised": 7,
           "pagesAt": "2026-12-30T23:33:23.835Z",
           "picturePages": [
             "now:https://www.itv.com/news/granada/2026-12-30/who-has-been-recognised-in-the-new-year-honours-in-the-north-west",
@@ -459,14 +459,14 @@
           "send": "someone who loves cartoons",
           "told": [
             "Nick Park won four Oscars with his animated films, and King Charles has honoured him for animation and for charity.",
-            "Lando Norris, Formula One's world champion of 2025, is on the same New Year list, one of 1,171 people named on it.",
-            "So is Raj Kumar Aggarwal, a pharmacist of Indian origin in Cardiff, honoured for health care and for bringing communities together.",
+            "Lando Norris, the racing champion, is on the same New Year list, one of 1,171 people named on it.",
+            "So is Raj Kumar Aggarwal, a pharmacist of Indian origin in Cardiff, honoured for health care.",
             "Park is 66, has worked at the Aardman studio since 1985, and may now be called Sir Nick."
           ],
-          "toldAt": "2026-12-30T23:33:48.600Z",
+          "toldAt": "2026-12-30T23:50:26.113Z",
           "whole": {
             "news": "Nick Park won four Oscars with his animated films, and King Charles has honoured him for animation and for charity.",
-            "matters": "So is Raj Kumar Aggarwal, a pharmacist of Indian origin in Cardiff, honoured for health care and for bringing communities together."
+            "matters": "So is Raj Kumar Aggarwal, a pharmacist of Indian origin in Cardiff, honoured for health care."
           },
           "moving": {
             "at": "2026-12-30T23:48:49.256Z",
@@ -497,6 +497,85 @@
               "url": "https://images.hellomagazine.com/horizon/square/3bde08b8b4b2-nyhonours.jpg",
               "page": "https://www.hellomagazine.com/royalty/943723/king-charles-2027-new-year-honours-list/"
             }
+          ],
+          "scenes": [
+            {
+              "say": 2,
+              "word": "Lando",
+              "kind": "list",
+              "title": "On the New Year list",
+              "items": [
+                {
+                  "label": "Nick Park, film maker"
+                },
+                {
+                  "label": "Lando Norris, racing champion"
+                },
+                {
+                  "label": "1,171 people in all"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "Raj",
+              "kind": "list",
+              "title": "Raj Kumar Aggarwal",
+              "items": [
+                {
+                  "label": "A pharmacist in Cardiff"
+                },
+                {
+                  "label": "Of Indian origin"
+                },
+                {
+                  "label": "Honoured for health care"
+                }
+              ]
+            }
+          ],
+          "pictureAt": [
+            {
+              "match": "6b3586daccdcd",
+              "say": 0,
+              "again": true
+            },
+            {
+              "match": "c81ef745-2f81-4198",
+              "say": 1,
+              "word": "Nick",
+              "again": true
+            },
+            {
+              "match": "globalplayer.com/images/865377",
+              "say": 1,
+              "word": "films",
+              "again": true
+            },
+            {
+              "match": "PKRB12",
+              "say": 1,
+              "word": "animation",
+              "again": true
+            },
+            {
+              "match": "c81ef745-2f81-4198",
+              "say": 4,
+              "word": "Park",
+              "again": true
+            },
+            {
+              "match": "6b3586daccdcd",
+              "say": 4,
+              "word": "Sir",
+              "again": true
+            }
+          ],
+          "onlyPictures": [
+            "c81ef745-2f81-4198",
+            "6b3586daccdcd",
+            "globalplayer.com/images/865377",
+            "PKRB12"
           ]
         }
       ],
@@ -698,6 +777,6 @@
     "Feeds that failed: gnews-world-gb: HTTP 429; barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-30T23:48:49.256Z",
+  "revisedAt": "2026-12-30T23:50:26.114Z",
   "checkedAt": "2026-12-30T23:31:56.014Z"
 }
