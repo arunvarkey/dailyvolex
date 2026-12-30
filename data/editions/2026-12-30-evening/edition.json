@@ -6797,7 +6797,7 @@
           ],
           "openWith": "238425",
           "moving": {
-            "at": "2026-12-30T15:07:50.369Z",
+            "at": "2026-12-30T17:40:05.785Z",
             "made": "world-10-moving"
           },
           "picturesKept": [
@@ -9176,24 +9176,24 @@
           "small": "data/editions/2026-12-30-evening/world/10/moving-cover-small.jpg",
           "caption": "data/editions/2026-12-30-evening/caption-world-10-moving.txt",
           "alts": "",
-          "coverKey": "1|700 prisoners each",
-          "drawn": "2026-12-30T15:07:50.369Z",
-          "seconds": 32,
+          "coverKey": "1|350 prisoners each",
+          "drawn": "2026-12-30T17:40:05.785Z",
+          "seconds": 36,
           "checked": null,
           "motion": {
-            "made": "2026-12-30T15:07:50.369Z",
-            "script": "Russia and Ukraine are each to free 700 prisoners of war in Belarus on December 30 and 31, the end of a deal covering about 3,400.",
-            "headline": "The biggest prisoner exchange of the Ukraine war reaches its last stage",
+            "made": "2026-12-30T17:40:05.785Z",
+            "script": "Russia and Ukraine each freed 350 prisoners of war on December 30, with 350 more due from each on December 31.",
+            "headline": "A second day of prisoner swaps is due in Belarus, and another on January 7",
             "figures": [
-              "700",
-              "31"
+              "350",
+              "350"
             ],
             "voice": "presenter-whole-feel",
             "pace": 1,
             "cut": 3,
             "form": 23,
             "signOff": "Follow us for more.",
-            "asked": "[\"238425\",[{\"match\":\"b8653713\",\"say\":1,\"word\":\"media\"},{\"match\":\"865233\",\"say\":4,\"word\":\"hours\"}],null,{\"where\":\"none\"}]",
+            "asked": "[\"238425\",[{\"match\":\"b8653713\",\"say\":1,\"word\":\"again\"},{\"match\":\"865233\",\"say\":4,\"word\":\"night\"}],null,{\"where\":\"none\"}]",
             "send": "someone following the war",
             "better": [
               "The voice is softer for sad news and brighter for good news",
@@ -9203,22 +9203,22 @@
               "Film that anybody may use is fetched whole first, so it runs smoothly"
             ],
             "measured": {
-              "shot": 2.81,
-              "wpm": 166,
+              "shot": 3.18,
+              "wpm": 157,
               "sharp": 1200,
               "asks": 2,
-              "mine": 0.55,
+              "mine": 0.4,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 7.94,
+              "stir": 7.88,
               "quiet": false
             },
-            "hook": "Russia and Ukraine agreed to free 700 prisoners each in Belarus.",
-            "heard": 0.9415686274509805,
-            "look": "frame",
+            "hook": "On Wednesday 350 prisoners of war from each side went home.",
+            "heard": 0.9791443850267381,
+            "look": "paper",
             "mood": "conflict",
             "music": "news bed, urgent",
             "shown": [
@@ -9227,102 +9227,106 @@
                 0
               ],
               [
-                5,
-                7
-              ],
-              [
-                7.1,
-                7
-              ],
-              [
-                9.4,
+                5.3,
                 1
               ],
               [
-                12.2,
+                7.1,
+                1
+              ],
+              [
+                8.9,
+                7
+              ],
+              [
+                10.8,
+                7
+              ],
+              [
+                12.7,
+                3
+              ],
+              [
+                14.8,
                 8
               ],
               [
-                15,
+                16.6,
                 8
               ],
               [
-                17,
-                9
-              ],
-              [
-                18.8,
-                9
+                18.5,
+                6
               ],
               [
                 20.5,
-                3
+                9
               ],
               [
-                22.3,
-                3
+                23.7,
+                6
               ],
               [
-                24,
+                26.6,
+                4
+              ],
+              [
+                28.6,
                 10
               ],
               [
-                25.8,
-                10
-              ],
-              [
-                27.5,
+                31.6,
                 2
               ]
             ],
             "partsAt": [
               0.4,
-              5.3,
-              11.2,
-              16.3,
-              22.9
+              5.7,
+              12.7,
+              18.5,
+              25.8
             ],
-            "narration": "Russia and Ukraine agreed to free 700 prisoners each in Belarus. The handover is spread over December 30 and 31, and Russian state media say it has begun. It is the last stage of a deal reached in Abu Dhabi, with the United States as go-between. In all, about 3,400 prisoners of war go home, the largest exchange of the war. A 48-hour New Year truce is due to follow, though Russian missiles hit Kyiv only hours before it.",
+            "narration": "On Wednesday 350 prisoners of war from each side went home. As many again are due to follow on December 31, making 700 from each side in two days. The United States and the United Arab Emirates helped to arrange it, in talks held in Abu Dhabi. A senior Ukrainian lawmaker says another exchange is planned for January 7, taking the total to 4,400. Hours after the handover a 48-hour New Year truce was due to begin, following a night of Russian missile and drone strikes.",
             "scenes": [
               {
                 "say": 1,
-                "word": "spread",
+                "word": "making",
                 "kind": "number",
                 "big": "700 each",
-                "small": "prisoners of war, over two days",
+                "small": "in two days, 350 at a time",
                 "icon": "users"
               },
               {
                 "say": 2,
-                "word": "deal",
+                "word": "arrange",
                 "kind": "list",
-                "title": "The deal",
+                "title": "Who arranged it",
                 "items": [
                   {
-                    "label": "Reached in Abu Dhabi"
+                    "label": "The United States"
                   },
                   {
-                    "label": "The United States as go-between"
+                    "label": "The United Arab Emirates"
                   },
                   {
-                    "label": "Handover in Belarus"
+                    "label": "Talks held in Abu Dhabi"
                   }
                 ]
               },
               {
                 "say": 3,
-                "word": "prisoners",
+                "word": "planned",
                 "kind": "number",
-                "big": "3,400",
-                "small": "prisoners going home in all",
-                "icon": "handshake"
+                "big": "7 January",
+                "small": "another exchange is planned",
+                "icon": "calendar"
               },
               {
                 "say": 4,
                 "word": "truce",
                 "kind": "number",
                 "big": "48 hours",
-                "small": "the New Year truce due to follow",
+                "small": "the New Year truce due that night",
                 "icon": "clock"
               }
             ],
@@ -9377,11 +9381,10 @@
               }
             ],
             "ear": {
-              "heard": 0.988,
+              "heard": 1,
               "bad": []
             },
-            "tries": 1,
-            "whole": true
+            "tries": 1
           },
           "against": {
             "better": [
@@ -12215,6 +12218,6 @@
     "5 of 34 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T16:26:09.034Z",
-  "revisedAt": "2026-12-30T17:25:19.592Z",
+  "revisedAt": "2026-12-30T17:40:05.785Z",
   "checkedAt": "2026-12-30T16:26:09.034Z"
 }
