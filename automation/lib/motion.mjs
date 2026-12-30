@@ -342,6 +342,9 @@ export function underAnother(pictures = [], shown = [], partsAt = [], story = {}
   });
   return out;
 }
+/* Two capitalised words side by side are not always somebody: "On Monday" was told of as a person over IIT Madras's front (30 December 2026). */
+const NOT_A_NAME = /^(?:On|In|At|By|The|But|And|So|Now|Then|Still|Its|It|He|She|They|We|Before|After|Since|Other|Two|Three|Both|That|This|No|Only|When|As|For|From|With|Last|Next)\b|\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)\b/;
+const somebody = name => !NOT_A_NAME.test(name);
 /* The other way about: the picture a Reel opens on is taken for the one the story is about, and it came again at the end of a
    sentence about somebody else — Smriti Mandhana, bat raised, over "… and climbed ten places to 37th", which was Shafali Verma
    (30 December 2026, seen before it was sent; nothing had said so, because the file's name is nobody's). Where the line being said
@@ -351,7 +354,7 @@ export function leadUnderAnother(shown = [], partsAt = [], story = {}, lead = nu
   const lines = [story.hook || '', ...(story.told || [])], people = new Set(), NAME = /((?:\b[\p{Ll}]+\s+)?)(\p{Lu}[\p{L}'’-]+(?:\s+\p{Lu}[\p{L}'’-]+)+)/gu;
   for (const line of lines) for (const [, before, name] of line.matchAll(NAME)) if (!/^(?:the|in|at|from|near|of|to|across|for|against|versus|beat|beats|beating)\s+$/i.test(before)) people.add(name);
   const last = n => n.split(/\s+/).pop(), mine = [lead.name, last(lead.name)];
-  const others = [...people].filter(n => !slugOf(lead.name).includes(slugOf(n)) && !slugOf(n).includes(slugOf(lead.name)) && last(n) !== last(lead.name));
+  const others = [...people].filter(somebody).filter(n => !slugOf(lead.name).includes(slugOf(n)) && !slugOf(n).includes(slugOf(lead.name)) && last(n) !== last(lead.name));
   const opening = shown[0]?.[1], out = [];
   for (const [t, k] of shown.slice(1)) {
     if (k !== opening) continue;
@@ -370,7 +373,7 @@ export function nameUnderAnother(pictures = [], shown = [], partsAt = [], story 
   if (!partsAt.length || !shown.length) return [];
   const lines = [story.hook || '', ...(story.told || [])], people = new Set(), NAME = /((?:\b[\p{Ll}]+\s+)?)(\p{Lu}[\p{L}'’-]+(?:\s+\p{Lu}[\p{L}'’-]+)+)/gu;
   for (const line of lines) for (const [, before, name] of line.matchAll(NAME)) if (!/^(?:the|in|at|from|near|of|to|across|for|against|versus|beat|beats|beating)\s+$/i.test(before)) people.add(name);
-  const all = [...people], last = n => n.split(/\s+/).pop(), names = line => all.filter(n => line.includes(n) || new RegExp(`(?<![\\p{L}])${last(n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`, 'u').test(line));
+  const all = [...people].filter(somebody), last = n => n.split(/\s+/).pop(), names = line => all.filter(n => line.includes(n) || new RegExp(`(?<![\\p{L}])${last(n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`, 'u').test(line));
   const out = [];
   pictures.forEach((p, i) => {
     let file = String(p?.url || '').split(/[?#]/)[0].split('/').pop() || ''; try { file = decodeURIComponent(file); } catch {}
