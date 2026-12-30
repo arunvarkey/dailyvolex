@@ -4234,7 +4234,8 @@
             },
             {
               "url": "https://bc.gmg.io/image/upload/q_auto,c_lfill,w_2560,h_1707,f_webp/media/gmg/ATU2KYFPFZED7CPYCK3VJHWBO4.jpg?api_key=wsls_8c3a4bc35af7684e",
-              "page": "https://www.wsls.com/news/world/2026/12/29/new-years-fireworks-can-spook-many-pets-some-european-airports-and-hotels-offer-a-helping-paw/"
+              "page": "https://www.wsls.com/news/world/2026/12/29/new-years-fireworks-can-spook-many-pets-some-european-airports-and-hotels-offer-a-helping-paw/",
+              "file": true
             },
             {
               "url": "https://wtop.com/wp-content/uploads/2026/12/Commanders_Vikings_Football_447_1.jpg",
@@ -4252,7 +4253,7 @@
             "080c0c8cd0f0c000"
           ],
           "moving": {
-            "at": "2026-12-30T08:02:38.195Z",
+            "at": "2026-12-30T08:21:44.377Z",
             "made": "world-3-moving"
           },
           "pictureAt": [
@@ -5092,11 +5093,11 @@
           "caption": "data/editions/2026-12-30-midday/caption-world-3-moving.txt",
           "alts": "",
           "coverKey": "1|Airports for dogs",
-          "drawn": "2026-12-30T08:02:38.195Z",
+          "drawn": "2026-12-30T08:21:44.377Z",
           "seconds": 30,
           "checked": null,
           "motion": {
-            "made": "2026-12-30T08:02:38.195Z",
+            "made": "2026-12-30T08:21:44.377Z",
             "script": "Fireworks are not allowed there, so terminals and car parks are opened to pets and their owners for the night.",
             "headline": "Airports in Germany and Sweden open up to pets for a quiet New Year’s Eve",
             "figures": [],
@@ -5105,7 +5106,7 @@
             "cut": 3,
             "form": 23,
             "signOff": "Where does your pet hide on New Year's Eve?",
-            "asked": "[null,null,null]",
+            "asked": "[\"9b81da6d\",[{\"match\":\"ATU2KYFPFZED7CPYCK3VJHWBO4\",\"say\":1,\"word\":\"Fireworks\"},{\"match\":\"Z7MYI3USZVDYJFWPT3B46G6SWM\",\"say\":4,\"word\":\"The\"}],null,{\"old\":[\"ATU2KYFPFZED7CPYCK3VJHWBO4\"]},{\"only\":[\"9b81da6d\",\"Z7MYI3USZVDYJFWPT3B46G6SWM\",\"ATU2KYFPFZED7CPYCK3VJHWBO4\"]}]",
             "pagesAt": "2026-12-30T07:37:36.206Z",
             "send": "someone whose dog hates fireworks",
             "better": [
@@ -5120,7 +5121,7 @@
               "wpm": 174,
               "sharp": 1200,
               "asks": 2,
-              "mine": 0.59,
+              "mine": 0.45,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
@@ -5141,43 +5142,43 @@
               ],
               [
                 4,
-                5
-              ],
-              [
-                7.2,
-                1
-              ],
-              [
-                9.1,
-                1
-              ],
-              [
-                11.3,
-                6
-              ],
-              [
-                13.1,
-                6
-              ],
-              [
-                14.8,
                 2
               ],
               [
+                7.2,
+                3
+              ],
+              [
+                9.1,
+                3
+              ],
+              [
+                11.3,
+                4
+              ],
+              [
+                13.1,
+                4
+              ],
+              [
+                14.8,
+                0
+              ],
+              [
                 17.6,
-                7
+                5
               ],
               [
                 20,
-                7
+                5
               ],
               [
                 22.1,
-                8
+                1
               ],
               [
                 24.4,
-                8
+                1
               ]
             ],
             "partsAt": [
@@ -5191,7 +5192,7 @@
             "scenes": [
               {
                 "say": 1,
-                "word": "allowed",
+                "word": "makes",
                 "kind": "list",
                 "title": "Why an airport?",
                 "items": [
@@ -5227,23 +5228,6 @@
                 "big": "8 pm to 1 am",
                 "small": "free parking, three airports",
                 "icon": "car"
-              },
-              {
-                "say": 4,
-                "word": "bangs",
-                "kind": "list",
-                "title": "What frightens them",
-                "items": [
-                  {
-                    "label": "The bangs"
-                  },
-                  {
-                    "label": "The flashes"
-                  },
-                  {
-                    "label": "The smell"
-                  }
-                ]
               }
             ],
             "pictures": [
@@ -5263,26 +5247,15 @@
                 "url": "https://bc.gmg.io/image/upload/q_auto,c_lfill,w_2560,h_1707,f_webp/media/gmg/ATU2KYFPFZED7CPYCK3VJHWBO4.jpg?api_key=wsls_8c3a4bc35af7684e",
                 "pageUrl": "https://www.wsls.com/news/world/2026/12/29/new-years-fireworks-can-spook-many-pets-some-european-airports-and-hotels-offer-a-helping-paw/",
                 "look": "096125070f0d0d00",
-                "middle": "0486ea27060e4c00"
-              },
-              {
-                "url": "https://wtop.com/wp-content/uploads/2026/12/Commanders_Vikings_Football_447_1.jpg",
-                "pageUrl": "https://wtop.com/world/2026/12/new-years-fireworks-can-spook-many-pets-some-european-airports-and-hotels-offer-a-helping-paw/",
-                "look": "1cb3376322474707",
-                "middle": "b673774353879683"
-              },
-              {
-                "url": "https://bc.gmg.io/image/upload/q_auto,c_lfill,w_1440,h_2560,f_webp/media/exco/content/playlist_79de7344-ae7f-4658-9b16-cd87fb586b75_8653cd9e-a6cf-4923-b3c4-712c55bcbbc7_79de7344-ae7f-4658-9b16-cd87fb586b75_premium_production/thumbnail-1080.webp?api_key=clickorlando_488cff2bcc157b2e",
-                "pageUrl": "https://www.clickorlando.com/news/world/2026/12/29/new-years-fireworks-can-spook-many-pets-some-european-airports-and-hotels-offer-a-helping-paw/",
-                "look": "e7b971d0989ae3f3",
-                "middle": "9971f1d818989a9e"
+                "middle": "0486ea27060e4c00",
+                "file": true
               }
             ],
             "ear": {
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -6198,6 +6171,6 @@
     "5 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T07:37:36.320Z",
-  "revisedAt": "2026-12-30T08:21:33.540Z",
+  "revisedAt": "2026-12-30T08:21:44.377Z",
   "checkedAt": "2026-12-30T07:37:36.320Z"
 }
