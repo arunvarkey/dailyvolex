@@ -297,7 +297,7 @@
       "stories": [
         {
           "headline": "On Camera, Firing Outside Chandigarh Nightclub Ahead Of Punjabi Singer's Concert",
-          "display": "On Camera, Firing Outside Chandigarh Nightclub Ahead Of Punjabi Singer's Concert",
+          "display": "Shots are fired outside a Chandigarh nightclub hours before a singer’s concert",
           "original": "On Camera, Firing Outside Chandigarh Nightclub Ahead Of Punjabi Singer's Concert",
           "truncated": false,
           "lostAttribution": false,
@@ -418,28 +418,28 @@
           "section": "india",
           "tier": "notable",
           "score": 10.3,
-          "photo": {
-            "path": "work/photos/india/photo-india-2.jpg",
-            "credit": "Photo: NDTV",
-            "license": "publisher",
-            "pageUrl": "https://www.ndtv.com/india-news/on-camera-firing-outside-chandigarh-club-ahead-of-punjabi-singers-concert-12532050#publisher=newsstand",
-            "query": "(the feed)",
-            "url": "https://c.ndtvimg.com/2026-12/j5t5gb85s_chandigarh-shooting_625x300_30_December_26.jpg?im=FitAndFill,algorithm=dnn,width=1280,height=720",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “On Camera, Firing Outside Chandigarh Nightclub Ahead Of Punjabi Singer's Concert”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Shots are fired outside a Chandigarh nightclub hours before a singer’s concert”.",
+          "ours": "Nobody was hurt, and police are looking at whether it is linked to threats the singer Prem Dhillon had received.",
+          "revised": 3,
+          "theirHeadline": "On Camera, Firing Outside Chandigarh Nightclub Ahead Of Punjabi Singer's Concert",
+          "ownHeadline": true,
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.ndtv.com/india-news/on-camera-firing-outside-chandigarh-club-ahead-of-punjabi-singers-concert-12532050#publisher=newsstand",
+            "https://c.ndtvimg.com/2026-12/j5t5gb85s_chandigarh-shooting_625x300_30_December_26.jpg?im=FitAndFill,algorithm=dnn,width=1280,height=720"
+          ],
+          "photoError": "no picture — the owner’s choice"
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "india-1",
-          "story": "On Camera, Firing Outside Chandigarh Nightclub Ahead Of Punjabi Singer's Concert",
+          "story": "Shots are fired outside a Chandigarh nightclub hours before a singer’s concert",
           "files": [
             "data/editions/2026-12-30-breaking-1732/india/1/slide-1.jpg",
             "data/editions/2026-12-30-breaking-1732/india/1/slide-2.jpg",
@@ -449,7 +449,7 @@
           ],
           "cover": "data/editions/2026-12-30-breaking-1732/india/1/slide-1.jpg",
           "small": "data/editions/2026-12-30-breaking-1732/india/1/small.jpg",
-          "drawn": "2026-12-30T17:32:35.065Z",
+          "drawn": "2026-12-30T17:33:53.392Z",
           "alts": "data/editions/2026-12-30-breaking-1732/india/1/alt.json",
           "caption": "data/editions/2026-12-30-breaking-1732/caption-india-1.txt",
           "commentOn": "",
@@ -460,7 +460,9 @@
     }
   ],
   "warnings": [
-    "Feeds that failed: gnews-business: HTTP 429",
-    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "no photo — no picture — the owner’s choice",
+    "Feeds that failed: gnews-business: HTTP 429"
+  ],
+  "revisedAt": "2026-12-30T17:33:48.407Z",
+  "checkedAt": "2026-12-30T17:32:18.364Z"
 }
