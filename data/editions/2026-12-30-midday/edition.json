@@ -4276,6 +4276,11 @@
             "9b81da6d",
             "Z7MYI3USZVDYJFWPT3B46G6SWM",
             "ATU2KYFPFZED7CPYCK3VJHWBO4"
+          ],
+          "picturesKept": [
+            "https://images.wral.com/9b81da6d-215e-54c9-935b-0551b59eee4e?w=1200&#x26;h=630&#x26;height=630",
+            "https://bc.gmg.io/image/upload/q_auto,c_lfill,w_2560,h_3413,f_webp/media/gmg/Z7MYI3USZVDYJFWPT3B46G6SWM.jpg?api_key=wsls_8c3a4bc35af7684e",
+            "https://bc.gmg.io/image/upload/q_auto,c_lfill,w_2560,h_1707,f_webp/media/gmg/ATU2KYFPFZED7CPYCK3VJHWBO4.jpg?api_key=wsls_8c3a4bc35af7684e"
           ]
         },
         {
@@ -5095,7 +5100,7 @@
           "coverKey": "1|Airports for dogs",
           "drawn": "2026-12-30T08:21:44.377Z",
           "seconds": 30,
-          "checked": null,
+          "checked": "2026-12-30T08:23:45.280Z",
           "motion": {
             "made": "2026-12-30T08:21:44.377Z",
             "script": "Fireworks are not allowed there, so terminals and car parks are opened to pets and their owners for the night.",
@@ -5255,8 +5260,66 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 2
-          }
+            "tries": 2,
+            "whole": true
+          },
+          "against": {
+            "better": [
+              "Shorter",
+              "Sharper pictures",
+              "A clearer voice",
+              "A steadier speaking pace",
+              "Fewer words on the cover",
+              "Told as a story, one thing running into the next",
+              "Nothing too long for one breath",
+              "Nothing said twice"
+            ],
+            "best": [
+              "A quicker opening line",
+              "More pictures",
+              "Bigger pictures",
+              "Quicker cuts",
+              "Bigger words",
+              "A better ending",
+              "Plainer words",
+              "An opening line that is not the headline again",
+              "An opening that fills the screen",
+              "No empty moment after the opening line",
+              "Numbers that stand out",
+              "No shot seen twice",
+              "The person stays in the picture",
+              "A whole story: what is new, and why it matters",
+              "Numbers right from the moment they show",
+              "Drawings that come in as they are said",
+              "A line that shows how little is left",
+              "Drawings that move",
+              "A last page that says what happened",
+              "Every picture seen before one comes back",
+              "An opening that comes closer with each word",
+              "Drawings on the story's own photograph",
+              "Words you can read ahead of the voice",
+              "Times said as people say them",
+              "No shot that waits",
+              "What is new and why it matters, marked",
+              "No picture too dark to see",
+              "How many newsrooms it was checked against",
+              "A first second that moves",
+              "A second, closer shot in the opening",
+              "Opening words that land as they are said",
+              "An end that runs into the beginning",
+              "Asked for to be sent on",
+              "The word that matters jumps as it is said",
+              "Who to send it to, by the story",
+              "An opening held on the person",
+              "A whole face in the opening",
+              "Counts and dates that fit the page",
+              "More of it our own work"
+            ],
+            "behind": [
+              "Where and when, on the first picture"
+            ]
+          },
+          "alone": "2026-12-30T08:23:45.280Z"
         }
       ]
     },
@@ -5907,7 +5970,27 @@
           "moving": {
             "at": "2026-12-30T08:21:33.540Z",
             "made": "sports-3-moving"
-          }
+          },
+          "pictureAt": [
+            {
+              "match": "india-first-team-to-200-t20i-wins",
+              "say": 2,
+              "word": "and"
+            },
+            {
+              "match": "AP26067513098075",
+              "say": 2,
+              "word": "set",
+              "again": true
+            },
+            {
+              "match": "dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWRkNGRk",
+              "say": 3,
+              "word": "managed",
+              "again": true
+            }
+          ],
+          "openWith": "dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYWRkNGRk"
         }
       ],
       "posts": [
