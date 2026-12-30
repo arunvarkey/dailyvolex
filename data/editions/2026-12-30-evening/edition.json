@@ -8595,7 +8595,7 @@
           "told": [
             "On December 27 he had posted that almost all chips are made in China, with the island's name in brackets.",
             "Its foreign ministry called that erroneous, and said Beijing has never ruled there.",
-            "China replied that there is only one China in the world, and that Taiwan belongs to it.",
+            "China replied that there is only one China, and that Taiwan belongs to it.",
             "All this reaches your phone, because TSMC, the biggest contract chip maker, is a Taiwanese company.",
             "For its part, the US State Department says its policy has not changed."
           ],
@@ -8603,7 +8603,7 @@
             "news": "Its foreign ministry called that erroneous, and said Beijing has never ruled there.",
             "matters": "All this reaches your phone, because TSMC, the biggest contract chip maker, is a Taiwanese company."
           },
-          "toldAt": "2026-12-30T22:59:47.662Z",
+          "toldAt": "2026-12-30T23:22:03.645Z",
           "looked": [
             {
               "say": "Trump wrote on Truth Social on Sunday, December 27, 2026, that almost all chips are made in China (Taiwan!), in a post saying he would not sign a bill limiting China's access to advanced AI chips.",
@@ -8679,6 +8679,93 @@
               "page": "https://www.aljazeera.com/news/2026/12/29/trump-snubs-ai-chip-curbs-calls-taiwan-part-of-china-whats-behind-it",
               "file": true
             }
+          ],
+          "revised": 1,
+          "scenes": [
+            {
+              "say": 1,
+              "word": "almost",
+              "kind": "years",
+              "title": "Twice in ten days",
+              "items": [
+                {
+                  "y": "Dec 18",
+                  "t": "Trump says it to reporters"
+                },
+                {
+                  "y": "Dec 27",
+                  "t": "He writes it in a post"
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "TSMC",
+              "kind": "number",
+              "big": "No. 1",
+              "small": "contract chip maker in the world",
+              "icon": "cpu"
+            },
+            {
+              "say": 5,
+              "word": "State",
+              "kind": "list",
+              "title": "Who says what",
+              "items": [
+                {
+                  "label": "Taiwan: Beijing never ruled it"
+                },
+                {
+                  "label": "China: Taiwan belongs to it"
+                },
+                {
+                  "label": "US: its policy has not changed"
+                }
+              ]
+            }
+          ],
+          "pictureAt": [
+            {
+              "match": "afp_6b33a91eeec2",
+              "say": 1,
+              "word": "December"
+            },
+            {
+              "match": "260813-trump-xi-vsb",
+              "say": 1,
+              "word": "China",
+              "again": true
+            },
+            {
+              "match": "2003-10-17T120000Z_946442326",
+              "say": 1,
+              "word": "island",
+              "again": true
+            },
+            {
+              "match": "864df5ed-26f2-5cd4",
+              "say": 2,
+              "word": "foreign",
+              "again": true
+            },
+            {
+              "match": "260813-trump-xi-vsb",
+              "say": 3,
+              "word": "China",
+              "again": true
+            },
+            {
+              "match": "2003-10-17T120000Z_946442326",
+              "say": 4,
+              "word": "All",
+              "again": true
+            }
+          ],
+          "onlyPictures": [
+            "864df5ed-26f2-5cd4",
+            "2003-10-17T120000Z_946442326",
+            "260813-trump-xi-vsb",
+            "afp_6b33a91eeec2"
           ]
         }
       ],
@@ -14363,6 +14450,6 @@
     "5 of 42 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T23:08:03.548Z",
-  "revisedAt": "2026-12-30T23:20:28.197Z",
+  "revisedAt": "2026-12-30T23:22:03.650Z",
   "checkedAt": "2026-12-30T23:08:03.548Z"
 }
