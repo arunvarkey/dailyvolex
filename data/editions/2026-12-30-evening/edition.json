@@ -3310,7 +3310,27 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "where": "none"
+          "where": "none",
+          "moving": {
+            "at": "2026-12-30T14:22:52.795Z",
+            "made": "india-18-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://media.assettype.com/sentinelassam-english/2026-12-29/1d56upz9/98450053518618542051259042524886633856564880n.jpg?w=1200&h=675&auto=format%2Ccompress&fit=max&enlarge=true",
+              "page": "https://www.sentinelassam.com/north-east-india-news/arunachal-news/arunachal-minister-confirms-sunrise-festival-in-dong-from-december-30-to-january-1"
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Walong_War_Memorial.JPG/1920px-Walong_War_Memorial.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Walong",
+              "file": true
+            },
+            {
+              "url": "https://media.assettype.com/sentinelassam-english/2026-11-24/1xxnm0m4/image-2026-11-24T170230.535.png?w=1200&h=675&auto=format%2Ccompress&fit=max&enlarge=true",
+              "page": "https://www.sentinelassam.com/breakingnews/sunrise-festival-20-dong-valley-to-host-new-year-celebrations-from-december-30",
+              "file": true
+            }
+          ]
         }
       ],
       "posts": [
@@ -4079,6 +4099,200 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-18-moving",
+          "of": "india-18",
+          "story": "Dong, where India's day begins, holds a festival for the first dawn of 2027",
+          "files": [
+            "data/editions/2026-12-30-evening/india/18/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-30-evening/india/18/moving-cover.jpg",
+          "poster": "data/editions/2026-12-30-evening/india/18/moving-cover.jpg",
+          "small": "data/editions/2026-12-30-evening/india/18/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-30-evening/caption-india-18-moving.txt",
+          "alts": "",
+          "coverKey": "1|India's first sunrise",
+          "drawn": "2026-12-30T14:22:52.795Z",
+          "seconds": 35,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-30T14:22:52.795Z",
+            "script": "The second Sunrise Festival runs in Dong Valley from December 30 to January 1, after a forest fire nearby was brought under control.",
+            "headline": "Dong, where India's day begins, holds a festival for the first dawn of 2027",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 23,
+            "signOff": "Follow us for more.",
+            "asked": "[null,null,null,{\"where\":\"none\"}]",
+            "send": "someone who loves the mountains",
+            "better": [
+              "The voice is softer for sad news and brighter for good news",
+              "A file picture named for another country than the story's is not shown",
+              "An engraving or a painting of long ago is not shown as the place today",
+              "Wikipedia's photographs are shown whole and sharp, not as small copies",
+              "Film that anybody may use is fetched whole first, so it runs smoothly"
+            ],
+            "measured": {
+              "shot": 3.28,
+              "wpm": 170,
+              "sharp": 1073,
+              "asks": 2,
+              "mine": 0.4,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 7.55,
+              "quiet": false
+            },
+            "hook": "Arunachal Pradesh built a three-day festival around one sunrise.",
+            "heard": 0.8945159146801359,
+            "look": "paper",
+            "mood": "alarm",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.8,
+                1
+              ],
+              [
+                6.6,
+                3
+              ],
+              [
+                9.5,
+                2
+              ],
+              [
+                12.8,
+                4
+              ],
+              [
+                14.5,
+                4
+              ],
+              [
+                16.6,
+                0
+              ],
+              [
+                18.6,
+                5
+              ],
+              [
+                21.7,
+                0
+              ],
+              [
+                24.7,
+                1
+              ],
+              [
+                27.3,
+                6
+              ],
+              [
+                30.3,
+                2
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              5.1,
+              12.2,
+              18.6,
+              24.7
+            ],
+            "narration": "Arunachal Pradesh built a three-day festival around one sunrise. It is the Sunrise Festival at Dong, a valley in Anjaw district known as the first place in India to see the sun. The second edition runs from December 30 to January 1, seven kilometres from the town of Walong. A forest fire broke out in the valley on December 27, but it was put out, away from the festival grounds. Guided treks take visitors up before dawn, and the programme has yoga, live music, local food and traditional sports.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Dong",
+                "kind": "number",
+                "big": "Dong",
+                "small": "Anjaw district, Arunachal Pradesh",
+                "icon": "sun"
+              },
+              {
+                "say": 2,
+                "word": "runs",
+                "kind": "list",
+                "title": "Sunrise Festival",
+                "items": [
+                  {
+                    "label": "30 December to 1 January"
+                  },
+                  {
+                    "label": "7 km from Walong"
+                  },
+                  {
+                    "label": "The second edition"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "fire",
+                "kind": "number",
+                "big": "27 December",
+                "small": "a forest fire, since put out",
+                "icon": "flame"
+              },
+              {
+                "say": 4,
+                "word": "programme",
+                "kind": "list",
+                "title": "On the programme",
+                "items": [
+                  {
+                    "label": "Guided treks before dawn"
+                  },
+                  {
+                    "label": "Yoga and live music"
+                  },
+                  {
+                    "label": "Local food, traditional sports"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://media.assettype.com/sentinelassam-english/2026-12-29/1d56upz9/98450053518618542051259042524886633856564880n.jpg?w=1200&h=675&auto=format%2Ccompress&fit=max&enlarge=true",
+                "pageUrl": "https://www.sentinelassam.com/north-east-india-news/arunachal-news/arunachal-minister-confirms-sunrise-festival-in-dong-from-december-30-to-january-1",
+                "look": "4707070509020201",
+                "middle": "0307c72a08492124"
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Walong_War_Memorial.JPG/1920px-Walong_War_Memorial.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Walong",
+                "look": "0f0d072121232ba7",
+                "middle": "5f4f232060246c63",
+                "file": true
+              },
+              {
+                "url": "https://media.assettype.com/sentinelassam-english/2026-11-24/1xxnm0m4/image-2026-11-24T170230.535.png?w=1200&h=675&auto=format%2Ccompress&fit=max&enlarge=true",
+                "pageUrl": "https://www.sentinelassam.com/breakingnews/sunrise-festival-20-dong-valley-to-host-new-year-celebrations-from-december-30",
+                "look": "0b1b3777677e4e4b",
+                "middle": "cebcf7c7c3dd2d2c",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 0.989,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -8044,38 +8258,14 @@
           "stat": null,
           "backdrop": "editorial",
           "where": "none",
-          "moving": {
-            "at": "2026-12-30T14:14:40.723Z",
-            "made": "sports-4-moving"
-          },
           "hadPictures": [
-            {
-              "url": "https://www.sportstiger.com/wp-content/uploads/2026/12/Yashasvi-Jaiswal-hits-fourth-century-in-Vijay-Hazare-Trophy-equals-Prithvi-Shaws-record.jpg",
-              "page": "https://www.sportstiger.com/cricket/yashasvi-jaiswal-hits-fourth-century-in-vijay-hazare-trophy-equals-prithvi-shaws-record/"
-            },
-            {
-              "url": "https://www.rajasthanroyals.com/static-assets/waf-images/a4/a0/a7/16-9/Bc1JvlK2Jj.jpg",
-              "page": "https://www.rajasthanroyals.com/latest-news/vijay-hazare-trophy-2026-27-yashasvi-jaiswal-century-mumbai-haryana-report"
-            },
             {
               "url": "https://assets-news-bcdn.dailyhunt.in/cmd/resize/1200x630_75/fetchdata20/images/ab/0e/8b/ab0e8b246643d96ce678aa61d4e325fbc7ae6ac8714cdbaf68bdb368b8a74674.webp",
               "page": "https://m.dailyhunt.in/news/india/english/newsx+english-epaper-newsxen/yashasvi+jaiswal+goes+on+rampage+equals+prithvi+shaws+mumbai+record+with+fourth+vijay+hazare+trophy+ton-newsid-n738079595"
             },
             {
-              "url": "https://uccricket.live/wp-content/uploads/2026/12/Yashasvi-Jaiswal-Equals-Prithvi-Shaws-Record.webp",
-              "page": "https://uccricket.live/cricket/yashasvi-jaiswal-prithvi-shaws-record-with-fourth-century-in-vijay-hazare-trophy-2026-27-95174/"
-            },
-            {
               "url": "https://ss-i.thgim.com/public/incoming/c64mzg/article71867780.ece/alternates/LANDSCAPE_1200/_DSC7470.JPG",
               "page": "https://sportstar.thehindu.com/cricket/domestic/yashasvi-jaiswal-hits-century-vijay-hazare-trophy-2026-27-mumbai-vs-haryana-equals-prithvi-shaw-record/article71867778.ece"
-            },
-            {
-              "url": "https://www.sportsadda.asia/wp-content/uploads/2026/12/jaiswal-fourth-hundred-shaw-record-vijay-hazare.webp",
-              "page": "https://www.sportsadda.asia/cricket/news/haryana-needed-seven-off-mulanis-last-over-and-jaiswals-fourth-hundred-has-matched-prithvi-shaws-mumbai-record/"
-            },
-            {
-              "url": "https://media.erithazhal.com/media/news/aace327d-b124-4374-92c9-e6d433133927.webp",
-              "page": "https://erithazhal.com/news/59278?lang=en"
             },
             {
               "url": "https://ss-i.thgim.com/public/incoming/wkpy17/article71869625.ece/alternates/LANDSCAPE_1200/_DSC0082.JPG",
@@ -8417,215 +8607,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "sports-4-moving",
-          "of": "sports-4",
-          "story": "Jaiswal's fourth hundred in seven innings equals Prithvi Shaw's Mumbai record",
-          "files": [
-            "data/editions/2026-12-30-evening/sports/4/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-30-evening/sports/4/moving-cover.jpg",
-          "poster": "data/editions/2026-12-30-evening/sports/4/moving-cover.jpg",
-          "small": "data/editions/2026-12-30-evening/sports/4/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-30-evening/caption-sports-4-moving.txt",
-          "alts": "",
-          "coverKey": "1|Four hundreds in seven",
-          "drawn": "2026-12-30T14:14:40.723Z",
-          "seconds": 32,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-30T14:14:40.723Z",
-            "script": "His unbeaten century against Haryana took Mumbai into the Vijay Hazare Trophy quarter-finals by six runs.",
-            "headline": "Jaiswal's fourth hundred in seven innings equals Prithvi Shaw's Mumbai record",
-            "figures": [
-              "7"
-            ],
-            "voice": "presenter-whole-feel",
-            "tone": "bright",
-            "pace": 1,
-            "cut": 3,
-            "form": 23,
-            "signOff": "Is he the best opener in India right now?",
-            "asked": "[null,null,null,{\"where\":\"none\"}]",
-            "send": "someone who follows Mumbai cricket",
-            "better": [
-              "The voice is softer for sad news and brighter for good news",
-              "A file picture named for another country than the story's is not shown",
-              "An engraving or a painting of long ago is not shown as the place today",
-              "Wikipedia's photographs are shown whole and sharp, not as small copies",
-              "Film that anybody may use is fetched whole first, so it runs smoothly"
-            ],
-            "measured": {
-              "shot": 3.38,
-              "wpm": 168,
-              "sharp": 1000,
-              "asks": 2,
-              "mine": 0.48,
-              "twoshot": 1,
-              "dated": 0,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 5.96,
-              "quiet": false
-            },
-            "hook": "Mumbai won by six runs, and their opener was unbeaten.",
-            "heard": 0.9304179566563467,
-            "look": "top",
-            "mood": "sport",
-            "music": "news bed, light",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                4,
-                1
-              ],
-              [
-                5.9,
-                1
-              ],
-              [
-                7.8,
-                8
-              ],
-              [
-                9.8,
-                8
-              ],
-              [
-                11.7,
-                9
-              ],
-              [
-                15.1,
-                2
-              ],
-              [
-                18.5,
-                10
-              ],
-              [
-                21.7,
-                3
-              ],
-              [
-                23.5,
-                3
-              ],
-              [
-                25.6,
-                11
-              ]
-            ],
-            "partsAt": [
-              0.4,
-              4.3,
-              11.1,
-              17,
-              22.8
-            ],
-            "narration": "Mumbai won by six runs, and their opener was unbeaten. He is Yashasvi Jaiswal, and against Haryana he hit his fourth century of this Vijay Hazare Trophy. Those have come in just seven innings, and his total for the tournament is past 650. No batter for the team has more hundreds in one edition, and Prithvi Shaw is the other on four. The win, at the Alur ground in Bengaluru, puts them into the quarter-finals from Group B.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "fourth",
-                "kind": "number",
-                "big": "4 centuries",
-                "small": "in this Vijay Hazare Trophy",
-                "icon": "trophy"
-              },
-              {
-                "say": 2,
-                "word": "innings",
-                "kind": "number",
-                "big": "7 innings",
-                "small": "and more than 650 runs",
-                "icon": "trending-up"
-              },
-              {
-                "say": 3,
-                "word": "hundreds",
-                "kind": "list",
-                "title": "Most hundreds for Mumbai",
-                "items": [
-                  {
-                    "label": "Prithvi Shaw: 4"
-                  },
-                  {
-                    "label": "Yashasvi Jaiswal: 4"
-                  }
-                ]
-              },
-              {
-                "say": 4,
-                "word": "puts",
-                "kind": "number",
-                "big": "Quarter-finals",
-                "small": "Mumbai go through from Group B",
-                "icon": "medal"
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://www.sportstiger.com/wp-content/uploads/2026/12/Yashasvi-Jaiswal-hits-fourth-century-in-Vijay-Hazare-Trophy-equals-Prithvi-Shaws-record.jpg",
-                "pageUrl": "https://www.sportstiger.com/cricket/yashasvi-jaiswal-hits-fourth-century-in-vijay-hazare-trophy-equals-prithvi-shaws-record/",
-                "look": "91999999ab3b3b63",
-                "middle": "3210385a4cecdc94"
-              },
-              {
-                "url": "https://www.rajasthanroyals.com/static-assets/waf-images/a4/a0/a7/16-9/Bc1JvlK2Jj.jpg",
-                "pageUrl": "https://www.rajasthanroyals.com/latest-news/vijay-hazare-trophy-2026-27-yashasvi-jaiswal-century-mumbai-haryana-report",
-                "look": "ab8fd745d5a69a17",
-                "middle": "6e0d1796135a5d57"
-              },
-              {
-                "url": "https://assets-news-bcdn.dailyhunt.in/cmd/resize/1200x630_75/fetchdata20/images/ab/0e/8b/ab0e8b246643d96ce678aa61d4e325fbc7ae6ac8714cdbaf68bdb368b8a74674.webp",
-                "pageUrl": "https://m.dailyhunt.in/news/india/english/newsx+english-epaper-newsxen/yashasvi+jaiswal+goes+on+rampage+equals+prithvi+shaws+mumbai+record+with+fourth+vijay+hazare+trophy+ton-newsid-n738079595",
-                "look": "cccc8d9d923a3828",
-                "middle": "8e0e4a9a33397848"
-              },
-              {
-                "url": "https://uccricket.live/wp-content/uploads/2026/12/Yashasvi-Jaiswal-Equals-Prithvi-Shaws-Record.webp",
-                "pageUrl": "https://uccricket.live/cricket/yashasvi-jaiswal-prithvi-shaws-record-with-fourth-century-in-vijay-hazare-trophy-2026-27-95174/",
-                "look": "532b3b3352424252",
-                "middle": "50ccd4d599092c10"
-              },
-              {
-                "url": "https://ss-i.thgim.com/public/incoming/c64mzg/article71867780.ece/alternates/LANDSCAPE_1200/_DSC7470.JPG",
-                "pageUrl": "https://sportstar.thehindu.com/cricket/domestic/yashasvi-jaiswal-hits-century-vijay-hazare-trophy-2026-27-mumbai-vs-haryana-equals-prithvi-shaw-record/article71867778.ece",
-                "look": "19112767d2d433ab",
-                "middle": "3d11465299a92049"
-              },
-              {
-                "url": "https://www.sportsadda.asia/wp-content/uploads/2026/12/jaiswal-fourth-hundred-shaw-record-vijay-hazare.webp",
-                "pageUrl": "https://www.sportsadda.asia/cricket/news/haryana-needed-seven-off-mulanis-last-over-and-jaiswals-fourth-hundred-has-matched-prithvi-shaws-mumbai-record/",
-                "look": "9f92943333313332",
-                "middle": "af3537e0f0f2f0b9"
-              },
-              {
-                "url": "https://media.erithazhal.com/media/news/aace327d-b124-4374-92c9-e6d433133927.webp",
-                "pageUrl": "https://erithazhal.com/news/59278?lang=en",
-                "look": "12723661219191d0",
-                "middle": "2462496a62263636"
-              },
-              {
-                "url": "https://ss-i.thgim.com/public/incoming/wkpy17/article71869625.ece/alternates/LANDSCAPE_1200/_DSC0082.JPG",
-                "pageUrl": "https://m.dongqiudi.com/en/news/550109",
-                "look": "303291135151133b",
-                "middle": "615332327292906c"
-              }
-            ],
-            "ear": {
-              "heard": 1,
-              "bad": []
-            },
-            "tries": 1
-          }
         }
       ]
     },
@@ -9099,6 +9080,6 @@
     "4 of 26 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T13:49:09.561Z",
-  "revisedAt": "2026-12-30T14:14:40.723Z",
+  "revisedAt": "2026-12-30T14:22:52.795Z",
   "checkedAt": "2026-12-30T13:49:09.561Z"
 }
