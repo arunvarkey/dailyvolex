@@ -156,6 +156,10 @@ The rules below win over them, and nothing is ever made up.
   happened since the last one, India first and then the world: each hour, each list read, and before each posting hour. It is held
   against what we have had; what two newsrooms have and the lists missed is written up the same hour (`from-story.mjs`), and a Reel
   waiting to go is put right or withdrawn where the news has moved on.
+- **More international news** (30 December 2026: "I think we need to stick to international news more"; before it, 26 December: "Where are all
+  the international news"). Of the two Reels at each hour one is the world's where one is ready (`choose`, `lib/auto.mjs`): India's first, then
+  the world's, and sport or the rest only where one of them has none. Every list gets more of the world told as Reels, and every check looks
+  abroad first for what can go by itself. War, politics and deaths abroad still wait for the owner's tap, until the owner says otherwise.
 - **The 12 best Reels a day** (29 December 2026: "Yes, 12 best a day", to "Shall I cut down to the 12 best Reels a day?"; 25 to 32 had gone out, and the
   numbers below say what each opening is worth). At least six of India, two of sport with one of them India's, the world only where it is big. The time
   saved goes into the opening. Auto-post stops at twelve in India's day, the owner's own taps counted (`TWELVE_A_DAY`, `lib/auto.mjs`); a tap is never

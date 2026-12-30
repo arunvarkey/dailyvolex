@@ -162,9 +162,12 @@ export function choose({ ready = [], at, each = 1, lined = [], state = null, out
   const want = Math.max(0, Math.min(each - theirs, TWELVE_A_DAY - today.length)), before = new Set((state?.slots || []).flatMap(x => x.picks || []).map(p => p.edition + '|' + p.post)),
     free = ready.filter(r => freeToGo(r, t) && !before.has(r.edition + '|' + r.id)).sort((a, b) => (a.by ? ms(a.by) : Infinity) - (b.by ? ms(b.by) : Infinity) || 0), out = [];
   const home = () => today.concat(out).filter(x => x.section === 'india').length * 2 < today.length + out.length + 1;
+  /* "I think we need to stick to international news more" (the owner, 30 December 2026): where India's has gone first, or has none, the
+     next place is the world's where one is ready; sport and the rest fill a place only where neither has one. */
+  const desk = s => free.findIndex(r => !r.by && r.section === s && !out.some(o => o.section === s));
   while (out.length < want && free.length) {
-    const india = !free[0].by && home() ? free.findIndex(r => !r.by && r.section === 'india' && !out.some(o => o.section === 'india')) : -1;
-    const i = india >= 0 ? india : free.findIndex(r => !out.some(o => o.section === r.section));
+    const india = !free[0].by && home() ? desk('india') : -1, world = india < 0 && !free[0].by ? desk('world') : -1;
+    const i = india >= 0 ? india : world >= 0 ? world : free.findIndex(r => !out.some(o => o.section === r.section));
     out.push(free.splice(i < 0 ? 0 : i, 1)[0]);
   }
   return out;
