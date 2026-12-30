@@ -2335,8 +2335,106 @@
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Two F-16 fighter jets collide on the ground and catch fire in Arizona”. The card carries the photograph published with the report.",
           "theirHeadline": "F-16 fighter jets catch fire after colliding on ground at US airport",
           "ownHeadline": true,
-          "revised": 2,
-          "ours": "It was on a taxiway at Tucson's airport, and both pilots got out with no apparent injuries."
+          "revised": 8,
+          "ours": "It was on a taxiway at Tucson's airport, and both pilots got out with no apparent injuries.",
+          "looked": [
+            {
+              "say": "The two F-16s belong to the Arizona Air National Guard's 162nd Wing and were taxiing at Tucson International Airport on Tuesday, December 29.",
+              "from": [
+                "https://www.kvoa.com/news/local/both-pilots-safe-after-two-f-16s-collide-catch-fire-at-tucson-international-airport/article_f0280c12-b6b7-447d-8ec7-6fc102e6bfb8.html",
+                "https://www.huffpost.com/entry/arizona-air-national-guard-fighter-jets-collision-tucson-tarmac_n_6b34432ae4b03dba02aae728"
+              ]
+            },
+            {
+              "say": "The FAA said an air traffic controller told the lead F-16 to stop for another aircraft, and the trailing jet struck its tail; it expects a preliminary report as early as Wednesday.",
+              "from": [
+                "https://www.tucsonsentinel.com/local/report/122926_f_16_fire/pair-f-16s-catch-fire-after-collision-tucson-airport",
+                "https://www.kvoa.com/news/local/both-pilots-safe-after-two-f-16s-collide-catch-fire-at-tucson-international-airport/article_f0280c12-b6b7-447d-8ec7-6fc102e6bfb8.html"
+              ]
+            },
+            {
+              "say": "Crews put out the fires before 1 p.m., and the airport remained open on Tuesday.",
+              "from": [
+                "https://www.kvoa.com/news/local/both-pilots-safe-after-two-f-16s-collide-catch-fire-at-tucson-international-airport/article_f0280c12-b6b7-447d-8ec7-6fc102e6bfb8.html",
+                "https://www.tucsonsentinel.com/local/report/122926_f_16_fire/pair-f-16s-catch-fire-after-collision-tucson-airport"
+              ]
+            },
+            {
+              "say": "A U.S. military official said both pilots got out safely and were undergoing further medical evaluation.",
+              "from": [
+                "https://www.kvoa.com/news/local/both-pilots-safe-after-two-f-16s-collide-catch-fire-at-tucson-international-airport/article_f0280c12-b6b7-447d-8ec7-6fc102e6bfb8.html",
+                "https://www.jpost.com/international/article-919749"
+              ]
+            }
+          ],
+          "coverLine": "Two F-16s collide",
+          "hook": "One fighter jet drove into the back of another.",
+          "send": "someone who loves aircraft",
+          "told": [
+            "They were two F-16s of the Arizona Air National Guard, taxiing at Tucson's airport on Tuesday.",
+            "A controller told the first to stop for another aircraft, the aviation authority says, and the second struck its tail.",
+            "The two caught fire, and crews had the flames out before one o'clock.",
+            "Both pilots got out safely, an official says, and doctors are checking them.",
+            "The airport stayed open, and investigators expect an early report within days."
+          ],
+          "toldAt": "2026-12-30T02:50:34.087Z",
+          "whole": {
+            "news": "A controller told the first to stop for another aircraft, the aviation authority says, and the second struck its tail.",
+            "matters": "Both pilots got out safely, an official says, and doctors are checking them."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "controller",
+              "kind": "list",
+              "title": "What happened",
+              "items": [
+                {
+                  "label": "The first jet was told to stop"
+                },
+                {
+                  "label": "The second struck its tail"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "flames",
+              "kind": "number",
+              "big": "Before 1 pm",
+              "small": "the fires were out",
+              "icon": "flame"
+            },
+            {
+              "say": 4,
+              "word": "pilots",
+              "kind": "number",
+              "big": "2 pilots",
+              "small": "both got out safely",
+              "icon": "users"
+            },
+            {
+              "say": 5,
+              "word": "investigators",
+              "kind": "list",
+              "title": "What comes next",
+              "items": [
+                {
+                  "label": "The airport stayed open"
+                },
+                {
+                  "label": "An early report within days"
+                }
+              ]
+            }
+          ],
+          "pagesAt": "2026-12-30T02:50:27.249Z",
+          "picturePages": [
+            "now:https://www.kvoa.com/news/local/both-pilots-safe-after-two-f-16s-collide-catch-fire-at-tucson-international-airport/article_f0280c12-b6b7-447d-8ec7-6fc102e6bfb8.html",
+            "now:https://www.tucsonsentinel.com/local/report/122926_f_16_fire/pair-f-16s-catch-fire-after-collision-tucson-airport",
+            "now:https://www.huffpost.com/entry/arizona-air-national-guard-fighter-jets-collision-tucson-tarmac_n_6b34432ae4b03dba02aae728"
+          ],
+          "where": "Tucson · Tuesday"
         },
         {
           "headline": "Judge says paid access to Trump’s social media posts likely unconstitutional",
@@ -4163,7 +4261,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "8 of 16 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-30T02:46:17.192Z",
+  "revisedAt": "2026-12-30T02:50:34.087Z",
   "checkedAt": "2026-12-30T02:49:31.851Z",
   "toppedAt": "2026-12-30T02:49:31.851Z"
 }
