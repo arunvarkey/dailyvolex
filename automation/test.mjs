@@ -5076,6 +5076,7 @@ await (async () => {
     && questionFor('Two boys critically hurt on the way to school') === ''
     && questionFor('Five dead after bus falls into gorge in Himachal') === ''
     && questionFor('Stampede at temple leaves dozens injured') === ''
+    && questionFor('India keep the World Cup, winning by 96 runs over New Zealand') !== '' && questionFor('A lorry runs over two men in Pune') === ''   // a score, not a road (30 December)
     && !/comments/.test(buildCaption({ kind: 'story', topic: 'world', desk: 'world',
         display: 'Earthquake kills 40 in northern Afghanistan, officials say' })));
   ok('nor under one whose plainer headline leaves the hurt out: the reports, our line and the cards are read too',
@@ -11553,6 +11554,7 @@ ok('and the word above the headline follows the desk',
       return isStockish('https://kantan.news/uploads/images/_share/ai_df2f690019ce7d3e_en_2a3013d6.jpg')
         && isStockish('https://x.example/wp-content/uploads/2026/12/ChatGPT-Image-Dec-26-2026-10_05_11-AM.png')
         && isStockish('https://x.example/a/ai-generated-robot.jpg')
+        && isStockish('https://www.radiowmw.de/externalimages/?source=jpg491/fireworks-g1965bda03_1920.jpg&crop=320x0x1280x1280&resize=1200x1200') && !isStockish('https://x.example/uploads/dog-g7_1920.jpg')
         && !isStockish('https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/26/bee23999-4ceb-4331-9073-372bfc1f4b03_80a7a031.jpg')
         && !isStockish('https://x.example/uploads/2026/12/ai-summit-delhi-crowd.jpg')
         && !isStockish('https://x.example/uploads/2026/12/air-india-hangar-fire.jpg');

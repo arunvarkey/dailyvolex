@@ -128,7 +128,7 @@ export function otherReports(story, items, { most = MORE_REPORTS } = {}) {
 /* A picture a stock library sold, or one a newsroom says stands for the
    story rather than shows it, by its address. ("Representational image"
    is how Indian newsrooms caption a stock fire or a stock police car.) */
-export const STOCKISH = /istock|gettyimages|getty-images|shutterstock|depositphotos|dreamstime|123rf|alamy|adobestock|stock-?photo|pexels|unsplash|freepik|pixabay|representa(?:tive|tional)|file-?photo|symbolic/i;
+export const STOCKISH = /istock|gettyimages|getty-images|shutterstock|depositphotos|dreamstime|123rf|alamy|adobestock|stock-?photo|pexels|unsplash|freepik|pixabay|representa(?:tive|tional)|file-?photo|symbolic|-g[0-9a-f]{8,10}_(?:640|1280|1920)\./i;   // …and the name a free picture library gives its downloads: "fireworks-g1965bda03_1920.jpg" stood in a Reel about dogs (30 December 2026)
 /* A picture named for what it shows in general, not for its story: a
    newsroom's library picture. The Hindu's "…/LANDSCAPE_1200/Fire.jpg" for
    the Surat fire was firefighters in silhouette against a wall of flame —

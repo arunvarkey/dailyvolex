@@ -4379,6 +4379,24 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      Two Reels were given up for want of photographs (a class's gift to its institute, a cold morning in
      Delhi) rather than sent with one picture or a marked one.
 
+271. **A story put right after it was carried, and three smaller things (30 December 2026, midday).**
+     - A told story is carried into the next list as a copy, and the first is withdrawn saying where it went.
+       The Foreign Secretary's story was told again five minutes after the midday list took its copy: the
+       copy still had the old telling, and the Reel was being made from the copy. `checked.mjs` says so
+       ("an older telling … put this one right too") and does not stamp the list until the copy is told
+       again. The copy had not had its full reports read, so a place named only in those ("New Delhi") was
+       refused until a fact with two addresses said it.
+     - The two hints about faces took an office for a man ("Deputy National Security Advisor" in the Foreign
+       Secretary's own Reel). An office, a body or a place is nobody: `NOT_A_NAME` in `lib/motion.mjs`.
+     - "Won by 96 runs over New Zealand" was read as somebody run over, and no question could be asked under
+       a cricket record. `GRAVE` in `caption.mjs` leaves a score alone.
+     - A picture a free library hands out, by the name it gives its downloads ("fireworks-g1965bda03_1920.jpg",
+       on a German radio station's page), stood in a Reel about dogs at an airport. It is stock: `STOCKISH`.
+     - Not mended: the place and day stand on the first photograph after the opening one, which may be an
+       older picture of the same person; here the strap was taken off by hand (`--where none`) and the
+       photograph marked FILE (`--old`). `--only` does not keep out an encyclopaedia's picture of a page named
+       by hand; here it was the right man, small, labelled and marked FILE.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
