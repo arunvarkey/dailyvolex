@@ -4485,6 +4485,12 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     Instagram went on showing (250 views and more), most seen first; each is searched again that day and the next morning, and what
     happened next is a new story, never the old Reel again.
 
+281. **One Reel taken down stopped every Instagram comment being read (30 December 2026).** Graph answers for a deleted post with "Object with ID … does not
+    exist, cannot be loaded due to missing permissions". `troubleWords` read "permissions" as a key without leave and passed over Instagram for
+    the rest of the run, from 10:46 UTC on 29 December; the owner was told for a day and a half that a permission was missing, and it was not.
+    `isGone` (`lib/comments.mjs`) passes over that post alone; only where three or more are gone and none is found is it called trouble.
+    A platform's refusal is judged by the whole of its message, and "the key" is blamed only after another post was asked with it.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -333,12 +333,18 @@ export function toRead(ledgerRows = [], now = Date.now()) {
   return (ledgerRows || []).filter(r => r && Object.keys(targetsOf(r)).length && now - ms(r.posted) <= READ_DAYS * DAY);
 }
 
+/* A post that was taken down answers "Unsupported get request. Object with ID '…' does not exist, cannot be loaded due to missing
+   permissions", and the last word of it was read as a key without leave: one Reel deleted on 29 December 2026 stopped the reading of every
+   comment on Instagram for a day and a half, and the owner was told their key was at fault. Such a post is passed over. */
+export const isGone = (message = '') => /Unsupported (?:get|post) request|Object with ID .{0,60}does not exist/i.test(String(message));
+
 /* Why a platform would not do it, in words the owner can act on. Meta's
    own message is kept beside it, without any key in it. */
 export function troubleWords(platform, message = '') {
   const m = flat(message);
   const perm = /permission|scope|not authori[sz]ed|\(#10\)|\(#200\)|OAuthException|does not have the capability|requires .*manage/i.test(m);
   const needs = { instagram: 'instagram_manage_comments', facebook: 'pages_manage_engagement and pages_read_user_content', threads: 'threads_read_replies and threads_manage_replies' }[platform];
+  if (isGone(m)) return `${SAY_PLATFORM[platform] || platform}: the post is no longer there`;
   if (perm && needs) return `${SAY_PLATFORM[platform]}: the key was not given leave to read or answer comments — it needs ${needs}`;
   return `${SAY_PLATFORM[platform] || platform}: ${m || 'no answer'}`.slice(0, 300);
 }

@@ -163,7 +163,7 @@ async function read() {
   const k = keys();
   const acc = await accounts(k);
   const rows = C.toRead(await ledger());
-  const got = [], trouble = {};
+  const got = [], trouble = {}, gone = {}, heard = {};
   for (const p of C.PLATFORMS) if (acc[p]?.why) trouble[p] = C.troubleWords(p, acc[p].why);
   for (const row of rows) {
     for (const [platform, target] of Object.entries(C.targetsOf(row))) {
@@ -173,13 +173,19 @@ async function read() {
         const base = platform === 'threads' ? THREADS : GRAPH;
         const under = await readUnder(platform, target, { get: (p, q) => graph(base, p, q), token: a.token, me: a.me });
         for (const c of under) got.push({ ...c, mediaId: target, edition: row.edition, post: row.post, title: row.title });
-      } catch (e) { trouble[platform] = C.troubleWords(platform, said(e, k)); }
+        heard[platform] = (heard[platform] || 0) + 1;
+      } catch (e) {
+        if (C.isGone(said(e, k))) { gone[platform] = (gone[platform] || 0) + 1; continue; }   // that post alone: the others are still asked
+        trouble[platform] = C.troubleWords(platform, said(e, k));
+      }
     }
   }
+  /* Not one of several could be found: then it is the key, or the account, and not a post taken down. */
+  for (const [p, n] of Object.entries(gone)) if (n >= 3 && !heard[p] && !trouble[p]) trouble[p] = `${C.SAY_PLATFORM[p]}: none of ${n} posts could be found with this key`;
   const out = arg('out') || 'work/heard.json';
   mkdirSync(dirname(join(ROOT, out)), { recursive: true });
   writeFileSync(join(ROOT, out), JSON.stringify({ got, trouble, at: new Date().toISOString() }));
-  console.log(`read ${rows.length} posts: ${got.length} comments${Object.keys(trouble).length ? `; ${Object.values(trouble).join('; ')}` : ''}`);
+  console.log(`read ${rows.length} posts: ${got.length} comments${Object.entries(gone).map(([p, n]) => `; ${n} no longer on ${C.SAY_PLATFORM[p]}`).join('')}${Object.keys(trouble).length ? `; ${Object.values(trouble).join('; ')}` : ''}`);
 }
 
 async function hear() {

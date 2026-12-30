@@ -12043,6 +12043,9 @@ ok('and the word above the headline follows the desk',
   ok('"Don\'t post" lets a draft go, and one not taken in two days lapses',
     dropped.file.drafts.find(d => d.id === 'c-20261221-2').status === 'dropped' && C.drop(dropped.file, 'c-20261221-2').why
     && C.waiting(lapsed).length === 0 && lapsed.drafts.every(d => d.status === 'lapsed'));
+  { const taken = "400: Unsupported get request. Object with ID '18202713232402143' does not exist, cannot be loaded due to missing permissions, or does not support this operation. [code 100]";
+    ok('a Reel taken down is not a key without leave: it is passed over, and the rest are still asked', C.isGone(taken) && !/leave/.test(C.troubleWords('instagram', taken))
+      && !C.isGone('(#10) Application does not have permission for this action') && /isGone\(said\(e, k\)\)\) \{ gone/.test(readFileSync(join(TEST_ROOT, 'automation/comment.mjs'), 'utf8'))); }
   ok('a refusal for want of leave says which leave, in words',
     /instagram_manage_comments/.test(C.troubleWords('instagram', '(#10) Application does not have permission for this action'))
     && /threads_manage_replies/.test(C.troubleWords('threads', 'OAuthException: permission denied'))
