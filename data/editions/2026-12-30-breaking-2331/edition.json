@@ -1,0 +1,449 @@
+{
+  "id": "2026-12-30-breaking-2331",
+  "kind": "breaking",
+  "builtAt": "2026-12-30T23:31:56.014Z",
+  "pool": 2052,
+  "feedErrors": [
+    "gnews-world-gb: HTTP 429",
+    "barandbench: answered, with no stories in it",
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2052,
+    "published": 1,
+    "refused": 1943,
+    "consideredNotChosen": 108,
+    "byRule": {
+      "older than the window": {
+        "count": 1902,
+        "samples": [
+          {
+            "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
+            "source": "BBC News"
+          },
+          {
+            "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+            "source": "BBC News"
+          },
+          {
+            "title": "Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack",
+            "source": "BBC News"
+          },
+          {
+            "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
+            "source": "BBC News"
+          },
+          {
+            "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+            "source": "BBC News"
+          },
+          {
+            "title": "Bishop says more than 30 Christians beheaded in Mozambique",
+            "source": "BBC News"
+          },
+          {
+            "title": "Bonding at Bite Club: The shark attack survivor group you hope to never join",
+            "source": "BBC News"
+          },
+          {
+            "title": "California reels from another winter storm as New Year's parade faces uncertainty",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 20,
+        "samples": [
+          {
+            "title": "Morocco’s Biggest Sporting Achievements Beyond Football in 2026",
+            "source": "Morocco World News"
+          },
+          {
+            "title": "Microsoft AI chief predicts major rogue AI incident, medical breakthroughs in 2027",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Congress coordination panel: Managing power equations, preparing for 2028 polls",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Psychology: Why some husbands feel the need to be right in every disagreement",
+            "source": "Times of India"
+          },
+          {
+            "title": "Govt scheduled mantri’s reply in middle of night and hid its failures: Congress",
+            "source": "Times of India"
+          },
+          {
+            "title": "AFI snubs All India Inter-University Athletics Championships amid doping concerns",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Karnataka may get 2 more gold mines",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "‘Business as usual’ for Dimapur in the new year 2027",
+            "source": "Nagaland Post"
+          }
+        ]
+      },
+      "not news": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "Stocks drop as AI uncertainty mounts",
+            "source": "Reuters"
+          },
+          {
+            "title": "Airstrikes reported across Yemen and Saudi Arabia, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "Cuba’s foreign minister criticizes Trump’s ‘Shield of Americas’ meeting as ‘buying complicity’ – as it happened",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Telangana HC to pronounce orders in Shailima’s plea for protection from arrest in human oocyte racket cases",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Scoreboard: India vs South Africa, 3rd Women’s T20I",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "Are Synthetic Fabrics Bad for Your Health? What to Know About the ‘Wardrobe Detox’ Trend",
+            "source": "Everyday Health"
+          },
+          {
+            "title": "ICC Men's Cricket World Cup 2027 Points Table",
+            "source": "Cricbuzz"
+          },
+          {
+            "title": "Cricket match squads | PAKU19 vs INDU19, Final, ACC Men's U19 Asia Cup 2026",
+            "source": "Cricbuzz"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "Press Trust Of India",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "Press Trust Of India",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "Press Trust Of India",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "Press Trust Of India",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "Press Trust Of India",
+            "source": "Press Trust of India"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "What the biggest science stories of 2026 were, and what they mean for 2027",
+            "source": "Adafruit"
+          },
+          {
+            "title": "Susan Boyle: 'There's more to come - I want to sing the James Bond theme'",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Cricket.com.au's best Test XI of 2026",
+            "source": "cricket.com.au"
+          },
+          {
+            "title": "Reform says it would sell Channel 4 to help fund stripped back BBC",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Brittany Mahomes builds a business career beyond Patrick's NFL fame with major partnerships involving Adi",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "PM describes 2026 as ‘year India delivered’",
+            "source": "Nagaland Post"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 27,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 0,
+    "reuters-world-day": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 6,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 0,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 21,
+    "gnews-newsminute": 3,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 18,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 28,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Wallace & Gromit creator Nick Park knighted in King Charles’ New Year honours",
+          "display": "Wallace & Gromit creator Nick Park knighted in King Charles’ New Year honours",
+          "original": "Wallace & Gromit creator Nick Park knighted in King Charles’ New Year honours",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "South China Morning Post",
+                "title": "Wallace & Gromit creator Nick Park knighted in King Charles’ New Year honours",
+                "link": "https://www.scmp.com/news/world/europe/article/3379870/wallace-gromit-creator-nick-park-knighted-king-charles-new-year-honours",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Wallace and Gromit creator and F1 champion star Lando Norris in Britain New Year honours",
+                "link": "https://www.straitstimes.com/world/europe/wallace-and-gromit-creator-and-f1-champion-star-in-uk-new-year-honours",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Wallace and Gromit creator and F1 champion star in UK New Year honours",
+                "link": "https://www.hindustantimes.com/entertainment/tv/wallace-and-gromit-creator-and-f1-champion-star-in-uk-new-year-honours-101798669876642.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Straits Times · South China Morning Post · Hindustan Times",
+          "sourceNames": [
+            "The Straits Times",
+            "South China Morning Post",
+            "Hindustan Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "SPH Media Trust (government-funded)",
+            "Alibaba Group",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "SG",
+            "HK",
+            "IN"
+          ],
+          "fundings": [
+            "state",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.scmp.com/news/world/europe/article/3379870/wallace-gromit-creator-nick-park-knighted-king-charles-new-year-honours",
+          "summary": "NEW-YEAR/BRITAIN-HONOURS (TV, PIX):Wallace and Gromit creator and F1 champion star in UK New Year honours",
+          "summaryFrom": "standfirst",
+          "details": [
+            "NEW-YEAR/BRITAIN-HONOURS (TV, PIX):Wallace and Gromit creator and F1 champion star in UK New Year honours",
+            "The full list includes 1,171 people in politics, sport, the arts or community service to be awarded titles from Member, Commander or Officer of the Order of the British Empire to the highest honours of knighthoods and damehoods.",
+            "Park, whose animated films have won four Oscars, was awarded a knighthood for services to animation, the creative industries and charity."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Norris, who won his first world championship in 2025, was made a Member of the Order of the British Empire for services to motorsport and charity.",
+              "Sarah Storey, Britain's most decorated Paralympian and already a dame, was elevated to Dame Grand Cross — the highest rank in the Order of the British Empire — for services to active travel, such as walking and cycling.",
+              "Glasgow-born artist Nnena Kalu, who won the 2025 Turner Prize for contemporary art, was made a dame for services to art."
+            ],
+            [
+              "Daniel Walker, the rabbi of the Manchester synagogue where two people were killed in an attack in October 2025, was made an Officer of the Order of the British Empire for services to the Jewish community.",
+              "Drum and bass star Clifford Price — better known as Goldie — and cricketer Jonny Bairstow received OBEs.",
+              "From the world of business, Lloyds Banking Group chief executive Charlie Nunn was knighted."
+            ]
+          ],
+          "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/31/c81ef745-2f81-4198-8bce-0c171fc18b18_5c2d9511.jpg?itok=P5X5srs4&v=1798672138",
+          "sources": [
+            {
+              "link": "https://www.straitstimes.com/world/europe/wallace-and-gromit-creator-and-f1-champion-star-in-uk-new-year-honours",
+              "source": "The Straits Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.scmp.com/news/world/europe/article/3379870/wallace-gromit-creator-nick-park-knighted-king-charles-new-year-honours",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/31/c81ef745-2f81-4198-8bce-0c171fc18b18_5c2d9511.jpg?itok=P5X5srs4&v=1798672138"
+            },
+            {
+              "link": "https://www.hindustantimes.com/entertainment/tv/wallace-and-gromit-creator-and-f1-champion-star-in-uk-new-year-honours-101798669876642.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2025/07/20/1600x900/logo/tv1_1753008002709_1753008018560.jpeg"
+            }
+          ],
+          "published": "2026-12-30T23:12:09.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 9.3,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/news/world/europe/article/3379870/wallace-gromit-creator-nick-park-knighted-king-charles-new-year-honours",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2026/12/31/c81ef745-2f81-4198-8bce-0c171fc18b18_5c2d9511.jpg?itok=P5X5srs4&v=1798672138",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Wallace & Gromit creator Nick Park knighted in King Charles’ New Year honours”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Wallace & Gromit creator Nick Park knighted in King Charles’ New Year honours",
+          "files": [
+            "data/editions/2026-12-30-breaking-2331/world/1/slide-1.jpg",
+            "data/editions/2026-12-30-breaking-2331/world/1/slide-2.jpg",
+            "data/editions/2026-12-30-breaking-2331/world/1/slide-3.jpg",
+            "data/editions/2026-12-30-breaking-2331/world/1/slide-4.jpg",
+            "data/editions/2026-12-30-breaking-2331/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-30-breaking-2331/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-30-breaking-2331/world/1/small.jpg",
+          "drawn": "2026-12-30T23:32:16.343Z",
+          "alts": "data/editions/2026-12-30-breaking-2331/world/1/alt.json",
+          "caption": "data/editions/2026-12-30-breaking-2331/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "Feeds that failed: gnews-world-gb: HTTP 429; barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
