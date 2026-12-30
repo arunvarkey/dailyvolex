@@ -1,0 +1,541 @@
+{
+  "id": "2026-12-30-breaking-1001",
+  "kind": "breaking",
+  "builtAt": "2026-12-30T10:01:16.357Z",
+  "pool": 2125,
+  "feedErrors": [],
+  "refusals": {
+    "read": 2125,
+    "published": 1,
+    "refused": 1849,
+    "consideredNotChosen": 275,
+    "byRule": {
+      "older than the window": {
+        "count": 1736,
+        "samples": [
+          {
+            "title": "Trump says US talking to Cuba 'on daily basis' after strikes",
+            "source": "BBC News"
+          },
+          {
+            "title": "Cuba backlash puts distance between US and European allies",
+            "source": "BBC News"
+          },
+          {
+            "title": "Cubans tell of anxiety and fears over what could follow US strikes",
+            "source": "BBC News"
+          },
+          {
+            "title": "Google says cutting-edge AI code stolen in Christmas hack",
+            "source": "BBC News"
+          },
+          {
+            "title": "The end of the world? Why some experts are worried - and others aren't",
+            "source": "BBC News"
+          },
+          {
+            "title": "Four dead after storms in US northeast as West Coast braces for severe weather",
+            "source": "BBC News"
+          },
+          {
+            "title": "AI allegations against award-winning Australian writer prompt magazine to remove stories",
+            "source": "BBC News"
+          },
+          {
+            "title": "Eleven-year-old becomes Mongolia's top Buddhist leader",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 67,
+        "samples": [
+          {
+            "title": "Two fighter jets collide on airport runway",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "London councils maintain ‘inhumane’ policy of rehousing homeless families hundreds of miles away",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Road to WTC27 Final: Scenarios for each team in the running",
+            "source": "ICC"
+          },
+          {
+            "title": "Pope at Audience: Priests must approach contemporary world with wisdom",
+            "source": "Vatican News"
+          },
+          {
+            "title": "Ukraine: Blasts ring out across Kyiv",
+            "source": "France 24"
+          },
+          {
+            "title": "France's National Assembly website down after cyberattack",
+            "source": "France 24"
+          },
+          {
+            "title": "Historian shares what Cubans want for the island's future",
+            "source": "NPR"
+          },
+          {
+            "title": "1985 was dubbed the Year of the Spy in the U.S. Has it just lived through another in 2026?",
+            "source": "CBC"
+          }
+        ]
+      },
+      "not news": {
+        "count": 22,
+        "samples": [
+          {
+            "title": "Photos: Freezing rains, sewage worsen Gaza’s displacement camp crisis",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Trump claims Rubio held ‘good talks’ with Cuba as world warns against fresh strikes – live updates",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Japan and South Korea’s stock markets surged in 2026 thanks to AI boom – business live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Critical News & Insights on European Politics, Economy, Foreign Affairs, Business & Technology - europeansting.com World News in Brief: More people displaced in Yemen",
+            "source": "The European Sting"
+          },
+          {
+            "title": "Cuban diaspora reacts to strikes",
+            "source": "France 24"
+          },
+          {
+            "title": "Stock Market LIVE Updates, Sensex Today: Sensex Drops 500 Points Amid Mixed Global Cues",
+            "source": "NDTV"
+          },
+          {
+            "title": "Updated WTC Points Table as Australia vs New Zealand 3rd Test ends in draw: What it means for India",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "2026 Review: AI's big funding year comes with a catch",
+            "source": "ET Entrepreneur"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 9,
+        "samples": [
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "NBA Scores & Daily News",
+            "source": "AP News"
+          },
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "Gadi Eisenkot",
+            "source": "AP News"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "Vibhuti Kapoor",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Recent News",
+            "source": "TheWire.in"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Why US should look before it leaps into Cuba quagmire",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Opinion: Akhilesh Yadav's 'Ahir' Prime Minister Pitch - A Message To Rahul Gandhi, Or Something More?",
+            "source": "NDTV"
+          },
+          {
+            "title": "Beyond Screening: What Early Action on Diabetes Must Mean for India",
+            "source": "orfonline.org"
+          },
+          {
+            "title": "Three trade deals: What they mean on India’s factory floors",
+            "source": "The Economic Times"
+          },
+          {
+            "title": "Comment: Could ACT offer a new approach to the mental health crisis?",
+            "source": "Healthcare Today"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Stronger India-EU engagement pillar of stability in emerging multipolar world: EAM Jaishankar",
+            "source": "Tripura Chronicle"
+          },
+          {
+            "title": "'Their very existence is under attack': Rahul targets Centre over Dalit, Adivasi rights",
+            "source": "Times of India"
+          },
+          {
+            "title": "'Decisions are not made on streets': Rijiju slams Cong after disruption-hit Parl Session",
+            "source": "Times of India"
+          },
+          {
+            "title": "Congress doesn't accept Constitution; taking anarchy route: Kiren Rijiju",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Contingency plans prepared for 263 districts across 15 states for El Niño-related drought risk, says Agriculture Minister",
+            "source": "ANI News"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "'News to me' - Smith quashes retirement rumours but unsure about MCG return",
+            "source": "ESPNcricinfo"
+          },
+          {
+            "title": "Waist-deep in snow, jawans enjoy break with game of cricket, video goes viral",
+            "source": "India Today"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Meet Dr Ankita Raj: IAS officer's wife, author of 16 books, Mrs India 4th runner-up",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "STAT readers’ hottest takes on medicine in 2026",
+            "source": "STAT"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Want to Rely Less on Your Monthly Salary? Take the 20% Expense Challenge in 2027",
+            "source": "Economic Times"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 31,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 1,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 10,
+    "newslaundry": 3,
+    "altnews": 10,
+    "gnews-wire": 36,
+    "gnews-newsminute": 9,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 22,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 26,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 6,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "JNU Third-Year B.Tech Student Found Murdered Inside Hostel, Blunt Force Injury Found On Head",
+          "display": "JNU Third-Year B.Tech Student Found Murdered Inside Hostel, Blunt Force Injury Found On Head",
+          "original": "JNU Third-Year B.Tech Student Found Murdered Inside Hostel, Blunt Force Injury Found On Head",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "News18",
+                "title": "JNU Third-Year B.Tech Student Found Murdered Inside Hostel, Blunt Force Injury Found On Head",
+                "link": "https://www.news18.com/india/third-year-b-tech-student-dies-under-suspicious-circumstances-at-jnu-injury-marks-found-on-head-10489029.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "JNU student found dead with head injury at Barak hostel; police probe under way",
+                "link": "https://www.thehindu.com/news/cities/Delhi/jnu-student-found-dead-with-head-injury-at-barak-hostel-police-probe-under-way/article71872087.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NDTV",
+                "title": "JNU Engineering Student Found Murdered With Head Injury In Hostel Room",
+                "link": "https://www.ndtv.com/india-news/jnu-third-year-engineering-student-found-murdered-inside-hostel-12529901#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "JNU student found murdered inside hostel room, police launch probe",
+                "link": "https://www.deccanherald.com/india/delhi/jnu-student-found-murdered-inside-hostel-room-police-launch-probe-4272247",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "JNU student found dead in hostel with head injury, police suspect murder",
+                "link": "https://www.hindustantimes.com/india-news/engineering-student-found-murdered-inside-jnu-campus-police-101798621123112.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Third-year BTech student found murdered inside JNU's Barak hostel",
+                "link": "https://timesofindia.indiatimes.com/city/delhi/third-year-btech-student-found-murdered-inside-jnus-barak-hostel/articleshow/137164426.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · NDTV · Times of India",
+          "sourceNames": [
+            "The Hindu",
+            "NDTV",
+            "Times of India",
+            "Hindustan Times",
+            "News18",
+            "Deccan Herald"
+          ],
+          "corroboration": 6,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Adani Group",
+            "Bennett, Coleman & Co",
+            "HT Media / KK Birla family",
+            "Reliance Industries",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 6,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.news18.com/india/third-year-b-tech-student-dies-under-suspicious-circumstances-at-jnu-injury-marks-found-on-head-10489029.html",
+          "summary": "The Akhil Bharatiya Vidyarthi Parishad (ABVP) expressed grief over the student's death and demanded a fair, transparent and time-bound investigation to establish the circumstances surrounding the incident.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The Akhil Bharatiya Vidyarthi Parishad (ABVP) expressed grief over the student's death and demanded a fair, transparent and time-bound investigation to establish the circumstances surrounding the incident.",
+            "A third-year B.Tech student was found dead under suspicious circumstances on the Jawaharlal Nehru University (JNU) campus in Delhi, triggering concern among students and demands for a thorough investigation.",
+            "The deceased, identified as Ravi Teja, was found on the first floor of the university’s Barak Hostel."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "Preliminary information suggests that injury marks were found on the student’s head.",
+              "Prima facie, the deceased sustained an injury caused by a blunt object on the back-left side of his head, resulting in heavy bleeding.",
+              "As soon as the police were informed, the FSL team was called to the spot along with the Crime team and photographs were taken of the place of crime."
+            ],
+            [
+              "The student organisation stressed that there should be no negligence or delay in the probe, given the sensitivity of the matter.",
+              "It also urged the university administration to extend full cooperation to investigators and ensure that all relevant evidence is preserved.",
+              "ABVP further demanded that the findings of the investigation be made public and decisive action be taken based on the evidence."
+            ]
+          ],
+          "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/jnu-death-case-1-2026-12-17aa0d188b4fd57ee214c6beb2e28a6d-1200x800.png",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/cities/Delhi/jnu-student-found-dead-with-head-injury-at-barak-hostel-police-probe-under-way/article71872087.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/1bwfqj/article71872187.ece/alternates/LANDSCAPE_1200/INDEX_JNU_ADMIN_BLOCK_DSC9905.jpg"
+            },
+            {
+              "link": "https://www.ndtv.com/india-news/jnu-third-year-engineering-student-found-murdered-inside-hostel-12529901#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/js9iqhhct_jnu-student-murder_625x300_30_December_26.jpg?im=FitAndFill,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/city/delhi/third-year-btech-student-found-murdered-inside-jnus-barak-hostel/articleshow/137164426.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-137165404,imgsize-120002.cms"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/engineering-student-found-murdered-inside-jnu-campus-police-101798621123112.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/30/1600x900/JNU_1798621493233_aCNi_1798621493361_gpWA_0632e051-a25e-4c89-9c12-74e260932371_6gwe.jpg"
+            }
+          ],
+          "published": "2026-12-30T09:54:59.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 15.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/cities/Delhi/jnu-student-found-dead-with-head-injury-at-barak-hostel-police-probe-under-way/article71872087.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/1bwfqj/article71872187.ece/alternates/LANDSCAPE_1200/INDEX_JNU_ADMIN_BLOCK_DSC9905.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “JNU Third-Year B.Tech Student Found Murdered Inside Hostel, Blunt Force Injury Found On Head”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "JNU Third-Year B.Tech Student Found Murdered Inside Hostel, Blunt Force Injury Found On Head",
+          "files": [
+            "data/editions/2026-12-30-breaking-1001/india/1/slide-1.jpg",
+            "data/editions/2026-12-30-breaking-1001/india/1/slide-2.jpg",
+            "data/editions/2026-12-30-breaking-1001/india/1/slide-3.jpg",
+            "data/editions/2026-12-30-breaking-1001/india/1/slide-4.jpg",
+            "data/editions/2026-12-30-breaking-1001/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-30-breaking-1001/india/1/slide-1.jpg",
+          "small": "data/editions/2026-12-30-breaking-1001/india/1/small.jpg",
+          "drawn": "2026-12-30T10:01:34.517Z",
+          "alts": "data/editions/2026-12-30-breaking-1001/india/1/alt.json",
+          "caption": "data/editions/2026-12-30-breaking-1001/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
