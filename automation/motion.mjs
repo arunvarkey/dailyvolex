@@ -434,7 +434,7 @@ const MARKED = /watermark|(?:play|video)[-_](?:icon|button|play)|l_text:|overlay
 // (2026-12-24, seen before it was sent). Used only when somebody has looked at the picture: named (scenes.mjs --only), or in the last Reel and left there.
 // (New India Abroad's bucket: its podcast's thumbnail, lettered in red with its presenter beside it, opened the Christmas Eve spacewalk, 2026-12-24.)
 // The same for blogs that draw their own: a poster with the blog's name on it, an engraving of an airport, planes nobody flew (Air India's fourteen cities, 2026-12-24).
-const OFTEN_MARKED = /\/\/(?:[^/]*\.)?(?:onmanorama|manoramaonline|onlinekhabar|livefromalounge|insideflyer|lapaasvoice|ommcomnews|newindiaabroad|news24online)\.com\/|\/\/(?:www\.)?theopinion\.gr\/|\/\/nia-media[^/]*\.amazonaws\.com\//i;
+const OFTEN_MARKED = /\/\/(?:[^/]*\.)?(?:onmanorama|manoramaonline|onlinekhabar|livefromalounge|insideflyer|lapaasvoice|ommcomnews|newindiaabroad|news24online)\.com\/|\/\/(?:www\.)?theopinion\.gr\/|\/\/nia-media[^/]*\.amazonaws\.com\/|[-_](?:ani|pti|ians)[-_]\d{3,4}x\d{3,4}[-_.]/i;   // …and a newsroom's copy of an agency's photograph, named for it: ANI's mark stood in the corner of Delhi's fog (2026-12-30)
 
 /* The lead picture of an article of Wikipedia named by hand (lib/filepics.mjs, wikiTitle). */
 async function wikiLead(title) {
