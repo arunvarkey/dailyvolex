@@ -326,7 +326,7 @@ export const lettersIn = text => [...new Set((String(text || '').match(/\b[A-Z]{
    (2026-12-26, found the hour before the Reel was passed). The year itself is said instead, where the reports give it. Pure. */
 export function toLookUp(text, year = new Date().getUTCFullYear()) {
   const t = String(text || '');
-  const flat = [...new Set((t.match(/\b(?:never|nobody|no one|first(?: ever| time)?|only|last|always|oldest|youngest|biggest|largest|fastest)\b/gi) || []).map(x => x.toLowerCase()))];
+  const flat = [...new Set((t.match(/\b(?:never|nobody|no one|first(?: ever| time)?|only|last|always|oldest|youngest|biggest|largest|fastest|slowest|coldest|hottest|warmest|wettest|driest|highest|lowest|longest|shortest|tallest|deepest|deadliest|worst|heaviest)\b/gi) || []).map(x => x.toLowerCase()))];
   const spans = [...t.matchAll(/\b([1-9]\d{1,2})[ -]years?\b(?![ -]old (?:man|woman|boy|girl|student|farmer|driver))/gi)].filter(m => +m[1] >= 10 && (/\b(?:for|in|after|since|over|than|lasted|stood)\s+(?:more than |over |nearly |almost |about |the last |the past )?$/i.test(t.slice(0, m.index)) || /^\s*(?:ago|on|later|record|-old record|[ -]old record)/i.test(t.slice(m.index + m[0].length))));
   return [...flat, ...new Set(spans.map(m => `${m[1]} years (since ${year - +m[1]}?)`))];
 }

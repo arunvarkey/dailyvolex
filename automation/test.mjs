@@ -11047,6 +11047,7 @@ ok('and the word above the headline follows the desk',
     ok('a count of years is looked up before it is set, with the year it would mean; an age, a day’s hours or a short wait is not',
       OWN.toLookUp('For 45 years, nobody from New Zealand had matched him.', 2026).join() === 'nobody,45 years (since 1981?)'
       && OWN.toLookUp('matches a 49-year-old record', 2026).join() === '49 years (since 1977?)' && OWN.toLookUp('needed 25 matches, as Hadlee did 45 years ago', 2026).join() === '45 years (since 1981?)'
+      && OWN.toLookUp("It was the coldest place on India's plains that morning.", 2026).join() === 'coldest' && OWN.toLookUp('the deadliest, the highest and the lowest', 2026).length === 3   // Fatehpur was at minus 3.5 the same day (30 December 2026)
       && ['She is a 28-year-old woman.', 'He was 81 years old.', 'The quiet lasted 48 hours.', 'Nothing changed in 5 years.', ''].every(t => !OWN.toLookUp(t, 2026).length));
     ok('no line is said in a rush: counted in syllables as it is said, a year too; a short line and one at its pace are left', MO.evened('Wang Qi was arrested in India in 1963 as a suspected spy.', 3.95) < 0.96
       && MO.evened('They had been recruited into the Russian army.', 1.9) === MO.LEAST_SLOWED && MO.evened('Now two of his grandchildren have it, through their grandmother\'s community.', 3.3) < 0.98

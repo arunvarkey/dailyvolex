@@ -4466,6 +4466,11 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     one Reel gone from Instagram is no longer called a dead key; and Facebook's afternoon (274) is the rule known since the 27th, that it
     shows the first of its day, which begins at 1:30 pm India, and not the hour itself.
 
+278. **"The coldest" is looked up too (30 December 2026).** Two newsrooms had Churu, at 0 degrees, as the coldest place on India's plains. It was on
+    offer for quarter of an hour before a search for its photographs brought Fatehpur, in the same state, at minus 3.5 that morning: the weather
+    office had meant its own main stations. The list of words the tools ask to have looked up outside a story's reports (`toLookUp`,
+    `lib/ours.mjs`) had "biggest" and "oldest" and not "coldest"; it now has the weather's and the disasters' as well.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
