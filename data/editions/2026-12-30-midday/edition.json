@@ -5300,7 +5300,25 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-30T09:26:12.737Z",
+            "made": "world-9-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://assets.kyivindependent.com/content/images/2026/12/photo_2026-12-30_00-49-21_20261230-055540_20261230-055703-16x9.jpg",
+              "page": "https://kyivindependent.com/russia-attacks-kyiv-with-ballistic-missiles-strikes-building/"
+            },
+            {
+              "url": "https://uimg.pravda.com.ua/buckets/upstatic/images/doc/3/5/986819/355583e1f9eb7ef903d62aef96124fae.jpeg?w=1200&f=webp&hash=0eLQ72g8JQBFV3Mv6IpWwA",
+              "page": "https://www.pravda.com.ua/eng/news/2026/12/30/8070003/"
+            },
+            {
+              "url": "https://images.cnscdn.com/8/d/5/9/8d59028d777c201eb7e7add1d96d568d/1200x630.jpg",
+              "page": "https://censor.net/en/news/4041279/russian-ballistic-missile-strike-on-kyiv-four-injured-including-child-updated"
+            }
+          ]
         }
       ],
       "posts": [
@@ -6091,6 +6109,181 @@
             ],
             "ear": {
               "heard": 0.985,
+              "bad": []
+            },
+            "tries": 1
+          }
+        },
+        {
+          "kind": "video",
+          "id": "world-9-moving",
+          "of": "world-9",
+          "story": "Missiles hit Kyiv hours before a New Year truce; four hurt, one a girl of 14",
+          "files": [
+            "data/editions/2026-12-30-midday/world/9/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-30-midday/world/9/moving-cover.jpg",
+          "poster": "data/editions/2026-12-30-midday/world/9/moving-cover.jpg",
+          "small": "data/editions/2026-12-30-midday/world/9/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-30-midday/caption-world-9-moving.txt",
+          "alts": "",
+          "coverKey": "1|Before the truce",
+          "drawn": "2026-12-30T09:26:12.737Z",
+          "seconds": 30,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-30T09:26:12.737Z",
+            "script": "Four people were hurt, one of them a girl of 14, the city's mayor said; the United States brokered the ceasefire.",
+            "headline": "Missiles hit Kyiv hours before a New Year truce; four hurt, one a girl of 14",
+            "figures": [
+              "4",
+              "14"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 23,
+            "signOff": "Follow us for more.",
+            "asked": "[null,null,null]",
+            "send": "someone following the war",
+            "better": [
+              "The voice is softer for sad news and brighter for good news",
+              "A file picture named for another country than the story's is not shown",
+              "An engraving or a painting of long ago is not shown as the place today",
+              "Wikipedia's photographs are shown whole and sharp, not as small copies",
+              "Film that anybody may use is fetched whole first, so it runs smoothly"
+            ],
+            "measured": {
+              "shot": 3.29,
+              "wpm": 174,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.52,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 11.33,
+              "quiet": false
+            },
+            "hook": "The strike came hours before the ceasefire, not after it.",
+            "heard": 0.9656140350877193,
+            "look": "paper",
+            "mood": "conflict",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.8,
+                3
+              ],
+              [
+                5.7,
+                3
+              ],
+              [
+                7.6,
+                1
+              ],
+              [
+                10.9,
+                4
+              ],
+              [
+                14,
+                2
+              ],
+              [
+                17,
+                5
+              ],
+              [
+                20,
+                0
+              ],
+              [
+                23.3,
+                6
+              ],
+              [
+                25.9,
+                6
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.2,
+              10.9,
+              15.4,
+              22.1
+            ],
+            "narration": "The strike came hours before the ceasefire, not after it. Russia fired ballistic missiles at Kyiv early on Wednesday, hours before a New Year ceasefire was due to begin. Four people were hurt, one of them a girl of fourteen, the city's mayor said. The 48-hour pause, brokered by the United States, was set to start at one minute past eleven that night. Four days earlier, missiles struck Kyiv about an hour after a Christmas truce had ended.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "fired",
+                "kind": "number",
+                "big": "48 hours",
+                "small": "the truce due to begin that night",
+                "icon": "clock"
+              },
+              {
+                "say": 2,
+                "word": "hurt",
+                "kind": "number",
+                "big": "4",
+                "small": "people hurt, the mayor said",
+                "icon": "ambulance"
+              },
+              {
+                "say": 3,
+                "word": "brokered",
+                "kind": "number",
+                "big": "11.01 pm",
+                "small": "Kyiv time, when it was to begin",
+                "icon": "clock"
+              },
+              {
+                "say": 4,
+                "word": "struck",
+                "kind": "list",
+                "title": "Two truces, two strikes",
+                "items": [
+                  {
+                    "label": "Christmas: an hour after it ended"
+                  },
+                  {
+                    "label": "New Year: hours before it began"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://assets.kyivindependent.com/content/images/2026/12/photo_2026-12-30_00-49-21_20261230-055540_20261230-055703-16x9.jpg",
+                "pageUrl": "https://kyivindependent.com/russia-attacks-kyiv-with-ballistic-missiles-strikes-building/",
+                "look": "070e1fd6dc3d3d9e",
+                "middle": "050d1a32b7ed7b3a"
+              },
+              {
+                "url": "https://uimg.pravda.com.ua/buckets/upstatic/images/doc/3/5/986819/355583e1f9eb7ef903d62aef96124fae.jpeg?w=1200&f=webp&hash=0eLQ72g8JQBFV3Mv6IpWwA",
+                "pageUrl": "https://www.pravda.com.ua/eng/news/2026/12/30/8070003/",
+                "look": "9c0c03060d9ddb76",
+                "middle": "9c0c03060d9ddb76"
+              },
+              {
+                "url": "https://images.cnscdn.com/8/d/5/9/8d59028d777c201eb7e7add1d96d568d/1200x630.jpg",
+                "pageUrl": "https://censor.net/en/news/4041279/russian-ballistic-missile-strike-on-kyiv-four-injured-including-child-updated",
+                "look": "3d3d5e7d39080418",
+                "middle": "eebf1999d94c0238"
+              }
+            ],
+            "ear": {
+              "heard": 1,
               "bad": []
             },
             "tries": 1
@@ -7096,6 +7289,6 @@
     "5 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T09:01:38.854Z",
-  "revisedAt": "2026-12-30T09:13:36.638Z",
+  "revisedAt": "2026-12-30T09:26:12.737Z",
   "checkedAt": "2026-12-30T09:01:38.854Z"
 }
