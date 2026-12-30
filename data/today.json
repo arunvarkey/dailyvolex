@@ -1,11 +1,10 @@
 {
   "regular": {
-    "id": "2026-12-30-midday",
-    "dir": "data/editions/2026-12-30-midday",
+    "id": "2026-12-30-evening",
+    "dir": "data/editions/2026-12-30-evening",
     "kind": "daily",
-    "builtAt": "2026-12-30T07:03:17.072Z",
-    "slot": "midday",
-    "toppedAt": "2026-12-30T11:34:47.987Z"
+    "builtAt": "2026-12-30T12:04:21.433Z",
+    "slot": "evening"
   },
   "breaking": [
     {
@@ -71,6 +70,14 @@
   ],
   "earlier": [
     {
+      "id": "2026-12-30-midday",
+      "dir": "data/editions/2026-12-30-midday",
+      "kind": "daily",
+      "builtAt": "2026-12-30T07:03:17.072Z",
+      "slot": "midday",
+      "toppedAt": "2026-12-30T11:34:47.987Z"
+    },
+    {
       "id": "2026-12-30",
       "dir": "data/editions/2026-12-30",
       "kind": "daily",
@@ -85,14 +92,6 @@
       "builtAt": "2026-12-29T12:04:16.761Z",
       "slot": "evening",
       "toppedAt": "2026-12-29T16:04:27.143Z"
-    },
-    {
-      "id": "2026-12-29-midday",
-      "dir": "data/editions/2026-12-29-midday",
-      "kind": "daily",
-      "builtAt": "2026-12-29T07:04:04.022Z",
-      "slot": "midday",
-      "toppedAt": "2026-12-29T11:33:37.294Z"
     }
   ]
 }
