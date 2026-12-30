@@ -13037,6 +13037,9 @@ ok('and the word above the headline follows the desk',
       && !oldPrint('https://x.example/IMG_1765.jpg') && !oldPrint(W + '4/4f/Barts-main-entrance.jpg/1844px-Barts-main-entrance.jpg') && !oldPrint('https://upload.wikimedia.org/wikipedia/commons/5/52/Royal_Papworth_Hospital_nearer_completion_-_geograph.org.uk_-_5828667.jpg')
       && !oldPrint('https://x.example/Shafali_Verma_in_2025.jpg') && !oldPrint('https://x.example/Kushinagar_International_Airport_2021.jpg') && !oldPrint('https://x.example/2026/12/1816013-hajo-eviction.jpg')
       && /tries\.filter\(u => !plateAsked\(story, u\)\)\.map\(oldPrint\)\.find\(Boolean\)/.test(src); })());
+  ok('of an encyclopaedia\'s page named for a Reel, only the picture it leads with is taken, unless its gallery is asked for', (() => {
+    const src = readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8');
+    return /const most = title && !p\.startsWith\('gallery:'\) \? \(lead \? 1 : 2\) : 5;/.test(src) && /for \(const im of shown\.slice\(0, most\)\)/.test(src) && !/shown\.slice\(0, 5\)/.test(src); })());
   ok('a file picture off a page named by hand is asked where it is from too: an army exercise in Iraq and a hospital in the United States are not England\'s', (() => {
     const hearts = { headline: 'England sees a fifth more heart attacks on December 30 and 31, NHS warns', told: ['In England, hospitals take in nearly a fifth more heart attack and cardiac arrest patients on December 30 and 31.'] };
     return fromElsewhere('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Emergency_medicine_simulation_training_exercise_in_Balad%2C_Iraq.jpg/1920px-Emergency_medicine_simulation_training_exercise_in_Balad%2C_Iraq.jpg', hearts)?.join() === 'Iraq'

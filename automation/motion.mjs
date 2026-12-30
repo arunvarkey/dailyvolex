@@ -616,7 +616,11 @@ async function photographsFor(edition, story, post, key, { told = [], desk = '' 
     const title = wikiTitle(link), lead = title ? await wikiLead(title) : null;
     if (title) { say(`  pictures: ${title} — ${lead ? `${lead.file}, its article's lead picture` : 'its article leads with no photograph'}`); shown.unshift(...(lead ? [{ url: lead.url }] : [])); }
     if (!shown.length) say(`  pictures: ${new URL(link).hostname} — the page named for it gave none`);
-    for (const im of shown.slice(0, 5)) groups.push({ tries: [...biggerVariants(im.url), im.url], pageUrl: link, who: new URL(link).hostname, file: !now, named: true });
+    /* Of an encyclopaedia's page, the picture it leads with and no more: the rest are a lucky dip. In one night the pages named for
+       five Reels gave a war memorial, a museum's vase, a nomad's portrait, a hospital in America, an old wall painting and a minister
+       handing over a prize — nine pictures taken out by hand (2026-12-30). "gallery:" before the page asks for the rest. */
+    const most = title && !p.startsWith('gallery:') ? (lead ? 1 : 2) : 5;
+    for (const im of shown.slice(0, most)) groups.push({ tries: [...biggerVariants(im.url), im.url], pageUrl: link, who: new URL(link).hostname, file: !now, named: true });
   }
   const seen = new Set([story.photo?.url].filter(Boolean));
   let n = 0;
