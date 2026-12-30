@@ -354,7 +354,7 @@
       "stories": [
         {
           "headline": "Indian-origin nurse killed in stabbing at mental health centre in Canada's Ottawa",
-          "display": "Indian-origin nurse killed in stabbing at mental health centre in Canada's Ottawa",
+          "display": "A nurse of Indian origin is stabbed to death at work in Ottawa",
           "original": "Indian-origin nurse killed in stabbing at mental health centre in Canada's Ottawa",
           "truncated": false,
           "lostAttribution": false,
@@ -466,21 +466,25 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Indian-origin nurse killed in stabbing at mental health centre in Canada's Ottawa”."
+          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “A nurse of Indian origin is stabbed to death at work in Ottawa”.",
+          "theirHeadline": "Indian-origin nurse killed in stabbing at mental health centre in Canada's Ottawa",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "She was attacked on duty at a mental health centre in Canada, and one person is being held."
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "health-1",
-          "story": "Indian-origin nurse killed in stabbing at mental health centre in Canada's Ottawa",
+          "story": "A nurse of Indian origin is stabbed to death at work in Ottawa",
           "files": [
             "data/editions/2026-12-30-breaking-0801/health/1/slide-1.jpg",
             "data/editions/2026-12-30-breaking-0801/health/1/slide-2.jpg"
           ],
           "cover": "data/editions/2026-12-30-breaking-0801/health/1/slide-1.jpg",
           "small": "data/editions/2026-12-30-breaking-0801/health/1/small.jpg",
-          "drawn": "2026-12-30T08:01:38.040Z",
+          "drawn": "2026-12-30T08:05:04.123Z",
           "alts": "data/editions/2026-12-30-breaking-0801/health/1/alt.json",
           "caption": "data/editions/2026-12-30-breaking-0801/caption-health-1.txt",
           "commentOn": "",
@@ -493,5 +497,7 @@
   "warnings": [
     "no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "Feeds that failed: gnews-sports: HTTP 429"
-  ]
+  ],
+  "revisedAt": "2026-12-30T08:05:03.117Z",
+  "checkedAt": "2026-12-30T08:01:26.588Z"
 }
