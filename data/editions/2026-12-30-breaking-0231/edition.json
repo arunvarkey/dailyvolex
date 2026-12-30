@@ -1,0 +1,461 @@
+{
+  "id": "2026-12-30-breaking-0231",
+  "kind": "breaking",
+  "builtAt": "2026-12-30T02:31:25.214Z",
+  "pool": 2068,
+  "feedErrors": [
+    "barandbench: answered, with no stories in it",
+    "newslaundry: answered, with no stories in it",
+    "gnews-newsminute: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2068,
+    "published": 1,
+    "refused": 1917,
+    "consideredNotChosen": 150,
+    "byRule": {
+      "older than the window": {
+        "count": 1878,
+        "samples": [
+          {
+            "title": "Cubans tell of anxiety and fears over what could follow US strikes",
+            "source": "BBC News"
+          },
+          {
+            "title": "Democrats push war powers measure after Trump's strikes on Cuba",
+            "source": "BBC News"
+          },
+          {
+            "title": "One dead and five injured after California Sikh temple shooting",
+            "source": "BBC News"
+          },
+          {
+            "title": "Pope welcomes Chow Chow puppy Max to Vatican",
+            "source": "BBC News"
+          },
+          {
+            "title": "Ukrainian pilot among four killed in plane crash near Nigerian airport",
+            "source": "BBC News"
+          },
+          {
+            "title": "Serbia's student-led movement declares victory in presidential election",
+            "source": "BBC News"
+          },
+          {
+            "title": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
+            "source": "BBC News"
+          },
+          {
+            "title": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 23,
+        "samples": [
+          {
+            "title": "Cuba backlash puts distance between US and European allies",
+            "source": "BBC News"
+          },
+          {
+            "title": "Nvidia's grip on AI market loosens as Huang's troubles persist",
+            "source": "Reuters"
+          },
+          {
+            "title": "A 100-year Indian food journey in London at a crossroads",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Nvidia's grip on AI market loosens as Huang's troubles persist",
+            "source": "Reuters"
+          },
+          {
+            "title": "Who's who among Cuba's most powerful figures",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "News Archives for Sp Supplements - 2026-12-30",
+            "source": "Dawn"
+          },
+          {
+            "title": "U.P. chief electoral officer refutes allegations about Bihar voters enrolling in Kushinagar",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Delhi government on ‘cloud mine’ over Monday’s rain, experts disagree",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "not news": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "Equities end lower as AI worries, rising yields stir caution",
+            "source": "Reuters"
+          },
+          {
+            "title": "News in Pics | December 30, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Video: Two US F-16 Fighter Jets Collide, Catch Fire On Runway",
+            "source": "NDTV"
+          },
+          {
+            "title": "News in Pics | December 30, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Good jobs: How to make India a more worker-friendly economy",
+            "source": "Livemint"
+          },
+          {
+            "title": "Libra Horoscope Today, December 30, 2026: Financial work and business will accelerate, various matters will gain momentum",
+            "source": "India Today"
+          },
+          {
+            "title": "Gemini Horoscope Today, December 30, 2026: Business acumen and proactiveness will increase, adventurous efforts will rise",
+            "source": "India Today"
+          },
+          {
+            "title": "Sensex Today | Nifty 50 | Stock Market Live Updates: GIFT Nifty signals a positive start; Asian shares trade lower",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Trump's Truth Social paid-access service and the Constitution: Why a US judge flagged rights violations",
+            "source": "Mint"
+          },
+          {
+            "title": "COP31 offers India a chance to shape global climate agenda",
+            "source": "Mint"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Meet Hong Kong’s next-gen green innovators",
+            "source": "South China Morning Post"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Panel recommends reducing proposed NTSE scheme outlay",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Vanderbilt Health Pets of the Day: Sophie, Scotty and Windy",
+            "source": "Vanderbilt Health News"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Girish AD dismisses rumors of collaboration with Dileep",
+            "source": "Times of India"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 28,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 4,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 0,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 7,
+    "gnews-newsminute": 0,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 23,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 19,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 6,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Trump Says He Wants \"A Free Cuba\"",
+          "display": "Trump Says He Wants \"A Free Cuba\"",
+          "original": "Trump Says He Wants \"A Free Cuba\"",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "Trump Says He Wants \"A Free Cuba\"",
+                "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNSG5ieDVYZ3hyMVBuX0M5djNNVWpxY0NBb2hFNGxYTjI3Y1YtYjRUeG9IcE1qeWphMEVYUzBYREhYdTJnOFNyOFJfU180M1dxNk55X1NIT2pUQlY3Vnd4QmJCZjhNcW9mdEZLcmpIVmdRc0I1M2NrN2ZxUTlhTzFCWFZfRTB0Z9IBjgFBVV95cUxPNldNSk95Mkt6ckV4ZF9zSW5JUnBXVDUzdUphVjY1R3NiLXA5Y0s3NFkzcFd3Vk16T0RYQ2g1ZGpLQ2N4RlZFV3pwSndmUTY4MVJYakkxMkNJa3hNT3VEVU1qOWJWMlJqdDI0M3k4VzFZY29maUNlb09FVmlHd2QwQVdKQlZEbVdmTDNXdWZB?oc=5",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Anadolu Ajansı",
+                "title": "Trump says Iran could have supplied technology for Cuban weapons",
+                "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPYVNPRlFJLUhqcmFubGp1Umd2Yl9hLVNNYWdlUmFQekk5NGhsb0lpaWlXVk5nd3RsNzE5TGxYTEY5eDllV0Y1RlJOcHE2UFIycEpTTmhkUFZCZWlTY0xPSFNjQ1FYVHI5SXBIZW9WOTBrWXRUUEVGQldEMV82YnFxVmNPNU4yNDcyQlZFdW04UGRiWG1vSFJsUjBNU1A5U3VXdGoxSw?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "CNA",
+                "title": "North Korea's Kim calls US strike on Cuba 'barbaric' but he has 'good feelings' toward Trump",
+                "link": "https://www.channelnewsasia.com/east-asia/north-korea-kim-jong-un-condemns-us-cuba-strike-trump-good-feelings-6742111",
+                "owner": "Mediacorp (Temasek, Singapore state investor)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "‘US patience with Cuba not unlimited’: Trump warns as allies condemn strikes on island nation",
+                "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxORWt4VzhjbGR2YzdCa042aFhHWUlUSks5MUhSWWtaQjFPTXBNTmtUdHF4T3ZnMllaUkFOR0RjTHdpWC1wcWhlbE1XNU5Ca0hoMlp0TTBXZTJSVVM4b2gxUHVKQUREMTUweHBEV3lZV3NaTUg5dDJ3cnJmVEt4NzJiTUZkNjhkVkZZdFMyc2tqNTE4N3ZveEgzYnJ5OUtxZUFMbFk0NE4tWEYzcnYwQkdGQkVfZ29tU0FZNlM1Y0dqblExV05sTEFTWnVHZ05rcGVvcFB0eTlWbjByRlZXSXd0YThrNEEzbVZwc2JLaldHMndCai1Nak1jNHFFYzc?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "‘US will never seek permission to defend itself’: Trump on Cuba strikes",
+                "link": "https://timesofindia.indiatimes.com/world/us/us-will-never-seek-permission-to-defend-itself-never-apologise-for-using-force-trump-on-cuba-strikes/articleshow/137155558.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Tribune",
+                "title": "Trump officials to face Senate Intelligence Committee next Tuesday after US strikes Cuba",
+                "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQV1ZPZV9NdTZOTmk5eTZKQ0FpNkVMRXVpMTJWajZjZ3lfN21feF80ZGt6RzhDNGVCT0QtOUl2cThUZ2Z1Y1NvX1RuWktBVFpCYUh3TGViYVRQNVdVNXQ0RVNCRjNIZTFEcUxkWUVzZGQwaGxVTjBJelN2cHpHUy1wc0lseV9CdUkzNkRFeDVwSWNRZElSUlJQZWVlSkJCMVIyMEJnclIwdjV2WDM1aVo2bGFFbll2X2NBYjA1NmlGWVljRnZxcmtrYXBaQ2rSAdABQVVfeXFMUFh1VGxpMGw3SS1JV0tER3BSSjRsVFM5QzdCcFdicktYT05OaDJnWFBxbVZlMlRTUWhqaDJNcjJQQmJPbW10YkJWdXAtRlRfSExRXzJObUJHNm9uYXc2dUZ1MmZlSFVVWjRpSjJtaExCbnIycmRibUc5djJyMWxzbWhqMGpObHJyeElMcHJSaXg1cnp3S3h1TzNtMk1JclBpN2dLNHdkX2R6TEx1TllWTjU0MWdqanUxOW5yZUttMUlkZ1BDcU5CWGhTSThtcFhDVQ?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The Tribune states it as fact: “Trump officials to face Senate Intelligence Committee next Tuesday after US strikes Cuba”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": "Cuba cuts its ties with the US after the strike on Havana (reel)",
+          "source": "NDTV · The Economic Times · Hindustan Times",
+          "sourceNames": [
+            "NDTV",
+            "The Economic Times",
+            "Hindustan Times",
+            "CNA",
+            "The Tribune",
+            "Anadolu Ajansı"
+          ],
+          "corroboration": 6,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Bennett, Coleman & Co",
+            "HT Media / KK Birla family",
+            "Mediacorp (Temasek, Singapore state investor)",
+            "The Tribune Trust"
+          ],
+          "ownerCount": 5,
+          "countries": [
+            "IN",
+            "SG"
+          ],
+          "fundings": [
+            "conglomerate",
+            "state",
+            "trust"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNSG5ieDVYZ3hyMVBuX0M5djNNVWpxY0NBb2hFNGxYTjI3Y1YtYjRUeG9IcE1qeWphMEVYUzBYREhYdTJnOFNyOFJfU180M1dxNk55X1NIT2pUQlY3Vnd4QmJCZjhNcW9mdEZLcmpIVmdRc0I1M2NrN2ZxUTlhTzFCWFZfRTB0Z9IBjgFBVV95cUxPNldNSk95Mkt6ckV4ZF9zSW5JUnBXVDUzdUphVjY1R3NiLXA5Y0s3NFkzcFd3Vk16T0RYQ2g1ZGpLQ2N4RlZFV3pwSndmUTY4MVJYakkxMkNJa3hNT3VEVU1qOWJWMlJqdDI0M3k4VzFZY29maUNlb09FVmlHd2QwQVdKQlZEbVdmTDNXdWZB?oc=5",
+          "summary": "Kim Jong Un condemned US strikes on Cuba as a breach of sovereignty, but said North Korea can still “get along well” with Washington if hostility ends.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Kim Jong Un condemned US strikes on Cuba as a breach of sovereignty, but said North Korea can still “get along well” with Washington if hostility ends.",
+            "North Korean leader Kim Jong Un said in his speech at the Supreme People's Assembly on Tuesday (Dec 29) the US military strike on Cuba was \"barbaric\" but also said that he still has \"good feelings\" towards US President Donald Trump, state media reported on Wednesday."
+          ],
+          "readFrom": "CNA",
+          "more": [
+            [
+              "Trump said earlier this month that a meeting with Kim would be arranged for sometime next year.",
+              "He had expressed his intention to meet the North Korean leader, but Kim did not attend the Asia-Pacific Economic Cooperation summit in Shenzhen in November.",
+              "Kim criticised Washington's bombing in Cuba, according to KCNA."
+            ],
+            [
+              "US warplanes bombed a warehouse and shipyard in the port of Havana on Monday.",
+              "\"The illegal use of force by the United States against Cuba and all forms of unilateral coercion, including sanctions and blockade, must be withdrawn,\" he said."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNSG5ieDVYZ3hyMVBuX0M5djNNVWpxY0NBb2hFNGxYTjI3Y1YtYjRUeG9IcE1qeWphMEVYUzBYREhYdTJnOFNyOFJfU180M1dxNk55X1NIT2pUQlY3Vnd4QmJCZjhNcW9mdEZLcmpIVmdRc0I1M2NrN2ZxUTlhTzFCWFZfRTB0Z9IBjgFBVV95cUxPNldNSk95Mkt6ckV4ZF9zSW5JUnBXVDUzdUphVjY1R3NiLXA5Y0s3NFkzcFd3Vk16T0RYQ2g1ZGpLQ2N4RlZFV3pwSndmUTY4MVJYakkxMkNJa3hNT3VEVU1qOWJWMlJqdDI0M3k4VzFZY29maUNlb09FVmlHd2QwQVdKQlZEbVdmTDNXdWZB?oc=5",
+              "source": "NDTV",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPZjk2VVNhTE5makgwQm9fejZHaHdtSjh2TXhxTXQ5aGZHVmFkNmdtY1IxbzA5VU9YQmRJcGh5N2lrNkZNMW9KWHNFV2g4U04xZmZwREROd2xodzE5Ri1UeExuSlJhRXNYWmpPbkhDQU5QZ2RRN1BOa3k3Rnl6TWhpbVBBdHFVNmFJZWVTdHp4cEF4U2lENU5RUkpFdWRjMTFyNFVic2dObmdxWGhJbHphVEViNTkwcmtBNEI2dVpMLXJ3NVVwbDlFM1hBLS16d9IB0wFBVV95cUxOaDhCZzNOM1dZY0FWOUJoejNmT3dVSWo3MGlOZWwwN21Lb3hQakhuVHViX0FSWU0wWEhuYWhoa2lfOFllVzNSTlM1eWlJREM2Ujg4dURYc2FrVUw0WVN4c2hKV2pQY1hmbGFBZHZ3d1dqY3c1Ny1DOEFpUmhadzdDRG01WHVOX21KVkRhT3BxVExvdzhubHBCYUREZzBjQWFrN1FESUgxQ3Z0NVllZnpydVl1SVYtZkRyY3dZdVRNcGprVmJqc1d6Z1kwdnVIVTBlem9B?oc=5",
+              "source": "The Economic Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxORWt4VzhjbGR2YzdCa042aFhHWUlUSks5MUhSWWtaQjFPTXBNTmtUdHF4T3ZnMllaUkFOR0RjTHdpWC1wcWhlbE1XNU5Ca0hoMlp0TTBXZTJSVVM4b2gxUHVKQUREMTUweHBEV3lZV3NaTUg5dDJ3cnJmVEt4NzJiTUZkNjhkVkZZdFMyc2tqNTE4N3ZveEgzYnJ5OUtxZUFMbFk0NE4tWEYzcnYwQkdGQkVfZ29tU0FZNlM1Y0dqblExV05sTEFTWnVHZ05rcGVvcFB0eTlWbjByRlZXSXd0YThrNEEzbVZwc2JLaldHMndCai1Nak1jNHFFYzc?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNcVJGQWNabUZ4anh3enpJQ2QwNndvOFRhUG9jVURnVjdKbXlqN3I5N3c3RDVhalRsZ2dqbXA3d3ZmaFM4dlFaUFVOb0ZqUUZlWjlXR1I5cndrMkx1VzRuRFplMDg4VkhzZnExRWhXWnlkRXN3a00wSGN6MnNlSjRlX3JBVWY1c1RqZk9JQmJmLURpMFZESkxGZm51VTNCZ3ZzbFdxdUY3blpReTRXY2xPUW9xLTFYdE9JTDROc25OcTJXNDdPSmJuS3FYZTJOX29NMW9MRkdQanlRUk9wVWhIeXpZeG8wbjh0YUZzWUhjVEtKY3QxaGViclh2VTFrOVA3aFAzWHFXUEnSAY4CQVVfeXFMT2kyeVE0X1JFTzhnckExcE1RbkpqMWdDZ0NYc1RXZ0d3eUx0Z2ZGTFJLR2dQcDRuQ2tZNTE5MHNNM3h2bmJWbG9ZUEdfRFJDMHI5Wm9vWUFIbXZybmJmaGNVVWlSRGJVX1dKY1RQOXdRWWhBaURoOUx2eUJ1Vkh5TWxuYWVmZ3ZKNlo3R24zWWJGeDhEMFh4VWZpNTNFRndORlRTY3lISjZIRmlLVTUyb3IxUndvdUI5TE9tNWhucE90QkN0cEVrN3o0aFlrOVdsSUFtdW9IU2pwNWp6cGdDeFdXb1RQaUJkbFhiUDFSaWFrRFFyaFRDTExRZHRQZ1VubXlHWXVjUXJOcmQzZ293?oc=5",
+              "source": "The Economic Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-30T02:16:08.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 14.1,
+          "articlePhotoError": "NDTV: the article declares no picture; The Economic Times: the article declares no picture; Hindustan Times: HTTP 429; The Economic Times: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump Says He Wants \"A Free Cuba\"”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Trump Says He Wants \"A Free Cuba\"",
+          "files": [
+            "data/editions/2026-12-30-breaking-0231/world/1/slide-1.jpg",
+            "data/editions/2026-12-30-breaking-0231/world/1/slide-2.jpg",
+            "data/editions/2026-12-30-breaking-0231/world/1/slide-3.jpg",
+            "data/editions/2026-12-30-breaking-0231/world/1/slide-4.jpg",
+            "data/editions/2026-12-30-breaking-0231/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-30-breaking-0231/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-30-breaking-0231/world/1/small.jpg",
+          "drawn": "2026-12-30T02:31:44.193Z",
+          "alts": "data/editions/2026-12-30-breaking-0231/world/1/alt.json",
+          "caption": "data/editions/2026-12-30-breaking-0231/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Trump Says He Wants \"A Free Cuba\"…\" — The headline keeps this as somebody’s account; The Tribune states it as fact: “Trump officials to face Senate Intelligence Committee next Tuesday after US strikes Cuba”.",
+    "\"Trump Says He Wants \"A Free Cuba\"…\" looks like a story you already posted today (“Cuba cuts its ties with the US after the strike on Havana (reel)”). Posting it would be a second post about the same thing.",
+    "no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it"
+  ]
+}
