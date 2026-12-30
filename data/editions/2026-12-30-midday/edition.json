@@ -2561,7 +2561,7 @@
             "Vikram_Misri"
           ],
           "moving": {
-            "at": "2026-12-30T07:37:12.144Z",
+            "at": "2026-12-30T08:02:43.584Z",
             "made": "india-13-moving"
           },
           "hadPictures": [
@@ -2571,7 +2571,8 @@
             },
             {
               "url": "https://cf-images.assettype.com/metrovaartha-en%2F2026-12-30%2Fil7djkz3%2Fpraveen-kapoore.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
-              "page": "https://english.metrovaartha.com/news/national/seasoned-diplomat-pavan-kapoor-assumes-charge-as-new-foreign-secretary"
+              "page": "https://english.metrovaartha.com/news/national/seasoned-diplomat-pavan-kapoor-assumes-charge-as-new-foreign-secretary",
+              "file": true
             },
             {
               "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Vikram_Misri_in_2024_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -3202,11 +3203,11 @@
           "caption": "data/editions/2026-12-30-midday/caption-india-13-moving.txt",
           "alts": "",
           "coverKey": "1|New Foreign Secretary",
-          "drawn": "2026-12-30T07:37:12.144Z",
+          "drawn": "2026-12-30T08:02:43.584Z",
           "seconds": 33,
           "checked": null,
           "motion": {
-            "made": "2026-12-30T07:37:12.144Z",
+            "made": "2026-12-30T08:02:43.584Z",
             "script": "He has been ambassador to Russia, the United Arab Emirates and Israel, and stays until December 2028.",
             "headline": "Pavan Kapoor takes over as India's Foreign Secretary",
             "figures": [],
@@ -3215,7 +3216,7 @@
             "cut": 3,
             "form": 23,
             "signOff": "Which country matters most for India now?",
-            "asked": "[\"202612304066374\",[{\"match\":\"praveen-kapoore\",\"say\":1,\"word\":\"He\"},{\"match\":\"202612304066374\",\"say\":3,\"word\":\"He\",\"again\":true},{\"match\":\"Vikram_Misri\",\"say\":4,\"word\":\"The\"}],null,{\"where\":\"New Delhi · Wednesday\"},{\"only\":[\"202612304066374\",\"praveen-kapoore\",\"Vikram_Misri\"]}]",
+            "asked": "[\"202612304066374\",[{\"match\":\"praveen-kapoore\",\"say\":1,\"word\":\"He\"},{\"match\":\"202612304066374\",\"say\":3,\"word\":\"He\",\"again\":true},{\"match\":\"Vikram_Misri\",\"say\":4,\"word\":\"The\"}],null,{\"old\":[\"praveen-kapoore\"]},{\"where\":\"none\"},{\"only\":[\"202612304066374\",\"praveen-kapoore\",\"Vikram_Misri\"]}]",
             "send": "someone who follows foreign policy",
             "better": [
               "The voice is softer for sad news and brighter for good news",
@@ -3231,7 +3232,7 @@
               "asks": 2,
               "mine": 0.49,
               "twoshot": 1,
-              "dated": 1,
+              "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
@@ -3239,13 +3240,8 @@
               "quiet": false
             },
             "hook": "India's top diplomat changed on the year's second-last day.",
-            "strap": {
-              "where": "New Delhi · Wednesday",
-              "on": 1,
-              "opens": 0
-            },
             "heard": 0.9777777777777779,
-            "look": "top",
+            "look": "frame",
             "mood": "serious",
             "music": "news bed, standard",
             "shown": [
@@ -3366,7 +3362,8 @@
                 "url": "https://cf-images.assettype.com/metrovaartha-en%2F2026-12-30%2Fil7djkz3%2Fpraveen-kapoore.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
                 "pageUrl": "https://english.metrovaartha.com/news/national/seasoned-diplomat-pavan-kapoor-assumes-charge-as-new-foreign-secretary",
                 "look": "abefedceededa425",
-                "middle": "d9c786066fe646e6"
+                "middle": "d9c786066fe646e6",
+                "file": true
               },
               {
                 "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Vikram_Misri_in_2024_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -3388,7 +3385,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -5624,6 +5621,6 @@
     "5 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T07:37:36.320Z",
-  "revisedAt": "2026-12-30T08:02:38.195Z",
+  "revisedAt": "2026-12-30T08:02:43.584Z",
   "checkedAt": "2026-12-30T07:37:36.320Z"
 }
