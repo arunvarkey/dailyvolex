@@ -4480,6 +4480,11 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     world's, and only if it was looked up and passed in the three hours before (`LOOKED_HOURS`; four when the run itself starts), because
     a prisoner exchange told that afternoon as "the last stage" was overtaken in three. To take it back: `tapFor` returns `waitsFor`.
 
+280. **What spread is followed up by name (30 December 2026).** Four Reels told of Cuba in four days each spread (1,200, 518, 453 and 297 views; the middle
+    Reel has 124), and nothing but memory said to go back to such a story. `automation/why.mjs` now ends with the Reels of five days that
+    Instagram went on showing (250 views and more), most seen first; each is searched again that day and the next morning, and what
+    happened next is a new story, never the old Reel again.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

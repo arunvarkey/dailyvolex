@@ -42,6 +42,15 @@ export function held(posted = [], { days = 7, now = Date.now() } = {}) {
     desks: group('desk', p => p.section || 'other').sort((a, b) => b.n - a.n), hours: group('hour', p => india(p.posted).hour).sort((a, b) => a.hour - b.hour) };
 }
 
+/* The stories Instagram went on showing, of the last days, most seen first: each is looked up again, and what happened next is a Reel of its own.
+   Four told of Cuba in four days each spread (1,200, 518, 453 and 297 views, where the middle Reel has 124; 30 December 2026). */
+export const AGAIN_DAYS = 5;
+export function toFollow(posted = [], { days = AGAIN_DAYS, now = Date.now(), most = 8 } = {}) {
+  return posted.filter(p => p?.category === 'REEL' && Date.parse(p.posted) > now - days * DAY && Date.parse(p.posted) <= now && (p.insights?.views || 0) >= FAR)
+    .sort((a, b) => b.insights.views - a.insights.views).slice(0, most).map(p => ({ title: String(p.title || '').replace(/ \(reel\)$/, ''), views: p.insights.views, day: india(p.posted).day }));
+}
+export const sayFollow = list => (list.length ? ['', 'What spread, to look up again today — what happened next is a new Reel:', ...list.map(x => `  ${x.views} views, ${x.day}: ${x.title}`)] : []);
+
 /* The same in plain words, what failed first. */
 export function sayWhy(h) {
   const out = [];
@@ -69,5 +78,5 @@ export function sayWhy(h) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const arg = k => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : null; };
   const ledger = JSON.parse(readFileSync(join(process.cwd(), 'data/ledger.json'), 'utf8'));
-  console.log(sayWhy(held(ledger.posted || [], { days: Number(arg('days')) || 7 })).join('\n'));
+  console.log(sayWhy(held(ledger.posted || [], { days: Number(arg('days')) || 7 })).concat(sayFollow(toFollow(ledger.posted || []))).join('\n'));
 }

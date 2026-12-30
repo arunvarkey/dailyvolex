@@ -12670,7 +12670,9 @@ ok('and the word above the headline follows the desk',
     const T = (title, views, n) => Array.from({ length: n }, () => R('world', 30, seen(views, 40), { title }));
     const b = W.held([...T('Cuba cuts its ties after the strike on Havana (reel)', 450, 5), ...T('A turtle is back off Odisha (reel)', 130, 6)], { days: 7, now });
     ok('and the big stories beside the light ones, of the Reels people stayed with', b.big.n === 5 && b.big.shown === 450 && b.big.far === 5 && b.light.n === 6 && b.light.far === 0
-      && /a big story .* 450 in the middle, 5 of 5 past 250; a light one to 130, 0 of 6/.test(W.sayWhy(b).join(' '))); }
+      && /a big story .* 450 in the middle, 5 of 5 past 250; a light one to 130, 0 of 6/.test(W.sayWhy(b).join(' ')));
+    const f = W.toFollow([R('world', 30, seen(518, 40)), R('world', 50, seen(1200, 40)), R('india', 20, seen(120, 40)), R('world', 24 * 6, seen(900, 30))], { now });
+    ok('what spread in the last five days is named, most seen first, to be followed up', f.map(x => x.views).join() === '1200,518' && /look up again today/.test(W.sayFollow(f).join(' ')) && !W.sayFollow([]).length); }
   ok('of two at an hour one is the world\'s where one is ready, before sport and the rest ("stick to international news more", 30 December 2026)',
     go([reel('s', 'sports'), reel('w', 'world'), reel('i', 'india')]) === 'i,w' && go([reel('s', 'sports'), reel('t', 'tech'), reel('w', 'world')]) === 'w,s'
     && go([reel('s', 'sports'), reel('t', 'tech')]) === 's,t' && go([reel('w', 'world'), reel('x', 'world'), reel('s', 'sports')]) === 'w,s');
