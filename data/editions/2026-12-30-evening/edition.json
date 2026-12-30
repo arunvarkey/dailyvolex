@@ -3213,7 +3213,7 @@
           "backdrop": "editorial",
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Russian strikes kill at least one around Kyiv hours before a New Year truce”.",
           "ours": "Missiles and drones cut power in several regions and briefly trapped miners underground; a girl of 14 was among the hurt.",
-          "revised": 9,
+          "revised": 10,
           "looked": [
             {
               "say": "Russia launched waves of missiles and drones across Ukraine on Wednesday, December 30, 2026, hours before a US-brokered 48-hour New Year ceasefire was due to begin.",
@@ -3259,10 +3259,10 @@
           "told": [
             "Russia fired missiles and drones across Ukraine on Wednesday, hours before a New Year ceasefire was due to begin.",
             "At least one person was killed in the Kyiv area, and a girl of fourteen was among the hurt.",
-            "Electricity went out in several regions, and miners were trapped underground for a time.",
+            "Electricity went out in several regions, and miners were briefly trapped underground.",
             "Wednesday's barrage came four days after missiles hit Kyiv, an hour after a Christmas truce ended."
           ],
-          "toldAt": "2026-12-30T12:09:19.005Z",
+          "toldAt": "2026-12-30T12:32:53.672Z",
           "whole": {
             "news": "Russia fired missiles and drones across Ukraine on Wednesday, hours before a New Year ceasefire was due to begin.",
             "matters": "At least one person was killed in the Kyiv area, and a girl of fourteen was among the hurt."
@@ -3300,7 +3300,7 @@
                   "label": "Electricity cut in several regions"
                 },
                 {
-                  "label": "Miners trapped for a time"
+                  "label": "Miners briefly trapped"
                 }
               ]
             },
@@ -3353,6 +3353,13 @@
             {
               "url": "https://images.cnscdn.com/8/d/5/9/8d59028d777c201eb7e7add1d96d568d/1200x630.jpg",
               "page": "https://censor.net/en/news/4041279/russian-ballistic-missile-strike-on-kyiv-four-injured-including-child-updated"
+            }
+          ],
+          "pictureAt": [
+            {
+              "match": "8d59028d777c201eb7e7add1d96d568d",
+              "say": 4,
+              "word": "Wednesday's"
             }
           ]
         },
@@ -6979,6 +6986,6 @@
     "3 of 18 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T12:06:25.238Z",
-  "revisedAt": "2026-12-30T12:31:56.932Z",
+  "revisedAt": "2026-12-30T12:32:53.676Z",
   "checkedAt": "2026-12-30T12:06:25.238Z"
 }
