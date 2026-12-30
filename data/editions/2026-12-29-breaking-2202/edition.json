@@ -376,34 +376,16 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say”. The card carries the photograph published with the report.",
+          "withdrawn": "One agency's exclusive on unnamed sources, carried word for word by a second paper: not two newsrooms, and an intelligence claim nobody has shown"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "world-1",
-          "story": "Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say",
-          "files": [
-            "data/editions/2026-12-29-breaking-2202/world/1/slide-1.jpg",
-            "data/editions/2026-12-29-breaking-2202/world/1/slide-2.jpg",
-            "data/editions/2026-12-29-breaking-2202/world/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-29-breaking-2202/world/1/slide-1.jpg",
-          "small": "data/editions/2026-12-29-breaking-2202/world/1/small.jpg",
-          "drawn": "2026-12-29T22:02:13.372Z",
-          "alts": "data/editions/2026-12-29-breaking-2202/world/1/alt.json",
-          "caption": "data/editions/2026-12-29-breaking-2202/caption-world-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
-    "\"Trump was briefed on Israeli intelligence as…\" — The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Why has Trump attacked Cuba now?”.",
-    "Feeds that failed: gnews-nation: HTTP 429; barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-tech: HTTP 429; gnews-sports: HTTP 429",
-    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "Feeds that failed: gnews-nation: HTTP 429; barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-tech: HTTP 429; gnews-sports: HTTP 429"
+  ],
+  "revisedAt": "2026-12-30T00:28:26.835Z",
+  "checkedAt": "2026-12-29T22:02:08.206Z"
 }

@@ -1753,7 +1753,7 @@
           "backdrop": null,
           "alt": "A news card from @dailyvolex, headed INDIA. It reads: “A labourer’s heart attack high in the mountains was an accident at work: court”. The card carries the photograph published with the report.",
           "ours": "Her husband Dil Bahadur will get 6.44 lakh rupees and interest, twelve years after she died.",
-          "revised": 8,
+          "revised": 10,
           "looked": [
             {
               "say": "Dolma was a day labourer with the road builders of the General Reserve Engineer Force. She fell ill on June 18, 2014 while working near Darcha, high in the mountains of Himachal Pradesh, and died of a heart attack.",
@@ -1780,19 +1780,19 @@
           "theirHeadline": "Death due to heart attack at high altitude can qualify as employment accident: Himachal HC",
           "ownHeadline": true,
           "coverLine": "She died building a road",
-          "hook": "She fell ill building a mountain road, and never came home.",
+          "hook": "She fell ill building a mountain road and died.",
           "send": "someone who works in the hills",
           "told": [
-            "Dolma was a day labourer near Darcha, high in Himachal Pradesh, and on June 18, 2014 her heart stopped at work.",
-            "Her husband, Dil Bahadur, asked for compensation, but the central government said a register had marked her absent that day.",
-            "The court believed the people who had seen her there, since the one who wrote that register was never questioned.",
-            "Now the High Court has ruled that a heart attack brought on by hard work at such a height can be an accident at work.",
-            "So he gets 6.44 lakh rupees with interest, and labourers hired by the day are covered by the law too."
+            "Dolma was a day labourer near Darcha, high in Himachal Pradesh, and it happened on June 18, 2014.",
+            "Her husband, Dil Bahadur, asked for compensation, but the central government said a muster roll had marked her absent.",
+            "Witnesses who saw her there were believed, since whoever wrote that entry was never questioned.",
+            "Now the High Court says a heart attack brought on by hard labour at that height can be an accident at work.",
+            "So he gets 6.44 lakh rupees with interest, and people hired by the day are covered too."
           ],
-          "toldAt": "2026-12-29T02:52:57.119Z",
+          "toldAt": "2026-12-30T00:29:18.892Z",
           "whole": {
-            "news": "Now the High Court has ruled that a heart attack brought on by hard work at such a height can be an accident at work.",
-            "matters": "So he gets 6.44 lakh rupees with interest, and labourers hired by the day are covered by the law too."
+            "news": "Now the High Court says a heart attack brought on by hard labour at that height can be an accident at work.",
+            "matters": "So he gets 6.44 lakh rupees with interest, and people hired by the day are covered too."
           },
           "moving": {
             "at": "2026-12-29T20:10:16.693Z",
@@ -1832,19 +1832,28 @@
             "https://en.wikipedia.org/wiki/Lahaul_and_Spiti_district"
           ],
           "where": "none",
-          "openWith": "Darcha",
+          "openWith": "Kardhang",
           "scenes": [
             {
               "say": 1,
-              "word": "2014",
-              "kind": "number",
-              "big": "June 18, 2014",
-              "small": "the day her heart stopped at work",
-              "icon": "calendar"
+              "word": "day",
+              "kind": "list",
+              "title": "Who she was",
+              "items": [
+                {
+                  "label": "A day labourer"
+                },
+                {
+                  "label": "Building roads near Darcha"
+                },
+                {
+                  "label": "She died on June 18, 2014"
+                }
+              ]
             },
             {
               "say": 2,
-              "word": "absent",
+              "word": "compensation",
               "kind": "list",
               "title": "What each side said",
               "items": [
@@ -1858,7 +1867,7 @@
             },
             {
               "say": 4,
-              "word": "accident",
+              "word": "says",
               "kind": "list",
               "title": "What the court ruled",
               "items": [
@@ -12892,6 +12901,6 @@
     "17 of 28 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-29T16:04:27.143Z",
-  "revisedAt": "2026-12-30T00:27:30.683Z",
+  "revisedAt": "2026-12-30T00:29:18.893Z",
   "checkedAt": "2026-12-29T16:04:27.143Z"
 }
