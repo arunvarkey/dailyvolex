@@ -12599,12 +12599,13 @@
           "ask": "Have you ever seen the northern lights?",
           "send": "someone who loves the night sky",
           "picturePages": [
-            "now:https://watchers.news/2026/12/30/cme-glancing-blow-g1-geomagnetic-storm/",
-            "now:https://earthsky.org/sun/sun-news-activity-solar-flare-cme-aurora-updates/",
-            "now:https://www.newsbytesapp.com/news/science/nasa-tracks-solar-eruption-approaching-earth-for-new-years-day/tldr",
-            "more:https://en.wikipedia.org/wiki/Solar_prominence",
             "more:https://en.wikipedia.org/wiki/Aurora",
-            "https://en.wikipedia.org/wiki/Coronal_mass_ejection"
+            "https://en.wikipedia.org/wiki/Coronal_mass_ejection",
+            "more:https://en.wikipedia.org/wiki/Solar_prominence",
+            "more:https://en.wikipedia.org/wiki/Sun",
+            "more:https://en.wikipedia.org/wiki/Geomagnetic_storm",
+            "more:https://en.wikipedia.org/wiki/Solar_Dynamics_Observatory",
+            "more:https://en.wikipedia.org/wiki/Solar_flare"
           ],
           "scenes": [
             {
@@ -12671,7 +12672,20 @@
               "page": "https://en.wikipedia.org/wiki/Solar_prominence",
               "file": true
             }
-          ]
+          ],
+          "photoPassed": [
+            "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/BBSO_H-alpha_solar_disk_2002-07-24_labeled.png/1920px-BBSO_H-alpha_solar_disk_2002-07-24_labeled.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+            "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Aurora_shapes.jpg/1920px-Aurora_shapes.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+            "https://earthsky.org/upl/2026/12/NASA-SDO_sun-in-visible-light_2026-dec-29_0530UTC_labels-e1798524997865.jpg"
+          ],
+          "photoPassedLooks": [
+            "8c0763596973178c",
+            "6e654d002c2c4901",
+            "b2830e00cbdb8f00",
+            "0e07070f0f0f070e"
+          ],
+          "pagesAt": "2026-12-30T20:38:47.726Z",
+          "openWith": "Coronal_Mass_Ejection"
         }
       ],
       "posts": [
