@@ -4488,7 +4488,7 @@
           "coverKey": "1|Bengaluru's late trains",
           "drawn": "2026-12-30T10:15:01.248Z",
           "seconds": 32,
-          "checked": null,
+          "checked": "2026-12-30T10:15:41.407Z",
           "motion": {
             "made": "2026-12-30T10:15:01.248Z",
             "script": "All four lines run past midnight, but MG Road station shuts for entry and exit from 10 pm.",
@@ -4681,7 +4681,8 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 1,
+            "whole": true
           },
           "against": {
             "better": [
@@ -4703,7 +4704,6 @@
               "Nothing too long for one breath",
               "Plainer words",
               "An opening line that is not the headline again",
-              "Nothing said twice",
               "An opening that fills the screen",
               "No empty moment after the opening line",
               "Numbers that stand out",
@@ -4736,10 +4736,11 @@
               "Counts and dates that fit the page"
             ],
             "behind": [
+              "Nothing said twice",
               "Where and when, on the first picture"
             ]
           },
-          "alone": "2026-12-30T08:14:14.853Z"
+          "alone": "2026-12-30T10:15:41.407Z"
         },
         {
           "kind": "carousel",
