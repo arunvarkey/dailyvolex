@@ -152,6 +152,10 @@ The rules below win over them, and nothing is ever made up.
   day. (Six a day at India's hours lasted a day and a half: it put Tuesday's news
   in Friday's.) So the reading comes first and fast: a story read and passed the
   hour it breaks is worth more than one made perfect by the evening.
+- **Always check for new news** (30 December 2026: "Always check for new news"). Every check begins with a search for what has
+  happened since the last one, India first and then the world: each hour, each list read, and before each posting hour. It is held
+  against what we have had; what two newsrooms have and the lists missed is written up the same hour (`from-story.mjs`), and a Reel
+  waiting to go is put right or withdrawn where the news has moved on.
 - **The 12 best Reels a day** (29 December 2026: "Yes, 12 best a day", to "Shall I cut down to the 12 best Reels a day?"; 25 to 32 had gone out, and the
   numbers below say what each opening is worth). At least six of India, two of sport with one of them India's, the world only where it is big. The time
   saved goes into the opening. Auto-post stops at twelve in India's day, the owner's own taps counted (`TWELVE_A_DAY`, `lib/auto.mjs`); a tap is never
