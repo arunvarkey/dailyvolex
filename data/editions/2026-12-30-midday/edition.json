@@ -9626,7 +9626,21 @@
               "page": "https://en.wikipedia.org/wiki/Dmitri_Mendeleev",
               "file": true
             }
-          ]
+          ],
+          "pictureAt": [
+            {
+              "match": "PhilautusLongwood8",
+              "say": 2,
+              "word": "It",
+              "again": true
+            },
+            {
+              "match": "Dmitri_Mendeleev",
+              "say": 3,
+              "word": "Russian"
+            }
+          ],
+          "openWith": "PhilautusLongwood8"
         }
       ],
       "posts": [
