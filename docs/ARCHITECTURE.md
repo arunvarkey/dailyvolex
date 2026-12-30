@@ -4397,6 +4397,23 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
        photograph marked FILE (`--old`). `--only` does not keep out an encyclopaedia's picture of a page named
        by hand; here it was the right man, small, labelled and marked FILE.
 
+272. **What looking a story up again before it goes is for (30 December 2026).**
+     - Bengaluru's metro on New Year's Eve had passed and was next to go by itself. Looked up again 75 minutes
+       before its hour: one paper gave the last trains from the end stations at 1.30 and 1.45, others said the
+       service ran "until 3 am", and the Reel's drawing said "3 am, last trains". Somebody could have missed
+       the last train by it. The hour was left out, the story told again, and the film made again; a story
+       changed after its Reel was passed is not chosen (`auto.mjs --next` no longer listed it). One of the
+       three reports named for it was last year's, under the same headline and with no date in its address:
+       this year's are named in its place. A time people will act on is said only as every report has it.
+     - Kyiv, hours before the New Year truce: three hurt when it was written, four by the mayor's count seven
+       minutes later, a girl of 14 among them. It was withdrawn and told again (`development` says what is new
+       since the Reel of the Christmas strike). Then a cue moved to tidy one second put today's ruin under the
+       sentence about the strike four days earlier for five seconds. The sentence was turned round instead
+       ("Wednesday's strike came four days after…"), so that today's photograph stands under today's words:
+       where a picture cannot be kept off a line, the line is written for the picture.
+     - A country's encyclopaedia page asked for with `more:` gave a pencil portrait of an islander from long
+       ago (270 says it: such a page is asked for its lead alone unless the rest has been looked at).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
