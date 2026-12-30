@@ -2657,24 +2657,14 @@
           "tier": "notable",
           "score": 8.8,
           "addedAt": "2026-12-30T05:03:35.860Z",
-          "photo": {
-            "path": "work/photos/india/own-2026-12-30-india-17.jpg",
-            "credit": "Photo: NDTV",
-            "license": "publisher",
-            "pageUrl": "https://www.ndtv.com/india-news/delhi-winter-delhi-cold-wave-delhi-temperature-delhi-records-coldest-winter-morning-at-2-8-degrees-cold-wave-declared-12528811#publisher=newsstand",
-            "query": "(the feed)",
-            "url": "https://c.ndtvimg.com/2026-12/ou1p9okpd_delhi-cold-wave-ani_625x300_30_December_26.jpeg",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Delhi wakes to 2.8 degrees, its coldest morning of the winter”. The card carries the photograph published with the report.",
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Delhi wakes to 2.8 degrees, its coldest morning of the winter”.",
           "theirHeadline": "At 2.8°C, Delhi Records Season's Lowest Temperature This Winter; Cold Wave Alert Issued",
           "ownHeadline": true,
-          "revised": 3,
+          "revised": 4,
           "ours": "The weather office has declared a cold wave in the capital and expects it to last about two more days.",
           "coverLine": "Coldest morning",
           "hook": "The thermometer at Palam fell to 2.8 degrees overnight.",
@@ -2761,8 +2751,11 @@
           "noReel": "Its two photographs cannot be used: one carries a news agency's mark, the other shows children by a roadside fire",
           "photoPassed": [
             "https://c.ndtvimg.com/2026-12/ou1p9okpd_delhi-cold-wave-ani_625x300_30_December_26.jpeg",
-            "https://images.news18.com/ibnlive/uploads/2026/12/delhi-winters-2026-12-02ec7f9172596ce13567baa03e8f9f8e.png"
-          ]
+            "https://images.news18.com/ibnlive/uploads/2026/12/delhi-winters-2026-12-02ec7f9172596ce13567baa03e8f9f8e.png",
+            "https://www.ndtv.com/india-news/delhi-winter-delhi-cold-wave-delhi-temperature-delhi-records-coldest-winter-morning-at-2-8-degrees-cold-wave-declared-12528811#publisher=newsstand"
+          ],
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice"
         },
         {
           "headline": "ASI seeks probe into unauthorised DJ party at Agra Fort complex",
@@ -3328,7 +3321,7 @@
           ],
           "cover": "data/editions/2026-12-30/india/17/slide-1.jpg",
           "small": "data/editions/2026-12-30/india/17/small.jpg",
-          "drawn": "2026-12-30T05:27:19.659Z",
+          "drawn": "2026-12-30T05:38:38.702Z",
           "alts": "data/editions/2026-12-30/india/17/alt.json",
           "caption": "data/editions/2026-12-30/caption-india-17.txt",
           "commentOn": "",
@@ -7321,6 +7314,7 @@
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
@@ -7334,9 +7328,9 @@
     "TECHNOLOGY: no photo — no picture — the owner’s choice",
     "ENTERTAINMENT: \"Shah Rukh Khan’s King nears 200 crore rupees…\" — The headline keeps this as somebody’s account; Hindustan Times states it as fact: “King box office collection day 6: Shah Rukh Khan-Suhana film nears ₹200 crore despite a dip”.",
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
-    "11 of 22 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "10 of 22 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-30T05:38:19.839Z",
+  "revisedAt": "2026-12-30T05:38:33.131Z",
   "checkedAt": "2026-12-30T05:03:35.860Z",
   "toppedAt": "2026-12-30T05:03:35.860Z"
 }
