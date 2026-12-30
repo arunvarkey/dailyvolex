@@ -8915,7 +8915,7 @@
           "backdrop": "editorial",
           "where": "none",
           "moving": {
-            "at": "2026-12-30T23:20:28.197Z",
+            "at": "2026-12-30T23:50:16.058Z",
             "made": "world-18-moving"
           },
           "hadPictures": [
@@ -11877,11 +11877,11 @@
           "caption": "data/editions/2026-12-30-evening/caption-world-18-moving.txt",
           "alts": "",
           "coverKey": "1|Taiwan is Taiwan",
-          "drawn": "2026-12-30T23:20:28.197Z",
-          "seconds": 37,
+          "drawn": "2026-12-30T23:50:16.058Z",
+          "seconds": 36,
           "checked": null,
           "motion": {
-            "made": "2026-12-30T23:20:28.197Z",
+            "made": "2026-12-30T23:50:16.058Z",
             "script": "Taiwan says it has never been ruled by Beijing, after Donald Trump wrote that almost all chips are made in China and named Taiwan in brackets.",
             "headline": "Taiwan rejects Donald Trump's post that put its chips in China",
             "figures": [],
@@ -11890,7 +11890,7 @@
             "cut": 3,
             "form": 23,
             "signOff": "Do you know where your phone's chip was made?",
-            "asked": "[null,null,null,{\"where\":\"none\"}]",
+            "asked": "[null,[{\"match\":\"afp_6b33a91eeec2\",\"say\":1,\"word\":\"December\"},{\"match\":\"260813-trump-xi-vsb\",\"say\":1,\"word\":\"China\",\"again\":true},{\"match\":\"2003-10-17T120000Z_946442326\",\"say\":1,\"word\":\"island\",\"again\":true},{\"match\":\"864df5ed-26f2-5cd4\",\"say\":2,\"word\":\"foreign\",\"again\":true},{\"match\":\"260813-trump-xi-vsb\",\"say\":3,\"word\":\"China\",\"again\":true},{\"match\":\"2003-10-17T120000Z_946442326\",\"say\":4,\"word\":\"All\",\"again\":true}],null,{\"where\":\"none\"},{\"only\":[\"864df5ed-26f2-5cd4\",\"2003-10-17T120000Z_946442326\",\"260813-trump-xi-vsb\",\"afp_6b33a91eeec2\"]}]",
             "send": "someone who follows world politics",
             "better": [
               "The voice is softer for sad news and brighter for good news",
@@ -11900,17 +11900,17 @@
               "Film that anybody may use is fetched whole first, so it runs smoothly"
             ],
             "measured": {
-              "shot": 3.4,
-              "wpm": 167,
+              "shot": 3.1,
+              "wpm": 166,
               "sharp": 1200,
               "asks": 2,
-              "mine": 0,
+              "mine": 0.29,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 8.38,
+              "stir": 8.48,
               "quiet": false
             },
             "hook": "Taiwan answered Donald Trump with three words: Taiwan is Taiwan.",
@@ -11924,59 +11924,106 @@
                 0
               ],
               [
-                5.2,
-                1
-              ],
-              [
-                8.4,
-                2
-              ],
-              [
-                10.5,
+                5.1,
                 3
               ],
               [
-                13.1,
+                7.2,
+                4
+              ],
+              [
+                9.7,
+                2
+              ],
+              [
+                11.7,
+                1
+              ],
+              [
+                14,
+                1
+              ],
+              [
+                16.2,
+                2
+              ],
+              [
+                18,
+                2
+              ],
+              [
+                20.3,
+                1
+              ],
+              [
+                23.4,
                 0
               ],
               [
-                16.5,
-                1
+                25.2,
+                5
               ],
               [
-                19.3,
-                2
+                27.9,
+                6
               ],
               [
-                21.9,
-                3
-              ],
-              [
-                24.4,
-                0
-              ],
-              [
-                26.2,
-                1
-              ],
-              [
-                28.8,
-                2
-              ],
-              [
-                30.9,
-                3
+                29.9,
+                6
               ]
             ],
             "partsAt": [
               0.4,
-              5.6,
-              12,
-              16.5,
-              21.3,
-              27.9
+              5.5,
+              11.7,
+              16.2,
+              20.3,
+              27
             ],
-            "narration": "Taiwan answered Donald Trump with three words: Taiwan is Taiwan. On December 27 he had posted that almost all chips are made in China, with the island's name in brackets. Its foreign ministry called that erroneous, and said Beijing has never ruled there. China replied that there is only one China in the world, and that Taiwan belongs to it. All this reaches your phone, because TSMC, the biggest contract chip maker, is a Taiwanese company. For its part, the US State Department says its policy has not changed.",
+            "narration": "Taiwan answered Donald Trump with three words: Taiwan is Taiwan. On December 27 he had posted that almost all chips are made in China, with the island's name in brackets. Its foreign ministry called that erroneous, and said Beijing has never ruled there. China replied that there is only one China, and that Taiwan belongs to it. All this reaches your phone, because TSMC, the biggest contract chip maker, is a Taiwanese company. For its part, the US State Department says its policy has not changed.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "almost",
+                "kind": "years",
+                "title": "Twice in ten days",
+                "items": [
+                  {
+                    "y": "Dec 18",
+                    "t": "Trump says it to reporters"
+                  },
+                  {
+                    "y": "Dec 27",
+                    "t": "He writes it in a post"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "TSMC",
+                "kind": "number",
+                "big": "No. 1",
+                "small": "contract chip maker in the world",
+                "icon": "cpu"
+              },
+              {
+                "say": 5,
+                "word": "State",
+                "kind": "list",
+                "title": "Who says what",
+                "items": [
+                  {
+                    "label": "Taiwan: Beijing never ruled it"
+                  },
+                  {
+                    "label": "China: Taiwan belongs to it"
+                  },
+                  {
+                    "label": "US: its policy has not changed"
+                  }
+                ]
+              }
+            ],
             "pictures": [
               {
                 "url": "https://images.euronews.com/articles/stories/10/05/21/47/1200x675_cmsv2_864df5ed-26f2-5cd4-b42b-b58cc02915b2-10052147.jpg",
@@ -15447,6 +15494,6 @@
     "5 of 45 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T23:37:14.941Z",
-  "revisedAt": "2026-12-30T23:49:16.759Z",
+  "revisedAt": "2026-12-30T23:50:16.058Z",
   "checkedAt": "2026-12-30T23:37:14.941Z"
 }
