@@ -20,7 +20,10 @@ const told = rows.filter(r => Number.isFinite(left(r))), say = r => `${String(Ma
 const d = process.argv.indexOf('--days'), days = d > 0 ? Number(process.argv[d + 1]) || 3 : 0;
 // Numbers that never came are said before the ones that did: a morning's report read off old figures is worse than none.
 const gap = notMeasured(rows);
-if (gap.n) console.log(`🔴 Instagram has told us nothing of ${gap.n} Reel(s) posted since ${gap.since} (India): the key that reads the numbers is not working, or the measuring did not run. The figures below stop before them.`);
+// One or two of many are gone from Instagram, not a dead key (why.mjs says it the same way).
+const recent = told.filter(r => Date.now() - Date.parse(r.posted) < 6 * 86400e3).length;
+if (gap.n && gap.n * 4 >= gap.n + recent) console.log(`🔴 Instagram has told us nothing of ${gap.n} Reel(s) posted since ${gap.since} (India): the key that reads the numbers is not working, or the measuring did not run. The figures below stop before them.`);
+else if (gap.n) console.log(`🟠 ${gap.n} Reel(s) posted since ${gap.since} (India) cannot be found on Instagram: taken down, by us or by them.`);
 if (told.length) {
   const l = days ? [...new Set(told.map(day))].sort().slice(-days) : [...new Set(told.map(day))].sort();
   console.log('Instagram, who left within three seconds (under 47% is what travels):');
