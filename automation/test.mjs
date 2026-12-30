@@ -13062,6 +13062,13 @@ ok('and the word above the headline follows the desk',
   ok('… and he may stand where he is “Sharma”, or “the other man”', ['while Sharma slipped once', 'while the other man slipped once.'].every(l => !underAnother(pics, [[5, 1]], [0.4, 5], { hook: story.hook, told: [`Then came four birdies in a row, ${l}`, 'But his rival, Shubhankar Sharma, went past him.'] }, lead).length));
   ok('… one whose page is headed with his name is a hint', JSON.stringify(over([[0, 0], [5, 0], [10, 2], [15, 2]])) === '[[2,false,2]]');
   ok('… and nothing is said where he is named, of the winner’s own, of a place, or with nobody the story is about', !over([[0, 0], [5, 0], [10, 1], [15, 0]]).length && !underAnother(pics, [[5, 1]], [0.4, 5], story, null).length && !underAnother(pics, [[5, 1]], [], story, lead).length);
+  ok('a picture with only a surname for a name, where no name leads the headline, is told of under words about another of the story\'s people', await (async () => {
+    const { nameUnderAnother } = await import('./lib/motion.mjs');
+    const st = { hook: 'Chloe Tryon took five of India\'s wickets for sixteen runs.', told: ['It was the second Twenty20 of the series, on a Tuesday.', 'Marizanne Kapp hit 71 off 39 balls.', 'India needed nine an over, and Tryon kept pulling them back.'] };
+    const pics = [{ url: 'https://cf.example/outlook/2026-12-29/jbmy2r5j/Kapp.jpg?w=1200' }, { url: 'https://upload.wikimedia.org/wikipedia/commons/6/69/2019%E2%80%9320_WBBL_PS_v_HH_19-12-01_Tryon_%2801%29.jpg' }, { url: 'https://x.example/crowd.jpg' }];
+    const at = [0.4, 4, 9, 14], said = shown => nameUnderAnother(pics, shown, at, st).map(x => [x.picture, x.who, x.other]);
+    return JSON.stringify(said([[0, 0], [4, 2], [9, 0], [14, 1]])) === '[[0,"Marizanne Kapp","Chloe Tryon"]]' && !said([[0, 1], [4, 0], [9, 0], [14, 1]]).length && !said([[0, 2], [9, 2]]).length
+      && JSON.stringify(said([[9, 1]])) === '[[1,"Chloe Tryon","Marizanne Kapp"]]' && /nameUnderAnother\(m\.pictures, m\.shown, m\.partsAt, story\)\.filter\(u => !countriesIn\(u\.other\)\.size/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')); })());
   ok('the picture a Reel opens on, come again over words about another of its people, is told of; not where the lead is named, nor where nobody is', await (async () => {
     const { leadUnderAnother } = await import('./lib/motion.mjs'), who = { name: 'Smriti Mandhana', others: [] };
     const st = { hook: 'One innings of 137 more than doubled the gap.', told: ['She is Smriti Mandhana, India\'s captain.', 'India won 3-0, and she put on 255 runs with Shafali Verma in the final game.', 'Verma made 131 that day, and climbed ten places to 37th.', 'The next series is in March.'] };

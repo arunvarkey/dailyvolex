@@ -362,6 +362,28 @@ export function leadUnderAnother(shown = [], partsAt = [], story = {}, lead = nu
   }
   return out;
 }
+/* And where nobody leads the headline, or the file has only a surname: "Kapp.jpg", the one photograph of a cricket match, opened a
+   Reel on "Chloe Tryon took five of India's wickets" (30 December 2026, seen before it was sent). underAnother() asks only where a
+   headline begins with a name, and only for a whole name in the file. Here: a picture whose file's own words hold one of the story's
+   people, whole or by surname, and no other of them, shown while the line said names another and not that one. A hint (🟠). Pure. */
+export function nameUnderAnother(pictures = [], shown = [], partsAt = [], story = {}) {
+  if (!partsAt.length || !shown.length) return [];
+  const lines = [story.hook || '', ...(story.told || [])], people = new Set(), NAME = /((?:\b[\p{Ll}]+\s+)?)(\p{Lu}[\p{L}'’-]+(?:\s+\p{Lu}[\p{L}'’-]+)+)/gu;
+  for (const line of lines) for (const [, before, name] of line.matchAll(NAME)) if (!/^(?:the|in|at|from|near|of|to|across|for|against|versus|beat|beats|beating)\s+$/i.test(before)) people.add(name);
+  const all = [...people], last = n => n.split(/\s+/).pop(), names = line => all.filter(n => line.includes(n) || new RegExp(`(?<![\\p{L}])${last(n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`, 'u').test(line));
+  const out = [];
+  pictures.forEach((p, i) => {
+    let file = String(p?.url || '').split(/[?#]/)[0].split('/').pop() || ''; try { file = decodeURIComponent(file); } catch {}
+    const words = slugOf(file.replace(/\.[a-z]{3,4}$/i, '')).split('-'), has = n => words.includes(slugOf(last(n))) && slugOf(last(n)).length > 3;
+    const whose = all.filter(has); if (whose.length !== 1) return;
+    const who = whose[0];
+    for (const [t, k] of shown) if (k === i) {
+      const n = Math.max(0, partsAt.filter(x => x <= t + 0.2).length - 1), line = lines[n] || '', said = names(line);
+      if (said.length && !said.includes(who) && !out.some(o => o.picture === i && o.line === line)) out.push({ picture: i, who, other: said[0], line });
+    }
+  });
+  return out;
+}
 /* A picture whose own name is somebody the story does not speak of: "18015-vaidehi-chaudhari-source-ht.webp" stood over
    "a first tennis title", Sahaja Yamalapalli's, because the page it was on named them both (2026-12-27). Two words side by
    side in the file's name and in its page's address, neither of them in the story. Told to whoever looks. Pure. */
