@@ -342,8 +342,9 @@ export function underAnother(pictures = [], shown = [], partsAt = [], story = {}
   });
   return out;
 }
-/* Two capitalised words side by side are not always somebody: "On Monday" was told of as a person over IIT Madras's front (30 December 2026). */
-const NOT_A_NAME = /^(?:On|In|At|By|The|But|And|So|Now|Then|Still|Its|It|He|She|They|We|Before|After|Since|Other|Two|Three|Both|That|This|No|Only|When|As|For|From|With|Last|Next)\b|\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)\b/;
+/* Two capitalised words side by side are not always somebody: "On Monday" was told of as a person over IIT Madras's front (30 December 2026).
+   Nor is an office, a body or a place: "Deputy National Security Advisor" was taken for a man in the Foreign Secretary's own Reel, the same day. */
+const NOT_A_NAME = /^(?:On|In|At|By|The|But|And|So|Now|Then|Still|Its|It|He|She|They|We|Before|After|Since|Other|Two|Three|Both|That|This|No|Only|When|As|For|From|With|Last|Next|New)\b|\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|Secretary|Advisor|Adviser|Minister|President|Deputy|National|Security|Foreign|Airport|Station|Road|Cup|League|Trophy|University|Institute|Hospital|Force|Commission|Committee|Council|Eve|Metro|Line|High Court|Supreme Court)\b/;
 const somebody = name => !NOT_A_NAME.test(name);
 /* The other way about: the picture a Reel opens on is taken for the one the story is about, and it came again at the end of a
    sentence about somebody else — Smriti Mandhana, bat raised, over "… and climbed ten places to 37th", which was Shafali Verma

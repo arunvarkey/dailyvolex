@@ -13085,6 +13085,14 @@ ok('and the word above the headline follows the desk',
       && !leadUnderAnother([[0, 0], [22, 0]], at, st, null).length && !leadUnderAnother([[0, 0], [6, 0]], [0.4, 4], { hook: 'h', told: ['On Monday the batch promised 50 crore rupees.'] }, { name: 'IIT Madras', others: [] }).length && !leadUnderAnother([[0, 0], [6, 0]], [0.4, 4], { hook: 'h', told: ['Her hundred in the last match against South Africa stretched her lead.'] }, who).length && /leadUnderAnother\(m\.shown, m\.partsAt, story, whoLeads\(p\.motion\.headline\)\)\.filter\(u => !countriesIn\(u\.who\)\.size\)/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')); })());
 }
 {
+  const { leadUnderAnother, nameUnderAnother } = await import('./lib/motion.mjs'), who = { name: 'Pavan Kapoor', others: [] };
+  const st = { hook: 'India\'s top diplomat changed.', told: ['He is Pavan Kapoor, the new Foreign Secretary in New Delhi.', 'He has also been a Deputy National Security Advisor.', 'Vikram Misri held the post before him.'] }, at = [0.4, 4, 8, 12];
+  ok('an office, a body or a place is not taken for somebody: only a person named in the line is told of', !leadUnderAnother([[0, 0], [9, 0]], at, st, who).length
+    && JSON.stringify(leadUnderAnother([[0, 0], [13, 0]], at, st, who).map(x => x.who)) === '["Vikram Misri"]'
+    && !nameUnderAnother([{ url: 'https://d.net/vikram-misri.jpg' }], [[9, 0]], at, st).length
+    && JSON.stringify(nameUnderAnother([{ url: 'https://d.net/vikram-misri.jpg' }], [[5, 0]], at, st).map(x => x.other)) === '["Pavan Kapoor"]');
+}
+{
   const { namesAnother } = await import('./lib/motion.mjs'), page = 'https://www.indiasportshub.com/articles/vaidehee-chaudhari-sahaja-yamalapalli-lead-18-strong-indian-challenge-at-pune-itf-w35';
   const story = { headline: 'Sahaja Yamalapalli wins in Pune, her first tennis title since 2024', told: ['She is Sahaja Yamalapalli of India.'], details: ['She beat Victoria Milovanova of Russia.'] };
   ok('a picture whose own name is somebody the story does not speak of is told of', namesAnother('https://d.net/website-cms/18015-vaidehi-chaudhari-source-ht-1797588135786-large.webp', page, story) === 'vaidehi chaudhari'
