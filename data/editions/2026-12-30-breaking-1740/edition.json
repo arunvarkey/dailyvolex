@@ -1,0 +1,447 @@
+{
+  "id": "2026-12-30-breaking-1740",
+  "kind": "breaking",
+  "builtAt": "2026-12-30T17:40:23.740Z",
+  "pool": 2123,
+  "feedErrors": [],
+  "refusals": {
+    "read": 2123,
+    "published": 1,
+    "refused": 1884,
+    "consideredNotChosen": 238,
+    "byRule": {
+      "older than the window": {
+        "count": 1810,
+        "samples": [
+          {
+            "title": "Cubans tell of anxiety and fears over what could follow US strikes",
+            "source": "BBC News"
+          },
+          {
+            "title": "Bishop says more than 30 Christians beheaded in Mozambique",
+            "source": "BBC News"
+          },
+          {
+            "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+            "source": "BBC News"
+          },
+          {
+            "title": "South Korea set to end year with no foreign adoptions, for first time in 70 years",
+            "source": "BBC News"
+          },
+          {
+            "title": "Resident investigated after eight killed in German building collapse",
+            "source": "BBC News"
+          },
+          {
+            "title": "Co-pilot who survived Nigeria plane crash dies in hospital",
+            "source": "BBC News"
+          },
+          {
+            "title": "Corsican crime figure shot dead in French Riviera",
+            "source": "BBC News"
+          },
+          {
+            "title": "New Dune film to be released in China despite cancellation of premiere",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 51,
+        "samples": [
+          {
+            "title": "Judi Dench pays tribute to 'remarkable' adoption rights campaigner Philomena Lee",
+            "source": "BBC News"
+          },
+          {
+            "title": "Wall St muted as megacaps, chips seesaw ahead of Fed minutes",
+            "source": "Reuters"
+          },
+          {
+            "title": "Trump signals ‘extremely good talks’ between Rubio and unnamed Cuban officials",
+            "source": "The Guardian"
+          },
+          {
+            "title": "World needs more wisdom and compassion in 2027",
+            "source": "Arab News"
+          },
+          {
+            "title": "Malagasy police combat seasonal crime wave",
+            "source": "France 24"
+          },
+          {
+            "title": "Diesel rate reduced by Rs2 per litre; petrol price unchanged",
+            "source": "Dawn"
+          },
+          {
+            "title": "After techie’s beheading, streetlights installed in Coimbatore graveyard",
+            "source": "The Hindu"
+          },
+          {
+            "title": "New NCERT textbook explains how ‘colonial powers stole India’s wealth’",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "not news": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "Vessel ablaze after being struck off the United Arab Emirates’ coast, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "Catch up on the AP’s coverage of the US airstrikes on Cuba",
+            "source": "AP News"
+          },
+          {
+            "title": "US stocks slide for third straight day ahead of the release of Fed minutes",
+            "source": "AP News"
+          },
+          {
+            "title": "Cuba’s president vows defiance against Trump administration pressure and casts doubt on US reason for attack – live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Luxury group Kering’s CEO ‘truly sorry’ after saying top Gucci customers are milked like cows – business live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Mohammad Shami opens up about joining Rashtriya Lok Dal and his new political journey",
+            "source": "India Today"
+          },
+          {
+            "title": "3rd T20: Wolvaardt wins toss as South Africa opts to chase in series decider against India",
+            "source": "ANI News"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "World News Quick Take",
+            "source": "Taipei Times"
+          },
+          {
+            "title": "Press Trust Of India",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "Press Trust Of India",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "Press Trust Of India",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "The Wire Wrap",
+            "source": "TheWire.in"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Helping citizens resolve grievances is at core of online safety consultation: Ashwini Vaishnaw",
+            "source": "The Hindu"
+          },
+          {
+            "title": "'Students asking questions met with batons': Rahul Gandhi slams UP govt over protests",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "PM bats for zero-defect, zero-effect manufacturing, asks ministries to tap FTA gains",
+            "source": "India Today"
+          },
+          {
+            "title": "Delhi CM highlights Yamuna cruise, health insurance, free bus travel as key achievements of 2026",
+            "source": "DD News"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "When listening wears you out: A Vanderbilt Health tool tracks hearing-loss fatigue",
+            "source": "Vanderbilt Health News"
+          },
+          {
+            "title": "Four NYC Health + Hospitals Chief Operating Officers Named to Becker's List of Hospital and Health System COOs to Know",
+            "source": "NYC Health + Hospitals"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Why Trump can't expect a repeat of Venezuela-style regime change in Cuba",
+            "source": "France 24"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Meet Bilkis Naz Mirza, one of 3 women chosen to drive India's first bullet trains",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Govt extends deadline for foreign asset disclosure scheme to 31 January",
+            "source": "Mint"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "8 rounds fired outside Chandigarh nightclub ahead of singer Prem Dhillon's performance, assailants escape",
+            "source": "The Times of India"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 32,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 4,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 2,
+    "newslaundry": 3,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 8,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 19,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 26,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Kering CEO de Meo apologises after calling Gucci's top clients 'crazies'",
+          "display": "Kering CEO de Meo apologises after calling Gucci's top clients 'crazies'",
+          "original": "Kering CEO de Meo apologises after calling Gucci's top clients 'crazies'",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "Kering CEO de Meo apologises after calling Gucci's top clients 'crazies'",
+                "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNVURXZkZ3RkJwUGtyaGR5cGpDVGQ0OTlLYmpVWG1kYXRkQjJ1eDltTFZsdlNHVTFPZnk4VHBsbk9tZGJPMG5vaDlfRHBrd2l3MWt1VktkRXlIdnctTmM5NEdQWnJ6T0s0cjUtZkVkdU8yRkJzbHJMai1rMEh3SUJ4U3o3NHVZTkMzT3pvUzVKdHJ2eXd6UTRvSlk0VDVBWHF5QXUzWkhwUzRZSkxMb3p2Zm1taldjWmx5WDhOZGxhNS1WSUJrRE5DZVV1UHZwcUxn?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Business Standard",
+                "title": "Gucci owner Kering CEO apologises for calling top customers 'crazies'",
+                "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNZWd4TkVLSEVtb2xQYVlReFpINjZkaXBNbGVKemlZQXpFWWJ4ZGtlV0hYWFg2VEZHVUJIUTM3MDdVTVU1Mk1VbmF3akszeHZTbHFHVHhWd25FTEh0dzViR2Z3SlRNX0RPWTVZelRJaC16MTczUjdRb2psdUhNUkEtTkxkV1BESTcyNUVnLWctYi1xMEloWklsOGtsOTJNTkt6SmlPYjNORHZlTzA0dmtWM2xGUmxWa1FlQ3RfakxUSGk4eWtDRE8yTWJueWHSAdIBQVVfeXFMTmd5OU9Neno2X1hRNGdhUU1WSjNTYjUxUWlwaG5lMnBhTUxWMmtuZzk0MUVaNy1RYmJHckZXNlF5S0pFMzk3ZDVtTXZlck5oT2JYbHB5dlFVNERNdmNnVnhRc0tPNW5yM05obTFxZ2V4UDRQYUdNTTA5TktuazhsdDRWd2pFREg5QTF2ZWFFeHhNT18tTWkySmZqUkRwNGZkT1ZUMmotNjF5amNaeENDMkRtdXdnaTltX190ZVpoMk9hOG5MeV9FMmg3bFlxNU00TVFR?oc=5",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "France 24",
+                "title": "Kering shares drop after Gucci owner's CEO calls clients 'crazies' to 'milk like cows'",
+                "link": "https://www.france24.com/en/business/20261230-kering-shares-hit-after-gucci-owner-s-ceo-calls-clients-crazies-to-milk-like-cows",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Business Standard states it as fact: “Gucci owner Kering CEO apologises for calling top customers 'crazies'”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Business Standard · France 24",
+          "sourceNames": [
+            "Reuters",
+            "Business Standard",
+            "France 24"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Business Standard Pvt Ltd",
+            "Government of France (France Médias Monde)"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "IN",
+            "FR"
+          ],
+          "fundings": [
+            "trust",
+            "commercial",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNVURXZkZ3RkJwUGtyaGR5cGpDVGQ0OTlLYmpVWG1kYXRkQjJ1eDltTFZsdlNHVTFPZnk4VHBsbk9tZGJPMG5vaDlfRHBrd2l3MWt1VktkRXlIdnctTmM5NEdQWnJ6T0s0cjUtZkVkdU8yRkJzbHJMai1rMEh3SUJ4U3o3NHVZTkMzT3pvUzVKdHJ2eXd6UTRvSlk0VDVBWHF5QXUzWkhwUzRZSkxMb3p2Zm1taldjWmx5WDhOZGxhNS1WSUJrRE5DZVV1UHZwcUxn?oc=5",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNVURXZkZ3RkJwUGtyaGR5cGpDVGQ0OTlLYmpVWG1kYXRkQjJ1eDltTFZsdlNHVTFPZnk4VHBsbk9tZGJPMG5vaDlfRHBrd2l3MWt1VktkRXlIdnctTmM5NEdQWnJ6T0s0cjUtZkVkdU8yRkJzbHJMai1rMEh3SUJ4U3o3NHVZTkMzT3pvUzVKdHJ2eXd6UTRvSlk0VDVBWHF5QXUzWkhwUzRZSkxMb3p2Zm1taldjWmx5WDhOZGxhNS1WSUJrRE5DZVV1UHZwcUxn?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNZWd4TkVLSEVtb2xQYVlReFpINjZkaXBNbGVKemlZQXpFWWJ4ZGtlV0hYWFg2VEZHVUJIUTM3MDdVTVU1Mk1VbmF3akszeHZTbHFHVHhWd25FTEh0dzViR2Z3SlRNX0RPWTVZelRJaC16MTczUjdRb2psdUhNUkEtTkxkV1BESTcyNUVnLWctYi1xMEloWklsOGtsOTJNTkt6SmlPYjNORHZlTzA0dmtWM2xGUmxWa1FlQ3RfakxUSGk4eWtDRE8yTWJueWHSAdIBQVVfeXFMTmd5OU9Neno2X1hRNGdhUU1WSjNTYjUxUWlwaG5lMnBhTUxWMmtuZzk0MUVaNy1RYmJHckZXNlF5S0pFMzk3ZDVtTXZlck5oT2JYbHB5dlFVNERNdmNnVnhRc0tPNW5yM05obTFxZ2V4UDRQYUdNTTA5TktuazhsdDRWd2pFREg5QTF2ZWFFeHhNT18tTWkySmZqUkRwNGZkT1ZUMmotNjF5amNaeENDMkRtdXdnaTltX190ZVpoMk9hOG5MeV9FMmg3bFlxNU00TVFR?oc=5",
+              "source": "Business Standard",
+              "feedImage": null,
+              "article": "https://www.business-standard.com/world-news/gucci-owner-kering-ceo-apologises-for-calling-top-customers-crazies-126123001293_1.html"
+            },
+            {
+              "link": "https://www.france24.com/en/business/20261230-kering-shares-hit-after-gucci-owner-s-ceo-calls-clients-crazies-to-milk-like-cows",
+              "source": "France 24",
+              "feedImage": "https://s.france24.com/media/display/3b842064-0469-11f2-96d7-595a5dbdf734/w:1024/p:16x9/ae73bfae2aad3dd6ba374fa0ba9124e716de44fc.jpg"
+            }
+          ],
+          "published": "2026-12-30T16:29:39.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.05,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: France 24",
+            "license": "publisher",
+            "pageUrl": "https://www.france24.com/en/business/20261230-kering-shares-hit-after-gucci-owner-s-ceo-calls-clients-crazies-to-milk-like-cows",
+            "query": "(the feed)",
+            "url": "https://s.france24.com/media/display/3b842064-0469-11f2-96d7-595a5dbdf734/w:1024/p:16x9/ae73bfae2aad3dd6ba374fa0ba9124e716de44fc.jpg",
+            "size": "1024×576",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Kering CEO de Meo apologises after calling Gucci's top clients 'crazies'”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Kering CEO de Meo apologises after calling Gucci's top clients 'crazies'",
+          "files": [
+            "data/editions/2026-12-30-breaking-1740/world/1/slide-1.jpg",
+            "data/editions/2026-12-30-breaking-1740/world/1/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-30-breaking-1740/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-30-breaking-1740/world/1/small.jpg",
+          "drawn": "2026-12-30T17:40:37.237Z",
+          "alts": "data/editions/2026-12-30-breaking-1740/world/1/alt.json",
+          "caption": "data/editions/2026-12-30-breaking-1740/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Kering CEO de Meo apologises after calling G…\" — The headline keeps this as somebody’s account; Business Standard states it as fact: “Gucci owner Kering CEO apologises for calling top customers 'crazies'”.",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
