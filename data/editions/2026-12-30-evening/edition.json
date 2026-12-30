@@ -12641,7 +12641,37 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "where": "none"
+          "where": "none",
+          "moving": {
+            "at": "2026-12-30T20:37:47.454Z",
+            "made": "science-2-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://earthsky.org/upl/2026/12/NASA-SDO_sun-in-visible-light_2026-dec-29_0530UTC_labels-e1798524997865.jpg",
+              "page": "https://earthsky.org/sun/sun-news-activity-solar-flare-cme-aurora-updates/"
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Antarctic_aurora_ESA313457.jpg/1920px-Antarctic_aurora_ESA313457.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Aurora",
+              "file": true
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Aurora_shapes.jpg/1920px-Aurora_shapes.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Aurora",
+              "file": true
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/05_Coronal_Mass_Ejection_%282819895025%29.jpg/1920px-05_Coronal_Mass_Ejection_%282819895025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Coronal_mass_ejection",
+              "file": true
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/BBSO_H-alpha_solar_disk_2002-07-24_labeled.png/1920px-BBSO_H-alpha_solar_disk_2002-07-24_labeled.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Solar_prominence",
+              "file": true
+            }
+          ]
         }
       ],
       "posts": [
@@ -12683,6 +12713,186 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "science-2-moving",
+          "of": "science-2",
+          "story": "A solar eruption may give Earth a glancing blow on New Year's Day",
+          "files": [
+            "data/editions/2026-12-30-evening/science/2/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-30-evening/science/2/moving-cover.jpg",
+          "poster": "data/editions/2026-12-30-evening/science/2/moving-cover.jpg",
+          "small": "data/editions/2026-12-30-evening/science/2/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-30-evening/caption-science-2-moving.txt",
+          "alts": "",
+          "coverKey": "1|A blast from the Sun",
+          "drawn": "2026-12-30T20:37:47.454Z",
+          "seconds": 29,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-30T20:37:47.454Z",
+            "script": "The cloud left the Sun on December 29, and forecasters say it could bring the northern lights further south than usual.",
+            "headline": "A solar eruption may give Earth a glancing blow on New Year's Day",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 23,
+            "signOff": "Have you ever seen the northern lights?",
+            "asked": "[null,null,null,{\"where\":\"none\"}]",
+            "send": "someone who loves the night sky",
+            "better": [
+              "The voice is softer for sad news and brighter for good news",
+              "A file picture named for another country than the story's is not shown",
+              "An engraving or a painting of long ago is not shown as the place today",
+              "Wikipedia's photographs are shown whole and sharp, not as small copies",
+              "Film that anybody may use is fetched whole first, so it runs smoothly"
+            ],
+            "measured": {
+              "shot": 3.36,
+              "wpm": 173,
+              "sharp": 800,
+              "asks": 2,
+              "mine": 0.38,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 1.22,
+              "quiet": false
+            },
+            "hook": "A strand of glowing gas broke off the Sun on Tuesday.",
+            "heard": 0.96,
+            "look": "frame",
+            "mood": "justice",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.7,
+                5
+              ],
+              [
+                6.8,
+                1
+              ],
+              [
+                8.7,
+                1
+              ],
+              [
+                10.4,
+                6
+              ],
+              [
+                13.7,
+                0
+              ],
+              [
+                15.5,
+                0
+              ],
+              [
+                17.5,
+                7
+              ],
+              [
+                20.9,
+                2
+              ],
+              [
+                23.9,
+                3
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.1,
+              9.8,
+              15.5,
+              22.1
+            ],
+            "narration": "A strand of glowing gas broke off the Sun on Tuesday. Scientists call it a filament eruption, and it threw a cloud of charged particles into space. Forecasters say that cloud could brush past Earth on January 1, without hitting it head-on. A brush like that can set off a weak magnetic storm, and with it the northern lights further south than usual. Britain's Met Office is among those watching for it.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "filament",
+                "kind": "number",
+                "big": "29 December",
+                "small": "the eruption on the Sun",
+                "icon": "sun"
+              },
+              {
+                "say": 2,
+                "word": "brush",
+                "kind": "number",
+                "big": "1 January",
+                "small": "when the cloud could pass Earth",
+                "icon": "earth"
+              },
+              {
+                "say": 3,
+                "word": "storm",
+                "kind": "list",
+                "title": "What it could bring",
+                "items": [
+                  {
+                    "label": "A weak magnetic storm"
+                  },
+                  {
+                    "label": "Auroras further from the poles"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://earthsky.org/upl/2026/12/NASA-SDO_sun-in-visible-light_2026-dec-29_0530UTC_labels-e1798524997865.jpg",
+                "pageUrl": "https://earthsky.org/sun/sun-news-activity-solar-flare-cme-aurora-updates/",
+                "look": "0e07070f0f0f070e",
+                "middle": "0e07070f0f0f070e"
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Antarctic_aurora_ESA313457.jpg/1920px-Antarctic_aurora_ESA313457.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Aurora",
+                "look": "00000e0f077fff00",
+                "middle": "0000071713ffff00",
+                "file": true
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Aurora_shapes.jpg/1920px-Aurora_shapes.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Aurora",
+                "look": "6e654d002c2c4901",
+                "middle": "b2830e00cbdb8f00",
+                "file": true
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/05_Coronal_Mass_Ejection_%282819895025%29.jpg/1920px-05_Coronal_Mass_Ejection_%282819895025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Coronal_mass_ejection",
+                "look": "036327332b191433",
+                "middle": "036327332b191433",
+                "file": true
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/BBSO_H-alpha_solar_disk_2002-07-24_labeled.png/1920px-BBSO_H-alpha_solar_disk_2002-07-24_labeled.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Solar_prominence",
+                "look": "8c0763596973178c",
+                "middle": "8c0763596973178c",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 0.987,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -13122,6 +13332,6 @@
     "5 of 38 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T20:24:58.561Z",
-  "revisedAt": "2026-12-30T19:33:08.748Z",
+  "revisedAt": "2026-12-30T20:37:47.454Z",
   "checkedAt": "2026-12-30T20:24:58.561Z"
 }
