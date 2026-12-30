@@ -2743,7 +2743,21 @@
             "now:https://www.ndtv.com/india-news/delhi-winter-delhi-cold-wave-delhi-temperature-delhi-records-coldest-winter-morning-at-2-8-degrees-cold-wave-declared-12528811",
             "now:https://www.news18.com/india/at-2-8c-delhi-records-seasons-lowest-temperature-this-winter-cold-wave-alert-issued-10488591.html"
           ],
-          "where": "Delhi · Wednesday"
+          "where": "Delhi · Wednesday",
+          "moving": {
+            "at": "2026-12-30T05:37:39.390Z",
+            "made": "india-17-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://c.ndtvimg.com/2026-12/ou1p9okpd_delhi-cold-wave-ani_625x300_30_December_26.jpeg",
+              "page": "https://www.ndtv.com/india-news/delhi-winter-delhi-cold-wave-delhi-temperature-delhi-records-coldest-winter-morning-at-2-8-degrees-cold-wave-declared-12528811#publisher=newsstand"
+            },
+            {
+              "url": "https://images.news18.com/ibnlive/uploads/2026/12/delhi-winters-2026-12-02ec7f9172596ce13567baa03e8f9f8e.png",
+              "page": "https://www.news18.com/india/at-2-8c-delhi-records-seasons-lowest-temperature-this-winter-cold-wave-alert-issued-10488591.html"
+            }
+          ]
         },
         {
           "headline": "ASI seeks probe into unauthorised DJ party at Agra Fort complex",
@@ -3333,6 +3347,187 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-17-moving",
+          "of": "india-17",
+          "story": "Delhi wakes to 2.8 degrees, its coldest morning of the winter",
+          "files": [
+            "data/editions/2026-12-30/india/17/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-30/india/17/moving-cover.jpg",
+          "poster": "data/editions/2026-12-30/india/17/moving-cover.jpg",
+          "small": "data/editions/2026-12-30/india/17/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-30/caption-india-17-moving.txt",
+          "alts": "",
+          "coverKey": "1|Coldest morning",
+          "drawn": "2026-12-30T05:37:39.390Z",
+          "seconds": 33,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-30T05:37:39.390Z",
+            "script": "The weather office has declared a cold wave in the capital and expects it to last about two more days.",
+            "headline": "Delhi wakes to 2.8 degrees, its coldest morning of the winter",
+            "figures": [
+              "2.8"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 23,
+            "signOff": "How cold is it where you are?",
+            "asked": "[null,null,null,{\"where\":\"Delhi · Wednesday\"}]",
+            "pagesAt": "2026-12-30T05:28:15.349Z",
+            "send": "someone in Delhi",
+            "better": [
+              "The voice is softer for sad news and brighter for good news",
+              "A file picture named for another country than the story's is not shown",
+              "An engraving or a painting of long ago is not shown as the place today",
+              "Wikipedia's photographs are shown whole and sharp, not as small copies",
+              "Film that anybody may use is fetched whole first, so it runs smoothly"
+            ],
+            "measured": {
+              "shot": 3.32,
+              "wpm": 169,
+              "sharp": 1280,
+              "asks": 2,
+              "mine": 0.47,
+              "twoshot": 1,
+              "dated": 1,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 1.46,
+              "quiet": false
+            },
+            "hook": "The thermometer at Palam fell to 2.8 degrees overnight.",
+            "strap": {
+              "where": "Delhi · Wednesday",
+              "on": 1,
+              "opens": 0
+            },
+            "heard": 0.9027777777777777,
+            "look": "top",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.4,
+                2
+              ],
+              [
+                7.5,
+                1
+              ],
+              [
+                10.6,
+                3
+              ],
+              [
+                13.9,
+                0
+              ],
+              [
+                16.7,
+                4
+              ],
+              [
+                20,
+                1
+              ],
+              [
+                22.9,
+                0
+              ],
+              [
+                25.4,
+                5
+              ],
+              [
+                27.6,
+                5
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.7,
+              10,
+              15.6,
+              21,
+              24.4
+            ],
+            "narration": "The thermometer at Palam fell to 2.8 degrees overnight. It was Wednesday morning in Delhi, and no day this winter had begun so cold. The weather office has declared a cold wave in the capital, and expects about two more days of it. A cold wave means the minimum is at least four and a half degrees below normal. The sky had cleared only hours after rain. Delhi's airport has asked passengers to check with their airlines before they set out.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Wednesday",
+                "kind": "number",
+                "big": "2.8°C",
+                "small": "at Palam, the winter's lowest",
+                "icon": "thermometer"
+              },
+              {
+                "say": 2,
+                "word": "declared",
+                "kind": "number",
+                "big": "2 more days",
+                "small": "how long the cold wave may last",
+                "icon": "snowflake"
+              },
+              {
+                "say": 3,
+                "word": "means",
+                "kind": "list",
+                "title": "What counts as a cold wave",
+                "items": [
+                  {
+                    "label": "4.5 to 6.4 degrees below normal"
+                  },
+                  {
+                    "label": "6.5 or more: a severe one"
+                  }
+                ]
+              },
+              {
+                "say": 5,
+                "word": "asked",
+                "kind": "list",
+                "title": "At the airport",
+                "items": [
+                  {
+                    "label": "Passengers told to check"
+                  },
+                  {
+                    "label": "With their airline, before leaving"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://c.ndtvimg.com/2026-12/ou1p9okpd_delhi-cold-wave-ani_625x300_30_December_26.jpeg",
+                "pageUrl": "https://www.ndtv.com/india-news/delhi-winter-delhi-cold-wave-delhi-temperature-delhi-records-coldest-winter-morning-at-2-8-degrees-cold-wave-declared-12528811#publisher=newsstand",
+                "look": "3f3f3f775f3f3f66",
+                "middle": "ff7f7ee33fefedc1"
+              },
+              {
+                "url": "https://images.news18.com/ibnlive/uploads/2026/12/delhi-winters-2026-12-02ec7f9172596ce13567baa03e8f9f8e.png",
+                "pageUrl": "https://www.news18.com/india/at-2-8c-delhi-records-seasons-lowest-temperature-this-winter-cold-wave-alert-issued-10488591.html",
+                "look": "0717373534353105",
+                "middle": "0b13f3f3b635f14b"
+              }
+            ],
+            "ear": {
+              "heard": 0.988,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -7317,7 +7512,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "11 of 22 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-30T05:34:46.177Z",
+  "revisedAt": "2026-12-30T05:37:39.390Z",
   "checkedAt": "2026-12-30T05:03:35.860Z",
   "toppedAt": "2026-12-30T05:03:35.860Z"
 }
