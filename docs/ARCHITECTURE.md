@@ -4431,8 +4431,11 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     Instagram's numbers: a Reel is shown to about 122 people and 55 in 100 leave within three seconds, so Instagram stops there (under 47
     travels; 8 went past a thousand). Of every 100 who saw one, 1.7 liked it, 0.2 sent it on, 0.1 saved it, and five comments came in all:
     nothing tells Instagram to show it again. By desk, the world's Reels and sport's lost 51 in 100 in three seconds, India's 60, science's
-    63, business's 77; on Facebook the world's middle Reel had 7 views to India's 3, and Threads' three best were all from abroad. Since the
-    day was cut to twelve Reels, Facebook's middle Reel went from 5 views to 35 and Threads' from 10 to 30. Instagram's own numbers stop on
+    63, business's 77; on Facebook the world's middle Reel had 7 views to India's 3, and Threads' three best were all from abroad. Facebook's
+    middle Reel went from 5 views to 35 and Threads' from 10 to 30 after the day was cut to twelve, and the owner was told the cut had done
+    it. *Put right the same night:* the numbers do not show that. Reels sent to Facebook between 2 and 6 pm India had a middle of 40 views
+    (39 of them) and at every other hour 3 (86), before the cut; the six counted after it had nearly all gone out at 3:45 pm. It looks like
+    the hour, and the hour has not been tried on its own yet. Instagram's own numbers stop on
     28 December: its reading key ran out, which only the owner can renew. *Changed that day:* one of the two Reels at each hour is the
     world's where one is ready (`choose`, `lib/auto.mjs`), and each list gets three of the world's told as Reels, two that can go by
     themselves. *Not mended:* nobody answers the question a Reel ends on; we cannot read or answer comments (no leave for it).

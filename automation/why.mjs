@@ -51,7 +51,7 @@ export function sayWhy(h) {
   if (hours.length > 1) out.push(`By the hour in India, fewest leaving: ${hours.slice(0, 3).map(x => `${clock(x)} ${x.left}`).join(', ')}; most: ${hours.slice(-2).reverse().map(x => `${clock(x)} ${x.left}`).join(', ')}.`);
   const why = [];
   if (h.left >= TRAVELS) why.push(`the opening: ${h.left} in 100 are gone in three seconds, so Instagram stops at its first ${h.shown} people`);
-  if (h.answered != null && h.answered < 0.2) why.push('nobody answers: a Reel with no comments is not shown again');
+  if (h.answered != null && h.answered < 0.2) why.push(`nobody answers: ${h.comments} comments in ${h.read} Reels`);
   if (h.sent != null && h.sent < 1) why.push('few send it on: under one in a hundred');
   if (why.length) out.push('What holds us back, in order: ' + why.map((w, i) => `${i + 1}. ${w}`).join('; ') + '.');
   return out;
