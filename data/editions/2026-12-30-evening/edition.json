@@ -4130,7 +4130,7 @@
           "alt": "A news card from @dailyvolex, headed INDIA NEWS. It reads: “Air force helicopters bring 195 people out of the snow in Kashmir and Ladakh”.",
           "ours": "Where snow had cut the roads in Kashmir and Ladakh, air force helicopters brought 195 people out and took 580 kilograms of food in.",
           "ownHeadline": true,
-          "coverLine": "195 flown out of the snow",
+          "coverLine": "195 flown out",
           "hook": "Helicopters hovered over a snowbound village and dropped food to it.",
           "told": [
             "It was Matayan in Drass, where the crews landed later to bring stranded people away.",
@@ -4143,7 +4143,7 @@
             "matters": "At least 23 people have died in the snow in Jammu and Kashmir, and seven more in Ladakh."
           },
           "development": "Helicopters have now brought 195 people out and taken 580 kilograms of food in.",
-          "toldAt": "2026-12-30T23:05:35.013Z",
+          "toldAt": "2026-12-30T23:36:00.707Z",
           "looked": [
             {
               "say": "Air force helicopters evacuated 195 civilians and airlifted 580 kg of rations in avalanche-hit Jammu and Kashmir and Ladakh, the Defence Ministry said on December 30, 2026; heavy snowfall had cut roads.",
@@ -4223,6 +4223,58 @@
               "page": "https://defencedirecteducation.com/2026/12/30/iaf-avalanche-rescue/",
               "file": true
             }
+          ],
+          "revised": 1,
+          "scenes": [
+            {
+              "say": 2,
+              "word": "195",
+              "kind": "list",
+              "title": "By December 30",
+              "items": [
+                {
+                  "label": "195 people flown out"
+                },
+                {
+                  "label": "580 kg of rations carried in"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "critically",
+              "kind": "people",
+              "title": "Flown to a doctor",
+              "parts": [
+                {
+                  "n": 6,
+                  "label": "from near Minamarg"
+                },
+                {
+                  "n": 26,
+                  "label": "from Gurez"
+                }
+              ]
+            }
+          ],
+          "pictureAt": [
+            {
+              "match": "WhatsApp-Image-2026-12-30-at-11.42.00",
+              "say": 1,
+              "word": "landed",
+              "again": true
+            },
+            {
+              "match": "iaf-chinook-civilians-boarding-snow",
+              "say": 4,
+              "word": "least",
+              "again": true
+            }
+          ],
+          "onlyPictures": [
+            "2026/12/IAF-1",
+            "WhatsApp-Image-2026-12-30-at-11.42.00",
+            "iaf-chinook-civilians-boarding-snow"
           ]
         }
       ],
@@ -15005,6 +15057,6 @@
     "5 of 44 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T23:26:33.279Z",
-  "revisedAt": "2026-12-30T23:34:58.997Z",
+  "revisedAt": "2026-12-30T23:36:00.707Z",
   "checkedAt": "2026-12-30T23:26:33.279Z"
 }
