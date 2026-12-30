@@ -4720,19 +4720,19 @@
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “A co-pilot faces trial for an axe attack on his Indian captain in mid-air”.",
           "ours": "UAE prosecutors say he meant to crash the Dubai to Tel Aviv flight; the wounded captain let others into the cockpit.",
           "ownHeadline": true,
-          "coverLine": "Cockpit axe attack",
-          "hook": "Struck with an axe, the captain still opened the cockpit door.",
+          "coverLine": "Cockpit attack",
+          "hook": "Struck with an axe, he still unlocked the door.",
           "told": [
-            "He is the Indian captain of a flydubai flight that was bound for Tel Aviv.",
-            "Prosecutors in the UAE say his co-pilot attacked him, and meant to crash the plane into the airport there.",
-            "The plane dived as they struggled, until the wounded captain unlocked the door and others overpowered the man.",
-            "His co-pilot is to stand trial for hijacking, attempted murder and promoting terrorism."
+            "He is an Indian pilot, in command of a flydubai flight that was bound for Tel Aviv.",
+            "Prosecutors in the UAE say his co-pilot attacked him, meaning to crash the plane into the airport there.",
+            "The aircraft dived as they struggled, until the wounded captain let others in and they overpowered the man.",
+            "Now he is to stand trial for hijacking, attempted murder and promoting terrorism."
           ],
           "whole": {
-            "news": "His co-pilot is to stand trial for hijacking, attempted murder and promoting terrorism.",
-            "matters": "Prosecutors in the UAE say his co-pilot attacked him, and meant to crash the plane into the airport there."
+            "news": "Now he is to stand trial for hijacking, attempted murder and promoting terrorism.",
+            "matters": "Prosecutors in the UAE say his co-pilot attacked him, meaning to crash the plane into the airport there."
           },
-          "toldAt": "2026-12-30T11:42:35.931Z",
+          "toldAt": "2026-12-30T12:15:22.017Z",
           "looked": [
             {
               "say": "The UAE's attorney general ordered a flydubai co-pilot to stand trial on charges including hijacking an aircraft, attempted murder and promoting terrorism; UAE officials have not named him.",
@@ -4765,16 +4765,17 @@
           ],
           "send": "someone who flies often",
           "picturePages": [
-            "now:https://www.ndtv.com/world-news/flydubai-co-pilot-who-attacked-smit-machchhar-to-face-trial-in-uae-for-attempted-murder-hijacking-12530374",
-            "now:https://www.arabnews.com/middle-east/uae-orders-trial-of-flydubai-co-pilot-over-suicide-crash-plan-in-israel-3018259",
             "now:https://english.punjabkesari.com/world/uae-flydubai-co-pilot-trial",
+            "now:https://www.arabnews.com/middle-east/uae-orders-trial-of-flydubai-co-pilot-over-suicide-crash-plan-in-israel-3018259",
             "now:https://thedailyjagran.com/world/news/flydubai-hijacking-uae-attorney-general-orders-trial-in-flydubai-hijacking-terror-case-10341894",
-            "https://en.wikipedia.org/wiki/Flydubai"
+            "https://en.wikipedia.org/wiki/Flydubai",
+            "https://en.wikipedia.org/wiki/Ben_Gurion_Airport",
+            "https://en.wikipedia.org/wiki/Dubai_International_Airport"
           ],
           "scenes": [
             {
               "say": 1,
-              "word": "captain",
+              "word": "pilot",
               "kind": "number",
               "big": "Dubai to Tel Aviv",
               "small": "the flight he was commanding",
@@ -4801,13 +4802,13 @@
               "title": "In the cockpit",
               "items": [
                 {
-                  "label": "The plane dived"
+                  "label": "The aircraft dived"
                 },
                 {
-                  "label": "The captain unlocked the door"
+                  "label": "The captain let others in"
                 },
                 {
-                  "label": "Others overpowered the man"
+                  "label": "They overpowered the man"
                 }
               ]
             },
@@ -4834,7 +4835,7 @@
           "backdrop": "editorial",
           "where": "none",
           "carriedFrom": "2026-12-30-midday world-15",
-          "revised": 1,
+          "revised": 2,
           "moving": {
             "at": "2026-12-30T12:07:04.556Z",
             "made": "world-9-moving"
@@ -4853,6 +4854,15 @@
               "url": "https://cdn3.wionews.com/prod/wion/images/2026/20261230/image-1798624597682.png?imwidth=1200&imheight=900",
               "page": "https://www.wionews.com/world/uae-orders-trial-of-flydubai-co-pilot-who-attacked-indian-captain-smit-machchhar-1798624287150"
             }
+          ],
+          "pagesAt": "2026-12-30T12:15:22.145Z",
+          "openWith": "vAdkhXfG",
+          "onlyPictures": [
+            "vAdkhXfG",
+            "FlyDubai_737",
+            "Ben_Gurion",
+            "Dubai_International",
+            "Dubai_Airport"
           ]
         }
       ],
@@ -6742,6 +6752,6 @@
     "3 of 18 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T12:06:25.238Z",
-  "revisedAt": "2026-12-30T12:13:14.502Z",
+  "revisedAt": "2026-12-30T12:15:22.017Z",
   "checkedAt": "2026-12-30T12:06:25.238Z"
 }
