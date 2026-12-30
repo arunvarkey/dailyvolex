@@ -6545,7 +6545,7 @@
         },
         {
           "headline": "The biggest prisoner exchange of the Ukraine war reaches its last stage",
-          "display": "The biggest prisoner exchange of the Ukraine war reaches its last stage",
+          "display": "A second day of prisoner swaps is due in Belarus, and another on January 7",
           "original": "Russia, Ukraine begin final stage of prisoner swap",
           "truncated": false,
           "lostAttribution": false,
@@ -6609,22 +6609,22 @@
           "score": 10,
           "addedAt": "2026-12-30T14:31:53.843Z",
           "layout": "breaking",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “The biggest prisoner exchange of the Ukraine war reaches its last stage”.",
-          "ours": "Russia and Ukraine are each to free 700 prisoners of war in Belarus on December 30 and 31, the end of a deal covering about 3,400.",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “A second day of prisoner swaps is due in Belarus, and another on January 7”.",
+          "ours": "Russia and Ukraine each freed 350 prisoners of war on December 30, with 350 more due from each on December 31.",
           "ownHeadline": true,
-          "coverLine": "700 prisoners each",
-          "hook": "Russia and Ukraine agreed to free 700 prisoners each in Belarus.",
+          "coverLine": "350 prisoners each",
+          "hook": "On Wednesday 350 prisoners of war from each side went home.",
           "told": [
-            "The handover is spread over December 30 and 31, and Russian state media say it has begun.",
-            "It is the last stage of a deal reached in Abu Dhabi, with the United States as go-between.",
-            "In all, about 3,400 prisoners of war go home, the largest exchange of the war.",
-            "A 48-hour New Year truce is due to follow, though Russian missiles hit Kyiv only hours before it."
+            "As many again are due to follow on December 31, making 700 from each side in two days.",
+            "The United States and the United Arab Emirates helped to arrange it, in talks held in Abu Dhabi.",
+            "A senior Ukrainian lawmaker says another exchange is planned for January 7, taking the total to 4,400.",
+            "Hours after the handover a 48-hour New Year truce was due to begin, following a night of Russian missile and drone strikes."
           ],
           "whole": {
-            "news": "The handover is spread over December 30 and 31, and Russian state media say it has begun.",
-            "matters": "In all, about 3,400 prisoners of war go home, the largest exchange of the war."
+            "news": "As many again are due to follow on December 31, making 700 from each side in two days.",
+            "matters": "A senior Ukrainian lawmaker says another exchange is planned for January 7, taking the total to 4,400."
           },
-          "toldAt": "2026-12-30T14:31:53.843Z",
+          "toldAt": "2026-12-30T17:25:19.592Z",
           "looked": [
             {
               "say": "Russia and Ukraine are to exchange 700 prisoners of war from each side in Belarus on December 30 and 31, 2026; both sides confirmed the exchange, and Russian state news agencies said it had begun on Wednesday.",
@@ -6653,6 +6653,27 @@
                 "https://newsukraine.rbc.ua/news/one-dead-in-kyiv-region-four-injured-in-capital-1798611841.html",
                 "https://news.az/news/ukraine-war-latest-casualties-reported-as-russia-strikes-kyiv-ahead-of-new-year-ceasefire"
               ]
+            },
+            {
+              "say": "Russia and Ukraine exchanged 350 prisoners of war from each side on Wednesday, December 30, 2026, in an operation in Belarus; the United States and the United Arab Emirates helped broker the exchange.",
+              "from": [
+                "https://www.pbs.org/newshour/world/russia-and-ukraine-begin-prisoner-swap-before-brief-holiday-ceasefire-begins",
+                "https://www.euronews.com/2026/12/30/russia-and-ukraine-exchange-700-prisoners-of-war-ahead-of-new-year-truce"
+              ]
+            },
+            {
+              "say": "A similar exchange of 350 from each side is expected on Thursday, December 31, completing the 700 from each side announced for the two days.",
+              "from": [
+                "https://axios.com/2026/12/30/trump-putin-prisoner-exchange-ceasefire",
+                "https://www.cbsnews.com/news/ukraine-russia-prisoner-of-war-exchange-deadly-strikes-ahead-of-truce/"
+              ]
+            },
+            {
+              "say": "A further exchange is planned for January 7, 2027, a senior Ukrainian lawmaker, Davyd Arakhamia, said; it would raise the total to 4,400 people, 2,200 from each side.",
+              "from": [
+                "https://www.local10.com/news/world/2026/12/30/russia-and-ukraine-swap-more-prisoners-despite-mutual-attacks-and-before-brief-ceasefire-begins/",
+                "https://www.euronews.com/2026/12/30/russia-and-ukraine-exchange-700-prisoners-of-war-ahead-of-new-year-truce"
+              ]
             }
           ],
           "send": "someone following the war",
@@ -6666,43 +6687,43 @@
           "scenes": [
             {
               "say": 1,
-              "word": "spread",
+              "word": "making",
               "kind": "number",
               "big": "700 each",
-              "small": "prisoners of war, over two days",
+              "small": "in two days, 350 at a time",
               "icon": "users"
             },
             {
               "say": 2,
-              "word": "deal",
+              "word": "arrange",
               "kind": "list",
-              "title": "The deal",
+              "title": "Who arranged it",
               "items": [
                 {
-                  "label": "Reached in Abu Dhabi"
+                  "label": "The United States"
                 },
                 {
-                  "label": "The United States as go-between"
+                  "label": "The United Arab Emirates"
                 },
                 {
-                  "label": "Handover in Belarus"
+                  "label": "Talks held in Abu Dhabi"
                 }
               ]
             },
             {
               "say": 3,
-              "word": "prisoners",
+              "word": "planned",
               "kind": "number",
-              "big": "3,400",
-              "small": "prisoners going home in all",
-              "icon": "handshake"
+              "big": "7 January",
+              "small": "another exchange is planned",
+              "icon": "calendar"
             },
             {
               "say": 4,
               "word": "truce",
               "kind": "number",
               "big": "48 hours",
-              "small": "the New Year truce due to follow",
+              "small": "the New Year truce due that night",
               "icon": "clock"
             }
           ],
@@ -6766,12 +6787,12 @@
             {
               "match": "b8653713",
               "say": 1,
-              "word": "media"
+              "word": "again"
             },
             {
               "match": "865233",
               "say": 4,
-              "word": "hours"
+              "word": "night"
             }
           ],
           "openWith": "238425",
@@ -6787,7 +6808,8 @@
             "https://www.thenationalnews.com/resizer/v2/3KB76EL52J6GBYSCMPEJVSIH2Q.jpg?auth=db8e7d30c559bb404b9ec43896a5836e7ca65ac78d3ac2e2ed02a16fd5447c13&smart=true&width=1200&height=630",
             "https://uimg.pravda.com.ua/buckets/upstatic/images/doc/9/1/986483/913ea41df33896b3eec78e837ce5d352.jpeg?w=1200&q=85&stamp=1798559948",
             "https://images.moneycontrol.com/static-mcnews/2026/12/20261230144720_Trump-New-014.jpg"
-          ]
+          ],
+          "revised": 6
         },
         {
           "headline": "Bishop says more than 30 Christians beheaded in Mozambique",
@@ -9125,7 +9147,7 @@
         {
           "kind": "carousel",
           "id": "world-10",
-          "story": "The biggest prisoner exchange of the Ukraine war reaches its last stage",
+          "story": "A second day of prisoner swaps is due in Belarus, and another on January 7",
           "files": [
             "data/editions/2026-12-30-evening/world/10/slide-1.jpg",
             "data/editions/2026-12-30-evening/world/10/slide-2.jpg",
@@ -9134,7 +9156,7 @@
           ],
           "cover": "data/editions/2026-12-30-evening/world/10/slide-1.jpg",
           "small": "data/editions/2026-12-30-evening/world/10/small.jpg",
-          "drawn": "2026-12-30T14:31:58.309Z",
+          "drawn": "2026-12-30T17:25:06.527Z",
           "alts": "data/editions/2026-12-30-evening/world/10/alt.json",
           "caption": "data/editions/2026-12-30-evening/caption-world-10.txt",
           "commentOn": "",
@@ -9145,7 +9167,7 @@
           "kind": "video",
           "id": "world-10-moving",
           "of": "world-10",
-          "story": "The biggest prisoner exchange of the Ukraine war reaches its last stage",
+          "story": "A second day of prisoner swaps is due in Belarus, and another on January 7",
           "files": [
             "data/editions/2026-12-30-evening/world/10/moving.mp4"
           ],
@@ -9157,7 +9179,7 @@
           "coverKey": "1|700 prisoners each",
           "drawn": "2026-12-30T15:07:50.369Z",
           "seconds": 32,
-          "checked": "2026-12-30T15:08:36.095Z",
+          "checked": null,
           "motion": {
             "made": "2026-12-30T15:07:50.369Z",
             "script": "Russia and Ukraine are each to free 700 prisoners of war in Belarus on December 30 and 31, the end of a deal covering about 3,400.",
@@ -12193,6 +12215,6 @@
     "5 of 34 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T16:26:09.034Z",
-  "revisedAt": "2026-12-30T17:05:13.057Z",
+  "revisedAt": "2026-12-30T17:25:19.592Z",
   "checkedAt": "2026-12-30T16:26:09.034Z"
 }
