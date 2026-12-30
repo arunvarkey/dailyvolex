@@ -349,7 +349,7 @@ export function underAnother(pictures = [], shown = [], partsAt = [], story = {}
 export function leadUnderAnother(shown = [], partsAt = [], story = {}, lead = null) {
   if (!lead?.name || !partsAt.length || !shown.length) return [];
   const lines = [story.hook || '', ...(story.told || [])], people = new Set(), NAME = /((?:\b[\p{Ll}]+\s+)?)(\p{Lu}[\p{L}'’-]+(?:\s+\p{Lu}[\p{L}'’-]+)+)/gu;
-  for (const line of lines) for (const [, before, name] of line.matchAll(NAME)) if (!/^(?:the|in|at|from|near|of|to|across|for)\s+$/i.test(before)) people.add(name);
+  for (const line of lines) for (const [, before, name] of line.matchAll(NAME)) if (!/^(?:the|in|at|from|near|of|to|across|for|against|versus|beat|beats|beating)\s+$/i.test(before)) people.add(name);
   const last = n => n.split(/\s+/).pop(), mine = [lead.name, last(lead.name)];
   const others = [...people].filter(n => !slugOf(lead.name).includes(slugOf(n)) && !slugOf(n).includes(slugOf(lead.name)) && last(n) !== last(lead.name));
   const opening = shown[0]?.[1], out = [];

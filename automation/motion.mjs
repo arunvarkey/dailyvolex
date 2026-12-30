@@ -64,7 +64,7 @@ import { fetchFeed } from './lib/rss.mjs';
 import { lettered, wordsOn } from './lib/letters.mjs';
 import { isPng, pngsLast, PNG_WHILE, coverageFeeds, otherReports, isStockish, isPlate, plateAsked, oldPrint, fileWanted, fileByAddress } from './lib/newspics.mjs';
 import { downloadImage, WIKIMEDIA } from './lib/imagery.mjs';
-import { fromElsewhere } from './lib/countries.mjs';
+import { fromElsewhere, countriesIn } from './lib/countries.mjs';
 import { seamOf } from './lib/seam.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
@@ -1596,7 +1596,7 @@ async function review() {
     const when = i => { const c = m.shown || [], at = c.map(([t, k], j) => (k === i ? `${Math.round(t)}–${Math.round(c[j + 1]?.[0] ?? p.seconds)} s` : null)).filter(Boolean); return c.length ? ` (${at.join(', ') || 'not shown'})` : ''; };
     (m.pictures || []).forEach((x, i) => say(`   picture ${i}${x.who ? ` [${x.who}]` : x.file ? ' [FILE]' : ''}${when(i)}: ${x.url}  (${x.pageUrl || '-'})`));
     if (p.motion) (m.pictures || []).forEach((x, i) => { const other = namesAnother(x.url, x.pageUrl, story); if (other) say(`   🟠 picture ${i}: its own name says “${other}”, who is not in the story: look who it is (motion.mjs --drop)`); });
-    if (p.motion) leadUnderAnother(m.shown, m.partsAt, story, whoLeads(p.motion.headline)).forEach(u => say(`   🟠 picture ${u.picture} opened it as the one the story is about, and comes again over words about ${u.who}: “${u.line.slice(0, 90)}” (scenes.mjs --at puts ${u.who.split(' ').pop()}'s own there)`));
+    if (p.motion) leadUnderAnother(m.shown, m.partsAt, story, whoLeads(p.motion.headline)).filter(u => !countriesIn(u.who).size).forEach(u => say(`   🟠 picture ${u.picture} opened it as the one the story is about, and comes again over words about ${u.who}: “${u.line.slice(0, 90)}” (scenes.mjs --at puts ${u.who.split(' ').pop()}'s own there)`));
     others.filter(u => !u.sure).forEach(u => say(`   🟠 picture ${u.picture} may be of ${u.who}: its page is headed with that name, and it stands over “${u.line.slice(0, 90)}” (scenes.mjs --at)`));
     if (p.motion) for (const b of underTheBlamed(await readJson(join(ROOT, dirname(p.files[0]), VOICE_FILE), null), m.shown || [], (m.pictures || []).length)) say(`   🟠 as it says “${b.words}”: picture ${b.pictures.join(', ')}. Nobody in ${b.pictures.length > 1 ? 'them' : 'it'} may be taken for them (scenes.mjs --set a drawing there, or --at another)`);
     say(`   frames: ${sheet}`);

@@ -13048,7 +13048,7 @@ ok('and the word above the headline follows the desk',
   ok('a picture whose own name says another country than the story is passed over, and one that says none, or its own, is not', fromElsewhere(gaza, yemen)?.join() === 'Palestine'
     && !fromElsewhere('https://a.com/2026-12-27T163257Z_1_RTROPTP_3_IRAN-CRISIS-YEMEN-TAIZ.JPG', yemen) && !fromElsewhere('https://a.com/11-killed-reported-saudi-strike.jpg', yemen) && !fromElsewhere('https://a.com/live/gaza/19265-7005.jpg', yemen)
     && !fromElsewhere('https://a.com/rashford-england.jpg', { headline: 'Rashford scores for Manchester United at last' }) && !fromElsewhere('https://a.com/dinner-turkey.jpg', yemen)
-    && /g\.file && !g\.named \? null : tries\.filter/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')) && /import \{ fromElsewhere \} from '\.\/lib\/countries\.mjs'/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')));
+    && /g\.file && !g\.named \? null : tries\.filter/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')) && /import \{ fromElsewhere, countriesIn \} from '\.\/lib\/countries\.mjs'/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')));
 }
 
 /* Vaidehee Chaudhari's picture over Sahaja Yamalapalli's title, off a page that named them both (2026-12-27). */
@@ -13067,7 +13067,7 @@ ok('and the word above the headline follows the desk',
     const st = { hook: 'One innings of 137 more than doubled the gap.', told: ['She is Smriti Mandhana, India\'s captain.', 'India won 3-0, and she put on 255 runs with Shafali Verma in the final game.', 'Verma made 131 that day, and climbed ten places to 37th.', 'The next series is in March.'] };
     const at = [0.4, 4, 10, 18, 25], said = shown => leadUnderAnother(shown, at, st, who).map(x => [x.picture, x.who, st.told.indexOf(x.line)]);
     return JSON.stringify(said([[0, 0], [4, 0], [10, 1], [22, 0]])) === '[[0,"Shafali Verma",2]]' && !said([[0, 0], [4, 0], [26, 0]]).length && !said([[0, 0], [20, 1]]).length
-      && !leadUnderAnother([[0, 0], [22, 0]], at, st, null).length && /leadUnderAnother\(m\.shown, m\.partsAt, story, whoLeads\(p\.motion\.headline\)\)/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')); })());
+      && !leadUnderAnother([[0, 0], [22, 0]], at, st, null).length && !leadUnderAnother([[0, 0], [6, 0]], [0.4, 4], { hook: 'h', told: ['Her hundred in the last match against South Africa stretched her lead.'] }, who).length && /leadUnderAnother\(m\.shown, m\.partsAt, story, whoLeads\(p\.motion\.headline\)\)\.filter\(u => !countriesIn\(u\.who\)\.size\)/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')); })());
 }
 {
   const { namesAnother } = await import('./lib/motion.mjs'), page = 'https://www.indiasportshub.com/articles/vaidehee-chaudhari-sahaja-yamalapalli-lead-18-strong-indian-challenge-at-pune-itf-w35';
