@@ -58,7 +58,7 @@ import { BOT_AGENT } from './lib/agent.mjs';
 import { score, wav } from './lib/score.mjs';
 import { imagesFromArticle, isFurniture, biggerVariants } from './lib/articleimage.mjs';
 import { filmKey, filmsAmong } from './lib/freefilm.mjs';
-import { waitsFor, toMind, nextAt, sayTime, asTold } from './lib/auto.mjs';
+import { tapFor, isBig, LOOKED_HOURS, toMind, nextAt, sayTime, asTold } from './lib/auto.mjs';
 import { finder, nameIn, willNotBeRead } from './lib/roundabout.mjs';
 import { fetchFeed } from './lib/rss.mjs';
 import { lettered, wordsOn } from './lib/letters.mjs';
@@ -1619,11 +1619,11 @@ async function review() {
 /* May it go out by itself, when the owner has auto-post on (lib/auto.mjs)? Never where its words are of a death, a crime,
    an arrest, politics or somebody accused; and where they are not, only on the word of whoever looked at it. */
 function aloneOrNot(edition, p, yes, now) {
-  const story = find(edition, p.of)?.story, why = p.motion ? waitsFor(story, p) : [{ what: 'a 5 Ws Reel', word: '' }], mind = toMind(story, p);
+  const story = find(edition, p.of)?.story, why = p.motion ? tapFor(story, p) : [{ what: 'a 5 Ws Reel', word: '' }], mind = toMind(story, p);
   delete p.alone;
   if (why.length) { say(`${p.id}: waits for the owner's tap — ${why.map(w => `${w.what}${w.word ? ` (“${w.word}”)` : ''}`).join(', ')}`); return false; }
   if (yes) p.alone = now;
-  say(`${p.id}: ${yes ? 'may go out by itself, at an hour of auto-post' : 'waits for the owner\'s tap. If nobody in it dies, is hurt, accused or charged and it is not politics: --alone'}${mind.length ? ` — mind: ${mind.join(', ')}` : ''}`);
+  say(`${p.id}: ${yes ? `may go out by itself, at an hour of auto-post${isBig(story, p) ? ` — world politics: only within ${LOOKED_HOURS} hours of this look, so look it up and pass it again before its hour` : ''}` : 'waits for the owner\'s tap. If nobody in it dies, is hurt, accused or charged and it is not politics: --alone'}${mind.length ? ` — mind: ${mind.join(', ')}` : ''}`);
   return yes;
 }
 /* The mark by itself, on one passed already, and taken back: --alone, --tap --edition <id> --reels world-11-moving

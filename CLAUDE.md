@@ -135,6 +135,12 @@ The rules below win over them, and nothing is ever made up.
   that fails turns it all off. The words that make a story wait are never loosened to let
   one through. (2026-12-25: "Also i want you to start posting by yourself": drawn Reels go by themselves too
   since then, and every Reel that may go alone is marked so when it is passed.)
+- **World politics goes by itself** (30 December 2026: "automate everything you can do as you please … i want a lot of followers and
+  views and comments", taken as the yes to "May world politics Reels go out by themselves?", and the owner told so). Only the world's
+  politics and the rulings of courts abroad (`tapFor`, `lib/auto.mjs`), and only within three hours of its being looked up again and
+  passed. Still the owner's tap: a death, anybody hurt, a military strike, war, a crime or somebody accused, faith, a child, and
+  anything of India's or Pakistan's politics. It ends the moment the owner says so. Not in it, ever: followers bought, likes or
+  comments made by machine, other people's pages written on.
 - Never ask for a key or token, and never put one in code, a commit or a log.
 - Nothing that costs money.
 - No newsroom's name on anything published, and nothing about how the channel
@@ -171,7 +177,8 @@ The rules below win over them, and nothing is ever made up.
 - **More international news** (30 December 2026: "I think we need to stick to international news more"; before it, 26 December: "Where are all
   the international news"). Of the two Reels at each hour one is the world's where one is ready (`choose`, `lib/auto.mjs`): India's first, then
   the world's, and sport or the rest only where one of them has none. Every list gets more of the world told as Reels, and every check looks
-  abroad first for what can go by itself. War, politics and deaths abroad still wait for the owner's tap, until the owner says otherwise.
+  abroad first for what can go by itself. War and deaths abroad still wait for the owner's tap; politics abroad
+  goes by itself since that night (section 3).
 - **The 12 best Reels a day** (29 December 2026: "Yes, 12 best a day", to "Shall I cut down to the 12 best Reels a day?"; 25 to 32 had gone out, and the
   numbers below say what each opening is worth). At least six of India, two of sport with one of them India's, the world only where it is big. The time
   saved goes into the opening. Auto-post stops at twelve in India's day, the owner's own taps counted (`TWELVE_A_DAY`, `lib/auto.mjs`); a tap is never

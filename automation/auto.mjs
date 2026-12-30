@@ -17,7 +17,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readJson } from './lib/store.mjs';
 import { lineUp, reelsOf } from './lib/board.mjs';
-import { EMPTY, asTold, choose, freeToGo, hourDue, nextHour, noticeOf, parseAsk, sayHours, sayTime, setTo, standing, stillGoes, stopFor, takeUp, toMind, waitsFor, TWELVE_A_DAY } from './lib/auto.mjs';
+import { EMPTY, asTold, choose, freeToGo, hourDue, nextHour, noticeOf, parseAsk, sayHours, sayTime, setTo, standing, stillGoes, stopFor, takeUp, toMind, tapFor, isBig, TWELVE_A_DAY } from './lib/auto.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FILE = 'data/auto.json';
@@ -36,8 +36,8 @@ async function shelf(now) {
   const waiting = lineUp({ held, ledger, editions, now });
   const ready = reelsOf({ editions, ledger, waiting, now }).ready.map(r => {
     const s = editions.find(e => e.id === r.edition).sections.find(x => (x.posts || []).some(p => p.id === r.id)), post = s.posts.find(p => p.id === r.id);
-    const story = (s.stories || []).find(x => (x.display || x.headline) === post.story), why = waitsFor(story, post);
-    return { ...r, why, waits: why.length > 0, old: !asTold(story, post), mind: toMind(story, post) };
+    const story = (s.stories || []).find(x => (x.display || x.headline) === post.story), why = tapFor(story, post);
+    return { ...r, big: isBig(story, post), checked: post.checked, why, waits: why.length > 0, old: !asTold(story, post), mind: toMind(story, post) };
   });
   // The day's Reels, out and lined up, whoever sent them: no more than twelve go in a day (lib/auto.mjs, TWELVE_A_DAY).
   const out = [...ledger.filter(r => r.kind === 'video' && r.posted).slice(0, 80).map(r => ({ at: r.posted, section: r.section })),

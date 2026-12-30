@@ -4471,6 +4471,15 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     office had meant its own main stations. The list of words the tools ask to have looked up outside a story's reports (`toLookUp`,
     `lib/ours.mjs`) had "biggest" and "oldest" and not "coldest"; it now has the weather's and the disasters' as well.
 
+279. **World politics goes by itself, looked at within three hours (30 December 2026).** The owner: "automate everything you can do as you please … i want
+    a lot of followers and views and comments". What spreads is the big story opened well, and every big story waited for a tap: that evening six
+    Reels of the world's largest stories lay in the app while a hippo calf and a puppy were next to go. `tapFor` (`lib/auto.mjs`) lets the
+    world's politics and rulings of courts abroad through, and nothing else: death, hurt, war, any "strike", a crime, somebody accused, faith,
+    a child, and whatever names India or Pakistan or their politicians still wait. Of the eleven Reels waiting when it was written, it let
+    none through, all being of war or crime: it changes what comes, not what was there. A big story is chosen before a light one of the
+    world's, and only if it was looked up and passed in the three hours before (`LOOKED_HOURS`; four when the run itself starts), because
+    a prisoner exchange told that afternoon as "the last stage" was overtaken in three. To take it back: `tapFor` returns `waitsFor`.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -136,6 +136,23 @@ export function waitsFor(story, post = null, drawnAlone = DRAWN_ALONE) {
   return WAITS.map(([what, any, exact]) => ({ what, word: (any.exec(text) || (exact && exact.exec(text)) || [])[0] || '' })).filter(x => x.word);
 }
 
+/* World politics and rulings of courts abroad go by themselves ("automate everything you can do as you please … i want a lot of followers and views", the
+   owner, 30 December 2026, to "May world politics Reels go out by themselves?"): of the Reels people stayed with, the big stories had a middle of 453 views
+   and the light ones 130. Only that: a death, a crime, somebody accused, war, faith or a child in it still waits, and so does anything with India or
+   Pakistan in it, and any word "strike", which is as often bombs as it is workers. And it was looked at within LOOKED_HOURS of its hour: such a
+   story is overtaken in an afternoon (the prisoner exchange of the same day, in three hours). */
+const HOME = /\b(?:India\w*|Bharat|Delhi|Kashmir\w*|Pakistan\w*|BJP|Modi|Gandhi|Kejriwal|Lok Sabha|Rajya Sabha)\b/i, STRIKES = /\bstrikes?\b/i, RULING = /^(?:courts?|judges?|verdict|lawsuit|sued?|suing)$/i;
+export const LOOKED_HOURS = 3;
+export function tapFor(story, post = null) {
+  const why = waitsFor(story, post), text = wordsOf(story, post);
+  if (!why.length || story?.section !== 'world' || HOME.test(text) || STRIKES.test(text)) return why;
+  const ruling = (text.match(new RegExp(WAITS[1][1].source, 'gi')) || []).every(w => RULING.test(w));
+  return why.filter(w => w.what !== 'politics' && !(w.what === WAITS[1][0] && ruling));
+}
+/* One of those: a big story that goes by itself, and only when it was looked at lately. */
+export const isBig = (story, post = null) => waitsFor(story, post).length > 0 && !tapFor(story, post).length;
+const lookedAt = (checked, at, hours) => ms(at) - ms(checked || 0) <= hours * HOUR;
+
 /* Is the film the story as it is told now? One told again — it had moved on — has a Reel that says the old thing until it is made again.
    Its opening line is asked too: "For 45 years, nobody …" was put right to "since 1979" with not a word of the telling changed, and the
    film that still said 45 could have been passed, or tapped (2026-12-26). Of 76 Reels of four days, it finds the three told again that hour. */
@@ -144,6 +161,7 @@ export const asTold = (story, post) => { const said = String(post?.motion?.narra
 /* May this one go by itself at `at`? `ready` is a Reel of lib/board.mjs's shelf: looked at, not out, not lined up,
    not withdrawn, its story not told by another Reel. */
 export const freeToGo = (r, at = Date.now()) => !!r && r.kind === 'reel' && !!r.alone && !r.again && !r.waits && !r.old
+  && !(r.big && !lookedAt(r.checked, at, LOOKED_HOURS))
   && ms(at) - ms(r.made || 0) < FRESH_HOURS * HOUR && ms(at) >= ms(r.made || 0) && !(r.by && ms(at) > ms(r.by));
 /* "17:00" as India's next five o'clock: when a Reel is no use any more (motion.mjs --by). */
 export const nextAt = (h, now = Date.now()) => { if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(String(h || ''))) return null; const t = atOf(midnight(now), h); return new Date(t > ms(now) ? t : t + DAY).toISOString(); };
@@ -164,7 +182,7 @@ export function choose({ ready = [], at, each = 1, lined = [], state = null, out
   const home = () => today.concat(out).filter(x => x.section === 'india').length * 2 < today.length + out.length + 1;
   /* "I think we need to stick to international news more" (the owner, 30 December 2026): where India's has gone first, or has none, the
      next place is the world's where one is ready; sport and the rest fill a place only where neither has one. */
-  const desk = s => free.findIndex(r => !r.by && r.section === s && !out.some(o => o.section === s));
+  const desk = s => { const is = r => !r.by && r.section === s && !out.some(o => o.section === s), big = free.findIndex(r => is(r) && r.big); return big >= 0 ? big : free.findIndex(is); };   // a big story before a light one
   while (out.length < want && free.length) {
     const india = !free[0].by && home() ? desk('india') : -1, world = india < 0 && !free[0].by ? desk('world') : -1;
     const i = india >= 0 ? india : world >= 0 ? world : free.findIndex(r => !out.some(o => o.section === r.section));
@@ -195,7 +213,8 @@ export function stillGoes({ state, said, notice, owner, story, post, now = Date.
   if (story.goBy && ms(now) > ms(story.goBy) + IN_TIME) return { go: false, why: `it was only for before ${sayTime(story.goBy)}` };
   if (!post.checked || !post.alone) return { go: false, why: 'it was made again, or is to wait for your tap' };
   if (!asTold(story, post)) return { go: false, why: 'its story has moved on, and it is being made again' };
-  const waits = waitsFor(story, post);
+  const waits = tapFor(story, post);
+  if (!waits.length && isBig(story, post) && !lookedAt(post.checked, now, LOOKED_HOURS + 1)) return { go: false, why: `it is world politics, and was not looked at in the last ${LOOKED_HOURS} hours` };
   if (waits.length) return { go: false, why: `it is about ${waits[0].what} (“${waits[0].word}”), and those wait for your tap` };
   return { go: true };
 }

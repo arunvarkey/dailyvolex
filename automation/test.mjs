@@ -12696,6 +12696,18 @@ ok('and the word above the headline follows the desk',
   ok('and a story of none of those does not', ['Mistletoe has more DNA than anything else ever fully read', 'Fraser-McGurk hits the fastest century, off 32 balls', 'Wales has a rainforest, and £13m has just been raised to save it',
     'India’s first astronaut flight is now planned for 2028', 'The first woman CEO of a state cricket body', 'El Nino will be at its strongest in January'].every(x => !A.waitsFor(say(x)).length)
     && A.toMind(say('It was told to the Lok Sabha')).join() === 'lok sabha');
+  { const w = (display, told = [], section = 'world') => ({ display, told, section }), free = (...a) => A.tapFor(w(...a)).length === 0;   // "automate everything you can do as you please" (the owner, 30 December 2026)
+    ok('world politics and a ruling abroad go by themselves', free('Taiwan answers Trump: Taiwan is Taiwan') && free('Spain’s king asks the opposition leader to form a government') && free('A court in Seoul orders a chairman to pay')
+      && A.isBig(w('Taiwan answers Trump: Taiwan is Taiwan')) && !A.isBig(w('A turtle comes home')));
+    ok('and nothing else of what waits: deaths, crimes, the accused, war, faith, a child, India or Pakistan, or the word strike', !free('Trump says two were killed') && !free('A judge sentenced the former president') && !free('The president is accused of fraud')
+      && !free('Trump sends troops') && !free('US strikes on Havana: Trump speaks') && !free('Trump calls Modi') && !free('Pakistan’s president resigns') && !free('The Pope’s church and the president') && !free('A court rules on a child')
+      && !free('Farmers in Delhi vote') && !free('The minister opens a bridge', [], 'india') && !free('The party wins the vote', [], 'india') && !free('Trump speaks', ['Three were hurt.']));
+    const T = day + '01:30:00Z', big = { big: true, checked: day + '00:00:00Z' };
+    ok('a big story goes only when it was looked at within three hours, and before a light one', go([reel('w', 'world'), reel('b', 'world', big), reel('s', 'sports')]) === 'b,s' && go([reel('w', 'world'), reel('b', 'world', { big: true, checked: '2026-12-23T20:00:00Z' })]) === 'w'
+      && A.freeToGo(reel('b', 'world', big), T) && !A.freeToGo(reel('b', 'world', big), day + '05:00:00Z'));
+    const st = { ...w('Trump calls Taiwan part of China', ['Taiwan says no.']) }, po = c => ({ checked: c, alone: 'x', motion: { narration: 'Taiwan says no.' } });
+    const g = c => A.stillGoes({ state: on, said: { on: true }, notice: { state: 'open' }, owner: 'o', story: st, post: po(c), now: T });
+    ok('and it is asked again in the minute before', g(day + '00:00:00Z').go === true && /not looked at/.test(g('2026-12-23T20:00:00Z').why || '')); }
   const film = { checked: 'x', alone: 'x', motion: { narration: 'It rained. It will rain again.' } }, tale = { display: 'Rain', told: ['It rained.'] };
   const still = o => A.stillGoes({ state: on, said: asked, notice: { state: 'open', comments: [] }, owner: 'owner', story: tale, post: film, ...o });
   ok('in the minute before it is sent it goes only if everything still stands', still({}).go === true && !still({ said: { on: false } }).go && !still({ state: A.stopFor(on, 'x') }).go && !still({ state: { ...on, on: false } }).go
