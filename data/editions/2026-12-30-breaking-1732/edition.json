@@ -1,0 +1,466 @@
+{
+  "id": "2026-12-30-breaking-1732",
+  "kind": "breaking",
+  "builtAt": "2026-12-30T17:32:18.364Z",
+  "pool": 2084,
+  "feedErrors": [
+    "gnews-business: HTTP 429"
+  ],
+  "refusals": {
+    "read": 2084,
+    "published": 1,
+    "refused": 1849,
+    "consideredNotChosen": 234,
+    "byRule": {
+      "older than the window": {
+        "count": 1783,
+        "samples": [
+          {
+            "title": "Cubans tell of anxiety and fears over what could follow US strikes",
+            "source": "BBC News"
+          },
+          {
+            "title": "South Korea set to end year with no foreign adoptions, for first time in 70 years",
+            "source": "BBC News"
+          },
+          {
+            "title": "Resident investigated after eight killed in German building collapse",
+            "source": "BBC News"
+          },
+          {
+            "title": "Co-pilot who survived Nigeria plane crash dies in hospital",
+            "source": "BBC News"
+          },
+          {
+            "title": "Corsican crime figure shot dead in French Riviera",
+            "source": "BBC News"
+          },
+          {
+            "title": "New Dune film to be released in China despite cancellation of premiere",
+            "source": "BBC News"
+          },
+          {
+            "title": "Google says cutting-edge AI code stolen in Christmas hack",
+            "source": "BBC News"
+          },
+          {
+            "title": "Nigerian singer Seyi Vibez wanted by police after concert no-show sparks deadly rampage",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 43,
+        "samples": [
+          {
+            "title": "Judi Dench pays tribute to 'remarkable' adoption rights campaigner Philomena Lee",
+            "source": "BBC News"
+          },
+          {
+            "title": "Wall St muted as megacaps, chips seesaw ahead of Fed minutes",
+            "source": "Reuters"
+          },
+          {
+            "title": "Trump signals ‘extremely good talks’ between Rubio and unnamed officials in Cuba",
+            "source": "The Guardian"
+          },
+          {
+            "title": "World needs more wisdom and compassion in 2027",
+            "source": "Arab News"
+          },
+          {
+            "title": "From Iran to Cuba: 8 countries where Trump used US military power in 2026",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Malagasy police combat seasonal crime wave",
+            "source": "France 24"
+          },
+          {
+            "title": "Diesel rate reduced by Rs2 per litre; petrol price unchanged",
+            "source": "Dawn"
+          },
+          {
+            "title": "After techie’s beheading, streetlights installed in Coimbatore graveyard",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "not news": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "Vessel ablaze after being struck off the United Arab Emirates’ coast, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "Catch up on the AP’s coverage of the US airstrikes on Cuba",
+            "source": "AP News"
+          },
+          {
+            "title": "US stocks slide for third straight day ahead of the release of Fed minutes",
+            "source": "AP News"
+          },
+          {
+            "title": "Cuba’s president vows defiance against Trump administration pressure and casts doubt on US reason for attack – live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Luxury group Kering’s CEO ‘truly sorry’ after saying top Gucci customers are milked like cows – business live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Mohammad Shami opens up about joining Rashtriya Lok Dal and his new political journey",
+            "source": "India Today"
+          },
+          {
+            "title": "3rd T20: Wolvaardt wins toss as South Africa opts to chase in series decider against India",
+            "source": "ANI News"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "Oregon",
+            "source": "AP News"
+          },
+          {
+            "title": "World News Quick Take",
+            "source": "Taipei Times"
+          },
+          {
+            "title": "Daily Broadcast",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Press Trust Of India",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "Press Trust Of India",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "The Wire Wrap",
+            "source": "TheWire.in"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "When listening wears you out: A Vanderbilt Health tool tracks hearing-loss fatigue",
+            "source": "Vanderbilt Health News"
+          },
+          {
+            "title": "Four NYC Health + Hospitals Chief Operating Officers Named to Becker's List of Hospital and Health System COOs to Know",
+            "source": "NYC Health + Hospitals"
+          },
+          {
+            "title": "The holiday ‘tripledemic’; saunas for health; high-demand squishy toys; plus other stories with Vanderbilt Health sources",
+            "source": "Vanderbilt Health News"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Helping citizens resolve grievances is at core of online safety consultation: Ashwini Vaishnaw",
+            "source": "The Hindu"
+          },
+          {
+            "title": "'Students asking questions met with batons': Rahul Gandhi slams UP govt over protests",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "PM bats for zero-defect, zero-effect manufacturing, asks ministries to tap FTA gains",
+            "source": "India Today"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Why Trump can't expect a repeat of Venezuela-style regime change in Cuba",
+            "source": "France 24"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Meet Bilkis Naz Mirza, one of 3 women chosen to drive India's first bullet trains",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Govt extends deadline for foreign asset disclosure scheme to 31 January",
+            "source": "Mint"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "8 rounds fired outside Chandigarh nightclub ahead of singer Prem Dhillon's performance, assailants escape",
+            "source": "The Times of India"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 32,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 4,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 2,
+    "newslaundry": 3,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 8,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 0,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 20,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 26,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "On Camera, Firing Outside Chandigarh Nightclub Ahead Of Punjabi Singer's Concert",
+          "display": "On Camera, Firing Outside Chandigarh Nightclub Ahead Of Punjabi Singer's Concert",
+          "original": "On Camera, Firing Outside Chandigarh Nightclub Ahead Of Punjabi Singer's Concert",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "On Camera, Firing Outside Chandigarh Nightclub Ahead Of Punjabi Singer's Concert",
+                "link": "https://www.ndtv.com/india-news/on-camera-firing-outside-chandigarh-club-ahead-of-punjabi-singers-concert-12532050#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Tribune",
+                "title": "Firing outside Komo Club in Chandigarh ahead of singer Prem Dhillon’s show",
+                "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcjZoZG5Jc1lEZ2tjVjNEQUdMNEhVSFhfMU1TYWpVX1VIQjNxQlM3T0I5Z2c5dzlqMTRRaEZ6ZXN1ZGRvWkJsNHM0N0N3NnBSZGMtSER5X0kzNU5USHYyR0JZV3NKWHMta04xZVBUc3Rtd3JGS1BYUWQtd0tsX1FJUzh6UURxOUVoVVZXUTBLTExMWWtJc2RvcGI1bm5Ea0FhSTdNQmp3ZGhNOHFHclJ1M2lMUUVLX3dTb1l30gG_AUFVX3lxTFBYZHNoUVhZanFEc25UNDViOGRmUVN5UUNqWlpuQ1lQM1NJYktNUEhfWGdQMlRxVklJUHNqVDdtY0h2NDBEVkJEWEhhU3JTcVVkRVFNcEZ2QmNfLU8ySXBEMGZDMWR6UmsxTkZiX1BFT1NIdzNPekoyUHc2dnhYcHpleHBlOVhHZlZBZmxoZlJUZzdSVExvZmhwUzdydUdCNFlBMWhpbnRpTjBjM0NpWEhONUcyMjZSUVJLRnpYNlo0?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Firing outside Chandigarh club ahead of Prem Dhillon's performance",
+                "link": "https://timesofindia.indiatimes.com/city/chandigarh/8-rounds-fired-outside-chandigarh-nightclub-ahead-of-singer-prem-dhillons-performance-assailants-escape-despite-police-naka-100-metres-away-lawrence-bishnoi-gang-associate-ritik-boxer-claims-responsibility-police-probe-possible-gangster-links/articleshow/137175670.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · Times of India · The Tribune",
+          "sourceNames": [
+            "NDTV",
+            "Times of India",
+            "The Tribune"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Bennett, Coleman & Co",
+            "The Tribune Trust"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.ndtv.com/india-news/on-camera-firing-outside-chandigarh-club-ahead-of-punjabi-singers-concert-12532050#publisher=newsstand",
+          "summary": "Two assailants fired eight rounds outside Chandigarh’s KOMO House nightclub before Prem Dhillon performed Wednesday.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Two assailants fired eight rounds outside Chandigarh’s KOMO House nightclub before Prem Dhillon performed Wednesday.",
+            "They arrived on foot and fled towards Sector 26, despite police naka 100 metres away.",
+            "Police reported no injuries and investigated links between shooting and threats received by the singer."
+          ],
+          "readFrom": "The Tribune",
+          "more": [
+            [
+              "Firing was reported outside Komo Club in Sector 7 here around 7 pm, hours before Punjabi singer Prem Dhillon's show at 10 pm.",
+              "According to the police, four to five rounds were fired.",
+              "Bullet marks were reportedly found on the gate near the signboard, and shots were fired near the parking exit."
+            ],
+            [
+              "The CCTV footage shows two assailants on foot near the club at 6.56 pm.",
+              "One wore an orange top and white trousers, the other dark clothes and a backpack.",
+              "They paused near the rope barricade, fired and walked back."
+            ]
+          ],
+          "feedImage": "https://c.ndtvimg.com/2026-12/j5t5gb85s_chandigarh-shooting_625x300_30_December_26.jpg?im=FitAndFill,algorithm=dnn,width=1280,height=720",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/india-news/on-camera-firing-outside-chandigarh-club-ahead-of-punjabi-singers-concert-12532050#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-12/j5t5gb85s_chandigarh-shooting_625x300_30_December_26.jpg?im=FitAndFill,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/city/chandigarh/8-rounds-fired-outside-chandigarh-nightclub-ahead-of-singer-prem-dhillons-performance-assailants-escape-despite-police-naka-100-metres-away-lawrence-bishnoi-gang-associate-ritik-boxer-claims-responsibility-police-probe-possible-gangster-links/articleshow/137175670.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-137176076,imgsize-1454662.cms"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcjZoZG5Jc1lEZ2tjVjNEQUdMNEhVSFhfMU1TYWpVX1VIQjNxQlM3T0I5Z2c5dzlqMTRRaEZ6ZXN1ZGRvWkJsNHM0N0N3NnBSZGMtSER5X0kzNU5USHYyR0JZV3NKWHMta04xZVBUc3Rtd3JGS1BYUWQtd0tsX1FJUzh6UURxOUVoVVZXUTBLTExMWWtJc2RvcGI1bm5Ea0FhSTdNQmp3ZGhNOHFHclJ1M2lMUUVLX3dTb1l30gG_AUFVX3lxTFBYZHNoUVhZanFEc25UNDViOGRmUVN5UUNqWlpuQ1lQM1NJYktNUEhfWGdQMlRxVklJUHNqVDdtY0h2NDBEVkJEWEhhU3JTcVVkRVFNcEZ2QmNfLU8ySXBEMGZDMWR6UmsxTkZiX1BFT1NIdzNPekoyUHc2dnhYcHpleHBlOVhHZlZBZmxoZlJUZzdSVExvZmhwUzdydUdCNFlBMWhpbnRpTjBjM0NpWEhONUcyMjZSUVJLRnpYNlo0?oc=5",
+              "source": "The Tribune",
+              "feedImage": null,
+              "article": "https://www.tribuneindia.com/news/chandigarh/firing-outside-komo-club-in-chandigarh-ahead-of-singer-prem-dhillons-show/"
+            }
+          ],
+          "published": "2026-12-30T17:01:44.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 10.3,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: NDTV",
+            "license": "publisher",
+            "pageUrl": "https://www.ndtv.com/india-news/on-camera-firing-outside-chandigarh-club-ahead-of-punjabi-singers-concert-12532050#publisher=newsstand",
+            "query": "(the feed)",
+            "url": "https://c.ndtvimg.com/2026-12/j5t5gb85s_chandigarh-shooting_625x300_30_December_26.jpg?im=FitAndFill,algorithm=dnn,width=1280,height=720",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “On Camera, Firing Outside Chandigarh Nightclub Ahead Of Punjabi Singer's Concert”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "On Camera, Firing Outside Chandigarh Nightclub Ahead Of Punjabi Singer's Concert",
+          "files": [
+            "data/editions/2026-12-30-breaking-1732/india/1/slide-1.jpg",
+            "data/editions/2026-12-30-breaking-1732/india/1/slide-2.jpg",
+            "data/editions/2026-12-30-breaking-1732/india/1/slide-3.jpg",
+            "data/editions/2026-12-30-breaking-1732/india/1/slide-4.jpg",
+            "data/editions/2026-12-30-breaking-1732/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-30-breaking-1732/india/1/slide-1.jpg",
+          "small": "data/editions/2026-12-30-breaking-1732/india/1/small.jpg",
+          "drawn": "2026-12-30T17:32:35.065Z",
+          "alts": "data/editions/2026-12-30-breaking-1732/india/1/alt.json",
+          "caption": "data/editions/2026-12-30-breaking-1732/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "Feeds that failed: gnews-business: HTTP 429",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
