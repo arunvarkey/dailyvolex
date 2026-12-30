@@ -12643,22 +12643,9 @@
           "stat": null,
           "backdrop": "editorial",
           "where": "none",
-          "moving": {
-            "at": "2026-12-30T20:37:47.454Z",
-            "made": "science-2-moving"
-          },
           "hadPictures": [
             {
-              "url": "https://earthsky.org/upl/2026/12/NASA-SDO_sun-in-visible-light_2026-dec-29_0530UTC_labels-e1798524997865.jpg",
-              "page": "https://earthsky.org/sun/sun-news-activity-solar-flare-cme-aurora-updates/"
-            },
-            {
               "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Antarctic_aurora_ESA313457.jpg/1920px-Antarctic_aurora_ESA313457.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-              "page": "https://en.wikipedia.org/wiki/Aurora",
-              "file": true
-            },
-            {
-              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Aurora_shapes.jpg/1920px-Aurora_shapes.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
               "page": "https://en.wikipedia.org/wiki/Aurora",
               "file": true
             },
@@ -12668,8 +12655,23 @@
               "file": true
             },
             {
-              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/BBSO_H-alpha_solar_disk_2002-07-24_labeled.png/1920px-BBSO_H-alpha_solar_disk_2002-07-24_labeled.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-              "page": "https://en.wikipedia.org/wiki/Solar_prominence",
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Highest_resolution_photo_of_Sun_%28NSF%29_as_of_January_20%2C_2020.jpg/1920px-Highest_resolution_photo_of_Sun_%28NSF%29_as_of_January_20%2C_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Sun",
+              "file": true
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/171879main_LimbFlareJan12_lg.jpg/1920px-171879main_LimbFlareJan12_lg.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Sun",
+              "file": true
+            },
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Solar_Dynamics_Observatory_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+              "page": "https://en.wikipedia.org/wiki/Solar_Dynamics_Observatory",
+              "file": true
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/X_Class_Solar_Flare_Sends_%E2%80%98Shockwaves%E2%80%99_on_The_Sun_%286819094556%29.jpg/1920px-X_Class_Solar_Flare_Sends_%E2%80%98Shockwaves%E2%80%99_on_The_Sun_%286819094556%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Solar_flare",
               "file": true
             }
           ],
@@ -12685,7 +12687,11 @@
             "0e07070f0f0f070e"
           ],
           "pagesAt": "2026-12-30T20:38:47.726Z",
-          "openWith": "Coronal_Mass_Ejection"
+          "openWith": "Coronal_Mass_Ejection",
+          "moving": {
+            "at": "2026-12-30T20:45:42.097Z",
+            "made": "science-2-moving"
+          }
         }
       ],
       "posts": [
@@ -12742,11 +12748,11 @@
           "caption": "data/editions/2026-12-30-evening/caption-science-2-moving.txt",
           "alts": "",
           "coverKey": "1|A blast from the Sun",
-          "drawn": "2026-12-30T20:37:47.454Z",
+          "drawn": "2026-12-30T20:45:42.097Z",
           "seconds": 29,
           "checked": null,
           "motion": {
-            "made": "2026-12-30T20:37:47.454Z",
+            "made": "2026-12-30T20:45:42.097Z",
             "script": "The cloud left the Sun on December 29, and forecasters say it could bring the northern lights further south than usual.",
             "headline": "A solar eruption may give Earth a glancing blow on New Year's Day",
             "figures": [],
@@ -12755,7 +12761,8 @@
             "cut": 3,
             "form": 23,
             "signOff": "Have you ever seen the northern lights?",
-            "asked": "[null,null,null,{\"where\":\"none\"}]",
+            "asked": "[\"Coronal_Mass_Ejection\",null,null,{\"where\":\"none\"}]",
+            "pagesAt": "2026-12-30T20:38:47.726Z",
             "send": "someone who loves the night sky",
             "better": [
               "The voice is softer for sad news and brighter for good news",
@@ -12767,7 +12774,7 @@
             "measured": {
               "shot": 3.36,
               "wpm": 173,
-              "sharp": 800,
+              "sharp": 1280,
               "asks": 2,
               "mine": 0.38,
               "twoshot": 1,
@@ -12775,54 +12782,54 @@
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 1.22,
+              "stir": 2.17,
               "quiet": false
             },
             "hook": "A strand of glowing gas broke off the Sun on Tuesday.",
             "heard": 0.96,
-            "look": "frame",
+            "look": "paper",
             "mood": "justice",
             "music": "news bed, standard",
             "shown": [
               [
                 0,
-                0
+                1
               ],
               [
                 3.7,
-                5
-              ],
-              [
-                6.8,
-                1
-              ],
-              [
-                8.7,
-                1
-              ],
-              [
-                10.4,
                 6
               ],
               [
-                13.7,
+                6.8,
                 0
               ],
               [
-                15.5,
+                8.7,
                 0
               ],
               [
-                17.5,
+                10.4,
                 7
               ],
               [
-                20.9,
+                13.7,
                 2
               ],
               [
-                23.9,
+                15.5,
+                2
+              ],
+              [
+                17.5,
+                8
+              ],
+              [
+                20.9,
                 3
+              ],
+              [
+                23.9,
+                4
               ]
             ],
             "partsAt": [
@@ -12867,23 +12874,10 @@
             ],
             "pictures": [
               {
-                "url": "https://earthsky.org/upl/2026/12/NASA-SDO_sun-in-visible-light_2026-dec-29_0530UTC_labels-e1798524997865.jpg",
-                "pageUrl": "https://earthsky.org/sun/sun-news-activity-solar-flare-cme-aurora-updates/",
-                "look": "0e07070f0f0f070e",
-                "middle": "0e07070f0f0f070e"
-              },
-              {
                 "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Antarctic_aurora_ESA313457.jpg/1920px-Antarctic_aurora_ESA313457.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
                 "pageUrl": "https://en.wikipedia.org/wiki/Aurora",
                 "look": "00000e0f077fff00",
                 "middle": "0000071713ffff00",
-                "file": true
-              },
-              {
-                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Aurora_shapes.jpg/1920px-Aurora_shapes.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-                "pageUrl": "https://en.wikipedia.org/wiki/Aurora",
-                "look": "6e654d002c2c4901",
-                "middle": "b2830e00cbdb8f00",
                 "file": true
               },
               {
@@ -12894,10 +12888,31 @@
                 "file": true
               },
               {
-                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/BBSO_H-alpha_solar_disk_2002-07-24_labeled.png/1920px-BBSO_H-alpha_solar_disk_2002-07-24_labeled.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-                "pageUrl": "https://en.wikipedia.org/wiki/Solar_prominence",
-                "look": "8c0763596973178c",
-                "middle": "8c0763596973178c",
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Highest_resolution_photo_of_Sun_%28NSF%29_as_of_January_20%2C_2020.jpg/1920px-Highest_resolution_photo_of_Sun_%28NSF%29_as_of_January_20%2C_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Sun",
+                "look": "143adc549c598d91",
+                "middle": "143adc549c598d91",
+                "file": true
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/171879main_LimbFlareJan12_lg.jpg/1920px-171879main_LimbFlareJan12_lg.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Sun",
+                "look": "0000c0703837c7c1",
+                "middle": "000080f07877c308",
+                "file": true
+              },
+              {
+                "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Solar_Dynamics_Observatory_1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+                "pageUrl": "https://en.wikipedia.org/wiki/Solar_Dynamics_Observatory",
+                "look": "b1c545f5f7f6ea6c",
+                "middle": "404683f3f373c9cc",
+                "file": true
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/X_Class_Solar_Flare_Sends_%E2%80%98Shockwaves%E2%80%99_on_The_Sun_%286819094556%29.jpg/1920px-X_Class_Solar_Flare_Sends_%E2%80%98Shockwaves%E2%80%99_on_The_Sun_%286819094556%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Solar_flare",
+                "look": "00070f0f27072529",
+                "middle": "00071f0f27072529",
                 "file": true
               }
             ],
@@ -13346,6 +13361,6 @@
     "5 of 38 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T20:24:58.561Z",
-  "revisedAt": "2026-12-30T20:37:47.454Z",
+  "revisedAt": "2026-12-30T20:45:42.097Z",
   "checkedAt": "2026-12-30T20:24:58.561Z"
 }
