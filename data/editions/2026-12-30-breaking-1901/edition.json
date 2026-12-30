@@ -241,7 +241,7 @@
       "stories": [
         {
           "headline": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
-          "display": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+          "display": "Snap will pay up to $500m over claims Snapchat was built to hook the young",
           "original": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
           "truncated": false,
           "lostAttribution": false,
@@ -364,28 +364,43 @@
           "section": "world",
           "tier": "notable",
           "score": 11.15,
-          "photo": {
-            "path": "work/photos/world/photo-world-2.jpg",
-            "credit": "Photo: BBC News",
-            "license": "publisher",
-            "pageUrl": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo?at_medium=RSS&at_campaign=rss",
-            "query": "(the feed)",
-            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/45e9/live/1750e620-0471-11f2-922a-7dfd0ce134df.jpg",
-            "size": "1024×575",
-            "edge": 1024,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Snapchat owner agrees to pay up to $500m in US child safety settlement”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Snap will pay up to $500m over claims Snapchat was built to hook the young”.",
+          "ours": "The deal sets a daily limit of 90 minutes for users aged 13 to 17 in the states that signed, and takes effect on 1 February 2027.",
+          "revised": 4,
+          "theirHeadline": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+          "ownHeadline": true,
+          "coverLine": "90 minutes a day",
+          "hook": "Snapchat's owner agreed to cap teenagers at 90 minutes a day.",
+          "send": "someone with a teenager",
+          "told": [
+            "The limit covers users aged 13 to 17 in the US states that signed, under a deal taking effect on February 1.",
+            "Snap will also pay up to 500 million dollars, after 38 state attorneys general looked into the app.",
+            "They had claimed it was built to keep young people hooked, and put their mental health at risk.",
+            "Filters that imitate cosmetic surgery will be barred for under-18s, and parents will see more of who their children talk to."
+          ],
+          "toldAt": "2026-12-30T19:03:49.066Z",
+          "whole": {
+            "news": "Snap will also pay up to 500 million dollars, after 38 state attorneys general looked into the app.",
+            "matters": "They had claimed it was built to keep young people hooked, and put their mental health at risk."
+          },
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo?at_medium=RSS&at_campaign=rss",
+            "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/45e9/live/1750e620-0471-11f2-922a-7dfd0ce134df.jpg"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "noReel": "Its only pictures are a logo on a telephone"
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+          "story": "Snap will pay up to $500m over claims Snapchat was built to hook the young",
           "files": [
             "data/editions/2026-12-30-breaking-1901/world/1/slide-1.jpg",
             "data/editions/2026-12-30-breaking-1901/world/1/slide-2.jpg",
@@ -395,7 +410,7 @@
           ],
           "cover": "data/editions/2026-12-30-breaking-1901/world/1/slide-1.jpg",
           "small": "data/editions/2026-12-30-breaking-1901/world/1/small.jpg",
-          "drawn": "2026-12-30T19:01:56.443Z",
+          "drawn": "2026-12-30T19:04:05.730Z",
           "alts": "data/editions/2026-12-30-breaking-1901/world/1/alt.json",
           "caption": "data/editions/2026-12-30-breaking-1901/caption-world-1.txt",
           "commentOn": "",
@@ -406,8 +421,10 @@
     }
   ],
   "warnings": [
-    "\"Snapchat owner agrees to pay up to $500m in …\" — Told only by British outlets (BBC News, The Guardian, Reuters) — no outlet from any other country is among the sources.",
-    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-sports: HTTP 429",
-    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "\"Snap will pay up to $500m over claims Snapch…\" — Told only by British outlets (BBC News, The Guardian, Reuters) — no outlet from any other country is among the sources.",
+    "no photo — no picture — the owner’s choice",
+    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-sports: HTTP 429"
+  ],
+  "revisedAt": "2026-12-30T19:04:00.541Z",
+  "checkedAt": "2026-12-30T19:01:47.237Z"
 }
