@@ -3494,11 +3494,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Govt extends textile PLI application deadline by 2 months till Feb 28”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Govt extends textile PLI application deadline by 2 months till Feb 28”.",
+          "withdrawn": "One agency's report, re-run by a second paper: a notice about a deadline for firms applying to a government scheme"
         },
         {
           "headline": "Jammu & Kashmir High Court refuses interim stay on LG’s nomination of five MLAs",
-          "display": "Jammu & Kashmir High Court refuses interim stay on LG’s nomination of five MLAs",
+          "display": "J&K High Court declines to pause the Lieutenant Governor’s naming of five MLAs",
           "original": "Jammu & Kashmir High Court refuses interim stay on LG’s nomination of five MLAs",
           "truncated": false,
           "lostAttribution": false,
@@ -3604,7 +3605,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Jammu & Kashmir High Court refuses interim stay on LG’s nomination of five MLAs”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “J&K High Court declines to pause the Lieutenant Governor’s naming of five MLAs”.",
+          "ours": "The National Conference had argued that such nominations need the advice of the elected Council of Ministers.",
+          "revised": 2,
+          "theirHeadline": "Jammu & Kashmir High Court refuses interim stay on LG’s nomination of five MLAs",
+          "ownHeadline": true
         }
       ],
       "posts": [
@@ -4675,26 +4680,8 @@
         },
         {
           "kind": "carousel",
-          "id": "india-19",
-          "story": "Govt extends textile PLI application deadline by 2 months till Feb 28",
-          "files": [
-            "data/editions/2026-12-30-evening/india/19/slide-1.jpg",
-            "data/editions/2026-12-30-evening/india/19/slide-2.jpg",
-            "data/editions/2026-12-30-evening/india/19/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-30-evening/india/19/slide-1.jpg",
-          "small": "data/editions/2026-12-30-evening/india/19/small.jpg",
-          "drawn": "2026-12-30T15:34:22.302Z",
-          "alts": "data/editions/2026-12-30-evening/india/19/alt.json",
-          "caption": "data/editions/2026-12-30-evening/caption-india-19.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-20",
-          "story": "Jammu & Kashmir High Court refuses interim stay on LG’s nomination of five MLAs",
+          "story": "J&K High Court declines to pause the Lieutenant Governor’s naming of five MLAs",
           "files": [
             "data/editions/2026-12-30-evening/india/20/slide-1.jpg",
             "data/editions/2026-12-30-evening/india/20/slide-2.jpg",
@@ -4704,7 +4691,7 @@
           ],
           "cover": "data/editions/2026-12-30-evening/india/20/slide-1.jpg",
           "small": "data/editions/2026-12-30-evening/india/20/small.jpg",
-          "drawn": "2026-12-30T15:34:27.990Z",
+          "drawn": "2026-12-30T15:38:31.001Z",
           "alts": "data/editions/2026-12-30-evening/india/20/alt.json",
           "caption": "data/editions/2026-12-30-evening/caption-india-20.txt",
           "commentOn": "",
@@ -6804,7 +6791,7 @@
         },
         {
           "headline": "Bishop says more than 30 Christians beheaded in Mozambique",
-          "display": "Bishop says more than 30 Christians beheaded in Mozambique",
+          "display": "A bishop says 34 people seized from churches in Mozambique were beheaded",
           "original": "Bishop says more than 30 Christians beheaded in Mozambique",
           "truncated": false,
           "lostAttribution": false,
@@ -6901,7 +6888,7 @@
           "score": 8.85,
           "addedAt": "2026-12-30T15:34:16.033Z",
           "photo": {
-            "path": "work/photos/world/photo-world-12.jpg",
+            "path": "work/photos/world/own-2026-12-30-evening-world-11.jpg",
             "credit": "Photo: BBC News",
             "license": "publisher",
             "pageUrl": "https://www.bbc.co.uk/news/articles/cm3vvwq30vx2o?at_medium=RSS&at_campaign=rss",
@@ -6914,7 +6901,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Bishop says more than 30 Christians beheaded in Mozambique”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “A bishop says 34 people seized from churches in Mozambique were beheaded”. The card carries the photograph published with the report.",
+          "ours": "Gunmen stormed three churches in Niassa province on 20 December, and more than 1,800 people have fled their homes.",
+          "revised": 2,
+          "theirHeadline": "Bishop says more than 30 Christians beheaded in Mozambique",
+          "ownHeadline": true
         },
         {
           "headline": "World shares mixed as tech slide drags Wall Street lower",
@@ -7024,7 +7015,137 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "chart",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “World shares mixed as tech slide drags Wall Street lower”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “World shares mixed as tech slide drags Wall Street lower”.",
+          "withdrawn": "One agency's report, re-run by a second paper; the day's markets are told already"
+        },
+        {
+          "headline": "At least seven are dead after an explosion brings down flats in Leverkusen",
+          "display": "At least seven are dead after an explosion brings down flats in Leverkusen",
+          "original": "Death Toll Rises to Seven in Deadly Building Collapse in Germany",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · dpa",
+          "sourceNames": [
+            "Reuters",
+            "dpa"
+          ],
+          "corroboration": 2,
+          "link": "https://www.usnews.com/news/world/articles/2026-12-30/death-toll-rises-to-seven-in-deadly-building-collapse-in-germany",
+          "summary": "A fire brigade spokesperson said on Wednesday that at least seven people were killed after an explosion brought down the residential building.",
+          "summaryFrom": "article",
+          "details": [
+            "A fire brigade spokesperson said on Wednesday that at least seven people were killed after an explosion brought down the residential building.",
+            "Local fire services later said the bodies of the last people reported missing were found overnight, putting the toll at eight.",
+            "Police in Cologne said there were growing indications of involvement by a resident of the building; the 56-year-old is in hospital and has not yet been questioned."
+          ],
+          "more": [
+            [
+              "The four-storey building stood in Leverkusen's Alkenrath district."
+            ]
+          ],
+          "sources": [
+            {
+              "source": "Reuters",
+              "title": "Death Toll Rises to Seven in Deadly Building Collapse in Germany",
+              "link": "https://www.usnews.com/news/world/articles/2026-12-30/death-toll-rises-to-seven-in-deadly-building-collapse-in-germany"
+            },
+            {
+              "source": "dpa",
+              "title": "German building collapse death toll rises to eight, police in Leverkusen say",
+              "link": "https://www.yahoo.com/news/world/articles/german-building-collapse-death-toll-072255758.html"
+            }
+          ],
+          "titles": [
+            "Death Toll Rises to Seven in Deadly Building Collapse in Germany",
+            "German building collapse death toll rises to eight, police in Leverkusen say"
+          ],
+          "published": "2026-12-30T08:00:00Z",
+          "section": "world",
+          "tier": "lead",
+          "score": 10,
+          "addedAt": "2026-12-30T15:37:02.415Z",
+          "layout": "breaking",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “At least seven are dead after an explosion brings down flats in Leverkusen”.",
+          "ours": "The fire service's later count is eight, and police say there are signs a resident of the building was involved.",
+          "ownHeadline": true,
+          "coverLine": "Leverkusen's collapsed flats",
+          "hook": "Rescuers found the last of the missing in Leverkusen's rubble.",
+          "told": [
+            "An explosion had brought down the four-storey building in the German city, and at least seven people are dead.",
+            "The fire service's later count is eight, after the final bodies were recovered overnight.",
+            "Police in Cologne say there are growing signs that a resident of the building was involved.",
+            "He is 56 and in hospital, and officers have not yet been able to question him."
+          ],
+          "whole": {
+            "news": "The fire service's later count is eight, after the final bodies were recovered overnight.",
+            "matters": "Police in Cologne say there are growing signs that a resident of the building was involved."
+          },
+          "toldAt": "2026-12-30T15:37:02.415Z",
+          "looked": [
+            {
+              "say": "At least seven people were killed after an explosion brought down a residential building in Leverkusen, Germany, a fire brigade spokesperson said on Wednesday, December 30, 2026.",
+              "from": [
+                "https://www.usnews.com/news/world/articles/2026-12-30/death-toll-rises-to-seven-in-deadly-building-collapse-in-germany",
+                "https://www.yahoo.com/news/world/articles/german-building-collapse-death-toll-072255758.html"
+              ]
+            },
+            {
+              "say": "Local fire services later said rescuers found the bodies of the last people reported missing overnight, putting the toll at eight; the four-storey building stood in Leverkusen's Alkenrath district.",
+              "from": [
+                "https://www.yahoo.com/news/world/articles/german-building-collapse-death-toll-072255758.html",
+                "https://tldrdailynews.com/news/world/disaster/leverkusen-collapse-death-toll-reaches-eight-as-suspect-remains-hospitalized-rhcnvabcmd"
+              ]
+            },
+            {
+              "say": "Police in Cologne said there were growing indications of involvement by a resident of the building; the 56-year-old suspect is in hospital and has not yet been questioned.",
+              "from": [
+                "https://www.yahoo.com/news/world/articles/german-building-collapse-death-toll-072255758.html",
+                "https://www.usnews.com/news/world/articles/2026-12-30/death-toll-rises-to-seven-in-deadly-building-collapse-in-germany"
+              ]
+            }
+          ],
+          "send": "someone with family in Germany",
+          "picturePages": [
+            "https://www.usnews.com/news/world/articles/2026-12-30/death-toll-rises-to-seven-in-deadly-building-collapse-in-germany"
+          ],
+          "scenes": [
+            {
+              "say": 1,
+              "word": "explosion",
+              "kind": "number",
+              "big": "At least 7",
+              "small": "people dead in Leverkusen",
+              "icon": "building-2"
+            },
+            {
+              "say": 3,
+              "word": "signs",
+              "kind": "list",
+              "title": "What police say",
+              "items": [
+                {
+                  "label": "Signs a resident was involved"
+                },
+                {
+                  "label": "He is 56 and in hospital"
+                },
+                {
+                  "label": "Not yet questioned"
+                }
+              ]
+            }
+          ],
+          "byHand": true,
+          "stat": null,
+          "backdrop": "editorial",
+          "noReel": "Its pictures would show the rubble where people died",
+          "photoPassed": [],
+          "where": "none"
         }
       ],
       "posts": [
@@ -8710,7 +8831,7 @@
         {
           "kind": "carousel",
           "id": "world-11",
-          "story": "Bishop says more than 30 Christians beheaded in Mozambique",
+          "story": "A bishop says 34 people seized from churches in Mozambique were beheaded",
           "files": [
             "data/editions/2026-12-30-evening/world/11/slide-1.jpg",
             "data/editions/2026-12-30-evening/world/11/slide-2.jpg",
@@ -8720,7 +8841,7 @@
           ],
           "cover": "data/editions/2026-12-30-evening/world/11/slide-1.jpg",
           "small": "data/editions/2026-12-30-evening/world/11/small.jpg",
-          "drawn": "2026-12-30T15:34:34.071Z",
+          "drawn": "2026-12-30T15:38:50.697Z",
           "alts": "data/editions/2026-12-30-evening/world/11/alt.json",
           "caption": "data/editions/2026-12-30-evening/caption-world-11.txt",
           "commentOn": "",
@@ -8729,20 +8850,19 @@
         },
         {
           "kind": "carousel",
-          "id": "world-12",
-          "story": "World shares mixed as tech slide drags Wall Street lower",
+          "id": "world-13",
+          "story": "At least seven are dead after an explosion brings down flats in Leverkusen",
           "files": [
-            "data/editions/2026-12-30-evening/world/12/slide-1.jpg",
-            "data/editions/2026-12-30-evening/world/12/slide-2.jpg",
-            "data/editions/2026-12-30-evening/world/12/slide-3.jpg",
-            "data/editions/2026-12-30-evening/world/12/slide-4.jpg",
-            "data/editions/2026-12-30-evening/world/12/slide-5.jpg"
+            "data/editions/2026-12-30-evening/world/13/slide-1.jpg",
+            "data/editions/2026-12-30-evening/world/13/slide-2.jpg",
+            "data/editions/2026-12-30-evening/world/13/slide-3.jpg",
+            "data/editions/2026-12-30-evening/world/13/slide-4.jpg"
           ],
-          "cover": "data/editions/2026-12-30-evening/world/12/slide-1.jpg",
-          "small": "data/editions/2026-12-30-evening/world/12/small.jpg",
-          "drawn": "2026-12-30T15:34:39.489Z",
-          "alts": "data/editions/2026-12-30-evening/world/12/alt.json",
-          "caption": "data/editions/2026-12-30-evening/caption-world-12.txt",
+          "cover": "data/editions/2026-12-30-evening/world/13/slide-1.jpg",
+          "small": "data/editions/2026-12-30-evening/world/13/small.jpg",
+          "drawn": "2026-12-30T15:37:07.215Z",
+          "alts": "data/editions/2026-12-30-evening/world/13/alt.json",
+          "caption": "data/editions/2026-12-30-evening/caption-world-13.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -9550,7 +9670,7 @@
         },
         {
           "headline": "Manav leads India's charts as Smith finishes 2026 as highest wicket-taker in Tests",
-          "display": "Manav leads India's charts as Smith finishes 2026 as highest wicket-taker in Tests",
+          "display": "Manav Suthar’s 23 wickets in three matches lead India’s Test bowling in 2026",
           "original": "Manav leads India's charts as Smith finishes 2026 as highest wicket-taker in Tests",
           "truncated": false,
           "lostAttribution": false,
@@ -9621,21 +9741,100 @@
           "tier": "notable",
           "score": 7.15,
           "addedAt": "2026-12-30T15:34:16.033Z",
-          "photo": {
-            "path": "work/photos/sports/photo-sports-6.jpg",
-            "credit": "Photo: Times of India",
-            "license": "publisher",
-            "pageUrl": "https://timesofindia.indiatimes.com/sports/cricket/news/23-wickets-in-3-tests-rookie-manav-suthar-leads-indias-charts-as-nathan-smith-finishes-2026-as-highest-wicket-taker-in-tests/articleshow/137170729.cms",
-            "query": "(the feed)",
-            "url": "https://static.toiimg.com/photo/msid-137171745,imgsize-1403063.cms",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Manav leads India's charts as Smith finishes 2026 as highest wicket-taker in Tests”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Manav Suthar’s 23 wickets in three matches lead India’s Test bowling in 2026”.",
+          "ours": "He took 23 wickets in three Tests, the most for India in the year.",
+          "revised": 8,
+          "looked": [
+            {
+              "say": "Manav Suthar finished 2026 as India's leading wicket-taker in Tests, with 23 wickets in three matches and six innings.",
+              "from": [
+                "https://timesofindia.indiatimes.com/sports/cricket/news/23-wickets-in-3-tests-rookie-manav-suthar-leads-indias-charts-as-nathan-smith-finishes-2026-as-highest-wicket-taker-in-tests/articleshow/137170729.cms",
+                "https://sports.yahoo.com/cricket/articles/most-wickets-india-2026-indias-100647882.html"
+              ]
+            },
+            {
+              "say": "Suthar, a left-arm spinner, made his Test debut in June 2026 against Afghanistan and took a five-wicket haul in that match.",
+              "from": [
+                "https://sports.yahoo.com/cricket/articles/most-wickets-india-2026-indias-100647882.html",
+                "https://possible11.com/blog/most-test-wickets-for-india-in-2026-manav-suthar-record-23-wickets-in-3-matches/"
+              ]
+            }
+          ],
+          "theirHeadline": "Manav leads India's charts as Smith finishes 2026 as highest wicket-taker in Tests",
+          "ownHeadline": true,
+          "coverLine": "23 wickets, three Tests",
+          "hook": "A spinner who made his debut in June outbowled them all.",
+          "ask": "Who was India's best bowler of 2026?",
+          "send": "someone who loves Test cricket",
+          "told": [
+            "He is Manav Suthar, and in 2026 he took 23 Test wickets, the most for India.",
+            "Those came from just three matches, and that is nearly four each time he bowled.",
+            "His first cap was against Afghanistan, and he claimed five in a single innings.",
+            "Six turns with the ball were all the left-armer needed to finish above every team-mate."
+          ],
+          "toldAt": "2026-12-30T15:40:06.740Z",
+          "whole": {
+            "news": "He is Manav Suthar, and in 2026 he took 23 Test wickets, the most for India.",
+            "matters": "Those came from just three matches, and that is nearly four each time he bowled."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "wickets",
+              "kind": "number",
+              "big": "23 wickets",
+              "small": "the most for India in Tests, 2026",
+              "icon": "trophy"
+            },
+            {
+              "say": 2,
+              "word": "matches",
+              "kind": "number",
+              "big": "3 Tests",
+              "small": "nearly four wickets each time",
+              "icon": "trending-up"
+            },
+            {
+              "say": 3,
+              "word": "Afghanistan",
+              "kind": "number",
+              "big": "5 wickets",
+              "small": "in one innings, on debut",
+              "icon": "medal"
+            },
+            {
+              "say": 4,
+              "word": "Six",
+              "kind": "list",
+              "title": "India in Tests, 2026",
+              "items": [
+                {
+                  "label": "Manav Suthar: 23 wickets"
+                },
+                {
+                  "label": "From six innings"
+                }
+              ]
+            }
+          ],
+          "pagesAt": "2026-12-30T15:40:06.950Z",
+          "picturePages": [
+            "now:https://timesofindia.indiatimes.com/sports/cricket/news/23-wickets-in-3-tests-rookie-manav-suthar-leads-indias-charts-as-nathan-smith-finishes-2026-as-highest-wicket-taker-in-tests/articleshow/137170729.cms",
+            "https://sports.yahoo.com/cricket/articles/most-wickets-india-2026-indias-100647882.html",
+            "https://www.crictracker.com/cricket-news/my-effort-is-always-to-keep-learning-something-new-every-day-manav-suthar-reflects-on-brilliant-start-to-his-international-career/",
+            "more:https://en.wikipedia.org/wiki/Manav_Suthar"
+          ],
+          "where": "none",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://timesofindia.indiatimes.com/sports/cricket/news/23-wickets-in-3-tests-rookie-manav-suthar-leads-indias-charts-as-nathan-smith-finishes-2026-as-highest-wicket-taker-in-tests/articleshow/137170729.cms",
+            "https://static.toiimg.com/photo/msid-137171745,imgsize-1403063.cms"
+          ],
+          "photoError": "no picture — the owner’s choice"
         }
       ],
       "posts": [
@@ -10195,7 +10394,7 @@
         {
           "kind": "carousel",
           "id": "sports-5",
-          "story": "Manav leads India's charts as Smith finishes 2026 as highest wicket-taker in Tests",
+          "story": "Manav Suthar’s 23 wickets in three matches lead India’s Test bowling in 2026",
           "files": [
             "data/editions/2026-12-30-evening/sports/5/slide-1.jpg",
             "data/editions/2026-12-30-evening/sports/5/slide-2.jpg",
@@ -10203,7 +10402,7 @@
           ],
           "cover": "data/editions/2026-12-30-evening/sports/5/slide-1.jpg",
           "small": "data/editions/2026-12-30-evening/sports/5/small.jpg",
-          "drawn": "2026-12-30T15:34:43.084Z",
+          "drawn": "2026-12-30T15:40:34.468Z",
           "alts": "data/editions/2026-12-30-evening/sports/5/alt.json",
           "caption": "data/editions/2026-12-30-evening/caption-sports-5.txt",
           "commentOn": "",
@@ -10772,31 +10971,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Chiranjeevi faces backlash over dance with 29-year-old Faria Abdullah”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Chiranjeevi faces backlash over dance with 29-year-old Faria Abdullah”. The card carries the photograph published with the report.",
+          "withdrawn": "Talk on social media about a film song: nothing happened to anybody"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "entertainment-1",
-          "story": "Chiranjeevi faces backlash over dance with 29-year-old Faria Abdullah",
-          "files": [
-            "data/editions/2026-12-30-evening/entertainment/1/slide-1.jpg",
-            "data/editions/2026-12-30-evening/entertainment/1/slide-2.jpg",
-            "data/editions/2026-12-30-evening/entertainment/1/slide-3.jpg",
-            "data/editions/2026-12-30-evening/entertainment/1/slide-4.jpg",
-            "data/editions/2026-12-30-evening/entertainment/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-30-evening/entertainment/1/slide-1.jpg",
-          "small": "data/editions/2026-12-30-evening/entertainment/1/small.jpg",
-          "drawn": "2026-12-30T15:34:48.888Z",
-          "alts": "data/editions/2026-12-30-evening/entertainment/1/alt.json",
-          "caption": "data/editions/2026-12-30-evening/caption-entertainment-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
@@ -10814,7 +10993,6 @@
     "INDIA: also carried by Press Information Bureau — not counted as corroboration.",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: \"The UN’s top body debates the US strike on C…\" — The headline keeps this as somebody’s account; BBC News states it as fact: “What reasons are US leaders giving for Cuba strike?”.",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
@@ -10822,17 +11000,17 @@
     "INTERNATIONAL: \"The new Dune film will be shown in China des…\" — The headline keeps this as somebody’s account; Al Jazeera states it as fact: “Dune to show in China after premiere cancelled over Dalai Lama row”.",
     "INTERNATIONAL: no photo — every candidate failed to download (only 3 KB — furniture, not a photograph; HTTP 401)",
     "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "SPORTS: \"Tommy Simsek, 18 years with Chennai Super Ki…\" — The headline states this as fact; News18 reports it as somebody’s claim: “BCCI Appoints Ex-CSK Support Staff As Indian Men's Cricket Team's Head Physiotherapist”.",
-    "SPORTS: \"Manav leads India's charts as Smith finishes…\" has only ONE newsroom behind it.",
+    "SPORTS: \"Manav Suthar’s 23 wickets in three matches l…\" has only ONE newsroom behind it.",
+    "SPORTS: no photo — no picture — the owner’s choice",
     "SCIENCE & HEALTH: \"A new Class 10 social science textbook inclu…\" looks like a story you already posted today (“Evolution and the periodic table return to India’s Class 10 textbooks (reel)”). Posting it would be a second post about the same thing.",
     "SCIENCE & HEALTH: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "BUSINESS: also carried by CNBC — not counted as corroboration.",
     "BUSINESS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "Feeds that failed: newslaundry: answered, with no stories in it",
-    "7 of 33 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "5 of 31 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "toppedAt": "2026-12-30T15:34:16.033Z",
-  "revisedAt": "2026-12-30T15:07:50.369Z",
-  "checkedAt": "2026-12-30T14:31:53.843Z"
+  "toppedAt": "2026-12-30T15:37:02.415Z",
+  "revisedAt": "2026-12-30T15:40:31.329Z",
+  "checkedAt": "2026-12-30T15:37:02.415Z"
 }
