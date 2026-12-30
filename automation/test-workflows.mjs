@@ -719,6 +719,20 @@ ok('an action manifest has no expressions in its descriptions', (() => {
   return descs.filter(Boolean).every(d => !/\$\{\{/.test(d));
 })(), 'the manifest fails to load, whatever the expression is');
 
+/* The note is handed over as data. Pasted into the script it ended a string at the apostrophe in "Instagram's numbers", so the issue
+   that says the reading key is dead was never opened (30 December 2026). The script is run here, with such a note. */
+{ const step = yaml.load(reporter).runs.steps[0], script = step.with.script, made = [];
+  const note = "The key that reads Instagram's numbers needs `renewing`: ${now} \\ \"soon\"";
+  const rest = { issues: { listForRepo: async () => ({ data: [] }), create: async x => { made.push(x); return { data: { number: 1 } }; } }, actions: { listJobsForWorkflowRun: async () => ({ data: { jobs: [] } }) } };
+  const was = { ...process.env }; process.env.RUN_STATUS = 'failure'; process.env.RUN_NOTE = note;
+  let said = '';
+  try {
+    await new (Object.getPrototypeOf(async () => {}).constructor)('github', 'context', 'core', script)({ rest }, { workflow: 'Measure', serverUrl: 'https://x', repo: { owner: 'a', repo: 'b' }, runId: 1, sha: 'abcdef123' }, { notice() {} });
+  } catch (e) { said = e.message; }
+  for (const k of ['RUN_STATUS', 'RUN_NOTE']) if (was[k] == null) delete process.env[k]; else process.env[k] = was[k];
+  ok('a warning with an apostrophe in it still reaches the owner', !/\$\{\{/.test(script) && step.env.RUN_NOTE === '${{ inputs.note }}' && made.length === 1 && made[0].body.includes(note), said);
+}
+
 ok('the reporter cannot fail the run it reports on', REPORTED.every(f => {
   const step = Object.values(docs[f]?.jobs || {}).flatMap(j => j.steps || [])
     .find(st => st.uses === './.github/actions/report-run');

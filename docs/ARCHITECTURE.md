@@ -4449,6 +4449,14 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     (`scenes.mjs --only`, each part long enough to name one picture); and a story that says "last", "final" or "the end of" about something
     still going on is looked up again at every check while it waits, as the counts of the dead already are.
 
+276. **The one warning that never came (30 December 2026).** The owner had saved a key for Instagram's numbers on the 28th; it was the short kind and
+    ran out at 1 am UTC on the 29th. Two days later: "i did updated the key last day what happened". The run had failed as it was made to (265),
+    and the issue that should have told them was never opened: the reporter pasted its note into its own script, and the note says
+    "Instagram's". The note is now handed over as data (`report-run/action.yml`, `RUN_NOTE`), and the test runs the script with an
+    apostrophe, a backtick and a quotation mark in it. A warning is tested with the words it will really carry.
+    The same evening 3 pm India was added to the hours offered (`OFFERED`, `lib/auto.mjs`): "yes add 3 pm to the posting times". Six a day
+    are the most, so one comes off for it; the owner sets the hours, nobody else.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
