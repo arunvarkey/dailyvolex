@@ -9377,7 +9377,22 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "where": "none"
+          "where": "none",
+          "moving": {
+            "at": "2026-12-30T23:49:16.759Z",
+            "made": "world-20-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://s.yimg.com/lo/mysterio/api/f1cb9aa3576225ff5b6615fb9e0823ece9ca80d87fed1c634e5eeef5051e3512/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Furban_hollywood_411_878%2Fd31a2b448acfc51ee0b5f7f723c79656",
+              "page": "https://www.yahoo.com/news/weather-news/articles/los-angeles-scraps-years-eve-035048706.html"
+            },
+            {
+              "url": "https://media.cnn.com/api/v1/images/stellar/prod/c-ap26364776586760.jpg?c=16x9&q=w_800,c_fill",
+              "page": "https://www.cnn.com/weather/live-news/california-storms-rain-snow-el-nino",
+              "file": true
+            }
+          ]
         },
         {
           "headline": "Trump says talks with Cuba go well; Cuba says there are no talks",
@@ -12055,6 +12070,155 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-20-moving",
+          "of": "world-20",
+          "story": "Los Angeles gets a rare top-level flood warning for New Year's Day",
+          "files": [
+            "data/editions/2026-12-30-evening/world/20/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-30-evening/world/20/moving-cover.jpg",
+          "poster": "data/editions/2026-12-30-evening/world/20/moving-cover.jpg",
+          "small": "data/editions/2026-12-30-evening/world/20/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-30-evening/caption-world-20-moving.txt",
+          "alts": "",
+          "coverKey": "1|The party is off",
+          "drawn": "2026-12-30T23:49:16.759Z",
+          "seconds": 36,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-30T23:49:16.759Z",
+            "script": "The New Year's Eve countdown at Grand Park is off, as a storm is due to bring floods and mud to Los Angeles by January 1.",
+            "headline": "Los Angeles gets a rare top-level flood warning for New Year's Day",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 23,
+            "signOff": "Follow us for more.",
+            "asked": "[null,null,null,{\"where\":\"none\"}]",
+            "send": "someone in California",
+            "better": [
+              "The voice is softer for sad news and brighter for good news",
+              "A file picture named for another country than the story's is not shown",
+              "An engraving or a painting of long ago is not shown as the place today",
+              "Wikipedia's photographs are shown whole and sharp, not as small copies",
+              "Film that anybody may use is fetched whole first, so it runs smoothly"
+            ],
+            "measured": {
+              "shot": 3.4,
+              "wpm": 172,
+              "sharp": 800,
+              "asks": 2,
+              "mine": 0.1,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 1,
+              "blank": 0,
+              "stir": 4.05,
+              "quiet": false
+            },
+            "hook": "Rain called off the largest free New Year's party in Los Angeles.",
+            "heard": 0.9629914707717913,
+            "look": "top",
+            "mood": "alarm",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.4,
+                1
+              ],
+              [
+                7.2,
+                0
+              ],
+              [
+                9.6,
+                1
+              ],
+              [
+                11.6,
+                2
+              ],
+              [
+                15,
+                0
+              ],
+              [
+                17.6,
+                1
+              ],
+              [
+                19.4,
+                1
+              ],
+              [
+                21.1,
+                0
+              ],
+              [
+                23.5,
+                1
+              ],
+              [
+                26.7,
+                0
+              ],
+              [
+                29.7,
+                1
+              ],
+              [
+                31.7,
+                1
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.8,
+              11.6,
+              21.1,
+              26.7
+            ],
+            "narration": "Rain called off the largest free New Year's party in Los Angeles. Forecasters see a high risk of flash floods in the city on January 1, which is the top of a scale of four. Up to 400 millimetres may fall in the mountains around it, a danger where wildfires burned the slopes bare in January 2025. People living below them have been warned that mud may come down, and that they may have to leave. Near San Francisco the same storm has already put the streets of San Anselmo and San Rafael under water.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "400",
+                "kind": "number",
+                "big": "400 mm",
+                "small": "of rain may fall in the mountains",
+                "icon": "cloud-rain"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/f1cb9aa3576225ff5b6615fb9e0823ece9ca80d87fed1c634e5eeef5051e3512/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Furban_hollywood_411_878%2Fd31a2b448acfc51ee0b5f7f723c79656",
+                "pageUrl": "https://www.yahoo.com/news/weather-news/articles/los-angeles-scraps-years-eve-035048706.html",
+                "look": "6e2c0c0e0e1c1e1f",
+                "middle": "8bcf0f0f4d3f1f9f"
+              },
+              {
+                "url": "https://media.cnn.com/api/v1/images/stellar/prod/c-ap26364776586760.jpg?c=16x9&q=w_800,c_fill",
+                "pageUrl": "https://www.cnn.com/weather/live-news/california-storms-rain-snow-el-nino",
+                "look": "9857824c0f27a3c3",
+                "middle": "09b3648b0b474199",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 0.989,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -15283,6 +15447,6 @@
     "5 of 45 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T23:37:14.941Z",
-  "revisedAt": "2026-12-30T23:48:49.256Z",
+  "revisedAt": "2026-12-30T23:49:16.759Z",
   "checkedAt": "2026-12-30T23:37:14.941Z"
 }
