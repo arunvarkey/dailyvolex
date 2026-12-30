@@ -327,7 +327,7 @@
       "stories": [
         {
           "headline": "JNU Third-Year B.Tech Student Found Murdered Inside Hostel, Blunt Force Injury Found On Head",
-          "display": "JNU Third-Year B.Tech Student Found Murdered Inside Hostel, Blunt Force Injury Found On Head",
+          "display": "A JNU engineering student is found dead in his hostel; police suspect murder",
           "original": "JNU Third-Year B.Tech Student Found Murdered Inside Hostel, Blunt Force Injury Found On Head",
           "truncated": false,
           "lostAttribution": false,
@@ -494,28 +494,28 @@
           "section": "india",
           "tier": "notable",
           "score": 15.1,
-          "photo": {
-            "path": "work/photos/india/photo-india-2.jpg",
-            "credit": "Photo: The Hindu",
-            "license": "publisher",
-            "pageUrl": "https://www.thehindu.com/news/cities/Delhi/jnu-student-found-dead-with-head-injury-at-barak-hostel-police-probe-under-way/article71872087.ece",
-            "query": "(the feed)",
-            "url": "https://th-i.thgim.com/public/incoming/1bwfqj/article71872187.ece/alternates/LANDSCAPE_1200/INDEX_JNU_ADMIN_BLOCK_DSC9905.jpg",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “JNU Third-Year B.Tech Student Found Murdered Inside Hostel, Blunt Force Injury Found On Head”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “A JNU engineering student is found dead in his hostel; police suspect murder”.",
+          "theirHeadline": "JNU Third-Year B.Tech Student Found Murdered Inside Hostel, Blunt Force Injury Found On Head",
+          "ownHeadline": true,
+          "revised": 3,
+          "ours": "He had a head wound from a blunt object, police said, and forensic teams have examined the place.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.thehindu.com/news/cities/Delhi/jnu-student-found-dead-with-head-injury-at-barak-hostel-police-probe-under-way/article71872087.ece",
+            "https://th-i.thgim.com/public/incoming/1bwfqj/article71872187.ece/alternates/LANDSCAPE_1200/INDEX_JNU_ADMIN_BLOCK_DSC9905.jpg"
+          ],
+          "photoError": "no picture — the owner’s choice"
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "india-1",
-          "story": "JNU Third-Year B.Tech Student Found Murdered Inside Hostel, Blunt Force Injury Found On Head",
+          "story": "A JNU engineering student is found dead in his hostel; police suspect murder",
           "files": [
             "data/editions/2026-12-30-breaking-1001/india/1/slide-1.jpg",
             "data/editions/2026-12-30-breaking-1001/india/1/slide-2.jpg",
@@ -525,7 +525,7 @@
           ],
           "cover": "data/editions/2026-12-30-breaking-1001/india/1/slide-1.jpg",
           "small": "data/editions/2026-12-30-breaking-1001/india/1/small.jpg",
-          "drawn": "2026-12-30T10:01:34.517Z",
+          "drawn": "2026-12-30T10:02:49.128Z",
           "alts": "data/editions/2026-12-30-breaking-1001/india/1/alt.json",
           "caption": "data/editions/2026-12-30-breaking-1001/caption-india-1.txt",
           "commentOn": "",
@@ -536,6 +536,8 @@
     }
   ],
   "warnings": [
-    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "no photo — no picture — the owner’s choice"
+  ],
+  "revisedAt": "2026-12-30T10:02:44.007Z",
+  "checkedAt": "2026-12-30T10:01:16.357Z"
 }
