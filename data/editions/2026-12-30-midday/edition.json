@@ -5071,7 +5071,38 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "where": "none"
+          "where": "none",
+          "moving": {
+            "at": "2026-12-30T09:13:36.638Z",
+            "made": "world-8-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://colombiaone.com/wp-content/uploads/2026/12/kiribati-christmas-island-credit-vladimir-lysenco.jpg",
+              "page": "https://colombiaone.com/2026/12/29/kiribati-first-country-welcome-2027/",
+              "file": true
+            },
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Kiritimati-EO.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+              "page": "https://en.wikipedia.org/wiki/Kiritimati",
+              "file": true
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Cassidy_international_airport_%28CXI%29.jpg/1920px-Cassidy_international_airport_%28CXI%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Kiritimati",
+              "file": true
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Makin_Islander.jpg/1920px-Makin_Islander.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Kiribati",
+              "file": true
+            },
+            {
+              "url": "https://cdn3.wionews.com/prod/wion/images/2026/20261229/image-1798522477158.png?imwidth=1200&imheight=900",
+              "page": "https://www.wionews.com/trending/new-year-2027-which-country-celebrates-first-and-which-one-rings-in-last-check-here-1798522471799",
+              "file": true
+            }
+          ]
         },
         {
           "headline": "Missiles hit Kyiv hours before a New Year truce; four hurt, one a girl of 14",
@@ -5855,6 +5886,197 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-8-moving",
+          "of": "world-8",
+          "story": "The first midnight of 2027 falls at 3:30 pm India time, on a Pacific island",
+          "files": [
+            "data/editions/2026-12-30-midday/world/8/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-30-midday/world/8/moving-cover.jpg",
+          "poster": "data/editions/2026-12-30-midday/world/8/moving-cover.jpg",
+          "small": "data/editions/2026-12-30-midday/world/8/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-30-midday/caption-world-8-moving.txt",
+          "alts": "",
+          "coverKey": "1|First into 2027",
+          "drawn": "2026-12-30T09:13:36.638Z",
+          "seconds": 30,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-30T09:13:36.638Z",
+            "script": "Kiritimati, in Kiribati, is 14 hours ahead of world time, since the country moved the date line in 1995.",
+            "headline": "The first midnight of 2027 falls at 3:30 pm India time, on a Pacific island",
+            "figures": [
+              "14"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 23,
+            "signOff": "Where will you be at midnight?",
+            "asked": "[null,null,null,{\"where\":\"none\"}]",
+            "send": "someone counting down to 2027",
+            "better": [
+              "The voice is softer for sad news and brighter for good news",
+              "A file picture named for another country than the story's is not shown",
+              "An engraving or a painting of long ago is not shown as the place today",
+              "Wikipedia's photographs are shown whole and sharp, not as small copies",
+              "Film that anybody may use is fetched whole first, so it runs smoothly"
+            ],
+            "measured": {
+              "shot": 3.16,
+              "wpm": 148,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.47,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 1.92,
+              "quiet": false
+            },
+            "hook": "Kiribati moved the date line in 1995, and 2027 starts there.",
+            "heard": 0.9700534759358289,
+            "look": "frame",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                5.4,
+                5
+              ],
+              [
+                8.3,
+                1
+              ],
+              [
+                11.5,
+                6
+              ],
+              [
+                14.5,
+                2
+              ],
+              [
+                16.8,
+                7
+              ],
+              [
+                19.9,
+                3
+              ],
+              [
+                21.7,
+                3
+              ],
+              [
+                23.5,
+                8
+              ],
+              [
+                25.5,
+                8
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              5.8,
+              11.5,
+              16.8,
+              22.4
+            ],
+            "narration": "Kiribati moved the date line in 1995, and 2027 starts there. Kiritimati, one of its Pacific atolls, reaches January before anywhere else on Earth. Its midnight is half past three in the afternoon in India, on December 31. Until that change, the divide between today and tomorrow ran right through the middle of the country. American Samoa, the last place with people, follows twenty-five hours later.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "one",
+                "kind": "number",
+                "big": "UTC+14",
+                "small": "the earliest clock on Earth",
+                "icon": "globe"
+              },
+              {
+                "say": 2,
+                "word": "midnight",
+                "kind": "number",
+                "big": "3:30 pm",
+                "small": "in India, on 31 December",
+                "icon": "clock"
+              },
+              {
+                "say": 3,
+                "word": "change",
+                "kind": "list",
+                "title": "The 1995 change",
+                "items": [
+                  {
+                    "label": "Before: two dates in one country"
+                  },
+                  {
+                    "label": "After: one date for all"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "last",
+                "kind": "number",
+                "big": "4:30 pm",
+                "small": "in India, on 1 January",
+                "icon": "clock"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://colombiaone.com/wp-content/uploads/2026/12/kiribati-christmas-island-credit-vladimir-lysenco.jpg",
+                "pageUrl": "https://colombiaone.com/2026/12/29/kiribati-first-country-welcome-2027/",
+                "look": "031a7000c0f0f579",
+                "middle": "011de08080f2f6fc",
+                "file": true
+              },
+              {
+                "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Kiritimati-EO.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+                "pageUrl": "https://en.wikipedia.org/wiki/Kiritimati",
+                "look": "303c1c7c6c8f0379",
+                "middle": "703e1e5c4c0781f8",
+                "file": true
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Cassidy_international_airport_%28CXI%29.jpg/1920px-Cassidy_international_airport_%28CXI%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Kiritimati",
+                "look": "cfbf959f8731bb33",
+                "middle": "8fbf363705e07872",
+                "file": true
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Makin_Islander.jpg/1920px-Makin_Islander.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Kiribati",
+                "look": "3f2d3cdc7496e767",
+                "middle": "3f2d3c5c7c96e7e7",
+                "file": true
+              },
+              {
+                "url": "https://cdn3.wionews.com/prod/wion/images/2026/20261229/image-1798522477158.png?imwidth=1200&imheight=900",
+                "pageUrl": "https://www.wionews.com/trending/new-year-2027-which-country-celebrates-first-and-which-one-rings-in-last-check-here-1798522471799",
+                "look": "29cc966df9b22aea",
+                "middle": "44cd27aaaaeb69eb",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 0.985,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -6856,6 +7078,6 @@
     "5 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T09:01:38.854Z",
-  "revisedAt": "2026-12-30T09:01:30.406Z",
+  "revisedAt": "2026-12-30T09:13:36.638Z",
   "checkedAt": "2026-12-30T09:01:38.854Z"
 }
