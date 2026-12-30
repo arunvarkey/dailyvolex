@@ -9605,7 +9605,28 @@
             "https://en.wikipedia.org/wiki/Western_Ghats",
             "https://en.wikipedia.org/wiki/Dmitri_Mendeleev"
           ],
-          "where": "none"
+          "where": "none",
+          "moving": {
+            "at": "2026-12-30T10:27:44.619Z",
+            "made": "science-1-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/PhilautusLongwood8.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+              "page": "https://en.wikipedia.org/wiki/Raorchestes",
+              "file": true
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/AnaimudiPeak_DSC_4834.jpg/1920px-AnaimudiPeak_DSC_4834.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Western_Ghats",
+              "file": true
+            },
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Dmitri_Mendeleev.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+              "page": "https://en.wikipedia.org/wiki/Dmitri_Mendeleev",
+              "file": true
+            }
+          ]
         }
       ],
       "posts": [
@@ -9628,6 +9649,192 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "science-1-moving",
+          "of": "science-1",
+          "story": "Evolution and the periodic table return to India’s Class 10 textbooks",
+          "files": [
+            "data/editions/2026-12-30-midday/science/1/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-30-midday/science/1/moving-cover.jpg",
+          "poster": "data/editions/2026-12-30-midday/science/1/moving-cover.jpg",
+          "small": "data/editions/2026-12-30-midday/science/1/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-30-midday/caption-science-1-moving.txt",
+          "alts": "",
+          "coverKey": "1|Evolution is back",
+          "drawn": "2026-12-30T10:27:44.619Z",
+          "seconds": 33,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-30T10:27:44.619Z",
+            "script": "The revised books, for the 2027-28 school year, also bring back the proof of the Pythagoras theorem.",
+            "headline": "Evolution and the periodic table return to India’s Class 10 textbooks",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 23,
+            "signOff": "Which lesson do you remember from Class 10?",
+            "asked": "[null,null,null,{\"where\":\"none\"}]",
+            "pagesAt": "2026-12-30T10:11:28.575Z",
+            "send": "someone who teaches science",
+            "better": [
+              "The voice is softer for sad news and brighter for good news",
+              "A file picture named for another country than the story's is not shown",
+              "An engraving or a painting of long ago is not shown as the place today",
+              "Wikipedia's photographs are shown whole and sharp, not as small copies",
+              "Film that anybody may use is fetched whole first, so it runs smoothly"
+            ],
+            "measured": {
+              "shot": 3.4,
+              "wpm": 170,
+              "sharp": 1294,
+              "asks": 2,
+              "mine": 0.47,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 6.43,
+              "quiet": false
+            },
+            "hook": "The lessons that vanished from Class 10 science came back.",
+            "heard": 0.9751879699248119,
+            "look": "paper",
+            "mood": "science",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.3,
+                1
+              ],
+              [
+                5.7,
+                3
+              ],
+              [
+                8.6,
+                2
+              ],
+              [
+                11.1,
+                0
+              ],
+              [
+                14.5,
+                4
+              ],
+              [
+                17.8,
+                5
+              ],
+              [
+                20,
+                5
+              ],
+              [
+                22.2,
+                1
+              ],
+              [
+                24,
+                6
+              ],
+              [
+                27.3,
+                2
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              3.7,
+              10,
+              17,
+              22.2
+            ],
+            "narration": "The lessons that vanished from Class 10 science came back. India's new Class 10 science textbook gives evolution a chapter of its own, called Tracing the Story of Life. It explains how new species arise, through bush frogs of the Western Ghats that valleys and rivers kept apart. The periodic table returns too, with the story of the Russian chemist Dmitri Mendeleev. From April 2027 the book is in schools, so pupils sitting the 2027 board exams keep the old one.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "gives",
+                "kind": "number",
+                "big": "Evolution",
+                "small": "a chapter of its own again",
+                "icon": "book-open"
+              },
+              {
+                "say": 2,
+                "word": "valleys",
+                "kind": "list",
+                "title": "How new species arise",
+                "items": [
+                  {
+                    "label": "Frogs split by valleys and rivers"
+                  },
+                  {
+                    "label": "Over generations: new species"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "returns",
+                "kind": "list",
+                "title": "Back in the book",
+                "items": [
+                  {
+                    "label": "Evolution"
+                  },
+                  {
+                    "label": "The periodic table"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "book",
+                "kind": "number",
+                "big": "April 2027",
+                "small": "when schools get the new book",
+                "icon": "calendar"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/PhilautusLongwood8.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+                "pageUrl": "https://en.wikipedia.org/wiki/Raorchestes",
+                "look": "4002030f0f1f0303",
+                "middle": "8001010e272b0100",
+                "file": true
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/AnaimudiPeak_DSC_4834.jpg/1920px-AnaimudiPeak_DSC_4834.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Western_Ghats",
+                "look": "9bca0d0c47330395",
+                "middle": "19190e6cdb790316",
+                "file": true
+              },
+              {
+                "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Dmitri_Mendeleev.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+                "pageUrl": "https://en.wikipedia.org/wiki/Dmitri_Mendeleev",
+                "look": "0f8fc5c5c1610204",
+                "middle": "8fc7c5c5c5614016",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 0.976,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     }
@@ -9658,6 +9865,6 @@
     "7 of 28 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T10:12:48.568Z",
-  "revisedAt": "2026-12-30T10:15:01.248Z",
+  "revisedAt": "2026-12-30T10:27:44.619Z",
   "checkedAt": "2026-12-30T10:12:48.568Z"
 }
