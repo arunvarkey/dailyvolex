@@ -3776,7 +3776,21 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-30T10:29:29.746Z",
+            "made": "india-20-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://media.assettype.com/deccanherald%2F2026-12-30%2F6hcgqo6f%2Fusuru-police.JPG?rect=0%2C10%2C267%2C140&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop",
+              "page": "https://www.deccanherald.com/india/karnataka/mysuru/mysuru-cop-suspended-for-singing-while-on-duty-4272249"
+            },
+            {
+              "url": "https://media.assettype.com/dailypioneer%2F2026-12-30%2Fbnpo63ig%2FScreenshot-2026-12-30-at-2.44.42-PM.png?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+              "page": "https://dailypioneer.com/india/mysuru-head-constable-suspended-hanuman-jayanti-video"
+            }
+          ]
         }
       ],
       "posts": [
@@ -4820,6 +4834,193 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-20-moving",
+          "of": "india-20",
+          "story": "A Mysuru head constable is suspended over a video of himself singing on duty",
+          "files": [
+            "data/editions/2026-12-30-midday/india/20/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-30-midday/india/20/moving-cover.jpg",
+          "poster": "data/editions/2026-12-30-midday/india/20/moving-cover.jpg",
+          "small": "data/editions/2026-12-30-midday/india/20/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-30-midday/caption-india-20-moving.txt",
+          "alts": "",
+          "coverKey": "1|The constable's video",
+          "drawn": "2026-12-30T10:29:29.746Z",
+          "seconds": 33,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-30T10:29:29.746Z",
+            "script": "He was guarding a religious procession; the police commissioner says the charge is leaving his post, not the song.",
+            "headline": "A Mysuru head constable is suspended over a video of himself singing on duty",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 23,
+            "signOff": "Where is the line for posts in uniform?",
+            "asked": "[null,null,null]",
+            "send": "someone who follows Karnataka",
+            "better": [
+              "The voice is softer for sad news and brighter for good news",
+              "A file picture named for another country than the story's is not shown",
+              "An engraving or a painting of long ago is not shown as the place today",
+              "Wikipedia's photographs are shown whole and sharp, not as small copies",
+              "Film that anybody may use is fetched whole first, so it runs smoothly"
+            ],
+            "measured": {
+              "shot": 3.12,
+              "wpm": 154,
+              "sharp": 1178,
+              "asks": 2,
+              "mine": 0.55,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 9.56,
+              "quiet": false
+            },
+            "hook": "A policeman's own video brought him an inquiry in Mysuru.",
+            "heard": 0.9800000000000001,
+            "look": "frame",
+            "mood": "justice",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.4,
+                2
+              ],
+              [
+                6.2,
+                2
+              ],
+              [
+                7.9,
+                1
+              ],
+              [
+                10,
+                1
+              ],
+              [
+                11.9,
+                3
+              ],
+              [
+                13.8,
+                3
+              ],
+              [
+                16.9,
+                4
+              ],
+              [
+                18.7,
+                4
+              ],
+              [
+                20.5,
+                0
+              ],
+              [
+                22.7,
+                5
+              ],
+              [
+                24.7,
+                5
+              ],
+              [
+                26.7,
+                1
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.8,
+              11,
+              15.6,
+              22.7
+            ],
+            "narration": "A policeman's own video brought him an inquiry in Mysuru. He was guarding a Hanuman Jayanti procession when he filmed himself singing a devotional song. The city's police commissioner has suspended him while an inquiry is held. According to the commissioner, the song is not the reason: the charges are leaving his post and posting without permission. Police rules bar staff from putting duty matters on social media unless a senior officer agrees.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "guarding",
+                "kind": "list",
+                "title": "What he did",
+                "items": [
+                  {
+                    "label": "On duty at a procession"
+                  },
+                  {
+                    "label": "Filmed himself singing"
+                  },
+                  {
+                    "label": "The video went online"
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "suspended",
+                "kind": "number",
+                "big": "Suspended",
+                "small": "while an inquiry is held",
+                "icon": "shield"
+              },
+              {
+                "say": 3,
+                "word": "song",
+                "kind": "list",
+                "title": "The charges, the police say",
+                "items": [
+                  {
+                    "label": "Leaving his post"
+                  },
+                  {
+                    "label": "Posting without permission"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "bar",
+                "kind": "number",
+                "big": "No posts",
+                "small": "on duty matters without leave",
+                "icon": "smartphone"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://media.assettype.com/deccanherald%2F2026-12-30%2F6hcgqo6f%2Fusuru-police.JPG?rect=0%2C10%2C267%2C140&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop",
+                "pageUrl": "https://www.deccanherald.com/india/karnataka/mysuru/mysuru-cop-suspended-for-singing-while-on-duty-4272249",
+                "look": "4fc7c662e9e4a6e7",
+                "middle": "8d6663c965c663cb"
+              },
+              {
+                "url": "https://media.assettype.com/dailypioneer%2F2026-12-30%2Fbnpo63ig%2FScreenshot-2026-12-30-at-2.44.42-PM.png?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+                "pageUrl": "https://dailypioneer.com/india/mysuru-head-constable-suspended-hanuman-jayanti-video",
+                "look": "2121e061696a66e4",
+                "middle": "c0c0a484cccccbc7"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -9879,6 +10080,6 @@
     "7 of 28 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T10:12:48.568Z",
-  "revisedAt": "2026-12-30T10:27:44.619Z",
+  "revisedAt": "2026-12-30T10:29:29.746Z",
   "checkedAt": "2026-12-30T10:12:48.568Z"
 }
