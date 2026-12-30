@@ -4358,6 +4358,27 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      that a search had turned up: `--only` names the pictures of this news when that happens. Form 23 names the
      five: the voice by the news, these two, Wikipedia's photographs whole, free film fetched once.
 
+270. **What a morning of hand-made Reels taught the picture finder (30 December 2026).** Seven Reels were written by
+     hand or from the morning list, and each failed its first look for a picture that should not have been there,
+     or for want of one. What was put right, each with its test:
+     - An encyclopaedia's page named for a Reel gives only the picture it leads with (the body is a lucky dip);
+       `gallery:` asks for the rest as pictures of this news, `more:` asks for them as FILE. A page that leads
+       with a drawing (an airport's diagram, `.svg`) leads with no photograph.
+     - A picture's day is read from its address where the slashes are written `%2F`, as the store many Indian
+       newsrooms use writes them: a concert of October opened a Reel of December unmarked.
+     - A newsroom's copy of an agency's photograph, named for the agency (`…-ani_625x300…`), is used only where
+       it has been looked at: ANI's mark stood in a corner. On a card the same photograph had been cut so that
+       the mark fell outside it, which is not allowed either; the card's picture was taken off by hand.
+     - Whoever looks is told when the picture a Reel opens on comes again over words about another of the
+       story's people (`leadUnderAnother`), and when a picture with only a surname for a name stands under
+       another's (`nameUnderAnother`): "Kapp.jpg" under Chloe Tryon's five wickets. Countries and days of the
+       week are nobody's name.
+     - Not mended, only known: a photographer's own mark in the corner of a free photograph ("© … Photography")
+       is seen only by looking; the letters on an institute's own front are taken for a poster, so a story with
+       no other photograph gets no Reel; a join of a stage photograph and a video frame passed the join test.
+     Two Reels were given up for want of photographs (a class's gift to its institute, a cold morning in
+     Delhi) rather than sent with one picture or a marked one.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
