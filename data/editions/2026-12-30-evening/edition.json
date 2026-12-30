@@ -8653,7 +8653,33 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "where": "none"
+          "where": "none",
+          "moving": {
+            "at": "2026-12-30T23:20:28.197Z",
+            "made": "world-18-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://images.euronews.com/articles/stories/10/05/21/47/1200x675_cmsv2_864df5ed-26f2-5cd4-b42b-b58cc02915b2-10052147.jpg",
+              "page": "https://www.euronews.com/2026/12/30/taiwan-says-trumps-repeated-suggestions-the-island-is-part-of-china-hurt-chip-supply-chain",
+              "file": true
+            },
+            {
+              "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/2003-10-17T120000Z_946442326_PBEAHUOMODZ_RTRMADP_3_TAIPEI-1798442560.jpg",
+              "page": "https://www.aljazeera.com/news/2026/12/28/taiwan-rejects-erroneous-remarks-after-trump-post-calls-it-part-of-china",
+              "file": true
+            },
+            {
+              "url": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-08/260813-trump-xi-vsb-2116-6f7641.jpg",
+              "page": "https://www.nbcnews.com/world/asia/trump-calls-taiwan-part-china-ai-chips-export-controls-rcna616707",
+              "file": true
+            },
+            {
+              "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b33a91eeec2-1798547742.jpg",
+              "page": "https://www.aljazeera.com/news/2026/12/29/trump-snubs-ai-chip-curbs-calls-taiwan-part-of-china-whats-behind-it",
+              "file": true
+            }
+          ]
         }
       ],
       "posts": [
@@ -10968,6 +10994,157 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-18-moving",
+          "of": "world-18",
+          "story": "Taiwan rejects Donald Trump's post that put its chips in China",
+          "files": [
+            "data/editions/2026-12-30-evening/world/18/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-30-evening/world/18/moving-cover.jpg",
+          "poster": "data/editions/2026-12-30-evening/world/18/moving-cover.jpg",
+          "small": "data/editions/2026-12-30-evening/world/18/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-30-evening/caption-world-18-moving.txt",
+          "alts": "",
+          "coverKey": "1|Taiwan is Taiwan",
+          "drawn": "2026-12-30T23:20:28.197Z",
+          "seconds": 37,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-30T23:20:28.197Z",
+            "script": "Taiwan says it has never been ruled by Beijing, after Donald Trump wrote that almost all chips are made in China and named Taiwan in brackets.",
+            "headline": "Taiwan rejects Donald Trump's post that put its chips in China",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 23,
+            "signOff": "Do you know where your phone's chip was made?",
+            "asked": "[null,null,null,{\"where\":\"none\"}]",
+            "send": "someone who follows world politics",
+            "better": [
+              "The voice is softer for sad news and brighter for good news",
+              "A file picture named for another country than the story's is not shown",
+              "An engraving or a painting of long ago is not shown as the place today",
+              "Wikipedia's photographs are shown whole and sharp, not as small copies",
+              "Film that anybody may use is fetched whole first, so it runs smoothly"
+            ],
+            "measured": {
+              "shot": 3.4,
+              "wpm": 167,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 8.38,
+              "quiet": false
+            },
+            "hook": "Taiwan answered Donald Trump with three words: Taiwan is Taiwan.",
+            "heard": 0.9788461538461539,
+            "look": "paper",
+            "mood": "justice",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                5.2,
+                1
+              ],
+              [
+                8.4,
+                2
+              ],
+              [
+                10.5,
+                3
+              ],
+              [
+                13.1,
+                0
+              ],
+              [
+                16.5,
+                1
+              ],
+              [
+                19.3,
+                2
+              ],
+              [
+                21.9,
+                3
+              ],
+              [
+                24.4,
+                0
+              ],
+              [
+                26.2,
+                1
+              ],
+              [
+                28.8,
+                2
+              ],
+              [
+                30.9,
+                3
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              5.6,
+              12,
+              16.5,
+              21.3,
+              27.9
+            ],
+            "narration": "Taiwan answered Donald Trump with three words: Taiwan is Taiwan. On December 27 he had posted that almost all chips are made in China, with the island's name in brackets. Its foreign ministry called that erroneous, and said Beijing has never ruled there. China replied that there is only one China in the world, and that Taiwan belongs to it. All this reaches your phone, because TSMC, the biggest contract chip maker, is a Taiwanese company. For its part, the US State Department says its policy has not changed.",
+            "pictures": [
+              {
+                "url": "https://images.euronews.com/articles/stories/10/05/21/47/1200x675_cmsv2_864df5ed-26f2-5cd4-b42b-b58cc02915b2-10052147.jpg",
+                "pageUrl": "https://www.euronews.com/2026/12/30/taiwan-says-trumps-repeated-suggestions-the-island-is-part-of-china-hurt-chip-supply-chain",
+                "look": "7a616d696969e9d9",
+                "middle": "e9eacec8ccccae1c",
+                "file": true
+              },
+              {
+                "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/2003-10-17T120000Z_946442326_PBEAHUOMODZ_RTRMADP_3_TAIPEI-1798442560.jpg",
+                "pageUrl": "https://www.aljazeera.com/news/2026/12/28/taiwan-rejects-erroneous-remarks-after-trump-post-calls-it-part-of-china",
+                "look": "92d494b3b1939393",
+                "middle": "1156323072333230",
+                "file": true
+              },
+              {
+                "url": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-08/260813-trump-xi-vsb-2116-6f7641.jpg",
+                "pageUrl": "https://www.nbcnews.com/world/asia/trump-calls-taiwan-part-china-ai-chips-export-controls-rcna616707",
+                "look": "6d342425372a2e4e",
+                "middle": "c7d2db5b5acd8d8d",
+                "file": true
+              },
+              {
+                "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b33a91eeec2-1798547742.jpg",
+                "pageUrl": "https://www.aljazeera.com/news/2026/12/29/trump-snubs-ai-chip-curbs-calls-taiwan-part-of-china-whats-behind-it",
+                "look": "0f5921333173c1d4",
+                "middle": "0e9c646571f1a012",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -14186,6 +14363,6 @@
     "5 of 42 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T23:08:03.548Z",
-  "revisedAt": "2026-12-30T22:38:41.109Z",
+  "revisedAt": "2026-12-30T23:20:28.197Z",
   "checkedAt": "2026-12-30T23:08:03.548Z"
 }
