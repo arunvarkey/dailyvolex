@@ -191,6 +191,9 @@ export function fileByAddress(url, published, { days = 7 } = {}) {
   /* A site built one way serves every picture through one address, "/_next/image?url=…", and the picture's own is inside it: a car
      burning in Zaporizhzhia on 10 December was under Kyiv's missiles of the 25th, its day in its name (2026-12-26). */
   try { const u = new URL(String(url)), own = u.searchParams.get('url'); path = (own && /^https?:/.test(own) ? new URL(own) : u).pathname; } catch { return false; }
+  /* Many Indian newsrooms' pictures come from one store that writes its slashes as "%2F": "…/hollywoodreporterindia%2F2026-10-06%2F…", a
+     singer on a stage in October, opened a Reel of his scooter ride in December unmarked (2026-12-30, seen before it was sent). */
+  path = path.replace(/%2F/gi, '/');
   // "/2026/11/" or "/2026/11/24/" (or with the time after the day, "/2026/12/04154146/": Ronaldo of three weeks before the final), and Deccan Herald's "/2026-11-24/"
   // and Business Standard's "/2026-09/11/"
   const m = path.match(/\/(20\d\d)\/(0[1-9]|1[0-2])(?:\/(0[1-9]|[12]\d|3[01])(?:[01]\d|2[0-3])?(?:[0-5]\d[0-5]\d)?)?\//) || path.match(/\/(20\d\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\//)

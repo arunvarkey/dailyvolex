@@ -11866,7 +11866,7 @@ ok('and the word above the headline follows the desk',
   ok('a gallery named by hand gives the photographs in its paragraphs, and not a button, a thumbnail or another story\'s; any other page gives none of them',
     JSON.stringify(AI.imagesFrom(wall, 'https://p.cn/n3/c1.html', { gallery: true })) === JSON.stringify(['https://p.cn/NMediaFile/1.jpg', 'https://p.cn/n3/2.jpg', 'https://p.cn/NMediaFile/3.jpeg'])
       && AI.imagesFrom(wall, 'https://p.cn/n3/c1.html').length === 0
-      && /imagesFromArticle\(link, \{ source: null, gallery: p\.startsWith\('gallery:'\) \}\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')) && !/gallery: true/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')) && /\(\?:now\|gallery\)/.test(readFileSync(join(TEST_ROOT, 'automation/scenes.mjs'), 'utf8')),
+      && /imagesFromArticle\(link, \{ source: null, gallery: p\.startsWith\('gallery:'\) \}\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')) && !/gallery: true/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')) && /\(\?:now\|gallery\|more\)/.test(readFileSync(join(TEST_ROOT, 'automation/scenes.mjs'), 'utf8')),
     JSON.stringify(AI.imagesFrom(wall, 'https://p.cn/n3/c1.html', { gallery: true })));
   ok('a photograph shown before is asked for at its full size too when its Reel is made again', /hadPictures\(story, reelBefore\)\.filter\(p => !again \|\| keep\.includes\(p\.url\)\)\) groups\.push\(\{ tries: \[\.\.\.biggerVariants\(p\.url\), p\.url\]/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
 }
@@ -13030,6 +13030,10 @@ ok('and the word above the headline follows the desk',
 {
   const { fromElsewhere } = await import('./lib/countries.mjs'), yemen = { headline: 'A market in Taiz, Yemen, is hit, and each side blames the other', told: ['It says that Saudi Arabia did it.'] };
   const gaza = 'https://m.net/sites/default/files/2026-12/Displaced%20Palestinians%20gather%20to%20receive%20a%20hot%20meal%20distributed%20by%20a%20charity%20kitchen.jpg';
+  ok('a picture\'s day is read from its address where the slashes are written as %2F too', await (async () => {
+    const { fileByAddress } = await import('./lib/newspics.mjs'), at = '2026-12-30T04:00:00Z';
+    return fileByAddress('https://media.assettype.com/hollywoodreporterindia%2F2026-10-06%2Ftdnb0pdr%2FThanking-each-one-of-you.jpg?w=1200&ar=40%3A21', at)
+      && !fileByAddress('https://media.assettype.com/outlookindia%2F2026-12-29%2Fjbmy2r5j%2FKapp.jpg?w=1200', at) && fileByAddress('https://media.assettype.com/dt-next/2026-05-27/6ofvzsk8/WhatsApp_Image.jpeg', at); })());
   ok('a print or a painting of long ago is no photograph of the place: known by how its name says it was made, or by a date before 1900 said as a date', await (async () => {
     const { oldPrint } = await import('./lib/newspics.mjs'), W = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/', src = readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8');
     return oldPrint(W + '9/9a/Brompton_Hospital%3B_foundation_stone_laid_11th_June%2C_1844._Wellcome_M0009899.jpg/1920px-Brompton_Hospital%3B_foundation_stone_laid_11th_June%2C_1844._Wellcome_M0009899.jpg') === 'wellcome m0009899'
@@ -13043,7 +13047,7 @@ ok('and the word above the headline follows the desk',
       && drawn('TUS_airport_diagram.svg') && drawn('https://thumb.wikimedia.org/x/TUS_airport_diagram.svg/1920px-TUS_airport_diagram.svg.png') && !drawn('Facade_of_IIT_Madras_(cropped).jpg') && !drawn('svgs-of-the-world.jpg'); })());
   ok('of an encyclopaedia\'s page named for a Reel, only the picture it leads with is taken, unless its gallery is asked for', (() => {
     const src = readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8');
-    return /const most = title && !p\.startsWith\('gallery:'\) \? \(lead \? 1 : 2\) : 5;/.test(src) && /for \(const im of shown\.slice\(0, most\)\)/.test(src) && !/shown\.slice\(0, 5\)/.test(src); })());
+    return /const most = title && !\/\^\(\?:gallery\|more\):\/\.test\(p\) \? \(lead \? 1 : 2\) : 5;/.test(src) && /link = p\.replace\(\/\^\(\?:now\|gallery\|more\):\//.test(src) && /\(\?:now\|gallery\|more\):\)\?https/.test(readFileSync(new URL('./scenes.mjs', import.meta.url), 'utf8')) && /for \(const im of shown\.slice\(0, most\)\)/.test(src) && !/shown\.slice\(0, 5\)/.test(src); })());
   ok('a file picture off a page named by hand is asked where it is from too: an army exercise in Iraq and a hospital in the United States are not England\'s', (() => {
     const hearts = { headline: 'England sees a fifth more heart attacks on December 30 and 31, NHS warns', told: ['In England, hospitals take in nearly a fifth more heart attack and cardiac arrest patients on December 30 and 31.'] };
     return fromElsewhere('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Emergency_medicine_simulation_training_exercise_in_Balad%2C_Iraq.jpg/1920px-Emergency_medicine_simulation_training_exercise_in_Balad%2C_Iraq.jpg', hearts)?.join() === 'Iraq'

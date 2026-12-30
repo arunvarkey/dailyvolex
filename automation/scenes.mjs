@@ -87,7 +87,7 @@ export async function main() {
   if (plate?.trim()) { const why = whyNotPlate(story.plate, story, await kit()); if (why.length) throw new Error(`not set on ${post}: ${why.join('; ')}`); }
   if (pages != null) {
     const urls = pages.split(',').map(x => x.trim()).filter(Boolean);
-    for (const u of urls) if (!/^(?:(?:now|gallery):)?https:\/\//.test(u)) throw new Error(`${u} is not an address`);
+    for (const u of urls) if (!/^(?:(?:now|gallery|more):)?https:\/\//.test(u)) throw new Error(`${u} is not an address`);
     if (JSON.stringify(urls) !== JSON.stringify(story.picturePages || [])) story.pagesAt = new Date().toISOString(); // and the Reel is made again with what stands there
     if (urls.length) story.picturePages = urls; else delete story.picturePages;
     delete story.picturesKept;   // more are wanted than the ones its Reel was passed with (lib/motion.mjs, keptPictures)

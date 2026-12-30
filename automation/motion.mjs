@@ -608,7 +608,7 @@ async function photographsFor(edition, story, post, key, { told = [], desk = '' 
   }
   // And the pages named for it (automation/scenes.mjs --pages): "now:" ones are of this news; the others are of the same people before it, shown as FILE.
   for (const p of story.picturePages || []) {
-    const now = /^(?:now|gallery):/.test(p), link = p.replace(/^(?:now|gallery):/, '');
+    const now = /^(?:now|gallery):/.test(p), link = p.replace(/^(?:now|gallery|more):/, '');   // "more:" — a page of the same people before this news, FILE, and more of it than the picture it leads with
     if (isPicture(link)) { groups.push({ tries: [link], pageUrl: link, who: new URL(link).hostname, file: !now, had: true }); continue; }
     if (again) continue;
     const shown = await imagesFromArticle(link, { source: null, gallery: p.startsWith('gallery:') });
@@ -620,8 +620,8 @@ async function photographsFor(edition, story, post, key, { told = [], desk = '' 
     if (!shown.length) say(`  pictures: ${new URL(link).hostname} — the page named for it gave none`);
     /* Of an encyclopaedia's page, the picture it leads with and no more: the rest are a lucky dip. In one night the pages named for
        five Reels gave a war memorial, a museum's vase, a nomad's portrait, a hospital in America, an old wall painting and a minister
-       handing over a prize — nine pictures taken out by hand (2026-12-30). "gallery:" before the page asks for the rest. */
-    const most = title && !p.startsWith('gallery:') ? (lead ? 1 : 2) : 5;
+       handing over a prize — nine pictures taken out by hand (2026-12-30). "gallery:" before the page asks for the rest as pictures of this news; "more:" asks for them as FILE (a singer's page, for a Reel with one photograph of the night). */
+    const most = title && !/^(?:gallery|more):/.test(p) ? (lead ? 1 : 2) : 5;
     for (const im of shown.slice(0, most)) groups.push({ tries: [...biggerVariants(im.url), im.url], pageUrl: link, who: new URL(link).hostname, file: !now, named: true });
   }
   const seen = new Set([story.photo?.url].filter(Boolean));
