@@ -310,7 +310,7 @@
       "stories": [
         {
           "headline": "Pope Leo says it's 'more urgent than ever' for U.S., Cuba to have serious talks following airstrikes",
-          "display": "Pope Leo says it's 'more urgent than ever' for U.S., Cuba to have serious talks following airstrikes",
+          "display": "Pope Leo calls for urgent talks between the US and Cuba after the air strikes",
           "original": "Pope Leo says it's 'more urgent than ever' for U.S., Cuba to have serious talks following airstrikes",
           "truncated": false,
           "lostAttribution": false,
@@ -391,7 +391,6 @@
           "summaryFrom": "standfirst",
           "details": [
             "The pontiff has repeatedly condemned the Trump administration’s hardline immigration policies and military interventions abroad.",
-            "Pope Leo called on Dec 30 for urgent talks between the US and Cuba, following US air strikes on the communist-run island, warning against further worsening the plight of Cubans already struggling with a severe economic crisis.",
             "“The welfare of the Cuban people must be at the heart of every consideration and guide every decision,” the first US pope said."
           ],
           "readFrom": "The Straits Times",
@@ -431,7 +430,7 @@
           "score": 17.05,
           "articlePhotoError": "AP News: the article declares no picture; CBC: the article declares no picture",
           "photo": {
-            "path": "work/photos/world/photo-world-2.jpg",
+            "path": "work/photos/world/own-2026-12-30-breaking-1132-world-1.jpg",
             "credit": "Photo: The Straits Times",
             "license": "publisher",
             "pageUrl": "https://www.straitstimes.com/world/pope-leo-calls-for-sincere-and-constructive-us-cuba-talks-after-airstrikes",
@@ -444,14 +443,18 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Pope Leo says it's 'more urgent than ever' for U.S., Cuba to have serious talks following airstrikes”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Pope Leo calls for urgent talks between the US and Cuba after the air strikes”. The card carries the photograph published with the report.",
+          "theirHeadline": "Pope Leo says it's 'more urgent than ever' for U.S., Cuba to have serious talks following airstrikes",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "He said the welfare of the Cuban people, already in an economic crisis, has to guide every decision."
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "Pope Leo says it's 'more urgent than ever' for U.S., Cuba to have serious talks following airstrikes",
+          "story": "Pope Leo calls for urgent talks between the US and Cuba after the air strikes",
           "files": [
             "data/editions/2026-12-30-breaking-1132/world/1/slide-1.jpg",
             "data/editions/2026-12-30-breaking-1132/world/1/slide-2.jpg",
@@ -461,7 +464,7 @@
           ],
           "cover": "data/editions/2026-12-30-breaking-1132/world/1/slide-1.jpg",
           "small": "data/editions/2026-12-30-breaking-1132/world/1/small.jpg",
-          "drawn": "2026-12-30T11:32:40.800Z",
+          "drawn": "2026-12-30T11:40:09.870Z",
           "alts": "data/editions/2026-12-30-breaking-1132/world/1/alt.json",
           "caption": "data/editions/2026-12-30-breaking-1132/caption-world-1.txt",
           "commentOn": "",
@@ -474,5 +477,7 @@
   "warnings": [
     "Feeds that failed: gnews-world-topic: HTTP 429; india-today: HTTP 403",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+  ],
+  "revisedAt": "2026-12-30T11:40:05.616Z",
+  "checkedAt": "2026-12-30T11:32:19.297Z"
 }
