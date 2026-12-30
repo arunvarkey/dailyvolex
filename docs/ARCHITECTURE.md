@@ -4414,6 +4414,17 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      - A country's encyclopaedia page asked for with `more:` gave a pencil portrait of an islander from long
        ago (270 says it: such a page is asked for its lead alone unless the rest has been looked at).
 
+273. **New news is looked for at every check (30 December 2026).** The owner: "Always check for new news". Until then the web was searched
+    after each list; now every check opens with two searches, India's newest and the world's (CLAUDE.md, What goes out; docs/HOURLY.md).
+    The first one found the largest exchange of prisoners of the war in Ukraine under way in Belarus, and no list had it: the morning list
+    had turned "Russia, Ukraine to exchange 1,400 prisoners of war on December 30 to 31" away as *says nothing happened*, which is right
+    of a plan and wrong on the day the plan is kept. Told by hand the same hour (`from-story.mjs`), it waits for a tap. *Not mended:* a plan
+    turned away with its date in the headline is forgotten; on that date nothing says "this was due today, look it up".
+    The same evening four Reels of our own finding were looked at, and each was refused first for its pictures: a newsroom's mark across
+    a train, five pictures of a cricketer made by AI (the name on his shirt misspelt), another season's kit, another player, a minister
+    pasted over a forest fire, a photographer's mark on a memorial, a defence ministry's mark on freed soldiers, strike damage under words
+    about an exchange. One was left out altogether: no three photographs could be shown to be of the village it was about.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
