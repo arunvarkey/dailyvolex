@@ -281,7 +281,7 @@
       "stories": [
         {
           "headline": "Wallace & Gromit creator Nick Park knighted in King Charles’ New Year honours",
-          "display": "Wallace & Gromit creator Nick Park knighted in King Charles’ New Year honours",
+          "display": "Nick Park, who made Wallace and Gromit, is knighted in the New Year honours",
           "original": "Wallace & Gromit creator Nick Park knighted in King Charles’ New Year honours",
           "truncated": false,
           "lostAttribution": false,
@@ -402,7 +402,7 @@
           "tier": "notable",
           "score": 9.3,
           "photo": {
-            "path": "work/photos/world/photo-world-2.jpg",
+            "path": "work/photos/world/own-2026-12-30-breaking-2331-world-1.jpg",
             "credit": "Photo: South China Morning Post",
             "license": "publisher",
             "pageUrl": "https://www.scmp.com/news/world/europe/article/3379870/wallace-gromit-creator-nick-park-knighted-king-charles-new-year-honours",
@@ -415,14 +415,66 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Wallace & Gromit creator Nick Park knighted in King Charles’ New Year honours”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Nick Park, who made Wallace and Gromit, is knighted in the New Year honours”. The card carries the photograph published with the report.",
+          "theirHeadline": "Wallace & Gromit creator Nick Park knighted in King Charles’ New Year honours",
+          "ownHeadline": true,
+          "revised": 6,
+          "pagesAt": "2026-12-30T23:33:23.835Z",
+          "picturePages": [
+            "now:https://www.itv.com/news/granada/2026-12-30/who-has-been-recognised-in-the-new-year-honours-in-the-north-west",
+            "now:https://uk.news.yahoo.com/king-charles-knights-wallace-gromit-130550705.html",
+            "now:https://www.hellorayo.co.uk/downtown-country/uk/news/nick-park-knighthood-new-years-honours",
+            "now:https://www.easterneye.biz/asian-trailblazers-recognised-in-king-s-new-year-honours-list-2027/",
+            "now:https://www.hellomagazine.com/royalty/943723/king-charles-2027-new-year-honours-list/",
+            "now:https://www.scmp.com/news/world/europe/article/3379870/wallace-gromit-creator-nick-park-knighted-king-charles-new-year-honours"
+          ],
+          "where": "none",
+          "ours": "Nick Park's films have won four Oscars; he is one of 1,171 people on the list, with racing champion Lando Norris.",
+          "looked": [
+            {
+              "say": "Raj Kumar Aggarwal, a pharmacist in Cardiff of Indian origin, is made a CBE in the New Year Honours of 2027 for services to health care and to social cohesion.",
+              "from": [
+                "https://theprint.in/world/indian-origin-healthcare-experts-charity-workers-honoured-in-king-charles-iiis-new-year-list/3140656/",
+                "https://www.easterneye.biz/asian-trailblazers-recognised-in-king-s-new-year-honours-list-2027/"
+              ]
+            },
+            {
+              "say": "Nick Park is 66 and has worked at the Aardman studio since 1985; as a knight he may be called Sir Nick.",
+              "from": [
+                "https://uk.news.yahoo.com/king-charles-knights-wallace-gromit-130550705.html",
+                "https://www.hellorayo.co.uk/downtown-country/uk/news/nick-park-knighthood-new-years-honours"
+              ]
+            },
+            {
+              "say": "Lando Norris won the Formula One world championship of 2025.",
+              "from": [
+                "https://www.hellorayo.co.uk/downtown-country/uk/news/nick-park-knighthood-new-years-honours",
+                "https://www.thepinknews.com/2026/12/30/new-year-honours-2027-celebrities/"
+              ]
+            }
+          ],
+          "coverLine": "Sir Nick Park",
+          "hook": "The man who made Wallace and Gromit became a knight.",
+          "ask": "Which cartoon did you grow up with?",
+          "send": "someone who loves cartoons",
+          "told": [
+            "Nick Park won four Oscars with his animated films, and King Charles has honoured him for animation and for charity.",
+            "Lando Norris, Formula One's world champion of 2025, is on the same New Year list, one of 1,171 people named on it.",
+            "So is Raj Kumar Aggarwal, a pharmacist of Indian origin in Cardiff, honoured for health care and for bringing communities together.",
+            "Park is 66, has worked at the Aardman studio since 1985, and may now be called Sir Nick."
+          ],
+          "toldAt": "2026-12-30T23:33:48.600Z",
+          "whole": {
+            "news": "Nick Park won four Oscars with his animated films, and King Charles has honoured him for animation and for charity.",
+            "matters": "So is Raj Kumar Aggarwal, a pharmacist of Indian origin in Cardiff, honoured for health care and for bringing communities together."
+          }
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "Wallace & Gromit creator Nick Park knighted in King Charles’ New Year honours",
+          "story": "Nick Park, who made Wallace and Gromit, is knighted in the New Year honours",
           "files": [
             "data/editions/2026-12-30-breaking-2331/world/1/slide-1.jpg",
             "data/editions/2026-12-30-breaking-2331/world/1/slide-2.jpg",
@@ -432,7 +484,7 @@
           ],
           "cover": "data/editions/2026-12-30-breaking-2331/world/1/slide-1.jpg",
           "small": "data/editions/2026-12-30-breaking-2331/world/1/small.jpg",
-          "drawn": "2026-12-30T23:32:16.343Z",
+          "drawn": "2026-12-30T23:33:37.028Z",
           "alts": "data/editions/2026-12-30-breaking-2331/world/1/alt.json",
           "caption": "data/editions/2026-12-30-breaking-2331/caption-world-1.txt",
           "commentOn": "",
@@ -445,5 +497,7 @@
   "warnings": [
     "Feeds that failed: gnews-world-gb: HTTP 429; barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+  ],
+  "revisedAt": "2026-12-30T23:33:48.600Z",
+  "checkedAt": "2026-12-30T23:31:56.014Z"
 }
