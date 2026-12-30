@@ -13062,6 +13062,12 @@ ok('and the word above the headline follows the desk',
   ok('… and he may stand where he is “Sharma”, or “the other man”', ['while Sharma slipped once', 'while the other man slipped once.'].every(l => !underAnother(pics, [[5, 1]], [0.4, 5], { hook: story.hook, told: [`Then came four birdies in a row, ${l}`, 'But his rival, Shubhankar Sharma, went past him.'] }, lead).length));
   ok('… one whose page is headed with his name is a hint', JSON.stringify(over([[0, 0], [5, 0], [10, 2], [15, 2]])) === '[[2,false,2]]');
   ok('… and nothing is said where he is named, of the winner’s own, of a place, or with nobody the story is about', !over([[0, 0], [5, 0], [10, 1], [15, 0]]).length && !underAnother(pics, [[5, 1]], [0.4, 5], story, null).length && !underAnother(pics, [[5, 1]], [], story, lead).length);
+  ok('the picture a Reel opens on, come again over words about another of its people, is told of; not where the lead is named, nor where nobody is', await (async () => {
+    const { leadUnderAnother } = await import('./lib/motion.mjs'), who = { name: 'Smriti Mandhana', others: [] };
+    const st = { hook: 'One innings of 137 more than doubled the gap.', told: ['She is Smriti Mandhana, India\'s captain.', 'India won 3-0, and she put on 255 runs with Shafali Verma in the final game.', 'Verma made 131 that day, and climbed ten places to 37th.', 'The next series is in March.'] };
+    const at = [0.4, 4, 10, 18, 25], said = shown => leadUnderAnother(shown, at, st, who).map(x => [x.picture, x.who, st.told.indexOf(x.line)]);
+    return JSON.stringify(said([[0, 0], [4, 0], [10, 1], [22, 0]])) === '[[0,"Shafali Verma",2]]' && !said([[0, 0], [4, 0], [26, 0]]).length && !said([[0, 0], [20, 1]]).length
+      && !leadUnderAnother([[0, 0], [22, 0]], at, st, null).length && /leadUnderAnother\(m\.shown, m\.partsAt, story, whoLeads\(p\.motion\.headline\)\)/.test(readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8')); })());
 }
 {
   const { namesAnother } = await import('./lib/motion.mjs'), page = 'https://www.indiasportshub.com/articles/vaidehee-chaudhari-sahaja-yamalapalli-lead-18-strong-indian-challenge-at-pune-itf-w35';

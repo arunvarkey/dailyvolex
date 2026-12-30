@@ -342,6 +342,26 @@ export function underAnother(pictures = [], shown = [], partsAt = [], story = {}
   });
   return out;
 }
+/* The other way about: the picture a Reel opens on is taken for the one the story is about, and it came again at the end of a
+   sentence about somebody else — Smriti Mandhana, bat raised, over "… and climbed ten places to 37th", which was Shafali Verma
+   (30 December 2026, seen before it was sent; nothing had said so, because the file's name is nobody's). Where the line being said
+   names another of the story's people and not the lead. A hint for whoever looks, never a refusal: a line may be about both. Pure. */
+export function leadUnderAnother(shown = [], partsAt = [], story = {}, lead = null) {
+  if (!lead?.name || !partsAt.length || !shown.length) return [];
+  const lines = [story.hook || '', ...(story.told || [])], people = new Set(), NAME = /((?:\b[\p{Ll}]+\s+)?)(\p{Lu}[\p{L}'’-]+(?:\s+\p{Lu}[\p{L}'’-]+)+)/gu;
+  for (const line of lines) for (const [, before, name] of line.matchAll(NAME)) if (!/^(?:the|in|at|from|near|of|to|across|for)\s+$/i.test(before)) people.add(name);
+  const last = n => n.split(/\s+/).pop(), mine = [lead.name, last(lead.name)];
+  const others = [...people].filter(n => !slugOf(lead.name).includes(slugOf(n)) && !slugOf(n).includes(slugOf(lead.name)) && last(n) !== last(lead.name));
+  const opening = shown[0]?.[1], out = [];
+  for (const [t, k] of shown.slice(1)) {
+    if (k !== opening) continue;
+    const n = Math.max(0, partsAt.filter(x => x <= t + 0.2).length - 1), line = lines[n] || '';
+    if (n < 1 || mine.some(w => line.includes(w))) continue;
+    const who = others.find(o => line.includes(o) || new RegExp(`(?<![\\p{L}])${last(o).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}])`, 'u').test(line));
+    if (who && !out.some(o => o.line === line)) out.push({ picture: k, who, line });
+  }
+  return out;
+}
 /* A picture whose own name is somebody the story does not speak of: "18015-vaidehi-chaudhari-source-ht.webp" stood over
    "a first tennis title", Sahaja Yamalapalli's, because the page it was on named them both (2026-12-27). Two words side by
    side in the file's name and in its page's address, neither of them in the story. Told to whoever looks. Pure. */
