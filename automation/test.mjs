@@ -13037,6 +13037,10 @@ ok('and the word above the headline follows the desk',
       && !oldPrint('https://x.example/IMG_1765.jpg') && !oldPrint(W + '4/4f/Barts-main-entrance.jpg/1844px-Barts-main-entrance.jpg') && !oldPrint('https://upload.wikimedia.org/wikipedia/commons/5/52/Royal_Papworth_Hospital_nearer_completion_-_geograph.org.uk_-_5828667.jpg')
       && !oldPrint('https://x.example/Shafali_Verma_in_2025.jpg') && !oldPrint('https://x.example/Kushinagar_International_Airport_2021.jpg') && !oldPrint('https://x.example/2026/12/1816013-hajo-eviction.jpg')
       && /tries\.filter\(u => !plateAsked\(story, u\)\)\.map\(oldPrint\)\.find\(Boolean\)/.test(src); })());
+  ok('an encyclopaedia\'s page that leads with a drawing leads with no photograph', (() => {
+    const src = readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8'), drawn = f => /\.svg(?:$|[./?])/i.test(f);
+    return /const lead = led && \/\\\.svg\(\?:\$\|\[\.\/\?\]\)\/i\.test\(String\(led\.file \|\| led\.url \|\| ''\)\) \? null : led;/.test(src)
+      && drawn('TUS_airport_diagram.svg') && drawn('https://thumb.wikimedia.org/x/TUS_airport_diagram.svg/1920px-TUS_airport_diagram.svg.png') && !drawn('Facade_of_IIT_Madras_(cropped).jpg') && !drawn('svgs-of-the-world.jpg'); })());
   ok('of an encyclopaedia\'s page named for a Reel, only the picture it leads with is taken, unless its gallery is asked for', (() => {
     const src = readFileSync(new URL('./motion.mjs', import.meta.url), 'utf8');
     return /const most = title && !p\.startsWith\('gallery:'\) \? \(lead \? 1 : 2\) : 5;/.test(src) && /for \(const im of shown\.slice\(0, most\)\)/.test(src) && !/shown\.slice\(0, 5\)/.test(src); })());

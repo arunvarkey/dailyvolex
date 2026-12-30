@@ -613,7 +613,9 @@ async function photographsFor(edition, story, post, key, { told = [], desk = '' 
     if (again) continue;
     const shown = await imagesFromArticle(link, { source: null, gallery: p.startsWith('gallery:') });
     // Wikipedia is asked for the lead picture itself: its page opened as a newsroom's gave a hippopotamus's Reel none (2026-12-27).
-    const title = wikiTitle(link), lead = title ? await wikiLead(title) : null;
+    const title = wikiTitle(link), led = title ? await wikiLead(title) : null;
+    // A page that leads with a drawing — an airport's diagram, a seal, a map — leads with no photograph: Tucson's stood in a Reel of two jets (2026-12-30).
+    const lead = led && /\.svg(?:$|[./?])/i.test(String(led.file || led.url || '')) ? null : led;
     if (title) { say(`  pictures: ${title} — ${lead ? `${lead.file}, its article's lead picture` : 'its article leads with no photograph'}`); shown.unshift(...(lead ? [{ url: lead.url }] : [])); }
     if (!shown.length) say(`  pictures: ${new URL(link).hostname} — the page named for it gave none`);
     /* Of an encyclopaedia's page, the picture it leads with and no more: the rest are a lucky dip. In one night the pages named for
