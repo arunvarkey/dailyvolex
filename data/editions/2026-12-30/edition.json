@@ -2754,7 +2754,7 @@
           ],
           "where": "Tucson · Tuesday",
           "moving": {
-            "at": "2026-12-30T03:08:50.920Z",
+            "at": "2026-12-30T03:22:50.741Z",
             "made": "world-3-moving"
           },
           "hadPictures": [
@@ -2765,6 +2765,20 @@
             {
               "url": "https://img.huffingtonpost.com/asset/6b3443445000002504604d44.jpg?cache=4PUgsGPkZO&ops=1200_630",
               "page": "https://www.huffpost.com/entry/arizona-air-national-guard-fighter-jets-collision-tucson-tarmac_n_6b34432ae4b03dba02aae728"
+            },
+            {
+              "url": "https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/731686",
+              "page": "https://www.jpost.com/international/article-919749"
+            },
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/152d_Fighter_Squadron_-_General_Dynamics_F-16D_Block_42A_Fighting_Falcon_88-0156.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+              "page": "https://en.wikipedia.org/wiki/162nd_Wing",
+              "file": true
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/TUS_airport_diagram.svg/1920px-TUS_airport_diagram.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Tucson_International_Airport",
+              "file": true
             }
           ]
         },
@@ -3381,11 +3395,11 @@
           "caption": "data/editions/2026-12-30/caption-world-3-moving.txt",
           "alts": "",
           "coverKey": "1|Two F-16s collide",
-          "drawn": "2026-12-30T03:08:50.920Z",
+          "drawn": "2026-12-30T03:22:50.741Z",
           "seconds": 33,
           "checked": null,
           "motion": {
-            "made": "2026-12-30T03:08:50.920Z",
+            "made": "2026-12-30T03:22:50.741Z",
             "script": "It was on a taxiway at Tucson's airport, and both pilots got out with no apparent injuries.",
             "headline": "Two F-16 fighter jets collide on the ground and catch fire in Arizona",
             "figures": [],
@@ -3395,7 +3409,7 @@
             "form": 23,
             "signOff": "Follow us for more.",
             "asked": "[null,null,null,{\"where\":\"Tucson · Tuesday\"}]",
-            "pagesAt": "2026-12-30T02:50:27.249Z",
+            "pagesAt": "2026-12-30T03:09:42.747Z",
             "send": "someone who loves aircraft",
             "better": [
               "The voice is softer for sad news and brighter for good news",
@@ -3407,7 +3421,7 @@
             "measured": {
               "shot": 3.24,
               "wpm": 167,
-              "sharp": 1199,
+              "sharp": 1000,
               "asks": 2,
               "mine": 0.4,
               "twoshot": 1,
@@ -3425,7 +3439,7 @@
               "opens": 0
             },
             "heard": 0.938301282051282,
-            "look": "paper",
+            "look": "top",
             "mood": "alarm",
             "music": "news bed, urgent",
             "shown": [
@@ -3439,47 +3453,47 @@
               ],
               [
                 5.2,
-                0
-              ],
-              [
-                7.6,
-                1
-              ],
-              [
-                10.5,
                 2
               ],
               [
-                13.6,
+                7.6,
                 0
               ],
               [
-                15.9,
-                1
+                10.5,
+                5
               ],
               [
-                17.6,
-                1
-              ],
-              [
-                19.3,
+                13.6,
                 3
               ],
               [
-                21.4,
+                15.9,
                 4
               ],
               [
+                17.6,
+                4
+              ],
+              [
+                19.3,
+                6
+              ],
+              [
+                21.4,
+                7
+              ],
+              [
                 24.7,
-                0
+                1
               ],
               [
                 26.8,
-                5
+                8
               ],
               [
                 28.6,
-                5
+                8
               ]
             ],
             "partsAt": [
@@ -3549,13 +3563,33 @@
                 "pageUrl": "https://www.huffpost.com/entry/arizona-air-national-guard-fighter-jets-collision-tucson-tarmac_n_6b34432ae4b03dba02aae728",
                 "look": "0bc3b3d969390381",
                 "middle": "0c01f07688de0948"
+              },
+              {
+                "url": "https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/731686",
+                "pageUrl": "https://www.jpost.com/international/article-919749",
+                "look": "3f4ec6e67c0d0f1f",
+                "middle": "6b9f83c1fe160f9f"
+              },
+              {
+                "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/152d_Fighter_Squadron_-_General_Dynamics_F-16D_Block_42A_Fighting_Falcon_88-0156.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+                "pageUrl": "https://en.wikipedia.org/wiki/162nd_Wing",
+                "look": "0c1862239d4f0818",
+                "middle": "0e38c1411e8e0818",
+                "file": true
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/TUS_airport_diagram.svg/1920px-TUS_airport_diagram.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Tucson_International_Airport",
+                "look": "0010586c32000000",
+                "middle": "1858486412030000",
+                "file": true
               }
             ],
             "ear": {
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -5177,7 +5211,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "8 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-30T03:16:53.345Z",
+  "revisedAt": "2026-12-30T03:22:50.741Z",
   "checkedAt": "2026-12-30T02:52:27.294Z",
   "toppedAt": "2026-12-30T02:52:27.294Z"
 }
