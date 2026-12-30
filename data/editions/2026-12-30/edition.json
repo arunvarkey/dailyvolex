@@ -1328,7 +1328,7 @@
         },
         {
           "headline": "UP teacher aspirants demand re-test over AI question paper row, commission says no",
-          "display": "Teacher candidates in Prayagraj sit in for a fourth day, asking for a re-test",
+          "display": "Teacher candidates in Prayagraj ask for a re-test, saying AI set the papers",
           "original": "UP teacher aspirants demand re-test over AI question paper row, commission says no",
           "truncated": false,
           "lostAttribution": false,
@@ -1444,11 +1444,106 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Teacher candidates in Prayagraj sit in for a fourth day, asking for a re-test”. The card carries the photograph published with the report.",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Teacher candidates in Prayagraj ask for a re-test, saying AI set the papers”. The card carries the photograph published with the report.",
           "theirHeadline": "UP teacher aspirants demand re-test over AI question paper row, commission says no",
           "ownHeadline": true,
-          "revised": 2,
-          "ours": "They say exam questions were made by AI; the commission denies it and rules out a new exam."
+          "revised": 8,
+          "ours": "They say the questions were long, unclear and outside the syllabus; the commission says experts set them.",
+          "looked": [
+            {
+              "say": "Candidates say the question papers were made with AI, that the language was hard and unclear and that questions were long and outside the syllabus; they want the examinations held again.",
+              "from": [
+                "https://lalluram.com/prayagraj-upessc-teacher-recruitment-protest-ai-paper-reexam-demand/",
+                "https://www.thedailyjagran.com/education/news/up-tgtpgt-protest-intensifies-in-prayagraj-as-angry-aspirants-break-barricades-and-clash-with-police-while-marching-towards-commission-10341731"
+              ]
+            },
+            {
+              "say": "Police removed the protesters from outside the commission, and several people were detained, the candidates and reports say.",
+              "from": [
+                "https://www.thedailyjagran.com/education/news/up-tgtpgt-protest-intensifies-in-prayagraj-as-angry-aspirants-break-barricades-and-clash-with-police-while-marching-towards-commission-10341731",
+                "https://thelogicalindian.com/up-tgt-pgt-protest-2026-138881/"
+              ]
+            }
+          ],
+          "coverLine": "The AI exam row",
+          "hook": "They sat outside for days over questions nobody could follow.",
+          "send": "someone sitting a teaching exam",
+          "told": [
+            "They are teacher candidates in Prayagraj, and they want the tests of the selection commission held again.",
+            "Its papers were long, unclear and off the syllabus, they say, and they blame AI.",
+            "The chairman, Prashant Kumar, says subject experts wrote every one, and he has ruled out a new exam.",
+            "Police have since moved them from the gate, and they say some among them were detained.",
+            "Still they ask for the whole thing to be cancelled and run afresh."
+          ],
+          "toldAt": "2026-12-30T02:55:10.514Z",
+          "whole": {
+            "news": "The chairman, Prashant Kumar, says subject experts wrote every one, and he has ruled out a new exam.",
+            "matters": "Still they ask for the whole thing to be cancelled and run afresh."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "papers",
+              "kind": "list",
+              "title": "What the candidates say",
+              "items": [
+                {
+                  "label": "Long, unclear questions"
+                },
+                {
+                  "label": "Outside the syllabus"
+                },
+                {
+                  "label": "Written by AI"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "experts",
+              "kind": "list",
+              "title": "What the commission says",
+              "items": [
+                {
+                  "label": "Subject experts set the papers"
+                },
+                {
+                  "label": "No new exam"
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "moved",
+              "kind": "list",
+              "title": "Since then",
+              "items": [
+                {
+                  "label": "Moved from the gate by police"
+                },
+                {
+                  "label": "Some detained, they say"
+                }
+              ]
+            },
+            {
+              "say": 5,
+              "word": "whole",
+              "kind": "number",
+              "big": "A re-test",
+              "small": "what they are still asking for",
+              "icon": "file-text"
+            }
+          ],
+          "pagesAt": "2026-12-30T02:54:55.278Z",
+          "picturePages": [
+            "now:https://www.thedailyjagran.com/education/news/up-tgtpgt-protest-intensifies-in-prayagraj-as-angry-aspirants-break-barricades-and-clash-with-police-while-marching-towards-commission-10341731",
+            "now:https://thelogicalindian.com/up-tgt-pgt-protest-2026-138881/",
+            "now:https://lalluram.com/prayagraj-upessc-teacher-recruitment-protest-ai-paper-reexam-demand/",
+            "now:https://tnpnews.in/state/prayagraj-upessc-students-protest-day-3-re-exam-demand-tgt-pgt-ai-paper-allegation-38270"
+          ],
+          "where": "none",
+          "ask": "Would a new exam settle it?"
         },
         {
           "headline": "Delhi SIR: Nearly 1,000 Forms Submitted By Deleted Voters Ahead Of Deadline",
@@ -1895,7 +1990,7 @@
         {
           "kind": "carousel",
           "id": "india-8",
-          "story": "Teacher candidates in Prayagraj sit in for a fourth day, asking for a re-test",
+          "story": "Teacher candidates in Prayagraj ask for a re-test, saying AI set the papers",
           "files": [
             "data/editions/2026-12-30/india/8/slide-1.jpg",
             "data/editions/2026-12-30/india/8/slide-2.jpg",
@@ -1905,7 +2000,7 @@
           ],
           "cover": "data/editions/2026-12-30/india/8/slide-1.jpg",
           "small": "data/editions/2026-12-30/india/8/small.jpg",
-          "drawn": "2026-12-30T02:41:28.976Z",
+          "drawn": "2026-12-30T02:54:40.448Z",
           "alts": "data/editions/2026-12-30/india/8/alt.json",
           "caption": "data/editions/2026-12-30/caption-india-8.txt",
           "commentOn": "",
@@ -4435,7 +4530,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "8 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-30T02:50:34.087Z",
+  "revisedAt": "2026-12-30T02:55:10.514Z",
   "checkedAt": "2026-12-30T02:52:27.294Z",
   "toppedAt": "2026-12-30T02:52:27.294Z"
 }
