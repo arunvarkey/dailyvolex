@@ -9137,11 +9137,12 @@
           "ask": "Would you pay to know first?",
           "send": "someone who trades in shares",
           "picturePages": [
-            "https://www.cnn.com/2026/12/29/politics/trump-truth-social-likely-unconstitutional",
-            "https://www.engadget.com/2359775/truth-social-federal-court-ruling-likely-violates-constitution/",
-            "https://time.com/article/2026/12/30/paid-access-to-trump-s-truth-social-posts-likely-violates-constitution-rules-judge/",
-            "https://thedesk.net/2026/12/judge-says-trumps-truth-api-likely-violates-law/",
-            "https://www.foxnews.com/politics/judge-rules-charging-100k-month-early-access-trumps-truth-social-posts-likely-unconstitutional"
+            "now:https://www.engadget.com/2359775/truth-social-federal-court-ruling-likely-violates-constitution/",
+            "now:https://time.com/article/2026/12/30/paid-access-to-trump-s-truth-social-posts-likely-violates-constitution-rules-judge/",
+            "now:https://www.yahoo.com/news/politics/articles/paid-early-access-trump-truth-191127777.html",
+            "now:https://www.ms.now/rachel-maddow-show/maddowblog/trump-media-truth-api-court-ruling-white-house-appeal",
+            "now:https://www.cnn.com/2026/12/29/politics/trump-truth-social-likely-unconstitutional",
+            "now:https://www.straitstimes.com/world/united-states/judge-says-paid-access-to-trumps-social-media-posts-likely-unconstitutional"
           ],
           "scenes": [
             {
@@ -9217,6 +9218,38 @@
               "url": "https://static.foxnews.com/foxnews.com/content/uploads/2026/12/donald-trump-truth-social-api-ruling.jpg",
               "page": "https://www.foxnews.com/politics/judge-rules-charging-100k-month-early-access-trumps-truth-social-posts-likely-unconstitutional",
               "file": true
+            }
+          ],
+          "pagesAt": "2026-12-30T23:47:40.860Z",
+          "pictureAt": [
+            {
+              "match": "trump-lawsuit-truth-social-dec30",
+              "say": 0,
+              "again": true
+            },
+            {
+              "match": "truth-socials-presidential-access-service",
+              "say": 1,
+              "word": "dozen",
+              "again": true
+            },
+            {
+              "match": "trump-lawsuit-truth-social-dec30",
+              "say": 2,
+              "word": "December",
+              "again": true
+            },
+            {
+              "match": "truth-socials-presidential-access-service",
+              "say": 3,
+              "word": "sued",
+              "again": true
+            },
+            {
+              "match": "trump-lawsuit-truth-social-dec30",
+              "say": 4,
+              "word": "posts",
+              "again": true
             }
           ]
         },
