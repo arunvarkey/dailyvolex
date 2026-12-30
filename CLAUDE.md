@@ -156,6 +156,13 @@ The rules below win over them, and nothing is ever made up.
   happened since the last one, India first and then the world: each hour, each list read, and before each posting hour. It is held
   against what we have had; what two newsrooms have and the lists missed is written up the same hour (`from-story.mjs`), and a Reel
   waiting to go is put right or withdrawn where the news has moved on.
+- **The result in 30 days** (30 December 2026: "i want the result in 30 days", with the million views asked for on the 28th): the day is **29 January
+  2027**. Where it stands is told on 7, 14, 21 and 29 January, from the numbers, what failed first. Never promised: on the day it was asked 140 Reels
+  had 219 views each on average, about 80,000 in 30 days at twelve a day; the best kind had 562, about 200,000; a million is 2,780 each.
+- **A big story, opened well, is what spreads** (the same night, the first with all the numbers): of the Reels fewer than 47 in 100 left in three
+  seconds, the big stories (Hasina, Cuba, a chairman's divorce) were shown to 453 in the middle and 9 of 16 went past 250; the light ones to 130, and 3 of 33.
+  A good opening alone does not spread a light story. So at every list and check the day's biggest story abroad is told first and followed up the
+  same day and the next, while it is news. Killings are held back (4 and 25 views): what it means for the living travels, not the strike itself.
 - **Every day, why we are held back** (30 December 2026: "Everyday you should analyse why we are limited because there is less engagement so
   make sure you learn everyday"). Once a day, after the numbers are read: `node automation/why.mjs --days 7`, then `learnt.mjs --days 3`. The
   owner is told, what failed first: how many a Reel is shown to, how many leave in three seconds, who liked, sent, saved or answered, which desk

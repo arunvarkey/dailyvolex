@@ -4457,6 +4457,15 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     The same evening 3 pm India was added to the hours offered (`OFFERED`, `lib/auto.mjs`): "yes add 3 pm to the posting times". Six a day
     are the most, so one comes off for it; the owner sets the hours, nobody else.
 
+277. **What a good opening does not do (30 December 2026).** The owner's new key brought back the numbers of the 28th and 29th. Openings had
+    done what they were meant to: 41 in 100 left within three seconds, where it had been 54. The views had not moved: 131 and 123 in the
+    middle, where they had been 119. "Under 47 is what travels" was read off the Reels before the 28th, and was half of it. Of the 49 people
+    stayed with, the 16 big stories had a middle of 453 and the 33 light ones 130. Every light Reel of ours goes by itself and every big one
+    waits for a tap, so what spreads is what was left to expire in the app. `why.mjs` says the two beside each other every day (`big`, `light`),
+    by the words that make a story wait. *Few of them:* 16 Reels, and three were of one person; looked at again each day. Also put right:
+    one Reel gone from Instagram is no longer called a dead key; and Facebook's afternoon (274) is the rule known since the 27th, that it
+    shows the first of its day, which begins at 1:30 pm India, and not the hour itself.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

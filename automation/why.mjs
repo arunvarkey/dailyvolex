@@ -13,6 +13,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { waitsFor } from './lib/auto.mjs';
 
 const DAY = 86400000, IST = 5.5 * 3600000;
 const mid = a => { const s = a.filter(x => x != null && !Number.isNaN(x)).sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; };
@@ -20,17 +21,22 @@ const sum = a => a.reduce((x, y) => x + (Number(y) || 0), 0);
 const r1 = x => Math.round(x * 10) / 10;
 const india = t => { const d = new Date(Date.parse(t) + IST); return { day: d.toISOString().slice(0, 10), hour: d.getUTCHours() }; };
 export const TRAVELS = 47;      // under 47 in 100 leaving within three seconds is what Instagram shows to more (CLAUDE.md)
+export const FAR = 250;        // twice the first showing: Instagram went on showing it
 export const LEAST = 5;         // a desk or an hour with fewer Reels than this says nothing
 
 /* What the numbers of the Reels posted in the last `days` say. `posted`: the ledger's entries. */
 export function held(posted = [], { days = 7, now = Date.now() } = {}) {
   const reels = posted.filter(p => p?.category === 'REEL' && p.posted && Date.parse(p.posted) > now - days * DAY && Date.parse(p.posted) <= now);
-  const ig = reels.filter(p => p.insights), dark = reels.filter(p => !p.insights && Date.parse(p.posted) < now - DAY / 2);
+  const ig = reels.filter(p => p.insights), dark = reels.filter(p => !p.insights && Date.parse(p.posted) < now - 1.5 * DAY);   // asked about from a day after, once a day
   const views = sum(ig.map(p => p.insights.views)), per = k => (views ? r1(100 * sum(ig.map(p => p.insights[k])) / views) : null);
   const group = (key, of) => [...new Set(reels.map(of))].map(k => { const all = reels.filter(p => of(p) === k), seen = all.filter(p => p.insights);
     return { [key]: k, n: all.length, read: seen.length, left: mid(seen.map(p => p.insights.skipped)), shown: mid(seen.map(p => p.insights.views)),
       facebook: mid(all.filter(p => p.fbInsights).map(p => p.fbInsights.views)), threads: mid(all.filter(p => p.threadsInsights).map(p => p.threadsInsights.views)) }; });
-  return { reels: reels.length, read: ig.length, dark: dark.length, darkSince: dark.length ? dark.map(p => india(p.posted).day).sort()[0] : null,
+  /* The big stories (deaths, war, politics, courts: what waits for a tap) beside the light ones, of the Reels people stayed with. A good
+     opening alone did nothing for a light one (30 December 2026: middle 130 of 33, where the big ones had 453 of 16). */
+  const stayed = ig.filter(p => p.insights.skipped < TRAVELS), big = p => waitsFor({ display: String(p.title || '').replace(/ \(reel\)$/, ''), told: [p.line || ''] }).length > 0;
+  const kind = a => ({ n: a.length, shown: mid(a.map(p => p.insights.views)), far: a.filter(p => p.insights.views >= FAR).length });
+  return { big: kind(stayed.filter(big)), light: kind(stayed.filter(p => !big(p))), reels: reels.length, read: ig.length, dark: dark.length, darkSince: dark.length ? dark.map(p => india(p.posted).day).sort()[0] : null,
     shown: mid(ig.map(p => p.insights.views)), left: mid(ig.map(p => p.insights.skipped)), past: ig.filter(p => p.insights.views >= 1000).length,
     likes: per('likes'), sent: per('shares'), saved: per('saved'), answered: per('comments'), comments: sum(ig.map(p => p.insights.comments)),
     desks: group('desk', p => p.section || 'other').sort((a, b) => b.n - a.n), hours: group('hour', p => india(p.posted).hour).sort((a, b) => a.hour - b.hour) };
@@ -39,10 +45,13 @@ export function held(posted = [], { days = 7, now = Date.now() } = {}) {
 /* The same in plain words, what failed first. */
 export function sayWhy(h) {
   const out = [];
-  if (h.dark) out.push(`🔴 Instagram has told us nothing of ${h.dark} Reel(s) posted since ${h.darkSince} (India): the key that reads the numbers is not working, or the measuring did not run.`);
+  /* One or two of many are gone from Instagram, not a dead key: the red line is for when the numbers have stopped. */
+  if (h.dark && h.dark * 4 >= h.dark + h.read) out.push(`🔴 Instagram has told us nothing of ${h.dark} Reel(s) posted since ${h.darkSince} (India): the key that reads the numbers is not working, or the measuring did not run.`);
+  else if (h.dark) out.push(`🟠 ${h.dark} Reel(s) posted since ${h.darkSince} (India) cannot be found on Instagram: taken down, by us or by them.`);
   if (!h.read) return out.concat(`No Reel of the last days has numbers yet (${h.reels} posted).`);
   out.push(`Instagram, ${h.read} Reels read of ${h.reels}: one is shown to about ${h.shown} people, ${h.left} in 100 of them leave within three seconds (under ${TRAVELS} is what travels), and ${h.past} went past a thousand.`);
   out.push(`Of every 100 who saw one: ${h.likes} liked it, ${h.sent} sent it on, ${h.saved} saved it, ${h.answered} answered (${h.comments} comments in all).`);
+  if (h.big.n >= LEAST && h.light.n >= LEAST) out.push(`Of the Reels people stayed with, a big story (deaths, war, politics, courts) was shown to ${h.big.shown} in the middle, ${h.big.far} of ${h.big.n} past ${FAR}; a light one to ${h.light.shown}, ${h.light.far} of ${h.light.n}.`);
   const many = x => x.read >= LEAST && x.left != null, desks = h.desks.filter(many).sort((a, b) => a.left - b.left), hours = h.hours.filter(many).sort((a, b) => a.left - b.left);
   if (desks.length) out.push('Who left within three seconds, by desk: ' + desks.map(d => `${d.desk} ${d.left} (${d.read})`).join(' · '));
   const other = h.desks.filter(d => d.n >= LEAST && (d.facebook != null || d.threads != null));
