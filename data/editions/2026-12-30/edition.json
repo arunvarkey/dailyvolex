@@ -3602,20 +3602,19 @@
           "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Pavan Kapoor takes over as India's Foreign Secretary”.",
           "ours": "He has been ambassador to Russia, the United Arab Emirates and Israel, and stays until December 2028.",
           "ownHeadline": true,
-          "coverLine": "India's new diplomat",
+          "coverLine": "New Foreign Secretary",
           "hook": "India's top diplomat changed on the year's second-last day.",
           "told": [
-            "He is Pavan Kapoor, who took charge as Foreign Secretary on Wednesday, in place of Vikram Misri.",
+            "He is Pavan Kapoor, who took charge in New Delhi on Wednesday as Foreign Secretary.",
             "Kapoor joined the foreign service in 1990, and has been ambassador to Russia, the United Arab Emirates and Israel.",
-            "He has also been a Deputy National Security Advisor.",
-            "Retirement was due on Thursday, so his service has been extended to December 2028.",
-            "Misri had held the post since July 2024, and leaves before his extended term was up."
+            "He was due to retire on Thursday, and will now serve until December 2028.",
+            "The man before him, Vikram Misri, held the post from July 2024, and his term ends early."
           ],
           "whole": {
-            "news": "He is Pavan Kapoor, who took charge as Foreign Secretary on Wednesday, in place of Vikram Misri.",
-            "matters": "Kapoor joined the foreign service in 1990, and has been ambassador to Russia, the United Arab Emirates and Israel."
+            "news": "He is Pavan Kapoor, who took charge in New Delhi on Wednesday as Foreign Secretary.",
+            "matters": "He was due to retire on Thursday, and will now serve until December 2028."
           },
-          "toldAt": "2026-12-30T06:50:36.306Z",
+          "toldAt": "2026-12-30T07:10:09.472Z",
           "looked": [
             {
               "say": "Pavan Kapoor assumed charge as Foreign Secretary on Wednesday, December 30, 2026, the Ministry of External Affairs said.",
@@ -3665,8 +3664,22 @@
           ],
           "scenes": [
             {
+              "say": 1,
+              "word": "took",
+              "kind": "list",
+              "title": "The change",
+              "items": [
+                {
+                  "label": "In: Pavan Kapoor"
+                },
+                {
+                  "label": "Out: Vikram Misri"
+                }
+              ]
+            },
+            {
               "say": 2,
-              "word": "ambassador",
+              "word": "joined",
               "kind": "list",
               "title": "Where he has served",
               "items": [
@@ -3682,15 +3695,15 @@
               ]
             },
             {
-              "say": 4,
-              "word": "extended",
+              "say": 3,
+              "word": "retire",
               "kind": "number",
               "big": "December 2028",
               "small": "his service runs until then",
               "icon": "calendar"
             },
             {
-              "say": 5,
+              "say": 4,
               "word": "held",
               "kind": "number",
               "big": "July 2024",
@@ -3720,6 +3733,32 @@
               "page": "https://en.wikipedia.org/wiki/Vikram_Misri",
               "file": true
             }
+          ],
+          "revised": 2,
+          "pictureAt": [
+            {
+              "match": "praveen-kapoore",
+              "say": 1,
+              "word": "He"
+            },
+            {
+              "match": "202612304066374",
+              "say": 3,
+              "word": "He",
+              "again": true
+            },
+            {
+              "match": "Vikram_Misri",
+              "say": 4,
+              "word": "The"
+            }
+          ],
+          "where": "New Delhi · Wednesday",
+          "openWith": "202612304066374",
+          "onlyPictures": [
+            "202612304066374",
+            "praveen-kapoore",
+            "Vikram_Misri"
           ]
         }
       ],
@@ -8534,7 +8573,7 @@
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
     "9 of 23 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-30T07:04:53.316Z",
+  "revisedAt": "2026-12-30T07:10:09.474Z",
   "checkedAt": "2026-12-30T06:50:36.306Z",
   "toppedAt": "2026-12-30T06:50:36.306Z"
 }
