@@ -5073,7 +5073,7 @@
           "backdrop": "editorial",
           "where": "none",
           "moving": {
-            "at": "2026-12-30T09:13:36.638Z",
+            "at": "2026-12-30T09:33:02.361Z",
             "made": "world-8-moving"
           },
           "hadPictures": [
@@ -5937,11 +5937,11 @@
           "caption": "data/editions/2026-12-30-midday/caption-world-8-moving.txt",
           "alts": "",
           "coverKey": "1|First into 2027",
-          "drawn": "2026-12-30T09:13:36.638Z",
+          "drawn": "2026-12-30T09:33:02.361Z",
           "seconds": 30,
           "checked": null,
           "motion": {
-            "made": "2026-12-30T09:13:36.638Z",
+            "made": "2026-12-30T09:33:02.361Z",
             "script": "Kiritimati, in Kiribati, is 14 hours ahead of world time, since the country moved the date line in 1995.",
             "headline": "The first midnight of 2027 falls at 3:30 pm India time, on a Pacific island",
             "figures": [
@@ -5952,7 +5952,7 @@
             "cut": 3,
             "form": 23,
             "signOff": "Where will you be at midnight?",
-            "asked": "[null,null,null,{\"where\":\"none\"}]",
+            "asked": "[\"Kiritimati-EO\",[{\"match\":\"kiribati-christmas-island\",\"say\":1,\"word\":\"Kiritimati\"},{\"match\":\"Cassidy_international_airport\",\"say\":2,\"word\":\"December\"}],null,{\"where\":\"none\"},{\"only\":[\"kiribati-christmas-island\",\"Kiritimati-EO\",\"Cassidy_international_airport\"]}]",
             "send": "someone counting down to 2027",
             "better": [
               "The voice is softer for sad news and brighter for good news",
@@ -5964,38 +5964,38 @@
             "measured": {
               "shot": 3.16,
               "wpm": 148,
-              "sharp": 1200,
+              "sharp": 1600,
               "asks": 2,
-              "mine": 0.47,
+              "mine": 0.52,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 1.92,
+              "stir": 5.42,
               "quiet": false
             },
             "hook": "Kiribati moved the date line in 1995, and 2027 starts there.",
             "heard": 0.9700534759358289,
-            "look": "frame",
+            "look": "top",
             "mood": "serious",
             "music": "news bed, standard",
             "shown": [
               [
                 0,
-                0
-              ],
-              [
-                5.4,
-                5
-              ],
-              [
-                8.3,
                 1
               ],
               [
+                5.4,
+                0
+              ],
+              [
+                8.3,
+                3
+              ],
+              [
                 11.5,
-                6
+                4
               ],
               [
                 14.5,
@@ -6003,23 +6003,19 @@
               ],
               [
                 16.8,
-                7
+                5
               ],
               [
                 19.9,
-                3
+                1
               ],
               [
-                21.7,
-                3
+                22.4,
+                6
               ],
               [
-                23.5,
-                8
-              ],
-              [
-                25.5,
-                8
+                25.1,
+                6
               ]
             ],
             "partsAt": [
@@ -6033,7 +6029,7 @@
             "scenes": [
               {
                 "say": 1,
-                "word": "one",
+                "word": "reaches",
                 "kind": "number",
                 "big": "UTC+14",
                 "small": "the earliest clock on Earth",
@@ -6063,7 +6059,7 @@
               },
               {
                 "say": 4,
-                "word": "last",
+                "word": "American",
                 "kind": "number",
                 "big": "4:30 pm",
                 "small": "in India, on 1 January",
@@ -6091,27 +6087,13 @@
                 "look": "cfbf959f8731bb33",
                 "middle": "8fbf363705e07872",
                 "file": true
-              },
-              {
-                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Makin_Islander.jpg/1920px-Makin_Islander.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-                "pageUrl": "https://en.wikipedia.org/wiki/Kiribati",
-                "look": "3f2d3cdc7496e767",
-                "middle": "3f2d3c5c7c96e7e7",
-                "file": true
-              },
-              {
-                "url": "https://cdn3.wionews.com/prod/wion/images/2026/20261229/image-1798522477158.png?imwidth=1200&imheight=900",
-                "pageUrl": "https://www.wionews.com/trending/new-year-2027-which-country-celebrates-first-and-which-one-rings-in-last-check-here-1798522471799",
-                "look": "29cc966df9b22aea",
-                "middle": "44cd27aaaaeb69eb",
-                "file": true
               }
             ],
             "ear": {
               "heard": 0.985,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         },
         {
@@ -7289,6 +7271,6 @@
     "5 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T09:01:38.854Z",
-  "revisedAt": "2026-12-30T09:26:12.737Z",
+  "revisedAt": "2026-12-30T09:33:02.361Z",
   "checkedAt": "2026-12-30T09:01:38.854Z"
 }
