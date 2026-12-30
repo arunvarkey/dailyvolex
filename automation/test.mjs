@@ -12655,6 +12655,14 @@ ok('and the word above the headline follows the desk',
   ok('by itself goes only a Reel marked free to go, that is today\'s, and not one kept for a tap', go([reel('a', 'india'), reel('b', 'world', { alone: '' }), reel('c', 'world', { waits: true }), reel('d', 'world', { again: true }),
     reel('e', 'world', { old: true }), reel('f', 'world', { kind: 'clip' }), reel('g', 'world', { made: '2026-12-22T20:00:00Z' })]) === 'a');
   ok('two at an hour come from two desks where there are two', go([reel('a', 'india'), reel('b', 'india'), reel('c', 'world')]) === 'a,c' && go([reel('a', 'india'), reel('b', 'india')]) === 'a,b');
+  { const W = await import('./why.mjs'), now = Date.parse(day + '12:00:00Z'), at = h => new Date(now - h * 3600000).toISOString();   // "Everyday you should analyse why we are limited" (the owner, 30 December 2026)
+    const R = (section, hours, insights, more = {}) => ({ category: 'REEL', section, posted: at(hours), insights, ...more }), seen = (views, skipped, o = {}) => ({ views, skipped, likes: 0, shares: 0, saved: 0, comments: 0, ...o });
+    const h = W.held([R('world', 30, seen(100, 40, { likes: 4 })), R('world', 31, seen(120, 50)), R('india', 32, seen(140, 70, { shares: 1 }), { fbInsights: { views: 9 } }), R('india', 20, null), R('india', 2, null),
+      R('india', 400, seen(9000, 10)), { category: 'CARD', posted: at(30), insights: seen(5, 5) }], { days: 7, now });
+    ok('every day, why we are held back: how many a Reel is shown to, how many leave, and who did anything', h.reels === 5 && h.read === 3 && h.shown === 120 && h.left === 50 && h.past === 0
+      && h.likes === 1.1 && h.sent === 0.3 && h.answered === 0 && h.desks[0].desk === 'india' && h.desks[0].facebook === 9 && h.desks.find(d => d.desk === 'world').left === 50);
+    ok('and what could not be read comes first, but not a Reel only just out', h.dark === 1 && /^🔴 Instagram has told us nothing of 1 Reel/.test(W.sayWhy(h)[0]) && /the opening: 50 in 100/.test(W.sayWhy(h).join(' '))
+      && /nobody answers/.test(W.sayWhy(h).join(' ')) && /No Reel of the last days has numbers yet/.test(W.sayWhy(W.held([R('india', 2, null)], { now })).join(' '))); }
   ok('of two at an hour one is the world\'s where one is ready, before sport and the rest ("stick to international news more", 30 December 2026)',
     go([reel('s', 'sports'), reel('w', 'world'), reel('i', 'india')]) === 'i,w' && go([reel('s', 'sports'), reel('t', 'tech'), reel('w', 'world')]) === 'w,s'
     && go([reel('s', 'sports'), reel('t', 'tech')]) === 's,t' && go([reel('w', 'world'), reel('x', 'world'), reel('s', 'sports')]) === 'w,s');

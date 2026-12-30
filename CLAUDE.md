@@ -156,6 +156,11 @@ The rules below win over them, and nothing is ever made up.
   happened since the last one, India first and then the world: each hour, each list read, and before each posting hour. It is held
   against what we have had; what two newsrooms have and the lists missed is written up the same hour (`from-story.mjs`), and a Reel
   waiting to go is put right or withdrawn where the news has moved on.
+- **Every day, why we are held back** (30 December 2026: "Everyday you should analyse why we are limited because there is less engagement so
+  make sure you learn everyday"). Once a day, after the numbers are read: `node automation/why.mjs --days 7`, then `learnt.mjs --days 3`. The
+  owner is told, what failed first: how many a Reel is shown to, how many leave in three seconds, who liked, sent, saved or answered, which desk
+  and hour held people, what Facebook and Threads say, and ONE thing changed that day because of it, written down (docs/ARCHITECTURE.md).
+  Where Instagram's numbers cannot be read, that is said first and the day is read from Facebook and Threads.
 - **More international news** (30 December 2026: "I think we need to stick to international news more"; before it, 26 December: "Where are all
   the international news"). Of the two Reels at each hour one is the world's where one is ready (`choose`, `lib/auto.mjs`): India's first, then
   the world's, and sport or the rest only where one of them has none. Every list gets more of the world told as Reels, and every check looks

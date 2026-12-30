@@ -4425,6 +4425,18 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     pasted over a forest fire, a photographer's mark on a memorial, a defence ministry's mark on freed soldiers, strike damage under words
     about an exchange. One was left out altogether: no three photographs could be shown to be of the village it was about.
 
+274. **Why we are held back, looked at every day (30 December 2026).** The owner: "Everyday you should analyse why we are limited because
+    there is less engagement so make sure you learn everyday", and an hour before it: "I think we need to stick to international news more".
+    `automation/why.mjs` reads the ledger and says it (`held`, `sayWhy`; tested). The first day's reading, 153 Reels of seven days, 115 with
+    Instagram's numbers: a Reel is shown to about 122 people and 55 in 100 leave within three seconds, so Instagram stops there (under 47
+    travels; 8 went past a thousand). Of every 100 who saw one, 1.7 liked it, 0.2 sent it on, 0.1 saved it, and five comments came in all:
+    nothing tells Instagram to show it again. By desk, the world's Reels and sport's lost 51 in 100 in three seconds, India's 60, science's
+    63, business's 77; on Facebook the world's middle Reel had 7 views to India's 3, and Threads' three best were all from abroad. Since the
+    day was cut to twelve Reels, Facebook's middle Reel went from 5 views to 35 and Threads' from 10 to 30. Instagram's own numbers stop on
+    28 December: its reading key ran out, which only the owner can renew. *Changed that day:* one of the two Reels at each hour is the
+    world's where one is ready (`choose`, `lib/auto.mjs`), and each list gets three of the world's told as Reels, two that can go by
+    themselves. *Not mended:* nobody answers the question a Reel ends on; we cannot read or answer comments (no leave for it).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
