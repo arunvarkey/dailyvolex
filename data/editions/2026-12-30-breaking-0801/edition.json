@@ -1,0 +1,497 @@
+{
+  "id": "2026-12-30-breaking-0801",
+  "kind": "breaking",
+  "builtAt": "2026-12-30T08:01:26.588Z",
+  "pool": 2071,
+  "feedErrors": [
+    "gnews-sports: HTTP 429"
+  ],
+  "refusals": {
+    "read": 2071,
+    "published": 1,
+    "refused": 1800,
+    "consideredNotChosen": 270,
+    "byRule": {
+      "older than the window": {
+        "count": 1689,
+        "samples": [
+          {
+            "title": "Cuba backlash puts distance between US and European allies",
+            "source": "BBC News"
+          },
+          {
+            "title": "Cubans tell of anxiety and fears over what could follow US strikes",
+            "source": "BBC News"
+          },
+          {
+            "title": "Google says cutting-edge AI code stolen in Christmas hack",
+            "source": "BBC News"
+          },
+          {
+            "title": "Adoption rights campaigner Philomena Lee dies",
+            "source": "BBC News"
+          },
+          {
+            "title": "The end of the world? Why some experts are worried - and others aren't",
+            "source": "BBC News"
+          },
+          {
+            "title": "Four dead after storms in US northeast as West Coast braces for severe weather",
+            "source": "BBC News"
+          },
+          {
+            "title": "Eleven-year-old becomes Mongolia's top Buddhist leader",
+            "source": "BBC News"
+          },
+          {
+            "title": "Singapore charges man with assaulting elderly stall owner who patted his daughter's head",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 69,
+        "samples": [
+          {
+            "title": "Gold ticks up from more than one-month low ahead of Fed minutes",
+            "source": "Reuters"
+          },
+          {
+            "title": "As a crypto millionaire eyes its coast, Nevis debates its future",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Between blueberries and a ‘ceasefire’: A year of fighting for life in Gaza",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Road to WTC27 Final: Scenarios for each team in the running",
+            "source": "ICC"
+          },
+          {
+            "title": "Google AI Hack Stokes Fears Of Stolen Code Used As Cyberweapons",
+            "source": "NDTV"
+          },
+          {
+            "title": "Gold ticks up from more than one-month low ahead of Fed minutes",
+            "source": "Reuters"
+          },
+          {
+            "title": "Cafes with animals from otters to owls under scrutiny in Japan",
+            "source": "CNA"
+          },
+          {
+            "title": "Elections, scandals and fractured alliances: How Southeast Asia’s politics was reshaped in 2026",
+            "source": "CNA"
+          }
+        ]
+      },
+      "not news": {
+        "count": 14,
+        "samples": [
+          {
+            "title": "Asian shares rise, dollar steady ahead of Fed minutes",
+            "source": "Reuters"
+          },
+          {
+            "title": "UK house price growth ground to a halt in 2026 as Iran war drove up inflation – business live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Asian shares rise, dollar steady ahead of Fed minutes",
+            "source": "Reuters"
+          },
+          {
+            "title": "Parliament Winter Session Day 7 LIVE: Parliament adjourned sine die, ending the shortest Winter Session",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Parliament Winter Session 2026 LIVE: Winter Session Ends: Lok Sabha Passes 7 Bills, 52 Hours Of Sittings In 7 Days",
+            "source": "NDTV"
+          },
+          {
+            "title": "WTC Final Scenarios: What are India's chances after rain washes out AUS vs NZ Test?",
+            "source": "Times of India"
+          },
+          {
+            "title": "WTC Final Scenarios: What are India's chances after rain washes out Australia vs New Zealand 3rd Test?",
+            "source": "The Times of India"
+          },
+          {
+            "title": "UK house price growth ground to a halt in 2026 as Iran war drove up inflation – business live",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "NBA Scores & Daily News",
+            "source": "AP News"
+          },
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "China’s cooling price wars",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Newsmakers of 2026",
+            "source": "The Hindu"
+          },
+          {
+            "title": "The tricity’s NYE playbook",
+            "source": "The Tribune"
+          },
+          {
+            "title": "UP Assembly polls 2027",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Middle East",
+            "source": "MUFG Research"
+          },
+          {
+            "title": "Newsmakers of 2026",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "PM Modi describes 2026 as ‘year India delivered’, sets tone for new year",
+            "source": "The Hindu"
+          },
+          {
+            "title": "PM Modi describes 2026 as ‘year India delivered’, sets tone for new year",
+            "source": "The Hindu"
+          },
+          {
+            "title": "PM Modi describes 2026 as 'year India delivered', sets tone for new year",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "354 railway stations redeveloped across India in 12 years: Railways Minister",
+            "source": "News On AIR"
+          },
+          {
+            "title": "modi praises tribal mps for their powerful role in parliamentary debate on tribal rights",
+            "source": "India Today"
+          },
+          {
+            "title": "PM Modi lauds Union ministers, BJP MPs for their speeches in Parliament on tribal issues",
+            "source": "ThePrint"
+          },
+          {
+            "title": "BRIC aims at USD 300 billion Indian bioeconomy by 2030 and USD 1 trillion by 2047: Dr. Jitendra Singh",
+            "source": "Press Information Bureau"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Cuba should have 'democracy at all costs', Fidel Castro's exiled daughter tells BBC",
+            "source": "BBC News"
+          },
+          {
+            "title": "Faves that made waves: The 2026 Dawn Game Awards",
+            "source": "Dawn"
+          },
+          {
+            "title": "LiveLaw Gauhati High Court Annual Digest, 2026",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "Consumer Commission: Star Health co-pay deduction an unfair trade practise| SCC Times",
+            "source": "SCC Online"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Opinion | Hint Of Rebellion? The Hidden Message Behind OpenAI's Agent Group Wedding",
+            "source": "NDTV"
+          },
+          {
+            "title": "Opinion | Hint Of Rebellion? The Hidden Message Behind OpenAI's Agent Group Wedding",
+            "source": "NDTV"
+          },
+          {
+            "title": "Opinion: Opinion | China's New 'Mystery' Stealth Jet: What It Is, And Why It Could Be A Headache For India",
+            "source": "NDTV"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "US strikes revive social media's interest in Cuba's past",
+            "source": "Mint"
+          },
+          {
+            "title": "From India’s Nipah virus to DRC’s Ebola outbreak: Here’s a list of viral infections travellers should watch out for",
+            "source": "Mint"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "As cyberattacks go up, RBI issues 'urgent call' to banks on AI threats; announces new rules to protect cu",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Supreme Court extends status quo order in Sridevi’s Chennai property dispute; Boney Kapoor, Janhvi and Kh",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Y2K-Style Bug Could Hit Millions Of Smart TVs, Medical Equipment Worldwide In 2038, Experts Warn",
+            "source": "NDTV"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Meet Ranjana Raj: How A Rs 15 Lakh Investment Became A Rs 3.5 Crore Waste-To-Wealth Business",
+            "source": "NDTV Profit"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 30,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 2,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 7,
+    "newslaundry": 3,
+    "altnews": 10,
+    "gnews-wire": 24,
+    "gnews-newsminute": 9,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 0,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 23,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 26,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 6,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "health",
+      "label": "HEALTH",
+      "stories": [
+        {
+          "headline": "Indian-origin nurse killed in stabbing at mental health centre in Canada's Ottawa",
+          "display": "Indian-origin nurse killed in stabbing at mental health centre in Canada's Ottawa",
+          "original": "Indian-origin nurse killed in stabbing at mental health centre in Canada's Ottawa",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "HEALTH",
+          "desk": "science",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Week",
+                "title": "Indian-origin nurse killed in stabbing at mental health centre in Canada's Ottawa",
+                "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPWjBnaEdJeXVPZGJqdUJLOTQxWXNyb2VuN0ZBTFdLYTVHZ3A3S19xNDlEa0hMdm8tcGg0b2w2RDA4MXNMMTVZd2pUcllDMEsxZDllYWlGYjcyS2NhVTctYTJiLTJhWXpVSnZ0ekJjckM0b3N0LXFONVN2bzVwek1xTEdMeW1IcWc4X1Zyd2JhaXJ0U29KZnJnYXBHQkRpTlJMbkp5M0U5M2FGV1JHcDgwSWlDWHJ1eFdsV3ZabWxhZjQ3aFl5R2o2Qnp30gHPAUFVX3lxTE1RMGpINTdNMkJWLVgyRXdOVFJPZkNpYlhzWTRkQmw4eU10X1FRdk51NHh0UXlBeld5djRvZDFoX0JhQjM5cmhHTEs4SGFZT2Zwd3hVTEdwS3F6S09uSlNLd0U5UGlwa0ZYWU1BdXozalMzM2lDTEpjdk9oOUJUdnR2R0RoclcyLWRkZWYzNXRTWlU2d2VsVTJTVkFqcDVjU2pGZzdPajJ5SDZ4dDBJU19lZzdyX0djejRWc2Q2Q1YxU3ZucXh5RU1uZXhBRnNyNA?oc=5",
+                "owner": "Malayala Manorama Co",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "NDTV",
+                "title": "Indian-Origin Nurse Stabbed To Death At Canada Mental Health Centre",
+                "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxObk1zNWZhZUUxQmdHY3J2b0N5LW02OWRfV3U5Z2twLTZMMTNKeWhIRHQ3RTB4WFUySGJlQnYweHJSeXpycURNaVBqU29WQ3Z1eml3d0dqbHZjWi1qa3F3TGViRzA2eExPTzlaSVAtdTRObUpsZ3JEZ2tXRk1ZU1FqNWJRVFdjbjZrdXo5VnJROFpZZ2p1M3RJN2pkQ0hXNHpiUzlOQ3hCS0tKb1JVV2U1R250bVVnd0oxQURuMURac3p6dXBNcFRn0gHPAUFVX3lxTE5GRm1BRUZLYUdXTXBWOEd6bWVlMWRVSXhZRm1paG1EcmlQOVM5RjRLT254ZnZjWGt2NUlFRGx4NjJnVC16RGphc0tFNmFEMEI3ZnlESExncFF4ZGlZNVV5REVBX1RrdmtOcTRLVk9pWnB2R2pZTGRjMThFS2xlZlozTTRZZ1BtN3BScGdSLW9iUHFrT1ItanJwalVTVFV6dHUtNTFHSG9UZWxGalNPMV9NajNHQ2MxeE5UTy1tRW1WRHZnV3hSaE5lOUtPcVl1RQ?oc=5",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Times of India",
+                "title": "Indian-origin nurse stabbed to death on duty at Canada mental health centre; suspect held",
+                "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQZUJXX3hDZHlacXZQSFB4UEZDWjNvaGJ5aUU0dlRBcWk5TG83LTUxX3V4MTlUSHdlbmNjSERPQlRfX1Npclc0aUdBM1V3OXgzT0t5Uml2MmdzTGJHWE8xT2RFdW43UDBab3lvUXZ2NWU4MHkyTDlGYVozVHZfWDkxanRsbFg5RXYwSE5BbktxcUJWaUdoOXVDR1RGM3k4UkdJWmsza3oyRlBCX05GM3NsMENUUXlSbHF2cWRLb0otdFhFZGVjOFZsQVZyMzBqZUNDOUN3ak9TZTJsUDFZc2J5RVpPV1QxMlpPcnRJdFN4cGh6QmxZM2xVT0NSbHJUS0HSAYQCQVVfeXFMTkdvT0ZXYjlfdzJJbXBIVVZVWkxwd1NMVUFYZGV0STdrMGlpTnlXTXp4di1BdzExbWc2N1pMT1F3UkV4dkNpakdWTVVRdGc2Y3ZIMGVObDg0Ti1RYVhnQ28wcFRuLURVcWpaX2xteXp6emhRNDdhQXBjaGhJTjkyRExPUWxBaW9oUGduT0JqeXd3UFdPaUNYb2FjWnhNRWlxUjFMQVp3OVJzUzdicFVmSGFiSHJ5M0pHVms5TEhSM2oyUFhmMUs4dWlLdlRMNWlVakd1bk9VcVVITnk5aV8yVW5kWGZhOHJiZGw4UFhGVERpWXpiWFZjZG94NUVFVVItU3FIbzk?oc=5",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · The Week · The Times of India",
+          "sourceNames": [
+            "NDTV",
+            "The Week",
+            "The Times of India"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Malayala Manorama Co",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPWjBnaEdJeXVPZGJqdUJLOTQxWXNyb2VuN0ZBTFdLYTVHZ3A3S19xNDlEa0hMdm8tcGg0b2w2RDA4MXNMMTVZd2pUcllDMEsxZDllYWlGYjcyS2NhVTctYTJiLTJhWXpVSnZ0ekJjckM0b3N0LXFONVN2bzVwek1xTEdMeW1IcWc4X1Zyd2JhaXJ0U29KZnJnYXBHQkRpTlJMbkp5M0U5M2FGV1JHcDgwSWlDWHJ1eFdsV3ZabWxhZjQ3aFl5R2o2Qnp30gHPAUFVX3lxTE1RMGpINTdNMkJWLVgyRXdOVFJPZkNpYlhzWTRkQmw4eU10X1FRdk51NHh0UXlBeld5djRvZDFoX0JhQjM5cmhHTEs4SGFZT2Zwd3hVTEdwS3F6S09uSlNLd0U5UGlwa0ZYWU1BdXozalMzM2lDTEpjdk9oOUJUdnR2R0RoclcyLWRkZWYzNXRTWlU2d2VsVTJTVkFqcDVjU2pGZzdPajJ5SDZ4dDBJU19lZzdyX0djejRWc2Q2Q1YxU3ZucXh5RU1uZXhBRnNyNA?oc=5",
+          "summary": null,
+          "summaryFrom": null,
+          "details": [],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxObk1zNWZhZUUxQmdHY3J2b0N5LW02OWRfV3U5Z2twLTZMMTNKeWhIRHQ3RTB4WFUySGJlQnYweHJSeXpycURNaVBqU29WQ3Z1eml3d0dqbHZjWi1qa3F3TGViRzA2eExPTzlaSVAtdTRObUpsZ3JEZ2tXRk1ZU1FqNWJRVFdjbjZrdXo5VnJROFpZZ2p1M3RJN2pkQ0hXNHpiUzlOQ3hCS0tKb1JVV2U1R250bVVnd0oxQURuMURac3p6dXBNcFRn0gHPAUFVX3lxTE5GRm1BRUZLYUdXTXBWOEd6bWVlMWRVSXhZRm1paG1EcmlQOVM5RjRLT254ZnZjWGt2NUlFRGx4NjJnVC16RGphc0tFNmFEMEI3ZnlESExncFF4ZGlZNVV5REVBX1RrdmtOcTRLVk9pWnB2R2pZTGRjMThFS2xlZlozTTRZZ1BtN3BScGdSLW9iUHFrT1ItanJwalVTVFV6dHUtNTFHSG9UZWxGalNPMV9NajNHQ2MxeE5UTy1tRW1WRHZnV3hSaE5lOUtPcVl1RQ?oc=5",
+              "source": "NDTV",
+              "feedImage": null,
+              "article": "https://www.ndtv.com/world-news/indian-origin-nurse-neeraj-datta-stabbed-to-death-at-canada-ottawa-mental-health-centre-12529610"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPWjBnaEdJeXVPZGJqdUJLOTQxWXNyb2VuN0ZBTFdLYTVHZ3A3S19xNDlEa0hMdm8tcGg0b2w2RDA4MXNMMTVZd2pUcllDMEsxZDllYWlGYjcyS2NhVTctYTJiLTJhWXpVSnZ0ekJjckM0b3N0LXFONVN2bzVwek1xTEdMeW1IcWc4X1Zyd2JhaXJ0U29KZnJnYXBHQkRpTlJMbkp5M0U5M2FGV1JHcDgwSWlDWHJ1eFdsV3ZabWxhZjQ3aFl5R2o2Qnp30gHPAUFVX3lxTE1RMGpINTdNMkJWLVgyRXdOVFJPZkNpYlhzWTRkQmw4eU10X1FRdk51NHh0UXlBeld5djRvZDFoX0JhQjM5cmhHTEs4SGFZT2Zwd3hVTEdwS3F6S09uSlNLd0U5UGlwa0ZYWU1BdXozalMzM2lDTEpjdk9oOUJUdnR2R0RoclcyLWRkZWYzNXRTWlU2d2VsVTJTVkFqcDVjU2pGZzdPajJ5SDZ4dDBJU19lZzdyX0djejRWc2Q2Q1YxU3ZucXh5RU1uZXhBRnNyNA?oc=5",
+              "source": "The Week",
+              "feedImage": null,
+              "article": "https://www.theweek.in/news/world/2026/12/30/indian-origin-nurse-killed-in-stabbing-at-mental-health-centre-in-canadas-ottawa.html"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQZUJXX3hDZHlacXZQSFB4UEZDWjNvaGJ5aUU0dlRBcWk5TG83LTUxX3V4MTlUSHdlbmNjSERPQlRfX1Npclc0aUdBM1V3OXgzT0t5Uml2MmdzTGJHWE8xT2RFdW43UDBab3lvUXZ2NWU4MHkyTDlGYVozVHZfWDkxanRsbFg5RXYwSE5BbktxcUJWaUdoOXVDR1RGM3k4UkdJWmsza3oyRlBCX05GM3NsMENUUXlSbHF2cWRLb0otdFhFZGVjOFZsQVZyMzBqZUNDOUN3ak9TZTJsUDFZc2J5RVpPV1QxMlpPcnRJdFN4cGh6QmxZM2xVT0NSbHJUS0HSAYQCQVVfeXFMTkdvT0ZXYjlfdzJJbXBIVVZVWkxwd1NMVUFYZGV0STdrMGlpTnlXTXp4di1BdzExbWc2N1pMT1F3UkV4dkNpakdWTVVRdGc2Y3ZIMGVObDg0Ti1RYVhnQ28wcFRuLURVcWpaX2xteXp6emhRNDdhQXBjaGhJTjkyRExPUWxBaW9oUGduT0JqeXd3UFdPaUNYb2FjWnhNRWlxUjFMQVp3OVJzUzdicFVmSGFiSHJ5M0pHVms5TEhSM2oyUFhmMUs4dWlLdlRMNWlVakd1bk9VcVVITnk5aV8yVW5kWGZhOHJiZGw4UFhGVERpWXpiWFZjZG94NUVFVVItU3FIbzk?oc=5",
+              "source": "The Times of India",
+              "feedImage": null,
+              "article": "https://timesofindia.indiatimes.com/world/rest-of-world/indian-origin-nurse-stabbed-to-death-on-duty-at-canada-mental-health-centre-suspect-held/articleshow/137160430.cms"
+            }
+          ],
+          "published": "2026-12-30T07:46:28.000Z",
+          "topic": "health",
+          "section": "health",
+          "tier": "lead",
+          "score": 16.85,
+          "articlePhotoError": "NDTV: HTTP 403; The Week: the article declares no picture; The Times of India: HTTP 403",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Indian-origin nurse killed in stabbing at mental health centre in Canada's Ottawa”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "health-1",
+          "story": "Indian-origin nurse killed in stabbing at mental health centre in Canada's Ottawa",
+          "files": [
+            "data/editions/2026-12-30-breaking-0801/health/1/slide-1.jpg",
+            "data/editions/2026-12-30-breaking-0801/health/1/slide-2.jpg"
+          ],
+          "cover": "data/editions/2026-12-30-breaking-0801/health/1/slide-1.jpg",
+          "small": "data/editions/2026-12-30-breaking-0801/health/1/small.jpg",
+          "drawn": "2026-12-30T08:01:38.040Z",
+          "alts": "data/editions/2026-12-30-breaking-0801/health/1/alt.json",
+          "caption": "data/editions/2026-12-30-breaking-0801/caption-health-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "Feeds that failed: gnews-sports: HTTP 429"
+  ]
+}
