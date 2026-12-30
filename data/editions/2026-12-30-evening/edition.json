@@ -7324,7 +7324,25 @@
           "stat": null,
           "backdrop": "editorial",
           "revised": 1,
-          "where": "none"
+          "where": "none",
+          "moving": {
+            "at": "2026-12-30T16:18:47.236Z",
+            "made": "world-14-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://i.cbc.ca/ais/9bf60acc-1b1b-4ded-8edf-903b1afda6d5,1798552332494/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C238%2C1443%2C811%29%3B",
+              "page": "https://www.cbc.ca/news/world/pope-household-puppy-vatican-max-chow-chow-9.7476205"
+            },
+            {
+              "url": "https://live-production.wcms.abc-cdn.net.au/7969f6747ef940bd7e4a2c797c9389a3?impolicy=wcms_crop_resize&cropH=3333&cropW=5000&xPos=0&yPos=416&width=1200&height=800",
+              "page": "https://www.abc.net.au/news/2026-12-30/pope-leo-welcomes-new-puppy-to-the-vatican/107544158"
+            },
+            {
+              "url": "https://live-production.wcms.abc-cdn.net.au/8425a48da5e01aafe3fe0d0ba4dc8316?impolicy=wcms_crop_resize&cropH=720&cropW=1080&xPos=0&yPos=115&width=1200&height=800",
+              "page": "https://www.abc.net.au/news/2026-12-30/pope-leo-welcomes-new-puppy-to-the-vatican/107544158"
+            }
+          ]
         }
       ],
       "posts": [
@@ -9064,6 +9082,196 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-14-moving",
+          "of": "world-14",
+          "story": "The Vatican confirms a Chow Chow puppy, Max, lives in Pope Leo's household",
+          "files": [
+            "data/editions/2026-12-30-evening/world/14/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-30-evening/world/14/moving-cover.jpg",
+          "poster": "data/editions/2026-12-30-evening/world/14/moving-cover.jpg",
+          "small": "data/editions/2026-12-30-evening/world/14/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-30-evening/caption-world-14-moving.txt",
+          "alts": "",
+          "coverKey": "1|The Pope's puppy",
+          "drawn": "2026-12-30T16:18:47.236Z",
+          "seconds": 31,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-30T16:18:47.236Z",
+            "script": "Max, six months old, was a gift from an anonymous donor, and the papal staff care for him together.",
+            "headline": "The Vatican confirms a Chow Chow puppy, Max, lives in Pope Leo's household",
+            "figures": [
+              "6"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 23,
+            "signOff": "What would you name the Pope's dog?",
+            "asked": "[null,null,null,{\"where\":\"none\"}]",
+            "send": "someone who loves dogs",
+            "better": [
+              "The voice is softer for sad news and brighter for good news",
+              "A file picture named for another country than the story's is not shown",
+              "An engraving or a painting of long ago is not shown as the place today",
+              "Wikipedia's photographs are shown whole and sharp, not as small copies",
+              "Film that anybody may use is fetched whole first, so it runs smoothly"
+            ],
+            "measured": {
+              "shot": 3.4,
+              "wpm": 174,
+              "sharp": 1080,
+              "asks": 2,
+              "mine": 0.52,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 6.2,
+              "quiet": false
+            },
+            "hook": "A white puppy rode in the Pope's motorcade to Castel Gandolfo.",
+            "heard": 0.9866666666666667,
+            "look": "frame",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.8,
+                3
+              ],
+              [
+                6.7,
+                3
+              ],
+              [
+                8.6,
+                1
+              ],
+              [
+                10.4,
+                1
+              ],
+              [
+                12.2,
+                4
+              ],
+              [
+                14.4,
+                4
+              ],
+              [
+                16.2,
+                2
+              ],
+              [
+                19.3,
+                5
+              ],
+              [
+                22.5,
+                6
+              ],
+              [
+                25.9,
+                0
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              5.1,
+              12.2,
+              18,
+              22.5
+            ],
+            "narration": "A white puppy rode in the Pope's motorcade to Castel Gandolfo. He is Max, a Chow Chow six months old, and the Vatican has confirmed he lives in the papal household. An anonymous donor gave him, and Pope Leo agreed that his staff could keep and look after him together. Officials say the dog belongs to the household and is not the Pope's own pet. The limits on pets in Vatican buildings have not changed, the statement adds.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Max",
+                "kind": "number",
+                "big": "Max",
+                "small": "a white Chow Chow, six months old",
+                "icon": "paw-print"
+              },
+              {
+                "say": 2,
+                "word": "donor",
+                "kind": "list",
+                "title": "How he came",
+                "items": [
+                  {
+                    "label": "A gift from an anonymous donor"
+                  },
+                  {
+                    "label": "The Pope let his staff keep him"
+                  },
+                  {
+                    "label": "They care for him together"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "household",
+                "kind": "number",
+                "big": "Not his pet",
+                "small": "the dog belongs to the household",
+                "icon": "house"
+              },
+              {
+                "say": 4,
+                "word": "limits",
+                "kind": "list",
+                "title": "Still the rule",
+                "items": [
+                  {
+                    "label": "Limits on pets"
+                  },
+                  {
+                    "label": "In Vatican buildings"
+                  },
+                  {
+                    "label": "No change, the statement says"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://i.cbc.ca/ais/9bf60acc-1b1b-4ded-8edf-903b1afda6d5,1798552332494/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C238%2C1443%2C811%29%3B",
+                "pageUrl": "https://www.cbc.ca/news/world/pope-household-puppy-vatican-max-chow-chow-9.7476205",
+                "look": "685c0646ceca8b5a",
+                "middle": "ca3b2341058c0ca8"
+              },
+              {
+                "url": "https://live-production.wcms.abc-cdn.net.au/7969f6747ef940bd7e4a2c797c9389a3?impolicy=wcms_crop_resize&cropH=3333&cropW=5000&xPos=0&yPos=416&width=1200&height=800",
+                "pageUrl": "https://www.abc.net.au/news/2026-12-30/pope-leo-welcomes-new-puppy-to-the-vatican/107544158",
+                "look": "4646cf8a484cba70",
+                "middle": "97a78555c48c79ea"
+              },
+              {
+                "url": "https://live-production.wcms.abc-cdn.net.au/8425a48da5e01aafe3fe0d0ba4dc8316?impolicy=wcms_crop_resize&cropH=720&cropW=1080&xPos=0&yPos=115&width=1200&height=800",
+                "pageUrl": "https://www.abc.net.au/news/2026-12-30/pope-leo-welcomes-new-puppy-to-the-vatican/107544158",
+                "look": "9e8c9890a2b1b2ba",
+                "middle": "5f4f09316161713d"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -10041,11 +10249,6 @@
           "photoError": "no picture — the owner’s choice",
           "hadPictures": [
             {
-              "url": "https://cdn.possible11.com/blog/most-test-wickets-for-india-in-2026-manav-suthar-record-23-wickets-in-3-matches.webp",
-              "page": "https://possible11.com/blog/most-test-wickets-for-india-in-2026-manav-suthar-record-23-wickets-in-3-matches/",
-              "file": true
-            },
-            {
               "url": "https://s.yimg.com/lo/mysterio/api/110bcb9a5d2437152992210400b67ec6bc6e8a7b593457d0f176d4fbc1c8ee6a/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_cricket_news_articles_506%2F2abbd36e4ec87136bcd4ba799e743f2a",
               "page": "https://sports.yahoo.com/cricket/articles/most-wickets-india-2026-indias-100647882.html",
               "file": true
@@ -10645,171 +10848,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "sports-5-moving",
-          "of": "sports-5",
-          "story": "Manav Suthar’s 23 wickets in three matches lead India’s Test bowling in 2026",
-          "files": [
-            "data/editions/2026-12-30-evening/sports/5/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-30-evening/sports/5/moving-cover.jpg",
-          "poster": "data/editions/2026-12-30-evening/sports/5/moving-cover.jpg",
-          "small": "data/editions/2026-12-30-evening/sports/5/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-30-evening/caption-sports-5-moving.txt",
-          "alts": "",
-          "coverKey": "1|23 wickets, three Tests",
-          "drawn": "2026-12-30T16:03:27.153Z",
-          "seconds": 30,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-30T16:03:27.153Z",
-            "script": "He took 23 wickets in three Tests, the most for India in the year.",
-            "headline": "Manav Suthar’s 23 wickets in three matches lead India’s Test bowling in 2026",
-            "figures": [
-              "23"
-            ],
-            "voice": "presenter-whole-feel",
-            "tone": "bright",
-            "pace": 1,
-            "cut": 3,
-            "form": 23,
-            "signOff": "Who was India's best bowler of 2026?",
-            "asked": "[null,null,null,{\"where\":\"none\"},{\"only\":[\"manav-suthar\",\"Manav-Suthar\",\"manav_suthar\",\"Manav_Suthar\",\"ManavSuthar\",\"manavsuthar\"]}]",
-            "pagesAt": "2026-12-30T15:56:11.201Z",
-            "send": "someone who loves Test cricket",
-            "better": [
-              "The voice is softer for sad news and brighter for good news",
-              "A file picture named for another country than the story's is not shown",
-              "An engraving or a painting of long ago is not shown as the place today",
-              "Wikipedia's photographs are shown whole and sharp, not as small copies",
-              "Film that anybody may use is fetched whole first, so it runs smoothly"
-            ],
-            "measured": {
-              "shot": 3.34,
-              "wpm": 171,
-              "sharp": 640,
-              "asks": 2,
-              "mine": 0.63,
-              "twoshot": 1,
-              "dated": 0,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 7.97,
-              "quiet": false
-            },
-            "hook": "A spinner who made his debut in June outbowled them all.",
-            "heard": 0.9551515151515153,
-            "look": "top",
-            "mood": "sport",
-            "music": "news bed, light",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                4,
-                0
-              ],
-              [
-                7.3,
-                1
-              ],
-              [
-                9.3,
-                1
-              ],
-              [
-                11.4,
-                2
-              ],
-              [
-                14.7,
-                0
-              ],
-              [
-                16.9,
-                3
-              ],
-              [
-                19,
-                3
-              ],
-              [
-                20.9,
-                4
-              ],
-              [
-                23.4,
-                4
-              ]
-            ],
-            "partsAt": [
-              0.4,
-              4.4,
-              10.9,
-              16.3,
-              20.9
-            ],
-            "narration": "A spinner who made his debut in June outbowled them all. He is Manav Suthar, and in 2026 he took 23 Test wickets, the most for India. Those came from just three matches, and that is nearly four each time he bowled. His first cap was against Afghanistan, and he claimed five in a single innings. Six turns with the ball were all the left-armer needed to finish above every team-mate.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "wickets",
-                "kind": "number",
-                "big": "23 wickets",
-                "small": "the most for India in Tests, 2026",
-                "icon": "trophy"
-              },
-              {
-                "say": 2,
-                "word": "matches",
-                "kind": "number",
-                "big": "3 Tests",
-                "small": "nearly four wickets each time",
-                "icon": "trending-up"
-              },
-              {
-                "say": 3,
-                "word": "Afghanistan",
-                "kind": "number",
-                "big": "5 wickets",
-                "small": "in one innings, on debut",
-                "icon": "medal"
-              },
-              {
-                "say": 4,
-                "word": "Six",
-                "kind": "list",
-                "title": "India in Tests, 2026",
-                "items": [
-                  {
-                    "label": "Manav Suthar: 23 wickets"
-                  },
-                  {
-                    "label": "From six innings"
-                  }
-                ]
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://cdn.possible11.com/blog/most-test-wickets-for-india-in-2026-manav-suthar-record-23-wickets-in-3-matches.webp",
-                "pageUrl": "https://possible11.com/blog/most-test-wickets-for-india-in-2026-manav-suthar-record-23-wickets-in-3-matches/",
-                "look": "c33380af19191989",
-                "middle": "4179456b18bc3c1c",
-                "file": true
-              }
-            ],
-            "ear": {
-              "heard": 0.986,
-              "bad": []
-            },
-            "tries": 1
-          }
         }
       ]
     },
@@ -11413,6 +11451,6 @@
     "5 of 32 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T16:01:01.724Z",
-  "revisedAt": "2026-12-30T16:03:27.153Z",
+  "revisedAt": "2026-12-30T16:18:47.236Z",
   "checkedAt": "2026-12-30T16:01:01.724Z"
 }
