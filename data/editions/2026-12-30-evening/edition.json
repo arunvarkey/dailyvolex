@@ -3334,7 +3334,7 @@
           ],
           "photoError": "no picture — the owner’s choice",
           "moving": {
-            "at": "2026-12-30T12:31:56.932Z",
+            "at": "2026-12-30T12:51:15.999Z",
             "made": "world-1-moving"
           },
           "hadPictures": [
@@ -3353,6 +3353,10 @@
             {
               "url": "https://images.cnscdn.com/8/d/5/9/8d59028d777c201eb7e7add1d96d568d/1200x630.jpg",
               "page": "https://censor.net/en/news/4041279/russian-ballistic-missile-strike-on-kyiv-four-injured-including-child-updated"
+            },
+            {
+              "url": "https://kyivindependent.com/_next/image?url=https%3A%2F%2Fassets.kyivindependent.com%2Fcontent%2Fimages%2F2026%2F12%2F1798626357000__R005306_20261230-122221.jpg&w=1536&q=100",
+              "page": "https://kyivindependent.com/russia-attacks-kyiv-with-ballistic-missiles-strikes-building/"
             }
           ],
           "pictureAt": [
@@ -5965,11 +5969,11 @@
           "caption": "data/editions/2026-12-30-evening/caption-world-1-moving.txt",
           "alts": "",
           "coverKey": "1|Before the truce",
-          "drawn": "2026-12-30T12:31:56.932Z",
+          "drawn": "2026-12-30T12:51:15.999Z",
           "seconds": 30,
           "checked": null,
           "motion": {
-            "made": "2026-12-30T12:31:56.932Z",
+            "made": "2026-12-30T12:51:15.999Z",
             "script": "Missiles and drones cut power in several regions and briefly trapped miners underground; a girl of 14 was among the hurt.",
             "headline": "Russian strikes kill at least one around Kyiv hours before a New Year truce",
             "figures": [
@@ -5981,7 +5985,7 @@
             "cut": 3,
             "form": 23,
             "signOff": "Follow us for more.",
-            "asked": "[null,null,null]",
+            "asked": "[null,[{\"match\":\"8d59028d777c201eb7e7add1d96d568d\",\"say\":4,\"word\":\"Wednesday's\"}],null]",
             "pagesAt": "2026-12-30T12:09:19.198Z",
             "send": "someone following the war",
             "better": [
@@ -5992,27 +5996,22 @@
               "Film that anybody may use is fetched whole first, so it runs smoothly"
             ],
             "measured": {
-              "shot": 3.04,
-              "wpm": 174,
+              "shot": 2.84,
+              "wpm": 172,
               "sharp": 1200,
               "asks": 2,
-              "mine": 0.54,
+              "mine": 0.56,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 7.59,
+              "stir": 7.55,
               "quiet": true
             },
             "hook": "The strike came hours before the ceasefire, not after it.",
-            "strap": {
-              "where": "Kyiv",
-              "on": 1,
-              "opens": 0
-            },
-            "heard": 0.9664473684210527,
-            "look": "paper",
+            "heard": 0.9894736842105264,
+            "look": "frame",
             "mood": "grief",
             "music": "news bed, sombre",
             "shown": [
@@ -6021,54 +6020,58 @@
                 0
               ],
               [
-                3.8,
-                4
+                4.1,
+                5
               ],
               [
-                6.8,
+                6,
+                5
+              ],
+              [
+                8,
                 1
               ],
               [
-                9.3,
-                2
+                9.7,
+                1
               ],
               [
-                11.4,
-                5
-              ],
-              [
-                13.7,
-                5
-              ],
-              [
-                16.1,
+                11.7,
                 6
               ],
               [
+                14.2,
+                6
+              ],
+              [
+                16.3,
+                7
+              ],
+              [
                 19.1,
+                2
+              ],
+              [
+                21.1,
                 3
               ],
               [
-                21.2,
-                3
+                23.2,
+                8
               ],
               [
-                23.4,
-                7
-              ],
-              [
-                25.6,
-                7
+                25.3,
+                8
               ]
             ],
             "partsAt": [
               0.4,
-              4.1,
-              11,
-              16.1,
-              21.2
+              4.5,
+              11.2,
+              16.3,
+              21.1
             ],
-            "narration": "The strike came hours before the ceasefire, not after it. Russia fired missiles and drones across Ukraine on Wednesday, hours before a New Year ceasefire was due to begin. At least one person was killed in the Kyiv area, and a girl of fourteen was among the hurt. Electricity went out in several regions, and miners were trapped underground for a time. Wednesday's barrage came four days after missiles hit Kyiv, an hour after a Christmas truce ended.",
+            "narration": "The strike came hours before the ceasefire, not after it. Russia fired missiles and drones across Ukraine on Wednesday, hours before a New Year ceasefire was due to begin. At least one person was killed in the Kyiv area, and a girl of fourteen was among the hurt. Electricity went out in several regions, and miners were briefly trapped underground. Wednesday's barrage came four days after missiles hit Kyiv, an hour after a Christmas truce ended.",
             "scenes": [
               {
                 "say": 1,
@@ -6102,7 +6105,7 @@
                     "label": "Electricity cut in several regions"
                   },
                   {
-                    "label": "Miners trapped for a time"
+                    "label": "Miners briefly trapped"
                   }
                 ]
               },
@@ -6145,13 +6148,17 @@
                 "pageUrl": "https://censor.net/en/news/4041279/russian-ballistic-missile-strike-on-kyiv-four-injured-including-child-updated",
                 "look": "3d3d5e7d39080418",
                 "middle": "eebf1999d94c0238"
+              },
+              {
+                "url": "https://kyivindependent.com/_next/image?url=https%3A%2F%2Fassets.kyivindependent.com%2Fcontent%2Fimages%2F2026%2F12%2F1798626357000__R005306_20261230-122221.jpg&w=1536&q=100",
+                "pageUrl": "https://kyivindependent.com/russia-attacks-kyiv-with-ballistic-missiles-strikes-building/",
+                "look": "193a66665e4c0c0c",
+                "middle": "1c51e3c7df8c1e0e"
               }
             ],
             "ear": {
-              "heard": 0.975,
-              "bad": [
-                "the voice begins on the very first moment, under the opening sound"
-              ]
+              "heard": 0.961,
+              "bad": []
             },
             "tries": 1
           }
@@ -6977,6 +6984,6 @@
     "3 of 18 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T12:06:25.238Z",
-  "revisedAt": "2026-12-30T12:51:00.531Z",
+  "revisedAt": "2026-12-30T12:51:15.999Z",
   "checkedAt": "2026-12-30T12:06:25.238Z"
 }
