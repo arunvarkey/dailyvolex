@@ -7519,7 +7519,7 @@
           "backdrop": "editorial",
           "where": "none",
           "moving": {
-            "at": "2026-12-30T16:37:48.572Z",
+            "at": "2026-12-30T17:05:13.057Z",
             "made": "world-15-moving"
           },
           "hadPictures": [
@@ -9769,11 +9769,11 @@
           "caption": "data/editions/2026-12-30-evening/caption-world-15-moving.txt",
           "alts": "",
           "coverKey": "1|Poppy's little brother",
-          "drawn": "2026-12-30T16:37:48.572Z",
+          "drawn": "2026-12-30T17:05:13.057Z",
           "seconds": 29,
           "checked": null,
           "motion": {
-            "made": "2026-12-30T16:37:48.572Z",
+            "made": "2026-12-30T17:05:13.057Z",
             "script": "Born on December 21 at Metro Richmond Zoo, he is the fourth calf of Iris and Corwin and their first male.",
             "headline": "A pygmy hippo calf, brother of the famous Poppy, meets the public in Virginia",
             "figures": [],
@@ -9782,7 +9782,7 @@
             "cut": 3,
             "form": 23,
             "signOff": "What would you name him?",
-            "asked": "[null,null,null,{\"where\":\"none\"}]",
+            "asked": "[\"hippo-2-ht-jef-261224\",null,null,{\"where\":\"none\"}]",
             "send": "someone who loves animals",
             "better": [
               "The voice is softer for sad news and brighter for good news",
@@ -9802,22 +9802,22 @@
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 2.7,
+              "stir": 8.19,
               "quiet": false
             },
             "hook": "The newest arrival in Virginia weighed just 13 pounds.",
             "heard": 0.99,
-            "look": "paper",
+            "look": "frame",
             "mood": "serious",
             "music": "news bed, standard",
             "shown": [
               [
                 0,
-                0
+                4
               ],
               [
                 4,
-                1
+                0
               ],
               [
                 6.1,
@@ -9829,7 +9829,7 @@
               ],
               [
                 9.6,
-                2
+                1
               ],
               [
                 11.5,
@@ -9841,7 +9841,7 @@
               ],
               [
                 14.9,
-                3
+                2
               ],
               [
                 17.7,
@@ -9857,7 +9857,7 @@
               ],
               [
                 24.4,
-                4
+                3
               ]
             ],
             "partsAt": [
@@ -9947,193 +9947,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
-          }
-        },
-        {
-          "kind": "video",
-          "id": "world-16-moving",
-          "of": "world-16",
-          "story": "Researchers record a sixth jaguar in southern Arizona, a male they call Seis",
-          "files": [
-            "data/editions/2026-12-30-evening/world/16/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-30-evening/world/16/moving-cover.jpg",
-          "poster": "data/editions/2026-12-30-evening/world/16/moving-cover.jpg",
-          "small": "data/editions/2026-12-30-evening/world/16/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-30-evening/caption-world-16-moving.txt",
-          "alts": "",
-          "coverKey": "1|A jaguar in Arizona",
-          "drawn": "2026-12-30T16:51:16.080Z",
-          "seconds": 32,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-30T16:51:16.080Z",
-            "script": "He is the third new jaguar found there in under 18 months, which researchers take as a sign the mountains still suit them.",
-            "headline": "Researchers record a sixth jaguar in southern Arizona, a male they call Seis",
-            "figures": [
-              "18"
-            ],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 23,
-            "signOff": "Would you want jaguars living near you?",
-            "asked": "[null,null,null,{\"where\":\"none\"}]",
-            "send": "someone who loves big cats",
-            "better": [
-              "The voice is softer for sad news and brighter for good news",
-              "A file picture named for another country than the story's is not shown",
-              "An engraving or a painting of long ago is not shown as the place today",
-              "Wikipedia's photographs are shown whole and sharp, not as small copies",
-              "Film that anybody may use is fetched whole first, so it runs smoothly"
-            ],
-            "measured": {
-              "shot": 3.29,
-              "wpm": 172,
-              "sharp": 727,
-              "asks": 2,
-              "mine": 0.5,
-              "twoshot": 1,
-              "dated": 0,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 10.33,
-              "quiet": false
-            },
-            "hook": "A camera in Arizona's mountains caught a jaguar nobody had seen.",
-            "heard": 0.955091575091575,
-            "look": "top",
-            "mood": "science",
-            "music": "news bed, standard",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                4.5,
-                1
-              ],
-              [
-                6.7,
-                4
-              ],
-              [
-                8.5,
-                4
-              ],
-              [
-                10.5,
-                5
-              ],
-              [
-                12.4,
-                5
-              ],
-              [
-                14.5,
-                2
-              ],
-              [
-                17.6,
-                6
-              ],
-              [
-                20.8,
-                0
-              ],
-              [
-                22.7,
-                0
-              ],
-              [
-                25.4,
-                7
-              ]
-            ],
-            "partsAt": [
-              0.4,
-              4.8,
-              10.3,
-              17.6,
-              23.7
-            ],
-            "narration": "A camera in Arizona's mountains caught a jaguar nobody had seen. Researchers at the University of Arizona have named him Seis, Spanish for six. He is the sixth of his kind their project has recorded since 2011, and the third newcomer in under eighteen months. The male is thought to be between two and five years old, and the lens found him on December 21. It shows, they say, that the region's mountain ranges can still support the big cats.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "named",
-                "kind": "number",
-                "big": "Seis",
-                "small": "Spanish for six",
-                "icon": "paw-print"
-              },
-              {
-                "say": 2,
-                "word": "sixth",
-                "kind": "list",
-                "title": "Jaguars in southern Arizona",
-                "items": [
-                  {
-                    "label": "Six recorded since 2011"
-                  },
-                  {
-                    "label": "Three new in under 18 months"
-                  }
-                ]
-              },
-              {
-                "say": 3,
-                "word": "male",
-                "kind": "number",
-                "big": "2 to 5",
-                "small": "years old, researchers think",
-                "icon": "search"
-              },
-              {
-                "say": 4,
-                "word": "mountain",
-                "kind": "number",
-                "big": "Sky islands",
-                "small": "the mountain ranges he lives in",
-                "icon": "mountain"
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://d.latintimes.com/en/full/597325/new-giant-reserve-unveiled-protect-jaguar-habitat.jpg",
-                "pageUrl": "https://www.latintimes.com/new-male-jaguar-seis-photographed-southern-arizona-603682",
-                "look": "b074961f1333e019",
-                "middle": "60a69b197a70e928"
-              },
-              {
-                "url": "https://i0.wp.com/astig.ph/wp-content/uploads/2026/12/kv_jaguar_seis_trailcam_2026.jpg",
-                "pageUrl": "https://astig.ph/jaguar-seis-trail-camera-arizona-2026/",
-                "look": "0303010d4d090d14",
-                "middle": "24001a1f078c9693"
-              },
-              {
-                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Apache_Peak_AZ.JPG/1920px-Apache_Peak_AZ.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-                "pageUrl": "https://en.wikipedia.org/wiki/Madrean_Sky_Islands",
-                "look": "3d3fe3e07432a0e0",
-                "middle": "7f7fc1e0767560e4",
-                "file": true
-              },
-              {
-                "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Standing_jaguar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-                "pageUrl": "https://en.wikipedia.org/wiki/North_American_jaguar",
-                "look": "8c37136b5ada8a3a",
-                "middle": "973673c9db990979",
-                "file": true
-              }
-            ],
-            "ear": {
-              "heard": 0.988,
-              "bad": []
-            },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -12314,6 +12128,6 @@
     "5 of 34 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T16:26:09.034Z",
-  "revisedAt": "2026-12-30T16:51:16.080Z",
+  "revisedAt": "2026-12-30T17:05:13.057Z",
   "checkedAt": "2026-12-30T16:26:09.034Z"
 }
