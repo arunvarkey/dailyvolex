@@ -2772,7 +2772,7 @@
           "backdrop": "editorial",
           "where": "none",
           "moving": {
-            "at": "2026-12-30T08:13:11.425Z",
+            "at": "2026-12-30T10:15:01.248Z",
             "made": "india-14-moving"
           },
           "hadPictures": [
@@ -4486,15 +4486,16 @@
           "caption": "data/editions/2026-12-30-midday/caption-india-14-moving.txt",
           "alts": "",
           "coverKey": "1|Bengaluru's late trains",
-          "drawn": "2026-12-30T08:13:11.425Z",
+          "drawn": "2026-12-30T10:15:01.248Z",
           "seconds": 32,
-          "checked": "2026-12-30T08:14:14.853Z",
+          "checked": null,
           "motion": {
-            "made": "2026-12-30T08:13:11.425Z",
+            "made": "2026-12-30T10:15:01.248Z",
             "script": "All four lines run past midnight, but MG Road station shuts for entry and exit from 10 pm.",
-            "headline": "Bengaluru's metro will run until about 3 am on New Year's Eve",
+            "headline": "Bengaluru’s metro will run past midnight on New Year’s Eve, but MG Road shuts",
             "figures": [
-              "3"
+              "4",
+              "10"
             ],
             "voice": "presenter-whole-feel",
             "pace": 1,
@@ -4511,21 +4512,21 @@
               "Film that anybody may use is fetched whole first, so it runs smoothly"
             ],
             "measured": {
-              "shot": 3.36,
+              "shot": 3.3,
               "wpm": 171,
               "sharp": 1183,
               "asks": 2,
-              "mine": 0.58,
+              "mine": 0.6,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 8.83,
+              "stir": 8.86,
               "quiet": false
             },
             "hook": "The year's last night got extra trains, and one shut station.",
-            "heard": 0.9174896800825593,
+            "heard": 0.9049896800825593,
             "look": "top",
             "mood": "serious",
             "music": "news bed, standard",
@@ -4535,57 +4536,61 @@
                 0
               ],
               [
-                4.5,
+                4.3,
                 6
               ],
               [
-                7.7,
+                6.8,
+                6
+              ],
+              [
+                8.6,
                 1
               ],
               [
-                9.7,
+                10.3,
                 1
               ],
               [
-                11.8,
+                12.2,
                 7
               ],
               [
-                13.9,
+                14.3,
                 7
               ],
               [
-                16.6,
+                16.8,
                 8
               ],
               [
-                19.3,
+                19.5,
                 8
               ],
               [
-                21.6,
+                21.7,
                 9
               ],
               [
-                24.9,
+                25,
                 2
               ]
             ],
             "partsAt": [
               0.4,
-              4.9,
-              10.6,
-              15.8,
-              21.6
+              4.7,
+              11.3,
+              16,
+              21.7
             ],
-            "narration": "The year's last night got extra trains, and one shut station. Bengaluru's metro will run on all four lines until about three in the morning on January 1. From half past eleven, trains come every eight minutes on the Purple and Green lines. But MG Road station shuts for entry and exit from ten at night on December 31. Token sales stop at Trinity and Cubbon Park after eleven, so riders are told to buy return tickets early.",
+            "narration": "The year's last night got extra trains, and one shut station. Bengaluru's metro will run past midnight on all four lines, into the early hours of January 1. From half past eleven, trains come every eight minutes on the Purple and Green lines. But MG Road station shuts for entry and exit from ten at night on December 31. Token sales stop at Trinity and Cubbon Park after eleven, so riders are told to buy return tickets early.",
             "scenes": [
               {
                 "say": 1,
                 "word": "run",
                 "kind": "number",
-                "big": "3 am",
-                "small": "last trains on New Year's Day",
+                "big": "4 lines",
+                "small": "running past midnight",
                 "icon": "train-front"
               },
               {
@@ -4673,11 +4678,10 @@
               }
             ],
             "ear": {
-              "heard": 0.987,
+              "heard": 1,
               "bad": []
             },
-            "tries": 1,
-            "whole": true
+            "tries": 1
           },
           "against": {
             "better": [
@@ -9653,6 +9657,6 @@
     "7 of 28 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T10:12:48.568Z",
-  "revisedAt": "2026-12-30T10:11:28.399Z",
+  "revisedAt": "2026-12-30T10:15:01.248Z",
   "checkedAt": "2026-12-30T10:12:48.568Z"
 }
