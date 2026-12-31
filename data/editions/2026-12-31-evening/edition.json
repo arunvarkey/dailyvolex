@@ -6435,15 +6435,15 @@
           "hook": "Sydney stood in the rain for hours to see this.",
           "told": [
             "Some had camped by the harbour since the night before, under umbrellas and ponchos.",
-            "At midnight the fireworks went up from 270 places on the bridge alone, more than ever before.",
+            "The fireworks went up from 270 places on the bridge alone, more than ever before.",
             "Auckland had got there two hours earlier, the first big city in the world to reach 2027.",
             "India's own midnight is three hours away."
           ],
           "whole": {
-            "news": "At midnight the fireworks went up from 270 places on the bridge alone, more than ever before.",
+            "news": "The fireworks went up from 270 places on the bridge alone, more than ever before.",
             "matters": "Auckland had got there two hours earlier, the first big city in the world to reach 2027."
           },
-          "toldAt": "2026-12-31T13:03:48.090Z",
+          "toldAt": "2026-12-31T13:44:35.711Z",
           "looked": [
             {
               "say": "Some people had camped by Sydney's harbour since the night before to see the fireworks.",
@@ -6511,7 +6511,8 @@
             },
             {
               "say": 3,
-              "word": "two",
+              "word": "first",
+              "stay": true,
               "kind": "list",
               "title": "Midnight, by India's clock",
               "items": [
@@ -6525,7 +6526,7 @@
             },
             {
               "say": 4,
-              "word": "three",
+              "word": "India",
               "stay": true,
               "kind": "number",
               "big": "3 hours",
@@ -6581,6 +6582,38 @@
               "url": "https://live-production.wcms.abc-cdn.net.au/8d3eb9bb4a131b07a7de1ac8f9ac318c?impolicy=wcms_crop_resize&cropH=1365&cropW=2048&xPos=0&yPos=0&width=1200&height=800",
               "page": "https://www.abc.net.au/news/2026-12-31/australia-celebrates-events-fireworks-for-2026-27-new-years-eve/107544430"
             }
+          ],
+          "revised": 1,
+          "pictureAt": [
+            {
+              "match": "HXCOCMV4WTQOQP3LCM4HUH2UTM",
+              "say": 1,
+              "word": "Some"
+            },
+            {
+              "match": "UHCKIO756PRN6F3BB46SRAGKKA",
+              "say": 2,
+              "word": "The"
+            },
+            {
+              "match": "eb7388b68d2006e18bf08828da97e176",
+              "say": 2,
+              "word": "more"
+            },
+            {
+              "match": "H2HWGV6C37PWMNULIZYOBZ5W3Q",
+              "say": 3,
+              "word": "Auckland"
+            }
+          ],
+          "where": "Sydney · December 31",
+          "openWith": "8d3eb9bb4a131b07a7de1ac8f9ac318c",
+          "onlyPictures": [
+            "HXCOCMV4WTQOQP3LCM4HUH2UTM",
+            "H2HWGV6C37PWMNULIZYOBZ5W3Q",
+            "UHCKIO756PRN6F3BB46SRAGKKA",
+            "eb7388b68d2006e18bf08828da97e176",
+            "8d3eb9bb4a131b07a7de1ac8f9ac318c"
           ]
         },
         {
@@ -12604,6 +12637,6 @@
     "4 of 32 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T13:24:51.326Z",
-  "revisedAt": "2026-12-31T13:43:35.534Z",
+  "revisedAt": "2026-12-31T13:44:35.715Z",
   "checkedAt": "2026-12-31T13:24:51.326Z"
 }
