@@ -2762,7 +2762,23 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "revised": 1
+          "revised": 1,
+          "moving": {
+            "at": "2026-12-31T07:42:18.251Z",
+            "made": "india-15-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://eastmojo.com/wp-content/uploads/2026/07/Rakthamichthys-anchi.jpg",
+              "page": "https://eastmojo.com/premium/2026/07/31/assam-blind-blood-red-eel-discovered-in-goalpara-well/",
+              "file": true
+            },
+            {
+              "url": "https://imgs.mongabay.com/wp-content/uploads/sites/30/2026/12/09055113/Image-13-2048x1201-1.jpg",
+              "page": "https://india.mongabay.com/2026/12/indias-remarkable-biodiversity-discoveries-in-2026/",
+              "file": true
+            }
+          ]
         }
       ],
       "posts": [
@@ -3427,6 +3443,196 @@
             },
             "tries": 1
           }
+        },
+        {
+          "kind": "video",
+          "id": "india-15-moving",
+          "of": "india-15",
+          "story": "A blind fish, a red eel and a frog with fangs: found in India in 2026",
+          "files": [
+            "data/editions/2026-12-31-midday/india/15/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-31-midday/india/15/moving-cover.jpg",
+          "poster": "data/editions/2026-12-31-midday/india/15/moving-cover.jpg",
+          "small": "data/editions/2026-12-31-midday/india/15/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-31-midday/caption-india-15-moving.txt",
+          "alts": "",
+          "coverKey": "1|The fish with no eyes",
+          "drawn": "2026-12-31T07:42:18.251Z",
+          "seconds": 35,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-31T07:42:18.251Z",
+            "script": "Two of them came out of wells in Assam, and the third calls from a nest of mud in Arunachal Pradesh.",
+            "headline": "A blind fish, a red eel and a frog with fangs: found in India in 2026",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 24,
+            "signOff": "Which of the three would you want to see?",
+            "asked": "[null,null,null]",
+            "send": "someone who loves animals",
+            "better": [
+              "A drawing that names somebody stays up until the voice has finished with them",
+              "An app or a company is not taken for a person, so its own photographs can be shown",
+              "A picture library's photograph is not taken for one of the news",
+              "An old photograph is marked FILE even where its address hides its date",
+              "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
+            ],
+            "measured": {
+              "shot": 3.29,
+              "wpm": 173,
+              "sharp": 717,
+              "asks": 2,
+              "mine": 0.35,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 4.38,
+              "quiet": false
+            },
+            "hook": "A well in Assam gave up a blind, see-through fish.",
+            "heard": 0.9098564593301436,
+            "look": "paper",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.1,
+                1
+              ],
+              [
+                5.8,
+                1
+              ],
+              [
+                7.6,
+                2
+              ],
+              [
+                9.7,
+                2
+              ],
+              [
+                11.6,
+                0
+              ],
+              [
+                13.5,
+                0
+              ],
+              [
+                15.3,
+                3
+              ],
+              [
+                18.3,
+                1
+              ],
+              [
+                20.6,
+                0
+              ],
+              [
+                23.9,
+                1
+              ],
+              [
+                25.7,
+                1
+              ],
+              [
+                27.4,
+                4
+              ],
+              [
+                29.2,
+                4
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.4,
+              11.6,
+              18.1,
+              23.9
+            ],
+            "narration": "A well in Assam gave up a blind, see-through fish. It is two centimetres long, has no eyes, and is the first fish known to live in the groundwater of Northeast India. From a well in Goalpara district came a blind eel too, blood-red and as long as a school ruler. And in the forest of Arunachal Pradesh a frog with fangs was found calling from its nest of mud. All three were new to science in 2026, and researchers think more life is hidden under the ground.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "first",
+                "stay": true,
+                "kind": "number",
+                "big": "2 cm",
+                "small": "long, and no eyes at all",
+                "icon": "search"
+              },
+              {
+                "say": 2,
+                "word": "blood-red",
+                "stay": true,
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "as",
+                    "label": "Goalpara, Assam",
+                    "ll": [
+                      26.17,
+                      90.62
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "researchers",
+                "stay": true,
+                "kind": "list",
+                "title": "New to science in 2026",
+                "items": [
+                  {
+                    "label": "A fish with no eyes"
+                  },
+                  {
+                    "label": "A blood-red eel"
+                  },
+                  {
+                    "label": "A frog with fangs"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://eastmojo.com/wp-content/uploads/2026/07/Rakthamichthys-anchi.jpg",
+                "pageUrl": "https://eastmojo.com/premium/2026/07/31/assam-blind-blood-red-eel-discovered-in-goalpara-well/",
+                "look": "0002660c081bd2cc",
+                "middle": "0419f30e0c19b1cc",
+                "file": true
+              },
+              {
+                "url": "https://imgs.mongabay.com/wp-content/uploads/sites/30/2026/12/09055113/Image-13-2048x1201-1.jpg",
+                "pageUrl": "https://india.mongabay.com/2026/12/indias-remarkable-biodiversity-discoveries-in-2026/",
+                "look": "001c3466d61dcc3c",
+                "middle": "001cf28333360676",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -3710,19 +3916,7 @@
           ],
           "theirHeadline": "'Tremors Got Stronger And Stronger': Magnitude 6 Earthquake Strikes Indonesia, Damages Buildings",
           "ownHeadline": true,
-          "moving": {
-            "at": "2026-12-31T07:27:21.134Z",
-            "made": "world-1-moving"
-          },
           "hadPictures": [
-            {
-              "url": "https://c.ndtvimg.com/2026-12/vo2y0ig1b_earthquake-indonesia_625x300_31_December_26.jpeg",
-              "page": "https://www.ndtv.com/world-news/magnitude-6-earthquake-strikes-indonesia-east-java-damages-buildings-tremors-got-stronger-12533205#publisher=newsstand"
-            },
-            {
-              "url": "https://awsimages.detik.net.id/api/wm/2026/12/31/dampak-gempa-di-trenggalek-1798686504858_169.jpeg?wid=54&w=1200&v=1&t=jpeg",
-              "page": "https://news.detik.com/berita/d-8821117/sejumlah-bangunan-rusak-di-trenggalek-akibat-gempa-m-6-8"
-            },
             {
               "url": "https://cdn-jpr.jawapos.com/images/9/2026/12/31/bangunan-smpn-2-besuki-di-kabupaten-tulungagung-provinsi-jawa-timur-roboh-akibat-guncangan-gempa-m68-yang-berpusat-di-trenggalek-pada-kamis-3112-istimewa-via-bnpbgoid-da3g9.webp",
               "page": "https://radarbanyuwangi.jawapos.com/peristiwa/2612310046/gempa-kuat-guncang-jatim-hingga-jogja-atap-bangunan-berjatuhan"
@@ -7223,199 +7417,6 @@
               "Where and when, on the first picture"
             ]
           }
-        },
-        {
-          "kind": "video",
-          "id": "world-1-moving",
-          "of": "world-1",
-          "story": "An earthquake damages 35 homes in Indonesia and badly hurts a woman of 70",
-          "files": [
-            "data/editions/2026-12-31-midday/world/1/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-31-midday/world/1/moving-cover.jpg",
-          "poster": "data/editions/2026-12-31-midday/world/1/moving-cover.jpg",
-          "small": "data/editions/2026-12-31-midday/world/1/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-31-midday/caption-world-1-moving.txt",
-          "alts": "",
-          "coverKey": "1|East Java shakes",
-          "drawn": "2026-12-31T07:27:21.134Z",
-          "seconds": 35,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-31T07:27:21.134Z",
-            "script": "It was felt in Bali and Lombok too, and the weather agency said there was no danger of a tsunami.",
-            "headline": "An earthquake damages homes in Indonesia, and nobody is reported hurt",
-            "figures": [],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 24,
-            "signOff": "Follow us for more.",
-            "asked": "[null,null,null]",
-            "pagesAt": "2026-12-31T07:13:08.471Z",
-            "send": "someone in Indonesia",
-            "better": [
-              "A drawing that names somebody stays up until the voice has finished with them",
-              "An app or a company is not taken for a person, so its own photographs can be shown",
-              "A picture library's photograph is not taken for one of the news",
-              "An old photograph is marked FILE even where its address hides its date",
-              "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
-            ],
-            "measured": {
-              "shot": 3.1,
-              "wpm": 173,
-              "sharp": 1200,
-              "asks": 2,
-              "mine": 0.53,
-              "twoshot": 1,
-              "dated": 0,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 9.04,
-              "quiet": false
-            },
-            "hook": "A strong earthquake brought ceilings down across East Java.",
-            "heard": 0.9600877192982458,
-            "look": "top",
-            "mood": "alarm",
-            "music": "news bed, urgent",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                4.1,
-                1
-              ],
-              [
-                6.3,
-                1
-              ],
-              [
-                8.1,
-                4
-              ],
-              [
-                10.6,
-                4
-              ],
-              [
-                13.1,
-                5
-              ],
-              [
-                15.8,
-                5
-              ],
-              [
-                17.7,
-                5
-              ],
-              [
-                20,
-                6
-              ],
-              [
-                22.3,
-                6
-              ],
-              [
-                25.4,
-                2
-              ],
-              [
-                28.4,
-                3
-              ],
-              [
-                30.5,
-                3
-              ]
-            ],
-            "partsAt": [
-              0.4,
-              4.5,
-              11.8,
-              19.4,
-              25.4
-            ],
-            "narration": "A strong earthquake brought ceilings down across East Java. It struck under the sea on December 31, a little after nine in the morning, and was felt as far as Bali and Lombok. At least 13 homes were damaged in five districts, and a school and village offices lost tiles and ceilings. But nobody has been reported dead or hurt, and the weather agency said there was no danger of a tsunami. Indonesia knows how much worse it can be: in August a quake off Flores killed more than 100 people.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "morning",
-                "kind": "map",
-                "map": "world",
-                "marks": [
-                  {
-                    "id": "id",
-                    "label": "East Java, Indonesia",
-                    "ll": [
-                      -8.1,
-                      111.9
-                    ]
-                  }
-                ]
-              },
-              {
-                "say": 2,
-                "word": "damaged",
-                "stay": true,
-                "kind": "number",
-                "big": "13 homes",
-                "small": "damaged, at the least",
-                "icon": "house"
-              },
-              {
-                "say": 3,
-                "word": "reported",
-                "stay": true,
-                "kind": "list",
-                "title": "Not reported",
-                "items": [
-                  {
-                    "label": "Anybody dead or hurt"
-                  },
-                  {
-                    "label": "Any danger of a tsunami"
-                  }
-                ]
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://c.ndtvimg.com/2026-12/vo2y0ig1b_earthquake-indonesia_625x300_31_December_26.jpeg",
-                "pageUrl": "https://www.ndtv.com/world-news/magnitude-6-earthquake-strikes-indonesia-east-java-damages-buildings-tremors-got-stronger-12533205#publisher=newsstand",
-                "look": "ceccd8d562747077",
-                "middle": "57171c93a1e7f1a2"
-              },
-              {
-                "url": "https://awsimages.detik.net.id/api/wm/2026/12/31/dampak-gempa-di-trenggalek-1798686504858_169.jpeg?wid=54&w=1200&v=1&t=jpeg",
-                "pageUrl": "https://news.detik.com/berita/d-8821117/sejumlah-bangunan-rusak-di-trenggalek-akibat-gempa-m-6-8",
-                "look": "4698387872f2e022",
-                "middle": "931aba787172a4c0"
-              },
-              {
-                "url": "https://cdn-jpr.jawapos.com/images/9/2026/12/31/bangunan-smpn-2-besuki-di-kabupaten-tulungagung-provinsi-jawa-timur-roboh-akibat-guncangan-gempa-m68-yang-berpusat-di-trenggalek-pada-kamis-3112-istimewa-via-bnpbgoid-da3g9.webp",
-                "pageUrl": "https://radarbanyuwangi.jawapos.com/peristiwa/2612310046/gempa-kuat-guncang-jatim-hingga-jogja-atap-bangunan-berjatuhan",
-                "look": "e7ddfbfafcf87860",
-                "middle": "636e6e657b5e9c68"
-              },
-              {
-                "url": "https://akcdn.detik.net.id/visual/2026/12/31/kerusakan-akibat-gempa-m68-trenggalek-di-tulungagung-1798691899049_169.png?w=1200",
-                "pageUrl": "https://www.cnnindonesia.com/nasional/20261231122128-20-1444806/efek-gempa-trenggalek-13-rumah-dan-6-fasum-hingga-masjid-rusak",
-                "look": "1d1c2cece2e3470d",
-                "middle": "0e4bc74464a59386"
-              }
-            ],
-            "ear": {
-              "heard": 1,
-              "bad": []
-            },
-            "tries": 1
-          }
         }
       ]
     },
@@ -9245,6 +9246,6 @@
     "8 of 25 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T07:24:41.873Z",
-  "revisedAt": "2026-12-31T07:29:21.888Z",
+  "revisedAt": "2026-12-31T07:42:18.251Z",
   "checkedAt": "2026-12-31T07:24:41.873Z"
 }
