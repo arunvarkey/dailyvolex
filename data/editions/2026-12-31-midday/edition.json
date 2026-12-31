@@ -6695,7 +6695,11 @@
               "say": 4,
               "word": "Those"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-31T09:37:46.824Z",
+            "made": "world-13-moving"
+          }
         },
         {
           "headline": "At least 23 people die as a tour bus goes off a mountain road in Turkey",
@@ -8903,6 +8907,218 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-13-moving",
+          "of": "world-13",
+          "story": "South Africa and Rwanda lose their duty-free trade with the US on January 1",
+          "files": [
+            "data/editions/2026-12-31-midday/world/13/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-31-midday/world/13/moving-cover.jpg",
+          "poster": "data/editions/2026-12-31-midday/world/13/moving-cover.jpg",
+          "small": "data/editions/2026-12-31-midday/world/13/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-31-midday/caption-world-13-moving.txt",
+          "alts": "",
+          "coverKey": "1|Two countries lose a trade deal",
+          "drawn": "2026-12-31T09:37:46.824Z",
+          "seconds": 30,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-31T09:37:46.824Z",
+            "script": "South Africa sold cars, car parts, citrus fruit and wine under the deal, and says it will go on talking to the US.",
+            "headline": "South Africa and Rwanda lose their duty-free trade with the US on January 1",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 24,
+            "signOff": "Who loses most when a trade deal ends?",
+            "asked": "[\"6e3d79c4\",[{\"match\":\"ZHWKGF7KRR\",\"say\":2,\"word\":\"Cars\"},{\"match\":\"662537310\",\"say\":3,\"word\":\"He\"},{\"match\":\"d889cb0f\",\"say\":4,\"word\":\"Those\"}],null]",
+            "send": "someone who follows world news",
+            "better": [
+              "A drawing that names somebody stays up until the voice has finished with them",
+              "An app or a company is not taken for a person, so its own photographs can be shown",
+              "A picture library's photograph is not taken for one of the news",
+              "An old photograph is marked FILE even where its address hides its date",
+              "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
+            ],
+            "measured": {
+              "shot": 2.93,
+              "wpm": 166,
+              "sharp": 1080,
+              "asks": 2,
+              "mine": 0.47,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 6.27,
+              "quiet": false
+            },
+            "hook": "Trump signed two African countries out of a trade deal.",
+            "heard": 0.9622222222222223,
+            "look": "top",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                1
+              ],
+              [
+                3.7,
+                1
+              ],
+              [
+                5.5,
+                4
+              ],
+              [
+                8,
+                4
+              ],
+              [
+                10.1,
+                2
+              ],
+              [
+                11.9,
+                2
+              ],
+              [
+                13.6,
+                0
+              ],
+              [
+                16.3,
+                6
+              ],
+              [
+                19.2,
+                3
+              ],
+              [
+                21.6,
+                7
+              ],
+              [
+                23.6,
+                7
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.1,
+              10.1,
+              13.6,
+              19.2
+            ],
+            "narration": "Trump signed two African countries out of a trade deal. From January 1, Rwanda and South Africa can no longer sell to the United States free of duty. Cars, citrus fruit and wine all went in that way. He says neither of them meets its conditions, while the government in Pretoria wants to go on talking. Those exports had already fallen by more than half, to 1.7 billion dollars in 2025.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Africa",
+                "stay": true,
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "za",
+                    "label": "South Africa",
+                    "ll": [
+                      -29,
+                      24.5
+                    ]
+                  },
+                  {
+                    "id": "rw",
+                    "label": "Rwanda",
+                    "ll": [
+                      -1.95,
+                      29.9
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "went",
+                "stay": true,
+                "kind": "list",
+                "title": "What South Africa sold",
+                "items": [
+                  {
+                    "label": "Cars and car parts"
+                  },
+                  {
+                    "label": "Citrus fruit"
+                  },
+                  {
+                    "label": "Wine"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "conditions",
+                "stay": true,
+                "kind": "list",
+                "title": "What each side says",
+                "items": [
+                  {
+                    "label": "Trump: conditions not met"
+                  },
+                  {
+                    "label": "Pretoria: wants to keep talking"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "half",
+                "stay": true,
+                "kind": "number",
+                "big": "$1.7 billion",
+                "small": "in 2025, from about 4 in 2024",
+                "icon": "earth"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://bl-i.thgim.com/public/incoming/15cx6r/article71875318.ece/alternates/LANDSCAPE_1200/2026-12-30T030259Z_662537310_RC20IPARSFON_RTRMADP_3_CUBA-CRISIS-TRUMP-SECURITY.JPG",
+                "pageUrl": "https://www.thehindubusinessline.com/news/world/trump-ends-rwanda-and-south-africas-beneficiary-trade-status-from-january-1/article71875253.ece",
+                "look": "8131999bcbdec6c6",
+                "middle": "51e93c6c2c37b58b"
+              },
+              {
+                "url": "https://d341l694dl30ad.cloudfront.net/images/cms/2026/12/31/6b35fefadf6c7f86757fcfb7/original/6e3d79c4-210c-4660-b39a-bb7cae635e98-1798700794998.jpg?width=1200&format=jpg&quality=80",
+                "pageUrl": "https://www.trtworld.com/article/53aaf26dad36?utm_source=%2Flive%2F69a2a1d4e4ba8e89ecd092dc&utm_medium=internal&utm_campaign=recommended&utm_content=inline",
+                "look": "b4642c4e4ccc8e0e",
+                "middle": "764647c7c6ce4b4b"
+              },
+              {
+                "url": "https://www.timeslive.co.za/resizer/v2/ZHWKGF7KRRFJ5LLAEBAIKKXNBU.jpg?smart=true&auth=1f64e99ab274537d8b430f6395c757a93188f30cc0fd652de7e7daf2b727455c&width=1200&height=630",
+                "pageUrl": "https://www.timeslive.co.za/motoring/2026-12-31-trump-boots-sa-and-rwanda-out-of-agoa/",
+                "look": "e56561f4f1f32ecc",
+                "middle": "e3e2e46172e4960f"
+              },
+              {
+                "url": "https://img.semafor.com/d889cb0f457b6537981184d1aa7755594958bf12-2048x1365.jpg?rect=0,146,2048,1075&w=1200&h=630&q=75&auto=format",
+                "pageUrl": "https://www.semafor.com/article/11/04/2026/south-africa-downplays-agoa-blow",
+                "look": "9ace4cd6f4ecf0d0",
+                "middle": "4d2d0b32b346b090",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -11281,6 +11497,6 @@
     "14 of 38 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T09:34:12.207Z",
-  "revisedAt": "2026-12-31T09:25:02.362Z",
+  "revisedAt": "2026-12-31T09:37:46.824Z",
   "checkedAt": "2026-12-31T08:25:28.128Z"
 }
