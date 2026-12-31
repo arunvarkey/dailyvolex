@@ -305,6 +305,10 @@ export function strapOn(cuts = [], from = 0.35, { old = () => false, drawn = () 
   if (on && !old(on.pic)) return [on, ...cuts.filter(c => c.at > from && c.at < from + 3.05)].find(c => !old(c.pic) && !drawn(c.pic))?.pic ?? null;
   return cuts.find(c => c.at > from && !old(c.pic) && !drawn(c.pic))?.pic ?? null;
 }
+/* …and there it is shown only where it is known to be true: on the photograph the Reel opened on, or on the one it was named for (scenes.mjs --where
+   "Place · day|part of its address"). "Gurez · December 31" stood on a digger clearing a road nobody had said was in Gurez, and "Kashmir" before it: the
+   review said so in orange, twice in one afternoon, and each time the film was made again (31 December 2026). Pure. */
+export const strapTrue = (on, opening, pics = [], named = null) => on != null && (on === opening || (!!named && String(pics[on]?.url || '').includes(named)));
 
 export const HOOK_AT = 0.35, HOOK_REST = 0.2, HOOK_PAUSE = 0.55, HOOK_LIFT = 0.35;             // a Reel with a hook speaks at once — after the opening hit, not under it
 /* The picture a Reel opens on: the owner's own film, however dark the night; then the one asked for by whoever looked at

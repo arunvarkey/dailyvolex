@@ -10893,6 +10893,10 @@ ok('and the word above the headline follows the desk',
     && MO.clipForShot({}) === null
     && MO.spec({ display: 'x' }, { photo: 'a', clips: [null, { frames: ['f1'], by: 'e' }] }).clips[1].by === 'e'
     && /CLIPS\[pic\]/.test(readFileSync(join(TEST_ROOT, 'automation/motion-frame.html'), 'utf8')));
+  ok('a place is written only on the photograph the Reel opened on, or on the one it was named for', (() => {
+    const pics = [{ url: 'https://a.com/village.jpg' }, { url: 'https://a.com/PTI12-31-digger.jpg' }], src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'), sc = readFileSync(join(TEST_ROOT, 'automation/scenes.mjs'), 'utf8');
+    return MO.strapTrue(0, 0, pics) && !MO.strapTrue(1, 0, pics) && MO.strapTrue(1, 0, pics, 'PTI12-31') && !MO.strapTrue(1, 0, pics, 'village') && !MO.strapTrue(null, 0, pics)
+      && /strapTrue\(whereOn, opening, r\.pics, r\.story\.whereOn\)/.test(src) && /story\.whereOn = its/.test(sc) && /else delete story\.whereOn/.test(sc); })());
   ok('which photograph the place strap stands on is known, and said when it is not the one the Reel opens on', (() => {
     const cuts = l => l.map(([at, pic]) => ({ at, pic })), old = i => i === 2, drawn = i => i >= 3, o = { old, drawn };
     return MO.strapOn(cuts([[0, 0], [3.9, 1], [5.8, 3], [9, 0]]), 4, o) === 1 && MO.strapOn(cuts([[0, 0], [3.9, 0], [5.8, 3]]), 4, o) === 0

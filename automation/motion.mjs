@@ -68,7 +68,7 @@ import { fromElsewhere, countriesIn } from './lib/countries.mjs';
 import { seamOf } from './lib/seam.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
-import { LEAST_NAMED, sharpOnes, strapOn, HOOK_LIFT, neverShown, outOfPlace, stripsOf, STRIPS_W, STRIPS_H, signOffOf, cutFor, faceIn, askedOf, oldPicture, fromOlderPage, markedAt, newsroomsOf, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
+import { LEAST_NAMED, sharpOnes, strapOn, strapTrue, HOOK_LIFT, neverShown, outOfPlace, stripsOf, STRIPS_W, STRIPS_H, signOffOf, cutFor, faceIn, askedOf, oldPicture, fromOlderPage, markedAt, newsroomsOf, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
 import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiveStale, fiveIdOf, isFive,
   FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { groupOf } from './lib/timing.mjs';
@@ -1140,8 +1140,10 @@ async function makeAll(jobs, outDir) {
         const turn = nextLook(look); if (!r.story.plate) look = turn;
         const ours = r.story.scenes || [], where = r.story.where === 'none' ? null : r.story.where || r.pics.where || null, checked = newsroomsOf(r.story);
         // It counts only where it is seen: never on an old picture (motion-frame.html, whereFrom).
-        const whereShown = where && (r.story.plate || tl.cuts.some(c => c.at >= (tl.hook?.until || 0) - 0.01 && c.at < tl.endAt && r.pics[c.pic] && !r.pics[c.pic].file && !oldPicture(r.story, r.pics[c.pic].url))) ? where : null;
-        const whereOn = whereShown && !r.story.plate ? strapOn(tl.cuts, tl.hook ? tl.hook.until + HOOK_LIFT / 2 : 0.35, { old: i => !!r.pics[i] && (!!r.pics[i].file || oldPicture(r.story, r.pics[i].url)), drawn: i => i >= r.pics.length }) : null;
+        const whereSeen = where && (r.story.plate || tl.cuts.some(c => c.at >= (tl.hook?.until || 0) - 0.01 && c.at < tl.endAt && r.pics[c.pic] && !r.pics[c.pic].file && !oldPicture(r.story, r.pics[c.pic].url))) ? where : null;
+        const whereOn = whereSeen && !r.story.plate ? strapOn(tl.cuts, tl.hook ? tl.hook.until + HOOK_LIFT / 2 : 0.35, { old: i => !!r.pics[i] && (!!r.pics[i].file || oldPicture(r.story, r.pics[i].url)), drawn: i => i >= r.pics.length }) : null;
+        const whereShown = whereSeen && (r.story.plate || strapTrue(whereOn, opening, r.pics, r.story.whereOn)) ? whereSeen : null;
+        if (whereSeen && !whereShown) say(`  “${where}” is not written: the photograph it would stand on is not known to be of there (scenes.mjs --where "Place · day|part of its address")`);
         const faces = facesIn(r.pics.map(p => (p.plate || p.clip ? null : p.path)));
         const s = specOf(r.view, { desk, open: opening, photo: web[0], photos: [...web, ...ours.map(() => null)], scenes: [...web.map(() => null), ...ours.map((sc, i) => beating(tl, sc, r.pics.length + i))], files: r.pics.map(p => !!p.file || oldPicture(r.story, p.url)),
           straps: r.pics.map(p => p.who || (p.file && (p.role || p.person) ? { name: p.name, role: p.role || '' } : null)), timeline: tl, look: r.story.plate ? 'frame' : look,

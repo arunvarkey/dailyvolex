@@ -4511,6 +4511,8 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 
 287. **A Reel that could not be made says so (31 December 2026).** The red eel of Assam was sent to the builder three times and never came: its pages were called `now:`, its photographs were of July, and each was passed over as old, in a log nobody reads. The builder now keeps why with the story (`movingWhy`, `whyNoPicture()`), and what is owed every hour says it first, till the Reel is made, its pages are named again, or it is left to its cards.
 
+288. **A place is written only where it is known to be true (31 December 2026).** "Gurez · December 31" stood on a digger clearing a road nobody had said was in Gurez, for the strap goes on the first photograph after the opening line, not on the one it was checked against; "Kashmir" had stood there an hour before. Both were seen on the frames, and each cost another making while 28 people lay dead and the news waited. `strapTrue()` now leaves the strap off unless that photograph is the one the Reel opened on, or the one it was named for: `scenes.mjs --where "Place · day|part of its address"`.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

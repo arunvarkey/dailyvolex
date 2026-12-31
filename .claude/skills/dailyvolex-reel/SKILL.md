@@ -121,7 +121,8 @@ sentence that begins with a word the last one ended on.
 - **Somebody named that no picture is of**: a drawing on that sentence with `"stay": true`, so that nobody else's face is
   up as their name is said (Kishan's, under Karanbir Singh's, 2026-12-24).
 - **Where and when, always**: `scenes.mjs --where "Kuwait City · Wednesday"`, a place the story names and a day as it is
-  said. It stands on the first picture, and a Reel without it is behind the last one posted.
+  said. It stands on the first picture after the opening line, and is left off unless that is the one the Reel opens on or the
+  one it was named for: `--where "Gurez · December 31|part of its address"`, only of a photograph known to be of that place.
 - **A picture older than the news on a page of the news**: `scenes.mjs --old "part"`. A forecast: `--old all`, always,
   since what is due has not happened yet. FILE is then on the opening and the cover as well.
 - **Then draw what no photograph shows**, two or three a Reel, each on the word
