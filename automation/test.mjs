@@ -11272,6 +11272,9 @@ ok('and the word above the headline follows the desk',
         && MB.coverPick([{ ...now, url: 'https://a.com/1.jpg' }, { ...now, url: 'https://a.com/2.jpg' }], '2.jpg').url.endsWith('2.jpg') && MB.coverPick([{ ...now, url: 'https://a.com/1.jpg' }], 'gone.jpg').url.endsWith('1.jpg'); })());
     ok('one photograph chosen by hand is enough for a Reel, and pictures put right by hand are tried again at once',
       /kept\.length < \(only\.length \? 1 : 2\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')) && /delete story\.movingTried;/.test(readFileSync(join(TEST_ROOT, 'automation/scenes.mjs'), 'utf8')));
+    ok('an app or a company is nobody: a picture named for it stands over any words', await (async () => { const M = await import('./lib/motion.mjs'), story = { hook: "Firms paid to read Trump's posts early.", told: ['On December 29 a judge heard Jane Roe.', 'Two groups had sued Trump Media, the company behind Truth Social.'] };
+      const of = u => M.underAnother([{ url: u }], [[0, 0], [5, 0]], [0, 5], story, { name: 'Selling Trump' }).filter(x => x.sure).length;
+      return of('https://x.y/trump-lawsuit-truth-social-dec30.jpg') === 0 && of('https://x.y/jane-roe-in-court.jpg') === 1; })());
     ok('a photograph named for one of the people in a story is shown as that name is said, never under another\'s', (() => {
       const two = [{ name: 'Viswanathan Anand' }, { name: 'D Gukesh' }, { name: 'Magnus Carlsen' }, { name: 'Chennai', place: true }];
       return MO.faceIn('https://im.rediff.com/1200-630/sports/2024/nov/14carlsen.gif', two) === 'Magnus Carlsen' && MO.faceIn('https://a.com/img/viswanathan-anand-vijay_1200x800.jpeg?x=carlsen', two) === 'Viswanathan Anand'
