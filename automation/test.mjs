@@ -12710,7 +12710,8 @@ ok('and the word above the headline follows the desk',
     && A.toMind(say('It was told to the Lok Sabha')).join() === 'lok sabha');
   { const w = (display, told = [], section = 'world') => ({ display, told, section }), free = (...a) => A.tapFor(w(...a)).length === 0;   // "automate everything you can do as you please" (the owner, 30 December 2026)
     ok('world politics and a ruling abroad go by themselves', free('Taiwan answers Trump: Taiwan is Taiwan') && free('Spain’s king asks the opposition leader to form a government') && free('A court in Seoul orders a chairman to pay')
-      && A.isBig(w('Taiwan answers Trump: Taiwan is Taiwan')) && !A.isBig(w('A turtle comes home')));
+      && A.isBig(w('Taiwan answers Trump: Taiwan is Taiwan')) && !A.isBig(w('A turtle comes home'))
+      && !A.isBig(w("Rain called off the big New Year's party in Los Angeles")) && A.isBig(w('Spain’s ruling party holds a New Year’s party for its minister')));
     ok('and nothing else of what waits: deaths, crimes, the accused, war, faith, a child, India or Pakistan, or the word strike', !free('Trump says two were killed') && !free('A judge sentenced the former president') && !free('The president is accused of fraud')
       && !free('Trump sends troops') && !free('US strikes on Havana: Trump speaks') && !free('Trump calls Modi') && !free('Pakistan’s president resigns') && !free('The Pope’s church and the president') && !free('A court rules on a child')
       && !free('Farmers in Delhi vote') && !free('The minister opens a bridge', [], 'india') && !free('The party wins the vote', [], 'india') && !free('Trump speaks', ['Three were hurt.']));

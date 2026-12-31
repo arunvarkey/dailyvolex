@@ -150,7 +150,11 @@ export function tapFor(story, post = null) {
   return why.filter(w => w.what !== 'politics' && !(w.what === WAITS[1][0] && ruling));
 }
 /* One of those: a big story that goes by itself, and only when it was looked at lately. */
-export const isBig = (story, post = null) => waitsFor(story, post).length > 0 && !tapFor(story, post).length;
+/* (A New Year's party is nobody's politics: Los Angeles calling one off for rain went before Taiwan's answer to Trump, 31 December 2026. The word itself still
+   makes a story of India's wait, as it always has.) */
+const FESTIVE = /\b(?:New Year(?:['’]s)?(?: Eve)?|Christmas|birthday|wedding|street|beach)\s+part(?:y|ies)\b/i;
+export const isBig = (story, post = null) => { const why = waitsFor(story, post); if (!why.length || tapFor(story, post).length) return false;
+  return !why.every(w => w.what === 'politics') || !FESTIVE.test(wordsOf(story, post)) || waitsFor({ headline: wordsOf(story, post).replace(/\bpart(?:y|ies)\b/gi, ' ') }).length > 0; };
 const lookedAt = (checked, at, hours) => ms(at) - ms(checked || 0) <= hours * HOUR;
 
 /* Is the film the story as it is told now? One told again — it had moved on — has a Reel that says the old thing until it is made again.
