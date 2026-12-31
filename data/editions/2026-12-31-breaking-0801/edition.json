@@ -303,7 +303,7 @@
       "stories": [
         {
           "headline": "Massive avalanche strikes Gurez area of Bandipora district in Jammu and Kashmir",
-          "display": "28 bodies found in a Kashmir village under snow, and over 65 feared dead",
+          "display": "Snow buries a Kashmir village: 31 bodies are found, and 25 people are missing",
           "original": "Massive avalanche strikes Gurez area of Bandipora district in Jammu and Kashmir",
           "truncated": false,
           "lostAttribution": false,
@@ -398,11 +398,11 @@
             }
           ],
           "link": "https://www.thehindu.com/news/national/jammu-and-kashmir/massive-avalanche-strikes-gurez-area-of-bandipora-district-in-jammu-and-kashmir/article71875809.ece",
-          "summary": "Dozens more were missing on Thursday afternoon, and 15 people were hurt.",
+          "summary": "Chinook helicopters were sent but could not come close, because the wind from their blades could set off another avalanche.",
           "summaryFrom": "standfirst",
           "details": [
-            "Dozens more were missing on Thursday afternoon, and 15 people were hurt.",
-            "Chinook helicopters were sent but could not come close, because the wind from their blades could set off another avalanche."
+            "Chinook helicopters were sent but could not come close, because the wind from their blades could set off another avalanche.",
+            "25 people were still missing on the night of December 31, and one child had been rescued alive."
           ],
           "readFrom": "The Hindu",
           "feedImage": "https://th-i.thgim.com/public/incoming/upgczy/article71875816.ece/alternates/LANDSCAPE_1200/Screenshot%202026-12-31%20131742.png",
@@ -437,9 +437,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “28 bodies found in a Kashmir village under snow, and over 65 feared dead”.",
-          "ours": "Officials have counted 28 bodies in GG Sheikh, in Gurez, and a Union minister says over 65 people have died.",
-          "revised": 33,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Snow buries a Kashmir village: 31 bodies are found, and 25 people are missing”.",
+          "ours": "Police have found 31 bodies in GG Sheikh, in Gurez; 25 people are still missing, and one child was rescued alive.",
+          "revised": 41,
           "looked": [
             {
               "say": "An official said on December 31, 2026 that at least 60 people were feared buried under the avalanche in GG Sheikh, Gurez",
@@ -531,23 +531,51 @@
                 "https://www.aninews.in/news/national/general-news/over-65-lives-lost-in-jampks-gurez-avalanche-inclement-weather-hampering-rescue-ops-union-minister-jitendra-singh20261231160810/",
                 "https://www.dailyexcelsior.com/over-65-lives-lost-in-j-inclement-weather-hampering-rescue-ops-dr-jitendra-singh/"
               ]
+            },
+            {
+              "say": "Police had found 31 bodies in GG Sheikh village, in Gurez, by the night of December 31, and 25 people were still missing.",
+              "from": [
+                "https://kashmirvision.in/2026/12/31/police-recover-31-bodies-from-gurez-avalanche-site-release-list-of-deceased-25-still-missing/",
+                "https://kashmirconvener.com/gurez-avalanche-31-bodies-recovered-25-persons-still-missing-police-release-list-of-deceased/"
+              ]
+            },
+            {
+              "say": "One child was rescued and came out alive from the buried village in Gurez.",
+              "from": [
+                "https://businessupturn.com/nation/gurez-avalanche-31-bodies-recovered-child-rescued-alive-as-dozens-remain-missing/",
+                "https://kashmirvision.in/2026/12/31/police-recover-31-bodies-from-gurez-avalanche-site-release-list-of-deceased-25-still-missing/"
+              ]
+            },
+            {
+              "say": "The phones in the village had stopped working, and word of the avalanche may have taken two or three days to get out.",
+              "from": [
+                "https://m.thewire.in/article/environment/around-65-feared-dead-tulail-avalanche-gurez-valley-humanitarian-crisis",
+                "https://www.dailyexcelsior.com/over-65-lives-lost-in-j-inclement-weather-hampering-rescue-ops-dr-jitendra-singh/"
+              ]
+            },
+            {
+              "say": "25 people were still missing on the night of December 31, and one child had been rescued alive.",
+              "from": [
+                "https://businessupturn.com/nation/gurez-avalanche-31-bodies-recovered-child-rescued-alive-as-dozens-remain-missing/",
+                "https://kashmirvision.in/2026/12/31/police-recover-31-bodies-from-gurez-avalanche-site-release-list-of-deceased-25-still-missing/"
+              ]
             }
           ],
           "theirHeadline": "Massive avalanche strikes Gurez area of Bandipora district in Jammu and Kashmir",
           "ownHeadline": true,
           "coverLine": "Under the snow in Gurez",
-          "hook": "No phone worked in Gurez when a village was buried.",
+          "hook": "One child came out alive from Gurez's buried village.",
           "send": "someone in Kashmir",
           "told": [
-            "By December 31 officials had counted 28 bodies, and a Union minister says over 65 people died.",
+            "By the night of December 31 police had found 31 bodies there, and 25 people were missing.",
             "Helicopters could not come close, because the wind from their blades could start another avalanche.",
-            "The minister thinks it came down two or three days before anyone outside knew.",
+            "With no phone signal, word may have taken two or three days to get out.",
             "And more snow is forecast for the high mountains on January 3."
           ],
-          "toldAt": "2026-12-31T14:03:42.721Z",
+          "toldAt": "2026-12-31T14:23:51.639Z",
           "whole": {
-            "news": "By December 31 officials had counted 28 bodies, and a Union minister says over 65 people died.",
-            "matters": "The minister thinks it came down two or three days before anyone outside knew."
+            "news": "By the night of December 31 police had found 31 bodies there, and 25 people were missing.",
+            "matters": "With no phone signal, word may have taken two or three days to get out."
           },
           "pagesAt": "2026-12-31T13:33:17.950Z",
           "picturePages": [
@@ -568,12 +596,21 @@
           "scenes": [
             {
               "say": 1,
-              "word": "28",
+              "word": "found",
               "stay": true,
-              "kind": "number",
-              "big": "28 bodies",
-              "small": "over 65 dead, a minister says",
-              "icon": "users"
+              "kind": "list",
+              "title": "By the night of December 31",
+              "items": [
+                {
+                  "label": "31 bodies found"
+                },
+                {
+                  "label": "25 people missing"
+                },
+                {
+                  "label": "One child rescued alive"
+                }
+              ]
             },
             {
               "say": 2,
@@ -596,7 +633,7 @@
               "stay": true,
               "kind": "number",
               "big": "2 or 3 days",
-              "small": "before anyone outside knew",
+              "small": "before word got out",
               "icon": "smartphone"
             },
             {
@@ -679,7 +716,7 @@
             {
               "match": "PTI12-31-2026-000005B",
               "say": 3,
-              "word": "The"
+              "word": "With"
             }
           ],
           "moving": {
@@ -692,7 +729,7 @@
         {
           "kind": "carousel",
           "id": "india-1",
-          "story": "28 bodies found in a Kashmir village under snow, and over 65 feared dead",
+          "story": "Snow buries a Kashmir village: 31 bodies are found, and 25 people are missing",
           "files": [
             "data/editions/2026-12-31-breaking-0801/india/1/slide-1.jpg",
             "data/editions/2026-12-31-breaking-0801/india/1/slide-2.jpg",
@@ -700,7 +737,7 @@
           ],
           "cover": "data/editions/2026-12-31-breaking-0801/india/1/slide-1.jpg",
           "small": "data/editions/2026-12-31-breaking-0801/india/1/small.jpg",
-          "drawn": "2026-12-31T12:56:32.246Z",
+          "drawn": "2026-12-31T14:23:46.572Z",
           "alts": "data/editions/2026-12-31-breaking-0801/india/1/alt.json",
           "caption": "data/editions/2026-12-31-breaking-0801/caption-india-1.txt",
           "commentOn": "",
@@ -711,7 +748,7 @@
           "kind": "video",
           "id": "india-1-moving",
           "of": "india-1",
-          "story": "28 bodies found in a Kashmir village under snow, and over 65 feared dead",
+          "story": "Snow buries a Kashmir village: 31 bodies are found, and 25 people are missing",
           "files": [
             "data/editions/2026-12-31-breaking-0801/india/1/moving.mp4"
           ],
@@ -904,11 +941,11 @@
     }
   ],
   "warnings": [
-    "\"28 bodies found in a Kashmir village under s…\" — The headline says “massive” — a verdict on the event. Every outlet carrying it uses wording like this.",
-    "\"28 bodies found in a Kashmir village under s…\" — The second card says “massive” — a verdict on the event. It is the outlet’s word.",
+    "\"Snow buries a Kashmir village: 31 bodies are…\" — The headline says “massive” — a verdict on the event. Every outlet carrying it uses wording like this.",
+    "\"Snow buries a Kashmir village: 31 bodies are…\" — The second card says “massive” — a verdict on the event. It is the outlet’s word.",
     "no photo — no picture — the owner’s choice",
     "Feeds that failed: france24: HTTP 403; pti: HTTP 429; gnews-sports: HTTP 429"
   ],
-  "revisedAt": "2026-12-31T14:21:59.468Z",
+  "revisedAt": "2026-12-31T14:23:51.640Z",
   "checkedAt": "2026-12-31T08:01:40.855Z"
 }
