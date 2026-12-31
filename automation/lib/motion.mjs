@@ -326,19 +326,23 @@ export function namesThem(url, who) {
    2026). Whose picture it is: the name in the file's own, or the first in its page's address. It may stand where that person is
    named; anywhere else the listener takes them for the one the story is about. Its page alone is a hint (`sure` false): the
    page of a man shot by the police shows the drivers who stopped work for him. `shown`: [seconds, picture]; `partsAt`: when each
-   part is said, the opening line first; `lead`: whoLeads(). Told to whoever looks. Pure. */
+   part is said, the opening line first; `lead`: whoLeads(). A story of a team has nobody at its head, and was not asked about at all:
+   the bowler who took the wickets stood over "Then Laura Wolvaardt and Sune Luus put on 96 together" (31 December 2026). There it is
+   told where the words name somebody else of its people, and not the one shown; `place(name)`: a country is nobody. Told to whoever
+   looks. Pure. */
 const RIVAL = /\b(?:the other (?:man|woman|one|player|boat|side)|rivals?|opponents?|runner-up)\b/i;          // spoken of, though not by name
-export function underAnother(pictures = [], shown = [], partsAt = [], story = {}, lead = null) {
-  if (!lead?.name || !partsAt.length) return [];
+export function underAnother(pictures = [], shown = [], partsAt = [], story = {}, lead = null, place = () => false) {
+  if (!partsAt.length) return [];
   const lines = [story.hook || '', ...(story.told || [])], people = new Map(), NAME = /((?:\b[\p{Ll}]+\s+)?)(\p{Lu}[\p{L}'’-]+(?:\s+\p{Lu}[\p{L}'’-]+)+)/gu;
-  for (const line of lines) for (const [, before, name] of line.matchAll(NAME)) people.set(name, people.get(name) || !/^(?:the|in|at|from|near|of|to|across|for)\s+$/i.test(before));
+  for (const line of lines) for (const [, before, name] of line.matchAll(NAME).map(([all, b, n]) => [all, b, /^(?:Then|But|And|So|Now|Still|When|As|After|Before|Since|With)\s+\S+\s+\S/.test(n) ? n.replace(/^\S+\s+/, '') : n])) people.set(name, people.get(name) || !/^(?:the|in|at|from|near|of|to|across|for)\s+$/i.test(before));
   const clean = a => { let at = String(a || ''); try { at = decodeURIComponent(at); } catch {} return `-${slugOf(at)}`; };
-  const names = [...people].filter(([, person]) => person).map(([name]) => name).filter(somebody).filter(n => !slugOf(lead.name).includes(slugOf(n)) && !slugOf(n).includes(slugOf(lead.name)));
-  const whose = p => { const file = clean(String(p?.url || '').split(/[?#]/)[0].split('/').pop()), page = clean(p?.pageUrl), all = [lead.name, ...names], first = slug => all.map(n => [n, slug.indexOf(`-${slugOf(n)}`)]).filter(([, i]) => i >= 0).sort((a, b) => a[1] - b[1])[0]?.[0]; return first(file) ? { who: first(file), sure: true } : first(page) ? { who: first(page), sure: false } : null; };
+  const names = [...people].filter(([, person]) => person).map(([name]) => name).filter(somebody).filter(n => !place(n)).filter(n => !lead?.name || !slugOf(lead.name).includes(slugOf(n)) && !slugOf(n).includes(slugOf(lead.name)));
+  const last = n => n.replace(/['’]s$/, '').split(/\s+/).pop(), another = (line, who) => !!lead?.name || names.some(n => last(n) !== last(who) && line.includes(last(n)));
+  const whose = p => { const file = clean(String(p?.url || '').split(/[?#]/)[0].split('/').pop()), page = clean(p?.pageUrl), all = [lead?.name, ...names].filter(Boolean), first = slug => all.map(n => [n, slug.indexOf(`-${slugOf(n)}`)]).filter(([, i]) => i >= 0).sort((a, b) => a[1] - b[1])[0]?.[0]; return first(file) ? { who: first(file), sure: true } : first(page) ? { who: first(page), sure: false } : null; };
   const out = [];
   pictures.forEach((p, i) => {
-    const { who, sure } = whose(p) || {}; if (!who || who === lead.name) return;
-    for (const [t, k] of shown) if (k === i) { const n = Math.max(0, partsAt.filter(x => x <= t + 0.2).length - 1), line = lines[n] || ''; if (!line.includes(who) && !line.includes(who.split(/\s+/).pop()) && !RIVAL.test(line) && !out.some(o => o.picture === i && o.line === line)) out.push({ picture: i, who, sure, line }); }
+    const { who, sure } = whose(p) || {}; if (!who || who === lead?.name) return;
+    for (const [t, k] of shown) if (k === i) { const n = Math.max(0, partsAt.filter(x => x <= t + 0.2).length - 1), line = lines[n] || ''; if (!line.includes(who) && !line.includes(who.split(/\s+/).pop()) && !RIVAL.test(line) && another(line, who) && !out.some(o => o.picture === i && o.line === line)) out.push({ picture: i, who, sure, line }); }
   });
   return out;
 }

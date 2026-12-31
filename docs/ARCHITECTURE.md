@@ -4499,6 +4499,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     had refused a Reel of Trump. And a New Year's party is not politics when it is chosen what goes first (`isBig`, `lib/auto.mjs`); the word
     still makes a story wait. What no check sees is who is in a joined portrait: that is looked at, by the file's own name, every time.
 
+283. **A team's story has nobody at its head, and its faces were not asked about (31 December 2026).** The women's T20 Reel showed the bowler who took four wickets while the voice said "Then Laura Wolvaardt and Sune Luus put on 96 together". `underAnother()` asked only where one person led the headline. Now it asks in every story: with no leader, a picture whose page is headed with one of its people is told of over a sentence that names others and not them. Countries are nobody. In the Reel itself the drawing now stands from "Then" to the end of that sentence.
+
+     The same morning: a bird flu Reel had a picture made by AI (a misspelt poster, a sparkle in the corner), found by looking at `moving-pictures.jpg`; and a Reel passed 20 hours after it was made is **not marked** in `auto.mjs --next` whatever `--alone` says (FRESH_HOURS), so an evening's Reel kept for a certain night has to be made again that day.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
