@@ -9012,7 +9012,7 @@
           "pagesAt": "2026-12-31T11:24:24.556Z",
           "revised": 2,
           "moving": {
-            "at": "2026-12-31T11:45:26.813Z",
+            "at": "2026-12-31T12:06:03.450Z",
             "made": "world-20-moving"
           },
           "pictureAt": [
@@ -11654,11 +11654,11 @@
           "caption": "data/editions/2026-12-31-midday/caption-world-20-moving.txt",
           "alts": "",
           "coverKey": "1|48 years, then nobody",
-          "drawn": "2026-12-31T11:45:26.813Z",
-          "seconds": 31,
+          "drawn": "2026-12-31T12:06:03.450Z",
+          "seconds": 30,
           "checked": null,
           "motion": {
-            "made": "2026-12-31T11:45:26.813Z",
+            "made": "2026-12-31T12:06:03.450Z",
             "script": "Some 7,500 soldiers from 45 countries, hundreds of them from India, have a year to go home.",
             "headline": "UN force in Lebanon ends after 48 years, with nobody agreed to replace it",
             "figures": [
@@ -11669,7 +11669,7 @@
             "cut": 3,
             "form": 24,
             "signOff": "Follow us for more.",
-            "asked": "[null,null,null]",
+            "asked": "[null,[{\"match\":\"maestronewsroom\",\"say\":4,\"word\":\"No new force\"}],null]",
             "pagesAt": "2026-12-31T11:24:24.556Z",
             "send": "someone who served abroad",
             "better": [
@@ -11680,21 +11680,21 @@
               "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
             ],
             "measured": {
-              "shot": 3.38,
-              "wpm": 159,
+              "shot": 3.13,
+              "wpm": 158,
               "sharp": 1280,
               "asks": 2,
-              "mine": 0.43,
+              "mine": 0.76,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 8.92,
+              "stir": 9.17,
               "quiet": false
             },
             "hook": "346 peacekeepers died in Lebanon, and now the rest leave.",
-            "heard": 0.9659442724458204,
+            "heard": 0.9882352941176471,
             "look": "top",
             "mood": "conflict",
             "music": "news bed, urgent",
@@ -11704,54 +11704,55 @@
                 0
               ],
               [
-                5.2,
+                4.8,
                 5
               ],
               [
-                8.1,
-                1
+                7.4,
+                5
               ],
               [
-                11.5,
+                10.3,
                 6
               ],
               [
-                13.8,
+                12.7,
                 6
               ],
               [
-                17,
+                15.5,
+                7
+              ],
+              [
+                18.4,
+                7
+              ],
+              [
+                21.6,
                 2
               ],
               [
-                20.2,
-                3
+                23.4,
+                8
               ],
               [
-                22.4,
-                3
-              ],
-              [
-                24.8,
-                7
-              ],
-              [
-                26.7,
-                7
+                25.4,
+                8
               ]
             ],
             "partsAt": [
               0.4,
-              5.6,
-              9.6,
-              17,
-              23.1
+              5.1,
+              8.9,
+              15.5,
+              21.6
             ],
-            "narration": "346 peacekeepers died in Lebanon, and now the rest leave. They came in 1978, when Israel had invaded the south. The mandate ends with the year, and some 7,500 soldiers begin to go home, hundreds of them to India. Israel says they failed to stop Hezbollah, while people in the border villages are afraid of what follows. No new force is agreed, and the Security Council has until the end of March to decide.",
+            "narration": "346 peacekeepers died in Lebanon, and now the rest leave. They came in 1978, when Israel had invaded the south. The mandate ends with the year, and some 7,500 soldiers begin to go home, hundreds to India. Israel says they failed to stop Hezbollah, while people in the border villages fear what follows. No new force is agreed, and the Security Council has until the end of March to decide.",
             "scenes": [
               {
                 "say": 1,
                 "word": "1978",
+                "stay": true,
                 "kind": "number",
                 "big": "48 years",
                 "small": "in the south of Lebanon",
@@ -11765,6 +11766,21 @@
                 "big": "7,500",
                 "small": "soldiers from 45 countries",
                 "icon": "globe"
+              },
+              {
+                "say": 3,
+                "word": "Israel",
+                "stay": true,
+                "kind": "list",
+                "title": "What is said of them",
+                "items": [
+                  {
+                    "label": "Israel: they failed"
+                  },
+                  {
+                    "label": "Border villages: afraid"
+                  }
+                ]
               },
               {
                 "say": 4,
@@ -11806,8 +11822,8 @@
               {
                 "url": "https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/751854",
                 "pageUrl": "https://www.jpost.com/middle-east/article-919012",
-                "look": "13794e0e0b0f0c0e",
-                "middle": "23d89e4609070e0f",
+                "look": "17794e0e0b0f0c0e",
+                "middle": "33d89c4609070e0f",
                 "file": true
               },
               {
@@ -15139,6 +15155,6 @@
     "9 of 41 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T11:23:34.851Z",
-  "revisedAt": "2026-12-31T12:05:48.119Z",
+  "revisedAt": "2026-12-31T12:06:03.450Z",
   "checkedAt": "2026-12-31T11:23:34.851Z"
 }
