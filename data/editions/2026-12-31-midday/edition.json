@@ -8845,15 +8845,15 @@
           "hook": "346 peacekeepers died in Lebanon, and now the rest leave.",
           "told": [
             "They came in 1978, when Israel had invaded the south.",
-            "The mandate ends with the year, and some 7,500 soldiers begin to go home, hundreds of them to India.",
-            "Israel says they failed to stop Hezbollah, while people in the border villages are afraid of what follows.",
+            "The mandate ends with the year, and some 7,500 soldiers begin to go home, hundreds to India.",
+            "Israel says they failed to stop Hezbollah, while people in the border villages fear what follows.",
             "No new force is agreed, and the Security Council has until the end of March to decide."
           ],
           "whole": {
-            "news": "The mandate ends with the year, and some 7,500 soldiers begin to go home, hundreds of them to India.",
+            "news": "The mandate ends with the year, and some 7,500 soldiers begin to go home, hundreds to India.",
             "matters": "No new force is agreed, and the Security Council has until the end of March to decide."
           },
-          "toldAt": "2026-12-31T11:24:24.681Z",
+          "toldAt": "2026-12-31T11:46:37.618Z",
           "looked": [
             {
               "say": "UN peacekeepers begin to leave Lebanon as their mandate expires on December 31, 2026, after 48 years, with no successor force agreed; they have a year to go home.",
@@ -8921,6 +8921,7 @@
             {
               "say": 1,
               "word": "1978",
+              "stay": true,
               "kind": "number",
               "big": "48 years",
               "small": "in the south of Lebanon",
@@ -8934,6 +8935,21 @@
               "big": "7,500",
               "small": "soldiers from 45 countries",
               "icon": "globe"
+            },
+            {
+              "say": 3,
+              "word": "Israel",
+              "stay": true,
+              "kind": "list",
+              "title": "What is said of them",
+              "items": [
+                {
+                  "label": "Israel: they failed"
+                },
+                {
+                  "label": "Border villages: afraid"
+                }
+              ]
             },
             {
               "say": 4,
@@ -8994,11 +9010,18 @@
             "1065333589277124"
           ],
           "pagesAt": "2026-12-31T11:24:24.556Z",
-          "revised": 1,
+          "revised": 2,
           "moving": {
             "at": "2026-12-31T11:45:26.813Z",
             "made": "world-20-moving"
-          }
+          },
+          "pictureAt": [
+            {
+              "match": "maestronewsroom",
+              "say": 4,
+              "word": "No new force"
+            }
+          ]
         },
         {
           "headline": "The first living cat named in over a century had been a family's pet",
@@ -14872,6 +14895,6 @@
     "9 of 41 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T11:23:34.851Z",
-  "revisedAt": "2026-12-31T11:45:26.813Z",
+  "revisedAt": "2026-12-31T11:46:37.621Z",
   "checkedAt": "2026-12-31T11:23:34.851Z"
 }
