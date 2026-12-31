@@ -3804,7 +3804,11 @@
             "57171c93a1e7f1a2",
             "c7e2d67c64628018",
             "859111eee7c9091e"
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-31T08:27:59.638Z",
+            "made": "world-1-moving"
+          }
         },
         {
           "headline": "Polycab, Hindustan Copper, KEI shares gain as metal price soar on Trump's 15% tariff move",
@@ -7608,6 +7612,206 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-1-moving",
+          "of": "world-1",
+          "story": "An earthquake damages 35 homes in Indonesia and badly hurts a woman of 70",
+          "files": [
+            "data/editions/2026-12-31-midday/world/1/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-31-midday/world/1/moving-cover.jpg",
+          "poster": "data/editions/2026-12-31-midday/world/1/moving-cover.jpg",
+          "small": "data/editions/2026-12-31-midday/world/1/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-31-midday/caption-world-1-moving.txt",
+          "alts": "",
+          "coverKey": "1|Ceilings came down in East Java",
+          "drawn": "2026-12-31T08:27:59.638Z",
+          "seconds": 34,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-31T08:27:59.638Z",
+            "script": "It was felt in Bali and Lombok too; a woman of 70 is badly hurt, and by the afternoon nobody had been reported dead.",
+            "headline": "An earthquake damages 35 homes in Indonesia and badly hurts a woman of 70",
+            "figures": [
+              "35",
+              "70"
+            ],
+            "voice": "presenter-whole-feel",
+            "tone": "soft",
+            "pace": 1,
+            "cut": 3,
+            "form": 24,
+            "signOff": "Follow us for more.",
+            "asked": "[null,null,null]",
+            "pagesAt": "2026-12-31T07:32:39.370Z",
+            "send": "someone in Indonesia",
+            "better": [
+              "A drawing that names somebody stays up until the voice has finished with them",
+              "An app or a company is not taken for a person, so its own photographs can be shown",
+              "A picture library's photograph is not taken for one of the news",
+              "An old photograph is marked FILE even where its address hides its date",
+              "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
+            ],
+            "measured": {
+              "shot": 3.2,
+              "wpm": 172,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.61,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 7.21,
+              "quiet": true
+            },
+            "hook": "A strong earthquake brought ceilings down across East Java.",
+            "heard": 0.9800000000000001,
+            "look": "paper",
+            "mood": "grief",
+            "music": "news bed, sombre",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.1,
+                3
+              ],
+              [
+                5.9,
+                3
+              ],
+              [
+                7.8,
+                1
+              ],
+              [
+                10.1,
+                1
+              ],
+              [
+                12.6,
+                4
+              ],
+              [
+                15,
+                4
+              ],
+              [
+                17.1,
+                4
+              ],
+              [
+                19.8,
+                5
+              ],
+              [
+                22.4,
+                5
+              ],
+              [
+                24.4,
+                2
+              ],
+              [
+                27.6,
+                6
+              ],
+              [
+                29.4,
+                6
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.5,
+              11,
+              18.5,
+              24.4
+            ],
+            "narration": "A strong earthquake brought ceilings down across East Java. It struck under the sea on the morning of December 31, and was felt as far as Bali and Lombok. By afternoon 35 homes were damaged in three provinces, and a falling wall had badly hurt a woman of 70. But by then nobody had been reported dead, and the weather agency said there was no danger of a tsunami. Indonesia knows how much worse it can be: in August a quake off Flores killed more than 100 people.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "morning",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "id",
+                    "label": "East Java, Indonesia",
+                    "ll": [
+                      -8.1,
+                      111.9
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "damaged",
+                "stay": true,
+                "kind": "number",
+                "big": "35 homes",
+                "small": "damaged in three provinces",
+                "icon": "house"
+              },
+              {
+                "say": 3,
+                "word": "dead",
+                "stay": true,
+                "kind": "list",
+                "title": "Not reported by the afternoon",
+                "items": [
+                  {
+                    "label": "Anybody dead"
+                  },
+                  {
+                    "label": "Any danger of a tsunami"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "Flores",
+                "stay": true,
+                "kind": "number",
+                "big": "100+",
+                "small": "killed off Flores in August",
+                "icon": "triangle-alert"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://cdn-jpr.jawapos.com/images/9/2026/12/31/bangunan-smpn-2-besuki-di-kabupaten-tulungagung-provinsi-jawa-timur-roboh-akibat-guncangan-gempa-m68-yang-berpusat-di-trenggalek-pada-kamis-3112-istimewa-via-bnpbgoid-da3g9.webp",
+                "pageUrl": "https://radarbanyuwangi.jawapos.com/peristiwa/2612310046/gempa-kuat-guncang-jatim-hingga-jogja-atap-bangunan-berjatuhan",
+                "look": "e7ddfbfafcf87860",
+                "middle": "636e6e657b5e9c68"
+              },
+              {
+                "url": "https://cdn1-production-images-kly.akamaized.net/qZhQJJ964Cu_d4fyMlMm_GJJuv8=/1200x675/smart/filters:quality(75):strip_icc():format(jpeg)/kly-media-production/medias/9429750/original/094311900_1798689897-dampak-gempa-di-trenggalek-1798686504923_169.jpg",
+                "pageUrl": "https://www.liputan6.com/news/read/8362768/update-gempa-trenggalek-satu-warga-luka-berat-puluhan-rumah-rusak",
+                "look": "4a1b53343461468c",
+                "middle": "053532d3d3d2010e"
+              },
+              {
+                "url": "https://akcdn.detik.net.id/visual/2026/12/31/kerusakan-akibat-gempa-m68-trenggalek-di-tulungagung-1798691899049_169.png?w=1200",
+                "pageUrl": "https://www.cnnindonesia.com/nasional/20261231122128-20-1444806/efek-gempa-trenggalek-13-rumah-dan-6-fasum-hingga-masjid-rusak",
+                "look": "1d1c2cece2e3470d",
+                "middle": "0e4bc74464a59386"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -9580,6 +9784,6 @@
     "8 of 27 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T08:25:28.128Z",
-  "revisedAt": "2026-12-31T08:17:58.117Z",
+  "revisedAt": "2026-12-31T08:27:59.638Z",
   "checkedAt": "2026-12-31T08:25:28.128Z"
 }
