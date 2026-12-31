@@ -9344,10 +9344,6 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "moving": {
-            "at": "2026-12-31T18:22:08.007Z",
-            "made": "world-21-moving"
-          },
           "hadPictures": [
             {
               "url": "https://media.nbcwashington.com/2026/12/US-POLITICS-HOLIDAY-CHRISTMAS-MILITARY-2310719563-Getty.jpg?quality=85&#038;strip=all&#038;resize=1200%2C675",
@@ -9364,14 +9360,6 @@
             {
               "url": "https://s.yimg.com/lo/mysterio/api/bea99876f0ffe8fcb04331a8e28b698857069d0223fe0394919182e1370f15e2/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fcbs_news_897%2F95fad8217a38939e12ef9c3f98c8cdb3.jpg",
               "page": "https://www.yahoo.com/news/politics/articles/u-targeted-cuban-drones-sophisticated-174139393.html"
-            },
-            {
-              "url": "https://thedefensepost.com/wp-content/uploads/2026/12/tdp-us-cuba-havana-strike.jpg",
-              "page": "https://thedefensepost.com/2026/12/28/us-cuba-havana-strike/"
-            },
-            {
-              "url": "https://media.nbcmiami.com/2026/12/CUBA-DRONES.jpg?quality=85&#038;strip=all&#038;resize=1200%2C675",
-              "page": "https://www.nbcmiami.com/news/local/cuba/what-we-know-about-how-the-strike-against-cuba-happened-target-weapons-used/3904718/"
             }
           ],
           "pagesAt": "2026-12-31T17:59:50.936Z",
@@ -9415,7 +9403,11 @@
             "f474e8e4c2cc59f3",
             "ffff77fffbf7ffff",
             "fdfff7dfe9fbffff"
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-31T18:33:07.661Z",
+            "made": "world-21-moving"
+          }
         }
       ],
       "posts": [
@@ -12791,46 +12783,46 @@
           "caption": "data/editions/2026-12-31-evening/caption-world-21-moving.txt",
           "alts": "",
           "coverKey": "1|Drones that fell short of Florida",
-          "drawn": "2026-12-31T18:22:08.007Z",
+          "drawn": "2026-12-31T18:33:07.661Z",
           "seconds": 28,
           "checked": null,
           "motion": {
-            "made": "2026-12-31T18:22:08.007Z",
+            "made": "2026-12-31T18:33:07.661Z",
             "script": "Drones made in Cuba could not fly as far as Florida, officials say; the White House says the strikes removed a looming threat.",
             "headline": "American officials cast doubt on the reason Havana was bombed",
             "figures": [],
             "voice": "presenter-whole-feel",
             "pace": 1,
             "cut": 3,
-            "form": 24,
+            "form": 25,
             "signOff": "Follow us for more.",
-            "asked": "[\"752590\",[{\"match\":\"2310719563\",\"say\":1,\"word\":\"trump\"}],null,[{\"match\":\"752590\",\"at\":0.75}],{\"where\":\"none\"}]",
+            "asked": "[\"752590\",[{\"match\":\"2310719563\",\"say\":1,\"word\":\"trump\"},{\"match\":\"e9538ef1b0c66a\",\"say\":2,\"word\":\"only\"},{\"match\":\"bea99876f0ffe8\",\"say\":3,\"word\":\"drones\"},{\"match\":\"752590\",\"say\":4,\"word\":\"proof\"}],null,[{\"match\":\"752590\",\"at\":0.6}],{\"where\":\"none\"}]",
             "pagesAt": "2026-12-31T17:59:50.936Z",
             "send": "someone who follows the news",
             "better": [
-              "A drawing that names somebody stays up until the voice has finished with them",
-              "An app or a company is not taken for a person, so its own photographs can be shown",
-              "A picture library's photograph is not taken for one of the news",
-              "An old photograph is marked FILE even where its address hides its date",
-              "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
+              "A photograph set on a sentence is never held back into the next one",
+              "A place is written only on a photograph known to be of there",
+              "That nobody was reported hurt is said with by when, on the cards and in the caption too",
+              "The opening line says where it was, or who it is about",
+              "A page that is a list of many things gives no photograph"
             ],
             "measured": {
-              "shot": 3.23,
+              "shot": 3.39,
               "wpm": 168,
               "sharp": 1200,
               "asks": 2,
-              "mine": 0.51,
+              "mine": 0.36,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 5.98,
+              "stir": 4.95,
               "quiet": false
             },
             "hook": "The CIA found that Cuba's drones could not reach America.",
             "heard": 1,
-            "look": "paper",
+            "look": "top",
             "mood": "conflict",
             "music": "news bed, urgent",
             "shown": [
@@ -12848,31 +12840,31 @@
               ],
               [
                 8.3,
-                6
+                4
               ],
               [
-                11.5,
-                7
+                10.2,
+                2
               ],
               [
-                13.4,
-                7
+                12.7,
+                5
               ],
               [
                 15.2,
-                8
+                6
               ],
               [
-                18.2,
-                2
+                17.5,
+                3
               ],
               [
-                20,
-                2
+                20.9,
+                1
               ],
               [
-                22.1,
-                9
+                22.7,
+                7
               ]
             ],
             "partsAt": [
@@ -12894,7 +12886,7 @@
               },
               {
                 "say": 2,
-                "word": "though",
+                "word": "Cuba",
                 "kind": "list",
                 "title": "What the report covers",
                 "items": [
@@ -12922,7 +12914,7 @@
               },
               {
                 "say": 4,
-                "word": "January",
+                "word": "take",
                 "kind": "years",
                 "items": [
                   {
@@ -12961,18 +12953,6 @@
                 "pageUrl": "https://www.yahoo.com/news/politics/articles/u-targeted-cuban-drones-sophisticated-174139393.html",
                 "look": "627adefce62e79fc",
                 "middle": "84983efbc7cfdef9"
-              },
-              {
-                "url": "https://thedefensepost.com/wp-content/uploads/2026/12/tdp-us-cuba-havana-strike.jpg",
-                "pageUrl": "https://thedefensepost.com/2026/12/28/us-cuba-havana-strike/",
-                "look": "ffff77fffbf7ffff",
-                "middle": "fdfff7dfe9fbffff"
-              },
-              {
-                "url": "https://media.nbcmiami.com/2026/12/CUBA-DRONES.jpg?quality=85&#038;strip=all&#038;resize=1200%2C675",
-                "pageUrl": "https://www.nbcmiami.com/news/local/cuba/what-we-know-about-how-the-strike-against-cuba-happened-target-weapons-used/3904718/",
-                "look": "793878e0e4e81277",
-                "middle": "f474e8e4c2cc59f3"
               }
             ],
             "ear": {
@@ -16927,6 +16907,6 @@
     "6 of 41 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T17:26:02.898Z",
-  "revisedAt": "2026-12-31T18:22:08.007Z",
+  "revisedAt": "2026-12-31T18:33:07.661Z",
   "checkedAt": "2026-12-31T17:26:02.898Z"
 }
