@@ -5923,19 +5923,18 @@
           "ours": "South Africa sold cars, car parts, citrus fruit and wine under the deal, and says it will go on talking to the US.",
           "ownHeadline": true,
           "coverLine": "Two countries lose a trade deal",
-          "hook": "Donald Trump signed two African countries out of a trade deal.",
+          "hook": "Trump signed two African countries out of a trade deal.",
           "told": [
             "From January 1, South Africa and Rwanda can no longer sell to the United States free of duty.",
-            "Cars, car parts, citrus fruit and wine from South Africa all went in that way.",
+            "Cars, citrus fruit and wine from South Africa all went in that way.",
             "Trump says neither of them meets its conditions, while the South African government wants to go on talking.",
-            "Those exports had already fallen, from about 4 billion dollars in 2024 to 1.7 billion in 2025.",
-            "The other members keep their place until the end of 2028."
+            "Those exports had already fallen by more than half, to 1.7 billion dollars in 2025."
           ],
           "whole": {
             "news": "From January 1, South Africa and Rwanda can no longer sell to the United States free of duty.",
-            "matters": "Those exports had already fallen, from about 4 billion dollars in 2024 to 1.7 billion in 2025."
+            "matters": "Those exports had already fallen by more than half, to 1.7 billion dollars in 2025."
           },
-          "toldAt": "2026-12-31T08:25:28.128Z",
+          "toldAt": "2026-12-31T08:41:03.334Z",
           "looked": [
             {
               "say": "Donald Trump signed a proclamation on December 30, 2026 ending South Africa's and Rwanda's place in the African duty-free trade deal from January 1, 2027.",
@@ -6005,7 +6004,7 @@
             },
             {
               "say": 2,
-              "word": "parts",
+              "word": "wine",
               "stay": true,
               "kind": "list",
               "title": "What South Africa sold",
@@ -6023,21 +6022,12 @@
             },
             {
               "say": 4,
-              "word": "fallen",
+              "word": "half",
               "stay": true,
               "kind": "number",
               "big": "$1.7 billion",
               "small": "in 2025, from about 4 in 2024",
               "icon": "earth"
-            },
-            {
-              "say": 5,
-              "word": "end",
-              "stay": true,
-              "kind": "number",
-              "big": "2028",
-              "small": "the others stay in until then",
-              "icon": "calendar"
             }
           ],
           "byHand": true,
@@ -6068,6 +6058,32 @@
               "url": "https://img.semafor.com/d889cb0f457b6537981184d1aa7755594958bf12-2048x1365.jpg?rect=0,146,2048,1075&w=1200&h=630&q=75&auto=format",
               "page": "https://www.semafor.com/article/11/04/2026/south-africa-downplays-agoa-blow",
               "file": true
+            }
+          ],
+          "photoPassed": [
+            "https://www.timeslive.co.za/resizer/v2/EZIKDD3WVJCD5P47DG6RFZJGMU.jpg?smart=true&auth=495431179447f3e9af8c72693e7afe867c6acd1c205a13f4bb7ddca659530213&width=1200&height=630"
+          ],
+          "photoPassedLooks": [
+            "6f2f6ea28f67e7e6",
+            "cfcece686fe9e1c5"
+          ],
+          "revised": 1,
+          "openWith": "6e3d79c4",
+          "pictureAt": [
+            {
+              "match": "ZHWKGF7KRR",
+              "say": 2,
+              "word": "Cars"
+            },
+            {
+              "match": "662537310",
+              "say": 3,
+              "word": "Trump"
+            },
+            {
+              "match": "d889cb0f",
+              "say": 4,
+              "word": "Those"
             }
           ]
         },
@@ -10100,6 +10116,6 @@
     "8 of 27 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T08:25:28.128Z",
-  "revisedAt": "2026-12-31T08:39:56.830Z",
+  "revisedAt": "2026-12-31T08:41:03.335Z",
   "checkedAt": "2026-12-31T08:25:28.128Z"
 }
