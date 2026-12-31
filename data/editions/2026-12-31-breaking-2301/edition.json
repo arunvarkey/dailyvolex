@@ -521,7 +521,7 @@
           ],
           "where": "none",
           "moving": {
-            "at": "2026-12-31T23:20:07.349Z",
+            "at": "2026-12-31T23:39:30.763Z",
             "made": "world-1-moving"
           },
           "hadPictures": [
@@ -536,6 +536,15 @@
             {
               "url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/3000x1688+0+83/resize/1200/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F83%2F64%2Fecded1b443dab1b96afcf8dee70c%2Fcar-border.jpg",
               "page": "https://www.npr.org/2026/12/31/nx-s1-6069851/us-canada-auto-tariffs-35-percent"
+            },
+            {
+              "url": "https://s.yimg.com/lo/mysterio/api/fafa549ce2ce41a8d4a06d58b01b68d452355c723aa1d23eda58b9a556acdf93/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fcbs_news_897%2F229b11b0f6d7bde57161b93673ac5b6c.jpg",
+              "page": "https://www.yahoo.com/news/politics/articles/trumps-50-tariffs-canadian-cars-194912758.html"
+            },
+            {
+              "url": "https://bloximages.chicago2.vip.townnews.com/news.lee.net/content/tncms/assets/v3/editorial/e/61/e61a569d-2206-48f2-99d7-948da3d6d504/6a0f8880115c9.image.jpg",
+              "page": "https://news.lee.net/news/nation-world/business/economy/automakers-thought-canada-was-getting-a-trade-deal-then-tariffs-doubled/article_957de0e1-1317-5fcc-a4ea-b8c8cdf9523e.html",
+              "file": true
             }
           ],
           "pictureAt": [
@@ -592,21 +601,21 @@
           "caption": "data/editions/2026-12-31-breaking-2301/caption-world-1-moving.txt",
           "alts": "",
           "coverKey": "1|Canada's cars, taxed",
-          "drawn": "2026-12-31T23:20:07.349Z",
-          "seconds": 31,
+          "drawn": "2026-12-31T23:39:30.763Z",
+          "seconds": 28,
           "checked": null,
           "motion": {
-            "made": "2026-12-31T23:20:07.349Z",
+            "made": "2026-12-31T23:39:30.763Z",
             "script": "It starts within a week of an official notice, and none was out yet on December 31; American parts are not taxed under a trade pact.",
-            "headline": "Honda and Toyota build in Ontario, and America will tax those cars more",
+            "headline": "The Honda or Toyota built in Ontario will cost more to sell in America",
             "figures": [],
             "voice": "presenter-whole-feel",
             "pace": 1,
             "cut": 3,
             "form": 25,
             "signOff": "Would you pay more for the same car?",
-            "asked": "[null,null,null,{\"where\":\"none\"}]",
-            "pagesAt": "2026-12-31T23:04:18.931Z",
+            "asked": "[\"npr.brightspotcdn.com\",[{\"match\":\"77e31fd8\",\"say\":3,\"word\":\"pact\"}],null,[{\"match\":\"npr.brightspotcdn.com\",\"at\":0.38}],{\"old\":[\"npr.brightspotcdn.com\"]},{\"where\":\"none\"}]",
+            "pagesAt": "2026-12-31T23:21:06.571Z",
             "send": "someone who is buying a car",
             "better": [
               "A photograph set on a sentence is never held back into the next one",
@@ -616,78 +625,74 @@
               "A page that is a list of many things gives no photograph"
             ],
             "measured": {
-              "shot": 3.33,
-              "wpm": 173,
+              "shot": 3.24,
+              "wpm": 172,
               "sharp": 1200,
               "asks": 2,
-              "mine": 0.48,
+              "mine": 0.55,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 7.76,
+              "stir": 6.7,
               "quiet": false
             },
             "hook": "Trump raised the tax on Canada's cars to 35 per cent.",
             "heard": 0.9636363636363636,
-            "look": "frame",
+            "look": "paper",
             "mood": "economy",
             "music": "news bed, urgent",
             "shown": [
               [
                 0,
-                0
-              ],
-              [
-                4,
-                3
-              ],
-              [
-                7.3,
-                1
-              ],
-              [
-                9.7,
                 2
               ],
               [
-                13,
-                4
+                4.2,
+                1
               ],
               [
-                16.2,
-                0
-              ],
-              [
-                18.9,
+                6.5,
                 5
               ],
               [
-                20.7,
+                8.8,
                 5
               ],
               [
-                22.6,
+                10.9,
                 6
               ],
               [
-                25.7,
-                1
+                14.1,
+                0
+              ],
+              [
+                16.7,
+                7
+              ],
+              [
+                19.9,
+                3
+              ],
+              [
+                21.7,
+                8
               ]
             ],
             "partsAt": [
               0.4,
-              4.3,
-              9.2,
-              15.3,
-              21.5
+              4.6,
+              7.9,
+              13.3,
+              19.2
             ],
-            "narration": "Trump raised the tax on Canada's cars to 35 per cent. It was 25 before, and he had threatened 50 after the trade talks failed. Yet many of those cars are Japanese: Honda and Toyota build them in Ontario for American buyers. Under a trade pact American parts are not taxed, but the rest could add thousands of dollars. It starts within a week of an official notice, and Ontario's premier wants Canada to answer with the same.",
+            "narration": "Trump raised the tax on Canada's cars to 35 per cent. It was 25 before, and he had threatened 50. Many are Japanese: Honda and Toyota build them in Ontario for American buyers. Under a trade pact American parts are not taxed, but the rest could add thousands of dollars. It starts within a week of an official notice, and none was out as the year ended.",
             "scenes": [
               {
                 "say": 1,
-                "word": "25",
+                "word": "threatened",
                 "kind": "bars",
                 "title": "Tax on a car from Canada, per cent",
                 "items": [
@@ -733,7 +738,7 @@
               },
               {
                 "say": 4,
-                "word": "notice",
+                "word": "none",
                 "kind": "list",
                 "title": "What comes next",
                 "items": [
@@ -743,7 +748,8 @@
                   {
                     "label": "Then the tax, within a week"
                   }
-                ]
+                ],
+                "stay": true
               }
             ],
             "pictures": [
@@ -763,11 +769,25 @@
                 "url": "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/3000x1688+0+83/resize/1200/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F83%2F64%2Fecded1b443dab1b96afcf8dee70c%2Fcar-border.jpg",
                 "pageUrl": "https://www.npr.org/2026/12/31/nx-s1-6069851/us-canada-auto-tariffs-35-percent",
                 "look": "c383c3bcac71f1bc",
-                "middle": "000184ecefa9f87e"
+                "middle": "000184ecefa9f87e",
+                "file": true
+              },
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/fafa549ce2ce41a8d4a06d58b01b68d452355c723aa1d23eda58b9a556acdf93/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fcbs_news_897%2F229b11b0f6d7bde57161b93673ac5b6c.jpg",
+                "pageUrl": "https://www.yahoo.com/news/politics/articles/trumps-50-tariffs-canadian-cars-194912758.html",
+                "look": "4a60c46767635090",
+                "middle": "84d456e3e6e29010"
+              },
+              {
+                "url": "https://bloximages.chicago2.vip.townnews.com/news.lee.net/content/tncms/assets/v3/editorial/e/61/e61a569d-2206-48f2-99d7-948da3d6d504/6a0f8880115c9.image.jpg",
+                "pageUrl": "https://news.lee.net/news/nation-world/business/economy/automakers-thought-canada-was-getting-a-trade-deal-then-tariffs-doubled/article_957de0e1-1317-5fcc-a4ea-b8c8cdf9523e.html",
+                "look": "e1b69d1d4d4d0d1d",
+                "middle": "e46b3636848cce5e",
+                "file": true
               }
             ],
             "ear": {
-              "heard": 0.976,
+              "heard": 0.972,
               "bad": []
             },
             "tries": 1
@@ -781,6 +801,6 @@
     "Feeds that failed: gnews-world-topic: HTTP 429; barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-tech: HTTP 429; gnews-science: HTTP 429; gnews-sports: HTTP 429",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-31T23:21:09.909Z",
+  "revisedAt": "2026-12-31T23:39:30.763Z",
   "checkedAt": "2026-12-31T23:01:59.278Z"
 }
