@@ -4751,17 +4751,17 @@
           "coverLine": "Stuck in Cuba",
           "hook": "The US bombed Havana, and left its own tourists stuck there.",
           "told": [
-            "A veterans' charity puts their number at between 5,000 and 12,000, though the State Department says it cannot count them.",
+            "They sat on their suitcases in the airport, waiting for news, and a charity puts the Americans still in Cuba at 5,000 to 12,000.",
             "American, Delta and Southwest have called off their Havana flights into January.",
             "Visa and Mastercard do not work on the island because of sanctions, so anyone without cash can hardly stay, or pay for a way out.",
-            "Their embassy told them to stay indoors and out of sight, while some travellers say it is Cubans who have looked after them."
+            "Their embassy said to stay indoors and out of sight, while some say it is Cubans who have looked after them."
           ],
           "whole": {
-            "news": "A veterans' charity puts their number at between 5,000 and 12,000, though the State Department says it cannot count them.",
+            "news": "They sat on their suitcases in the airport, waiting for news, and a charity puts the Americans still in Cuba at 5,000 to 12,000.",
             "matters": "Visa and Mastercard do not work on the island because of sanctions, so anyone without cash can hardly stay, or pay for a way out."
           },
           "development": "Thousands of Americans may be stranded in Cuba since the strikes, with flights suspended into January and cards not working.",
-          "toldAt": "2026-12-31T05:26:10.878Z",
+          "toldAt": "2026-12-31T05:44:32.085Z",
           "looked": [
             {
               "say": "The US bombed Havana on December 28. A veterans' charity, Project DYNAMO, puts the American tourists stuck in Cuba since at between 5,000 and 12,000; the State Department says it cannot count them.",
@@ -4790,25 +4790,30 @@
                 "https://www.cnn.com/2026/12/30/americas/americans-stranded-in-cuba-latam-hk-intl",
                 "https://mx.ibtimes.com/stranded-americans-cuba-flights-resume-local-help-1813069-9807"
               ]
+            },
+            {
+              "say": "Travellers sat on their suitcases in the departure hall of Havana's airport on December 29, waiting for news of their flights.",
+              "from": [
+                "https://www.france24.com/en/live-news/20261230-cancelled-flights-leave-havana-travellers-stranded",
+                "https://e.vnexpress.net/news/world/canceled-flights-leave-havana-travelers-stranded-5161817.html"
+              ]
             }
           ],
           "send": "someone who travels a lot",
           "picturePages": [
-            "https://www.cnn.com/2026/12/30/americas/americans-stranded-in-cuba-latam-hk-intl",
-            "https://www.wesh.com/article/americans-stranded-cuba-flights-canceled/74817407",
-            "https://www.centraloregondaily.com/news/consumer/as-flights-from-cuba-remain-canceled-some-travelers-are-stranded/article_ea2be76e-7a0a-5bcd-9c25-8fe3320d789d.html",
-            "https://www.thestandard.com.hk/world/article/352751/Thousands-of-Americans-feared-stranded-in-Cuba-after-US-strikes-halt-flights",
-            "https://travel.yahoo.com/news/articles/americans-stuck-cuba-us-airstrikes-160100201.html",
-            "https://cubaheadlines.com/articles/349729",
-            "https://www.tampafp.com/thousands-of-americans-feared-stranded-in-cuba-after-u-s-strikes-on-havana/"
+            "now:https://www.france24.com/en/live-news/20261230-cancelled-flights-leave-havana-travellers-stranded",
+            "now:https://e.vnexpress.net/news/world/canceled-flights-leave-havana-travelers-stranded-5161817.html",
+            "now:https://us.cnn.com/2026/12/30/americas/americans-stranded-in-cuba-latam-hk-intl",
+            "now:https://www.wfsb.com/2026/12/28/us-attack-cuba-disrupts-holiday-travel-what-know/",
+            "now:https://www.wesh.com/article/americans-stranded-cuba-flights-canceled/74817407"
           ],
           "scenes": [
             {
               "say": 1,
-              "word": "between",
+              "word": "5,000",
               "kind": "number",
               "big": "5,000 to 12,000",
-              "small": "Americans may be stuck",
+              "small": "Americans may be stuck in Cuba",
               "icon": "users"
             },
             {
@@ -4868,7 +4873,19 @@
               "page": "https://www.centraloregondaily.com/news/consumer/as-flights-from-cuba-remain-canceled-some-travelers-are-stranded/article_ea2be76e-7a0a-5bcd-9c25-8fe3320d789d.html",
               "file": true
             }
-          ]
+          ],
+          "photoPassed": [
+            "https://bloximages.chicago2.vip.townnews.com/centraloregondaily.com/content/tncms/assets/v3/editorial/b/b2/bb2891ad-9df2-5527-941a-8cf6ec54860d/6b354e6735800.image.jpg",
+            "https://mcnymx.infiniteuploads.cloud/2026/12/Trump-on-Cuba.jpeg"
+          ],
+          "photoPassedLooks": [
+            "996343d31373323a",
+            "1ae2a07133f27379",
+            "b1b7beb6160707c7",
+            "f2636bfb33070686"
+          ],
+          "revised": 2,
+          "pagesAt": "2026-12-31T05:44:32.298Z"
         },
         {
           "headline": "Rome opens the hidden tunnels under its Capitoline Hill for the first time",
@@ -6835,6 +6852,6 @@
     "5 of 17 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T05:26:10.878Z",
-  "revisedAt": "2026-12-31T05:43:50.612Z",
+  "revisedAt": "2026-12-31T05:44:32.085Z",
   "checkedAt": "2026-12-31T05:26:10.878Z"
 }
