@@ -6794,6 +6794,10 @@
             {
               "url": "https://images.euronews.com/articles/stories/10/05/39/65/1200x675_cmsv2_08c92ba6-4f01-5ee8-85e9-a3d7e7b54183-10053965.jpg",
               "page": "https://www.euronews.com/2026/12/31/ukraine-and-russia-swap-350-pows-each-in-latest-exchange-as-new-year-truce-appears-to-hold"
+            },
+            {
+              "url": "https://images.euronews.com/articles/stories/10/05/28/83/1200x675_cmsv2_881143a6-6713-5008-a881-2c18e3739058-10052883.jpg",
+              "page": "https://www.euronews.com/2026/12/30/russia-and-ukraine-exchange-700-prisoners-of-war-ahead-of-new-year-truce"
             }
           ],
           "photoPassed": [
@@ -6823,7 +6827,11 @@
               "say": 2,
               "word": "reporters"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-31T14:31:09.402Z",
+            "made": "world-18-moving"
+          }
         },
         {
           "headline": "America puts a 15% tax on refined copper from January 1, and prices leap",
@@ -9799,6 +9807,194 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-18-moving",
+          "of": "world-18",
+          "story": "A 48-hour truce begins in Ukraine, and 700 prisoners from each side are free",
+          "files": [
+            "data/editions/2026-12-31-evening/world/18/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-31-evening/world/18/moving-cover.jpg",
+          "poster": "data/editions/2026-12-31-evening/world/18/moving-cover.jpg",
+          "small": "data/editions/2026-12-31-evening/world/18/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-31-evening/caption-world-18-moving.txt",
+          "alts": "",
+          "coverKey": "1|1,400 prisoners go home",
+          "drawn": "2026-12-31T14:31:09.402Z",
+          "seconds": 28,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-31T14:31:09.402Z",
+            "script": "The last of them crossed on December 31, and each side already accuses the other of breaking the truce.",
+            "headline": "A 48-hour truce begins in Ukraine, and 700 prisoners from each side are free",
+            "figures": [
+              "700"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 24,
+            "signOff": "Follow us for more.",
+            "asked": "[\"d4e63b6354f0e25d2b12ef33c67fcd7340613d415ed476db18226e65453d8528\",[{\"match\":\"08c92ba6-4f01-5ee8\",\"say\":1,\"word\":\"They\"},{\"match\":\"drone-unmanned-systems\",\"say\":2,\"word\":\"reporters\"}],null]",
+            "pagesAt": "2026-12-31T13:46:54.109Z",
+            "send": "someone following the war",
+            "better": [
+              "A drawing that names somebody stays up until the voice has finished with them",
+              "An app or a company is not taken for a person, so its own photographs can be shown",
+              "A picture library's photograph is not taken for one of the news",
+              "An old photograph is marked FILE even where its address hides its date",
+              "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
+            ],
+            "measured": {
+              "shot": 3.28,
+              "wpm": 161,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.53,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 9.71,
+              "quiet": false
+            },
+            "hook": "Russia and Ukraine sent 1,400 prisoners home in two days.",
+            "heard": 0.9549019607843137,
+            "look": "paper",
+            "mood": "conflict",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.7,
+                2
+              ],
+              [
+                6.5,
+                4
+              ],
+              [
+                8.5,
+                4
+              ],
+              [
+                10.5,
+                5
+              ],
+              [
+                13.8,
+                1
+              ],
+              [
+                15.6,
+                1
+              ],
+              [
+                17.7,
+                6
+              ],
+              [
+                20.9,
+                7
+              ],
+              [
+                24,
+                3
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              5.1,
+              10.5,
+              16.7,
+              19.5
+            ],
+            "narration": "Russia and Ukraine sent 1,400 prisoners home in two days. They crossed in Belarus, 700 from each side, and the United States helped to arrange it. A 48-hour New Year truce began in between, and reporters in Kyiv heard no alerts at first. Both armies still say the other has broken it. Ukrainian officials say 500 more from each may follow, though Moscow has not confirmed that.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "700",
+                "kind": "list",
+                "title": "Freed in two days",
+                "items": [
+                  {
+                    "label": "From Russia: 700"
+                  },
+                  {
+                    "label": "From Ukraine: 700"
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "48-hour",
+                "kind": "number",
+                "big": "48 hours",
+                "small": "the New Year truce",
+                "icon": "clock"
+              },
+              {
+                "say": 3,
+                "word": "other",
+                "stay": true,
+                "kind": "list",
+                "title": "Who broke the truce?",
+                "items": [
+                  {
+                    "label": "Russia says: Ukraine"
+                  },
+                  {
+                    "label": "Ukraine says: Russia"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "500",
+                "kind": "number",
+                "big": "500",
+                "small": "more from each side, perhaps",
+                "icon": "users"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/d4e63b6354f0e25d2b12ef33c67fcd7340613d415ed476db18226e65453d8528/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Freuters.com%2Fe04fec281cde6a6fe46780a1778af21a.jpg_up.jpg",
+                "pageUrl": "https://uk.news.yahoo.com/russia-accuses-ukraine-violating-truce-103438210.html",
+                "look": "0f0f8b9291455662",
+                "middle": "0e0799b979262724"
+              },
+              {
+                "url": "https://d.latintimes.com/en/full/597378/drone-unmanned-systems-forces-armed.jpg",
+                "pageUrl": "https://latintimes.com/russia-ukraine-new-year-ceasefire-prisoner-swap-603732",
+                "look": "27070f0f0f0b022e",
+                "middle": "2727070f0f090b6b"
+              },
+              {
+                "url": "https://images.euronews.com/articles/stories/10/05/39/65/1200x675_cmsv2_08c92ba6-4f01-5ee8-85e9-a3d7e7b54183-10053965.jpg",
+                "pageUrl": "https://www.euronews.com/2026/12/31/ukraine-and-russia-swap-350-pows-each-in-latest-exchange-as-new-year-truce-appears-to-hold",
+                "look": "3b8bcb242d2e2f0d",
+                "middle": "dd4d0d62ee4f4e4e"
+              },
+              {
+                "url": "https://images.euronews.com/articles/stories/10/05/28/83/1200x675_cmsv2_881143a6-6713-5008-a881-2c18e3739058-10052883.jpg",
+                "pageUrl": "https://www.euronews.com/2026/12/30/russia-and-ukraine-exchange-700-prisoners-of-war-ahead-of-new-year-truce",
+                "look": "684091b3296163e3",
+                "middle": "8cb4b2e3c4e4a1b0"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -12876,6 +13072,6 @@
     "4 of 33 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T14:25:31.856Z",
-  "revisedAt": "2026-12-31T14:12:22.909Z",
+  "revisedAt": "2026-12-31T14:31:09.402Z",
   "checkedAt": "2026-12-31T14:25:31.856Z"
 }
