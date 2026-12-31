@@ -2568,7 +2568,23 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "where": "none"
+          "where": "none",
+          "moving": {
+            "at": "2026-12-31T04:30:52.275Z",
+            "made": "india-15-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://d13ehy1a2y7dij.cloudfront.net/images/3618882/1798648564438.jpeg",
+              "page": "https://khanlist.com/story/preventive-measures-stepped-up-after-bird-flu-hits-30b9824c",
+              "file": true
+            },
+            {
+              "url": "https://storage.googleapis.com/uploads.mongoosehq.com/url/media/215570684/57119a94ba0797034a4841989010625ff10295ec14620d3ad777992a08298b32",
+              "page": "https://particle.news/story/h5n1-confirmed-in-kochi-crow-and-kozhikode-poultry-farm",
+              "file": true
+            }
+          ]
         },
         {
           "headline": "From January 1, a car left with a dealer can be taken back within 10 days",
@@ -3229,6 +3245,187 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-15-moving",
+          "of": "india-15",
+          "story": "Kozhikode to cull over 12,000 birds, and shuts chicken shops for three weeks",
+          "files": [
+            "data/editions/2026-12-31/india/15/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-31/india/15/moving-cover.jpg",
+          "poster": "data/editions/2026-12-31/india/15/moving-cover.jpg",
+          "small": "data/editions/2026-12-31/india/15/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-31/caption-india-15-moving.txt",
+          "alts": "",
+          "coverKey": "1|Kerala's bird flu",
+          "drawn": "2026-12-31T04:30:52.275Z",
+          "seconds": 39,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-31T04:30:52.275Z",
+            "script": "Birds kept in homes within a kilometre of the farm at Chathamangalam are to be culled as well.",
+            "headline": "Kozhikode to cull over 12,000 birds, and shuts chicken shops for three weeks",
+            "figures": [
+              "12,000"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 24,
+            "signOff": "Follow us for more.",
+            "asked": "[null,null,null,{\"where\":\"none\"}]",
+            "send": "someone in Kerala",
+            "better": [
+              "A drawing that names somebody stays up until the voice has finished with them",
+              "An app or a company is not taken for a person, so its own photographs can be shown",
+              "A picture library's photograph is not taken for one of the news",
+              "An old photograph is marked FILE even where its address hides its date",
+              "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
+            ],
+            "measured": {
+              "shot": 3.16,
+              "wpm": 175,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.33,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 9.51,
+              "quiet": false
+            },
+            "hook": "Bird flu reached a government poultry farm in Kerala's Kozhikode.",
+            "heard": 0.9360000000000002,
+            "look": "top",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.7,
+                1
+              ],
+              [
+                7.3,
+                0
+              ],
+              [
+                9.3,
+                0
+              ],
+              [
+                11.6,
+                2
+              ],
+              [
+                13.8,
+                2
+              ],
+              [
+                15.8,
+                3
+              ],
+              [
+                17.9,
+                3
+              ],
+              [
+                20.3,
+                1
+              ],
+              [
+                23.2,
+                4
+              ],
+              [
+                26.3,
+                0
+              ],
+              [
+                29.2,
+                1
+              ],
+              [
+                32.3,
+                0
+              ],
+              [
+                34.1,
+                0
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              5.1,
+              13.8,
+              20.3,
+              29.2
+            ],
+            "narration": "Bird flu reached a government poultry farm in Kerala's Kozhikode. More than 12,000 birds there are to be culled from January 1, and so are the hens and pets kept in homes within a kilometre. Shops in the area are to sell no chicken for three weeks, and nobody may take a bird in or out. The virus can pass to people, so doctors ask everyone to cook eggs and meat right through, and never to touch a dead bird with bare hands. Owners are to be paid for the birds they lose, and the ten kilometres around the farm are being watched.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "homes",
+                "kind": "number",
+                "big": "12,000 birds",
+                "small": "or more, culled from January 1",
+                "icon": "bird"
+              },
+              {
+                "say": 2,
+                "word": "three",
+                "kind": "number",
+                "big": "3 weeks",
+                "small": "with chicken shops nearby shut",
+                "icon": "clock"
+              },
+              {
+                "say": 3,
+                "word": "cook",
+                "kind": "list",
+                "title": "What doctors ask",
+                "items": [
+                  {
+                    "label": "Cook eggs and meat right through"
+                  },
+                  {
+                    "label": "Never touch a dead bird"
+                  },
+                  {
+                    "label": "Keep away from sick birds"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://d13ehy1a2y7dij.cloudfront.net/images/3618882/1798648564438.jpeg",
+                "pageUrl": "https://khanlist.com/story/preventive-measures-stepped-up-after-bird-flu-hits-30b9824c",
+                "look": "39a7a7af9a98929c",
+                "middle": "6863e6ed1d787133",
+                "file": true
+              },
+              {
+                "url": "https://storage.googleapis.com/uploads.mongoosehq.com/url/media/215570684/57119a94ba0797034a4841989010625ff10295ec14620d3ad777992a08298b32",
+                "pageUrl": "https://particle.news/story/h5n1-confirmed-in-kochi-crow-and-kozhikode-poultry-farm",
+                "look": "ad991b99991d0fed",
+                "middle": "efbcb434781b4f66",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -5704,6 +5901,6 @@
     "5 of 13 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T04:25:20.420Z",
-  "revisedAt": "2026-12-31T04:25:41.621Z",
+  "revisedAt": "2026-12-31T04:30:52.275Z",
   "checkedAt": "2026-12-31T04:25:20.420Z"
 }
