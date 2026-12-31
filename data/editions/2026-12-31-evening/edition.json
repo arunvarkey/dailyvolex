@@ -3811,7 +3811,21 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2026-12-31T16:14:19.906Z",
+            "made": "india-20-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://www.deccanchronicle.com/h-upload/2026/12/31/2133591-capture.jpg",
+              "page": "https://www.asianage.com/nation/gurez-avalanche-residents-protest-in-srinagar-allege-failure-of-administration-2018907"
+            },
+            {
+              "url": "https://media.assettype.com/deccanherald%2F2026-12-31%2Fjp8pxqp9%2Fava.jpg?rect=0%2C29%2C1200%2C630&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop",
+              "page": "https://www.deccanherald.com/india/jammu-and-kashmir/a-desperate-cry-for-help-from-gurez-kashmirs-mountain-villages-and-their-winter-fears-4273630"
+            }
+          ]
         }
       ],
       "posts": [
@@ -4400,6 +4414,198 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-20-moving",
+          "of": "india-20",
+          "story": "One man and a hilltop signal: how news of the Gurez avalanche got out",
+          "files": [
+            "data/editions/2026-12-31-evening/india/20/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-31-evening/india/20/moving-cover.jpg",
+          "poster": "data/editions/2026-12-31-evening/india/20/moving-cover.jpg",
+          "small": "data/editions/2026-12-31-evening/india/20/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-31-evening/caption-india-20-moving.txt",
+          "alts": "",
+          "coverKey": "1|Three kilometres to a signal",
+          "drawn": "2026-12-31T16:14:19.906Z",
+          "seconds": 31,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-31T16:14:19.906Z",
+            "script": "The avalanche hit GG Sheikh in Gurez on December 27, and word got out only on December 31, when he found a phone signal.",
+            "headline": "One man and a hilltop signal: how news of the Gurez avalanche got out",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "tone": "soft",
+            "pace": 1,
+            "cut": 3,
+            "form": 24,
+            "signOff": "Follow us for more.",
+            "asked": "[null,null,null]",
+            "send": "someone in Kashmir",
+            "better": [
+              "A drawing that names somebody stays up until the voice has finished with them",
+              "An app or a company is not taken for a person, so its own photographs can be shown",
+              "A picture library's photograph is not taken for one of the news",
+              "An old photograph is marked FILE even where its address hides its date",
+              "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
+            ],
+            "measured": {
+              "shot": 3.2,
+              "wpm": 174,
+              "sharp": 1187,
+              "asks": 2,
+              "mine": 0.56,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 8.03,
+              "quiet": true
+            },
+            "hook": "A Gurez survivor walked nearly three kilometres to call for help.",
+            "strap": {
+              "where": "Srinagar",
+              "on": 1,
+              "opens": 0
+            },
+            "heard": 0.9203565062388591,
+            "look": "frame",
+            "mood": "grief",
+            "music": "news bed, sombre",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.2,
+                1
+              ],
+              [
+                6.1,
+                0
+              ],
+              [
+                8.1,
+                2
+              ],
+              [
+                11,
+                3
+              ],
+              [
+                13.7,
+                3
+              ],
+              [
+                15.7,
+                4
+              ],
+              [
+                18.9,
+                1
+              ],
+              [
+                21.3,
+                0
+              ],
+              [
+                23.2,
+                5
+              ],
+              [
+                25.3,
+                5
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.5,
+              10.8,
+              15.1,
+              20.4
+            ],
+            "narration": "A Gurez survivor walked nearly three kilometres to call for help. An avalanche had buried his village on December 27, and with the phones dead nobody outside knew. He reached a hilltop with a signal, and so the news got out four days later. That day people from Gurez protested in Srinagar, saying no rescue team had got there. Officials say heavy snow held them back, and by that night 31 bodies had been found and 25 people were missing.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "phones",
+                "kind": "list",
+                "title": "In GG Sheikh",
+                "items": [
+                  {
+                    "label": "No phone signal"
+                  },
+                  {
+                    "label": "No open road"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 2,
+                "word": "hilltop",
+                "kind": "number",
+                "big": "3 km",
+                "small": "nearly, through deep snow",
+                "icon": "snowflake",
+                "stay": true
+              },
+              {
+                "say": 3,
+                "word": "protested",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "December 27",
+                    "t": "The avalanche"
+                  },
+                  {
+                    "y": "December 31",
+                    "t": "People protest in Srinagar"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "31",
+                "kind": "list",
+                "title": "By the night of December 31",
+                "items": [
+                  {
+                    "label": "31 bodies found"
+                  },
+                  {
+                    "label": "25 people missing"
+                  }
+                ],
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://www.deccanchronicle.com/h-upload/2026/12/31/2133591-capture.jpg",
+                "pageUrl": "https://www.asianage.com/nation/gurez-avalanche-residents-protest-in-srinagar-allege-failure-of-administration-2018907",
+                "look": "d93c2a1f354d4d0d",
+                "middle": "75f76c36f28e0607"
+              },
+              {
+                "url": "https://media.assettype.com/deccanherald%2F2026-12-31%2Fjp8pxqp9%2Fava.jpg?rect=0%2C29%2C1200%2C630&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop",
+                "pageUrl": "https://www.deccanherald.com/india/jammu-and-kashmir/a-desperate-cry-for-help-from-gurez-kashmirs-mountain-villages-and-their-winter-fears-4273630",
+                "look": "0f23d45c1919587a",
+                "middle": "0544430fdc1c3cdc"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -15681,6 +15887,6 @@
     "6 of 40 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T15:49:35.205Z",
-  "revisedAt": "2026-12-31T16:12:51.297Z",
+  "revisedAt": "2026-12-31T16:14:19.906Z",
   "checkedAt": "2026-12-31T15:49:35.205Z"
 }
