@@ -347,6 +347,14 @@ export function underAnother(pictures = [], shown = [], partsAt = [], story = {}
    Nor a company or what it makes: "Truth Social" refused a Reel in which Trump stood over words about his own posts (31 December 2026). */
 const NOT_A_NAME = /^(?:On|In|At|By|The|But|And|So|Now|Then|Still|Its|It|He|She|They|We|Before|After|Since|Other|Two|Three|Both|That|This|No|Only|When|As|For|From|With|Last|Next|New)\b|\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December|Secretary|Advisor|Adviser|Minister|President|Deputy|National|Security|Foreign|Airport|Station|Road|Cup|League|Trophy|University|Institute|Hospital|Force|Commission|Committee|Council|Eve|Metro|Line|High Court|Supreme Court|Social|Media|Group|Company|Corporation|Studios?|Airlines|Airways|Bank|Motors)\b/;
 const somebody = name => !NOT_A_NAME.test(name);
+/* A drawing that names somebody no picture is of stays up until their sentence is over. Taken down after its few seconds, it left Nick Park's own
+   face over "… in Cardiff, honoured for health care", which was a pharmacist (31 December 2026): until then somebody had to remember to ask
+   for it (`stay`). `lead`: whoLeads(), whose pictures they are. Pure. */
+export function staysFor(scene, story = {}, lead = null) {
+  const line = [story.hook, ...(story.told || [])][scene?.say] || '', words = [scene?.title, scene?.big, scene?.small, ...(scene?.items || []).flatMap(i => [i.label, i.t]), ...(scene?.parts || []).map(p => p.label)].filter(Boolean).join(' . ');
+  const said = [...line.matchAll(/((?:\b[\p{Ll}]+\s+)?)(\p{Lu}[\p{L}'’-]+(?:\s+\p{Lu}[\p{L}'’-]+)+)/gu)].filter(([, before]) => !/^(?:the|in|at|from|near|of|to|across|for)\s+$/i.test(before)).map(m => m[2].replace(/['’]s$/, '')).filter(somebody);
+  return said.some(n => !(lead?.name && (lead.name.includes(n) || n.includes(lead.name))) && words.includes(n.split(/\s+/).pop()));
+}
 /* The other way about: the picture a Reel opens on is taken for the one the story is about, and it came again at the end of a
    sentence about somebody else — Smriti Mandhana, bat raised, over "… and climbed ten places to 37th", which was Shafali Verma
    (30 December 2026, seen before it was sent; nothing had said so, because the file's name is nobody's). Where the line being said

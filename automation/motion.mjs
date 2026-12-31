@@ -49,7 +49,7 @@ import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
 import { expired } from './lib/board.mjs';
 import { candidates, stale, bareOf, openingOf, namesThem, namesAnother, underAnother, leadUnderAnother, nameUnderAnother, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  notFound, isPicture, distinctPictures, samePhoto, shownBefore, bitsOf, passedOver, hadPictures, keptPictures, underTheBlamed, numbersOn, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, borderOf, BORDER_W, BORDER_H, heldOnFaces, headOf } from './lib/motion.mjs';
+  notFound, isPicture, distinctPictures, samePhoto, shownBefore, bitsOf, passedOver, hadPictures, keptPictures, underTheBlamed, numbersOn, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, borderOf, BORDER_W, BORDER_H, heldOnFaces, headOf, staysFor } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { whoLeads } from './lib/tags.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
@@ -1126,7 +1126,7 @@ async function makeAll(jobs, outDir) {
           ...(TOLD ? { rests: arcOf(r.told).map(a => a.rest) } : {}),
           pictures: [...r.pics.map((p, i) => { const face = i && !p.who && !p.file && !p.own && !p.free ? faceIn(p.url, people) : null, cue = cueFor(r.story.pictureAt, p), more = cuesFor(r.story.pictureAt, p).filter(x => x !== cue);
             return { name: p.who?.name || (p.file ? p.name : face), once: cue ? !cue.again : !!(p.who || p.own || p.free || p.person || face), ...(more.length ? { more: more.map(x => ({ say: x.say, word: x.word })) } : {}), ...(cue ? { cue: { say: cue.say, word: cue.word }, ...(p.who || p.own || p.person || face ? {} : { set: true }) } : {}),
-              ...(p.who ? { whole: true } : {}), ...(p.file || oldPicture(r.story, p.url) ? { old: true } : {}), ...(i === opening ? { open: true } : {}) }; }), ...(r.story.scenes || []).map(scene => ({ scene: r.story.plate ? { ...scene, stay: true } : scene }))],
+              ...(p.who ? { whole: true } : {}), ...(p.file || oldPicture(r.story, p.url) ? { old: true } : {}), ...(i === opening ? { open: true } : {}) }; }), ...(r.story.scenes || []).map(scene => ({ scene: r.story.plate || staysFor(scene, r.story, whoLeads(r.story.display || r.story.headline)) ? { ...scene, stay: true } : scene }))],
           parts: r.told.map((text, i) => ({ text, ...said.parts[i] })) });
         const mood = moodOf(r.story, r.section.id);
         const variant = variantFor(mood, { breaking: r.edition.kind === 'breaking' });

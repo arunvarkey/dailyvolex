@@ -11272,6 +11272,10 @@ ok('and the word above the headline follows the desk',
         && MB.coverPick([{ ...now, url: 'https://a.com/1.jpg' }, { ...now, url: 'https://a.com/2.jpg' }], '2.jpg').url.endsWith('2.jpg') && MB.coverPick([{ ...now, url: 'https://a.com/1.jpg' }], 'gone.jpg').url.endsWith('1.jpg'); })());
     ok('one photograph chosen by hand is enough for a Reel, and pictures put right by hand are tried again at once',
       /kept\.length < \(only\.length \? 1 : 2\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')) && /delete story\.movingTried;/.test(readFileSync(join(TEST_ROOT, 'automation/scenes.mjs'), 'utf8')));
+    ok('a drawing that names somebody no picture is of stays up for the whole of their sentence', await (async () => { const { staysFor } = await import('./lib/motion.mjs');
+      const story = { hook: 'The man who made Wallace became a knight.', told: ['Nick Park won four Oscars.', 'So is Raj Kumar Aggarwal, a pharmacist in Cardiff.', 'Up to 400 millimetres may fall in New York.'] }, lead = { name: 'Nick Park' };
+      return staysFor({ say: 2, kind: 'list', title: 'Raj Kumar Aggarwal', items: [{ label: 'A pharmacist in Cardiff' }] }, story, lead) && !staysFor({ say: 1, kind: 'number', big: '4 Oscars', small: 'won by Nick Park' }, story, lead)
+        && !staysFor({ say: 3, kind: 'number', big: '400 mm', small: 'of rain in New York' }, story, lead) && !staysFor({ say: 2, kind: 'number', big: '1', small: 'more on the list' }, story, lead); })());
     ok('an app or a company is nobody: a picture named for it stands over any words', await (async () => { const M = await import('./lib/motion.mjs'), story = { hook: "Firms paid to read Trump's posts early.", told: ['On December 29 a judge heard Jane Roe.', 'Two groups had sued Trump Media, the company behind Truth Social.'] };
       const of = u => M.underAnother([{ url: u }], [[0, 0], [5, 0]], [0, 5], story, { name: 'Selling Trump' }).filter(x => x.sure).length;
       return of('https://x.y/trump-lawsuit-truth-social-dec30.jpg') === 0 && of('https://x.y/jane-roe-in-court.jpg') === 1; })());
