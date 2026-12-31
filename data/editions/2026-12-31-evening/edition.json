@@ -938,21 +938,11 @@
           "section": "india",
           "tier": "notable",
           "score": 8.35,
-          "photo": {
-            "path": "work/photos/india/own-2026-12-31-evening-india-4.jpg",
-            "credit": "Photo: Times of India",
-            "license": "publisher",
-            "pageUrl": "https://timesofindia.indiatimes.com/india/bangladesh-hundreds-march-towards-indian-high-commission-in-dhaka-police-deployed-to-stop-protesters/articleshow/137195775.cms",
-            "query": "(the feed)",
-            "url": "https://static.toiimg.com/photo/msid-137196307,imgsize-331810.cms",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Police in Bangladesh stop a march on the Indian High Commission”. The card carries the photograph published with the report.",
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Police in Bangladesh stop a march on the Indian High Commission”.",
           "looked": [
             {
               "say": "India rejected Bangladesh's allegations over Sheikh Hasina's attempt to return as baseless, said the attempt was her own decision, and asked Dhaka to protect Indian missions.",
@@ -983,7 +973,7 @@
               ]
             }
           ],
-          "revised": 10,
+          "revised": 11,
           "ours": "The marchers object to Sheikh Hasina living in India; India calls Bangladesh's allegations over her baseless.",
           "theirHeadline": "Dhaka: Hundreds march towards Indian High Commission; police deployed to stop protesters",
           "ownHeadline": true,
@@ -1078,7 +1068,17 @@
               "url": "https://static.asianetnews.com/images/w-1280,h-720,format-jpg,imgid-external,imgname-image-9ac7d714-b22f-479d-9573-ef31cda33f11.jpg",
               "page": "https://newsable.asianetnews.com/world/dhaka-protests-islami-andolan-march-blocked-near-indian-high-commission-articleshow-nivl7rb"
             }
-          ]
+          ],
+          "noReel": "no honest photograph of the march: one is made by machine, one is a frame of film, one has its credit written on it, and the crowd's is far larger than hundreds",
+          "photoPassed": [
+            "https://static.toiimg.com/photo/msid-137196307,imgsize-331810.cms",
+            "https://static.dw.com/image/80305023_6.jpg",
+            "https://s3.ap-south-1.amazonaws.com/static.dynamitenews.com/wp-content/uploads/2026/12/Bangladesh.jpg",
+            "https://static.asianetnews.com/images/w-1280,h-720,format-jpg,imgid-external,imgname-image-9ac7d714-b22f-479d-9573-ef31cda33f11.jpg",
+            "https://timesofindia.indiatimes.com/india/bangladesh-hundreds-march-towards-indian-high-commission-in-dhaka-police-deployed-to-stop-protesters/articleshow/137195775.cms"
+          ],
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice"
         },
         {
           "headline": "Delhi Traffic Police lists heavy footfall spots, announces restrictions around Connaught Place on New Year's Eve",
@@ -2767,7 +2767,7 @@
           ],
           "cover": "data/editions/2026-12-31-evening/india/4/slide-1.jpg",
           "small": "data/editions/2026-12-31-evening/india/4/small.jpg",
-          "drawn": "2026-12-31T12:15:11.471Z",
+          "drawn": "2026-12-31T12:44:38.163Z",
           "alts": "data/editions/2026-12-31-evening/india/4/alt.json",
           "caption": "data/editions/2026-12-31-evening/caption-india-4.txt",
           "commentOn": "",
@@ -3205,197 +3205,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "india-4-moving",
-          "of": "india-4",
-          "story": "Police in Bangladesh stop a march on the Indian High Commission",
-          "files": [
-            "data/editions/2026-12-31-evening/india/4/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-31-evening/india/4/moving-cover.jpg",
-          "poster": "data/editions/2026-12-31-evening/india/4/moving-cover.jpg",
-          "small": "data/editions/2026-12-31-evening/india/4/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-31-evening/caption-india-4-moving.txt",
-          "alts": "",
-          "coverKey": "1|Stopped short of the gate",
-          "drawn": "2026-12-31T12:43:33.821Z",
-          "seconds": 31,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-31T12:43:33.821Z",
-            "script": "The marchers object to Sheikh Hasina living in India; India calls Bangladesh's allegations over her baseless.",
-            "headline": "Police in Bangladesh stop a march on the Indian High Commission",
-            "figures": [],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 24,
-            "signOff": "Have you ever been to Bangladesh?",
-            "asked": "[null,null,null]",
-            "pagesAt": "2026-12-31T12:15:16.794Z",
-            "send": "someone who follows Bangladesh",
-            "better": [
-              "A drawing that names somebody stays up until the voice has finished with them",
-              "An app or a company is not taken for a person, so its own photographs can be shown",
-              "A picture library's photograph is not taken for one of the news",
-              "An old photograph is marked FILE even where its address hides its date",
-              "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
-            ],
-            "measured": {
-              "shot": 3.3,
-              "wpm": 162,
-              "sharp": 940,
-              "asks": 2,
-              "mine": 0.42,
-              "twoshot": 1,
-              "dated": 0,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 15.8,
-              "quiet": false
-            },
-            "hook": "Hundreds marched in Dhaka because Sheikh Hasina lives in India.",
-            "strap": {
-              "where": "Dhaka",
-              "on": 1,
-              "opens": 0
-            },
-            "heard": 0.9598809523809525,
-            "look": "frame",
-            "mood": "justice",
-            "music": "news bed, standard",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                4.1,
-                4
-              ],
-              [
-                7.2,
-                1
-              ],
-              [
-                10.1,
-                2
-              ],
-              [
-                13.4,
-                5
-              ],
-              [
-                15.9,
-                5
-              ],
-              [
-                18.2,
-                3
-              ],
-              [
-                20.5,
-                0
-              ],
-              [
-                23.8,
-                6
-              ],
-              [
-                25.7,
-                6
-              ]
-            ],
-            "partsAt": [
-              0.4,
-              4.5,
-              11,
-              18.2,
-              22.4
-            ],
-            "narration": "Hundreds marched in Dhaka because Sheikh Hasina lives in India. She fled Bangladesh in 2024, and on December 28 her own country turned her back at the border. The party Islami Andolan led the march, and accuses India of interfering, which India calls baseless. Police stopped them a few kilometres short, and they ended it with a prayer. India has asked Dhaka to keep its missions safe, while Bangladesh wants her handed over.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "2024",
-                "kind": "years",
-                "items": [
-                  {
-                    "y": "2024",
-                    "t": "Hasina flees to India"
-                  },
-                  {
-                    "y": "2026",
-                    "t": "Turned back at the border"
-                  }
-                ]
-              },
-              {
-                "say": 2,
-                "word": "India",
-                "stay": true,
-                "kind": "list",
-                "title": "Two sides",
-                "items": [
-                  {
-                    "label": "The party: India interferes"
-                  },
-                  {
-                    "label": "India: baseless"
-                  }
-                ]
-              },
-              {
-                "say": 4,
-                "word": "missions",
-                "stay": true,
-                "kind": "list",
-                "title": "What each asks",
-                "items": [
-                  {
-                    "label": "India: protect its missions"
-                  },
-                  {
-                    "label": "Bangladesh: hand her over"
-                  }
-                ]
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://static.toiimg.com/photo/msid-137196307,imgsize-331810.cms",
-                "pageUrl": "https://timesofindia.indiatimes.com/india/bangladesh-hundreds-march-towards-indian-high-commission-in-dhaka-police-deployed-to-stop-protesters/articleshow/137195775.cms",
-                "look": "419a1828c0d13136",
-                "middle": "44189acc49b071e3"
-              },
-              {
-                "url": "https://static.dw.com/image/80305023_6.jpg",
-                "pageUrl": "https://www.dw.com/en/hasinas-failed-return-poses-a-dilemma-for-india/a-80312937",
-                "look": "0a9b951111130707",
-                "middle": "0d2c662331310307"
-              },
-              {
-                "url": "https://s3.ap-south-1.amazonaws.com/static.dynamitenews.com/wp-content/uploads/2026/12/Bangladesh.jpg",
-                "pageUrl": "https://www.dynamitenews.com/international/rising-india-bangladesh-tensions-sheikh-hasinas-return-raises-questions-over-democracy-and-global-silence",
-                "look": "5263e3a1a4b509d3",
-                "middle": "99e1e5e843664e39"
-              },
-              {
-                "url": "https://static.asianetnews.com/images/w-1280,h-720,format-jpg,imgid-external,imgname-image-9ac7d714-b22f-479d-9573-ef31cda33f11.jpg",
-                "pageUrl": "https://newsable.asianetnews.com/world/dhaka-protests-islami-andolan-march-blocked-near-indian-high-commission-articleshow-nivl7rb",
-                "look": "69fbb5ada4c42d25",
-                "middle": "d6e5636bcb5b454b"
-              }
-            ],
-            "ear": {
-              "heard": 1,
-              "bad": []
-            },
-            "tries": 1
-          }
         }
       ]
     },
@@ -12132,6 +11941,7 @@
     "INDIA: \"A JNU student is found dead in his hostel, a…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “Roommate Who Killed JNU Student With Dumbbell Sent To 14-Day Judicial Custody”.",
     "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: \"Police in Bangladesh stop a march on the Ind…\" — The headline keeps this as somebody’s account; Deccan Herald states it as fact: “Bangladesh police halt Islamist group's march towards Indian mission in Dhaka”.",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: also carried by ThePrint — not counted as corroboration.",
     "INDIA: no photo — no picture — the owner’s choice",
@@ -12145,9 +11955,9 @@
     "TECHNOLOGY: \"A cyberattack cost Australia’s biggest super…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: \"A cyberattack cost Australia’s biggest super…\" — The headline says “massive” — a verdict on the event.",
     "TECHNOLOGY: no photo — no picture — the owner’s choice",
-    "5 of 30 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "4 of 30 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T12:14:42.022Z",
-  "revisedAt": "2026-12-31T12:43:33.821Z",
+  "revisedAt": "2026-12-31T12:44:43.234Z",
   "checkedAt": "2026-12-31T12:14:42.022Z"
 }
