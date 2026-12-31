@@ -3289,7 +3289,8 @@
           "hadPictures": [
             {
               "url": "https://d13ehy1a2y7dij.cloudfront.net/images/3623775/1798682822280.jpeg",
-              "page": "https://khanlist.com/story/pappanjis-and-pop-up-carnivals-how-kochi-bids-goodbye-to-fa4ca9aa"
+              "page": "https://khanlist.com/story/pappanjis-and-pop-up-carnivals-how-kochi-bids-goodbye-to-fa4ca9aa",
+              "file": true
             },
             {
               "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Pappanji_burning%2C_Fort_Kochi_2011_%2801%29.jpg/1920px-Pappanji_burning%2C_Fort_Kochi_2011_%2801%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -3349,7 +3350,11 @@
           "pictureOld": [
             "1797437284475",
             "1798682822280"
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-31T06:56:56.134Z",
+            "made": "india-19-moving"
+          }
         }
       ],
       "posts": [
@@ -3750,6 +3755,201 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-19-moving",
+          "of": "india-19",
+          "story": "In Kerala, the year that is ending is an old man, and he waits for the fire",
+          "files": [
+            "data/editions/2026-12-31/india/19/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-31/india/19/moving-cover.jpg",
+          "poster": "data/editions/2026-12-31/india/19/moving-cover.jpg",
+          "small": "data/editions/2026-12-31/india/19/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-31/caption-india-19-moving.txt",
+          "alts": "",
+          "coverKey": "1|The old man burns",
+          "drawn": "2026-12-31T06:56:56.134Z",
+          "seconds": 34,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-31T06:56:56.134Z",
+            "script": "Two Pappanjis are up, on the Parade Ground and the Veli Ground, and both are to be burnt at midnight on December 31.",
+            "headline": "In Kerala, the year that is ending is an old man, and he waits for the fire",
+            "figures": [
+              "2"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 24,
+            "signOff": "Follow us for more.",
+            "asked": "[\"Pappanji_burning\",[{\"match\":\"Pappanji_burning\",\"say\":0,\"again\":true},{\"match\":\"1797437284475\",\"say\":1,\"word\":\"They\",\"again\":true},{\"match\":\"464146e8-10ea-48f2\",\"say\":1,\"word\":\"many\",\"again\":true},{\"match\":\"1798682822280\",\"say\":3,\"word\":\"The\",\"again\":true},{\"match\":\"Pappanji_burning\",\"say\":4,\"word\":\"As\",\"again\":true}],null,{\"old\":[\"1797437284475\",\"1798682822280\"]}]",
+            "pagesAt": "2026-12-31T06:31:30.499Z",
+            "send": "someone from Kerala",
+            "better": [
+              "A drawing that names somebody stays up until the voice has finished with them",
+              "An app or a company is not taken for a person, so its own photographs can be shown",
+              "A picture library's photograph is not taken for one of the news",
+              "An old photograph is marked FILE even where its address hides its date",
+              "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
+            ],
+            "measured": {
+              "shot": 2.77,
+              "wpm": 175,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.44,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 3.83,
+              "quiet": false
+            },
+            "hook": "Fort Kochi built two giants, only to burn them at midnight.",
+            "heard": 0.9833333333333332,
+            "look": "top",
+            "mood": "alarm",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                1
+              ],
+              [
+                4.7,
+                2
+              ],
+              [
+                7.4,
+                3
+              ],
+              [
+                10,
+                4
+              ],
+              [
+                11.9,
+                4
+              ],
+              [
+                13.8,
+                5
+              ],
+              [
+                16.1,
+                5
+              ],
+              [
+                18.6,
+                5
+              ],
+              [
+                21.2,
+                0
+              ],
+              [
+                23.8,
+                0
+              ],
+              [
+                25.9,
+                1
+              ],
+              [
+                28.6,
+                6
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              5,
+              12.3,
+              21.2,
+              25.9
+            ],
+            "narration": "Fort Kochi built two giants, only to burn them at midnight. They are Pappanjis, figures of an old man many times life size, and he stands for the year that is ending. One is on the Parade Ground, where the Cochin Carnival has long burnt its own, and the other on the Veli Ground, put up by the city's Corporation. The crowd is so big that two fires are easier to manage than one. As December 31 ends both are set alight, and the old year goes with them.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "stands",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "kl",
+                    "label": "Fort Kochi, Kerala",
+                    "ll": [
+                      9.965,
+                      76.242
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "Cochin",
+                "stay": true,
+                "kind": "list",
+                "title": "Two fires in Fort Kochi",
+                "items": [
+                  {
+                    "label": "Parade Ground: the carnival's"
+                  },
+                  {
+                    "label": "Veli Ground: the Corporation's"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "alight",
+                "stay": true,
+                "kind": "number",
+                "big": "Midnight",
+                "small": "on December 31, both at once",
+                "icon": "flame"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://d13ehy1a2y7dij.cloudfront.net/images/3623775/1798682822280.jpeg",
+                "pageUrl": "https://khanlist.com/story/pappanjis-and-pop-up-carnivals-how-kochi-bids-goodbye-to-fa4ca9aa",
+                "look": "36125b56505d3a9e",
+                "middle": "72561a1bb3355d24",
+                "file": true
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Pappanji_burning%2C_Fort_Kochi_2011_%2801%29.jpg/1920px-Pappanji_burning%2C_Fort_Kochi_2011_%2801%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Pappanji",
+                "look": "67a7a74fefefd670",
+                "middle": "e74747c7cfefb3a0",
+                "file": true
+              },
+              {
+                "url": "https://d13ehy1a2y7dij.cloudfront.net/images/3489009/1797437284475.jpeg",
+                "pageUrl": "https://khanlist.com/story/pappanji-to-be-set-ablaze-at-fort-kochis-veli-ground-too-as-9ec0996b",
+                "look": "331391052d765247",
+                "middle": "93311293cea29b0a",
+                "file": true
+              },
+              {
+                "url": "https://cf-images.assettype.com/thenewsminute%2F2024-01%2F464146e8-10ea-48f2-bffa-a5f7e36ec2cf%2F7df1a47d_7486_452a_af4b_5db38eb09f5a.jpg?rect=0%2C0%2C1600%2C840&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+                "pageUrl": "https://www.thenewsminute.com/kerala/fort-kochis-cochin-carnival-sees-huge-turnout-new-year-welcomed-in-style",
+                "look": "c8c8d8d8d9d8d8d8",
+                "middle": "9898989a9a181c9a",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -8785,6 +8985,6 @@
     "5 of 20 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T06:25:49.362Z",
-  "revisedAt": "2026-12-31T06:51:11.925Z",
+  "revisedAt": "2026-12-31T06:56:56.134Z",
   "checkedAt": "2026-12-31T06:25:49.362Z"
 }
