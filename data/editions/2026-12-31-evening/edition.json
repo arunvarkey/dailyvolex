@@ -3480,8 +3480,8 @@
           "coverLine": "Two failures, one small test",
           "hook": "India's main rocket failed twice, so a small one flies first.",
           "told": [
-            "Its third stage failed in May 2025, and again eight months later with 16 satellites on board.",
-            "That part was made stronger, and it was fired on the ground in November.",
+            "Its third stage failed in May 2025, and eight months later with 16 satellites on board.",
+            "So that part was made stronger, and fired on the ground in November.",
             "Now a smaller rocket will carry it up from Sriharikota in the second half of January.",
             "If that works, the rocket that took India to the Moon and Mars could fly again."
           ],
@@ -3489,7 +3489,7 @@
             "news": "Now a smaller rocket will carry it up from Sriharikota in the second half of January.",
             "matters": "If that works, the rocket that took India to the Moon and Mars could fly again."
           },
-          "toldAt": "2026-12-31T16:03:02.640Z",
+          "toldAt": "2026-12-31T16:27:46.381Z",
           "looked": [
             {
               "say": "The SSLV-D4 is to fly from the First Launch Pad at Sriharikota in the second half of January 2027, and putting it together there begins in the first week of January.",
@@ -3570,15 +3570,16 @@
             },
             {
               "say": 2,
-              "word": "fired",
+              "word": "ground",
               "kind": "number",
               "big": "November 12",
               "small": "the stronger stage is fired",
-              "icon": "calendar"
+              "icon": "calendar",
+              "stay": true
             },
             {
               "say": 3,
-              "word": "smaller",
+              "word": "Sriharikota",
               "kind": "bars",
               "title": "Weight at lift-off, in tonnes",
               "items": [
@@ -3590,7 +3591,8 @@
                   "n": 120,
                   "label": "The small one"
                 }
-              ]
+              ],
+              "stay": true
             },
             {
               "say": 4,
@@ -3640,21 +3642,41 @@
           ],
           "photoPassed": [
             "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Mrm7669_Launch_of_SSLV-D1_from_Satish_Dhawan_FLP.jpg/1920px-Mrm7669_Launch_of_SSLV-D1_from_Satish_Dhawan_FLP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-            "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/PSLVC62_launch_trenches.webp/1920px-PSLVC62_launch_trenches.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+            "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/PSLVC62_launch_trenches.webp/1920px-PSLVC62_launch_trenches.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+            "https://cdn.siasat.com/wp-content/uploads/2024/08/PTI08_16_2024_000081B.jpg"
           ],
           "photoPassedLooks": [
             "3f3339392929cdcd",
             "3339b939292929cd",
             "c2ce8e8682464ed1",
-            "8686868282828282"
+            "8686868282828282",
+            "09092d2d2426a6b6",
+            "092c2d2525262626"
           ],
-          "revised": 4,
+          "revised": 5,
           "pagesAt": "2026-12-31T16:02:47.128Z",
           "where": "none",
           "moving": {
             "at": "2026-12-31T16:26:32.318Z",
             "made": "india-19-moving"
-          }
+          },
+          "pictureAt": [
+            {
+              "match": "tribuneindia.com/sortd",
+              "say": 2,
+              "word": "part"
+            },
+            {
+              "match": "PTI08_16_2024_000076B",
+              "say": 3,
+              "word": "smaller"
+            },
+            {
+              "match": "PTI08_16_2024_000126B",
+              "say": 4,
+              "word": "works"
+            }
+          ]
         },
         {
           "headline": "One man and a hilltop signal: how news of the Gurez avalanche got out",
@@ -16191,6 +16213,6 @@
     "6 of 40 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T15:49:35.205Z",
-  "revisedAt": "2026-12-31T16:26:32.318Z",
+  "revisedAt": "2026-12-31T16:27:46.384Z",
   "checkedAt": "2026-12-31T15:49:35.205Z"
 }
