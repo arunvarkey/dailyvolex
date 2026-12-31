@@ -639,6 +639,10 @@
               "page": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o"
             },
             {
+              "url": "https://images.firstpost.com/uploads/2026/12/Firstpost-1920x1080-261-2026-12-0077a46821ff0ecc9a489625b1a0f60c-1200x675.jpg?im=FitAndFill,width=1200,height=675",
+              "page": "https://www.firstpost.com/india/jammu-kashmir-gurez-avalanche-deaths-missing-ndrf-search-and-rescue-14070171.html"
+            },
+            {
               "url": "https://d3jde0c4xcko0v.cloudfront.net/production/31-12-26/news/60g4r1myb9vt5nmassive%20avalanche%20(1).webp",
               "page": "https://udayavani.com/national/28-dead-63-missing-snow-avalanche-in-j-ks-gurez-426058?lang=en"
             }
@@ -677,7 +681,11 @@
               "say": 3,
               "word": "The"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-31T14:21:59.468Z",
+            "made": "india-1-moving"
+          }
         }
       ],
       "posts": [
@@ -698,6 +706,199 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-1-moving",
+          "of": "india-1",
+          "story": "28 bodies found in a Kashmir village under snow, and over 65 feared dead",
+          "files": [
+            "data/editions/2026-12-31-breaking-0801/india/1/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-31-breaking-0801/india/1/moving-cover.jpg",
+          "poster": "data/editions/2026-12-31-breaking-0801/india/1/moving-cover.jpg",
+          "small": "data/editions/2026-12-31-breaking-0801/india/1/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-31-breaking-0801/caption-india-1-moving.txt",
+          "alts": "",
+          "coverKey": "1|Under the snow in Gurez",
+          "drawn": "2026-12-31T14:21:59.468Z",
+          "seconds": 28,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-31T14:21:59.468Z",
+            "script": "Officials have counted 28 bodies in GG Sheikh, in Gurez, and a Union minister says over 65 people have died.",
+            "headline": "28 bodies found in a Kashmir village under snow, and over 65 feared dead",
+            "figures": [
+              "28",
+              "65"
+            ],
+            "voice": "presenter-whole-feel",
+            "tone": "soft",
+            "pace": 1,
+            "cut": 3,
+            "form": 24,
+            "signOff": "Follow us for more.",
+            "asked": "[null,[{\"match\":\"gurez_avalanche-2026-12-31-15-17-46\",\"say\":1,\"word\":\"By\"},{\"match\":\"81bbbcd0-0500-11f2-b979-8da7a3a83feb\",\"say\":2,\"word\":\"Helicopters\"},{\"match\":\"PTI12-31-2026-000005B\",\"say\":3,\"word\":\"The\"}],null,{\"old\":[\"MTFmMi1hZGU5LTMxODg2YmY4ZTc3ZC5qcGc\"]},{\"where\":\"none\"}]",
+            "pagesAt": "2026-12-31T13:33:17.950Z",
+            "send": "someone in Kashmir",
+            "better": [
+              "A drawing that names somebody stays up until the voice has finished with them",
+              "An app or a company is not taken for a person, so its own photographs can be shown",
+              "A picture library's photograph is not taken for one of the news",
+              "An old photograph is marked FILE even where its address hides its date",
+              "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
+            ],
+            "measured": {
+              "shot": 3.32,
+              "wpm": 167,
+              "sharp": 1024,
+              "asks": 2,
+              "mine": 0.58,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 2.39,
+              "quiet": true
+            },
+            "hook": "No phone worked in Gurez when a village was buried.",
+            "heard": 0.9833333333333334,
+            "look": "frame",
+            "mood": "grief",
+            "music": "news bed, sombre",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.4,
+                2
+              ],
+              [
+                5.5,
+                5
+              ],
+              [
+                7.8,
+                5
+              ],
+              [
+                10.9,
+                3
+              ],
+              [
+                12.9,
+                6
+              ],
+              [
+                16.3,
+                1
+              ],
+              [
+                19.4,
+                7
+              ],
+              [
+                21.4,
+                7
+              ],
+              [
+                23.2,
+                8
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              3.7,
+              10.9,
+              16.3,
+              20.9
+            ],
+            "narration": "No phone worked in Gurez when a village was buried. By December 31 officials had counted 28 bodies, and a Union minister says over 65 people died. Helicopters could not come close, because the wind from their blades could start another avalanche. The minister thinks it came down two or three days before anyone outside knew. And more snow is forecast for the high mountains on January 3.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "28",
+                "stay": true,
+                "kind": "number",
+                "big": "28 bodies",
+                "small": "over 65 dead, a minister says",
+                "icon": "users"
+              },
+              {
+                "say": 2,
+                "word": "wind",
+                "stay": true,
+                "kind": "list",
+                "title": "Why helicopters stayed back",
+                "items": [
+                  {
+                    "label": "Their wind can move the snow"
+                  },
+                  {
+                    "label": "It could start another avalanche"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "two",
+                "stay": true,
+                "kind": "number",
+                "big": "2 or 3 days",
+                "small": "before anyone outside knew",
+                "icon": "smartphone"
+              },
+              {
+                "say": 4,
+                "word": "January",
+                "stay": true,
+                "kind": "number",
+                "big": "January 3",
+                "small": "more snow is forecast",
+                "icon": "snowflake"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://static.toiimg.com/photo/msid-137192279,imgsize-63376.cms",
+                "pageUrl": "https://timesofindia.indiatimes.com/india/massive-avalanche-strikes-gurez-area-of-jammu-and-kashmir/articleshow/137192064.cms",
+                "look": "1d1c0c0703334763",
+                "middle": "1e1f4f0303f393c9"
+              },
+              {
+                "url": "https://www.hindustantimes.com/ht-img/img/2026/12/31/1600x900/PTI12-31-2026-000005B-0_1798703191783_bdll_1798703201988_nHJ8_c76d23b0-cc34-4e63-ae02-a19bdfc184a2_FOeb.jpg",
+                "pageUrl": "https://www.hindustantimes.com/india-news/massive-avalanche-hits-jammu-and-kashmir-gurez-rescue-and-relief-ops-cm-omar-abdullah-casualties-death-toll-101798703056797.html",
+                "look": "6ee8c421b3f3f1f0",
+                "middle": "cf8d226471e8b870"
+              },
+              {
+                "url": "https://img-cdn.publive.online/fit-in/1200x675/greater-kashmir/media/media_files/2026/12/31/gurez_avalanche-2026-12-31-15-17-46.jpeg",
+                "pageUrl": "https://www.greaterkashmir.com/kashmir/gurez-avalanche-28-bodies-recovered-around-60-feared-dead-40-still-missing-12969278",
+                "look": "ef66c3b8383d6bef",
+                "middle": "5d91047c74cadddb"
+              },
+              {
+                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/7aa9/live/81bbbcd0-0500-11f2-b979-8da7a3a83feb.jpg",
+                "pageUrl": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o",
+                "look": "0f3f7535bc3a47cc",
+                "middle": "277dfb7275fd8387"
+              },
+              {
+                "url": "https://images.firstpost.com/uploads/2026/12/Firstpost-1920x1080-261-2026-12-0077a46821ff0ecc9a489625b1a0f60c-1200x675.jpg?im=FitAndFill,width=1200,height=675",
+                "pageUrl": "https://www.firstpost.com/india/jammu-kashmir-gurez-avalanche-deaths-missing-ndrf-search-and-rescue-14070171.html",
+                "look": "ece5831bf37727c1",
+                "middle": "8e620018b1e3a388"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     }
@@ -708,6 +909,6 @@
     "no photo — no picture — the owner’s choice",
     "Feeds that failed: france24: HTTP 403; pti: HTTP 429; gnews-sports: HTTP 429"
   ],
-  "revisedAt": "2026-12-31T14:05:43.005Z",
+  "revisedAt": "2026-12-31T14:21:59.468Z",
   "checkedAt": "2026-12-31T08:01:40.855Z"
 }
