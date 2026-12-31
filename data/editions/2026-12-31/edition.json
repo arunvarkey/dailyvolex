@@ -3233,10 +3233,13 @@
           "send": "someone from Kerala",
           "picturePages": [
             "now:https://www.manoramaonline.com/district-news/ernakulam/2026/12/31/fort-kochi-new-year-carnival-pappanji.html",
-            "now:https://khanlist.com/story/pappanjis-and-pop-up-carnivals-how-kochi-bids-goodbye-to-fa4ca9aa",
+            "now:https://khanlist.com/story/pappanji-to-be-set-ablaze-at-fort-kochis-veli-ground-too-as-9ec0996b",
+            "more:https://en.wikipedia.org/wiki/Pappanji",
+            "more:https://en.wikipedia.org/wiki/Cochin_Carnival",
+            "https://www.thenewsminute.com/kerala/fort-kochis-cochin-carnival-sees-huge-turnout-new-year-welcomed-in-style",
+            "https://www.etvbharat.com/ml/state/new-year-celebration-lighting-pappanji-in-kochi-kerala-news-kls26010100937",
             "https://www.onmanorama.com/travel/travel-news/2026/12/17/pappanji-burning-on-new-year-s-eve-at-two-venues-in-fort-kochi.html",
-            "https://en.wikipedia.org/wiki/Pappanji",
-            "https://www.etvbharat.com/ml/state/new-year-celebration-lighting-pappanji-in-kochi-kerala-news-kls26010100937"
+            "https://bricsplusnews.com/news/indias-fort-kochi-carnival-2026-welcomes-new-year-with-pappanji-burning/"
           ],
           "scenes": [
             {
@@ -3296,6 +3299,27 @@
               "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Pappanji_burning%2C_Fort_Kochi_2011_%2801%29.jpg/1920px-Pappanji_burning%2C_Fort_Kochi_2011_%2801%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
               "page": "https://en.wikipedia.org/wiki/Pappanji",
               "file": true
+            }
+          ],
+          "openWith": "Pappanji_burning",
+          "pagesAt": "2026-12-31T06:31:30.499Z",
+          "pictureAt": [
+            {
+              "match": "Pappanji_burning",
+              "say": 0,
+              "again": true
+            },
+            {
+              "match": "1798682822280",
+              "say": 3,
+              "word": "The",
+              "again": true
+            },
+            {
+              "match": "Pappanji_burning",
+              "say": 4,
+              "word": "As",
+              "again": true
             }
           ]
         }
