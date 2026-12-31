@@ -3611,24 +3611,10 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "moving": {
-            "at": "2026-12-31T16:01:25.881Z",
-            "made": "india-19-moving"
-          },
           "hadPictures": [
             {
               "url": "https://media.assettype.com/newsgram%2F2026-01-12%2F940velym%2FG-dBeHpWcAAPJid.webp?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
               "page": "https://www.newsgram.com/space/2026/01/12/isro-pslv-c62-mission-failure-16-satellites-lost",
-              "file": true
-            },
-            {
-              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/PSLVC62_launch_trenches.webp/1920px-PSLVC62_launch_trenches.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-              "page": "https://en.wikipedia.org/wiki/PSLV-C62",
-              "file": true
-            },
-            {
-              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Mrm7669_Launch_of_SSLV-D1_from_Satish_Dhawan_FLP.jpg/1920px-Mrm7669_Launch_of_SSLV-D1_from_Satish_Dhawan_FLP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-              "page": "https://en.wikipedia.org/wiki/Small_Satellite_Launch_Vehicle",
               "file": true
             }
           ],
@@ -4414,191 +4400,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "india-19-moving",
-          "of": "india-19",
-          "story": "ISRO’s SSLV will test the repaired third stage of the PSLV in January",
-          "files": [
-            "data/editions/2026-12-31-evening/india/19/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-31-evening/india/19/moving-cover.jpg",
-          "poster": "data/editions/2026-12-31-evening/india/19/moving-cover.jpg",
-          "small": "data/editions/2026-12-31-evening/india/19/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-31-evening/caption-india-19-moving.txt",
-          "alts": "",
-          "coverKey": "1|Two failures, one small test",
-          "drawn": "2026-12-31T16:01:25.881Z",
-          "seconds": 35,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-31T16:01:25.881Z",
-            "script": "The small SSLV is to fly from Sriharikota in the second half of January, with the PSLV’s stronger third stage inside it.",
-            "headline": "A small ISRO launch in January will test the PSLV’s repaired third stage",
-            "figures": [],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 24,
-            "signOff": "Which rocket launch do you remember best?",
-            "asked": "[null,null,null]",
-            "send": "someone who loves rockets",
-            "better": [
-              "A drawing that names somebody stays up until the voice has finished with them",
-              "An app or a company is not taken for a person, so its own photographs can be shown",
-              "A picture library's photograph is not taken for one of the news",
-              "An old photograph is marked FILE even where its address hides its date",
-              "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
-            ],
-            "measured": {
-              "shot": 3.1,
-              "wpm": 159,
-              "sharp": 528,
-              "asks": 2,
-              "mine": 0.46,
-              "twoshot": 1,
-              "dated": 0,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 3.43,
-              "quiet": false
-            },
-            "hook": "India's main rocket failed twice, so a small one flies first.",
-            "heard": 0.968888888888889,
-            "look": "top",
-            "mood": "science",
-            "music": "news bed, standard",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                4.9,
-                1
-              ],
-              [
-                6.6,
-                3
-              ],
-              [
-                8.6,
-                3
-              ],
-              [
-                11.3,
-                3
-              ],
-              [
-                14.3,
-                4
-              ],
-              [
-                16.2,
-                4
-              ],
-              [
-                18.3,
-                5
-              ],
-              [
-                21.1,
-                2
-              ],
-              [
-                23.8,
-                0
-              ],
-              [
-                26,
-                1
-              ],
-              [
-                28.7,
-                2
-              ]
-            ],
-            "partsAt": [
-              0.4,
-              5.2,
-              12.8,
-              17.6,
-              25.3
-            ],
-            "narration": "India's main rocket failed twice, so a small one flies first. Its third stage went wrong in May 2025, and again in January 2026 with 16 satellites on board. So that part was made stronger, and in November it was fired on the ground. Now it goes inside the lighter SSLV, which is to lift off from Sriharikota in the second half of January. If it works, the PSLV, which took India to the Moon and to Mars, could be used again.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "May",
-                "kind": "years",
-                "items": [
-                  {
-                    "y": "May 2025",
-                    "t": "The third stage goes wrong"
-                  },
-                  {
-                    "y": "January 2026",
-                    "t": "It goes wrong again"
-                  }
-                ],
-                "stay": true
-              },
-              {
-                "say": 2,
-                "word": "November",
-                "kind": "number",
-                "big": "November 12",
-                "small": "the stronger stage is fired",
-                "icon": "calendar"
-              },
-              {
-                "say": 3,
-                "word": "lighter",
-                "kind": "bars",
-                "title": "Weight at lift-off, in tonnes",
-                "items": [
-                  {
-                    "n": 320,
-                    "label": "PSLV"
-                  },
-                  {
-                    "n": 120,
-                    "label": "SSLV"
-                  }
-                ]
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://media.assettype.com/newsgram%2F2026-01-12%2F940velym%2FG-dBeHpWcAAPJid.webp?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
-                "pageUrl": "https://www.newsgram.com/space/2026/01/12/isro-pslv-c62-mission-failure-16-satellites-lost",
-                "look": "0c3531350c8c0f0f",
-                "middle": "0e323a3a0a0e0e8f",
-                "file": true
-              },
-              {
-                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/PSLVC62_launch_trenches.webp/1920px-PSLVC62_launch_trenches.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-                "pageUrl": "https://en.wikipedia.org/wiki/PSLV-C62",
-                "look": "c2ce8e8682464ed1",
-                "middle": "8686868282828282",
-                "file": true
-              },
-              {
-                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Mrm7669_Launch_of_SSLV-D1_from_Satish_Dhawan_FLP.jpg/1920px-Mrm7669_Launch_of_SSLV-D1_from_Satish_Dhawan_FLP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-                "pageUrl": "https://en.wikipedia.org/wiki/Small_Satellite_Launch_Vehicle",
-                "look": "3f3339392929cdcd",
-                "middle": "3339b939292929cd",
-                "file": true
-              }
-            ],
-            "ear": {
-              "heard": 1,
-              "bad": []
-            },
-            "tries": 1
-          }
         }
       ]
     },
@@ -8659,7 +8460,7 @@
             "now:https://www.newarab.com/news/trump-mulls-new-iran-strikes-more-tankers-hit-hormuz"
           ],
           "moving": {
-            "at": "2026-12-31T15:58:08.290Z",
+            "at": "2026-12-31T16:12:51.297Z",
             "made": "world-20-moving"
           },
           "hadPictures": [
@@ -8676,8 +8477,16 @@
               "page": "https://www.turkiyetoday.com/region/iran-ready-for-war-forces-loaded-and-locked-araghchi-warns-us-3235627"
             },
             {
-              "url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/31/thumbs_b_c_b7656e77f5bd9bc901d3ac4459233648.jpg",
-              "page": "https://aa.com.tr/en/us-israel-iran-war/iran-ready-for-war-has-capabilities-that-will-surprise-adversaries-foreign-minister-warns/4176696"
+              "url": "https://i.iranintl.com/images/rdk9umy0/production/78db582679733b3a19ce67f839f57a58b7e2c9df-5323x3577.jpg?rect=0,392,5323,2795&w=1200&h=630&q=66&fit=max&auto=format",
+              "page": "https://www.iranintl.com/en/202612311624"
+            },
+            {
+              "url": "https://i.iranintl.com/images/rdk9umy0/production/7121477e71470f784d1ed412e79cf12021e9044d-5500x3667.jpg?w=1200&h=800&q=90&fit=max&auto=format",
+              "page": "https://www.iranintl.com/en/202612311624"
+            },
+            {
+              "url": "https://i.iranintl.com/images/rdk9umy0/production/67813c4aea5e3a8dc43a9e7ff4a1f3c45f27eaba-1280x1280.jpg?rect=24,268,1232,924&w=1200&h=900&q=90&fit=max&auto=format",
+              "page": "https://www.iranintl.com/en/202612311624"
             }
           ],
           "photoPassed": [
@@ -11799,21 +11608,21 @@
           "caption": "data/editions/2026-12-31-evening/caption-world-20-moving.txt",
           "alts": "",
           "coverKey": "1|Trump weighs new strikes",
-          "drawn": "2026-12-31T15:58:08.290Z",
-          "seconds": 34,
+          "drawn": "2026-12-31T16:12:51.297Z",
+          "seconds": 28,
           "checked": null,
           "motion": {
-            "made": "2026-12-31T15:58:08.290Z",
+            "made": "2026-12-31T16:12:51.297Z",
             "script": "Trump met his top security officials in Florida, and they say he has decided nothing; Iran’s ports are still blockaded.",
-            "headline": "Iran says it is ready for war again as Trump weighs new strikes",
+            "headline": "Tehran says it is more ready for war than ever, as new strikes are weighed",
             "figures": [],
             "voice": "presenter-whole-feel",
             "pace": 1,
             "cut": 3,
             "form": 24,
             "signOff": "Follow us for more.",
-            "asked": "[null,null,null]",
-            "pagesAt": "2026-12-31T15:41:00.060Z",
+            "asked": "[\"AP26364062565780\",[{\"match\":\"35f29e61\",\"say\":3,\"word\":\"ports\"}],null,{\"where\":\"none\"}]",
+            "pagesAt": "2026-12-31T15:59:35.073Z",
             "send": "someone who follows the news",
             "better": [
               "A drawing that names somebody stays up until the voice has finished with them",
@@ -11824,90 +11633,73 @@
             ],
             "measured": {
               "shot": 3.12,
-              "wpm": 175,
-              "sharp": 864,
+              "wpm": 173,
+              "sharp": 1200,
               "asks": 2,
-              "mine": 0.57,
+              "mine": 0.54,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 3.88,
+              "stir": 9.87,
               "quiet": false
             },
             "hook": "Trump talked of striking Iran again, and oil prices jumped.",
-            "strap": {
-              "where": "Florida",
-              "on": 1,
-              "opens": 0
-            },
-            "heard": 0.9799498746867169,
+            "heard": 0.9757352941176471,
             "look": "paper",
             "mood": "conflict",
             "music": "news bed, urgent",
             "shown": [
               [
                 0,
-                0
-              ],
-              [
-                4.3,
                 1
               ],
               [
-                7.2,
-                4
-              ],
-              [
-                9.3,
-                4
-              ],
-              [
-                11.2,
+                4.3,
                 2
               ],
               [
-                13.2,
-                2
+                6.2,
+                6
               ],
               [
-                15.1,
-                5
+                8.3,
+                6
               ],
               [
-                17.1,
-                5
-              ],
-              [
-                19,
+                10.3,
                 3
               ],
               [
-                21.1,
-                6
-              ],
-              [
-                23,
-                6
-              ],
-              [
-                25.3,
+                13.4,
                 7
               ],
               [
-                27.8,
-                7
+                15.3,
+                0
+              ],
+              [
+                17.8,
+                8
+              ],
+              [
+                20.8,
+                9
+              ],
+              [
+                22.7,
+                9
               ]
             ],
             "partsAt": [
               0.4,
-              4.6,
-              11.2,
-              17.6,
-              24.3
+              4.7,
+              10.3,
+              15.3,
+              20
             ],
-            "narration": "Trump talked of striking Iran again, and oil prices jumped. He met his top security officials at his club in Florida on December 30, and they say he has decided nothing. Iran's foreign minister answered a day later that his country is more ready for war than ever before. The fighting had slowed, though Iran's ports are still blockaded and tankers have been hit near the Strait of Hormuz. Nine-tenths of the cooking gas that India bought abroad used to come through there, so India is waiting too.",
+            "narration": "Trump talked of striking Iran again, and oil prices jumped. He met his top security officials on December 30, and they say he has decided nothing. Iran's foreign minister answered that his country is more ready for war than ever. Its ports are still blockaded, and tankers have been hit near the Strait of Hormuz. Nine-tenths of the cooking gas India bought abroad used to come through there, so India waits too.",
             "scenes": [
               {
                 "say": 1,
@@ -11985,10 +11777,22 @@
                 "middle": "4acb529399383178"
               },
               {
-                "url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/31/thumbs_b_c_b7656e77f5bd9bc901d3ac4459233648.jpg",
-                "pageUrl": "https://aa.com.tr/en/us-israel-iran-war/iran-ready-for-war-has-capabilities-that-will-surprise-adversaries-foreign-minister-warns/4176696",
-                "look": "050d09311b0b8981",
-                "middle": "060c18f0584cde00"
+                "url": "https://i.iranintl.com/images/rdk9umy0/production/78db582679733b3a19ce67f839f57a58b7e2c9df-5323x3577.jpg?rect=0,392,5323,2795&w=1200&h=630&q=66&fit=max&auto=format",
+                "pageUrl": "https://www.iranintl.com/en/202612311624",
+                "look": "c359595909ac88cc",
+                "middle": "66343c5cc9db9e0e"
+              },
+              {
+                "url": "https://i.iranintl.com/images/rdk9umy0/production/7121477e71470f784d1ed412e79cf12021e9044d-5500x3667.jpg?w=1200&h=800&q=90&fit=max&auto=format",
+                "pageUrl": "https://www.iranintl.com/en/202612311624",
+                "look": "9303283593128183",
+                "middle": "30096c2239311401"
+              },
+              {
+                "url": "https://i.iranintl.com/images/rdk9umy0/production/67813c4aea5e3a8dc43a9e7ff4a1f3c45f27eaba-1280x1280.jpg?rect=24,268,1232,924&w=1200&h=900&q=90&fit=max&auto=format",
+                "pageUrl": "https://www.iranintl.com/en/202612311624",
+                "look": "e4633a48d8b1f1f8",
+                "middle": "c6e169cd9c22f0f8"
               }
             ],
             "ear": {
@@ -15861,6 +15665,6 @@
     "6 of 40 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T15:49:35.205Z",
-  "revisedAt": "2026-12-31T16:03:02.640Z",
+  "revisedAt": "2026-12-31T16:12:51.297Z",
   "checkedAt": "2026-12-31T15:49:35.205Z"
 }
