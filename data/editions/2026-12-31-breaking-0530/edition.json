@@ -521,7 +521,7 @@
             }
           ],
           "moving": {
-            "at": "2026-12-31T06:05:02.890Z",
+            "at": "2026-12-31T06:35:24.102Z",
             "made": "world-1-moving"
           },
           "hadPictures": [
@@ -534,8 +534,13 @@
               "page": "https://wtvbam.com/2026/12/30/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042/"
             },
             {
-              "url": "https://carnewschina.com/wp-content/uploads/2026/12/china-summons-gm-over-proposed-us-ban-on-chinese-cars-f4d876_webhook_1500x900_q85_1797104149.jpg",
-              "page": "https://carnewschina.com/2026/12/12/china-summons-gm-over-proposed-us-ban-on-chinese-cars/",
+              "url": "https://carnews.co.ke/wp-content/uploads/2026/08/CarNews-KE-Chinese-Cars-in-Kenya.jpg",
+              "page": "https://carnews.co.ke/china-overtakes-japan-as-worlds-top-vehicle-exporter/",
+              "file": true
+            },
+            {
+              "url": "https://anewz.tv/data/images/2026-12-11/41043_byd-auto-vehicles-showcased-at-byd-hq-shenzhen-china-02_gd.png?t=1797007205",
+              "page": "https://anewz.tv/world/world-news/28047/chinas-vehicle-exports-hit-record-10-million/news",
               "file": true
             }
           ],
@@ -583,11 +588,11 @@
           "caption": "data/editions/2026-12-31-breaking-0530/caption-world-1-moving.txt",
           "alts": "",
           "coverKey": "1|No Chinese cars",
-          "drawn": "2026-12-31T06:05:02.890Z",
-          "seconds": 40,
+          "drawn": "2026-12-31T06:35:24.102Z",
+          "seconds": 35,
           "checked": null,
           "motion": {
-            "made": "2026-12-31T06:05:02.890Z",
+            "made": "2026-12-31T06:35:24.102Z",
             "script": "The law takes effect on January 1, covers any company tied to China, and is meant to last until at least 2042.",
             "headline": "The US closes its market to China’s car makers as their exports break records",
             "figures": [],
@@ -597,7 +602,7 @@
             "form": 24,
             "signOff": "Would you buy a Chinese car?",
             "asked": "[null,null,null]",
-            "pagesAt": "2026-12-31T05:33:20.695Z",
+            "pagesAt": "2026-12-31T06:06:15.215Z",
             "send": "someone buying a new car",
             "better": [
               "A drawing that names somebody stays up until the voice has finished with them",
@@ -607,22 +612,22 @@
               "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
             ],
             "measured": {
-              "shot": 3,
-              "wpm": 172,
+              "shot": 3.24,
+              "wpm": 170,
               "sharp": 800,
               "asks": 2,
-              "mine": 0.47,
+              "mine": 0.44,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 9.45,
+              "stir": 9.57,
               "quiet": false
             },
             "hook": "Trump banned Chinese cars from the US until at least 2042.",
-            "heard": 0.9923076923076923,
-            "look": "paper",
+            "heard": 0.9613181818181818,
+            "look": "top",
             "mood": "economy",
             "music": "news bed, urgent",
             "shown": [
@@ -631,66 +636,58 @@
                 0
               ],
               [
-                5.4,
+                5.2,
                 1
               ],
               [
-                7.1,
-                1
+                7.8,
+                4
               ],
               [
-                9.2,
-                3
+                10.1,
+                4
               ],
               [
-                11.6,
-                3
-              ],
-              [
-                13.9,
+                12.6,
                 2
               ],
               [
-                16.9,
+                15.9,
+                3
+              ],
+              [
+                18.6,
+                5
+              ],
+              [
+                21.1,
+                5
+              ],
+              [
+                23.2,
                 0
               ],
               [
-                19.2,
+                25.7,
                 1
               ],
               [
-                21.3,
-                4
+                27.7,
+                6
               ],
               [
-                23.9,
-                4
-              ],
-              [
-                26.4,
-                4
-              ],
-              [
-                29.3,
-                2
-              ],
-              [
-                32.2,
-                5
-              ],
-              [
-                34.8,
-                5
+                30.1,
+                6
               ]
             ],
             "partsAt": [
               0.4,
-              5.7,
-              13.9,
-              20.9,
-              29.3
+              5.6,
+              12.6,
+              18.3,
+              23.2
             ],
-            "narration": "Trump banned Chinese cars from the US until at least 2042. The law starts on January 1, and no company tied to China may build, bring in or sell a car there, not even through a partner. Few of them reach American drivers now, because high tariffs already keep them out, yet both parties wanted the door locked. They spoke of national security, since new cars are linked to the internet, and of American jobs, while China calls the law economic coercion. The rest of the world is buying: China sent more than 10 million vehicles abroad in 2026, for the first time.",
+            "narration": "Trump banned Chinese cars from the US until at least 2042. From January 1, no company tied to China may build, import or sell a car there, not even through a partner. Few reach American drivers now, because of high tariffs, yet both parties wanted the door locked. They spoke of American jobs, and of security, since new cars are linked to the internet. China calls the law economic coercion, but the world is buying: it sent more than 10 million vehicles abroad in 2026, for the first time.",
             "scenes": [
               {
                 "say": 1,
@@ -703,7 +700,7 @@
                     "label": "Building them in the US"
                   },
                   {
-                    "label": "Bringing them in"
+                    "label": "Importing them"
                   },
                   {
                     "label": "Selling them"
@@ -712,16 +709,16 @@
               },
               {
                 "say": 3,
-                "word": "security",
+                "word": "jobs",
                 "stay": true,
                 "kind": "list",
                 "title": "Why, say the lawmakers",
                 "items": [
                   {
-                    "label": "National security"
+                    "label": "American jobs"
                   },
                   {
-                    "label": "American jobs"
+                    "label": "National security"
                   }
                 ]
               },
@@ -749,10 +746,17 @@
                 "middle": "2010d2a2223272b1"
               },
               {
-                "url": "https://carnewschina.com/wp-content/uploads/2026/12/china-summons-gm-over-proposed-us-ban-on-chinese-cars-f4d876_webhook_1500x900_q85_1797104149.jpg",
-                "pageUrl": "https://carnewschina.com/2026/12/12/china-summons-gm-over-proposed-us-ban-on-chinese-cars/",
-                "look": "acaf0d2f6b293f24",
-                "middle": "4d4d4e4dca5c7e4a",
+                "url": "https://carnews.co.ke/wp-content/uploads/2026/08/CarNews-KE-Chinese-Cars-in-Kenya.jpg",
+                "pageUrl": "https://carnews.co.ke/china-overtakes-japan-as-worlds-top-vehicle-exporter/",
+                "look": "210123351dd89c71",
+                "middle": "400041529e1c1cf0",
+                "file": true
+              },
+              {
+                "url": "https://anewz.tv/data/images/2026-12-11/41043_byd-auto-vehicles-showcased-at-byd-hq-shenzhen-china-02_gd.png?t=1797007205",
+                "pageUrl": "https://anewz.tv/world/world-news/28047/chinas-vehicle-exports-hit-record-10-million/news",
+                "look": "76d7152fc7f4361c",
+                "middle": "f39393c60127373e",
                 "file": true
               }
             ],
@@ -770,6 +774,6 @@
     "also carried by The Straits Times — not counted as corroboration.",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-31T06:06:15.032Z",
+  "revisedAt": "2026-12-31T06:35:24.102Z",
   "checkedAt": "2026-12-31T05:30:58.985Z"
 }
