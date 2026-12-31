@@ -17,6 +17,7 @@
  * job makes its Reel after the push, from the pictures in its own sources and `pages`. NOTHING IS POSTED: its Reel is
  * looked at and passed like any other.
  */
+import { listPage } from './lib/scenes.mjs';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -46,7 +47,7 @@ async function main() {
   const near = all.filter(x => !x.withdrawn), off = all.filter(x => x.withdrawn);
   const now = new Date(), wrong = [], ready = [];
   for (const s of given) {
-    const desk = DESKS.find(d => d.id === s.section), why = [...whyNotComplete(s), ...whyNoCamera(s)];
+    const desk = DESKS.find(d => d.id === s.section), why = [...whyNotComplete(s), ...whyNoCamera(s), ...[...(s.pages || []), ...(s.sources || []).map(x => x.link)].filter(listPage).map(u => `${u} is a list of many things: its other photographs are of the others. Give the photograph's own address, and another newsroom's report`)];
     if (!desk) why.push(`“${s.section}” is not a desk: ${DESKS.map(d => d.id).join(', ')}`);
     if (!why.length) { const story = storyOf(s, now); if (s.cards) story.noReel = String(s.cards).trim(); why.push(...whyNotFit(s, story, kit), ...whyNotNew(story, { posted, near: [...near, ...ready.map(r => r.story)], off })); why.push(...(s.strange ? [] : weakOpening(s.hook).concat(namesOne(s.hook, [s.headline, s.ours, ...(s.details || []), ...(s.more || []), ...(s.facts || []).map(f => f.say)].join(' ')) ? [] : [UNNAMED]).map(w => `people leave openings like the hook: ${w} ("strange": why this one is different)`))); if (!why.length) ready.push({ desk, story }); }
     if (why.length) wrong.push(`${s.headline || '(no headline)'}\n    ${why.join('\n    ')}`);

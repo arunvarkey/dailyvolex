@@ -6368,6 +6368,18 @@ ok('and the word above the headline follows the desk',
 }
 
 
+/* One cat of a list of fifteen animals: the Reel had an octopus, two monkeys and a shark in it (2026-12-31). */
+{
+  const { listPage } = await import('./lib/scenes.mjs');
+  ok('a page that is a list of many things is not named for one of them, and a photograph on it may be',
+    listPage('now:https://www.zmescience.com/feature-post/1-15-incredible-animals-scientists-discovered-in-2026-including-a-wildcat/')
+      && listPage('https://example.org/news/10-new-species-of-the-year')
+      && !listPage('now:https://cdn.zmescience.com/wp-content/uploads/2026/12/15-animals-cat.webp')
+      && !listPage('https://www.dallasnews.com/news/article/new-cat-species-discovered-bolivia-22438874.php')
+      && !listPage('https://www.freepressjournal.in/india/jk-avalanche-28-dead-60-missing-as-stories-emerge')
+      && !listPage('gallery:https://example.org/12-photos-of-the-snow'));
+}
+
 /* The same post approved twice: lined up for its time, then sent "now"
    because it had not gone out. It must not go out twice. */
 {

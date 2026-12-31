@@ -28,7 +28,7 @@ import { dirname, join, resolve } from 'node:path';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { load, saveInPlace, validate } from './lib/edition.mjs';
 import { find } from './lib/revise.mjs';
-import { whyNotScenes, whyNotPlate, pinned } from './lib/scenes.mjs';
+import { whyNotScenes, whyNotPlate, pinned, listPage } from './lib/scenes.mjs';
 import { whyDrawn } from './lib/better.mjs';
 import { filmsFrom, whyNotFilms } from './lib/freefilm.mjs';
 import { tooNear, takePassBack } from './lib/motion.mjs';
@@ -88,7 +88,7 @@ export async function main() {
   if (plate?.trim()) { const why = whyNotPlate(story.plate, story, await kit()); if (why.length) throw new Error(`not set on ${post}: ${why.join('; ')}`); }
   if (pages != null) {
     const urls = pages.split(',').map(x => x.trim()).filter(Boolean);
-    for (const u of urls) if (!/^(?:(?:now|gallery|more):)?https:\/\//.test(u)) throw new Error(`${u} is not an address`);
+    for (const u of urls) if (!/^(?:(?:now|gallery|more):)?https:\/\//.test(u)) throw new Error(`${u} is not an address`); else if (listPage(u)) throw new Error(`${u} is a list of many things: its other photographs are of the others. Give the photograph's own address`);
     if (JSON.stringify(urls) !== JSON.stringify(story.picturePages || [])) story.pagesAt = new Date().toISOString(); // and the Reel is made again with what stands there
     if (urls.length) story.picturePages = urls; else delete story.picturePages;
     delete story.picturesKept;   // more are wanted than the ones its Reel was passed with (lib/motion.mjs, keptPictures)

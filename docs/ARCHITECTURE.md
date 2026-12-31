@@ -4523,6 +4523,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      another country's (`elsewhereThan`). Of the last 350 headlines offered, 68 were called told already before, and 52 now; the
      sixteen let go were nearly all other stories (a tanker hit in Saudi Arabia, a party at Agra Fort).
 
+291. **A page that is a list is not a page of this news.** (31 December) The new wild cat's Reel showed an octopus, two monkeys and a
+     shark: the page named for it was "15 Incredible Animals…". `listPage` (lib/scenes.mjs) refuses such a page in `scenes.mjs
+     --pages`, and among the pages and the reports of a story in `from-story.mjs`; the photograph's own address on it is taken.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -16,6 +16,11 @@
 import { storyText } from './ours.mjs';
 import { NO_MAP } from './explain.mjs';
 
+/* A page that is a list of many things: “15 Incredible Animals Scientists Discovered in 2026” was named for one cat of them, and
+   its Reel said “a family fed it noodles” over an octopus, two monkeys and a shark (2026-12-31, seen on the sheet). Such a page
+   is not named whole; a photograph's own address on it may be. Of 362 pages named by hand it is the only one. Pure. */
+export const listPage = url => !/^gallery:/.test(String(url || '')) && !/\.(?:jpe?g|png|webp|avif)(?:\?|$)/i.test(String(url || ''))
+  && /\/(?:\d-)?\d{1,3}-(?:[a-z]+-){0,3}?(?:things|animals|creatures|photos|pictures|images|moments|stories|species|places|people|discoveries|events)\b[^/]*\/?(?:\?.*)?$/i.test(String(url || ''));
 export const KINDS = ['years', 'number', 'people', 'bars', 'list', 'map'], MOST_SCENES = 4;
 /* A Reel drawn from end to end (2026-12-24). Eight stories of one day were told in words alone because no honest photograph
    of them was to be had. Such a story has a `plate` — the poster it opens on (automation/scene-draw.js, drawPlate) — and a
