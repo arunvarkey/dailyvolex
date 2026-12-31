@@ -5575,7 +5575,8 @@
           "scenes": [
             {
               "say": 1,
-              "word": "three",
+              "word": "month",
+              "stay": true,
               "kind": "number",
               "big": "3 times",
               "small": "nationwide shutdowns in one month",
@@ -5604,7 +5605,7 @@
                   "label": "Small workshops shut"
                 },
                 {
-                  "label": "Dormitories with no heating"
+                  "label": "Freezing nights, no heating"
                 }
               ]
             }
@@ -5668,6 +5669,37 @@
           "openWith": "8dafd3e6df491b5e",
           "pictureOld": [
             "8dafd3e6df491b5e"
+          ],
+          "pictureAt": [
+            {
+              "match": "8dafd3e6df491b5e",
+              "say": 0,
+              "again": true
+            },
+            {
+              "match": "1e434401aaff467d",
+              "say": 1,
+              "word": "Offices",
+              "again": true
+            },
+            {
+              "match": "9bfc44d260192f57",
+              "say": 2,
+              "word": "War",
+              "again": true
+            },
+            {
+              "match": "a101aaa48f5a7741",
+              "say": 3,
+              "word": "So",
+              "again": true
+            },
+            {
+              "match": "8dafd3e6df491b5e",
+              "say": 4,
+              "word": "Officials",
+              "again": true
+            }
           ]
         },
         {
