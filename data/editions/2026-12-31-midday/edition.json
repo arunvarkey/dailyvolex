@@ -11193,7 +11193,11 @@
               "say": 4,
               "word": "It"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-31T10:47:37.561Z",
+            "made": "tech-2-moving"
+          }
         },
         {
           "headline": "Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, source says",
@@ -11347,6 +11351,212 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "tech-2-moving",
+          "of": "tech-2",
+          "story": "A cyberattack cost Australia’s biggest supermarket A$1 billion in sales",
+          "files": [
+            "data/editions/2026-12-31-midday/tech/2/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-31-midday/tech/2/moving-cover.jpg",
+          "poster": "data/editions/2026-12-31-midday/tech/2/moving-cover.jpg",
+          "small": "data/editions/2026-12-31-midday/tech/2/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-31-midday/caption-tech-2-moving.txt",
+          "alts": "",
+          "coverKey": "1|Hackers emptied the shelves",
+          "drawn": "2026-12-31T10:47:37.561Z",
+          "seconds": 31,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-31T10:47:37.561Z",
+            "script": "Woolworths shut its online shop on December 8, and hopes to open it again by the end of January.",
+            "headline": "A cyberattack cost Australia’s biggest supermarket A$1 billion in sales",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 24,
+            "signOff": "Follow us for more.",
+            "asked": "[\"77c76d0f9e5a1a3a\",[{\"match\":\"42dc413df56ce170\",\"say\":1,\"word\":\"It\"},{\"match\":\"RFJ2IA6H65AABLVQ\",\"say\":2,\"word\":\"The\"},{\"match\":\"QWVJUAPHMNB7HEDY\",\"say\":4,\"word\":\"It\"}],null]",
+            "pagesAt": "2026-12-31T10:22:07.115Z",
+            "send": "someone who shops online",
+            "better": [
+              "A drawing that names somebody stays up until the voice has finished with them",
+              "An app or a company is not taken for a person, so its own photographs can be shown",
+              "A picture library's photograph is not taken for one of the news",
+              "An old photograph is marked FILE even where its address hides its date",
+              "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
+            ],
+            "measured": {
+              "shot": 3.23,
+              "wpm": 173,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.56,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 8.49,
+              "quiet": false
+            },
+            "hook": "Shelves went empty in Australia after hackers hit a supermarket.",
+            "heard": 0.9783625730994153,
+            "look": "paper",
+            "mood": "science",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                2
+              ],
+              [
+                4.1,
+                1
+              ],
+              [
+                7.4,
+                5
+              ],
+              [
+                10.5,
+                4
+              ],
+              [
+                12.7,
+                6
+              ],
+              [
+                14.8,
+                6
+              ],
+              [
+                16.7,
+                7
+              ],
+              [
+                19.6,
+                7
+              ],
+              [
+                22.1,
+                3
+              ],
+              [
+                25.2,
+                8
+              ],
+              [
+                27,
+                8
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.5,
+              10.5,
+              15.7,
+              22.1
+            ],
+            "narration": "Shelves went empty in Australia after hackers hit a supermarket. It was Woolworths, the country's biggest chain, and on December 8 it had to shut its online shop. The machines that move its food broke down, and farmers felt it too, just before Christmas. In three weeks it lost a billion Australian dollars in sales, and millions of customer records were breached. It hopes to sell online again by the end of January, but over 90 organisations were attacked that month.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "December",
+                "stay": true,
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "au",
+                    "label": "Australia",
+                    "ll": [
+                      -33.9,
+                      151.2
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "farmers",
+                "stay": true,
+                "kind": "list",
+                "title": "What broke down",
+                "items": [
+                  {
+                    "label": "The online shop"
+                  },
+                  {
+                    "label": "The machines that move food"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "billion",
+                "stay": true,
+                "kind": "number",
+                "big": "A$1 billion",
+                "small": "in lost sales, in three weeks",
+                "icon": "earth"
+              },
+              {
+                "say": 4,
+                "word": "90",
+                "stay": true,
+                "kind": "number",
+                "big": "90+",
+                "small": "organisations attacked that month",
+                "icon": "cpu"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://www.forbes.com.au/wp-content/uploads/2026/12/FEATURED-IMAGE-97.jpg",
+                "pageUrl": "https://www.forbes.com.au/news/innovation/woolworths-cyberattack-sales-180-million/",
+                "look": "06464515a33c71c3",
+                "middle": "0383a3aa65f6f0c1",
+                "file": true
+              },
+              {
+                "url": "https://live-production.wcms.abc-cdn.net.au/42dc413df56ce1701e727c0f4db2d729?impolicy=wcms_crop_resize&cropH=1080&cropW=1920&xPos=0&yPos=917&width=1200&height=675",
+                "pageUrl": "https://www.abc.net.au/news/2026-12-15/woolworths-supply-gap-grocery-shortages/107500080",
+                "look": "cedfa2bc6f2539d9",
+                "middle": "1f17d5fedfe15c29",
+                "file": true
+              },
+              {
+                "url": "https://live-production.wcms.abc-cdn.net.au/77c76d0f9e5a1a3ac4f651fc972a1ef0?impolicy=wcms_crop_resize&cropH=2688&cropW=4032&xPos=0&yPos=168&width=1200&height=800",
+                "pageUrl": "https://www.abc.net.au/news/2026-12-15/woolworths-supply-gap-grocery-shortages/107500080",
+                "look": "eb85c4e4c1e68c90",
+                "middle": "c9a6a2c688c30e11",
+                "file": true
+              },
+              {
+                "url": "https://tvnz-1-news-prod.cdn.arcpublishing.com/resizer/v2/woolworths-generic-christmas-xmas-stock-file-QWVJUAPHMNB7HEDYOTUHXMO2ZU.jpg?auth=dd90593fe0115047a0c6fba7708cabf696894d7d65be4a5a89f5cff55ddfc307&quality=70&width=1200&height=630&focal=980%2C602",
+                "pageUrl": "https://www.1news.co.nz/2026/12/22/empty-shelves-linger-at-woolworths-as-christmas-shopping-rush-begins/",
+                "look": "a6a8aa1273d3d3d2",
+                "middle": "92444438d839b931",
+                "file": true
+              },
+              {
+                "url": "https://cloudfront-ap-southeast-2.images.arcpublishing.com/tvnz/RFJ2IA6H65AABLVQD5BLCL37RA.jpg",
+                "pageUrl": "https://www.1news.co.nz/2026/12/22/empty-shelves-linger-at-woolworths-as-christmas-shopping-rush-begins/",
+                "look": "1c1c1c1c620c3cfc",
+                "middle": "7d3f1fbfc94f7efe",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -13462,6 +13672,6 @@
     "9 of 38 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T10:37:19.749Z",
-  "revisedAt": "2026-12-31T10:40:31.883Z",
+  "revisedAt": "2026-12-31T10:47:37.561Z",
   "checkedAt": "2026-12-31T10:37:19.749Z"
 }
