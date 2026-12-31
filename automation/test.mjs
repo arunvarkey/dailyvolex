@@ -12488,6 +12488,7 @@ ok('and the word above the headline follows the desk',
   ok('one told again is not given the headline of the one taken off, whose lines its cards would be drawn from', HM.whyNotNew(made, { off: [{ headline: made.display || made.headline, withdrawn: 'wrong' }] }).length === 1
     && !HM.whyNotNew(made, { off: [{ headline: 'Another altogether', withdrawn: 'wrong' }] }).length);
   const tool = readFileSync(join(TEST_ROOT, 'automation/from-story.mjs'), 'utf8');
+  ok('a story written by hand says what a camera could have seen of it, or goes in as cards with no Reel', HM.whyNoCamera({}).length === 1 && HM.whyNoCamera({ camera: 'a car' }).length === 1 && !HM.whyNoCamera({ camera: 'the frozen lake with houseboats in the ice' }).length && !HM.whyNoCamera({ cards: 'rules about nobody: only stock art' }).length && HM.whyNoCamera({ cards: 'none' }).length === 1 && /\.\.\.whyNoCamera\(s\)/.test(tool) && /if \(s\.cards\) story\.noReel =/.test(tool));
   ok('all of them go into the list shown, or none, and nothing marks a Reel of theirs as looked at or free to go', tool.indexOf('if (wrong.length) throw') < tool.indexOf('await saveInPlace(') && !/\.checked\b|\.alone\b/.test(tool));
 }
 

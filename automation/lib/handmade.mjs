@@ -17,6 +17,14 @@ const host = u => { try { const x = new URL(u); return x.protocol === 'https:' ?
 export const outletsOf = s => [...new Set((s?.sources || []).map(x => String(x?.source || '').trim()).filter(Boolean))];
 
 /* What has to be there before any of it is read: two newsrooms, each with the page it said it on, and every part of a telling. */
+/* "Ask what a camera could have seen of it" stood in the skill from 28 December 2026, and three more were told on the 31st with nothing for one to
+   see (bird flu at a farm nobody had photographed, rules for old cars, a bank's scheme): a morning's making, and library pictures. So it is asked
+   here. `camera`: what a photograph of THIS news shows; or `cards`: why there is none, and it goes in as cards, with no Reel. Pure. */
+export function whyNoCamera(s) {
+  const seen = String(s?.camera || '').trim(), none = String(s?.cards || '').trim();
+  if (none) return none.length < 15 ? ['cards: why no photograph of it can be had, in words'] : [];
+  return seen.length < 15 ? ['what could a camera have seen of it? "camera": what a real photograph of this news shows. If nothing, "cards": why, and it goes in without a Reel'] : [];
+}
 export function whyNotComplete(s) {
   const why = [], src = s?.sources || [];
   if (outletsOf(s).length < 2 || new Set(src.map(x => host(x?.link)).filter(Boolean)).size < 2) why.push('two newsrooms at least, each with its own page (sources: source, title, link)');

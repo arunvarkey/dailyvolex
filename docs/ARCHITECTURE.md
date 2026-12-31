@@ -4503,6 +4503,8 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 
      The same morning: a bird flu Reel had a picture made by AI (a misspelt poster, a sparkle in the corner), found by looking at `moving-pictures.jpg`; and a Reel passed 20 hours after it was made is **not marked** in `auto.mjs --next` whatever `--alone` says (FRESH_HOURS), so an evening's Reel kept for a certain night has to be made again that day.
 
+284. **No Reel without something a camera could have seen (31 December 2026).** The rule was written on 28 December, and three stories with nothing to photograph were told as Reels all the same: bird flu at a farm nobody had a picture of yet, rules for selling old cars, a bank's scheme for cheated customers. Each was made, looked at and thrown away for a picture made by AI, a branded one, library ones. `from-story.mjs` now refuses a story with neither `camera` (what a real photograph of this news shows) nor `cards` (why there is none: it goes in without a Reel). Bird flu is told again when the culling begins, with the photographs of it.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

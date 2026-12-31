@@ -10,7 +10,8 @@
  *
  *   The file is one story or a list of them, in the shape lib/handmade.mjs gives. `section` is its desk: india, world,
  *   business, tech, sports, entertainment, science. `published` is the day the newsrooms had it, so that a picture older
- *   than its news is marked as a file one. --try only says what is wrong.
+ *   than its news is marked as a file one. `camera` says what a real photograph of this news shows; where there is none,
+ *   `cards` says why, and it goes in with no Reel. --try only says what is wrong.
  *
  * All of them go in, or none. Its cards are drawn without a photograph (the owner can ask for one), and the Moving Reels
  * job makes its Reel after the push, from the pictures in its own sources and `pages`. NOTHING IS POSTED: its Reel is
@@ -21,7 +22,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { TODAY, load, placeOf, saveInPlace, topUp, validate } from './lib/edition.mjs';
-import { storyOf, whyNotComplete, whyNotFit, whyNotNew } from './lib/handmade.mjs';
+import { storyOf, whyNoCamera, whyNotComplete, whyNotFit, whyNotNew } from './lib/handmade.mjs';
 import { tapFor } from './lib/auto.mjs';
 import { scriptShort, saidShort } from './lib/better.mjs';
 import { toLookUp, weakOpening } from './lib/ours.mjs';
@@ -44,9 +45,9 @@ async function main() {
   const near = all.filter(x => !x.withdrawn), off = all.filter(x => x.withdrawn);
   const now = new Date(), wrong = [], ready = [];
   for (const s of given) {
-    const desk = DESKS.find(d => d.id === s.section), why = whyNotComplete(s);
+    const desk = DESKS.find(d => d.id === s.section), why = [...whyNotComplete(s), ...whyNoCamera(s)];
     if (!desk) why.push(`“${s.section}” is not a desk: ${DESKS.map(d => d.id).join(', ')}`);
-    if (!why.length) { const story = storyOf(s, now); why.push(...whyNotFit(s, story, kit), ...whyNotNew(story, { posted, near: [...near, ...ready.map(r => r.story)], off })); why.push(...(s.strange ? [] : weakOpening(s.hook).map(w => `people leave openings like the hook: ${w} ("strange": why this one is different)`))); if (!why.length) ready.push({ desk, story }); }
+    if (!why.length) { const story = storyOf(s, now); if (s.cards) story.noReel = String(s.cards).trim(); why.push(...whyNotFit(s, story, kit), ...whyNotNew(story, { posted, near: [...near, ...ready.map(r => r.story)], off })); why.push(...(s.strange ? [] : weakOpening(s.hook).map(w => `people leave openings like the hook: ${w} ("strange": why this one is different)`))); if (!why.length) ready.push({ desk, story }); }
     if (why.length) wrong.push(`${s.headline || '(no headline)'}\n    ${why.join('\n    ')}`);
   }
   for (const { story } of ready) {

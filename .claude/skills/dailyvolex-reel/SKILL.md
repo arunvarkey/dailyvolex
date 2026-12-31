@@ -111,7 +111,7 @@ sentence that begins with a word the last one ended on.
   pictures of something else, `--only "part,part"` names the ones of this news.
   Those of the place itself, in its own language, first; not a small site that rewrites the wires, whose pictures
   are made or from a library.
-- **Before telling a story for a Reel, ask what a camera could have seen of it.** A software accident, talks, a ruling
+- **Before telling a story for a Reel, ask what a camera could have seen of it.** (`from-story.mjs` asks: `camera`, or `cards`.) A software accident, talks, a ruling
   about nobody known: the papers have logos and stock art. Then it is **cards, no Reel**, however useful it is. (From 24 to 28 December such
   a one was drawn from end to end; 77 in 100 left within three seconds, and `scenes.mjs --plate` now refuses it.) A 5 Ws needs a picture of the news
   as well. Two were told, made and thrown away on 2026-12-24 (an AI's virtual wedding; a school bus whose only
