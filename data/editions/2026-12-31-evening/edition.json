@@ -2892,11 +2892,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “At least 65 people killed in avalanche in Indian Kashmir amid worst snowfall in decades”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “At least 65 people killed in avalanche in Indian Kashmir amid worst snowfall in decades”. The card carries the photograph published with the report.",
+          "withdrawn": "told already with the police's own count: 31 bodies found and 25 missing; this one still carries a minister's 65"
         },
         {
           "headline": "7 killed, 4 injured as Tata Sumo meets with accident in Arunachal Pradesh's West Kameng: Police",
-          "display": "7 killed, 4 injured as Tata Sumo meets with accident in Arunachal Pradesh's West Kameng: Police",
+          "display": "A vehicle plunges into a gorge in Arunachal, and seven people die",
           "original": "7 killed, 4 injured as Tata Sumo meets with accident in Arunachal Pradesh's West Kameng: Police",
           "truncated": false,
           "lostAttribution": false,
@@ -3002,25 +3003,34 @@
           "tier": "lead",
           "score": 16.45,
           "addedAt": "2026-12-31T15:34:20.346Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-16.jpg",
-            "credit": "Photo: India Today",
-            "license": "publisher",
-            "pageUrl": "https://www.indiatoday.in/india/story/arunachal-pradesh-road-accident-seven-killed-west-kameng-suv-dumper-collision-ptag-3072623-2026-12-31?utm_source=rss",
-            "query": "(the feed)",
-            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/accident-280007264-16x9.jpg?VersionId=mmIY_7UHgVilRay191u5QUzHwKTkj1gi",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “7 killed, 4 injured as Tata Sumo meets with accident in Arunachal Pradesh's West Kameng: Police”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “A vehicle plunges into a gorge in Arunachal, and seven people die”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.indiatoday.in/india/story/arunachal-pradesh-road-accident-seven-killed-west-kameng-suv-dumper-collision-ptag-3072623-2026-12-31?utm_source=rss",
+            "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/accident-280007264-16x9.jpg?VersionId=mmIY_7UHgVilRay191u5QUzHwKTkj1gi"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 5,
+          "looked": [
+            {
+              "say": "The Tata Sumo was carrying 11 people from Kalaktang towards Bomdila when it plunged into a gorge near Gacham on the morning of December 31, 2026; seven died and four were hurt.",
+              "from": [
+                "https://www.hindustantimes.com/india-news/7-killed-4-injured-as-tata-sumo-meets-with-accident-in-arunachal-pradeshs-west-kameng-police-101798716078983",
+                "https://nenow.in/north-east-news/arunachal-pradesh/arunachal-seven-killed-four-injured-as-vehicle-plunges-into-gorge-in-west-kameng.html"
+              ]
+            }
+          ],
+          "ours": "Four others are hurt; the vehicle was going from Kalaktang to Bomdila, and police say the cause is not yet established.",
+          "theirHeadline": "7 killed, 4 injured as Tata Sumo meets with accident in Arunachal Pradesh's West Kameng: Police",
+          "ownHeadline": true
         },
         {
           "headline": "ICICI App Services Hit By Outage. 'No Cyber-Breach,' Says Bank",
-          "display": "ICICI App Services Hit By Outage. 'No Cyber-Breach,' Says Bank",
+          "display": "ICICI Bank’s app fails customers on New Year’s Eve, and many cannot log in",
           "original": "ICICI App Services Hit By Outage. 'No Cyber-Breach,' Says Bank",
           "truncated": false,
           "lostAttribution": false,
@@ -3148,25 +3158,34 @@
           "tier": "significant",
           "score": 12.9,
           "addedAt": "2026-12-31T15:34:20.346Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-17.jpg",
-            "credit": "Photo: NDTV",
-            "license": "publisher",
-            "pageUrl": "https://www.ndtv.com/business-news/icici-bank-app-down-imobile-login-issue-net-banking-outage-ddos-attack-alert-online-transactions-12534302#publisher=newsstand",
-            "query": "(the feed)",
-            "url": "https://c.ndtvimg.com/2026-12/7n41igq2o_icici-bank-cyberattack_625x300_31_December_26.png?im=FaceCrop,algorithm=dnn,width=1280,height=720",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “ICICI App Services Hit By Outage. 'No Cyber-Breach,' Says Bank”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “ICICI Bank’s app fails customers on New Year’s Eve, and many cannot log in”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.ndtv.com/business-news/icici-bank-app-down-imobile-login-issue-net-banking-outage-ddos-attack-alert-online-transactions-12534302#publisher=newsstand",
+            "https://c.ndtvimg.com/2026-12/7n41igq2o_icici-bank-cyberattack_625x300_31_December_26.png?im=FaceCrop,algorithm=dnn,width=1280,height=720"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 4,
+          "ours": "Some customers saw a message about an attack; the bank says it was a technical fault of its own and not a cyber breach.",
+          "theirHeadline": "ICICI App Services Hit By Outage. 'No Cyber-Breach,' Says Bank",
+          "ownHeadline": true,
+          "looked": [
+            {
+              "say": "ICICI Bank said on December 31, 2026 that an internal technical issue caused the trouble and that it was not a cyber breach; some customers had seen a message that spoke of a DDoS attack.",
+              "from": [
+                "https://www.ndtv.com/business-news/icici-bank-app-down-imobile-login-issue-net-banking-outage-ddos-attack-alert-online-transactions-12534302",
+                "https://www.aninews.in/news/business/icici-bank-confirms-digital-banking-outage-due-to-technical-glitch-rules-out-cyber-breach20261231191303/"
+              ]
+            }
+          ]
         },
         {
           "headline": "Mother dies after delivery, ‘newborn misses first feed’, hospital told to pay Rs 25 lakh",
-          "display": "Mother dies after delivery, ‘newborn misses first feed’, hospital told to pay Rs 25 lakh",
+          "display": "A mother died after childbirth in Haryana; the hospital is to pay ₹25 lakh",
           "original": "Mother dies after delivery, ‘newborn misses first feed’, hospital told to pay Rs 25 lakh",
           "truncated": false,
           "lostAttribution": false,
@@ -3235,10 +3254,9 @@
           "sharePick": true,
           "passOn": true,
           "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPanhQYzBmZGVZWlh0b0YyT2ptYm96WlFRcFppUG8tU1RNRkpueUdBYl9SNnUwZnBMcFhTQzU3bGdCNW5EQ0dlRS1aV3JSX2pCTzBvVy15UDA5OXJrb3h6ekxrSEdMWjNHdW4xYUtZZ2tKeE5QbFh3NU5ELS1pdV9sTERKdEtzUGZmQThSUW9Yd0ZJQVppZlc3YzU3Uk82UdIBpAFBVV95cUxQUGNQT25Zdk9seUJXanJFTjVsNGZZb01nV1hpNnhTd0xaQnpIbV9ZQ0VRdUtMNlk0UzBFYnZGQzZ2M3RmYUh5TkJlYkQ5SkItQlFoR2kteVpUR3F3dE9wZHZPTkpTQTN4TkRJN2J0NWtBUEQyRzl2Nk96TE81UW1naDUwOHpwYWhQbVhZRk5XZ1ktZXdWTUNXMGgtQ25JQVFIOHc2RA?oc=5",
-          "summary": "After a woman died following childbirth complications, the Karnal District Consumer Commission ordered a Haryana hospital and gynaecologist to pay compensation.",
+          "summary": "It found the hospital lacked emergency facilities and failed to provide timely treatment.",
           "summaryFrom": "standfirst",
           "details": [
-            "After a woman died following childbirth complications, the Karnal District Consumer Commission ordered a Haryana hospital and gynaecologist to pay compensation.",
             "It found the hospital lacked emergency facilities and failed to provide timely treatment.",
             "The woman delivered a girl on March 16, 2023, but her condition worsened, and she was declared dead in Panipat."
           ],
@@ -3262,21 +3280,21 @@
           "tier": "notable",
           "score": 9.9,
           "addedAt": "2026-12-31T15:34:20.346Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-18.jpg",
-            "credit": "Photo: Times of India",
-            "license": "publisher",
-            "pageUrl": "https://timesofindia.indiatimes.com/city/gurgaon/a-haryana-woman-dies-hours-after-giving-birth-to-baby-girl-as-her-family-struggles-to-find-emergency-treatment-consumer-commission-orders-hospital-and-gynaecologist-to-pay-rs-25-lakh/articleshow/137194626.cms",
-            "query": "(the feed)",
-            "url": "https://static.toiimg.com/photo/msid-137195311,imgsize-97114.cms",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Mother dies after delivery, ‘newborn misses first feed’, hospital told to pay Rs 25 lakh”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “A mother died after childbirth in Haryana; the hospital is to pay ₹25 lakh”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://timesofindia.indiatimes.com/city/gurgaon/a-haryana-woman-dies-hours-after-giving-birth-to-baby-girl-as-her-family-struggles-to-find-emergency-treatment-consumer-commission-orders-hospital-and-gynaecologist-to-pay-rs-25-lakh/articleshow/137194626.cms",
+            "https://static.toiimg.com/photo/msid-137195311,imgsize-97114.cms"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 3,
+          "ours": "The commission in Karnal found that the hospital had no emergency facilities and did not treat the woman in time.",
+          "theirHeadline": "Mother dies after delivery, ‘newborn misses first feed’, hospital told to pay Rs 25 lakh",
+          "ownHeadline": true
         },
         {
           "headline": "Welcome 2027! Kiribati becomes first country to ring In New Year",
@@ -3393,7 +3411,184 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Welcome 2027! Kiribati becomes first country to ring In New Year”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Welcome 2027! Kiribati becomes first country to ring In New Year”. The card carries the photograph published with the report.",
+          "withdrawn": "the New Year's first countries: told already tonight, and its picture was drawn by a machine"
+        },
+        {
+          "headline": "A small ISRO launch in January will test the PSLV’s repaired third stage",
+          "display": "A small ISRO launch in January will test the PSLV’s repaired third stage",
+          "original": "ISRO is starting 2027 with SSLV launch. A small rocket, a crucial test",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA SPACE",
+          "desk": "india",
+          "conflicts": [],
+          "followsUp": null,
+          "source": "ThePrint · ISRO · Indian Defence News",
+          "sourceNames": [
+            "ThePrint",
+            "ISRO",
+            "Indian Defence News"
+          ],
+          "corroboration": 3,
+          "link": "https://theprint.in/feature/isro-2027-sslv-launch/3138514/",
+          "summary": "The PSLV, India’s most used rocket, failed in May 2025 and again in January 2026, both times in its third stage.",
+          "summaryFrom": "article",
+          "details": [
+            "The PSLV, India’s most used rocket, failed in May 2025 and again in January 2026, both times in its third stage.",
+            "Sixteen satellites were lost in the second failure.",
+            "The stage has been made stronger, and it was fired on the ground at Sriharikota in November 2026."
+          ],
+          "more": [
+            [
+              "The parts of the small rocket are to be put together at the launch pad from the first week of January 2027.",
+              "Another ground test of the stage is planned before the flight."
+            ]
+          ],
+          "sources": [
+            {
+              "source": "ThePrint",
+              "title": "ISRO is starting 2027 with SSLV launch. A small rocket, a crucial test",
+              "link": "https://theprint.in/feature/isro-2027-sslv-launch/3138514/"
+            },
+            {
+              "source": "ISRO",
+              "title": "Ground test of third stage of PSLV (PS3) conducted successfully",
+              "link": "https://www.isro.gov.in/Ground_test_of_third_stage_of_PSLV_PS3.html"
+            },
+            {
+              "source": "Indian Defence News",
+              "title": "ISRO Clears SSLV-D4 For Vehicle Stacking Ahead Of January 2027 Launch",
+              "link": "https://www.indiandefensenews.in/2026/12/isro-clears-sslv-d4-for-vehicle.html"
+            }
+          ],
+          "titles": [
+            "ISRO is starting 2027 with SSLV launch. A small rocket, a crucial test",
+            "Ground test of third stage of PSLV (PS3) conducted successfully",
+            "ISRO Clears SSLV-D4 For Vehicle Stacking Ahead Of January 2027 Launch"
+          ],
+          "published": "2026-12-31T12:00:00Z",
+          "section": "india",
+          "tier": "lead",
+          "score": 10,
+          "addedAt": "2026-12-31T15:37:27.705Z",
+          "layout": "breaking",
+          "alt": "A news card from @dailyvolex, headed INDIA SPACE. It reads: “A small ISRO launch in January will test the PSLV’s repaired third stage”.",
+          "ours": "The small SSLV is to fly from Sriharikota in the second half of January, with the PSLV’s stronger third stage inside it.",
+          "ownHeadline": true,
+          "coverLine": "Two failures, one small test",
+          "hook": "India's main rocket failed twice, so a small one flies first.",
+          "told": [
+            "Its third stage went wrong in May 2025, and again in January 2026 with 16 satellites on board.",
+            "So that part was made stronger, and in November it was fired on the ground.",
+            "Now it goes inside the lighter SSLV, which is to lift off from Sriharikota in the second half of January.",
+            "If it works, the PSLV, which took India to the Moon and to Mars, could be used again."
+          ],
+          "whole": {
+            "news": "Now it goes inside the lighter SSLV, which is to lift off from Sriharikota in the second half of January.",
+            "matters": "If it works, the PSLV, which took India to the Moon and to Mars, could be used again."
+          },
+          "toldAt": "2026-12-31T15:37:27.705Z",
+          "looked": [
+            {
+              "say": "The SSLV-D4 is to fly from the First Launch Pad at Sriharikota in the second half of January 2027, and putting it together there begins in the first week of January.",
+              "from": [
+                "https://theprint.in/feature/isro-2027-sslv-launch/3138514/",
+                "https://www.indiandefensenews.in/2026/12/isro-clears-sslv-d4-for-vehicle.html"
+              ]
+            },
+            {
+              "say": "It carries the modified third stage of the PSLV, to prove it in real flight before it is used on the PSLV again.",
+              "from": [
+                "https://theprint.in/feature/isro-2027-sslv-launch/3138514/",
+                "https://www.indiandefensenews.in/2026/12/isro-clears-sslv-d4-for-vehicle.html"
+              ]
+            },
+            {
+              "say": "The PSLV failed in its third stage on May 18, 2025 and again on January 12, 2026, when 16 satellites were lost.",
+              "from": [
+                "https://www.newsgram.com/space/2026/01/12/isro-pslv-c62-mission-failure-16-satellites-lost",
+                "https://www.theregister.com/2026/01/14/isro_pslv_mission_fail/"
+              ]
+            },
+            {
+              "say": "The stronger third stage was fired on the ground at Sriharikota on November 12, 2026, and another ground test is planned.",
+              "from": [
+                "https://www.isro.gov.in/Ground_test_of_third_stage_of_PSLV_PS3.html",
+                "https://www.tribuneindia.com/news/science-technology/isro-successfully-conducts-ground-test-of-pslv-third-stage-at-sriharikota/"
+              ]
+            },
+            {
+              "say": "The PSLV is India’s most used rocket; it took Chandrayaan-1 towards the Moon in 2008 and India’s Mars orbiter in 2013.",
+              "from": [
+                "https://www.isro.gov.in/mission_PSLV_C11.html",
+                "https://en.wikipedia.org/wiki/Polar_Satellite_Launch_Vehicle"
+              ]
+            },
+            {
+              "say": "The PSLV weighs 320 tonnes at lift-off and the smaller SSLV 120 tonnes.",
+              "from": [
+                "https://www.dnaindia.com/india/report-dna-explainer-how-sslv-a-rocket-that-can-be-assembled-in-just-72-hours-will-transform-india-s-space-sector-2974519",
+                "https://www.onmanorama.com/news/india/2022/08/05/isro-sslv-launch-august-7.html"
+              ]
+            }
+          ],
+          "ask": "Which rocket launch do you remember best?",
+          "send": "someone who loves rockets",
+          "picturePages": [
+            "https://www.isro.gov.in/Ground_test_of_third_stage_of_PSLV_PS3.html",
+            "https://www.etvbharat.com/en/technology/isro-successfully-conducts-ground-static-test-of-pslvs-third-stage-at-sriharikota-enn26111300085",
+            "https://www.newsgram.com/space/2026/01/12/isro-pslv-c62-mission-failure-16-satellites-lost",
+            "https://en.wikipedia.org/wiki/PSLV-C62",
+            "https://www.nasaspaceflight.com/2026/01/indias-pslv-solve-third-stage-second-failure/",
+            "https://en.wikipedia.org/wiki/Small_Satellite_Launch_Vehicle"
+          ],
+          "scenes": [
+            {
+              "say": 1,
+              "word": "May",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "May 2025",
+                  "t": "The third stage goes wrong"
+                },
+                {
+                  "y": "January 2026",
+                  "t": "It goes wrong again"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 2,
+              "word": "November",
+              "kind": "number",
+              "big": "November 12",
+              "small": "the stronger stage is fired",
+              "icon": "calendar"
+            },
+            {
+              "say": 3,
+              "word": "lighter",
+              "kind": "bars",
+              "title": "Weight at lift-off, in tonnes",
+              "items": [
+                {
+                  "n": 320,
+                  "label": "PSLV"
+                },
+                {
+                  "n": 120,
+                  "label": "SSLV"
+                }
+              ]
+            }
+          ],
+          "byHand": true,
+          "stat": null,
+          "backdrop": "editorial"
         }
       ],
       "posts": [
@@ -3889,27 +4084,8 @@
         },
         {
           "kind": "carousel",
-          "id": "india-14",
-          "story": "At least 65 people killed in avalanche in Indian Kashmir amid worst snowfall in decades",
-          "files": [
-            "data/editions/2026-12-31-evening/india/14/slide-1.jpg",
-            "data/editions/2026-12-31-evening/india/14/slide-2.jpg",
-            "data/editions/2026-12-31-evening/india/14/slide-3.jpg",
-            "data/editions/2026-12-31-evening/india/14/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-31-evening/india/14/slide-1.jpg",
-          "small": "data/editions/2026-12-31-evening/india/14/small.jpg",
-          "drawn": "2026-12-31T15:34:29.530Z",
-          "alts": "data/editions/2026-12-31-evening/india/14/alt.json",
-          "caption": "data/editions/2026-12-31-evening/caption-india-14.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-15",
-          "story": "7 killed, 4 injured as Tata Sumo meets with accident in Arunachal Pradesh's West Kameng: Police",
+          "story": "A vehicle plunges into a gorge in Arunachal, and seven people die",
           "files": [
             "data/editions/2026-12-31-evening/india/15/slide-1.jpg",
             "data/editions/2026-12-31-evening/india/15/slide-2.jpg",
@@ -3919,7 +4095,7 @@
           ],
           "cover": "data/editions/2026-12-31-evening/india/15/slide-1.jpg",
           "small": "data/editions/2026-12-31-evening/india/15/small.jpg",
-          "drawn": "2026-12-31T15:34:35.520Z",
+          "drawn": "2026-12-31T15:38:21.011Z",
           "alts": "data/editions/2026-12-31-evening/india/15/alt.json",
           "caption": "data/editions/2026-12-31-evening/caption-india-15.txt",
           "commentOn": "",
@@ -3929,7 +4105,7 @@
         {
           "kind": "carousel",
           "id": "india-16",
-          "story": "ICICI App Services Hit By Outage. 'No Cyber-Breach,' Says Bank",
+          "story": "ICICI Bank’s app fails customers on New Year’s Eve, and many cannot log in",
           "files": [
             "data/editions/2026-12-31-evening/india/16/slide-1.jpg",
             "data/editions/2026-12-31-evening/india/16/slide-2.jpg",
@@ -3939,7 +4115,7 @@
           ],
           "cover": "data/editions/2026-12-31-evening/india/16/slide-1.jpg",
           "small": "data/editions/2026-12-31-evening/india/16/small.jpg",
-          "drawn": "2026-12-31T15:34:41.530Z",
+          "drawn": "2026-12-31T15:38:40.391Z",
           "alts": "data/editions/2026-12-31-evening/india/16/alt.json",
           "caption": "data/editions/2026-12-31-evening/caption-india-16.txt",
           "commentOn": "",
@@ -3949,7 +4125,7 @@
         {
           "kind": "carousel",
           "id": "india-17",
-          "story": "Mother dies after delivery, ‘newborn misses first feed’, hospital told to pay Rs 25 lakh",
+          "story": "A mother died after childbirth in Haryana; the hospital is to pay ₹25 lakh",
           "files": [
             "data/editions/2026-12-31-evening/india/17/slide-1.jpg",
             "data/editions/2026-12-31-evening/india/17/slide-2.jpg",
@@ -3957,7 +4133,7 @@
           ],
           "cover": "data/editions/2026-12-31-evening/india/17/slide-1.jpg",
           "small": "data/editions/2026-12-31-evening/india/17/small.jpg",
-          "drawn": "2026-12-31T15:34:44.775Z",
+          "drawn": "2026-12-31T15:40:11.253Z",
           "alts": "data/editions/2026-12-31-evening/india/17/alt.json",
           "caption": "data/editions/2026-12-31-evening/caption-india-17.txt",
           "commentOn": "",
@@ -3966,19 +4142,19 @@
         },
         {
           "kind": "carousel",
-          "id": "india-18",
-          "story": "Welcome 2027! Kiribati becomes first country to ring In New Year",
+          "id": "india-19",
+          "story": "A small ISRO launch in January will test the PSLV’s repaired third stage",
           "files": [
-            "data/editions/2026-12-31-evening/india/18/slide-1.jpg",
-            "data/editions/2026-12-31-evening/india/18/slide-2.jpg",
-            "data/editions/2026-12-31-evening/india/18/slide-3.jpg",
-            "data/editions/2026-12-31-evening/india/18/slide-4.jpg"
+            "data/editions/2026-12-31-evening/india/19/slide-1.jpg",
+            "data/editions/2026-12-31-evening/india/19/slide-2.jpg",
+            "data/editions/2026-12-31-evening/india/19/slide-3.jpg",
+            "data/editions/2026-12-31-evening/india/19/slide-4.jpg"
           ],
-          "cover": "data/editions/2026-12-31-evening/india/18/slide-1.jpg",
-          "small": "data/editions/2026-12-31-evening/india/18/small.jpg",
-          "drawn": "2026-12-31T15:34:49.077Z",
-          "alts": "data/editions/2026-12-31-evening/india/18/alt.json",
-          "caption": "data/editions/2026-12-31-evening/caption-india-18.txt",
+          "cover": "data/editions/2026-12-31-evening/india/19/slide-1.jpg",
+          "small": "data/editions/2026-12-31-evening/india/19/small.jpg",
+          "drawn": "2026-12-31T15:37:31.798Z",
+          "alts": "data/editions/2026-12-31-evening/india/19/alt.json",
+          "caption": "data/editions/2026-12-31-evening/caption-india-19.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -7770,7 +7946,7 @@
         },
         {
           "headline": "Iran warns it is ready for return to war as Trump said to mull resuming strikes",
-          "display": "Iran warns it is ready for return to war as Trump said to mull resuming strikes",
+          "display": "Iran says it is ready for war again as Trump weighs new strikes",
           "original": "Iran warns it is ready for return to war as Trump said to mull resuming strikes",
           "truncated": false,
           "lostAttribution": false,
@@ -7913,7 +8089,7 @@
           "articlePhotoError": "Reuters: the article declares no picture; The Straits Times: the article declares no picture; Dawn: the article declares no picture",
           "photoSmall": "620×349",
           "photo": {
-            "path": "work/photos/world/photo-world-21.jpg",
+            "path": "work/photos/world/own-2026-12-31-evening-world-20.jpg",
             "credit": "Photo: CBC",
             "license": "publisher",
             "pageUrl": "https://www.cbc.ca/news/world/iran-war-trump-strikes-9.7477890",
@@ -7926,7 +8102,120 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Iran warns it is ready for return to war as Trump said to mull resuming strikes”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Iran says it is ready for war again as Trump weighs new strikes”. The card carries the photograph published with the report.",
+          "theirHeadline": "Iran warns it is ready for return to war as Trump said to mull resuming strikes",
+          "ownHeadline": true,
+          "revised": 7,
+          "looked": [
+            {
+              "say": "Donald Trump met his top security officials at Mar-a-Lago, his club in Florida, on December 30, 2026 to weigh new strikes on Iran; officials say he has not made a decision.",
+              "from": [
+                "https://thehill.com/homenews/administration/6309246-trump-weighing-iran-strikes/",
+                "https://thedefensepost.com/2026/12/31/trump-aides-iran-strikes/"
+              ]
+            },
+            {
+              "say": "Iran's foreign minister, Abbas Araghchi, said on December 31, 2026 that his country is more ready for war than at any time before.",
+              "from": [
+                "https://aa.com.tr/en/us-israel-iran-war/iran-ready-for-war-has-capabilities-that-will-surprise-adversaries-foreign-minister-warns/4176696",
+                "https://www.turkiyetoday.com/region/iran-ready-for-war-forces-loaded-and-locked-araghchi-warns-us-3235627"
+              ]
+            },
+            {
+              "say": "Oil prices jumped by more than 5% on December 31, 2026 on the reports that Trump was weighing new strikes.",
+              "from": [
+                "https://globaleye24.com/news/oil-surges-on-fears-of-renewed-us-strikes-on-iran-7719",
+                "https://thecompanychronicle.com/story/iran-araghchi-locked-and-loaded-oil-december-31-2026"
+              ]
+            },
+            {
+              "say": "Before the crisis about 90 percent, nine-tenths, of the cooking gas India bought abroad came through the Strait of Hormuz.",
+              "from": [
+                "https://www.orfonline.org/expert-speak/one-narrow-strait-millions-of-cylinders-india-s-lpg-crisis",
+                "https://www.bairdmaritime.com/shipping/tankers/gas/india-us-lpg-imports-quadruple"
+              ]
+            }
+          ],
+          "ours": "Trump met his top security officials in Florida, and they say he has decided nothing; Iran’s ports are still blockaded.",
+          "coverLine": "Trump weighs new strikes",
+          "hook": "Trump talked of striking Iran again, and oil prices jumped.",
+          "send": "someone who follows the news",
+          "told": [
+            "He met his top security officials at his club in Florida on December 30, and they say he has decided nothing.",
+            "Iran's foreign minister answered a day later that his country is more ready for war than ever before.",
+            "The fighting had slowed, though Iran's ports are still blockaded and tankers have been hit near the Strait of Hormuz.",
+            "Nine-tenths of the cooking gas that India bought abroad used to come through there, so India is waiting too."
+          ],
+          "toldAt": "2026-12-31T15:40:25.551Z",
+          "whole": {
+            "news": "He met his top security officials at his club in Florida on December 30, and they say he has decided nothing.",
+            "matters": "Nine-tenths of the cooking gas that India bought abroad used to come through there, so India is waiting too."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "December",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "December 30",
+                  "t": "Trump meets his officials"
+                },
+                {
+                  "y": "December 31",
+                  "t": "Iran says it is ready"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 2,
+              "word": "ready",
+              "kind": "list",
+              "title": "Where it stands",
+              "items": [
+                {
+                  "label": "Trump: nothing decided"
+                },
+                {
+                  "label": "Iran: says it is ready"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "tankers",
+              "kind": "map",
+              "map": "world",
+              "marks": [
+                {
+                  "id": "om",
+                  "label": "Strait of Hormuz",
+                  "ll": [
+                    26.57,
+                    56.25
+                  ]
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "cooking",
+              "kind": "number",
+              "big": "Nine-tenths",
+              "small": "of the cooking gas India bought",
+              "icon": "flame",
+              "stay": true
+            }
+          ],
+          "pagesAt": "2026-12-31T15:41:00.060Z",
+          "picturePages": [
+            "now:https://thehill.com/homenews/administration/6309246-trump-weighing-iran-strikes/",
+            "now:https://www.newarab.com/news/trump-mulls-new-iran-strikes-more-tankers-hit-hormuz",
+            "now:https://www.turkiyetoday.com/region/iran-ready-for-war-forces-loaded-and-locked-araghchi-warns-us-3235627",
+            "now:https://aa.com.tr/en/us-israel-iran-war/iran-ready-for-war-has-capabilities-that-will-surprise-adversaries-foreign-minister-warns/4176696",
+            "now:https://www.tampafp.com/trump-weighs-new-airstrikes-on-iran-during-mar-a-lago-meeting-in-florida/"
+          ]
         }
       ],
       "posts": [
@@ -10999,7 +11288,7 @@
         {
           "kind": "carousel",
           "id": "world-20",
-          "story": "Iran warns it is ready for return to war as Trump said to mull resuming strikes",
+          "story": "Iran says it is ready for war again as Trump weighs new strikes",
           "files": [
             "data/editions/2026-12-31-evening/world/20/slide-1.jpg",
             "data/editions/2026-12-31-evening/world/20/slide-2.jpg",
@@ -11009,7 +11298,7 @@
           ],
           "cover": "data/editions/2026-12-31-evening/world/20/slide-1.jpg",
           "small": "data/editions/2026-12-31-evening/world/20/small.jpg",
-          "drawn": "2026-12-31T15:34:55.903Z",
+          "drawn": "2026-12-31T15:40:20.490Z",
           "alts": "data/editions/2026-12-31-evening/world/20/alt.json",
           "caption": "data/editions/2026-12-31-evening/caption-world-20.txt",
           "commentOn": "",
@@ -11232,7 +11521,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “India's GDP growth revised upwards to double digits for both FY22 and FY23”."
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “India's GDP growth revised upwards to double digits for both FY22 and FY23”.",
+          "withdrawn": "the government's own growth figures revised upwards, with nobody else asked about them"
         }
       ],
       "posts": [
@@ -11250,25 +11540,6 @@
           "drawn": "2026-12-31T12:15:37.020Z",
           "alts": "data/editions/2026-12-31-evening/business/1/alt.json",
           "caption": "data/editions/2026-12-31-evening/caption-business-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "business-2",
-          "story": "India's GDP growth revised upwards to double digits for both FY22 and FY23",
-          "files": [
-            "data/editions/2026-12-31-evening/business/2/slide-1.jpg",
-            "data/editions/2026-12-31-evening/business/2/slide-2.jpg",
-            "data/editions/2026-12-31-evening/business/2/slide-3.jpg",
-            "data/editions/2026-12-31-evening/business/2/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-31-evening/business/2/slide-1.jpg",
-          "small": "data/editions/2026-12-31-evening/business/2/small.jpg",
-          "drawn": "2026-12-31T15:35:00.015Z",
-          "alts": "data/editions/2026-12-31-evening/business/2/alt.json",
-          "caption": "data/editions/2026-12-31-evening/caption-business-2.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -12427,7 +12698,7 @@
         },
         {
           "headline": "England batter Asa Tribe could have lost some sight in his right eye without Christmas Eve surgery",
-          "display": "England batter Asa Tribe could have lost some sight in his right eye without Christmas Eve surgery",
+          "display": "A cricketer of 22 keeps his eyesight after surgery on Christmas Eve",
           "original": "England batter Asa Tribe could have lost some sight in his right eye without Christmas Eve surgery",
           "truncated": false,
           "lostAttribution": false,
@@ -12528,7 +12799,7 @@
           "score": 8.25,
           "addedAt": "2026-12-31T15:34:20.346Z",
           "photo": {
-            "path": "work/photos/sports/photo-sports-7.jpg",
+            "path": "work/photos/sports/own-2026-12-31-evening-sports-6.jpg",
             "credit": "Photo: BBC Sport",
             "license": "publisher",
             "pageUrl": "https://www.bbc.co.uk/sport/cricket/articles/cjzxx150rrpwo?at_medium=RSS&at_campaign=rss",
@@ -12541,7 +12812,105 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “England batter Asa Tribe could have lost some sight in his right eye without Christmas Eve surgery”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “A cricketer of 22 keeps his eyesight after surgery on Christmas Eve”. The card carries the photograph published with the report.",
+          "ours": "An infection in the sinuses reached the right eye of the batter from Jersey, who had made 56 on his Test debut.",
+          "revised": 7,
+          "theirHeadline": "England batter Asa Tribe could have lost some sight in his right eye without Christmas Eve surgery",
+          "ownHeadline": true,
+          "looked": [
+            {
+              "say": "Asa Tribe, 22, from Jersey, began to feel unwell on December 23, 2026, three days before the second Test, and an infection in his sinuses led to surgery.",
+              "from": [
+                "https://sports.yahoo.com/cricket/articles/tribe-could-lost-sight-eye-062402539.html",
+                "https://www.skysports.com/cricket/news/13628837/asa-tribe-england-batter-reveals-he-was-at-risk-of-losing-some-sight-before-emergency-surgery-on-christmas-eve-during-tour-of-south-africa"
+              ]
+            },
+            {
+              "say": "The operation in Johannesburg was planned for 7.30 am on Christmas Day and was brought forward to 5 pm on Christmas Eve after he told doctors he could barely see from his right eye.",
+              "from": [
+                "https://sports.yahoo.com/cricket/articles/tribe-could-lost-sight-eye-062402539.html",
+                "https://www.skysports.com/cricket/news/13628837/asa-tribe-england-batter-reveals-he-was-at-risk-of-losing-some-sight-before-emergency-surgery-on-christmas-eve-during-tour-of-south-africa"
+              ]
+            },
+            {
+              "say": "He says that waiting longer could have cost him some of his sight; he is expected to recover fully, and his tour of South Africa is over.",
+              "from": [
+                "https://sports.yahoo.com/cricket/articles/tribe-could-lost-sight-eye-062402539.html",
+                "https://www.espn.com/cricket/story/_/id/50877670/sa-vs-eng-2nd-test-asa-tribe-ruled-south-africa-tour-eye-operation"
+              ]
+            }
+          ],
+          "coverLine": "Surgery on Christmas Eve",
+          "hook": "Asa Tribe made fifty for England, then began losing his sight.",
+          "send": "someone who loves cricket",
+          "told": [
+            "The batter from Jersey is 22, and on December 23 an infection in his sinuses reached his right eye.",
+            "Doctors in Johannesburg planned to operate on Christmas morning.",
+            "But he told them he could barely see, so they did it that same evening, on Christmas Eve.",
+            "He says waiting could have cost him some of his sight, and he is expected to recover fully."
+          ],
+          "toldAt": "2026-12-31T15:39:48.517Z",
+          "whole": {
+            "news": "But he told them he could barely see, so they did it that same evening, on Christmas Eve.",
+            "matters": "He says waiting could have cost him some of his sight, and he is expected to recover fully."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "December",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "December 23",
+                  "t": "He begins to feel unwell"
+                },
+                {
+                  "y": "Christmas Eve",
+                  "t": "The operation"
+                }
+              ],
+              "stay": true
+            },
+            {
+              "say": 2,
+              "word": "Christmas",
+              "kind": "number",
+              "big": "7.30 am",
+              "small": "on Christmas Day: the first plan",
+              "icon": "clock"
+            },
+            {
+              "say": 3,
+              "word": "evening",
+              "kind": "number",
+              "big": "5 pm",
+              "small": "on Christmas Eve",
+              "icon": "clock"
+            },
+            {
+              "say": 4,
+              "word": "recover",
+              "kind": "list",
+              "title": "What comes next",
+              "items": [
+                {
+                  "label": "A full recovery is expected"
+                },
+                {
+                  "label": "His tour is over"
+                }
+              ],
+              "stay": true
+            }
+          ],
+          "pagesAt": "2026-12-31T15:40:49.521Z",
+          "picturePages": [
+            "now:https://sports.yahoo.com/cricket/articles/tribe-could-lost-sight-eye-062402539.html",
+            "now:https://www.skysports.com/cricket/news/13628837/asa-tribe-england-batter-reveals-he-was-at-risk-of-losing-some-sight-before-emergency-surgery-on-christmas-eve-during-tour-of-south-africa",
+            "now:https://www.espn.com/cricket/story/_/id/50877670/sa-vs-eng-2nd-test-asa-tribe-ruled-south-africa-tour-eye-operation",
+            "now:https://www.itv.com/news/channel/2026-12-26/cricketer-out-of-test-series-after-christmas-eve-eye-surgery",
+            "now:https://www.skysports.com/cricket/news/13627356/south-africa-vs-england-cricket-asa-tribe-ruled-out-of-rest-of-test-series-after-illness-and-eye-surgery"
+          ]
         }
       ],
       "posts": [
@@ -13617,7 +13986,7 @@
         {
           "kind": "carousel",
           "id": "sports-6",
-          "story": "England batter Asa Tribe could have lost some sight in his right eye without Christmas Eve surgery",
+          "story": "A cricketer of 22 keeps his eyesight after surgery on Christmas Eve",
           "files": [
             "data/editions/2026-12-31-evening/sports/6/slide-1.jpg",
             "data/editions/2026-12-31-evening/sports/6/slide-2.jpg",
@@ -13627,7 +13996,7 @@
           ],
           "cover": "data/editions/2026-12-31-evening/sports/6/slide-1.jpg",
           "small": "data/editions/2026-12-31-evening/sports/6/small.jpg",
-          "drawn": "2026-12-31T15:35:06.351Z",
+          "drawn": "2026-12-31T15:40:03.297Z",
           "alts": "data/editions/2026-12-31-evening/sports/6/alt.json",
           "caption": "data/editions/2026-12-31-evening/caption-sports-6.txt",
           "commentOn": "",
@@ -14146,7 +14515,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Trump signs 15-year ban on China-linked connected vehicle technology”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Trump signs 15-year ban on China-linked connected vehicle technology”. The card carries the photograph published with the report.",
+          "withdrawn": "told already: America closes its market to Chinese cars"
         }
       ],
       "posts": [
@@ -14432,26 +14802,6 @@
               "Where and when, on the first picture"
             ]
           }
-        },
-        {
-          "kind": "carousel",
-          "id": "tech-2",
-          "story": "Trump signs 15-year ban on China-linked connected vehicle technology",
-          "files": [
-            "data/editions/2026-12-31-evening/tech/2/slide-1.jpg",
-            "data/editions/2026-12-31-evening/tech/2/slide-2.jpg",
-            "data/editions/2026-12-31-evening/tech/2/slide-3.jpg",
-            "data/editions/2026-12-31-evening/tech/2/slide-4.jpg",
-            "data/editions/2026-12-31-evening/tech/2/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-31-evening/tech/2/slide-1.jpg",
-          "small": "data/editions/2026-12-31-evening/tech/2/small.jpg",
-          "drawn": "2026-12-31T15:35:12.803Z",
-          "alts": "data/editions/2026-12-31-evening/tech/2/alt.json",
-          "caption": "data/editions/2026-12-31-evening/caption-tech-2.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
         }
       ]
     },
@@ -14549,30 +14899,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Zika virus in South Africa: SA health authorities virus confirm infection from traveller from Vietnam”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Zika virus in South Africa: SA health authorities virus confirm infection from traveller from Vietnam”. The card carries the photograph published with the report.",
+          "withdrawn": "one traveller's case, from one newsroom, with no spread"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "science-1",
-          "story": "Zika virus in South Africa: SA health authorities virus confirm infection from traveller from Vietnam",
-          "files": [
-            "data/editions/2026-12-31-evening/science/1/slide-1.jpg",
-            "data/editions/2026-12-31-evening/science/1/slide-2.jpg",
-            "data/editions/2026-12-31-evening/science/1/slide-3.jpg",
-            "data/editions/2026-12-31-evening/science/1/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-31-evening/science/1/slide-1.jpg",
-          "small": "data/editions/2026-12-31-evening/science/1/small.jpg",
-          "drawn": "2026-12-31T15:35:17.411Z",
-          "alts": "data/editions/2026-12-31-evening/science/1/alt.json",
-          "caption": "data/editions/2026-12-31-evening/caption-science-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
@@ -14584,30 +14915,28 @@
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: also carried by ThePrint — not counted as corroboration.",
     "INDIA: no photo — no picture — the owner’s choice",
-    "INDIA: \"At least 65 people killed in avalanche in In…\" — The headline states this as fact; Al Jazeera reports it as somebody’s claim: “Updates: Avalanche in Indian-administered Kashmir kills at least 65 people”.",
-    "INDIA: \"At least 65 people killed in avalanche in In…\" — The headline says 65 killed; CNA says 60. Figures like this move — check which is latest.",
-    "INDIA: \"7 killed, 4 injured as Tata Sumo meets with …\" — The headline keeps this as somebody’s account; India Today states it as fact: “6-year-old among 7 killed as SUV collides with dumper in Arunachal Pradesh”.",
-    "INDIA: \"ICICI App Services Hit By Outage. 'No Cyber-…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “ICICI Bank latest to face digital outage; disruption affects bank’s mobile app, internet banking services”.",
-    "INDIA: \"Mother dies after delivery, ‘newborn misses …\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Haryana woman dies after childbirth; hospital ordered to pay Rs 25 lakh”.",
+    "INDIA: \"A vehicle plunges into a gorge in Arunachal,…\" — The headline keeps this as somebody’s account; India Today states it as fact: “6-year-old among 7 killed as SUV collides with dumper in Arunachal Pradesh”.",
+    "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: \"ICICI Bank’s app fails customers on New Year…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “ICICI Bank latest to face digital outage; disruption affects bank’s mobile app, internet banking services”.",
+    "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: \"A mother died after childbirth in Haryana; t…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Haryana woman dies after childbirth; hospital ordered to pay Rs 25 lakh”.",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: \"An earthquake damages 35 homes in Indonesia …\" — The headline keeps this as somebody’s account; CNA states it as fact: “Magnitude 6.0 earthquake strikes off Indonesia's Java island”.",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
     "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INTERNATIONAL: also carried by The Straits Times, Dawn — not counted as corroboration.",
-    "INTERNATIONAL: \"Iran warns it is ready for return to war as …\" — Reuters and Dawn and The Straits Times carry the same sentence word for word — probably one agency report, so that is one source, not 3.",
+    "INTERNATIONAL: \"Iran says it is ready for war again as Trump…\" — Reuters and Dawn and The Straits Times carry the same sentence word for word — probably one agency report, so that is one source, not 3.",
     "INTERNATIONAL: the only picture any outlet offered is 620×349 — smaller than the card, so it will look soft.",
     "BUSINESS: no photo — no picture — the owner’s choice",
-    "BUSINESS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "SPORTS: \"Sir Kane: Williamson is New Zealand’s second…\" — The headline keeps this as somebody’s account; Dawn states it as fact: “Williamson to receive knighthood in New Zealand New Year Honours”.",
     "ENTERTAINMENT: no photo — no picture — the owner’s choice",
     "TECHNOLOGY: \"A cyberattack cost Australia’s biggest super…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: \"A cyberattack cost Australia’s biggest super…\" — The headline says “massive” — a verdict on the event.",
     "TECHNOLOGY: no photo — no picture — the owner’s choice",
-    "TECHNOLOGY: \"Trump signs 15-year ban on China-linked conn…\" has only ONE newsroom behind it.",
-    "SCIENCE & HEALTH: \"Zika virus in South Africa: SA health author…\" has only ONE newsroom behind it.",
-    "13 of 43 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "6 of 39 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "toppedAt": "2026-12-31T15:34:20.346Z",
-  "revisedAt": "2026-12-31T14:31:09.402Z",
-  "checkedAt": "2026-12-31T14:25:31.856Z"
+  "toppedAt": "2026-12-31T15:37:27.705Z",
+  "revisedAt": "2026-12-31T15:40:25.551Z",
+  "checkedAt": "2026-12-31T15:37:27.705Z"
 }
