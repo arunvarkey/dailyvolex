@@ -424,18 +424,19 @@
           "backdrop": null,
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “The US closes its market to China’s car makers as their exports break records”. The card carries the photograph published with the report.",
           "ours": "The law takes effect on January 1, covers any company tied to China, and is meant to last until at least 2042.",
-          "revised": 7,
+          "revised": 8,
           "theirHeadline": "Trump signs legislation to ban Chinese cars from US market",
           "ownHeadline": true,
-          "pagesAt": "2026-12-31T05:33:20.695Z",
+          "pagesAt": "2026-12-31T06:06:15.215Z",
           "picturePages": [
             "now:https://www.straitstimes.com/world/united-states/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042",
-            "now:https://www.cnbc.com/2026/12/17/connected-vehicle-security-act-china-us-car-restrictions.html",
+            "now:https://newsbytesapp.com/news/business/trump-bans-chinese-cars-heavy-duty-trucks-busses/story",
             "now:https://thenextweb.com/news/us-ban-chinese-cars-connected-vehicle-security-act-congress",
-            "now:https://wtvbam.com/2026/12/30/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042/",
-            "now:https://www.caixinglobal.com/2026-12-11/chart-of-the-day-chinas-car-exports-top-10-million-for-first-time-102514238.html",
-            "https://carnewschina.com/2026/12/12/china-summons-gm-over-proposed-us-ban-on-chinese-cars/",
-            "now:https://insiderpaper.com/china-annual-vehicle-exports-top-10-million-for-first-time-industry-group/"
+            "now:https://www.cnbc.com/2026/12/17/connected-vehicle-security-act-china-us-car-restrictions.html",
+            "now:https://insiderpaper.com/china-annual-vehicle-exports-top-10-million-for-first-time-industry-group/",
+            "https://en.wikipedia.org/wiki/BYD_Explorer_No._1",
+            "https://anewz.tv/world/world-news/28047/chinas-vehicle-exports-hit-record-10-million/news",
+            "https://carnews.co.ke/china-overtakes-japan-as-worlds-top-vehicle-exporter/"
           ],
           "looked": [
             {
@@ -465,15 +466,15 @@
           "ask": "Would you buy a Chinese car?",
           "send": "someone buying a new car",
           "told": [
-            "The law starts on January 1, and no company tied to China may build, bring in or sell a car there, not even through a partner.",
-            "Few of them reach American drivers now, because high tariffs already keep them out, yet both parties wanted the door locked.",
-            "They spoke of national security, since new cars are linked to the internet, and of American jobs, while China calls the law economic coercion.",
-            "The rest of the world is buying: China sent more than 10 million vehicles abroad in 2026, for the first time."
+            "From January 1, no company tied to China may build, import or sell a car there, not even through a partner.",
+            "Few reach American drivers now, because of high tariffs, yet both parties wanted the door locked.",
+            "They spoke of American jobs, and of security, since new cars are linked to the internet.",
+            "China calls the law economic coercion, but the world is buying: it sent more than 10 million vehicles abroad in 2026, for the first time."
           ],
-          "toldAt": "2026-12-31T05:33:38.918Z",
+          "toldAt": "2026-12-31T06:06:15.030Z",
           "whole": {
-            "news": "The law starts on January 1, and no company tied to China may build, bring in or sell a car there, not even through a partner.",
-            "matters": "The rest of the world is buying: China sent more than 10 million vehicles abroad in 2026, for the first time."
+            "news": "From January 1, no company tied to China may build, import or sell a car there, not even through a partner.",
+            "matters": "China calls the law economic coercion, but the world is buying: it sent more than 10 million vehicles abroad in 2026, for the first time."
           },
           "scenes": [
             {
@@ -487,7 +488,7 @@
                   "label": "Building them in the US"
                 },
                 {
-                  "label": "Bringing them in"
+                  "label": "Importing them"
                 },
                 {
                   "label": "Selling them"
@@ -496,16 +497,16 @@
             },
             {
               "say": 3,
-              "word": "security",
+              "word": "jobs",
               "stay": true,
               "kind": "list",
               "title": "Why, say the lawmakers",
               "items": [
                 {
-                  "label": "National security"
+                  "label": "American jobs"
                 },
                 {
-                  "label": "American jobs"
+                  "label": "National security"
                 }
               ]
             },
@@ -537,6 +538,13 @@
               "page": "https://carnewschina.com/2026/12/12/china-summons-gm-over-proposed-us-ban-on-chinese-cars/",
               "file": true
             }
+          ],
+          "photoPassed": [
+            "https://carnewschina.com/wp-content/uploads/2026/12/china-summons-gm-over-proposed-us-ban-on-chinese-cars-f4d876_webhook_1500x900_q85_1797104149.jpg"
+          ],
+          "photoPassedLooks": [
+            "acaf0d2f6b293f24",
+            "4d4d4e4dca5c7e4a"
           ]
         }
       ],
@@ -762,6 +770,6 @@
     "also carried by The Straits Times — not counted as corroboration.",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-31T06:05:02.890Z",
+  "revisedAt": "2026-12-31T06:06:15.032Z",
   "checkedAt": "2026-12-31T05:30:58.985Z"
 }
