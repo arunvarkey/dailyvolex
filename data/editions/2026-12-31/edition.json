@@ -4526,14 +4526,13 @@
             "Its forces said the ships had switched off their trackers, entered waters it forbids, and hit mines.",
             "The United States has called such claims a lie, and the office that tracks attacks at sea has confirmed no mine.",
             "What it did report was a tanker struck by something unknown, with everyone on board safe.",
-            "Five Indians were on a gas carrier hit in the same strait days before Christmas, all of them unharmed.",
-            "Before the crisis, about nine-tenths of the cooking gas India bought abroad came that way."
+            "Five Indians were on a gas carrier hit in the same strait days before Christmas, all of them unharmed."
           ],
           "whole": {
             "news": "Its forces said the ships had switched off their trackers, entered waters it forbids, and hit mines.",
-            "matters": "Before the crisis, about nine-tenths of the cooking gas India bought abroad came that way."
+            "matters": "Five Indians were on a gas carrier hit in the same strait days before Christmas, all of them unharmed."
           },
-          "toldAt": "2026-12-31T04:36:21.413Z",
+          "toldAt": "2026-12-31T05:17:25.108Z",
           "looked": [
             {
               "say": "Iran's navy said four tankers hit mines and caught fire east of the Strait of Hormuz overnight to December 30, 2026, and the Revolutionary Guards claimed two more: six in all, within a day.",
@@ -4580,14 +4579,12 @@
           ],
           "send": "someone with family at sea",
           "picturePages": [
-            "https://thedefensepost.com/2026/12/30/iran-hormuz-tankers-mines/",
-            "https://www.aninews.in/news/world/middle-east/iran-claims-tankers-hit-mines-and-caught-fire-near-strait-of-hormuz-warns-shipping-firms20261230131428/",
-            "https://www.tribuneindia.com/news/world/tanker-hit-by-projectile-in-strait-of-hormuz-ukmto-reports-crew-safe",
-            "https://aa.com.tr/en/middle-east/tanker-struck-by-unknown-projectile-in-strait-of-hormuz-ukmto/4175143",
-            "https://www.arabnews.pk/middle-east/tanker-hit-by-projectile-during-strait-of-hormuz-transit-ukmto-says-3011444",
-            "https://www.marineinsight.com/lpg-tanker-indian-seafarers-projectile-strait-hormuz/",
-            "https://www.tribuneindia.com/news/india/lpg-tanker-carrying-5-indians-struck-by-projectile-in-strait-of-hormuz-crew-safe/",
-            "https://www.marinelink.com/news/lng-tanker-hit-hormuz-iran-reports-two-545066"
+            "now:https://gulfnews.com/world/mena/us-iran-war-what-uae-residents-need-to-know-today-dec-30-2026-as-tanker-attacks-spread-1.500800225",
+            "now:https://3news.com/news/world/iran-hormuz-tanker-mines-oil-falls",
+            "now:https://gcaptain.com/u-s-destroys-another-iranian-mine-laying-drone-days-after-trump-administration-dismisses-hormuz-mine-threat/",
+            "now:https://www.anews.com.tr/world/2026/12/30/tanker-struck-by-unknown-projectile-in-strait-of-hormuz-ukmto",
+            "now:https://thursdaytimes.com/2026/12/14/news/international/tanker-hit-by-projectile-leaving-hormuz-us-disputes-iran-mine-claims/",
+            "now:https://abcnews.com/International/live-updates/iran-live-updates-kuwaits-army-reports-fresh-drone/?id=138898700"
           ],
           "scenes": [
             {
@@ -4597,7 +4594,7 @@
               "map": "world",
               "marks": [
                 {
-                  "id": "om",
+                  "id": "ir",
                   "label": "Strait of Hormuz",
                   "ll": [
                     26.57,
@@ -4609,6 +4606,7 @@
             {
               "say": 2,
               "word": "lie",
+              "stay": true,
               "kind": "list",
               "title": "Two accounts",
               "items": [
@@ -4626,18 +4624,11 @@
             {
               "say": 4,
               "word": "gas",
+              "stay": true,
               "kind": "number",
               "big": "5 Indians",
               "small": "on a gas tanker, all unharmed",
               "icon": "ship"
-            },
-            {
-              "say": 5,
-              "word": "nine-tenths",
-              "kind": "number",
-              "big": "About 90%",
-              "small": "of the cooking gas India imported",
-              "icon": "flame"
             }
           ],
           "byHand": true,
@@ -4669,7 +4660,19 @@
               "page": "https://www.marinelink.com/news/lng-tanker-hit-hormuz-iran-reports-two-545066",
               "file": true
             }
-          ]
+          ],
+          "photoPassed": [
+            "https://images.marinelink.com/images/maritime/w800/wojciech-wrzesie-175626.jpeg",
+            "https://www.marineinsight.com/wp-content/uploads/2026/12/LPG-Tanker-hit.jpg"
+          ],
+          "photoPassedLooks": [
+            "0f07071f1f1f173e",
+            "0707071fbb3d3b3f",
+            "020c0818f0f0e0e0",
+            "02020608d8c8c880"
+          ],
+          "revised": 1,
+          "pagesAt": "2026-12-31T05:17:25.319Z"
         }
       ],
       "posts": [
@@ -6463,6 +6466,6 @@
     "5 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T04:59:24.637Z",
-  "revisedAt": "2026-12-31T05:16:30.251Z",
+  "revisedAt": "2026-12-31T05:17:25.110Z",
   "checkedAt": "2026-12-31T04:59:24.637Z"
 }
