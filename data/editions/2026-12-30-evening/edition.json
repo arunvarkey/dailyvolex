@@ -4444,7 +4444,7 @@
           "backdrop": "editorial",
           "where": "none",
           "moving": {
-            "at": "2026-12-31T01:40:31.576Z",
+            "at": "2026-12-31T02:00:20.056Z",
             "made": "india-25-moving"
           },
           "hadPictures": [
@@ -4456,6 +4456,26 @@
             {
               "url": "https://cdn.siasat.com/wp-content/uploads/2026/12/Telangana-Legislative-Assembly-Winter-session.jpg",
               "page": "https://www.siasat.com/telangana-assembly-adopts-resolution-against-delimitation-bill-3610632/",
+              "file": true
+            },
+            {
+              "url": "https://www.aljazeera.com/wp-content/uploads/2024/06/2024-06-01T015607Z_812645529_RC2128AF180O_RTRMADP_3_INDIA-ELECTION-1717239235.jpg",
+              "page": "https://www.aljazeera.com/gallery/2024/6/1/photos-india-votes-in-last-phase-of-worlds-largest-electoral-exercise",
+              "file": true
+            },
+            {
+              "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Glimpses_of_the_new_Parliament_Building%2C_in_New_Delhi_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+              "page": "https://en.wikipedia.org/wiki/New_Parliament_House%2C_New_Delhi",
+              "file": true
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Side_view_of_the_New_%26_Old_Parliament.jpg/1920px-Side_view_of_the_New_%26_Old_Parliament.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/New_Parliament_House%2C_New_Delhi",
+              "file": true
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/PM_lighting_the_lamp_at_the_inauguration_of_New_Parliament_Building%2C_in_New_Delhi_on_May_28%2C_2023.jpg/1920px-PM_lighting_the_lamp_at_the_inauguration_of_New_Parliament_Building%2C_in_New_Delhi_on_May_28%2C_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/New_Parliament_House%2C_New_Delhi",
               "file": true
             }
           ],
@@ -5891,14 +5911,14 @@
           "small": "data/editions/2026-12-30-evening/india/25/moving-cover-small.jpg",
           "caption": "data/editions/2026-12-30-evening/caption-india-25-moving.txt",
           "alts": "",
-          "coverKey": "1|543 seats to 850",
-          "drawn": "2026-12-31T01:40:31.576Z",
-          "seconds": 40,
+          "coverKey": "1|Up to 850 seats",
+          "drawn": "2026-12-31T02:00:20.056Z",
+          "seconds": 39,
           "checked": null,
           "motion": {
-            "made": "2026-12-31T01:40:31.576Z",
+            "made": "2026-12-31T02:00:20.056Z",
             "script": "Each state is to get half as many Lok Sabha seats again: Kerala goes from 20 to 30, and Uttar Pradesh from 80 to 120.",
-            "headline": "India sets up a commission to redraw its election map, with up to 850 seats",
+            "headline": "Lok Sabha may grow to 850 seats; a retired judge has two years to draw them",
             "figures": [
               "850"
             ],
@@ -5907,7 +5927,8 @@
             "cut": 3,
             "form": 24,
             "signOff": "Is that fair to your state?",
-            "asked": "[null,null,null,{\"where\":\"none\"}]",
+            "asked": "[\"View_of_Lok_Sabha_chamber\",[{\"match\":\"View_of_Lok_Sabha_chamber\",\"say\":0,\"again\":true},{\"match\":\"2133165-telangana-assembly\",\"say\":4,\"word\":\"Telangana\",\"again\":true},{\"match\":\"Telangana-Legislative-Assembly-Winter-session\",\"say\":4,\"word\":\"assembly\",\"again\":true}],null,{\"where\":\"none\"}]",
+            "pagesAt": "2026-12-31T01:42:02.489Z",
             "send": "someone in Kerala",
             "better": [
               "A drawing that names somebody stays up until the voice has finished with them",
@@ -5917,91 +5938,109 @@
               "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
             ],
             "measured": {
-              "shot": 3.36,
-              "wpm": 162,
-              "sharp": 1500,
+              "shot": 3.28,
+              "wpm": 161,
+              "sharp": 1280,
               "asks": 2,
-              "mine": 0.25,
+              "mine": 0.39,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 10.01,
+              "stir": 8.9,
               "quiet": false
             },
             "hook": "India set up a commission to redraw its voting areas.",
-            "heard": 1,
-            "look": "paper",
+            "heard": 0.9603070175438596,
+            "look": "top",
             "mood": "justice",
             "music": "news bed, standard",
             "shown": [
               [
                 0,
-                0
+                6
               ],
               [
-                3.6,
-                1
-              ],
-              [
-                6.8,
-                0
-              ],
-              [
-                9.3,
-                1
-              ],
-              [
-                12.5,
+                4,
                 2
               ],
               [
-                14.3,
-                2
-              ],
-              [
-                16,
+                6.2,
                 3
               ],
               [
-                19.1,
+                8.4,
+                7
+              ],
+              [
+                11.2,
+                7
+              ],
+              [
+                13.8,
+                8
+              ],
+              [
+                17,
+                4
+              ],
+              [
+                19.5,
+                5
+              ],
+              [
+                21.2,
+                5
+              ],
+              [
+                23.4,
+                9
+              ],
+              [
+                26.3,
+                9
+              ],
+              [
+                29,
                 0
               ],
               [
-                21.6,
+                32.3,
                 1
               ],
               [
-                23.9,
-                4
-              ],
-              [
-                27.3,
-                4
-              ],
-              [
-                30.1,
-                2
-              ],
-              [
-                32.8,
-                0
-              ],
-              [
-                35,
-                0
+                34.2,
+                1
               ]
             ],
             "partsAt": [
               0.4,
-              4,
-              11.8,
-              20.8,
-              30.1
+              4.3,
+              11.2,
+              20.6,
+              29
             ],
-            "narration": "India set up a commission to redraw its voting areas. Satish Chandra Sharma, a retired Supreme Court judge, heads it and has two years to finish, under a law passed in December. That law lets the Lok Sabha grow from 543 seats to as many as 850, with a third of them kept for women. Each state is to get half as many seats again, so Kerala goes from 20 to 30, and Uttar Pradesh from 80 to 120. Telangana says the gap grows and the south loses weight, and its assembly voted against the law on December 30.",
+            "narration": "India set up a commission to redraw its voting areas. Satish Chandra Sharma, a retired Supreme Court judge, heads it and has two years to finish. A law passed in December lets the Lok Sabha grow from 543 seats to as many as 850, with a third of them kept for women. Each state is to get half as many seats again, so Kerala goes from 20 to 30, and Uttar Pradesh from 80 to 120. Telangana says that the south loses weight by this, and its assembly voted against the law on December 30.",
             "scenes": [
+              {
+                "say": 1,
+                "word": "heads",
+                "stay": true,
+                "kind": "list",
+                "title": "The commission",
+                "items": [
+                  {
+                    "label": "Set up on December 30"
+                  },
+                  {
+                    "label": "Headed by a retired judge"
+                  },
+                  {
+                    "label": "Two years to finish"
+                  }
+                ]
+              },
               {
                 "say": 2,
                 "word": "543",
@@ -6042,6 +6081,34 @@
                 "file": true
               },
               {
+                "url": "https://www.aljazeera.com/wp-content/uploads/2024/06/2024-06-01T015607Z_812645529_RC2128AF180O_RTRMADP_3_INDIA-ELECTION-1717239235.jpg",
+                "pageUrl": "https://www.aljazeera.com/gallery/2024/6/1/photos-india-votes-in-last-phase-of-worlds-largest-electoral-exercise",
+                "look": "270505060f0e0c0e",
+                "middle": "4726060616952e0e",
+                "file": true
+              },
+              {
+                "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Glimpses_of_the_new_Parliament_Building%2C_in_New_Delhi_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+                "pageUrl": "https://en.wikipedia.org/wiki/New_Parliament_House%2C_New_Delhi",
+                "look": "f86076a70b071d1d",
+                "middle": "f8c4d7270d072c1e",
+                "file": true
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Side_view_of_the_New_%26_Old_Parliament.jpg/1920px-Side_view_of_the_New_%26_Old_Parliament.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/New_Parliament_House%2C_New_Delhi",
+                "look": "a3e3e3e3e3c3c6c7",
+                "middle": "4840e0c04088b383",
+                "file": true
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/PM_lighting_the_lamp_at_the_inauguration_of_New_Parliament_Building%2C_in_New_Delhi_on_May_28%2C_2023.jpg/1920px-PM_lighting_the_lamp_at_the_inauguration_of_New_Parliament_Building%2C_in_New_Delhi_on_May_28%2C_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/New_Parliament_House%2C_New_Delhi",
+                "look": "be6f6d6d7d6d8b8b",
+                "middle": "3f6f3d6d7d6dcd8b",
+                "file": true
+              },
+              {
                 "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/View_of_Lok_Sabha_chamber_in_the_New_Parliament_building%2C_New_Delhi.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
                 "pageUrl": "https://en.wikipedia.org/wiki/Lok_Sabha",
                 "look": "cc4d2b33b38f0f8e",
@@ -6051,8 +6118,10 @@
               }
             ],
             "ear": {
-              "heard": 1,
-              "bad": []
+              "heard": 0.892,
+              "bad": [
+                "a line is not clear: “Each state is to get half as many seats again, so Kerala goes from 20 to 30, and Uttar Pradesh from 80 to 120.”"
+              ]
             },
             "tries": 1
           }
@@ -17366,6 +17435,6 @@
     "5 of 47 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T01:24:51.976Z",
-  "revisedAt": "2026-12-31T01:42:09.754Z",
+  "revisedAt": "2026-12-31T02:00:20.056Z",
   "checkedAt": "2026-12-31T01:24:51.976Z"
 }
