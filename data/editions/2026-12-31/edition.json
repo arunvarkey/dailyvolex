@@ -1750,12 +1750,12 @@
           "ask": "Have you ever seen Dal Lake frozen?",
           "send": "someone who loves Kashmir",
           "picturePages": [
-            "https://www.business-standard.com/amp/india-news/dal-lake-freezes-as-srinagar-records-coldest-night-of-this-winter-126122900390_1.html",
-            "https://www.greaterkashmir.com/srinagar/dal-lake-freezes-as-srinagar-records-this-winters-coldest-night-12959632",
-            "https://kashmirreader.com/2026/12/30/srinagar-records-seasons-coldest-night-at-minus-8-3c-dal-wular-lakes-freeze/",
-            "https://www.tribuneindia.com/news/j-k/sub-zero-chill-grips-kashmir-icy-roads-frozen-pipes-disrupt-daily-life/",
-            "https://www.etvbharat.com/en/bharat/kashmir-weather-snowfall-dal-lake-freezes-srinagar-records-4th-lowest-december-temperature-in-history-kupwara-breaks-all-time-record-enn26123001218",
-            "https://www.aninews.in/news/entertainment/out-of-box/parts-of-dal-lake-freeze-amid-intense-cold-shikara-operations-disrupted20261229111441/"
+            "now:https://gulfnews.com/world/asia/india/kashmirs-dal-lake-freezes-as-severe-winter-cold-grips-valley-1.500800281",
+            "now:https://www.greaterkashmir.com/srinagar/dal-lake-freezes-as-srinagar-records-this-winters-coldest-night-12959632",
+            "now:https://kashmirreader.com/2026/12/31/sub-zero-chill-grips-kashmir/",
+            "now:https://www.aninews.in/news/entertainment/out-of-box/parts-of-dal-lake-freeze-amid-intense-cold-shikara-operations-disrupted20261229111441/",
+            "now:https://www.business-standard.com/amp/india-news/dal-lake-freezes-as-srinagar-records-coldest-night-of-this-winter-126122900390_1.html",
+            "now:https://www.dailyexcelsior.com/dal-lake-freezes-as-srinagar-records-this-winters-coldest-night"
           ],
           "scenes": [
             {
@@ -1778,6 +1778,7 @@
             {
               "say": 4,
               "word": "40",
+              "stay": true,
               "kind": "number",
               "big": "40 days",
               "small": "of Chillai Kalan, from December 21",
@@ -1821,7 +1822,35 @@
           "photoPassedLooks": [
             "4fae2d4a6765d5a3",
             "37c7ce49c2c32564"
-          ]
+          ],
+          "pagesAt": "2026-12-31T02:51:55.168Z",
+          "pictureAt": [
+            {
+              "match": "dal-lake-2026-12-30-09-48-39",
+              "say": 0,
+              "again": true
+            },
+            {
+              "match": "dal_lake_freeze-2026-12-29",
+              "say": 1,
+              "word": "Boatmen",
+              "again": true
+            },
+            {
+              "match": "2133291-dsc4754",
+              "say": 3,
+              "word": "Water",
+              "again": true
+            },
+            {
+              "match": "Chillai-Kalan-Begins-1",
+              "say": 4,
+              "word": "All",
+              "again": true
+            }
+          ],
+          "where": "Dal Lake · December 30",
+          "openWith": "dal-lake-2026-12-30-09-48-39"
         }
       ],
       "posts": [
