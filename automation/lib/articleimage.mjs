@@ -78,7 +78,7 @@ const NO_PICTURE_OF_ITS_OWN = new RegExp([
   /* …or a frame of anybody's video, saved off a screen:
      ".../2026/12/Screenshot-2026-12-09-at-13.01.27-1796821401.png" was the
      picture of a spokesman on 2026-12-09, enlarged until it blurred. */
-  '(?:^|[/_-])screen[-_ ]?shot[-_ ]?\\d{4}',   // "…/31e13d41-screenshot-2026-12-29-104240.webp": a frame of a speech, in Bangladesh's Reel (2026-12-29)
+  '(?:^|[/_-])screen(?:[-_ ]|%20)?shot(?:[-_ ]|%20)?\\d{4}',   // "…/31e13d41-screenshot-2026-12-29-104240.webp": a frame of a speech, in Bangladesh's Reel (2026-12-29)
 ].join('|'), 'i');
 
 /* …and the newsrooms whose every picture is a graphic with their name on it:
