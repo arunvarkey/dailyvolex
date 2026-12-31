@@ -1788,16 +1788,7 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "moving": {
-            "at": "2026-12-31T02:50:58.202Z",
-            "made": "india-10-moving"
-          },
           "hadPictures": [
-            {
-              "url": "https://imgs.etvbharat.com/etvbharat/prod-images/30-12-2026/1200-675-28467914-889-28467914-1798607281026.jpg",
-              "page": "https://www.etvbharat.com/en/bharat/kashmir-weather-snowfall-dal-lake-freezes-srinagar-records-4th-lowest-december-temperature-in-history-kupwara-breaks-all-time-record-enn26123001218",
-              "file": true
-            },
             {
               "url": "https://www.deccanchronicle.com/h-upload/2026/12/30/2133291-dsc4754.jpg",
               "page": "https://www.deccanchronicle.com/nation/current-affairs/srinagar-shivers-at-minus-83c-in-fourth-coldest-december-night-on-record-2018709"
@@ -1814,6 +1805,10 @@
               "url": "https://img-cdn.publive.online/fit-in/1200x675/filters:format(webp)/greater-kashmir/media/media_files/2026/12/29/dal_lake_freeze-2026-12-29-10-14-19.jpg",
               "page": "https://www.greaterkashmir.com/srinagar/dal-lake-freezes-as-srinagar-records-this-winters-coldest-night-12959632",
               "file": true
+            },
+            {
+              "url": "https://media.assettype.com/gulfnews%2F2026-12-30%2Fu84hx6kf%2F20261229179L.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+              "page": "https://gulfnews.com/world/asia/india/kashmirs-dal-lake-freezes-as-severe-winter-cold-grips-valley-1.500800281"
             }
           ],
           "photoPassed": [
@@ -1850,7 +1845,11 @@
             }
           ],
           "where": "Dal Lake · December 30",
-          "openWith": "dal-lake-2026-12-30-09-48-39"
+          "openWith": "dal-lake-2026-12-30-09-48-39",
+          "moving": {
+            "at": "2026-12-31T02:58:58.824Z",
+            "made": "india-10-moving"
+          }
         }
       ],
       "posts": [
@@ -1907,11 +1906,11 @@
           "caption": "data/editions/2026-12-31/caption-india-10-moving.txt",
           "alts": "",
           "coverKey": "1|Dal Lake freezes",
-          "drawn": "2026-12-31T02:50:58.202Z",
+          "drawn": "2026-12-31T02:58:58.824Z",
           "seconds": 36,
           "checked": null,
           "motion": {
-            "made": "2026-12-31T02:50:58.202Z",
+            "made": "2026-12-31T02:58:58.824Z",
             "script": "Srinagar's night to December 30 was the fourth coldest of any December on record, and taps froze in many homes.",
             "headline": "Srinagar has its coldest night of the winter yet, and boatmen break the ice",
             "figures": [],
@@ -1920,7 +1919,8 @@
             "cut": 3,
             "form": 24,
             "signOff": "Have you ever seen Dal Lake frozen?",
-            "asked": "[null,null,null]",
+            "asked": "[\"dal-lake-2026-12-30-09-48-39\",[{\"match\":\"dal-lake-2026-12-30-09-48-39\",\"say\":0,\"again\":true},{\"match\":\"dal_lake_freeze-2026-12-29\",\"say\":1,\"word\":\"Boatmen\",\"again\":true},{\"match\":\"2133291-dsc4754\",\"say\":3,\"word\":\"Water\",\"again\":true},{\"match\":\"Chillai-Kalan-Begins-1\",\"say\":4,\"word\":\"All\",\"again\":true}],null,{\"where\":\"Dal Lake · December 30\"}]",
+            "pagesAt": "2026-12-31T02:51:55.168Z",
             "send": "someone who loves Kashmir",
             "better": [
               "A drawing that names somebody stays up until the voice has finished with them",
@@ -1934,33 +1934,33 @@
               "wpm": 168,
               "sharp": 1013,
               "asks": 2,
-              "mine": 0.23,
+              "mine": 0.32,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 5.91,
+              "stir": 5.46,
               "quiet": false
             },
             "hook": "Dal Lake froze in parts as Srinagar fell to minus 8.3.",
             "strap": {
-              "where": "Srinagar",
-              "on": 3,
-              "opens": 1
+              "where": "Dal Lake · December 30",
+              "on": 4,
+              "opens": 2
             },
             "heard": 0.846719070403281,
-            "look": "paper",
+            "look": "top",
             "mood": "serious",
             "music": "news bed, standard",
             "shown": [
               [
                 0,
-                1
+                2
               ],
               [
                 4.4,
-                0
+                3
               ],
               [
                 7.6,
@@ -1979,31 +1979,27 @@
                 5
               ],
               [
-                16.4,
+                17.2,
                 5
               ],
               [
-                18.2,
+                19.7,
+                0
+              ],
+              [
+                22.4,
+                0
+              ],
+              [
+                24.7,
                 1
               ],
               [
-                20.6,
-                3
-              ],
-              [
-                23,
-                4
-              ],
-              [
-                25.8,
-                2
-              ],
-              [
-                28.7,
+                27.2,
                 6
               ],
               [
-                30.8,
+                30,
                 6
               ]
             ],
@@ -2036,6 +2032,7 @@
               {
                 "say": 4,
                 "word": "40",
+                "stay": true,
                 "kind": "number",
                 "big": "40 days",
                 "small": "of Chillai Kalan, from December 21",
@@ -2043,13 +2040,6 @@
               }
             ],
             "pictures": [
-              {
-                "url": "https://imgs.etvbharat.com/etvbharat/prod-images/30-12-2026/1200-675-28467914-889-28467914-1798607281026.jpg",
-                "pageUrl": "https://www.etvbharat.com/en/bharat/kashmir-weather-snowfall-dal-lake-freezes-srinagar-records-4th-lowest-december-temperature-in-history-kupwara-breaks-all-time-record-enn26123001218",
-                "look": "4fae2d4a6765d5a3",
-                "middle": "37c7ce49c2c32564",
-                "file": true
-              },
               {
                 "url": "https://www.deccanchronicle.com/h-upload/2026/12/30/2133291-dsc4754.jpg",
                 "pageUrl": "https://www.deccanchronicle.com/nation/current-affairs/srinagar-shivers-at-minus-83c-in-fourth-coldest-december-night-on-record-2018709",
@@ -2074,6 +2064,12 @@
                 "look": "7f3f6fcf01012170",
                 "middle": "ff7f8f8f0808d0f8",
                 "file": true
+              },
+              {
+                "url": "https://media.assettype.com/gulfnews%2F2026-12-30%2Fu84hx6kf%2F20261229179L.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+                "pageUrl": "https://gulfnews.com/world/asia/india/kashmirs-dal-lake-freezes-as-severe-winter-cold-grips-valley-1.500800281",
+                "look": "40cc4c48982ee6e7",
+                "middle": "c08e8a8a686dc34b"
               }
             ],
             "ear": {
@@ -3475,6 +3471,6 @@
     "3 of 6 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T02:38:39.832Z",
-  "revisedAt": "2026-12-31T02:50:58.202Z",
+  "revisedAt": "2026-12-31T02:58:58.824Z",
   "checkedAt": "2026-12-31T02:38:39.832Z"
 }
