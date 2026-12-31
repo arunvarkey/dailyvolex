@@ -101,6 +101,14 @@ export const BETTER = {
       'Wikipedia\'s photographs are shown whole and sharp, not as small copies',
       'Film that anybody may use is fetched whole first, so it runs smoothly',
     ] },
+    // From the Reels looked at in the night to 31 December, and what was put right in them: lib/motion.mjs staysFor and somebody, lib/newspics.mjs, lib/articleimage.mjs.
+    24: { on: '2026-12-31', what: [
+      'A drawing that names somebody stays up until the voice has finished with them',
+      'An app or a company is not taken for a person, so its own photographs can be shown',
+      'A picture library\'s photograph is not taken for one of the news',
+      'An old photograph is marked FILE even where its address hides its date',
+      'An encyclopaedia gives only the photograph it leads with, never its maps and drawings',
+    ] },
   },
   five: {
     4: { on: '2026-12-22', what: [
