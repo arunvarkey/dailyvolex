@@ -3625,11 +3625,6 @@
               "file": true
             },
             {
-              "url": "https://cdn.siasat.com/wp-content/uploads/2024/08/PTI08_16_2024_000081B.jpg",
-              "page": "https://www.siasat.com/in-pics-isro-launches-sslv-d3-eos-08-from-sriharikota-3079817/",
-              "file": true
-            },
-            {
               "url": "https://cdn.siasat.com/wp-content/uploads/2024/08/PTI08_16_2024_000076B.jpg",
               "page": "https://www.siasat.com/in-pics-isro-launches-sslv-d3-eos-08-from-sriharikota-3079817/",
               "file": true
@@ -3656,10 +3651,6 @@
           "revised": 5,
           "pagesAt": "2026-12-31T16:02:47.128Z",
           "where": "none",
-          "moving": {
-            "at": "2026-12-31T16:26:32.318Z",
-            "made": "india-19-moving"
-          },
           "pictureAt": [
             {
               "match": "tribuneindia.com/sortd",
@@ -3860,7 +3851,7 @@
           "stat": null,
           "backdrop": "editorial",
           "moving": {
-            "at": "2026-12-31T16:14:19.906Z",
+            "at": "2026-12-31T16:38:19.231Z",
             "made": "india-20-moving"
           },
           "hadPictures": [
@@ -3871,6 +3862,22 @@
             {
               "url": "https://media.assettype.com/deccanherald%2F2026-12-31%2Fjp8pxqp9%2Fava.jpg?rect=0%2C29%2C1200%2C630&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop",
               "page": "https://www.deccanherald.com/india/jammu-and-kashmir/a-desperate-cry-for-help-from-gurez-kashmirs-mountain-villages-and-their-winter-fears-4273630"
+            },
+            {
+              "url": "https://www.knskashmir.com/userfiles/image/639343017944136534_massive-avalanche-hits-gurez-village-two-killed-in-ladakh-disaster-594eab1c.jpg",
+              "page": "https://www.knskashmir.com/gurez-avalanche--omar-fears-60-deaths-in-gg-sheikh-village-210456"
+            },
+            {
+              "url": "https://i0.wp.com/snowbrains.com/wp-content/uploads/2026/12/gurez-valley-village-kashmir.jpg?w=1200&ssl=1",
+              "page": "https://snowbrains.com/kashmir-avalanche-gurez-village-december-2026/"
+            },
+            {
+              "url": "https://i0.wp.com/snowbrains.com/wp-content/uploads/2026/12/IMG_5539.jpeg?w=1200&ssl=1",
+              "page": "https://snowbrains.com/kashmir-avalanche-gurez-village-december-2026/"
+            },
+            {
+              "url": "https://cf-images.assettype.com/downtoearth%2F2026-12-31%2F5mj17pti%2FGurez-1.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+              "page": "https://www.downtoearth.org.in/natural-disasters/kashmir-avalanche-leaves-gurez-village-buried-dozens-feared-dead"
             }
           ],
           "revised": 2,
@@ -4492,13 +4499,13 @@
           "caption": "data/editions/2026-12-31-evening/caption-india-20-moving.txt",
           "alts": "",
           "coverKey": "1|Three kilometres to a signal",
-          "drawn": "2026-12-31T16:14:19.906Z",
+          "drawn": "2026-12-31T16:38:19.231Z",
           "seconds": 31,
           "checked": null,
           "motion": {
-            "made": "2026-12-31T16:14:19.906Z",
+            "made": "2026-12-31T16:38:19.231Z",
             "script": "The avalanche hit GG Sheikh in Gurez on December 27, and word got out only on December 31, when he found a phone signal.",
-            "headline": "One man and a hilltop signal: how news of the Gurez avalanche got out",
+            "headline": "How the world heard of a buried Kashmir village: one man on a hilltop",
             "figures": [],
             "voice": "presenter-whole-feel",
             "tone": "soft",
@@ -4506,7 +4513,8 @@
             "cut": 3,
             "form": 24,
             "signOff": "Follow us for more.",
-            "asked": "[null,null,null]",
+            "asked": "[\"ava.jpg\",[{\"match\":\"2133591-capture\",\"say\":3,\"word\":\"people\"},{\"match\":\"RC2YIPADJWOR\",\"say\":4,\"word\":\"officials\"}],null,{\"where\":\"none\"}]",
+            "pagesAt": "2026-12-31T16:15:34.961Z",
             "send": "someone in Kashmir",
             "better": [
               "A drawing that names somebody stays up until the voice has finished with them",
@@ -4517,82 +4525,78 @@
             ],
             "measured": {
               "shot": 3.2,
-              "wpm": 174,
-              "sharp": 1187,
+              "wpm": 172,
+              "sharp": 1012,
               "asks": 2,
-              "mine": 0.56,
+              "mine": 0.5,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 8.03,
+              "stir": 4.89,
               "quiet": true
             },
             "hook": "A Gurez survivor walked nearly three kilometres to call for help.",
-            "strap": {
-              "where": "Srinagar",
-              "on": 1,
-              "opens": 0
-            },
-            "heard": 0.9203565062388591,
-            "look": "frame",
+            "heard": 0.9209320091673033,
+            "look": "paper",
             "mood": "grief",
             "music": "news bed, sombre",
             "shown": [
               [
                 0,
-                0
+                1
               ],
               [
                 4.2,
-                1
-              ],
-              [
-                6.1,
-                0
-              ],
-              [
-                8.1,
                 2
               ],
               [
-                11,
+                6.1,
                 3
               ],
               [
-                13.7,
-                3
+                8.1,
+                6
               ],
               [
-                15.7,
-                4
+                9.8,
+                6
               ],
               [
-                18.9,
-                1
+                11.5,
+                7
               ],
               [
-                21.3,
+                14.7,
                 0
               ],
               [
-                23.2,
-                5
+                17.9,
+                8
               ],
               [
-                25.3,
-                5
+                21,
+                4
+              ],
+              [
+                23.6,
+                9
+              ],
+              [
+                26,
+                9
               ]
             ],
             "partsAt": [
               0.4,
               4.5,
-              10.8,
-              15.1,
-              20.4
+              10.6,
+              14.7,
+              20,
+              22.7
             ],
-            "narration": "A Gurez survivor walked nearly three kilometres to call for help. An avalanche had buried his village on December 27, and with the phones dead nobody outside knew. He reached a hilltop with a signal, and so the news got out four days later. That day people from Gurez protested in Srinagar, saying no rescue team had got there. Officials say heavy snow held them back, and by that night 31 bodies had been found and 25 people were missing.",
+            "narration": "A Gurez survivor walked nearly three kilometres to call for help. An avalanche had buried his village on December 27, and with the phones dead nobody outside knew. He found a signal on a hilltop, and so the news got out four days late. People from Gurez protested in Srinagar that day, saying no rescue team had come. Officials say heavy snow held them back. By that night 31 bodies had been found, and 25 people were missing.",
             "scenes": [
               {
                 "say": 1,
@@ -4615,12 +4619,11 @@
                 "kind": "number",
                 "big": "3 km",
                 "small": "nearly, through deep snow",
-                "icon": "snowflake",
-                "stay": true
+                "icon": "snowflake"
               },
               {
                 "say": 3,
-                "word": "protested",
+                "word": "rescue",
                 "kind": "years",
                 "items": [
                   {
@@ -4631,10 +4634,11 @@
                     "y": "December 31",
                     "t": "People protest in Srinagar"
                   }
-                ]
+                ],
+                "stay": true
               },
               {
-                "say": 4,
+                "say": 5,
                 "word": "31",
                 "kind": "list",
                 "title": "By the night of December 31",
@@ -4661,213 +4665,30 @@
                 "pageUrl": "https://www.deccanherald.com/india/jammu-and-kashmir/a-desperate-cry-for-help-from-gurez-kashmirs-mountain-villages-and-their-winter-fears-4273630",
                 "look": "0f23d45c1919587a",
                 "middle": "0544430fdc1c3cdc"
-              }
-            ],
-            "ear": {
-              "heard": 1,
-              "bad": []
-            },
-            "tries": 1
-          }
-        },
-        {
-          "kind": "video",
-          "id": "india-19-moving",
-          "of": "india-19",
-          "story": "ISRO’s SSLV will test the repaired third stage of the PSLV in January",
-          "files": [
-            "data/editions/2026-12-31-evening/india/19/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-31-evening/india/19/moving-cover.jpg",
-          "poster": "data/editions/2026-12-31-evening/india/19/moving-cover.jpg",
-          "small": "data/editions/2026-12-31-evening/india/19/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-31-evening/caption-india-19-moving.txt",
-          "alts": "",
-          "coverKey": "1|Two failures, one small test",
-          "drawn": "2026-12-31T16:26:32.318Z",
-          "seconds": 30,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-31T16:26:32.318Z",
-            "script": "The small SSLV is to fly from Sriharikota in the second half of January, with the PSLV’s stronger third stage inside it.",
-            "headline": "ISRO’s SSLV will test the repaired third stage of the PSLV in January",
-            "figures": [],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 24,
-            "signOff": "Which rocket launch do you remember best?",
-            "asked": "[null,null,null,{\"where\":\"none\"}]",
-            "pagesAt": "2026-12-31T16:02:47.128Z",
-            "send": "someone who loves rockets",
-            "better": [
-              "A drawing that names somebody stays up until the voice has finished with them",
-              "An app or a company is not taken for a person, so its own photographs can be shown",
-              "A picture library's photograph is not taken for one of the news",
-              "An old photograph is marked FILE even where its address hides its date",
-              "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
-            ],
-            "measured": {
-              "shot": 3.26,
-              "wpm": 170,
-              "sharp": 800,
-              "asks": 2,
-              "mine": 0.58,
-              "twoshot": 1,
-              "dated": 0,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 3.43,
-              "quiet": false
-            },
-            "hook": "India's main rocket failed twice, so a small one flies first.",
-            "heard": 0.9875,
-            "look": "frame",
-            "mood": "science",
-            "music": "news bed, standard",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                4.7,
-                5
-              ],
-              [
-                7.8,
-                5
-              ],
-              [
-                9.5,
-                5
-              ],
-              [
-                11.5,
-                1
-              ],
-              [
-                13.7,
-                6
-              ],
-              [
-                16,
-                7
-              ],
-              [
-                19.2,
-                2
-              ],
-              [
-                21.3,
-                2
-              ],
-              [
-                23.7,
-                8
-              ]
-            ],
-            "partsAt": [
-              0.4,
-              5,
-              11.5,
-              16,
-              21.3
-            ],
-            "narration": "India's main rocket failed twice, so a small one flies first. Its third stage failed in May 2025, and again eight months later with 16 satellites on board. That part was made stronger, and it was fired on the ground in November. Now a smaller rocket will carry it up from Sriharikota in the second half of January. If that works, the rocket that took India to the Moon and Mars could fly again.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "May",
-                "kind": "years",
-                "items": [
-                  {
-                    "y": "May 2025",
-                    "t": "The third stage goes wrong"
-                  },
-                  {
-                    "y": "January 2026",
-                    "t": "It goes wrong again"
-                  }
-                ],
-                "stay": true
               },
               {
-                "say": 2,
-                "word": "fired",
-                "kind": "number",
-                "big": "November 12",
-                "small": "the stronger stage is fired",
-                "icon": "calendar"
+                "url": "https://www.knskashmir.com/userfiles/image/639343017944136534_massive-avalanche-hits-gurez-village-two-killed-in-ladakh-disaster-594eab1c.jpg",
+                "pageUrl": "https://www.knskashmir.com/gurez-avalanche--omar-fears-60-deaths-in-gg-sheikh-village-210456",
+                "look": "0f1f1f3f7f7c696e",
+                "middle": "070f3f7d69facccb"
               },
               {
-                "say": 3,
-                "word": "smaller",
-                "kind": "bars",
-                "title": "Weight at lift-off, in tonnes",
-                "items": [
-                  {
-                    "n": 320,
-                    "label": "The main rocket"
-                  },
-                  {
-                    "n": 120,
-                    "label": "The small one"
-                  }
-                ]
+                "url": "https://i0.wp.com/snowbrains.com/wp-content/uploads/2026/12/gurez-valley-village-kashmir.jpg?w=1200&ssl=1",
+                "pageUrl": "https://snowbrains.com/kashmir-avalanche-gurez-village-december-2026/",
+                "look": "3fa6c2b0375184ff",
+                "middle": "6f435b5073a22bbb"
               },
               {
-                "say": 4,
-                "word": "Moon",
-                "kind": "list",
-                "title": "Where it took India",
-                "items": [
-                  {
-                    "label": "The Moon, in 2008"
-                  },
-                  {
-                    "label": "Mars, in 2013"
-                  }
-                ],
-                "stay": true
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://media.assettype.com/newsgram%2F2026-01-12%2F940velym%2FG-dBeHpWcAAPJid.webp?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
-                "pageUrl": "https://www.newsgram.com/space/2026/01/12/isro-pslv-c62-mission-failure-16-satellites-lost",
-                "look": "0c3531350c8c0f0f",
-                "middle": "0e323a3a0a0e0e8f",
-                "file": true
+                "url": "https://i0.wp.com/snowbrains.com/wp-content/uploads/2026/12/IMG_5539.jpeg?w=1200&ssl=1",
+                "pageUrl": "https://snowbrains.com/kashmir-avalanche-gurez-village-december-2026/",
+                "look": "0101ac2c8c8e261b",
+                "middle": "0080666c1f0f6718"
               },
               {
-                "url": "https://cdn.siasat.com/wp-content/uploads/2024/08/PTI08_16_2024_000126B.jpg",
-                "pageUrl": "https://www.siasat.com/in-pics-isro-launches-sslv-d3-eos-08-from-sriharikota-3079817/",
-                "look": "23333b39999a367d",
-                "middle": "61717c6c9c3cdbfb",
-                "file": true
-              },
-              {
-                "url": "https://cdn.siasat.com/wp-content/uploads/2024/08/PTI08_16_2024_000081B.jpg",
-                "pageUrl": "https://www.siasat.com/in-pics-isro-launches-sslv-d3-eos-08-from-sriharikota-3079817/",
-                "look": "09092d2d2426a6b6",
-                "middle": "092c2d2525262626",
-                "file": true
-              },
-              {
-                "url": "https://cdn.siasat.com/wp-content/uploads/2024/08/PTI08_16_2024_000076B.jpg",
-                "pageUrl": "https://www.siasat.com/in-pics-isro-launches-sslv-d3-eos-08-from-sriharikota-3079817/",
-                "look": "63618cc8e9e96b2f",
-                "middle": "c04a2f88c84ccd6f",
-                "file": true
-              },
-              {
-                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTYyMjQzMjAwLWRlYTctMTFmMS1iNDhmLTExMWE4MGEyNWU2MS5qcGc=",
-                "pageUrl": "https://www.tribuneindia.com/news/science-technology/isro-successfully-conducts-ground-test-of-pslv-third-stage-at-sriharikota/",
-                "look": "01c15853c3c61237",
-                "middle": "0020bc31011931f3",
-                "file": true
+                "url": "https://cf-images.assettype.com/downtoearth%2F2026-12-31%2F5mj17pti%2FGurez-1.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+                "pageUrl": "https://www.downtoearth.org.in/natural-disasters/kashmir-avalanche-leaves-gurez-village-buried-dozens-feared-dead",
+                "look": "9103273fe51c7103",
+                "middle": "2707bf7f25e49c3c"
               }
             ],
             "ear": {
@@ -16213,6 +16034,6 @@
     "6 of 40 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T15:49:35.205Z",
-  "revisedAt": "2026-12-31T16:27:46.384Z",
+  "revisedAt": "2026-12-31T16:38:19.231Z",
   "checkedAt": "2026-12-31T15:49:35.205Z"
 }
