@@ -4527,6 +4527,10 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      shark: the page named for it was "15 Incredible Animals…". `listPage` (lib/scenes.mjs) refuses such a page in `scenes.mjs
      --pages`, and among the pages and the reports of a story in `from-story.mjs`; the photograph's own address on it is taken.
 
+292. **A politician's letter is not breaking news.** (31 December) "CM Vijay writes to Jaishankar seeking early release of 26 fishermen
+     arrested by Sri Lankan Navy" was raised as breaking, a day after the arrests and hours after our card on them. By most of a
+     story's headlines, a letter or an appeal to a government or a minister is words only (`A_LETTER`, lib/select.mjs).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

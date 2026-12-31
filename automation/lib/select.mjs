@@ -1745,8 +1745,12 @@ export function teamNews(titles) {
    most of its headlines; never where one of them says that something was done, or somebody died. Pure. */
 const WORDS_ONLY = /\b(?:voices?|expresses|express|raises) (?:\w+ )?(?:concerns?|alarm|shock|outrage|regret|solidarity|support)\b|\b(?:condemns?|condemnation|denounces?|slams?|decries|hails?|deplores?)\b|\bcalls (?:\S+ ){1,8}['‘“"]?(?:violation|unjustified|illegal|unlawful|unacceptable|aggression|(?:direct )?threat)\b|\bclaims?\b.*\b(?:threat|weapons?|plot|plotting|conspiracy)\b|\bdefends? (?!(?:his|her|their|the|its)? ?(?:\w+ )?(?:titles?|crown|trophy|cup)\b)|\baccuses?\b.*\b(?:unjustified|illegal|aggression|violat\w+)|\b(?:urges?|calls? for)\b.*\b(?:restraint|respect|de-?escalation|dialogue|calm)\b/i;
 const SOMETHING_DONE = /\b(?:kill(?:s|ed)?|dead|dies|died|deaths?|wounded|injured|hurt|sever(?:s|ed)?|cuts?|expel(?:s|led)?|recalls?|summons?|clos(?:es|ed)|bans?|banned|suspends?|suspended|imposes?|sanctions?|retaliat\w+|launch(?:es|ed)|invad\w+|arrest\w*|evacuat\w+|deploys?|deployed|resigns?|quits?|votes?|voted|court|sentenced|jailed)\b/i;
+/* …or a letter: "CM Vijay writes to Jaishankar seeking early release of 26 Tamil Nadu fishermen arrested by Sri Lankan Navy" (31 December
+   2026). "Arrested" is in it, and it was the news of the day before, told already; that a politician wrote about it is not. */
+const A_LETTER = /\b(?:[A-Z][\w.]*|minister|leader|party) (?:\w+ ){0,3}(?:writes? (?:a letter )?to|urges?|appeals? to|demands? (?:that )?(?:the )?)\s*(?:the )?(?:Centre|Union|PM|Prime Minister|Modi|S?\.? ?Jaishankar|EAM|(?:Amit )?Shah|govt|government|President|Governor|Speaker|EC|Election Commission)\b/;
 export function wordsOnly(titles) {
   const all = (titles || []).map(t => String(t || '')).filter(Boolean);
+  if (all.length > 0 && all.filter(t => A_LETTER.test(t)).length > all.length / 2) return true;
   return all.length > 0 && !all.some(t => SOMETHING_DONE.test(t)) && all.filter(t => WORDS_ONLY.test(t)).length > all.length / 2;
 }
 /* The desks where one newsroom on record is enough. See selectDesks. */

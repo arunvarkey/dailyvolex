@@ -11806,6 +11806,8 @@ ok('and the word above the headline follows the desk',
         && wordsOnly(['Trump claims Cuba posed ‘direct threat’ to US as he defends airstrikes', 'Trump claims Cuba had ‘unbelievably sophisticated’ weapons', "Trump calls Cuba 'direct threat' to US after ordering overnight attacks on Havana"])
         && !wordsOnly(["Serbia's student-backed Radomir Saičić claims decisive election victory"]) && !wordsOnly(['Sahaja Yamalapalli claims fifth singles trophy', 'Yamalapalli defends her Pune title'])
         && !wordsOnly(['Cuba cuts diplomatic ties with US after attack, vows to respond forcefully', 'Cuba condemns strike, severs ties']) && !wordsOnly(['Trump says US has launched strikes on Cuba’s drone and missile program'])
+        && wordsOnly(['Ensure early release of TN fishermen from Lanka, CM Vijay urges Centre', 'CM Vijay writes to S Jaishankar seeking release of 26 fishermen held by Sri Lanka', 'CM Vijay writes to Jaishankar seeking early release of 26 Tamil Nadu fishermen arrested by Sri Lankan Navy'])
+        && !wordsOnly(['Sri Lankan Navy arrests 16 Rameswaram fishermen, seizes 2 boats', '16 fishermen held; CM urges Centre to act', 'Lanka Navy holds 16 fishermen'])
         && !wordsOnly(['7 killed as gunmen fire on vehicles in Manipur', 'Chief minister condemns attack']) && !wordsOnly(['Officials urge thousands to evacuate as fire nears town']) && !wordsOnly(['Sheikh Hasina turns back at the border']) && !wordsOnly([])
         && /if \(wordsOnly\(titles\)\)/.test(src); })());
     ok('no shot waits longer than the comparison lets pass: one of 3.6 seconds is cut in two, one of 3.4 is left', (() => {
