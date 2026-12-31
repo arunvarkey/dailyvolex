@@ -9681,7 +9681,23 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "where": "none"
+          "where": "none",
+          "moving": {
+            "at": "2026-12-31T00:13:11.878Z",
+            "made": "world-21-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://d.latintimes.com/en/full/597347/trump-hosts-shield-americas-leaders-mar-lago.jpg",
+              "page": "https://www.latintimes.com/trump-rubio-talks-cuba-after-havana-port-strikes-603705",
+              "file": true
+            },
+            {
+              "url": "https://assets.foxnews.com/liveblog/fn/prod/images/2026/12/acb8278f28f060f95e81aea478e3e634.jpg",
+              "page": "https://www.foxnews.com/live-news/trump-rubio-cuba-us-strikes-december-30",
+              "file": true
+            }
+          ]
         }
       ],
       "posts": [
@@ -12514,6 +12530,182 @@
               "Where and when, on the first picture",
               "More of it our own work"
             ]
+          }
+        },
+        {
+          "kind": "video",
+          "id": "world-21-moving",
+          "of": "world-21",
+          "story": "Trump says talks with Cuba go well; Cuba says there are no talks",
+          "files": [
+            "data/editions/2026-12-30-evening/world/21/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-30-evening/world/21/moving-cover.jpg",
+          "poster": "data/editions/2026-12-30-evening/world/21/moving-cover.jpg",
+          "small": "data/editions/2026-12-30-evening/world/21/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-30-evening/caption-world-21-moving.txt",
+          "alts": "",
+          "coverKey": "1|Cuba says no talks",
+          "drawn": "2026-12-31T00:13:11.878Z",
+          "seconds": 38,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-31T00:13:11.878Z",
+            "script": "The US says it has given Cuba its terms, and will not say what they are or who was given them.",
+            "headline": "Trump says talks with Cuba go well; Cuba says there are no talks",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 23,
+            "signOff": "Follow us for more.",
+            "asked": "[null,null,null,{\"where\":\"none\"}]",
+            "send": "someone following Cuba",
+            "better": [
+              "The voice is softer for sad news and brighter for good news",
+              "A file picture named for another country than the story's is not shown",
+              "An engraving or a painting of long ago is not shown as the place today",
+              "Wikipedia's photographs are shown whole and sharp, not as small copies",
+              "Film that anybody may use is fetched whole first, so it runs smoothly"
+            ],
+            "measured": {
+              "shot": 3.4,
+              "wpm": 173,
+              "sharp": 1280,
+              "asks": 2,
+              "mine": 0.18,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 10.53,
+              "quiet": false
+            },
+            "hook": "Trump praised his talks with Cuba, and Cuba denied having any.",
+            "heard": 1,
+            "look": "frame",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.3,
+                1
+              ],
+              [
+                7.4,
+                0
+              ],
+              [
+                10.4,
+                1
+              ],
+              [
+                13,
+                0
+              ],
+              [
+                15.1,
+                0
+              ],
+              [
+                17,
+                2
+              ],
+              [
+                19.9,
+                1
+              ],
+              [
+                21.8,
+                3
+              ],
+              [
+                25.2,
+                0
+              ],
+              [
+                28,
+                1
+              ],
+              [
+                31.1,
+                0
+              ],
+              [
+                34,
+                1
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.6,
+              13,
+              21.1,
+              29.5
+            ],
+            "narration": "Trump praised his talks with Cuba, and Cuba denied having any. On December 29 he said that Marco Rubio, his secretary of state, was in touch with Havana hourly and had delivered American terms. A day later Cuba's deputy foreign minister answered that there is no negotiation, only the contact that has always gone on. It comes just after US bombs hit Havana's port, where Cuba says one person was injured, and after Cuba cut its ties with the US. Rubio will not say whom he speaks to, and what Cuba is being asked to do has not been made public.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "negotiation",
+                "kind": "list",
+                "title": "Who says what",
+                "items": [
+                  {
+                    "label": "Trump: extremely good talks"
+                  },
+                  {
+                    "label": "Cuba: no negotiation"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "bombs",
+                "kind": "years",
+                "title": "Three days in December",
+                "items": [
+                  {
+                    "y": "Dec 28",
+                    "t": "US bombs hit Havana's port"
+                  },
+                  {
+                    "y": "Dec 29",
+                    "t": "Trump speaks of good talks"
+                  },
+                  {
+                    "y": "Dec 30",
+                    "t": "Cuba says there are none"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://d.latintimes.com/en/full/597347/trump-hosts-shield-americas-leaders-mar-lago.jpg",
+                "pageUrl": "https://www.latintimes.com/trump-rubio-talks-cuba-after-havana-port-strikes-603705",
+                "look": "63635e484a4ec6cc",
+                "middle": "c1dbdbdccd8b8fcf",
+                "file": true
+              },
+              {
+                "url": "https://assets.foxnews.com/liveblog/fn/prod/images/2026/12/acb8278f28f060f95e81aea478e3e634.jpg",
+                "pageUrl": "https://www.foxnews.com/live-news/trump-rubio-cuba-us-strikes-december-30",
+                "look": "ababb71707363e3d",
+                "middle": "6c4cd21b5b7b7a7e",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
           }
         }
       ]
@@ -15767,6 +15959,6 @@
     "5 of 45 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T23:37:14.941Z",
-  "revisedAt": "2026-12-31T00:11:01.336Z",
+  "revisedAt": "2026-12-31T00:13:11.878Z",
   "checkedAt": "2026-12-30T23:37:14.941Z"
 }
