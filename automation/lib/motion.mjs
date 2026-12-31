@@ -1551,3 +1551,7 @@ export function reelsToCarry(edition, { notOut = () => true } = {}) {
   }
   return out;
 }
+
+/* Why no Reel could be made of a story, kept with it and said every hour till it is put right (lib/feedback.mjs, owed). The red eel of Assam was sent to
+   the builder three times on 31 December 2026 with its pages called `now:`, and every photograph on them, months old, was passed over without a word. Pure. */
+export const whyNoPicture = aged => (aged ? `${aged} photograph${aged === 1 ? '' : 's'} passed over, put up a week or more before the story: name those pages without “now:”, and they say FILE (scenes.mjs --pages)` : 'no photograph of it was found: name more pages (scenes.mjs --pages), or no Reel (motion.mjs --drop --all)');

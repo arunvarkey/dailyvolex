@@ -146,7 +146,7 @@ export async function main() {
   if (set || pages != null || who || open || only || cues != null || files != null || holds != null || old != null || where != null || crop != null || film != null || plate != null || clear) {
     const near = cues != null || set ? tooNear(story) : [];
     if (near.length) throw new Error(near.join('; '));
-    delete story.movingTried;   // looked for once in twelve hours — but not when what it is made of has just been put right
+    delete story.movingTried; delete story.movingWhy;   // looked for once in twelve hours — but not when what it is made of has just been put right
     const back = takePassBack(edition, post, { held: (await json('data/held.json').catch(() => ({}))).held || [], posted: (await json('data/ledger.json').catch(() => ({}))).posted || [] });
     if (back) console.log(`🟠 ${back} had been passed: the pass is taken back, and it is made again with this. Look at it again`);
     await saveInPlace(ROOT, edition);

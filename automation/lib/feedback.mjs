@@ -206,17 +206,18 @@ export function owed(editions = [], { posted = [], now = Date.now() } = {}) {
   const out = [], gone = (e, id) => (posted || []).some(r => r.edition === e.id && r.post === id);
   for (const e of editions) {
     if (!e || ['correction', 'roundup'].includes(e.kind) || e.own) continue;
-    const bare = [], unsaid = [], unseen = [], hookless = [], part = [], counts = [], ready = { india: 0, world: 0, other: 0 };
+    const bare = [], unsaid = [], unseen = [], hookless = [], part = [], counts = [], unmade = [], ready = { india: 0, world: 0, other: 0 };
     for (const s of e.sections || []) for (const p of s.posts || []) {
       if (gone(e, p.id)) continue;   // out already: nothing is owed on it, and it is not ready to post again
       const st = (s.stories || []).find(x => (x.display || x.headline) === p.story);
-      if (p.kind === 'carousel' && st && !st.withdrawn) { if (!st.ownHeadline) bare.push(p.id); if (!st.ours) unsaid.push(p.id); if ((st.told || []).length && !st.hook) hookless.push(p.id); if ((st.told || []).length && !wholeOf(st) && !(s.posts || []).some(v => v.of === p.id && v.checked)) part.push(p.id); }
+      if (p.kind === 'carousel' && st && !st.withdrawn) { if (st.movingWhy && (st.told || []).length && !st.noReel) unmade.push(`${p.id} — ${st.movingWhy}`); if (!st.ownHeadline) bare.push(p.id); if (!st.ours) unsaid.push(p.id); if ((st.told || []).length && !st.hook) hookless.push(p.id); if ((st.told || []).length && !wholeOf(st) && !(s.posts || []).some(v => v.of === p.id && v.checked)) part.push(p.id); }
       if (p.kind === 'video' && (p.motion || p.explain)) { if (p.checked && countGrows(p, now)) counts.push(p.id); if (p.checked) ready[s.id === 'india' || s.id === 'world' ? s.id : 'other']++; else unseen.push(p.id); }
     }
     if (bare.length) out.push(`${e.id}: under a newsroom’s headline (headline.mjs --say): ${bare.join(', ')}`);
     if (unsaid.length) out.push(`${e.id}: without our line (ours.mjs --line; then told.mjs --say … --cover …): ${unsaid.join(', ')}`);
     if (hookless.length) out.push(`${e.id}: told, but without a hook, so no Reel is made (told.mjs --hook): ${hookless.join(', ')}`);
     if (part.length) out.push(`${e.id}: told, but not whole: which sentence is the news, and which says why it matters (told.mjs --news N --matters N, or tell it again): ${part.join(', ')}`);
+    for (const u of unmade) out.push(`${e.id}: 🔴 its Reel could not be made: ${u}`);
     if (unseen.length) out.push(`${e.id}: Reels not looked at, one frame a second (motion.mjs --checked --reels …, or --drop): ${unseen.join(', ')}`);
     if (counts.length) out.push(`${e.id}: the dead, the missing or the hurt were counted more than ${COUNT_HOURS} hours ago; look each up again — the count, AND whether it has happened again somewhere since (a third crush in Nigeria was passed over twice, 2026-12-27) — tell it again if it has moved, and pass it again either way (motion.mjs --checked): ${counts.join(', ')}`);
     if (e.kind === 'daily' || !e.kind) out.push(`${e.id}: Reels ready to post: India ${ready.india}, world ${ready.world}, other ${ready.other}`);

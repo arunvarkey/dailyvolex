@@ -49,7 +49,7 @@ import { launchChrome, closeChrome, openPage } from './lib/cdp.mjs';
 import { load, saveInPlace, attachPost, takeOffReel, validate, strayReel } from './lib/edition.mjs';
 import { expired } from './lib/board.mjs';
 import { candidates, stale, bareOf, openingOf, namesThem, namesAnother, underAnother, leadUnderAnother, nameUnderAnother, spec as specOf, movingIdOf, isMoving, scriptOf, voicedTimeline,
-  notFound, isPicture, distinctPictures, samePhoto, shownBefore, bitsOf, passedOver, hadPictures, keptPictures, underTheBlamed, numbersOn, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, borderOf, BORDER_W, BORDER_H, heldOnFaces, headOf, staysFor } from './lib/motion.mjs';
+  notFound, isPicture, distinctPictures, samePhoto, shownBefore, bitsOf, passedOver, hadPictures, keptPictures, underTheBlamed, numbersOn, dhash, isVideoPage, OPENER, SIGN_OFF, FORM, narrationOf, MOST_IN_REEL, MOST_PER_DAY, MOST_PER_RUN, inTurn, MOST_PICTURES, nextLook, lookOf, arcOf, matchedPace, passedLook, borderOf, BORDER_W, BORDER_H, heldOnFaces, headOf, staysFor, whyNoPicture } from './lib/motion.mjs';
 import { moodOf } from './lib/mood.mjs';
 import { whoLeads } from './lib/tags.mjs';
 import { bed, variantFor, VARIANTS } from './lib/newsbed.mjs';
@@ -117,6 +117,7 @@ const ffOk = args => { const r = ff(args); if (r.status) throw new Error(String(
 const NET = process.env.DV_NET === '1';
 // The Reels tried and not made, for want of pictures: marked on their stories when the made ones are put in (attach).
 const TRIED = [];
+const AGED = [];   // the photographs of one story passed over as put up long before it: why a Reel could not be made, said every hour (lib/feedback.mjs, owed)
 const say = (...a) => console.log(...a);
 
 /* How many Reels of a kind a day's lists have already, by group of desks. */
@@ -646,7 +647,7 @@ async function photographsFor(edition, story, post, key, { told = [], desk = '' 
        exercise in Iraq to a Reel about hospitals in England (2026-12-30, seen before it was sent). Not a picture named itself, nor one asked for (--only). */
     { const there = g.file && !g.named ? null : tries.filter(u => !(story.onlyPictures || []).some(x => u.includes(x))).map(u => fromElsewhere(u, story)).find(Boolean); if (there) { say(`  pictures: ${g.who || 'a newsroom'} — its own name says ${there.join(' and ')}, where the story is not: passed over`); continue; } }
     // (Not the news's own of today, but its page may be one asked for as a file picture, further on: a frog found in April, 2026-12-25.)
-    if (!g.file && tries.some(u => fileByAddress(u, story.published))) { tries.forEach(u => seen.delete(u)); say(`  pictures: ${g.who || 'a newsroom'} — put up a week or more before the story, a file picture: passed over`); continue; }
+    if (!g.file && tries.some(u => fileByAddress(u, story.published))) { tries.forEach(u => seen.delete(u)); say(`  pictures: ${g.who || 'a newsroom'} — put up a week or more before the story, a file picture: passed over`); AGED.push(tries[0]); continue; }
     for (const url of tries) {
       n++;
       const raw = join(dir, `${key}-c${n}.raw`), out = join(dir, `${key}-c${n}.jpg`);
@@ -1077,12 +1078,13 @@ async function makeAll(jobs, outDir) {
     // What the voice tells, a sentence at a time (lib/motion.mjs, narrationOf).
     const told = narrationOf(at.story);
     if (!told.length) { say(`  ${j.post}: nothing to tell`); continue; }
+    AGED.length = 0;
     const pics = await picturesFor(edition, at.story, at.post, key, { told, desk: at.section.id });
     /* Who is in a picture (scenes.mjs --who): it is shown as that name is said, with the name under it, and not again.
        The doctor's lawyer stood there, near, as the voice said "a psychiatrist, a psychologist and two nurses" had been
        convicted (Maradona, 2026-12-22): nobody is shown under words that are not about them. */
     for (const p of pics) { const w = (at.story.pictureWho || []).find(x => String(p.url).includes(x.match)); if (w) p.who = { name: w.name, role: w.role, at: w.at ?? 0.5, ...(/ and /.test(w.name) ? { both: true } : {}) }; }
-    if (!pics.length) { say(`  ${j.post}: no picture to move`); TRIED.push({ edition: j.edition, post: j.post }); continue; }
+    if (!pics.length) { say(`  ${j.post}: no picture to move`); TRIED.push({ edition: j.edition, post: j.post, why: whyNoPicture(AGED.length) }); continue; }
     for (const p of pics) lift(p);
     const view = { ...at.story, ours: told.join(' '), line: at.story.ours };
     // (A voice with something wrong in it is not kept.)
@@ -1329,6 +1331,7 @@ async function attach(now) {
     const at = edition && find(edition, t.post);
     if (!at?.story) continue;
     at.story.movingTried = new Date(now).toISOString();
+    if (t.why) at.story.movingWhy = t.why;
     triedOn.set(t.edition, edition);
   }
   for (const edition of triedOn.values()) await saveInPlace(ROOT, edition);
@@ -1371,6 +1374,7 @@ async function attach(now) {
       motion: { made: new Date(now).toISOString(), ...m.motion, tries: triesOf(at.section, id, m.motion) },
     });
     story.moving = { at: new Date(now).toISOString(), made: id };
+    delete story.movingWhy;
     { const had = hadPictures(story, { motion: m.motion }); if (had.length) story.hadPictures = had; }
     changed.set(m.edition, edition);
     n++;

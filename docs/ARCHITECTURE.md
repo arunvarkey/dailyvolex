@@ -4509,6 +4509,8 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 
 286. **A count of nobody is only a count so far (31 December 2026).** "An earthquake damages homes in Indonesia, and nobody is reported hurt" was read, headed and made into a Reel at nine; by noon there a wall had fallen on a woman of 70 and 35 homes were damaged, not 13. It was found because a count is looked up again before a Reel is sent, and nobody had been sent it. `noneSoFar()` (`lib/ours.mjs`) now refuses "nobody has been reported dead" in any line of ours, headline, opening or telling, unless it says by when, which stays true however long the post waits. The same Reel had a photograph with a newsroom's name and band across its foot: its address says so (`/api/wm/`), and it is refused. Two lines of the newsrooms' went on saying "no casualties" on the cards and in the caption after ours had been put right: `stillNone()` finds them, and `--checked` refuses the Reel until they are left off.
 
+287. **A Reel that could not be made says so (31 December 2026).** The red eel of Assam was sent to the builder three times and never came: its pages were called `now:`, its photographs were of July, and each was passed over as old, in a log nobody reads. The builder now keeps why with the story (`movingWhy`, `whyNoPicture()`), and what is owed every hour says it first, till the Reel is made, its pages are named again, or it is left to its cards.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

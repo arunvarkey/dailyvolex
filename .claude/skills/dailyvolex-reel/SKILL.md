@@ -106,6 +106,8 @@ sentence that begins with a word the last one ended on.
 - A story told whole needs eight or more shots. Not enough photographs: name
   pages of the news, or older ones of the same people (shown as FILE):
   `scenes.mjs --edition E --post P --pages "now:https://…,https://…"`.
+  `now:` is for photographs put up this week: an older one on such a page is passed over. A find of the spring, told in a
+  round-up of the year, is named without it (the red eel of Assam, 2026-12-31). `feedback.mjs --waiting` says why a Reel could not be made.
   An encyclopaedia's page gives only the picture it leads with (the rest are a lucky dip: a museum's vase, a war
   memorial, a hospital in another country); `gallery:` before it asks for more. Where a search has brought in
   pictures of something else, `--only "part,part"` names the ones of this news.

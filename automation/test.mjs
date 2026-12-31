@@ -12399,6 +12399,13 @@ ok('and the word above the headline follows the desk',
         { id: 'world-1-moving', kind: 'video', story: 'A', motion: {} }, { id: 'world-1-5w', kind: 'video', story: 'A', explain: {}, checked: 'now' }] }] };
       const o = F.owed([e, null, { id: 'R', kind: 'roundup' }]).join('\n');
       return /headline\.mjs --say\): world-2/.test(o) && /without our line.*world-2$/m.test(o) && /not looked at.*world-1-moving/.test(o) && /India 0, world 1, other 0/.test(o); })());
+  ok('a Reel that could not be made is said every hour, with why, till it is made, called back or left', await (async () => {
+      const F = await import('./lib/feedback.mjs'), { whyNoPicture } = await import('./lib/motion.mjs');
+      const of = more => F.owed([{ id: 'E', kind: 'daily', sections: [{ id: 'india', stories: [{ headline: 'A', ownHeadline: true, ours: 'x', hook: 'h', told: ['t'], whole: { news: 't', matters: 't' }, ...more }], posts: [{ id: 'india-15', kind: 'carousel', story: 'A' }] }] }]).join('\n');
+      const src = readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8');
+      return /could not be made: india-15 — 9 photographs passed over.*without “now:”/.test(of({ movingWhy: whyNoPicture(9) })) && /1 photograph passed over/.test(whyNoPicture(1)) && /no photograph of it was found/.test(whyNoPicture(0))
+        && !/could not be made/.test(of({})) && !/could not be made/.test(of({ movingWhy: 'x', noReel: 'cards' })) && !/could not be made/.test(of({ movingWhy: 'x', withdrawn: true }))
+        && /why: whyNoPicture\(AGED\.length\)/.test(src) && /delete story\.movingWhy;/.test(src) && /delete story\.movingWhy;/.test(readFileSync(join(TEST_ROOT, 'automation/scenes.mjs'), 'utf8')); })());
   ok('the study looks at the Reels that did far better than an account’s usual, and at two usual ones beside them', (() => {
     const m = [10, 11, 12, 13, 14, 90, 200].map((l, i) => ({ media_product_type: 'REELS', media_url: 'u', like_count: l, permalink: `p${i}` }));
     const got = ST.toLookAt([...m, { media_product_type: 'FEED', like_count: 999, media_url: 'u' }], 4);
