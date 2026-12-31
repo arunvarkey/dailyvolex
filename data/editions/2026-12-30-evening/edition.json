@@ -4187,13 +4187,23 @@
           "backdrop": "editorial",
           "where": "none",
           "moving": {
-            "at": "2026-12-30T23:34:58.997Z",
+            "at": "2026-12-31T00:06:15.765Z",
             "made": "india-24-moving"
           },
           "hadPictures": [
             {
               "url": "https://www.newsage.in/wp-content/uploads/2026/12/IAF-1.jpg",
               "page": "https://www.newsage.in/indian-air-force-kashmir-ladakh-hadr-operations/"
+            },
+            {
+              "url": "https://media.assettype.com/defencewatch%2F2026-12-30%2Fgy3bwjxw%2FWhatsApp-Image-2026-12-30-at-11.42.00.jpeg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+              "page": "https://www.defencewatch.in/air/iaf-establishes-kargil-task-force-to-coordinate-avalanche-rescue-and-relief-operations-in-ladakh",
+              "file": true
+            },
+            {
+              "url": "https://defencedirecteducation.com/wp-content/uploads/2026/12/iaf-chinook-civilians-boarding-snow.jpg",
+              "page": "https://defencedirecteducation.com/2026/12/30/iaf-avalanche-rescue/",
+              "file": true
             },
             {
               "url": "https://assetsen.varthabharati.in/h-upload/2026/12/30/1604341-jammu-pti.jpg",
@@ -4204,17 +4214,7 @@
               "page": "https://astig.ph/kashmir-ladakh-himachal-snow-avalanche-deaths-28-2026/"
             },
             {
-              "url": "https://media.assettype.com/defencewatch%2F2026-12-30%2Fgy3bwjxw%2FWhatsApp-Image-2026-12-30-at-11.42.00.jpeg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
-              "page": "https://www.defencewatch.in/air/iaf-establishes-kargil-task-force-to-coordinate-avalanche-rescue-and-relief-operations-in-ladakh",
-              "file": true
-            },
-            {
               "url": "https://defencedirecteducation.com/wp-content/uploads/2026/12/iaf-avalanche-rescue-1.jpg",
-              "page": "https://defencedirecteducation.com/2026/12/30/iaf-avalanche-rescue/",
-              "file": true
-            },
-            {
-              "url": "https://defencedirecteducation.com/wp-content/uploads/2026/12/iaf-chinook-civilians-boarding-snow.jpg",
               "page": "https://defencedirecteducation.com/2026/12/30/iaf-avalanche-rescue/",
               "file": true
             },
@@ -5434,12 +5434,12 @@
           "small": "data/editions/2026-12-30-evening/india/24/moving-cover-small.jpg",
           "caption": "data/editions/2026-12-30-evening/caption-india-24-moving.txt",
           "alts": "",
-          "coverKey": "1|195 flown out of the snow",
-          "drawn": "2026-12-30T23:34:58.997Z",
+          "coverKey": "1|195 flown out",
+          "drawn": "2026-12-31T00:06:15.765Z",
           "seconds": 34,
           "checked": null,
           "motion": {
-            "made": "2026-12-30T23:34:58.997Z",
+            "made": "2026-12-31T00:06:15.765Z",
             "script": "Where snow had cut the roads in Kashmir and Ladakh, air force helicopters brought 195 people out and took 580 kilograms of food in.",
             "headline": "Air force helicopters bring 195 people out of the snow in Kashmir and Ladakh",
             "figures": [
@@ -5450,7 +5450,7 @@
             "cut": 3,
             "form": 23,
             "signOff": "Follow us for more.",
-            "asked": "[null,null,null,{\"where\":\"none\"}]",
+            "asked": "[null,[{\"match\":\"WhatsApp-Image-2026-12-30-at-11.42.00\",\"say\":1,\"word\":\"landed\",\"again\":true},{\"match\":\"iaf-chinook-civilians-boarding-snow\",\"say\":4,\"word\":\"least\",\"again\":true}],null,{\"where\":\"none\"},{\"only\":[\"2026/12/IAF-1\",\"WhatsApp-Image-2026-12-30-at-11.42.00\",\"iaf-chinook-civilians-boarding-snow\"]}]",
             "send": "someone with family in the hills",
             "better": [
               "The voice is softer for sad news and brighter for good news",
@@ -5460,17 +5460,17 @@
               "Film that anybody may use is fetched whole first, so it runs smoothly"
             ],
             "measured": {
-              "shot": 3.24,
+              "shot": 3.3,
               "wpm": 160,
-              "sharp": 1064,
+              "sharp": 1090,
               "asks": 2,
-              "mine": 0,
+              "mine": 0.28,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 7.1,
+              "stir": 7.09,
               "quiet": false
             },
             "hook": "Helicopters hovered over a snowbound village and dropped food to it.",
@@ -5485,11 +5485,11 @@
               ],
               [
                 4.4,
-                1
+                0
               ],
               [
                 6.8,
-                2
+                1
               ],
               [
                 9.6,
@@ -5497,35 +5497,35 @@
               ],
               [
                 12.5,
-                1
-              ],
-              [
-                14.4,
-                1
-              ],
-              [
-                16.3,
-                2
-              ],
-              [
-                18.9,
                 3
               ],
               [
-                22.2,
+                15.2,
+                3
+              ],
+              [
+                17.9,
                 4
               ],
               [
+                21.2,
+                1
+              ],
+              [
+                23,
+                1
+              ],
+              [
                 24.7,
-                5
+                2
               ],
               [
                 27.3,
-                6
+                2
               ],
               [
                 29.1,
-                6
+                2
               ]
             ],
             "partsAt": [
@@ -5536,24 +5536,44 @@
               24.7
             ],
             "narration": "Helicopters hovered over a snowbound village and dropped food to it. It was Matayan in Drass, where the crews landed later to bring stranded people away. By December 30 the Indian Air Force had flown out 195 civilians and carried in 580 kilograms of rations. Six critically injured people were lifted from near Minamarg, and 26 patients were taken from Gurez to Bandipora. At least 23 people have died in the snow in Jammu and Kashmir, and seven more in Ladakh.",
+            "scenes": [
+              {
+                "say": 2,
+                "word": "195",
+                "kind": "list",
+                "title": "By December 30",
+                "items": [
+                  {
+                    "label": "195 people flown out"
+                  },
+                  {
+                    "label": "580 kg of rations carried in"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "critically",
+                "kind": "people",
+                "title": "Flown to a doctor",
+                "parts": [
+                  {
+                    "n": 6,
+                    "label": "from near Minamarg"
+                  },
+                  {
+                    "n": 26,
+                    "label": "from Gurez"
+                  }
+                ]
+              }
+            ],
             "pictures": [
               {
                 "url": "https://www.newsage.in/wp-content/uploads/2026/12/IAF-1.jpg",
                 "pageUrl": "https://www.newsage.in/indian-air-force-kashmir-ladakh-hadr-operations/",
                 "look": "1f8f86b3b1b1819f",
                 "middle": "7f1f07507870601f"
-              },
-              {
-                "url": "https://assetsen.varthabharati.in/h-upload/2026/12/30/1604341-jammu-pti.jpg",
-                "pageUrl": "https://english.varthabharati.in/india/iaf-helicopters-rescue-195-civilians-in-avalanche-hit-kashmir-ladakh-2302935",
-                "look": "17e3f696745cf6f6",
-                "middle": "a6e0533333a6b393"
-              },
-              {
-                "url": "https://i0.wp.com/astig.ph/wp-content/uploads/2026/12/kv_kashmir_snow_srinagar_dec25_2026.jpg",
-                "pageUrl": "https://astig.ph/kashmir-ladakh-himachal-snow-avalanche-deaths-28-2026/",
-                "look": "0011113872354c3c",
-                "middle": "003256db70b38f5e"
               },
               {
                 "url": "https://media.assettype.com/defencewatch%2F2026-12-30%2Fgy3bwjxw%2FWhatsApp-Image-2026-12-30-at-11.42.00.jpeg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
@@ -5563,24 +5583,10 @@
                 "file": true
               },
               {
-                "url": "https://defencedirecteducation.com/wp-content/uploads/2026/12/iaf-avalanche-rescue-1.jpg",
-                "pageUrl": "https://defencedirecteducation.com/2026/12/30/iaf-avalanche-rescue/",
-                "look": "8893103332b85a9b",
-                "middle": "0c1212317968981a",
-                "file": true
-              },
-              {
                 "url": "https://defencedirecteducation.com/wp-content/uploads/2026/12/iaf-chinook-civilians-boarding-snow.jpg",
                 "pageUrl": "https://defencedirecteducation.com/2026/12/30/iaf-avalanche-rescue/",
                 "look": "f68f4173f30fc446",
                 "middle": "f68f4173f10fc446",
-                "file": true
-              },
-              {
-                "url": "https://defencedirecteducation.com/wp-content/uploads/2026/12/iaf-chinook-cabin-evacuated-civilians.jpg",
-                "pageUrl": "https://defencedirecteducation.com/2026/12/30/iaf-avalanche-rescue/",
-                "look": "4e6c2e4383d1d0e2",
-                "middle": "4e6c2e4383d1d0e2",
                 "file": true
               }
             ],
@@ -5588,7 +5594,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -15667,6 +15673,6 @@
     "5 of 45 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T23:37:14.941Z",
-  "revisedAt": "2026-12-31T00:03:12.636Z",
+  "revisedAt": "2026-12-31T00:06:15.765Z",
   "checkedAt": "2026-12-30T23:37:14.941Z"
 }
