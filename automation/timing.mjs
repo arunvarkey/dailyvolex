@@ -14,7 +14,8 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { arcOf, faceIn, neverShown, notInTheirs, outOfPlace, tooNear, voicedTimeline } from './lib/motion.mjs';
+import { arcOf, faceIn, neverShown, notInTheirs, oldPicture, outOfPlace, staysFor, tooNear, voicedTimeline } from './lib/motion.mjs';
+import { whoLeads } from './lib/tags.mjs';
 import { titlesFor } from './lib/filepics.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -22,11 +23,14 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 /* The shots of a story with these cues and drawings, and what is wrong with them. `film`: the Reel as made; `voice`: what was
    kept of its voice. Pure. */
 export function timed(story, film, voice, { cues = story.pictureAt || [], scenes = story.scenes || [], people = [] } = {}) {
+  const lead = whoLeads(story.display || story.headline || '');
+  // As the builder hands them to the planner (motion.mjs, where the timeline of a film is made): the same, or this says another thing than the film will.
   const pics = [...(film.pictures || []).map((x, i) => {
-    const face = i && !x.who && !x.file && !x.own ? faceIn(x.url, people) : null, cue = cues.find(c => String(x.url).includes(c.match));
-    return { url: x.url, name: x.who || (x.file ? x.name : face), once: cue ? !cue.again : !!(x.who || x.person || face), ...(cue ? { cue: { say: cue.say, word: cue.word }, ...(x.who || x.person || face ? {} : { set: true }) } : {}), ...(x.who ? { whole: true } : {}), ...(story.openWith && String(x.url).includes(story.openWith) ? { open: true } : {}) };
-  }), ...scenes.map(scene => ({ scene }))];
-  const tl = voicedTimeline(story, { open: voice.open, close: voice.close, rests: arcOf(voice.told).map(a => a.rest), pictures: pics, parts: voice.told.map((text, i) => ({ text, ...voice.parts[i] })) });
+    const face = i && !x.who && !x.file && !x.own && !x.free ? faceIn(x.url, people) : null, cue = cues.find(c => String(x.url).includes(c.match));
+    return { url: x.url, name: x.who || (x.file ? x.name : face), once: cue ? !cue.again : !!(x.who || x.own || x.free || x.person || face), ...(cue ? { cue: { say: cue.say, word: cue.word }, ...(x.who || x.own || x.person || face ? {} : { set: true }) } : {}), ...(x.who ? { whole: true } : {}), ...(x.file || oldPicture(story, x.url) ? { old: true } : {}), ...(story.openWith && String(x.url).includes(story.openWith) ? { open: true } : {}) };
+  }), ...scenes.map(scene => ({ scene: story.plate || staysFor(scene, story, lead) ? { ...scene, stay: true } : scene }))];
+  // The pauses of a story told in one go belong to the voices made for it (`-told`), and to no other: with them this was 0.8 of a second out.
+  const tl = voicedTimeline(story, { open: voice.open, close: voice.close, ...(/-told$/.test(voice.voice || '') ? { rests: arcOf(voice.told).map(a => a.rest) } : {}), pictures: pics, parts: voice.told.map((text, i) => ({ text, ...voice.parts[i] })) });
   const m = { pictures: film.pictures || [], scenes, shown: tl.cuts.map(c => [c.at, c.pic]) }, partsAt = tl.voice?.partsAt || [], ends = [...tl.cuts.slice(1).map(c => c.at), tl.endAt];
   return { shown: m.shown, partsAt, longest: +Math.max(0, ...tl.cuts.map((c, i) => ends[i] - c.at).slice(1)).toFixed(2), astray: notInTheirs(m, partsAt, cues), never: neverShown(m), out: outOfPlace(m, partsAt) };
 }
