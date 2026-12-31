@@ -541,37 +541,15 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “At least 28 dead and dozens missing after avalanche buries Kashmir village”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “At least 28 dead and dozens missing after avalanche buries Kashmir village”. The card carries the photograph published with the report.",
+          "withdrawn": "the same avalanche as this morning's Gurez story, which has the same count"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "india-1",
-          "story": "At least 28 dead and dozens missing after avalanche buries Kashmir village",
-          "files": [
-            "data/editions/2026-12-31-breaking-1101/india/1/slide-1.jpg",
-            "data/editions/2026-12-31-breaking-1101/india/1/slide-2.jpg",
-            "data/editions/2026-12-31-breaking-1101/india/1/slide-3.jpg",
-            "data/editions/2026-12-31-breaking-1101/india/1/slide-4.jpg",
-            "data/editions/2026-12-31-breaking-1101/india/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-31-breaking-1101/india/1/slide-1.jpg",
-          "small": "data/editions/2026-12-31-breaking-1101/india/1/small.jpg",
-          "drawn": "2026-12-31T11:02:12.499Z",
-          "alts": "data/editions/2026-12-31-breaking-1101/india/1/alt.json",
-          "caption": "data/editions/2026-12-31-breaking-1101/caption-india-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
-    "also carried by Audacy — not counted as corroboration.",
-    "\"At least 28 dead and dozens missing after av…\" — The headline states this as fact; AP News reports it as somebody’s claim: “At least 28 people killed by avalanche in Himalayan village in Kashmir, report says”.",
-    "Feeds that failed: gnews-india: HTTP 429; gnews-sports: HTTP 429",
-    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "Feeds that failed: gnews-india: HTTP 429; gnews-sports: HTTP 429"
+  ],
+  "revisedAt": "2026-12-31T11:03:08.519Z"
 }

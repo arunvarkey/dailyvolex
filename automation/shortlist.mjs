@@ -37,7 +37,8 @@ import { makeHeadline, categoryFor, sourceLine } from './lib/headline.mjs';
 import { readJson, writeJson, loadHistory, recordPosted } from './lib/store.mjs';
 import { create, save, load, idFor, dirFor, slotFor, regularId, due, idsIn, topUp, SLOT_NAMES } from './lib/edition.mjs';
 import { passedOn } from './lib/share.mjs';
-import { talkMarked, documentFrequency, sharesSubject, oneStoryToldTwice, isRepeat, keyWords, promisesAnAnswer, aboutWhatMayHappen, sameWarned, teamNews, wordsOnly } from './lib/select.mjs';
+import { talkMarked, documentFrequency, sharesSubject, oneStoryToldTwice, isRepeat, keyWords, promisesAnAnswer, aboutWhatMayHappen, beforeIt, sameWarned, teamNews, wordsOnly } from './lib/select.mjs';
+import { elsewhereThan } from './lib/countries.mjs';
 import { whoToRead, secondCardFor, nothingUnder } from './lib/secondcard.mjs';
 import { readStories, readingReport, pagesFromFixtures, clipsOfTheOthers } from './lib/reading.mjs';
 import { finder } from './lib/roundabout.mjs';
@@ -192,7 +193,7 @@ export function alreadyTold(title, history, dayTitles = [], now = Date.now()) {
   const recent = (history || []).filter(h => {
     const at = Date.parse(h.posted || h.offeredAt || '');
     return h.title && !h.talk && (!Number.isFinite(at) || now - at < 24 * 3600000);   // politicians' talk of it, taken back, is not it (lib/select.mjs, talkMarked)
-  }).map(h => h.title);
+  }).map(h => h.title).filter(t => !elsewhereThan(t, title) && !(beforeIt(t) && !beforeIt(title)));   // another country's, or only what might come: not it
   const df = documentFrequency([...dayTitles, ...recent, title]);
   /* Looser than the rule that keeps one story per subject in an edition, on
      purpose. There, calling two stories one drops the second without a word,
@@ -206,6 +207,12 @@ export function alreadyTold(title, history, dayTitles = [], now = Date.now()) {
   return recent.find(t => sharesSubject(title, t, df)
     || [...wordsOfIt(t)].filter(w => mine.has(w)).length >= 3) || null;
 }
+
+/* …and as it reads on our own card now. Gurez was offered as “Massive avalanche strikes Gurez area of Bandipora…”; three hours
+   on its card said “…28 are dead after snow buries a Kashmir village”, and the watch raised “At least 28 dead… avalanche buries
+   Kashmir village” as breaking (2026-12-31). The record had the first words for it, not ours. Pure. */
+export const onOurCards = editions => (editions || []).flatMap(e => (e?.sections || []).flatMap(s => s.stories || [])
+  .filter(x => !x.withdrawn && x.display).map(x => ({ title: x.display, offeredAt: x.addedAt || e.builtAt })));
 
 /* The lists of the last three days, with what was taken back from them and why. */
 async function lately(now = Date.now()) {
@@ -530,6 +537,7 @@ async function main() {
      in the last day is a development, and may be worth a post — but it is
      not breaking, and the day's edition is where it is weighed. */
   if (breaking && chosen.length) {
+    const ours = onOurCards(await lately());
     chosen = chosen.filter(c => {
       /* …and about something that has happened. "India-US May Announce
          'Substantial Completion' Of Trade Deal At G20…" was raised as
@@ -539,7 +547,7 @@ async function main() {
       if (aboutWhatMayHappen(titles)) { log(`not breaking — about what may happen: ${c.lead.title}`); return false; }
       if (teamNews(titles)) { log(`not breaking — who is playing and who is not: ${c.lead.title}`); return false; }
       if (wordsOnly(titles)) { log(`not breaking — what one party says of another’s act: ${c.lead.title}`); return false; }
-      const again = alreadyTold(c.lead.title, history, items.map(i => i.title));
+      const again = alreadyTold(c.lead.title, [...history, ...ours], items.map(i => i.title));
       if (again) log(`not breaking — already told as “${again}”`);
       return !again;
     });

@@ -1764,6 +1764,11 @@ export const SOLO_DESKS = new Set(['sports', 'tech', 'science']);
 const MAY_HAPPEN = /\b(?:could|might|may(?!\s+\d)|set to|expected to|(?:un)?likely|poised to|on track to|chance of|hints?|mulls?|weighs?|considers?|plans? to)\b|\?/i;
 export const aboutWhatMayHappen = (titles = []) =>
   titles.filter(Boolean).length > 0 && titles.filter(Boolean).every(t => MAY_HAPPEN.test(String(t)));
+/* …and one that is still before it, for the watch: “Oil prices spike after reports Trump considering new strikes on Iran” would
+   have kept “Trump orders strike on Iran nuclear site” from being raised at all, and “hours before a New Year truce” the news
+   that it was broken (tried 2026-12-31). What was only expected does not make the thing itself told already. Pure. */
+export const beforeIt = title => aboutWhatMayHappen([title])
+  || /\b(?:considering|mulling|weighing|planning|preparing|threatens?|threatening|vows?|warns?|warning|fears?|calls? for|urges?|speculation|ahead of|eve of|(?:hours|days|weeks) before)\b/i.test(String(title || ''));
 
 /* What one newsroom is NOT enough for, even there: something that has not
    happened. A result, a launch, a finding stands on one report. What a

@@ -4515,6 +4515,14 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 
 289. **The opening says where, or who (31 December 2026, the day's one change).** 124 Reels read: one is shown to about 125 people, 52 in 100 leave within three seconds, 1.6 in 100 like it, nobody answers. Of the 81 photographed ones with their opening line kept, those that named a place or somebody lost 43 in 100 by the third second and 7 of 26 went past 250 views; those that named none lost 50, and 6 of 55 did. It held in all four desks with enough to count (India 45 against 53, the world 44 against 50, sport 42 against 47, science 35 against 46). Two halves with a turn ("…, and had to turn back") lost 45 against 50 and were watched 8.9 seconds against 7.5: wanted, not asked for by the tool. `namesOne()` (`lib/named.mjs`): `told.mjs` and `from-story.mjs` refuse an opening that names none, unless `--strange` says why; `learnt.mjs` says every day whether it still holds on what came after, for the groups are small.
 
+290. **The breaking watch knows our own words, and what was only expected does not hide the thing itself.** (31 December) Gurez was
+     raised as breaking a second time, three hours after its card was in the app: the record had the newsroom's first headline
+     for it, not ours (`onOurCards`, automation/shortlist.mjs). Trying the rule on what might come next showed a worse fault:
+     "Trump orders strike on Iran nuclear site" was dropped without a word, because an oil story had said he was "considering"
+     one. A headline that is only before the event (`beforeIt`, lib/select.mjs) no longer counts as having told it, nor does
+     another country's (`elsewhereThan`). Of the last 350 headlines offered, 68 were called told already before, and 52 now; the
+     sixteen let go were nearly all other stories (a tanker hit in Saudi Arabia, a party at Agra Fort).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

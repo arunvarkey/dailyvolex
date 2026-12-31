@@ -6334,7 +6334,7 @@ ok('and the word above the headline follows the desk',
 
 /* The same tiger, offered as breaking twice. */
 {
-  const { alreadyTold } = await import('./shortlist.mjs');
+  const { alreadyTold, onOurCards } = await import('./shortlist.mjs');
   const now = Date.parse('2026-12-05T10:00:00Z');
   const day = [];
   for (let i = 0; i < 300; i++) day.push(`Unrelated headline about subject${i} and thing${i}`);
@@ -6348,6 +6348,20 @@ ok('and the word above the headline follows the desk',
       && !alreadyTold('Dozens killed in second deadly mudslide in Peru in a week', was('At least 23 killed after a landslide in Peru sweeps vehicles into a river'), [], now);
   })());
   ok('something else is', alreadyTold('Earthquake of magnitude 6.1 strikes off Sumatra', told, day, now) === null);
+  ok('what was only expected does not keep the thing itself from being raised, nor does another country’s', (() => {
+    const at = new Date(now - 3 * 3600e3).toISOString(), was = title => [{ title, offeredAt: at }];
+    return !alreadyTold('Trump orders strike on Iran nuclear site', was('Oil prices spike after reports Trump considering new strikes on Iran'), day, now)
+      && !alreadyTold('Russia breaks truce with missile attack on Kyiv', was('Russian strikes kill at least one around Kyiv hours before a New Year truce'), day, now)
+      && !alreadyTold('Six killed in Mumbai building collapse', was('German police seek to question hospitalized man over explosion at building collapse that killed 8'), day, now)
+      && !!alreadyTold('Trump weighs new strikes on Iran, reports say', was('Oil prices spike after reports Trump considering new strikes on Iran'), day, now)
+      && !!alreadyTold('Trump strikes Iran nuclear site at Natanz', was('Trump orders strike on Iran nuclear site'), day, now);
+  })());
+  ok('a story whose card we have written on since is known by our own words too, and one taken back is not', (() => {
+    const story = { headline: 'Massive avalanche strikes Gurez area of Bandipora district in Jammu and Kashmir', display: 'Officials say at least 28 are dead after snow buries a Kashmir village' };
+    const list = x => [{ builtAt: new Date(now - 3 * 3600e3).toISOString(), sections: [{ stories: [x] }] }], it = 'At least 28 dead and dozens missing after avalanche buries Kashmir village';
+    return !!alreadyTold(it, onOurCards(list(story)), day, now) && !alreadyTold(it, onOurCards(list({ ...story, withdrawn: 'twice' })), day, now)
+      && !alreadyTold('Snowfall shuts the road to Kashmir for a third day', onOurCards(list(story)), day, now);
+  })());
   ok('and what was told more than a day ago does not stop it',
     alreadyTold('Man-eating tiger escapes from rescue centre at Vandalur zoo',
       [{ ...told[0], posted: '2026-12-03T09:36:03Z' }], day, now) === null);
