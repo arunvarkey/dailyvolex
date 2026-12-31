@@ -109,6 +109,14 @@ export const BETTER = {
       'An old photograph is marked FILE even where its address hides its date',
       'An encyclopaedia gives only the photograph it leads with, never its maps and drawings',
     ] },
+    // From the Reels of 31 December, each put right the day it was found: lib/motion.mjs shotPlan and strapTrue, lib/ours.mjs stillNone, lib/named.mjs, lib/scenes.mjs listPage, timing.mjs.
+    25: { on: '2027-01-01', what: [
+      'A photograph set on a sentence is never held back into the next one',
+      'A place is written only on a photograph known to be of there',
+      'That nobody was reported hurt is said with by when, on the cards and in the caption too',
+      'The opening line says where it was, or who it is about',
+      'A page that is a list of many things gives no photograph',
+    ] },
   },
   five: {
     4: { on: '2026-12-22', what: [
