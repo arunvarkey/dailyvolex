@@ -10097,6 +10097,15 @@ ok('and the word above the headline follows the desk',
         && whyNotOurs('But nobody has been reported dead after the earthquake.', story).some(w => /by when/.test(w))
         && !whyNotOurs('By that afternoon nobody had been reported dead after the earthquake.', story).some(w => /by when/.test(w));
     })());
+  ok('where our line says somebody is hurt, a newsroom’s “no casualties” is not left on the cards',
+    await (async () => {
+      const { stillNone } = await import('./lib/ours.mjs');
+      const details = ['A strong earthquake struck on Thursday, damaging buildings but no casualties have been reported, the agency said.', 'It was felt in Bali.'];
+      const more = [['Several offices were damaged, but no casualties were reported, the local disaster agency said.']];
+      return stillNone({ display: 'An earthquake damages 35 homes and badly hurts a woman of 70', details, more }).length === 2
+        && !stillNone({ display: 'An earthquake damages homes in Indonesia', ours: 'By noon nobody had been reported dead.', details, more }).length
+        && !stillNone({ display: 'An earthquake kills three people', details: ['It was felt in Bali.'] }).length;
+    })());
   ok('a cut from a bulletin is not a photograph, and a trade page’s name is not laid over its picture',
     await (async () => {
       const A = await import('./lib/articleimage.mjs');

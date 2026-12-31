@@ -63,6 +63,12 @@ const figures = s => (flat(s).match(/\d[\d,]*(?:\.\d+)?/g) || []).map(n => n.rep
 const NONE_SO_FAR = /\b(?:nobody|no[- ]one|no (?:deaths?|injur(?:y|ies)|casualt(?:y|ies)|victims?))\b[^.;]{0,24}\breported\b|\breported\s+no\s+(?:deaths?|injur(?:y|ies)|casualt(?:y|ies))\b/i;
 const BY_WHEN = /\b(?:by|until|up to|as of|within)\s+(?:the |that |late |early |mid-?)?(?:\d|noon|midnight|midday|morning|afternoon|evening|night|end|time|then|(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day|(?:Jan|Febr)uary|March|April|May|June|July|August|(?:Septem|Octo|Novem|Decem)ber)/i;
 export const noneSoFar = line => NONE_SO_FAR.test(flat(line)) && !BY_WHEN.test(flat(line));
+/* …and the newsrooms' own first lines, kept on the cards and in the caption, go on saying it after ours has been put right: "no casualties have been
+   reported" stood under "badly hurts a woman of 70", twice, and both were found by eye (the same day). The lines of a story that say so still, where our
+   headline, line or opening says that somebody is dead or hurt. Pure. */
+const HARMED = /\b(?:dead|dies?|died|deaths?|kill(?:s|ed)|hurts?|injur(?:e[sd]?|ies)|wounded|bodies)\b/i;
+export const stillNone = story => ([story?.display || story?.headline, story?.ours, story?.hook].filter(Boolean).some(l => !NONE_SO_FAR.test(flat(l)) && HARMED.test(flat(l)))
+  ? [...(story?.details || []), ...(story?.more || []).flat()].map(l => flat(l?.text ?? l)).filter(noneSoFar) : []);
 
 /* What is wrong with a line of ours for this story: a list of reasons, empty
    when there is nothing. */

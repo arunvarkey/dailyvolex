@@ -77,7 +77,7 @@ import { betterOf, measure, against, lastOut, reelOut, whyStill, whyFew, MINE } 
 import { sceneBeats, pinned } from './lib/scenes.mjs';
 import { carriedTo } from './lib/plan.mjs';
 import { toldAlready } from './lib/select.mjs';
-import { wholeOf, whyChoppy } from './lib/ours.mjs';
+import { wholeOf, whyChoppy, stillNone } from './lib/ours.mjs';
 import { reportFor } from './reports.mjs';
 import { smallCover } from './lib/small.mjs';
 import { cutFilter, coverTitle, coverOf, holdFor, coverKey, coversDue, drawCover, fetchCoverPicture, coverFirst, keepCover, workOf } from './lib/covers.mjs';
@@ -1585,7 +1585,7 @@ async function review() {
     const lost = p.motion ? notFound(story, m.pictures) : null;
     const others = p.motion ? underAnother(m.pictures, m.shown, m.partsAt, story, whoLeads(p.motion.headline), n => countriesIn(n).size > 0) : [];
     const stands = [...others.filter(u => u.sure).map(u => `picture ${u.picture} is of ${u.who}, by its own name, and stands over words about somebody else: “${u.line.slice(0, 90)}” (scenes.mjs --at)`), ...(m.ear ? m.ear.bad : ['nobody has listened to it (automation/ear-setup.sh)']), ...(lost ? [`the picture it was to open on was not found: “${lost}” (scenes.mjs --pages another page of it, or --open another)`] : []), ...(m.heard != null && m.heard < HEARD_ENOUGH ? [`${Math.round(100 * m.heard)}% heard as it was made`] : []),
-      ...(p.motion && !whole ? ['its story is not told whole'] : []), ...(p.motion && whyStill(m) ? [whyStill(m)] : []), ...(p.motion && whyFew(m, story) ? [whyFew(m, story)] : []), ...(p.motion ? whyChoppy(story?.told).map(w => `it is read like a list: ${w}`) : []), ...(p.motion && !asTold(story, p) ? ['it was told again since'] : []),
+      ...(p.motion && !whole ? ['its story is not told whole'] : []), ...stillNone(story).map(l => `its caption still says that nobody was hurt: “${l.slice(0, 90)}” (headline.mjs --leave)`), ...(p.motion && whyStill(m) ? [whyStill(m)] : []), ...(p.motion && whyFew(m, story) ? [whyFew(m, story)] : []), ...(p.motion ? whyChoppy(story?.told).map(w => `it is read like a list: ${w}`) : []), ...(p.motion && !asTold(story, p) ? ['it was told again since'] : []),
       ...(p.motion ? [...outOfPlace(m, m.partsAt).map(x => `a drawing stands over another sentence than its own: “${x.big || x.title || x.kind}”`), ...neverShown(m).map(x => `a drawing is never on the screen: “${x.big || x.title || x.kind}” (its word is too near another's: scenes.mjs --set with another word)`)] : []),
       ...(side.ok ? [] : [`better than the last one posted in ${side.better.length} points, not five: still to better ${side.behind.join(', ')}`])];
     wrong += stands.length ? 1 : 0;
@@ -1662,6 +1662,7 @@ async function checkedReels() {
     const before = reelOut(find(edition, p.of)?.story, await rowsOut(), toldAlready);
     if (before) throw new Error(`${id}: its story has a Reel out already (“${before.title}”, ${before.posted.slice(0, 16)}) — make a new story instead`);
     if (home) throw new Error(`${id} is the Reel of ${home}, not of the story it sits under — it cannot be offered`);
+    { const old = stillNone(find(edition, p.of)?.story); if (old.length) throw new Error(`${id}: its caption still says that nobody was hurt — “${old[0].slice(0, 90)}” (headline.mjs --leave)`); }
     if (p.motion) {
       const story = find(edition, p.of)?.story, whole = wholeOf(story);
       if (!whole) throw new Error(`${id}: its story is not told whole — which sentence is the news, and which says why it matters? (told.mjs --news N --matters N, or tell it again)`);

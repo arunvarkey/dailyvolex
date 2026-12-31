@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { load, saveInPlace, validate } from './lib/edition.mjs';
 import { find, whyNot, stamp } from './lib/revise.mjs';
-import { whyNotOurs } from './lib/ours.mjs';
+import { whyNotOurs, stillNone } from './lib/ours.mjs';
 import { readJson } from './lib/store.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -49,6 +49,7 @@ async function main() {
   const wrong = validate(await load(ROOT, id));
   if (wrong.length) throw new Error(`the edition is not fit to offer after the change: ${wrong.join('; ')}`);
   console.log(clear ? `${postId}: our line is taken off` : `${postId}: ${story.ours}`);
+  for (const l of stillNone(story)) console.log(`${postId}: 🔴 the cards still say that nobody was hurt: “${l.slice(0, 90)}” (headline.mjs --leave)`);
 }
 
 main().catch(err => { console.error(`ours: ${err.message}`); process.exit(1); });
