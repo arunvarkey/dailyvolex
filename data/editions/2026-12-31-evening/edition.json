@@ -13600,7 +13600,7 @@
           "scenes": [
             {
               "say": 1,
-              "word": "December",
+              "word": "infection",
               "kind": "years",
               "items": [
                 {
@@ -13616,7 +13616,7 @@
             },
             {
               "say": 2,
-              "word": "Christmas",
+              "word": "operate",
               "kind": "number",
               "big": "7.30 am",
               "small": "on Christmas Day: the first plan",
@@ -13624,11 +13624,12 @@
             },
             {
               "say": 3,
-              "word": "evening",
+              "word": "Christmas",
               "kind": "number",
               "big": "5 pm",
               "small": "on Christmas Eve",
-              "icon": "clock"
+              "icon": "clock",
+              "stay": true
             },
             {
               "say": 4,
@@ -13685,7 +13686,24 @@
             "465e9f9b1e3bf9af"
           ],
           "ask": "Would you have waited for Christmas morning?",
-          "where": "none"
+          "where": "none",
+          "pictureAt": [
+            {
+              "match": "ed945772",
+              "say": 1,
+              "word": "batter"
+            },
+            {
+              "match": "asa-tribe-england_7444933",
+              "say": 3,
+              "word": "told"
+            },
+            {
+              "match": "england-lions-cricket",
+              "say": 4,
+              "word": "sight"
+            }
+          ]
         }
       ],
       "posts": [
