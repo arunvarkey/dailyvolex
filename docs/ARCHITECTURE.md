@@ -4491,6 +4491,14 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
     `isGone` (`lib/comments.mjs`) passes over that post alone; only where three or more are gone and none is found is it called trouble.
     A platform's refusal is judged by the whole of its message, and "the key" is blamed only after another post was asked with it.
 
+282. **Who is on the screen while somebody else is spoken of (31 December 2026).** Eight Reels were made in one night and four went back, each for a face or a place:
+    a stranger cut from the middle of three joined portraits stood under the name of a pharmacist; Nick Park's own face came back over "… in
+    Cardiff, honoured for health care"; Xi Jinping stood over the US State Department; and photographs of San Anselmo opened a story of Los
+    Angeles. Now a drawing that names somebody no picture is of stays up until their sentence is over (`staysFor`, `lib/motion.mjs`), and a
+    place that is not the story's is named on the picture (`scenes.mjs --where`). An app or a company is nobody (`NOT_A_NAME`): "Truth Social"
+    had refused a Reel of Trump. And a New Year's party is not politics when it is chosen what goes first (`isBig`, `lib/auto.mjs`); the word
+    still makes a story wait. What no check sees is who is in a joined portrait: that is looked at, by the file's own name, every time.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
