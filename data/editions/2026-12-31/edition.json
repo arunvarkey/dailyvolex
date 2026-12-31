@@ -5398,7 +5398,11 @@
               "word": "while",
               "again": true
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-31T06:43:07.233Z",
+            "made": "world-10-moving"
+          }
         },
         {
           "headline": "Rome opens the hidden tunnels under its Capitoline Hill for the first time",
@@ -6681,6 +6685,206 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-10-moving",
+          "of": "world-10",
+          "story": "No flights, no working cards: thousands of Americans may be stuck in Cuba",
+          "files": [
+            "data/editions/2026-12-31/world/10/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-31/world/10/moving-cover.jpg",
+          "poster": "data/editions/2026-12-31/world/10/moving-cover.jpg",
+          "small": "data/editions/2026-12-31/world/10/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-31/caption-world-10-moving.txt",
+          "alts": "",
+          "coverKey": "1|Stuck in Cuba",
+          "drawn": "2026-12-31T06:43:07.233Z",
+          "seconds": 34,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-31T06:43:07.233Z",
+            "script": "A veterans' charity puts it at between 5,000 and 12,000 people, and US airlines have stopped their flights into January.",
+            "headline": "No flights, no working cards: thousands of Americans may be stuck in Cuba",
+            "figures": [
+              "5,000",
+              "12,000"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 24,
+            "signOff": "Follow us for more.",
+            "asked": "[\"T2BBFWC6OREIBBRB2UP6B4VDSQ\",[{\"match\":\"T2BBFWC6OREIBBRB2UP6B4VDSQ\",\"say\":0,\"again\":true},{\"match\":\"Se-quedan-varados-en-La-Habana\",\"say\":1,\"word\":\"At\",\"again\":true},{\"match\":\"IR2IJQQ7RBBGLISN46SVRTK7NY\",\"say\":3,\"word\":\"Visa\",\"again\":true},{\"match\":\"8ddd5fc2-79e6-42ad\",\"say\":4,\"word\":\"Their\",\"again\":true},{\"match\":\"CG5WOBSXRFH6FGUJ36FGLDGYBQ\",\"say\":4,\"word\":\"while\",\"again\":true}],null,{\"where\":\"none\"}]",
+            "pagesAt": "2026-12-31T06:00:18.138Z",
+            "send": "someone who travels a lot",
+            "better": [
+              "A drawing that names somebody stays up until the voice has finished with them",
+              "An app or a company is not taken for a person, so its own photographs can be shown",
+              "A picture library's photograph is not taken for one of the news",
+              "An old photograph is marked FILE even where its address hides its date",
+              "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
+            ],
+            "measured": {
+              "shot": 3.21,
+              "wpm": 170,
+              "sharp": 1050,
+              "asks": 2,
+              "mine": 0.44,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 8.83,
+              "quiet": false
+            },
+            "hook": "The US bombed Havana, and left its own tourists stuck there.",
+            "heard": 0.9532467532467532,
+            "look": "frame",
+            "mood": "conflict",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                1
+              ],
+              [
+                4.2,
+                4
+              ],
+              [
+                6.9,
+                4
+              ],
+              [
+                9.6,
+                5
+              ],
+              [
+                12.7,
+                6
+              ],
+              [
+                15,
+                6
+              ],
+              [
+                17.4,
+                2
+              ],
+              [
+                19.6,
+                7
+              ],
+              [
+                22.6,
+                7
+              ],
+              [
+                25.9,
+                0
+              ],
+              [
+                28.2,
+                3
+              ],
+              [
+                30.2,
+                3
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.5,
+              12.3,
+              17.4,
+              25.9
+            ],
+            "narration": "The US bombed Havana, and left its own tourists stuck there. At the airport travellers sat on their suitcases, and a charity puts the Americans still in Cuba at 5,000 to 12,000. American, Delta and Southwest have called off their flights there into January. Visa and Mastercard do not work on the island because of sanctions, so anyone without cash can hardly stay, or pay for a way out. Their embassy said to stay indoors, while some of them say it is Cubans who have looked after them.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "5,000",
+                "kind": "number",
+                "big": "5,000 to 12,000",
+                "small": "Americans may be stuck in Cuba",
+                "icon": "users"
+              },
+              {
+                "say": 2,
+                "word": "Delta",
+                "stay": true,
+                "kind": "list",
+                "title": "No flights into January",
+                "items": [
+                  {
+                    "label": "American Airlines"
+                  },
+                  {
+                    "label": "Delta"
+                  },
+                  {
+                    "label": "Southwest"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "island",
+                "stay": true,
+                "kind": "list",
+                "title": "No use in Cuba",
+                "items": [
+                  {
+                    "label": "Visa"
+                  },
+                  {
+                    "label": "Mastercard"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://kubrick.htvapps.com/htv-prod/images/8ddd5fc2-79e6-42ad-b6a1-4db9056bfaad.jpg?crop=1.00xw%3A0.846xh%3B0%2C0.154xh&resize=1200%3A*",
+                "pageUrl": "https://www.wesh.com/article/americans-stranded-cuba-flights-canceled/74817407",
+                "look": "6e6430781c0c4c47",
+                "middle": "dfe666fc3e868696",
+                "file": true
+              },
+              {
+                "url": "https://www.infobae.com/resizer/v2/T2BBFWC6OREIBBRB2UP6B4VDSQ.JPG?auth=12d4d7a9ed2701d63c0b0444b0847011932f082deb259497c566b9172d82323c&smart=true&width=1200&height=600&quality=85",
+                "pageUrl": "https://www.infobae.com/cuba/2026/12/30/la-cancelacion-y-retrasos-de-vuelos-dejo-a-decenas-de-pasajeros-varados-en-la-habana-en-medio-de-la-crisis-con-eeuu/",
+                "look": "602340212326040c",
+                "middle": "e26100d490c3274f"
+              },
+              {
+                "url": "https://www.nacion.com/resizer/v2/IR2IJQQ7RBBGLISN46SVRTK7NY.jpg?smart=true&auth=b4b41da1ef34093fe6788ca11da614cb65c9502d4444f3a2fee6c03f8e04e7c2&width=1200",
+                "pageUrl": "https://www.nacion.com/economia/la-cancelacion-de-vuelos-deja-varados-a-viajeros/MDUJIKVNQBCAJLU5BRA7FCZCJU/story/",
+                "look": "1f4b50d61595170c",
+                "middle": "518db0b79756321d"
+              },
+              {
+                "url": "https://www.nacion.com/resizer/v2/CG5WOBSXRFH6FGUJ36FGLDGYBQ.jpg?smart=true&auth=10254bf328e62098c6712fc2e4b0be43bd9fb6b13e047ce3e7cd3c2e79878b5a&width=1200&height=800",
+                "pageUrl": "https://www.nacion.com/economia/la-cancelacion-de-vuelos-deja-varados-a-viajeros/MDUJIKVNQBCAJLU5BRA7FCZCJU/story/",
+                "look": "d99a8787b5b1393f",
+                "middle": "9e3d235372327c6f"
+              },
+              {
+                "url": "https://massinformacion.com.mx/wp-content/uploads/2026/12/Se-quedan-varados-en-La-Habana-1.jpeg",
+                "pageUrl": "https://massinformacion.com.mx/se-quedan-varados-en-la-habana/",
+                "look": "8e0ea7044c4ee6e3",
+                "middle": "2d4f67048c8fc561"
+              }
+            ],
+            "ear": {
+              "heard": 0.989,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -8135,6 +8339,6 @@
     "5 of 20 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T06:25:49.362Z",
-  "revisedAt": "2026-12-31T06:42:31.396Z",
+  "revisedAt": "2026-12-31T06:43:07.233Z",
   "checkedAt": "2026-12-31T06:25:49.362Z"
 }
