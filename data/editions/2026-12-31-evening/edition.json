@@ -588,11 +588,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Gurez Avalanche: Injured Moved to Helipad as Bad Weather Grounds Rescue Helicopters”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Gurez Avalanche: Injured Moved to Helipad as Bad Weather Grounds Rescue Helicopters”. The card carries the photograph published with the report.",
+          "withdrawn": "the same avalanche as this morning's Gurez story; the count has not moved"
         },
         {
           "headline": "India-UK trade agreement: Second phase of tariff cuts on whisky, gin, beer from January 1",
-          "display": "India-UK trade agreement: Second phase of tariff cuts on whisky, gin, beer from January 1",
+          "display": "Whisky, gin and beer from the UK pay less duty in India from January 1",
           "original": "India-UK trade agreement: Second phase of tariff cuts on whisky, gin, beer from January 1",
           "truncated": false,
           "lostAttribution": false,
@@ -661,8 +662,7 @@
           "summaryFrom": "standfirst",
           "details": [
             "An official said that this notification is issued as per the trade pact and it has no connection with the ongoing India-UK Scotch whisky row.",
-            "The India-UK comprehensive economic trade agreement (CETA) was implemented on July 15.",
-            "From January 1, India will further reduce basic customs duties on several alcoholic beverages imported from the UK, including Scotch whisky, beer, rum, gin and vodka."
+            "The India-UK comprehensive economic trade agreement (CETA) was implemented on July 15."
           ],
           "readFrom": "Hindustan Times",
           "more": [
@@ -700,11 +700,15 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “India-UK trade agreement: Second phase of tariff cuts on whisky, gin, beer from January 1”."
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Whisky, gin and beer from the UK pay less duty in India from January 1”.",
+          "ours": "Scotch whisky, gin, beer, rum and vodka from the UK pay less duty from January 1, under a trade pact in force since July.",
+          "revised": 2,
+          "theirHeadline": "India-UK trade agreement: Second phase of tariff cuts on whisky, gin, beer from January 1",
+          "ownHeadline": true
         },
         {
           "headline": "JNU student murder: Accused roommate sent to 14 days' judicial custody",
-          "display": "JNU student murder: Accused roommate sent to 14 days' judicial custody",
+          "display": "A JNU student is found dead in his hostel, and his roommate is held",
           "original": "JNU student murder: Accused roommate sent to 14 days' judicial custody",
           "truncated": false,
           "lostAttribution": false,
@@ -771,26 +775,12 @@
             "students"
           ],
           "link": "https://www.hindustantimes.com/india-news/jnu-student-murder-accused-roommate-sent-to-14-days-judicial-custody-101798709311880.html",
-          "summary": "Police had earlier said the accused was the deceased's roommate and had allegedly bludgeoned him to death with a dumbbell following frequent arguments and physical altercations between the two.",
+          "summary": "Ravi Teja, a third-year engineering student from Tirupati, was found dead in his room at JNU's Barak hostel on December 30; police registered a murder case.",
           "summaryFrom": "standfirst",
           "details": [
-            "Police had earlier said the accused was the deceased's roommate and had allegedly bludgeoned him to death with a dumbbell following frequent arguments and physical altercations between the two.",
-            "Teja, a 21-year-old third-year engineering student at Delhi's Jawaharlal Nehru University, was allegedly struck fatally with a dumbbell by his roommate amid a heated altercation and was found dead in the hostel on Wednesday.",
-            "Teja had also allegedly asked him to stay out of the room for three to four days before the incident."
+            "Ravi Teja, a third-year engineering student from Tirupati, was found dead in his room at JNU's Barak hostel on December 30; police registered a murder case."
           ],
           "readFrom": "Hindustan Times",
-          "more": [
-            [
-              "The police said that the accused, also a third-year engineering student, confessed to his involvement and told investigators that the two were initially close but had been frequently arguing and getting into minor physical altercations over the past month.",
-              "The accused claimed that he was being subjected to mental harassment and physical assaults by Teja, despite having spent a considerable amount of money on him, police said.",
-              "After the incident, the accused left the room."
-            ],
-            [
-              "The investigators said the accused returned to the room in the early hours of December 30, when another altercation took place.",
-              "The accused was allegedly beaten during the scuffle, following which he picked up one heavy dumbbell and struck Teja, inflicting fatal injuries, the official said.",
-              "The accused reportedly suffered a panic attack out of fear and was admitted to the university's health centre."
-            ]
-          ],
           "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/31/1600x900/logo/PTI12-30-2026-000330B-0_1798709542073_lc2E_1798709552146_rIqq_1815d13f-3fa5-4d86-86a3-51ff7c823070_o6PQ.jpg",
           "sources": [
             {
@@ -809,25 +799,34 @@
           "section": "india",
           "tier": "notable",
           "score": 8.8,
-          "photo": {
-            "path": "work/photos/india/photo-india-4.jpg",
-            "credit": "Photo: NDTV",
-            "license": "publisher",
-            "pageUrl": "https://www.ndtv.com/india-news/roommate-amgothu-narender-who-killed-jnu-student-ravi-teja-with-dumbbell-sent-to-14-day-judicial-custody-12534816#publisher=newsstand",
-            "query": "(the feed)",
-            "url": "https://c.ndtvimg.com/2026-12/msyz9uxrq_jnu-murder_625x300_31_December_26.jpeg?im=FitAndFill,algorithm=dnn,width=1280,height=720",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “JNU student murder: Accused roommate sent to 14 days' judicial custody”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “A JNU student is found dead in his hostel, and his roommate is held”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.ndtv.com/india-news/roommate-amgothu-narender-who-killed-jnu-student-ravi-teja-with-dumbbell-sent-to-14-day-judicial-custody-12534816#publisher=newsstand",
+            "https://c.ndtvimg.com/2026-12/msyz9uxrq_jnu-murder_625x300_31_December_26.jpeg?im=FitAndFill,algorithm=dnn,width=1280,height=720"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 4,
+          "looked": [
+            {
+              "say": "Ravi Teja, a third-year engineering student from Tirupati, was found dead in his room at JNU's Barak hostel on December 30; police registered a murder case.",
+              "from": [
+                "https://www.thestatesman.com/cities/delhi/jnu-murder-case-roommate-arrested-over-ravi-tejas-death-alleges-mental-harassment-1503680635.html",
+                "https://www.onmanorama.com/news/india/2026/12/31/jnu-student-murder-hostel-classmate-arrested-attack-with-dumbbell.html"
+              ]
+            }
+          ],
+          "theirHeadline": "JNU student murder: Accused roommate sent to 14 days' judicial custody",
+          "ownHeadline": true,
+          "ours": "Ravi Teja was in his third year of engineering at JNU, and his roommate is accused of killing him."
         },
         {
           "headline": "Dhaka: Hundreds march towards Indian High Commission; police deployed to stop protesters",
-          "display": "Dhaka: Hundreds march towards Indian High Commission; police deployed to stop protesters",
+          "display": "Police in Bangladesh stop a march on the Indian High Commission",
           "original": "Dhaka: Hundreds march towards Indian High Commission; police deployed to stop protesters",
           "truncated": false,
           "lostAttribution": false,
@@ -940,7 +939,7 @@
           "tier": "notable",
           "score": 8.35,
           "photo": {
-            "path": "work/photos/india/photo-india-5.jpg",
+            "path": "work/photos/india/own-2026-12-31-evening-india-4.jpg",
             "credit": "Photo: Times of India",
             "license": "publisher",
             "pageUrl": "https://timesofindia.indiatimes.com/india/bangladesh-hundreds-march-towards-indian-high-commission-in-dhaka-police-deployed-to-stop-protesters/articleshow/137195775.cms",
@@ -953,11 +952,115 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Dhaka: Hundreds march towards Indian High Commission; police deployed to stop protesters”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Police in Bangladesh stop a march on the Indian High Commission”. The card carries the photograph published with the report.",
+          "looked": [
+            {
+              "say": "India rejected Bangladesh's allegations over Sheikh Hasina's attempt to return as baseless, said the attempt was her own decision, and asked Dhaka to protect Indian missions.",
+              "from": [
+                "https://www.indiatvnews.com/news/india/india-rejects-bangladesh-allegations-over-sheikh-hasina-failed-return-bid-says-she-is-free-to-go-home-2026-12-30-1063167",
+                "https://www.thestatesman.com/india/india-stresses-hasinas-return-bid-voluntary-urges-bangladesh-to-ensure-security-of-indian-missions-1503680208.html"
+              ]
+            },
+            {
+              "say": "Hundreds of people led by the party Islami Andolan Bangladesh marched towards the Indian High Commission in Dhaka on December 31, and police stopped them at Malibagh; they ended with a prayer.",
+              "from": [
+                "https://www.thedailystar.net/news/politics/news/police-stop-iab-procession-towards-indian-high-commission-4374371",
+                "https://www.aninews.in/news/world/asia/islami-andolan-bangladesh-ends-protest-march-in-dhaka-after-police-barricade-blocks-route-to-indian-high-commission20261231131525/"
+              ]
+            },
+            {
+              "say": "Sheikh Hasina, who fled Bangladesh in 2024, reached the border at Petrapole on December 28 to go home, and Bangladesh refused her entry.",
+              "from": [
+                "https://www.indiatvnews.com/news/india/india-rejects-bangladesh-allegations-over-sheikh-hasina-failed-return-bid-says-she-is-free-to-go-home-2026-12-30-1063167",
+                "https://theprint.in/world/bangladesh-police-halt-islamist-march-toward-indian-mission-in-dhaka/3141030/"
+              ]
+            },
+            {
+              "say": "Bangladesh again demanded Hasina's extradition: it wants India to hand her over. India says she herself wants to return.",
+              "from": [
+                "https://www.aninews.in/news/world/asia/she-herself-wants-to-return-mea-on-bangladeshs-extradition-demand-for-sheikh-hasina20261229191947/",
+                "https://www.indiatvnews.com/news/india/india-rejects-bangladesh-allegations-over-sheikh-hasina-failed-return-bid-says-she-is-free-to-go-home-2026-12-30-1063167"
+              ]
+            }
+          ],
+          "revised": 10,
+          "ours": "The marchers object to Sheikh Hasina living in India; India calls Bangladesh's allegations over her baseless.",
+          "theirHeadline": "Dhaka: Hundreds march towards Indian High Commission; police deployed to stop protesters",
+          "ownHeadline": true,
+          "coverLine": "Stopped short of the gate",
+          "hook": "Hundreds marched in Dhaka because Sheikh Hasina lives in India.",
+          "send": "someone who follows Bangladesh",
+          "told": [
+            "She fled Bangladesh in 2024, and on December 28 her own country turned her back at the border.",
+            "The party Islami Andolan led the march, and accuses India of interfering, which India calls baseless.",
+            "Police stopped them a few kilometres short, and they ended it with a prayer.",
+            "India has asked Dhaka to keep its missions safe, while Bangladesh wants her handed over."
+          ],
+          "toldAt": "2026-12-31T12:15:16.646Z",
+          "whole": {
+            "news": "Police stopped them a few kilometres short, and they ended it with a prayer.",
+            "matters": "India has asked Dhaka to keep its missions safe, while Bangladesh wants her handed over."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "2024",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "2024",
+                  "t": "Hasina flees to India"
+                },
+                {
+                  "y": "2026",
+                  "t": "Turned back at the border"
+                }
+              ]
+            },
+            {
+              "say": 2,
+              "word": "India",
+              "stay": true,
+              "kind": "list",
+              "title": "Two sides",
+              "items": [
+                {
+                  "label": "The party: India interferes"
+                },
+                {
+                  "label": "India: baseless"
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "missions",
+              "stay": true,
+              "kind": "list",
+              "title": "What each asks",
+              "items": [
+                {
+                  "label": "India: protect its missions"
+                },
+                {
+                  "label": "Bangladesh: hand her over"
+                }
+              ]
+            }
+          ],
+          "pagesAt": "2026-12-31T12:15:16.794Z",
+          "picturePages": [
+            "now:https://www.tbsnews.net/bangladesh/police-block-islami-andolan-march-towards-indian-high-commission-1648036",
+            "now:https://www.thedailystar.net/news/politics/news/police-stop-iab-procession-towards-indian-high-commission-4374371",
+            "now:https://theprint.in/world/bangladesh-police-halt-islamist-march-toward-indian-mission-in-dhaka/3141030/",
+            "now:https://newsable.asianetnews.com/world/dhaka-protests-islami-andolan-march-blocked-near-indian-high-commission-articleshow-nivl7rb",
+            "now:https://www.aninews.in/news/world/asia/islami-andolan-bangladesh-ends-protest-march-in-dhaka-after-police-barricade-blocks-route-to-indian-high-commission20261231131525/"
+          ],
+          "ask": "Have you ever been to Bangladesh?"
         },
         {
           "headline": "Delhi Traffic Police lists heavy footfall spots, announces restrictions around Connaught Place on New Year's Eve",
-          "display": "Delhi Traffic Police lists heavy footfall spots, announces restrictions around Connaught Place on New Year's Eve",
+          "display": "Delhi closes Connaught Place to traffic for New Year’s Eve from 7 pm",
           "original": "Delhi Traffic Police lists heavy footfall spots, announces restrictions around Connaught Place on New Year's Eve",
           "truncated": false,
           "lostAttribution": false,
@@ -1040,8 +1143,7 @@
           "summaryFrom": "standfirst",
           "details": [
             "The Delhi Traffic Police has urged commuters to stay away from affected roads and use alternative routes wherever possible.",
-            "Separate advisories have been issued for Connaught Place and the Southern Range, with motorists urged to avoid restricted stretches, follow designated routes and plan their journeys in advance.",
-            "In a separate advisory, the Delhi Traffic Police announced restrictions on vehicular movement towards Connaught Place from 7 pm on December 31 until the celebrations conclude."
+            "Separate advisories have been issued for Connaught Place and the Southern Range, with motorists urged to avoid restricted stretches, follow designated routes and plan their journeys in advance."
           ],
           "readFrom": "Hindustan Times",
           "more": [
@@ -1079,7 +1181,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Delhi Traffic Police lists heavy footfall spots, announces restrictions around Connaught Place on New Year's Eve”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Delhi closes Connaught Place to traffic for New Year’s Eve from 7 pm”.",
+          "ours": "Vehicles are kept away from Connaught Place from 7 pm on December 31 until the celebrations are over.",
+          "revised": 2,
+          "theirHeadline": "Delhi Traffic Police lists heavy footfall spots, announces restrictions around Connaught Place on New Year's Eve",
+          "ownHeadline": true
         },
         {
           "headline": "Drought shuts Karnataka's canals to crops, and tankers keep palms alive",
@@ -1401,23 +1507,13 @@
           "section": "india",
           "tier": "notable",
           "score": 9.1,
-          "photo": {
-            "path": "work/photos/india/carried-2026-12-31-midday-india-5.jpg",
-            "credit": "Photo: The Hindu",
-            "license": "publisher",
-            "pageUrl": "https://www.thehindu.com/news/national/maharashtra/thane-police-shift-murdered-sena-ubt-leaders-niece-to-hospital-on-10th-day-of-her-fast/article71875300.ece",
-            "query": "(the feed)",
-            "url": "https://th-i.thgim.com/public/incoming/7hvckz/article71875307.ece/alternates/LANDSCAPE_1200/PTI12_24_2026_000399B.jpg",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “On day ten of her hunger strike, police take a murdered man’s niece away”. The card carries the photograph published with the report.",
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “On day ten of her hunger strike, police take a murdered man’s niece away”.",
           "ours": "Khushboo Purnekar has fasted since December 22 over the murder of her uncle; the police say doctors feared for her health.",
-          "revised": 9,
+          "revised": 10,
           "looked": [
             {
               "say": "It was the tenth day of the hunger strike of Khushboo Purnekar when the Thane police took her away; she says she was kidnapped and driven around Mumbai for three hours.",
@@ -1537,10 +1633,13 @@
             "https://cf-images.assettype.com/pudharinews%2F2026-12-31%2F9wkw03bo%2FPradeep-Purnekar-Murder-Case-2.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
             "https://axrmzc5ulsbu.compat.objectstorage.ap-hyderabad-1.oraclecloud.com/media.dainikprabhat.com/wp-content/uploads/2026/12/DD-2026-12-29T111026.215.jpg?response-content-type=image%2Fjpeg&response-content-disposition=inline",
             "https://cf-images.assettype.com/esakal%2F2026-12-31%2Frvha0rjq%2FKhushboo-Purnekar-Hunger-Strike.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
-            "https://cf-images.assettype.com/saamtv%2F2026-12-31%2F45bsb312%2FThane-Purnekar-Murder-Case-Update-News?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100"
+            "https://cf-images.assettype.com/saamtv%2F2026-12-31%2F45bsb312%2FThane-Purnekar-Murder-Case-Update-News?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+            "https://www.thehindu.com/news/national/maharashtra/thane-police-shift-murdered-sena-ubt-leaders-niece-to-hospital-on-10th-day-of-her-fast/article71875300.ece"
           ],
           "carriedFrom": "2026-12-31-midday india-5",
-          "addedAt": "2026-12-31T12:07:21.407Z"
+          "addedAt": "2026-12-31T12:07:21.407Z",
+          "noPhoto": true,
+          "photoError": "no picture — the owner’s choice"
         },
         {
           "headline": "Kozhikode to cull over 12,000 birds, and shuts chicken shops for three weeks",
@@ -2479,31 +2578,112 @@
             "https://cf-images.assettype.com/downtoearth%2F2026-08-03%2Fgtpgl6ag%2FRakthamichthys-anchi.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100"
           ],
           "carriedFrom": "2026-12-31-midday india-15"
+        },
+        {
+          "headline": "A tutor from Paris flew in for India's CAT exam, and scored 100 percentile",
+          "display": "A tutor from Paris flew in for India's CAT exam, and scored 100 percentile",
+          "original": "How this tutor from Paris cracked CAT 2026: ‘This is an amazing gift for the end of the year’",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA NEWS",
+          "desk": "india",
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Indian Express · Times of India",
+          "sourceNames": [
+            "The Indian Express",
+            "Times of India"
+          ],
+          "corroboration": 2,
+          "link": "https://www.ratednews.com/article/paris-based-tutor-takes-cat-2026-scores-a-perfect-100-percen-1b33d705",
+          "summary": "He flew in from Paris, slept barely four hours because of a noisy wedding at his hotel, and reached the centre in Kalyan without his phone.",
+          "summaryFrom": "article",
+          "details": [
+            "He flew in from Paris, slept barely four hours because of a noisy wedding at his hotel, and reached the centre in Kalyan without his phone.",
+            "He had forgotten how to log in until he realised, just before the start, that the password was his date of birth.",
+            "He has taught maths since he was 16, and says some of the questions were impossible as they were set."
+          ],
+          "more": [
+            [
+              "He is a French and Russian national, and it was his first try at the exam.",
+              "He now wants to make videos to help others who sit it."
+            ]
+          ],
+          "sources": [
+            {
+              "source": "The Indian Express",
+              "title": "How this tutor from Paris cracked CAT 2026: ‘This is an amazing gift for the end of the year’",
+              "link": "https://www.ratednews.com/article/paris-based-tutor-takes-cat-2026-scores-a-perfect-100-percen-1b33d705"
+            },
+            {
+              "source": "Times of India",
+              "title": "He flew from Paris to Mumbai to take CAT for the 1st time and scored 100 percentile",
+              "link": "https://globeverge.com/india/he-flew-from-paris-to-mumbai-to-take-cat-for-the-1st-time-and-scored-1-ismymh"
+            }
+          ],
+          "titles": [
+            "How this tutor from Paris cracked CAT 2026: ‘This is an amazing gift for the end of the year’",
+            "He flew from Paris to Mumbai to take CAT for the 1st time and scored 100 percentile"
+          ],
+          "published": "2026-12-31T09:00:00Z",
+          "section": "india",
+          "tier": "lead",
+          "score": 10,
+          "addedAt": "2026-12-31T12:14:42.022Z",
+          "layout": "breaking",
+          "alt": "A news card from @dailyvolex, headed INDIA NEWS. It reads: “A tutor from Paris flew in for India's CAT exam, and scored 100 percentile”.",
+          "ours": "Vladislav Galeev, 30, is one of 12 people at the top, among 2.44 lakh who sat the exam for India's business schools.",
+          "ownHeadline": true,
+          "coverLine": "Paris to Kalyan, for one exam",
+          "hook": "A tutor flew from Paris to sit India's CAT exam.",
+          "told": [
+            "He slept four hours, because there was a noisy wedding at his hotel near Mumbai.",
+            "At the centre he had no phone, and could not log in until he guessed the password: his own date of birth.",
+            "Then Vladislav Galeev scored 100 percentile, one of only 12 people among 2.44 lakh.",
+            "He teaches maths, it was his first try, and he now wants to help others who sit the exam."
+          ],
+          "whole": {
+            "news": "Then Vladislav Galeev scored 100 percentile, one of only 12 people among 2.44 lakh.",
+            "matters": "He teaches maths, it was his first try, and he now wants to help others who sit the exam."
+          },
+          "toldAt": "2026-12-31T12:14:42.022Z",
+          "looked": [
+            {
+              "say": "Vladislav Galeev, a 30-year-old maths tutor from Paris, a French and Russian national, flew in to sit India's CAT exam for the first time, and scored 100 percentile: one of 12 among 2.44 lakh.",
+              "from": [
+                "https://globeverge.com/india/he-flew-from-paris-to-mumbai-to-take-cat-for-the-1st-time-and-scored-1-ismymh",
+                "https://www.ratednews.com/article/paris-based-tutor-takes-cat-2026-scores-a-perfect-100-percen-1b33d705"
+              ]
+            },
+            {
+              "say": "He slept barely four hours because of a noisy wedding at his hotel, reached the centre in Kalyan near Mumbai without his phone, and could not log in until he realised the password was his date of birth.",
+              "from": [
+                "https://www.ratednews.com/article/paris-based-tutor-takes-cat-2026-scores-a-perfect-100-percen-1b33d705",
+                "https://www.newsminimalist.com/articles/paris-tutor-scores-perfect-100-percentile-in-cat-2026-calls-dilr-toughest-section-4dd2dadb"
+              ]
+            },
+            {
+              "say": "He has taught maths since he was 16, says some of the questions were impossible, and wants to make videos to help others who sit the exam.",
+              "from": [
+                "https://www.feedzop.com/en-in/news/education/paris-tutor-achieves-perfect-100-indias-cat-exam",
+                "https://www.newsminimalist.com/articles/paris-tutor-scores-perfect-100-percentile-in-cat-2026-calls-dilr-toughest-section-4dd2dadb"
+              ]
+            }
+          ],
+          "ask": "Did you ever sit the CAT?",
+          "send": "someone who sat the CAT",
+          "byHand": true,
+          "noReel": "the only photographs of him are newsrooms' own graphics with their marks on",
+          "stat": null,
+          "backdrop": "editorial"
         }
       ],
       "posts": [
         {
           "kind": "carousel",
-          "id": "india-1",
-          "story": "Gurez Avalanche: Injured Moved to Helipad as Bad Weather Grounds Rescue Helicopters",
-          "files": [
-            "data/editions/2026-12-31-evening/india/1/slide-1.jpg",
-            "data/editions/2026-12-31-evening/india/1/slide-2.jpg",
-            "data/editions/2026-12-31-evening/india/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-31-evening/india/1/slide-1.jpg",
-          "small": "data/editions/2026-12-31-evening/india/1/small.jpg",
-          "drawn": "2026-12-31T12:05:49.148Z",
-          "alts": "data/editions/2026-12-31-evening/india/1/alt.json",
-          "caption": "data/editions/2026-12-31-evening/caption-india-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-2",
-          "story": "India-UK trade agreement: Second phase of tariff cuts on whisky, gin, beer from January 1",
+          "story": "Whisky, gin and beer from the UK pay less duty in India from January 1",
           "files": [
             "data/editions/2026-12-31-evening/india/2/slide-1.jpg",
             "data/editions/2026-12-31-evening/india/2/slide-2.jpg",
@@ -2513,7 +2693,7 @@
           ],
           "cover": "data/editions/2026-12-31-evening/india/2/slide-1.jpg",
           "small": "data/editions/2026-12-31-evening/india/2/small.jpg",
-          "drawn": "2026-12-31T12:05:53.596Z",
+          "drawn": "2026-12-31T12:14:19.848Z",
           "alts": "data/editions/2026-12-31-evening/india/2/alt.json",
           "caption": "data/editions/2026-12-31-evening/caption-india-2.txt",
           "commentOn": "",
@@ -2523,17 +2703,15 @@
         {
           "kind": "carousel",
           "id": "india-3",
-          "story": "JNU student murder: Accused roommate sent to 14 days' judicial custody",
+          "story": "A JNU student is found dead in his hostel, and his roommate is held",
           "files": [
             "data/editions/2026-12-31-evening/india/3/slide-1.jpg",
             "data/editions/2026-12-31-evening/india/3/slide-2.jpg",
-            "data/editions/2026-12-31-evening/india/3/slide-3.jpg",
-            "data/editions/2026-12-31-evening/india/3/slide-4.jpg",
-            "data/editions/2026-12-31-evening/india/3/slide-5.jpg"
+            "data/editions/2026-12-31-evening/india/3/slide-3.jpg"
           ],
           "cover": "data/editions/2026-12-31-evening/india/3/slide-1.jpg",
           "small": "data/editions/2026-12-31-evening/india/3/small.jpg",
-          "drawn": "2026-12-31T12:05:58.319Z",
+          "drawn": "2026-12-31T12:15:00.914Z",
           "alts": "data/editions/2026-12-31-evening/india/3/alt.json",
           "caption": "data/editions/2026-12-31-evening/caption-india-3.txt",
           "commentOn": "",
@@ -2543,7 +2721,7 @@
         {
           "kind": "carousel",
           "id": "india-4",
-          "story": "Dhaka: Hundreds march towards Indian High Commission; police deployed to stop protesters",
+          "story": "Police in Bangladesh stop a march on the Indian High Commission",
           "files": [
             "data/editions/2026-12-31-evening/india/4/slide-1.jpg",
             "data/editions/2026-12-31-evening/india/4/slide-2.jpg",
@@ -2553,7 +2731,7 @@
           ],
           "cover": "data/editions/2026-12-31-evening/india/4/slide-1.jpg",
           "small": "data/editions/2026-12-31-evening/india/4/small.jpg",
-          "drawn": "2026-12-31T12:06:03.408Z",
+          "drawn": "2026-12-31T12:15:11.471Z",
           "alts": "data/editions/2026-12-31-evening/india/4/alt.json",
           "caption": "data/editions/2026-12-31-evening/caption-india-4.txt",
           "commentOn": "",
@@ -2563,7 +2741,7 @@
         {
           "kind": "carousel",
           "id": "india-5",
-          "story": "Delhi Traffic Police lists heavy footfall spots, announces restrictions around Connaught Place on New Year's Eve",
+          "story": "Delhi closes Connaught Place to traffic for New Year’s Eve from 7 pm",
           "files": [
             "data/editions/2026-12-31-evening/india/5/slide-1.jpg",
             "data/editions/2026-12-31-evening/india/5/slide-2.jpg",
@@ -2573,7 +2751,7 @@
           ],
           "cover": "data/editions/2026-12-31-evening/india/5/slide-1.jpg",
           "small": "data/editions/2026-12-31-evening/india/5/small.jpg",
-          "drawn": "2026-12-31T12:06:08.178Z",
+          "drawn": "2026-12-31T12:12:52.665Z",
           "alts": "data/editions/2026-12-31-evening/india/5/alt.json",
           "caption": "data/editions/2026-12-31-evening/caption-india-5.txt",
           "commentOn": "",
@@ -2871,7 +3049,7 @@
           ],
           "cover": "data/editions/2026-12-31-evening/india/7/slide-1.jpg",
           "small": "data/editions/2026-12-31-evening/india/7/small.jpg",
-          "drawn": "2026-12-31T12:07:25.942Z",
+          "drawn": "2026-12-31T12:10:46.258Z",
           "alts": "data/editions/2026-12-31-evening/india/7/alt.json",
           "caption": "data/editions/2026-12-31-evening/caption-india-7.txt",
           "commentOn": "",
@@ -2969,6 +3147,25 @@
           "drawn": "2026-12-31T12:07:43.190Z",
           "alts": "data/editions/2026-12-31-evening/india/12/alt.json",
           "caption": "data/editions/2026-12-31-evening/caption-india-12.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-13",
+          "story": "A tutor from Paris flew in for India's CAT exam, and scored 100 percentile",
+          "files": [
+            "data/editions/2026-12-31-evening/india/13/slide-1.jpg",
+            "data/editions/2026-12-31-evening/india/13/slide-2.jpg",
+            "data/editions/2026-12-31-evening/india/13/slide-3.jpg",
+            "data/editions/2026-12-31-evening/india/13/slide-4.jpg"
+          ],
+          "cover": "data/editions/2026-12-31-evening/india/13/slide-1.jpg",
+          "small": "data/editions/2026-12-31-evening/india/13/small.jpg",
+          "drawn": "2026-12-31T12:14:46.388Z",
+          "alts": "data/editions/2026-12-31-evening/india/13/alt.json",
+          "caption": "data/editions/2026-12-31-evening/caption-india-13.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -3099,11 +3296,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Bus crash in eastern Turkey kills 23, state media reports”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Bus crash in eastern Turkey kills 23, state media reports”.",
+          "withdrawn": "the same crash as our own story in this list"
         },
         {
           "headline": "Chinese-made engines powering Russia's drone attacks on Ukraine: Report",
-          "display": "Chinese-made engines powering Russia's drone attacks on Ukraine: Report",
+          "display": "Most engines in Russia’s new jet drones are Chinese, experts say",
           "original": "Chinese-made engines powering Russia's drone attacks on Ukraine: Report",
           "truncated": false,
           "lostAttribution": false,
@@ -3196,7 +3394,7 @@
           "tier": "notable",
           "score": 8.1,
           "photo": {
-            "path": "work/photos/world/photo-world-3.jpg",
+            "path": "work/photos/world/own-2026-12-31-evening-world-2.jpg",
             "credit": "Photo: Times of India",
             "license": "publisher",
             "pageUrl": "https://timesofindia.indiatimes.com/defence/international/chinese-made-engines-powering-russias-drone-attacks-on-ukraine-report/articleshow/137191970.cms",
@@ -3209,7 +3407,20 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Chinese-made engines powering Russia's drone attacks on Ukraine: Report”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Most engines in Russia’s new jet drones are Chinese, experts say”. The card carries the photograph published with the report.",
+          "looked": [
+            {
+              "say": "China says it does not supply lethal weapons to Russia and strictly controls exports that could be used in war.",
+              "from": [
+                "https://www.pravda.com.ua/eng/news/2026/12/31/8070210/",
+                "https://www.newsminimalist.com/articles/chinese-jet-engines-power-new-russian-drones-experts-say-6b99d7a6"
+              ]
+            }
+          ],
+          "revised": 3,
+          "ours": "The new jet drones fly at up to 600km/h; China says it supplies no lethal weapons to Russia.",
+          "theirHeadline": "Chinese-made engines powering Russia's drone attacks on Ukraine: Report",
+          "ownHeadline": true
         },
         {
           "headline": "Muizzu accuses ‘neighbour’ of seeking control over Maldives, opposition criticises remarks",
@@ -3320,7 +3531,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Muizzu accuses ‘neighbour’ of seeking control over Maldives, opposition criticises remarks”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Muizzu accuses ‘neighbour’ of seeking control over Maldives, opposition criticises remarks”.",
+          "withdrawn": "one politician's accusation against a country it does not name"
         },
         {
           "headline": "Cuban president vows never to surrender as US urges Americans to consider leaving island",
@@ -3446,7 +3658,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Cuban president vows never to surrender as US urges Americans to consider leaving island”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Cuban president vows never to surrender as US urges Americans to consider leaving island”.",
+          "withdrawn": "a leader's vow; what it means for Americans on the island is told in our own story"
         },
         {
           "headline": "Judge allows planning commission meeting to move forward to approve Trump-supported projects",
@@ -3553,7 +3766,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Judge allows planning commission meeting to move forward to approve Trump-supported projects”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Judge allows planning commission meeting to move forward to approve Trump-supported projects”.",
+          "withdrawn": "a step in a court case over a meeting: the vote itself is the news"
         },
         {
           "headline": "How this tutor from Paris cracked CAT 2026: ‘This is an amazing gift for the end of the year’",
@@ -3659,21 +3873,19 @@
           "section": "world",
           "tier": "notable",
           "score": 7.65,
-          "photo": {
-            "path": "work/photos/world/photo-world-7.jpg",
-            "credit": "Photo: The Indian Express",
-            "license": "publisher",
-            "pageUrl": "https://indianexpress.com/article/education/cat-2026-topper-vladislav-galeev-100-percentile-kalyan-mumbai-centre-paris-france-sciences-dilr-quants-iimcat-11025193/",
-            "query": "(the article)",
-            "url": "https://images.indianexpress.com/2026/12/vladislav-galeev-cat-2026-topper-interaction.jpg",
-            "size": "1600×900",
-            "edge": 1600,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “How this tutor from Paris cracked CAT 2026: ‘This is an amazing gift for the end of the year’”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “How this tutor from Paris cracked CAT 2026: ‘This is an amazing gift for the end of the year’”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://indianexpress.com/article/education/cat-2026-topper-vladislav-galeev-100-percentile-kalyan-mumbai-centre-paris-france-sciences-dilr-quants-iimcat-11025193/",
+            "https://images.indianexpress.com/2026/12/vladislav-galeev-cat-2026-topper-interaction.jpg"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 1,
+          "withdrawn": "told in our own words in the India list: its first line was of another story"
         },
         {
           "headline": "Rome opens the hidden tunnels under its Capitoline Hill for the first time",
@@ -4141,7 +4353,7 @@
         },
         {
           "headline": "No flights, no working cards: thousands of Americans may be stuck in Cuba",
-          "display": "No flights, no working cards: thousands of Americans may be stuck in Cuba",
+          "display": "Few flights, no working cards: thousands of Americans may be stuck in Cuba",
           "original": "'It's been a whirlwind': Thousands of Americans feared stranded in Cuba after US strikes",
           "truncated": false,
           "lostAttribution": false,
@@ -4198,23 +4410,23 @@
           "score": 10,
           "addedAt": "2026-12-31T12:07:50.250Z",
           "layout": "breaking",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “No flights, no working cards: thousands of Americans may be stuck in Cuba”.",
-          "ours": "A veterans' charity puts it at between 5,000 and 12,000 people, and US airlines have stopped their flights into January.",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Few flights, no working cards: thousands of Americans may be stuck in Cuba”.",
+          "ours": "A veterans' charity puts it at between 5,000 and 12,000 people, and their embassy now tells them to consider leaving.",
           "ownHeadline": true,
           "coverLine": "Stuck in Cuba",
           "hook": "The US bombed Havana, and left its own tourists stuck there.",
           "told": [
-            "At the airport travellers sat on their suitcases, and a charity puts the Americans still in Cuba at 5,000 to 12,000.",
-            "American, Delta and Southwest have called off their flights there into January.",
-            "Visa and Mastercard do not work on the island because of sanctions, so anyone without cash can hardly stay, or pay for a way out.",
-            "Their embassy said to stay indoors, while some of them say it is Cubans who have looked after them."
+            "A charity puts the Americans still in Cuba at 5,000 to 12,000.",
+            "The big American airlines stopped flying there into January, though a few other flights are back.",
+            "Visa and Mastercard do not work on the island, so without cash there is hardly a way out.",
+            "Their embassy first said to stay indoors, and now it says to think about leaving."
           ],
           "whole": {
-            "news": "At the airport travellers sat on their suitcases, and a charity puts the Americans still in Cuba at 5,000 to 12,000.",
-            "matters": "Visa and Mastercard do not work on the island because of sanctions, so anyone without cash can hardly stay, or pay for a way out."
+            "news": "Their embassy first said to stay indoors, and now it says to think about leaving.",
+            "matters": "Visa and Mastercard do not work on the island, so without cash there is hardly a way out."
           },
           "development": "Thousands of Americans may be stranded in Cuba since the strikes, with flights suspended into January and cards not working.",
-          "toldAt": "2026-12-31T06:00:17.935Z",
+          "toldAt": "2026-12-31T12:11:33.488Z",
           "looked": [
             {
               "say": "The US bombed Havana on December 28. A veterans' charity, Project DYNAMO, puts the American tourists stuck in Cuba since at between 5,000 and 12,000; the State Department says it cannot count them.",
@@ -4250,6 +4462,13 @@
                 "https://www.france24.com/en/live-news/20261230-cancelled-flights-leave-havana-travellers-stranded",
                 "https://e.vnexpress.net/news/world/canceled-flights-leave-havana-travelers-stranded-5161817.html"
               ]
+            },
+            {
+              "say": "Some flights from Havana are running again and the airspace is open; the big American airlines stay away into January, and the US embassy now tells Americans in Cuba to consider leaving.",
+              "from": [
+                "https://newsnationnow.com/world/commercial-flights-resume-havana",
+                "https://www.theguardian.com/world/2026/dec/30/cuban-president-vows-never-to-surrender-as-world-leaders-condemn-trumps-airstrike"
+              ]
             }
           ],
           "send": "someone who travels a lot",
@@ -4272,10 +4491,10 @@
             },
             {
               "say": 2,
-              "word": "Delta",
+              "word": "airlines",
               "stay": true,
               "kind": "list",
-              "title": "No flights into January",
+              "title": "Not flying into January",
               "items": [
                 {
                   "label": "American Airlines"
@@ -4349,41 +4568,10 @@
             "3b2864189e421109",
             "648d41581f095904"
           ],
-          "revised": 6,
+          "revised": 10,
           "pagesAt": "2026-12-31T06:00:18.138Z",
           "where": "none",
           "openWith": "T2BBFWC6OREIBBRB2UP6B4VDSQ",
-          "pictureAt": [
-            {
-              "match": "T2BBFWC6OREIBBRB2UP6B4VDSQ",
-              "say": 0,
-              "again": true
-            },
-            {
-              "match": "Se-quedan-varados-en-La-Habana",
-              "say": 1,
-              "word": "At",
-              "again": true
-            },
-            {
-              "match": "IR2IJQQ7RBBGLISN46SVRTK7NY",
-              "say": 3,
-              "word": "Visa",
-              "again": true
-            },
-            {
-              "match": "8ddd5fc2-79e6-42ad",
-              "say": 4,
-              "word": "Their",
-              "again": true
-            },
-            {
-              "match": "CG5WOBSXRFH6FGUJ36FGLDGYBQ",
-              "say": 4,
-              "word": "while",
-              "again": true
-            }
-          ],
           "moving": {
             "at": "2026-12-31T06:43:07.233Z",
             "made": "world-9-moving"
@@ -5652,15 +5840,14 @@
             {
               "say": 3,
               "word": "Israel",
-              "stay": true,
               "kind": "list",
-              "title": "What is said of them",
+              "title": "What Israel says",
               "items": [
                 {
-                  "label": "Israel: they failed"
+                  "label": "The force failed"
                 },
                 {
-                  "label": "Border villages: afraid"
+                  "label": "Hezbollah was not stopped"
                 }
               ]
             },
@@ -5729,6 +5916,16 @@
             "made": "world-14-moving"
           },
           "pictureAt": [
+            {
+              "match": "unifil-soldiers",
+              "say": 2,
+              "word": "The mandate ends"
+            },
+            {
+              "match": "751854",
+              "say": 3,
+              "word": "people in the border"
+            },
             {
               "match": "maestronewsroom",
               "say": 4,
@@ -6109,26 +6306,8 @@
       "posts": [
         {
           "kind": "carousel",
-          "id": "world-1",
-          "story": "Bus crash in eastern Turkey kills 23, state media reports",
-          "files": [
-            "data/editions/2026-12-31-evening/world/1/slide-1.jpg",
-            "data/editions/2026-12-31-evening/world/1/slide-2.jpg",
-            "data/editions/2026-12-31-evening/world/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-31-evening/world/1/slide-1.jpg",
-          "small": "data/editions/2026-12-31-evening/world/1/small.jpg",
-          "drawn": "2026-12-31T12:06:11.769Z",
-          "alts": "data/editions/2026-12-31-evening/world/1/alt.json",
-          "caption": "data/editions/2026-12-31-evening/caption-world-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "world-2",
-          "story": "Chinese-made engines powering Russia's drone attacks on Ukraine: Report",
+          "story": "Most engines in Russia’s new jet drones are Chinese, experts say",
           "files": [
             "data/editions/2026-12-31-evening/world/2/slide-1.jpg",
             "data/editions/2026-12-31-evening/world/2/slide-2.jpg",
@@ -6136,88 +6315,9 @@
           ],
           "cover": "data/editions/2026-12-31-evening/world/2/slide-1.jpg",
           "small": "data/editions/2026-12-31-evening/world/2/small.jpg",
-          "drawn": "2026-12-31T12:06:14.878Z",
+          "drawn": "2026-12-31T12:13:08.178Z",
           "alts": "data/editions/2026-12-31-evening/world/2/alt.json",
           "caption": "data/editions/2026-12-31-evening/caption-world-2.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-3",
-          "story": "Muizzu accuses ‘neighbour’ of seeking control over Maldives, opposition criticises remarks",
-          "files": [
-            "data/editions/2026-12-31-evening/world/3/slide-1.jpg",
-            "data/editions/2026-12-31-evening/world/3/slide-2.jpg",
-            "data/editions/2026-12-31-evening/world/3/slide-3.jpg",
-            "data/editions/2026-12-31-evening/world/3/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-31-evening/world/3/slide-1.jpg",
-          "small": "data/editions/2026-12-31-evening/world/3/small.jpg",
-          "drawn": "2026-12-31T12:06:18.323Z",
-          "alts": "data/editions/2026-12-31-evening/world/3/alt.json",
-          "caption": "data/editions/2026-12-31-evening/caption-world-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-4",
-          "story": "Cuban president vows never to surrender as US urges Americans to consider leaving island",
-          "files": [
-            "data/editions/2026-12-31-evening/world/4/slide-1.jpg",
-            "data/editions/2026-12-31-evening/world/4/slide-2.jpg",
-            "data/editions/2026-12-31-evening/world/4/slide-3.jpg",
-            "data/editions/2026-12-31-evening/world/4/slide-4.jpg",
-            "data/editions/2026-12-31-evening/world/4/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-31-evening/world/4/slide-1.jpg",
-          "small": "data/editions/2026-12-31-evening/world/4/small.jpg",
-          "drawn": "2026-12-31T12:06:23.295Z",
-          "alts": "data/editions/2026-12-31-evening/world/4/alt.json",
-          "caption": "data/editions/2026-12-31-evening/caption-world-4.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-5",
-          "story": "Judge allows planning commission meeting to move forward to approve Trump-supported projects",
-          "files": [
-            "data/editions/2026-12-31-evening/world/5/slide-1.jpg",
-            "data/editions/2026-12-31-evening/world/5/slide-2.jpg",
-            "data/editions/2026-12-31-evening/world/5/slide-3.jpg",
-            "data/editions/2026-12-31-evening/world/5/slide-4.jpg",
-            "data/editions/2026-12-31-evening/world/5/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-31-evening/world/5/slide-1.jpg",
-          "small": "data/editions/2026-12-31-evening/world/5/small.jpg",
-          "drawn": "2026-12-31T12:06:27.529Z",
-          "alts": "data/editions/2026-12-31-evening/world/5/alt.json",
-          "caption": "data/editions/2026-12-31-evening/caption-world-5.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-6",
-          "story": "How this tutor from Paris cracked CAT 2026: ‘This is an amazing gift for the end of the year’",
-          "files": [
-            "data/editions/2026-12-31-evening/world/6/slide-1.jpg",
-            "data/editions/2026-12-31-evening/world/6/slide-2.jpg",
-            "data/editions/2026-12-31-evening/world/6/slide-3.jpg",
-            "data/editions/2026-12-31-evening/world/6/slide-4.jpg",
-            "data/editions/2026-12-31-evening/world/6/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-31-evening/world/6/slide-1.jpg",
-          "small": "data/editions/2026-12-31-evening/world/6/small.jpg",
-          "drawn": "2026-12-31T12:06:32.224Z",
-          "alts": "data/editions/2026-12-31-evening/world/6/alt.json",
-          "caption": "data/editions/2026-12-31-evening/caption-world-6.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -6782,7 +6882,7 @@
         {
           "kind": "carousel",
           "id": "world-9",
-          "story": "No flights, no working cards: thousands of Americans may be stuck in Cuba",
+          "story": "Few flights, no working cards: thousands of Americans may be stuck in Cuba",
           "files": [
             "data/editions/2026-12-31-evening/world/9/slide-1.jpg",
             "data/editions/2026-12-31-evening/world/9/slide-2.jpg",
@@ -6791,7 +6891,7 @@
           ],
           "cover": "data/editions/2026-12-31-evening/world/9/slide-1.jpg",
           "small": "data/editions/2026-12-31-evening/world/9/small.jpg",
-          "drawn": "2026-12-31T12:07:53.576Z",
+          "drawn": "2026-12-31T12:11:28.434Z",
           "alts": "data/editions/2026-12-31-evening/world/9/alt.json",
           "caption": "data/editions/2026-12-31-evening/caption-world-9.txt",
           "commentOn": "",
@@ -6802,7 +6902,7 @@
           "kind": "video",
           "id": "world-9-moving",
           "of": "world-9",
-          "story": "No flights, no working cards: thousands of Americans may be stuck in Cuba",
+          "story": "Few flights, no working cards: thousands of Americans may be stuck in Cuba",
           "files": [
             "data/editions/2026-12-31-evening/world/9/moving.mp4"
           ],
@@ -6814,7 +6914,7 @@
           "coverKey": "1|Stuck in Cuba",
           "drawn": "2026-12-31T06:43:07.233Z",
           "seconds": 34,
-          "checked": "2026-12-31T06:44:09.699Z",
+          "checked": null,
           "motion": {
             "made": "2026-12-31T06:43:07.233Z",
             "script": "A veterans' charity puts it at between 5,000 and 12,000 people, and US airlines have stopped their flights into January.",
@@ -8598,7 +8698,7 @@
       "stories": [
         {
           "headline": "Rupee falls for ninth year as oil, outflows test RBI defences",
-          "display": "Rupee falls for ninth year as oil, outflows test RBI defences",
+          "display": "The rupee ends lower for the ninth year running",
           "original": "Rupee falls for ninth year as oil, outflows test RBI defences",
           "truncated": false,
           "lostAttribution": false,
@@ -8686,7 +8786,7 @@
           "tier": "notable",
           "score": 7.8,
           "photo": {
-            "path": "work/photos/business/photo-business-2.jpg",
+            "path": "work/photos/business/own-2026-12-31-evening-business-1.jpg",
             "credit": "Photo: Economic Times",
             "license": "publisher",
             "pageUrl": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-falls-for-ninth-year-as-oil-outflows-test-rbi-defences/articleshow/137197269.cms",
@@ -8699,14 +8799,18 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “Rupee falls for ninth year as oil, outflows test RBI defences”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “The rupee ends lower for the ninth year running”. The card carries the photograph published with the report.",
+          "ours": "It ends 2026 about four per cent lower, after costly oil and foreign investors taking their money out.",
+          "revised": 2,
+          "theirHeadline": "Rupee falls for ninth year as oil, outflows test RBI defences",
+          "ownHeadline": true
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "business-1",
-          "story": "Rupee falls for ninth year as oil, outflows test RBI defences",
+          "story": "The rupee ends lower for the ninth year running",
           "files": [
             "data/editions/2026-12-31-evening/business/1/slide-1.jpg",
             "data/editions/2026-12-31-evening/business/1/slide-2.jpg",
@@ -8714,7 +8818,7 @@
           ],
           "cover": "data/editions/2026-12-31-evening/business/1/slide-1.jpg",
           "small": "data/editions/2026-12-31-evening/business/1/small.jpg",
-          "drawn": "2026-12-31T12:06:34.876Z",
+          "drawn": "2026-12-31T12:13:23.535Z",
           "alts": "data/editions/2026-12-31-evening/business/1/alt.json",
           "caption": "data/editions/2026-12-31-evening/caption-business-1.txt",
           "commentOn": "",
@@ -8843,7 +8947,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “The top international cricket run-getters in 2026”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “The top international cricket run-getters in 2026”. The card carries the photograph published with the report.",
+          "withdrawn": "a list of run-getters whose lines are about three retirements"
         },
         {
           "headline": "Sekhukhune, Luus, Wolvaardt star as South Africa beat India to clinch T20I series",
@@ -9755,15 +9860,12 @@
           "send": "someone who never misses a match",
           "picturePages": [
             "https://gulfnews.com/sport/cricket/icc/after-t20-world-cup-triumph-team-india-target-gold-in-la2028-1.500468339",
-            "https://thepeninsulaqatar.com/article/02/05/2026/harmanpreet-kaur-to-lead-india-in-womens-t20-world-cup",
             "https://supersport.com/cricket/news/e6dfcbe5-2742-4b32-8cde-20f4ccec8794/harmanpreet-kaur-to-lead-india-in-women-s-t20-world-cup",
-            "https://www.olympics.com/en/news/how-india-cricket-team-qualification-la-2028-olympics",
-            "https://www.olympics.com/en/news/harmanpreet-kaur-200-t20i-india-vs-south-africa-women-t20-world-cup-2026",
-            "https://www.icc-cricket.com/news/harmanpreet-places-full-confidence-in-india-s-t20-world-cup-squad",
-            "https://news24online.com/sports/cricket/la-2028-olympics-india-close-to-securing-mens-cricket-spot-pakistan-face-qualifier-challenge/953758",
-            "https://www.espn.com/cricket/story/_/id/44690844/cricket-venue-revealed-la28-olympics",
-            "https://www.olympics.com/en/news/la-2028-olympics-cricket-stadium-construction-pomona-start",
-            "https://www.usnews.com/news/us/articles/2026-12-31/cricket-us-womens-team-miss-out-on-home-olympics-in-la"
+            "https://www.stuff.co.nz/sport/360969464/new-cricket-stadium-southern-california-heralds-sport",
+            "https://sports.yahoo.com/articles/cricket-stadium-southern-california-heralds-110431730.html",
+            "https://finance.yahoo.com/real-estate/articles/cricket-returns-olympic-stage-128-140600544.html",
+            "https://www.landtekgroup.com/2026/07/06/landtek-group-completes-construction-of-knight-riders-cricket-ground-at-the-fairplex-in-pomona-la/",
+            "https://thepeninsulaqatar.com/article/02/05/2026/harmanpreet-kaur-to-lead-india-in-womens-t20-world-cup"
           ],
           "scenes": [
             {
@@ -9798,6 +9900,7 @@
             {
               "say": 3,
               "word": "five",
+              "stay": true,
               "kind": "number",
               "big": "5 of 6",
               "small": "men's places are taken",
@@ -9805,43 +9908,34 @@
             },
             {
               "say": 4,
-              "word": "20th",
+              "word": "America",
               "stay": true,
               "kind": "number",
               "big": "20th",
-              "small": "in the world, top 15 needed",
+              "small": "America's women, top 15 needed",
               "icon": "medal"
             }
           ],
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "pagesAt": "2026-12-31T11:47:10.312Z",
+          "pagesAt": "2026-12-31T12:11:01.631Z",
           "carriedFrom": "2026-12-31-midday sports-4",
-          "revised": 1
+          "revised": 1,
+          "pictureHold": [
+            {
+              "match": "harmanpreet-kaur-bats",
+              "at": 0.62
+            },
+            {
+              "match": "u2ve4pj0",
+              "at": 0.8
+            }
+          ],
+          "openWith": "harmanpreet-kaur-bats"
         }
       ],
       "posts": [
-        {
-          "kind": "carousel",
-          "id": "sports-1",
-          "story": "The top international cricket run-getters in 2026",
-          "files": [
-            "data/editions/2026-12-31-evening/sports/1/slide-1.jpg",
-            "data/editions/2026-12-31-evening/sports/1/slide-2.jpg",
-            "data/editions/2026-12-31-evening/sports/1/slide-3.jpg",
-            "data/editions/2026-12-31-evening/sports/1/slide-4.jpg",
-            "data/editions/2026-12-31-evening/sports/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-31-evening/sports/1/slide-1.jpg",
-          "small": "data/editions/2026-12-31-evening/sports/1/small.jpg",
-          "drawn": "2026-12-31T12:06:39.531Z",
-          "alts": "data/editions/2026-12-31-evening/sports/1/alt.json",
-          "caption": "data/editions/2026-12-31-evening/caption-sports-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
         {
           "kind": "carousel",
           "id": "sports-2",
@@ -10671,7 +10765,7 @@
       "stories": [
         {
           "headline": "‘King’ makers issue public apology for controversial Durga Puja scene, confirm CBFC recertification",
-          "display": "‘King’ makers issue public apology for controversial Durga Puja scene, confirm CBFC recertification",
+          "display": "The makers of King say sorry and cut a Durga Puja scene from the film",
           "original": "‘King’ makers issue public apology for controversial Durga Puja scene, confirm CBFC recertification",
           "truncated": false,
           "lostAttribution": false,
@@ -10768,7 +10862,7 @@
           "tier": "notable",
           "score": 7.65,
           "photo": {
-            "path": "work/photos/entertainment/photo-entertainment-2.jpg",
+            "path": "work/photos/entertainment/own-2026-12-31-evening-entertainment-1.jpg",
             "credit": "Photo: The Hindu",
             "license": "publisher",
             "pageUrl": "https://www.thehindu.com/entertainment/movies/king-makers-issue-public-apology-for-controversial-durga-puja-scene-confirm-cbfc-recertification/article71875887.ece",
@@ -10781,14 +10875,18 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “‘King’ makers issue public apology for controversial Durga Puja scene, confirm CBFC recertification”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “The makers of King say sorry and cut a Durga Puja scene from the film”. The card carries the photograph published with the report.",
+          "ours": "The makers of the Shah Rukh Khan film have cut the scene, and the film board has certified it again without it.",
+          "revised": 2,
+          "theirHeadline": "‘King’ makers issue public apology for controversial Durga Puja scene, confirm CBFC recertification",
+          "ownHeadline": true
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "entertainment-1",
-          "story": "‘King’ makers issue public apology for controversial Durga Puja scene, confirm CBFC recertification",
+          "story": "The makers of King say sorry and cut a Durga Puja scene from the film",
           "files": [
             "data/editions/2026-12-31-evening/entertainment/1/slide-1.jpg",
             "data/editions/2026-12-31-evening/entertainment/1/slide-2.jpg",
@@ -10798,7 +10896,7 @@
           ],
           "cover": "data/editions/2026-12-31-evening/entertainment/1/slide-1.jpg",
           "small": "data/editions/2026-12-31-evening/entertainment/1/small.jpg",
-          "drawn": "2026-12-31T12:06:44.424Z",
+          "drawn": "2026-12-31T12:13:43.405Z",
           "alts": "data/editions/2026-12-31-evening/entertainment/1/alt.json",
           "caption": "data/editions/2026-12-31-evening/caption-entertainment-1.txt",
           "commentOn": "",
@@ -11364,31 +11462,24 @@
     }
   ],
   "warnings": [
-    "INDIA: \"Gurez Avalanche: Injured Moved to Helipad as…\" — The headline keeps this as somebody’s account; Rediff.com states it as fact: “Gurez avalanche: Injured evacuated to helipad, 35 people trapped”.",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: \"JNU student murder: Accused roommate sent to…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “Roommate Who Killed JNU Student With Dumbbell Sent To 14-Day Judicial Custody”.",
-    "INDIA: \"Dhaka: Hundreds march towards Indian High Co…\" — The headline keeps this as somebody’s account; Deccan Herald states it as fact: “Bangladesh police halt Islamist group's march towards Indian mission in Dhaka”.",
+    "INDIA: \"A JNU student is found dead in his hostel, a…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “Roommate Who Killed JNU Student With Dumbbell Sent To 14-Day Judicial Custody”.",
+    "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: \"Police in Bangladesh stop a march on the Ind…\" — The headline keeps this as somebody’s account; Deccan Herald states it as fact: “Bangladesh police halt Islamist group's march towards Indian mission in Dhaka”.",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: also carried by ThePrint — not counted as corroboration.",
-    "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INTERNATIONAL: \"Muizzu accuses ‘neighbour’ of seeking contro…\" — Told only by Indian outlets (Hindustan Times, TheWire.in) — no outlet from any other country is among the sources.",
-    "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
-    "INTERNATIONAL: no photo — every candidate failed to download (only 3 KB — furniture, not a photograph; HTTP 401)",
-    "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INTERNATIONAL: \"How this tutor from Paris cracked CAT 2026: …\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “How nations were hacked in 2026”.",
-    "INTERNATIONAL: \"How this tutor from Paris cracked CAT 2026: …\" — Told only by Indian outlets (The Indian Express, The Hindu) — no outlet from any other country is among the sources.",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: \"An earthquake damages 35 homes in Indonesia …\" — The headline keeps this as somebody’s account; CNA states it as fact: “Magnitude 6.0 earthquake strikes off Indonesia's Java island”.",
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
     "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "SPORTS: the only picture any outlet offered is 640×400 — smaller than the card, so it will look soft.",
     "SPORTS: \"Sir Kane: Williamson is New Zealand’s second…\" — The headline keeps this as somebody’s account; Dawn states it as fact: “Williamson to receive knighthood in New Zealand New Year Honours”.",
     "TECHNOLOGY: \"A cyberattack cost Australia’s biggest super…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: \"A cyberattack cost Australia’s biggest super…\" — The headline says “massive” — a verdict on the event.",
     "TECHNOLOGY: no photo — no picture — the owner’s choice",
-    "12 of 36 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "7 of 30 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "toppedAt": "2026-12-31T12:08:35.412Z",
-  "revisedAt": "2026-12-31T12:14:56.482Z"
+  "toppedAt": "2026-12-31T12:14:42.022Z",
+  "revisedAt": "2026-12-31T12:14:56.482Z",
+  "checkedAt": "2026-12-31T12:14:42.022Z"
 }
