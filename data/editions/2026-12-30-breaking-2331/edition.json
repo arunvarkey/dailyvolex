@@ -469,7 +469,7 @@
             "matters": "So is Raj Kumar Aggarwal, a pharmacist of Indian origin in Cardiff, honoured for health care."
           },
           "moving": {
-            "at": "2026-12-31T00:11:01.336Z",
+            "at": "2026-12-31T00:24:32.951Z",
             "made": "world-1-moving"
           },
           "hadPictures": [
@@ -616,11 +616,11 @@
           "caption": "data/editions/2026-12-30-breaking-2331/caption-world-1-moving.txt",
           "alts": "",
           "coverKey": "1|Sir Nick Park",
-          "drawn": "2026-12-31T00:11:01.336Z",
+          "drawn": "2026-12-31T00:24:32.951Z",
           "seconds": 35,
           "checked": null,
           "motion": {
-            "made": "2026-12-31T00:11:01.336Z",
+            "made": "2026-12-31T00:24:32.951Z",
             "script": "Nick Park's films have won four Oscars; he is one of 1,171 people on the list, with racing champion Lando Norris.",
             "headline": "Nick Park, who made Wallace and Gromit, is knighted in the New Year honours",
             "figures": [
@@ -647,7 +647,7 @@
               "wpm": 163,
               "sharp": 1200,
               "asks": 2,
-              "mine": 0.21,
+              "mine": 0.42,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
@@ -658,7 +658,7 @@
             },
             "hook": "The man who made Wallace and Gromit became a knight.",
             "heard": 0.9169736842105263,
-            "look": "paper",
+            "look": "frame",
             "mood": "serious",
             "music": "news bed, urgent",
             "shown": [
@@ -683,12 +683,12 @@
                 4
               ],
               [
-                14,
-                0
+                13.2,
+                4
               ],
               [
-                16.4,
-                0
+                15.8,
+                4
               ],
               [
                 18.2,
@@ -696,7 +696,7 @@
               ],
               [
                 21.4,
-                2
+                5
               ],
               [
                 23.8,
@@ -723,6 +723,7 @@
               {
                 "say": 2,
                 "word": "Lando",
+                "stay": true,
                 "kind": "list",
                 "title": "On the New Year list",
                 "items": [
@@ -740,6 +741,7 @@
               {
                 "say": 3,
                 "word": "Raj",
+                "stay": true,
                 "kind": "list",
                 "title": "Raj Kumar Aggarwal",
                 "items": [
@@ -785,7 +787,7 @@
               "heard": 0.988,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -795,6 +797,6 @@
     "Feeds that failed: gnews-world-gb: HTTP 429; barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-31T00:11:01.336Z",
+  "revisedAt": "2026-12-31T00:24:32.951Z",
   "checkedAt": "2026-12-30T23:31:56.014Z"
 }
