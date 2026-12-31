@@ -9399,19 +9399,19 @@
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Los Angeles gets a rare top-level flood warning for New Year's Day”.",
           "ours": "The New Year's Eve countdown at Grand Park is off, as a storm is due to bring floods and mud to Los Angeles by January 1.",
           "ownHeadline": true,
-          "coverLine": "The party is off",
+          "coverLine": "No party, just rain",
           "hook": "Rain called off the big New Year's party in Los Angeles.",
           "told": [
-            "Forecasters see a high risk of flash floods in the city on January 1, which is the top of a scale of four.",
+            "The same storm had put the streets of San Anselmo, near San Francisco, under water on December 29.",
+            "Now forecasters see a high risk of flash floods in Los Angeles on January 1, the top of a scale of four.",
             "Up to 400 millimetres may fall in the mountains around it, a danger where wildfires burned the slopes bare in January 2025.",
-            "People living below them have been warned that mud may come down, and that they may have to leave.",
-            "Near San Francisco the same storm has already put the streets of San Anselmo and San Rafael under water."
+            "People living below them have been warned that mud may come down, and that they may have to leave."
           ],
           "whole": {
-            "news": "Forecasters see a high risk of flash floods in the city on January 1, which is the top of a scale of four.",
+            "news": "Now forecasters see a high risk of flash floods in Los Angeles on January 1, the top of a scale of four.",
             "matters": "People living below them have been warned that mud may come down, and that they may have to leave."
           },
-          "toldAt": "2026-12-30T23:50:26.296Z",
+          "toldAt": "2026-12-31T00:08:26.431Z",
           "looked": [
             {
               "say": "Gloria Molina Grand Park in downtown Los Angeles cancelled its free New Year's Eve countdown of December 31, 2026, the largest free one on the West Coast, because of the storm and its heavy rain.",
@@ -9444,16 +9444,17 @@
           ],
           "send": "someone in California",
           "picturePages": [
-            "gallery:https://www.sfgate.com/news/article/powerful-winter-storm-sweeps-across-california-22602677.php",
-            "gallery:https://www.lmtonline.com/news/article/powerful-winter-storm-sweeps-across-california-22602677.php",
             "gallery:https://www.dailygazette.com/ade/ap/national/powerful-winter-storm-sweeps-across-california-ahead-of-the-new-year-in-photos/article_3457dce9-199c-5609-a1d4-3b26b1955069.html",
+            "gallery:https://www.sfgate.com/news/article/powerful-winter-storm-sweeps-across-california-22602677.php",
+            "gallery:https://www.timesargus.com/news/national/powerful-winter-storm-sweeps-across-california-ahead-of-the-new-year-in-photos/article_429def28-fbad-5c66-9f02-2fcdf36853f1.html",
+            "gallery:https://www.lmtonline.com/news/article/powerful-winter-storm-sweeps-across-california-22602677.php",
             "gallery:https://www.stuff.co.nz/world-news/361075821/powerful-winter-storm-sweeps-across-california-ahead",
-            "now:https://www.sfgate.com/bayarea/article/san-anselmo-marin-flooding-22603208.php",
-            "now:https://www.yahoo.com/news/weather-news/articles/downtown-san-anselmo-turns-river-193149649.html"
+            "now:https://www.upi.com/News_Photos/view/upi/453cfef7bcbadf3344cf24e3a1bd28b8/A-Pacific-Storm-Hits-California/",
+            "now:https://www.cnn.com/weather/live-news/california-storms-rain-snow-el-nino"
           ],
           "scenes": [
             {
-              "say": 1,
+              "say": 2,
               "word": "high",
               "kind": "list",
               "title": "The flood warning for January 1",
@@ -9467,18 +9468,32 @@
               ]
             },
             {
-              "say": 2,
+              "say": 3,
               "word": "400",
               "kind": "number",
               "big": "400 mm",
               "small": "of rain may fall in the mountains",
               "icon": "cloud-rain"
+            },
+            {
+              "say": 4,
+              "word": "warned",
+              "kind": "list",
+              "title": "Below the burned slopes",
+              "items": [
+                {
+                  "label": "Mud may come down"
+                },
+                {
+                  "label": "People may have to leave"
+                }
+              ]
             }
           ],
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "where": "none",
+          "where": "San Anselmo · December 29",
           "hadPictures": [
             {
               "url": "https://bloximages.chicago2.vip.townnews.com/dailygazette.com/content/tncms/assets/v3/editorial/f/b5/fb501ae0-a916-50e3-badc-0e5d6bd2676f/6b351289c662f.image.jpg",
@@ -9506,8 +9521,8 @@
               "file": true
             }
           ],
-          "revised": 1,
-          "pagesAt": "2026-12-30T23:50:26.418Z",
+          "revised": 2,
+          "pagesAt": "2026-12-31T00:08:26.545Z",
           "photoPassed": [
             "https://s.yimg.com/lo/mysterio/api/f1cb9aa3576225ff5b6615fb9e0823ece9ca80d87fed1c634e5eeef5051e3512/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Furban_hollywood_411_878%2Fd31a2b448acfc51ee0b5f7f723c79656",
             "https://s.yimg.com/lo/mysterio/api/9b516b75371454c4cecd89e87ea3273238f106d9797b0a390abf153c47196d62/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fsfgate_hearst_151%2F736c80713d5f2c30337c44a59d4010cd.jpg",
@@ -15949,6 +15964,6 @@
     "5 of 45 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T23:37:14.941Z",
-  "revisedAt": "2026-12-31T00:06:37.417Z",
+  "revisedAt": "2026-12-31T00:08:26.431Z",
   "checkedAt": "2026-12-30T23:37:14.941Z"
 }
