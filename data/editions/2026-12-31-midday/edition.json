@@ -443,7 +443,7 @@
       "stories": [
         {
           "headline": "Madhya Pradesh records highest number of tiger deaths in 2026 at 65; followed by Maharashtra, Tamil Nadu",
-          "display": "Madhya Pradesh records highest number of tiger deaths in 2026 at 65; followed by Maharashtra, Tamil Nadu",
+          "display": "Madhya Pradesh lost 65 tigers in 2026, more than any other state",
           "original": "Madhya Pradesh records highest number of tiger deaths in 2026 at 65; followed by Maharashtra, Tamil Nadu",
           "truncated": false,
           "lostAttribution": false,
@@ -544,21 +544,21 @@
           "section": "india",
           "tier": "lead",
           "score": 16.1,
-          "photo": {
-            "path": "work/photos/india/photo-india-2.jpg",
-            "credit": "Photo: Deccan Herald",
-            "license": "publisher",
-            "pageUrl": "https://www.deccanherald.com/india/madhya-pradesh-records-highest-number-of-tiger-deaths-in-2026-at-65-followed-by-maharashtra-tamil-nadu-4273181",
-            "query": "(the feed)",
-            "url": "https://media.assettype.com/deccanherald%2F2026-12-31%2Fyq9byrko%2FTiger?rect=0%2C0%2C798%2C419&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop",
-            "size": "1200×630",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Madhya Pradesh records highest number of tiger deaths in 2026 at 65; followed by Maharashtra, Tamil Nadu”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Madhya Pradesh lost 65 tigers in 2026, more than any other state”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.deccanherald.com/india/madhya-pradesh-records-highest-number-of-tiger-deaths-in-2026-at-65-followed-by-maharashtra-tamil-nadu-4273181",
+            "https://media.assettype.com/deccanherald%2F2026-12-31%2Fyq9byrko%2FTiger?rect=0%2C0%2C798%2C419&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 3,
+          "ours": "India lost 166 tigers in 2026, fewer than the 174 of the year before, and a wildlife expert worries about those dying outside the reserves.",
+          "theirHeadline": "Madhya Pradesh records highest number of tiger deaths in 2026 at 65; followed by Maharashtra, Tamil Nadu",
+          "ownHeadline": true
         },
         {
           "headline": "Centre sets up Delimitation Commission with poll chief Gyanesh Kumar as member",
@@ -692,11 +692,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Centre sets up Delimitation Commission with poll chief Gyanesh Kumar as member”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Centre sets up Delimitation Commission with poll chief Gyanesh Kumar as member”. The card carries the photograph published with the report.",
+          "withdrawn": "told already as the 850 seats story"
         },
         {
           "headline": "16 Indian fishermen arrested by Sri Lankan Navy for alleged illegal fishing",
-          "display": "16 Indian fishermen arrested by Sri Lankan Navy for alleged illegal fishing",
+          "display": "Sri Lanka’s navy arrests 16 fishermen from Rameswaram and takes two boats",
           "original": "16 Indian fishermen arrested by Sri Lankan Navy for alleged illegal fishing",
           "truncated": false,
           "lostAttribution": false,
@@ -801,7 +802,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “16 Indian fishermen arrested by Sri Lankan Navy for alleged illegal fishing”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sri Lanka’s navy arrests 16 fishermen from Rameswaram and takes two boats”.",
+          "ours": "Fishermen in Tamil Nadu are asking both the central and the state government to get the 16 men and their boats back.",
+          "revised": 2,
+          "theirHeadline": "16 Indian fishermen arrested by Sri Lankan Navy for alleged illegal fishing",
+          "ownHeadline": true
         },
         {
           "headline": "Ahead of New Year celebrations, two arrested with 100 kg of ganja, 5 kg of hash oil in Keralam’s Kozhikode",
@@ -916,11 +921,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Ahead of New Year celebrations, two arrested with 100 kg of ganja, 5 kg of hash oil in Keralam’s Kozhikode”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Ahead of New Year celebrations, two arrested with 100 kg of ganja, 5 kg of hash oil in Keralam’s Kozhikode”. The card carries the photograph published with the report.",
+          "withdrawn": "a small police haul, two accused people named, a made-up picture"
         },
         {
           "headline": "Thane police detain slain Shiv Sena UBT leaders' niece on hunger strike, admit her to a hospital in Mumbai",
-          "display": "Thane police detain slain Shiv Sena UBT leaders' niece on hunger strike, admit her to a hospital in Mumbai",
+          "display": "On day ten of her hunger strike, police take a murdered man’s niece away",
           "original": "Thane police detain slain Shiv Sena UBT leaders' niece on hunger strike, admit her to a hospital in Mumbai",
           "truncated": false,
           "lostAttribution": false,
@@ -1044,7 +1050,7 @@
           "tier": "notable",
           "score": 9.1,
           "photo": {
-            "path": "work/photos/india/photo-india-6.jpg",
+            "path": "work/photos/india/own-2026-12-31-midday-india-5.jpg",
             "credit": "Photo: The Hindu",
             "license": "publisher",
             "pageUrl": "https://www.thehindu.com/news/national/maharashtra/thane-police-shift-murdered-sena-ubt-leaders-niece-to-hospital-on-10th-day-of-her-fast/article71875300.ece",
@@ -1057,11 +1063,94 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Thane police detain slain Shiv Sena UBT leaders' niece on hunger strike, admit her to a hospital in Mumbai”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “On day ten of her hunger strike, police take a murdered man’s niece away”. The card carries the photograph published with the report.",
+          "ours": "Khushboo Purnekar has fasted since December 22 over the murder of her uncle; the police say doctors feared for her health.",
+          "revised": 6,
+          "looked": [
+            {
+              "say": "It was the tenth day of the hunger strike of Khushboo Purnekar when the Thane police took her away; she says she was kidnapped and driven around Mumbai for three hours.",
+              "from": [
+                "https://khanlist.com/story/thane-police-shift-murdered-sena-ubt-leaders-niece-to-77e6466d",
+                "https://web.matrixnews.in/news/mti6ryfbxwwag/thane-police-move-hunger-striker-khushboo-purnekar-to-hospital"
+              ]
+            },
+            {
+              "say": "The family accuses a former mayor of being behind the murder and wants an arrest; the politician and her husband deny it.",
+              "from": [
+                "https://khanlist.com/story/thane-police-detain-slain-shiv-sena-ubt-leaders-niece-on-50dfe4b1",
+                "https://particle.news/story/purnekar-niece-begins-indefinite-hunger-strike-as-chargesheet-nears"
+              ]
+            }
+          ],
+          "coverLine": "Day ten of her fast",
+          "hook": "On the tenth day of her fast, police took her away.",
+          "send": "someone in Mumbai",
+          "told": [
+            "Khushboo Purnekar has been on hunger strike in Thane since December 22, to demand an arrest over the murder of her uncle, a local politician.",
+            "She says the police kidnapped her and drove her around Mumbai for three hours, but they say doctors feared for her health and that she was taken to hospital.",
+            "Shops in three neighbourhoods closed the same day in protest.",
+            "Her family accuses another politician of being behind the killing, who denies it."
+          ],
+          "toldAt": "2026-12-31T07:15:05.822Z",
+          "whole": {
+            "news": "She says the police kidnapped her and drove her around Mumbai for three hours, but they say doctors feared for her health and that she was taken to hospital.",
+            "matters": "Khushboo Purnekar has been on hunger strike in Thane since December 22, to demand an arrest over the murder of her uncle, a local politician."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "demand",
+              "stay": true,
+              "kind": "map",
+              "map": "india",
+              "marks": [
+                {
+                  "id": "mh",
+                  "label": "Thane, Maharashtra",
+                  "ll": [
+                    19.22,
+                    72.98
+                  ]
+                }
+              ]
+            },
+            {
+              "say": 2,
+              "word": "three",
+              "stay": true,
+              "kind": "list",
+              "title": "Two accounts",
+              "items": [
+                {
+                  "label": "She says: kidnapped"
+                },
+                {
+                  "label": "The police: taken to hospital"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "closed",
+              "stay": true,
+              "kind": "number",
+              "big": "3 areas",
+              "small": "shut their shops in protest",
+              "icon": "users"
+            }
+          ],
+          "pagesAt": "2026-12-31T07:14:48.116Z",
+          "picturePages": [
+            "now:https://khanlist.com/story/thane-police-shift-murdered-sena-ubt-leaders-niece-to-77e6466d",
+            "now:https://particle.news/story/purnekar-niece-begins-indefinite-hunger-strike-as-chargesheet-nears",
+            "now:https://khanlist.com/story/thane-police-detain-slain-shiv-sena-ubt-leaders-niece-on-50dfe4b1"
+          ],
+          "theirHeadline": "Thane police detain slain Shiv Sena UBT leaders' niece on hunger strike, admit her to a hospital in Mumbai",
+          "ownHeadline": true
         },
         {
           "headline": "Delhi wakes up to chilly New Year's Eve, Palam records 4.9°C; AQI remains in 'poor' category",
-          "display": "Delhi wakes up to chilly New Year's Eve, Palam records 4.9°C; AQI remains in 'poor' category",
+          "display": "Delhi ends 2026 in the cold: 4.9 degrees at Palam, and poor air",
           "original": "Delhi wakes up to chilly New Year's Eve, Palam records 4.9°C; AQI remains in 'poor' category",
           "truncated": false,
           "lostAttribution": false,
@@ -1168,7 +1257,7 @@
           "tier": "notable",
           "score": 8.8,
           "photo": {
-            "path": "work/photos/india/photo-india-7.jpg",
+            "path": "work/photos/india/own-2026-12-31-midday-india-6.jpg",
             "credit": "Photo: NDTV",
             "license": "publisher",
             "pageUrl": "https://www.ndtv.com/delhi-news/delhi-wakes-up-to-another-chilly-morning-air-quality-remains-poor-12533200#publisher=newsstand",
@@ -1181,11 +1270,15 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Delhi wakes up to chilly New Year's Eve, Palam records 4.9°C; AQI remains in 'poor' category”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Delhi ends 2026 in the cold: 4.9 degrees at Palam, and poor air”. The card carries the photograph published with the report.",
+          "ours": "The weather office says the cold wave is likely to last another 48 hours, and Delhi's air is still in the poor category.",
+          "revised": 2,
+          "theirHeadline": "Delhi wakes up to chilly New Year's Eve, Palam records 4.9°C; AQI remains in 'poor' category",
+          "ownHeadline": true
         },
         {
           "headline": "Sabarimala witnesses heavy rush as Makaravilakku season begins; pilgrim dies of cardiac arrest",
-          "display": "Sabarimala witnesses heavy rush as Makaravilakku season begins; pilgrim dies of cardiac arrest",
+          "display": "Crowds pack Sabarimala as its new season opens, and one pilgrim dies",
           "original": "Sabarimala witnesses heavy rush as Makaravilakku season begins; pilgrim dies of cardiac arrest",
           "truncated": false,
           "lostAttribution": false,
@@ -1286,7 +1379,7 @@
           "tier": "notable",
           "score": 9.1,
           "photo": {
-            "path": "work/photos/india/photo-india-8.jpg",
+            "path": "work/photos/india/own-2026-12-31-midday-india-7.jpg",
             "credit": "Photo: The Hindu",
             "license": "publisher",
             "pageUrl": "https://www.thehindu.com/news/national/kerala/sabarimala-witnesses-heavy-rush-as-makaravilakku-season-begins-pilgrim-dies-of-cardiac-arrest/article71875617.ece",
@@ -1299,7 +1392,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sabarimala witnesses heavy rush as Makaravilakku season begins; pilgrim dies of cardiac arrest”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Crowds pack Sabarimala as its new season opens, and one pilgrim dies”. The card carries the photograph published with the report.",
+          "ours": "About 86,000 people had booked to visit on December 31, and no more than 90,000 a day are let in, by order of the High Court.",
+          "revised": 2,
+          "theirHeadline": "Sabarimala witnesses heavy rush as Makaravilakku season begins; pilgrim dies of cardiac arrest",
+          "ownHeadline": true
         },
         {
           "headline": "Mohammed Shami's estranged wife seeks to contest election against him in UP: ‘Wherever you go, my shadow will follow’",
@@ -1415,11 +1512,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Mohammed Shami's estranged wife seeks to contest election against him in UP: ‘Wherever you go, my shadow will follow’”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Mohammed Shami's estranged wife seeks to contest election against him in UP: ‘Wherever you go, my shadow will follow’”. The card carries the photograph published with the report.",
+          "withdrawn": "a private quarrel told as politics"
         },
         {
           "headline": "CRPF head constable dies after being hit by train near Delhis Yamuna bridge",
-          "display": "CRPF head constable dies after being hit by train near Delhis Yamuna bridge",
+          "display": "A CRPF head constable on patrol in Delhi dies after a train hits him",
           "original": "CRPF head constable dies after being hit by train near Delhis Yamuna bridge",
           "truncated": false,
           "lostAttribution": false,
@@ -1516,21 +1614,21 @@
           "section": "india",
           "tier": "notable",
           "score": 8.5,
-          "photo": {
-            "path": "work/photos/india/photo-india-10.jpg",
-            "credit": "Photo: The Tribune",
-            "license": "publisher",
-            "pageUrl": "https://www.tribuneindia.com/news/delhi/crpf-head-constable-dies-after-being-hit-by-train-near-delhis-yamuna-bridge/",
-            "query": "(the article)",
-            "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTU5MTIyY2IwLTA0ZTItMTFmMi1hZGU5LTMxODg2YmY4ZTc3ZC5qcGc=",
-            "size": "800×532",
-            "edge": 800,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “CRPF head constable dies after being hit by train near Delhis Yamuna bridge”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “A CRPF head constable on patrol in Delhi dies after a train hits him”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.tribuneindia.com/news/delhi/crpf-head-constable-dies-after-being-hit-by-train-near-delhis-yamuna-bridge/",
+            "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTU5MTIyY2IwLTA0ZTItMTFmMi1hZGU5LTMxODg2YmY4ZTc3ZC5qcGc="
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 3,
+          "ours": "He was on duty near the railway track with other CRPF personnel, the police said, when a train hit him.",
+          "theirHeadline": "CRPF head constable dies after being hit by train near Delhis Yamuna bridge",
+          "ownHeadline": true
         },
         {
           "headline": "In Kerala, the year that is ending is an old man, and he waits for the fire",
@@ -1755,7 +1853,8 @@
             "https://cf-images.assettype.com/thenewsminute%2F2024-01%2F464146e8-10ea-48f2-bffa-a5f7e36ec2cf%2F7df1a47d_7486_452a_af4b_5db38eb09f5a.jpg?rect=0%2C0%2C1600%2C840&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100"
           ],
           "carriedFrom": "2026-12-31 india-19",
-          "revised": 1
+          "revised": 1,
+          "goBy": "2026-12-31T15:35:00.000Z"
         },
         {
           "headline": "Kozhikode to cull over 12,000 birds, and shuts chicken shops for three weeks",
@@ -2489,7 +2588,7 @@
         {
           "kind": "carousel",
           "id": "india-1",
-          "story": "Madhya Pradesh records highest number of tiger deaths in 2026 at 65; followed by Maharashtra, Tamil Nadu",
+          "story": "Madhya Pradesh lost 65 tigers in 2026, more than any other state",
           "files": [
             "data/editions/2026-12-31-midday/india/1/slide-1.jpg",
             "data/editions/2026-12-31-midday/india/1/slide-2.jpg",
@@ -2499,7 +2598,7 @@
           ],
           "cover": "data/editions/2026-12-31-midday/india/1/slide-1.jpg",
           "small": "data/editions/2026-12-31-midday/india/1/small.jpg",
-          "drawn": "2026-12-31T07:03:38.997Z",
+          "drawn": "2026-12-31T07:09:22.789Z",
           "alts": "data/editions/2026-12-31-midday/india/1/alt.json",
           "caption": "data/editions/2026-12-31-midday/caption-india-1.txt",
           "commentOn": "",
@@ -2508,26 +2607,8 @@
         },
         {
           "kind": "carousel",
-          "id": "india-2",
-          "story": "Centre sets up Delimitation Commission with poll chief Gyanesh Kumar as member",
-          "files": [
-            "data/editions/2026-12-31-midday/india/2/slide-1.jpg",
-            "data/editions/2026-12-31-midday/india/2/slide-2.jpg",
-            "data/editions/2026-12-31-midday/india/2/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-31-midday/india/2/slide-1.jpg",
-          "small": "data/editions/2026-12-31-midday/india/2/small.jpg",
-          "drawn": "2026-12-31T07:03:41.865Z",
-          "alts": "data/editions/2026-12-31-midday/india/2/alt.json",
-          "caption": "data/editions/2026-12-31-midday/caption-india-2.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-3",
-          "story": "16 Indian fishermen arrested by Sri Lankan Navy for alleged illegal fishing",
+          "story": "Sri Lanka’s navy arrests 16 fishermen from Rameswaram and takes two boats",
           "files": [
             "data/editions/2026-12-31-midday/india/3/slide-1.jpg",
             "data/editions/2026-12-31-midday/india/3/slide-2.jpg",
@@ -2536,7 +2617,7 @@
           ],
           "cover": "data/editions/2026-12-31-midday/india/3/slide-1.jpg",
           "small": "data/editions/2026-12-31-midday/india/3/small.jpg",
-          "drawn": "2026-12-31T07:03:45.830Z",
+          "drawn": "2026-12-31T07:09:40.101Z",
           "alts": "data/editions/2026-12-31-midday/india/3/alt.json",
           "caption": "data/editions/2026-12-31-midday/caption-india-3.txt",
           "commentOn": "",
@@ -2545,27 +2626,8 @@
         },
         {
           "kind": "carousel",
-          "id": "india-4",
-          "story": "Ahead of New Year celebrations, two arrested with 100 kg of ganja, 5 kg of hash oil in Keralam’s Kozhikode",
-          "files": [
-            "data/editions/2026-12-31-midday/india/4/slide-1.jpg",
-            "data/editions/2026-12-31-midday/india/4/slide-2.jpg",
-            "data/editions/2026-12-31-midday/india/4/slide-3.jpg",
-            "data/editions/2026-12-31-midday/india/4/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-31-midday/india/4/slide-1.jpg",
-          "small": "data/editions/2026-12-31-midday/india/4/small.jpg",
-          "drawn": "2026-12-31T07:03:49.829Z",
-          "alts": "data/editions/2026-12-31-midday/india/4/alt.json",
-          "caption": "data/editions/2026-12-31-midday/caption-india-4.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-5",
-          "story": "Thane police detain slain Shiv Sena UBT leaders' niece on hunger strike, admit her to a hospital in Mumbai",
+          "story": "On day ten of her hunger strike, police take a murdered man’s niece away",
           "files": [
             "data/editions/2026-12-31-midday/india/5/slide-1.jpg",
             "data/editions/2026-12-31-midday/india/5/slide-2.jpg",
@@ -2575,7 +2637,7 @@
           ],
           "cover": "data/editions/2026-12-31-midday/india/5/slide-1.jpg",
           "small": "data/editions/2026-12-31-midday/india/5/small.jpg",
-          "drawn": "2026-12-31T07:03:54.741Z",
+          "drawn": "2026-12-31T07:15:01.061Z",
           "alts": "data/editions/2026-12-31-midday/india/5/alt.json",
           "caption": "data/editions/2026-12-31-midday/caption-india-5.txt",
           "commentOn": "",
@@ -2585,7 +2647,7 @@
         {
           "kind": "carousel",
           "id": "india-6",
-          "story": "Delhi wakes up to chilly New Year's Eve, Palam records 4.9°C; AQI remains in 'poor' category",
+          "story": "Delhi ends 2026 in the cold: 4.9 degrees at Palam, and poor air",
           "files": [
             "data/editions/2026-12-31-midday/india/6/slide-1.jpg",
             "data/editions/2026-12-31-midday/india/6/slide-2.jpg",
@@ -2595,7 +2657,7 @@
           ],
           "cover": "data/editions/2026-12-31-midday/india/6/slide-1.jpg",
           "small": "data/editions/2026-12-31-midday/india/6/small.jpg",
-          "drawn": "2026-12-31T07:03:59.649Z",
+          "drawn": "2026-12-31T07:10:00.437Z",
           "alts": "data/editions/2026-12-31-midday/india/6/alt.json",
           "caption": "data/editions/2026-12-31-midday/caption-india-6.txt",
           "commentOn": "",
@@ -2605,7 +2667,7 @@
         {
           "kind": "carousel",
           "id": "india-7",
-          "story": "Sabarimala witnesses heavy rush as Makaravilakku season begins; pilgrim dies of cardiac arrest",
+          "story": "Crowds pack Sabarimala as its new season opens, and one pilgrim dies",
           "files": [
             "data/editions/2026-12-31-midday/india/7/slide-1.jpg",
             "data/editions/2026-12-31-midday/india/7/slide-2.jpg",
@@ -2615,7 +2677,7 @@
           ],
           "cover": "data/editions/2026-12-31-midday/india/7/slide-1.jpg",
           "small": "data/editions/2026-12-31-midday/india/7/small.jpg",
-          "drawn": "2026-12-31T07:04:04.714Z",
+          "drawn": "2026-12-31T07:10:20.862Z",
           "alts": "data/editions/2026-12-31-midday/india/7/alt.json",
           "caption": "data/editions/2026-12-31-midday/caption-india-7.txt",
           "commentOn": "",
@@ -2624,27 +2686,8 @@
         },
         {
           "kind": "carousel",
-          "id": "india-8",
-          "story": "Mohammed Shami's estranged wife seeks to contest election against him in UP: ‘Wherever you go, my shadow will follow’",
-          "files": [
-            "data/editions/2026-12-31-midday/india/8/slide-1.jpg",
-            "data/editions/2026-12-31-midday/india/8/slide-2.jpg",
-            "data/editions/2026-12-31-midday/india/8/slide-3.jpg",
-            "data/editions/2026-12-31-midday/india/8/slide-4.jpg"
-          ],
-          "cover": "data/editions/2026-12-31-midday/india/8/slide-1.jpg",
-          "small": "data/editions/2026-12-31-midday/india/8/small.jpg",
-          "drawn": "2026-12-31T07:04:09.117Z",
-          "alts": "data/editions/2026-12-31-midday/india/8/alt.json",
-          "caption": "data/editions/2026-12-31-midday/caption-india-8.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-9",
-          "story": "CRPF head constable dies after being hit by train near Delhis Yamuna bridge",
+          "story": "A CRPF head constable on patrol in Delhi dies after a train hits him",
           "files": [
             "data/editions/2026-12-31-midday/india/9/slide-1.jpg",
             "data/editions/2026-12-31-midday/india/9/slide-2.jpg",
@@ -2653,7 +2696,7 @@
           ],
           "cover": "data/editions/2026-12-31-midday/india/9/slide-1.jpg",
           "small": "data/editions/2026-12-31-midday/india/9/small.jpg",
-          "drawn": "2026-12-31T07:04:13.358Z",
+          "drawn": "2026-12-31T07:10:38.397Z",
           "alts": "data/editions/2026-12-31-midday/india/9/alt.json",
           "caption": "data/editions/2026-12-31-midday/caption-india-9.txt",
           "commentOn": "",
@@ -2929,7 +2972,8 @@
             "behind": [
               "Where and when, on the first picture"
             ]
-          }
+          },
+          "alone": "2026-12-31T07:08:17.375Z"
         },
         {
           "kind": "carousel",
@@ -3015,7 +3059,7 @@
       "stories": [
         {
           "headline": "'Tremors Got Stronger And Stronger': Magnitude 6 Earthquake Strikes Indonesia, Damages Buildings",
-          "display": "'Tremors Got Stronger And Stronger': Magnitude 6 Earthquake Strikes Indonesia, Damages Buildings",
+          "display": "An earthquake damages homes in Indonesia, and nobody is reported hurt",
           "original": "'Tremors Got Stronger And Stronger': Magnitude 6 Earthquake Strikes Indonesia, Damages Buildings",
           "truncated": false,
           "lostAttribution": false,
@@ -3161,21 +3205,109 @@
           "section": "world",
           "tier": "lead",
           "score": 18.25,
-          "photo": {
-            "path": "work/photos/world/photo-world-2.jpg",
-            "credit": "Photo: CNA",
-            "license": "publisher",
-            "pageUrl": "https://www.channelnewsasia.com/asia/magnitude-6-earthquake-indonesia-java-island-6744206",
-            "query": "(the feed)",
-            "url": "https://dam.mediacorp.sg/image/upload/s--VYSXOIeP--/c_crop,h_727,w_1294,x_32,y_1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/31/java-quake.png?itok=mVk8s71s",
-            "size": "830×468",
-            "edge": 830,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “'Tremors Got Stronger And Stronger': Magnitude 6 Earthquake Strikes Indonesia, Damages Buildings”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “An earthquake damages homes in Indonesia, and nobody is reported hurt”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.channelnewsasia.com/asia/magnitude-6-earthquake-indonesia-java-island-6744206",
+            "https://dam.mediacorp.sg/image/upload/s--VYSXOIeP--/c_crop,h_727,w_1294,x_32,y_1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/12/31/java-quake.png?itok=mVk8s71s"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 7,
+          "ours": "It was felt in Bali and Lombok too, and the weather agency said there was no danger of a tsunami.",
+          "looked": [
+            {
+              "say": "The earthquake struck under the sea off East Java on December 31, 2026, a little after nine in the morning; the weather agency said there was no danger of a tsunami.",
+              "from": [
+                "https://en.tempo.co/read/2126663/m6-8-earthquake-hits-off-trenggalek-east-java-no-tsunami-threat",
+                "https://en.antaranews.com/news/452141/magnitude-68-earthquake-hits-trenggalek-no-tsunami-threat-bmkg"
+              ]
+            },
+            {
+              "say": "At least 13 homes and six public buildings, among them a school and village offices, were damaged in five districts; roofs lost tiles and ceilings came down.",
+              "from": [
+                "https://www.cnnindonesia.com/nasional/20261231122128-20-1444806/efek-gempa-trenggalek-13-rumah-dan-6-fasum-hingga-masjid-rusak",
+                "https://www.jawapos.com/berita-daerah/2612310239/efek-gempa-trenggalek-13-rumah-dan-6-fasum-di-5-daerah-di-jatim-rusak?page=all"
+              ]
+            },
+            {
+              "say": "Nobody has been reported dead or hurt in the East Java earthquake.",
+              "from": [
+                "https://www.cnnindonesia.com/nasional/20261231122128-20-1444806/efek-gempa-trenggalek-13-rumah-dan-6-fasum-hingga-masjid-rusak",
+                "https://jatim.idntimes.com/news/jawa-timur/gempa-m6-4-guncang-trenggalek-belasan-rumah-dan-fasum-rusak-00-hc4tp-hqh4gc"
+              ]
+            }
+          ],
+          "coverLine": "East Java shakes",
+          "hook": "A strong earthquake brought ceilings down across East Java.",
+          "send": "someone in Indonesia",
+          "told": [
+            "It struck under the sea on December 31, a little after nine in the morning, and was felt as far as Bali and Lombok.",
+            "At least 13 homes were damaged in five districts, and a school and village offices lost tiles and ceilings.",
+            "But nobody has been reported dead or hurt, and the weather agency said there was no danger of a tsunami.",
+            "Indonesia knows how much worse it can be: in August a quake off Flores killed more than 100 people."
+          ],
+          "toldAt": "2026-12-31T07:13:08.227Z",
+          "whole": {
+            "news": "At least 13 homes were damaged in five districts, and a school and village offices lost tiles and ceilings.",
+            "matters": "Indonesia knows how much worse it can be: in August a quake off Flores killed more than 100 people."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "morning",
+              "kind": "map",
+              "map": "world",
+              "marks": [
+                {
+                  "id": "id",
+                  "label": "East Java, Indonesia",
+                  "ll": [
+                    -8.1,
+                    111.9
+                  ]
+                }
+              ]
+            },
+            {
+              "say": 2,
+              "word": "damaged",
+              "stay": true,
+              "kind": "number",
+              "big": "13 homes",
+              "small": "damaged, at the least",
+              "icon": "house"
+            },
+            {
+              "say": 3,
+              "word": "reported",
+              "stay": true,
+              "kind": "list",
+              "title": "Not reported",
+              "items": [
+                {
+                  "label": "Anybody dead or hurt"
+                },
+                {
+                  "label": "Any danger of a tsunami"
+                }
+              ]
+            }
+          ],
+          "pagesAt": "2026-12-31T07:13:08.471Z",
+          "picturePages": [
+            "now:https://www.cnnindonesia.com/nasional/20261231122128-20-1444806/efek-gempa-trenggalek-13-rumah-dan-6-fasum-hingga-masjid-rusak",
+            "now:https://jatim.idntimes.com/news/jawa-timur/gempa-m6-4-guncang-trenggalek-belasan-rumah-dan-fasum-rusak-00-hc4tp-hqh4gc",
+            "now:https://news.detik.com/berita/d-8821117/sejumlah-bangunan-rusak-di-trenggalek-akibat-gempa-m-6-8",
+            "now:https://www.jawapos.com/berita-daerah/2612310239/efek-gempa-trenggalek-13-rumah-dan-6-fasum-di-5-daerah-di-jatim-rusak?page=all",
+            "now:https://gemadika.com/2026/12/sejumlah-bangunan-di-trenggalek-rusak-akibat-gempa-atap-dan-plafon-rontok/",
+            "now:https://radarbanyuwangi.jawapos.com/peristiwa/2612310046/gempa-kuat-guncang-jatim-hingga-jogja-atap-bangunan-berjatuhan"
+          ],
+          "theirHeadline": "'Tremors Got Stronger And Stronger': Magnitude 6 Earthquake Strikes Indonesia, Damages Buildings",
+          "ownHeadline": true
         },
         {
           "headline": "Polycab, Hindustan Copper, KEI shares gain as metal price soar on Trump's 15% tariff move",
@@ -3366,7 +3498,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Polycab, Hindustan Copper, KEI shares gain as metal price soar on Trump's 15% tariff move”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Polycab, Hindustan Copper, KEI shares gain as metal price soar on Trump's 15% tariff move”. The card carries the photograph published with the report.",
+          "withdrawn": "share prices, not news for our readers"
         },
         {
           "headline": "Masked man & ominous note: Iran media shares AI video depicting Trump's assassination",
@@ -3510,11 +3643,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Masked man & ominous note: Iran media shares AI video depicting Trump's assassination”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Masked man & ominous note: Iran media shares AI video depicting Trump's assassination”. The card carries the photograph published with the report.",
+          "withdrawn": "passes on a threat, with a picture made by AI"
         },
         {
           "headline": "Epstein's New Mexico Ranch Staff Saw Girls There, Didn't Know What Was Happening: Report",
-          "display": "Epstein's New Mexico Ranch Staff Saw Girls There, Didn't Know What Was Happening: Report",
+          "display": "New Mexico’s truth commission says institutions failed Epstein’s victims",
           "original": "Epstein's New Mexico Ranch Staff Saw Girls There, Didn't Know What Was Happening: Report",
           "truncated": false,
           "lostAttribution": false,
@@ -3593,10 +3727,9 @@
           "concentration": [],
           "shareReasons": [],
           "link": "https://www.ndtv.com/world-news/jeffery-epstein-new-mexico-zorro-ranch-staff-saw-girls-there-didnt-know-what-was-happening-report-12533105#publisher=newsstand",
-          "summary": "Barbara Richardson's lawyer gave the commission a copy of a polygraph, or lie detector, test taken by Bill Richardson in 2021.",
+          "summary": "A newly released state report has denounced the “institutional failures” that allowed convicted sex offender Jeffrey Epstein to carry out crimes in the southwestern United States.",
           "summaryFrom": "standfirst",
           "details": [
-            "Barbara Richardson's lawyer gave the commission a copy of a polygraph, or lie detector, test taken by Bill Richardson in 2021.",
             "A newly released state report has denounced the “institutional failures” that allowed convicted sex offender Jeffrey Epstein to carry out crimes in the southwestern United States.",
             "On Wednesday, the New Mexico Survivors Truth Commission published its final report, delving into Epstein’s activities on Zorro Ranch, a sprawling private estate he once owned south of Santa Fe."
           ],
@@ -3624,25 +3757,25 @@
           "section": "world",
           "tier": "notable",
           "score": 9.9,
-          "photo": {
-            "path": "work/photos/world/photo-world-5.jpg",
-            "credit": "Photo: NDTV",
-            "license": "publisher",
-            "pageUrl": "https://www.ndtv.com/world-news/jeffery-epstein-new-mexico-zorro-ranch-staff-saw-girls-there-didnt-know-what-was-happening-report-12533105#publisher=newsstand",
-            "query": "(the feed)",
-            "url": "https://c.ndtvimg.com/2026-12/j6gh190us_epstein_625x300_31_December_26.jpeg",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Epstein's New Mexico Ranch Staff Saw Girls There, Didn't Know What Was Happening: Report”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “New Mexico’s truth commission says institutions failed Epstein’s victims”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.ndtv.com/world-news/jeffery-epstein-new-mexico-zorro-ranch-staff-saw-girls-there-didnt-know-what-was-happening-report-12533105#publisher=newsstand",
+            "https://c.ndtvimg.com/2026-12/j6gh190us_epstein_625x300_31_December_26.jpeg"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 4,
+          "ours": "The state commission's final report says failures by institutions let Jeffrey Epstein commit crimes at his ranch there.",
+          "theirHeadline": "Epstein's New Mexico Ranch Staff Saw Girls There, Didn't Know What Was Happening: Report",
+          "ownHeadline": true
         },
         {
           "headline": "Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges",
-          "display": "Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges",
+          "display": "Cambodia holds a man from North Korea over a $1.2 billion crypto fraud",
           "original": "Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges",
           "truncated": false,
           "lostAttribution": false,
@@ -3726,9 +3859,7 @@
           "summary": "The case is linked to multiple online scam groups targeting American and Canadian nationals, according to local media reports.",
           "summaryFrom": "standfirst",
           "details": [
-            "The case is linked to multiple online scam groups targeting American and Canadian nationals, according to local media reports.",
-            "Tong Kang Ryok, 25, was arrested for a range of offences including laundering bitcoin and using forged passports, the court said in a press release on Wednesday (Dec 30).",
-            "It said Tong also used a Lao passport under the name Xayyasone Phoumek."
+            "The case is linked to multiple online scam groups targeting American and Canadian nationals, according to local media reports."
           ],
           "readFrom": "CNA",
           "more": [
@@ -3760,7 +3891,7 @@
           "tier": "notable",
           "score": 9.35,
           "photo": {
-            "path": "work/photos/world/photo-world-6.jpg",
+            "path": "work/photos/world/own-2026-12-31-midday-world-5.jpg",
             "credit": "Photo: South China Morning Post",
             "license": "publisher",
             "pageUrl": "https://www.scmp.com/news/asia/southeast-asia/article/3379902/cambodia-arrests-north-korean-over-us12-billion-cryptocurrency-fraud",
@@ -3773,7 +3904,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Cambodia holds a man from North Korea over a $1.2 billion crypto fraud”. The card carries the photograph published with the report.",
+          "ours": "The court in Phnom Penh says he is charged with laundering bitcoin and using forged passports.",
+          "revised": 3,
+          "theirHeadline": "Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges",
+          "ownHeadline": true
         },
         {
           "headline": "Hindustan Copper eyes Chilean mines, targets three-fold production increase by 2030",
@@ -3886,11 +4021,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Hindustan Copper eyes Chilean mines, targets three-fold production increase by 2030”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Hindustan Copper eyes Chilean mines, targets three-fold production increase by 2030”.",
+          "withdrawn": "a company's own plans"
         },
         {
           "headline": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
-          "display": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+          "display": "Cuba will not kneel, its president says, as Germany questions the US strike",
           "original": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
           "truncated": false,
           "lostAttribution": false,
@@ -3987,7 +4123,7 @@
           "tier": "notable",
           "score": 8.85,
           "photo": {
-            "path": "work/photos/world/photo-world-8.jpg",
+            "path": "work/photos/world/own-2026-12-31-midday-world-7.jpg",
             "credit": "Photo: BBC News",
             "license": "publisher",
             "pageUrl": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss",
@@ -4000,7 +4136,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Cuba 'will not kneel before the empire', President Díaz-Canel says”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Cuba will not kneel, its president says, as Germany questions the US strike”. The card carries the photograph published with the report.",
+          "ours": "Germany's government says it does not conclude that the strike on Havana was in accordance with international law.",
+          "revised": 2,
+          "theirHeadline": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+          "ownHeadline": true
         },
         {
           "headline": "Rome opens the hidden tunnels under its Capitoline Hill for the first time",
@@ -5201,7 +5341,7 @@
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "'Tremors Got Stronger And Stronger': Magnitude 6 Earthquake Strikes Indonesia, Damages Buildings",
+          "story": "An earthquake damages homes in Indonesia, and nobody is reported hurt",
           "files": [
             "data/editions/2026-12-31-midday/world/1/slide-1.jpg",
             "data/editions/2026-12-31-midday/world/1/slide-2.jpg",
@@ -5211,7 +5351,7 @@
           ],
           "cover": "data/editions/2026-12-31-midday/world/1/slide-1.jpg",
           "small": "data/editions/2026-12-31-midday/world/1/small.jpg",
-          "drawn": "2026-12-31T07:04:19.611Z",
+          "drawn": "2026-12-31T07:13:36.067Z",
           "alts": "data/editions/2026-12-31-midday/world/1/alt.json",
           "caption": "data/editions/2026-12-31-midday/caption-world-1.txt",
           "commentOn": "",
@@ -5220,46 +5360,8 @@
         },
         {
           "kind": "carousel",
-          "id": "world-2",
-          "story": "Polycab, Hindustan Copper, KEI shares gain as metal price soar on Trump's 15% tariff move",
-          "files": [
-            "data/editions/2026-12-31-midday/world/2/slide-1.jpg",
-            "data/editions/2026-12-31-midday/world/2/slide-2.jpg",
-            "data/editions/2026-12-31-midday/world/2/slide-3.jpg",
-            "data/editions/2026-12-31-midday/world/2/slide-4.jpg",
-            "data/editions/2026-12-31-midday/world/2/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-31-midday/world/2/slide-1.jpg",
-          "small": "data/editions/2026-12-31-midday/world/2/small.jpg",
-          "drawn": "2026-12-31T07:04:25.867Z",
-          "alts": "data/editions/2026-12-31-midday/world/2/alt.json",
-          "caption": "data/editions/2026-12-31-midday/caption-world-2.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-3",
-          "story": "Masked man & ominous note: Iran media shares AI video depicting Trump's assassination",
-          "files": [
-            "data/editions/2026-12-31-midday/world/3/slide-1.jpg",
-            "data/editions/2026-12-31-midday/world/3/slide-2.jpg",
-            "data/editions/2026-12-31-midday/world/3/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-31-midday/world/3/slide-1.jpg",
-          "small": "data/editions/2026-12-31-midday/world/3/small.jpg",
-          "drawn": "2026-12-31T07:04:28.889Z",
-          "alts": "data/editions/2026-12-31-midday/world/3/alt.json",
-          "caption": "data/editions/2026-12-31-midday/caption-world-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "world-4",
-          "story": "Epstein's New Mexico Ranch Staff Saw Girls There, Didn't Know What Was Happening: Report",
+          "story": "New Mexico’s truth commission says institutions failed Epstein’s victims",
           "files": [
             "data/editions/2026-12-31-midday/world/4/slide-1.jpg",
             "data/editions/2026-12-31-midday/world/4/slide-2.jpg",
@@ -5267,7 +5369,7 @@
           ],
           "cover": "data/editions/2026-12-31-midday/world/4/slide-1.jpg",
           "small": "data/editions/2026-12-31-midday/world/4/small.jpg",
-          "drawn": "2026-12-31T07:04:31.853Z",
+          "drawn": "2026-12-31T07:13:53.455Z",
           "alts": "data/editions/2026-12-31-midday/world/4/alt.json",
           "caption": "data/editions/2026-12-31-midday/caption-world-4.txt",
           "commentOn": "",
@@ -5277,7 +5379,7 @@
         {
           "kind": "carousel",
           "id": "world-5",
-          "story": "Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges",
+          "story": "Cambodia holds a man from North Korea over a $1.2 billion crypto fraud",
           "files": [
             "data/editions/2026-12-31-midday/world/5/slide-1.jpg",
             "data/editions/2026-12-31-midday/world/5/slide-2.jpg",
@@ -5286,7 +5388,7 @@
           ],
           "cover": "data/editions/2026-12-31-midday/world/5/slide-1.jpg",
           "small": "data/editions/2026-12-31-midday/world/5/small.jpg",
-          "drawn": "2026-12-31T07:04:35.645Z",
+          "drawn": "2026-12-31T07:13:45.466Z",
           "alts": "data/editions/2026-12-31-midday/world/5/alt.json",
           "caption": "data/editions/2026-12-31-midday/caption-world-5.txt",
           "commentOn": "",
@@ -5295,28 +5397,8 @@
         },
         {
           "kind": "carousel",
-          "id": "world-6",
-          "story": "Hindustan Copper eyes Chilean mines, targets three-fold production increase by 2030",
-          "files": [
-            "data/editions/2026-12-31-midday/world/6/slide-1.jpg",
-            "data/editions/2026-12-31-midday/world/6/slide-2.jpg",
-            "data/editions/2026-12-31-midday/world/6/slide-3.jpg",
-            "data/editions/2026-12-31-midday/world/6/slide-4.jpg",
-            "data/editions/2026-12-31-midday/world/6/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-31-midday/world/6/slide-1.jpg",
-          "small": "data/editions/2026-12-31-midday/world/6/small.jpg",
-          "drawn": "2026-12-31T07:04:40.582Z",
-          "alts": "data/editions/2026-12-31-midday/world/6/alt.json",
-          "caption": "data/editions/2026-12-31-midday/caption-world-6.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "world-7",
-          "story": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+          "story": "Cuba will not kneel, its president says, as Germany questions the US strike",
           "files": [
             "data/editions/2026-12-31-midday/world/7/slide-1.jpg",
             "data/editions/2026-12-31-midday/world/7/slide-2.jpg",
@@ -5326,7 +5408,7 @@
           ],
           "cover": "data/editions/2026-12-31-midday/world/7/slide-1.jpg",
           "small": "data/editions/2026-12-31-midday/world/7/small.jpg",
-          "drawn": "2026-12-31T07:04:45.678Z",
+          "drawn": "2026-12-31T07:11:31.288Z",
           "alts": "data/editions/2026-12-31-midday/world/7/alt.json",
           "caption": "data/editions/2026-12-31-midday/caption-world-7.txt",
           "commentOn": "",
@@ -6594,7 +6676,7 @@
       "stories": [
         {
           "headline": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
-          "display": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
+          "display": "A judge lets California ban addictive feeds on children’s accounts",
           "original": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
           "truncated": false,
           "lostAttribution": false,
@@ -6697,14 +6779,18 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “Judge rejects Google, Meta, TikTok bid to block California youth social media law”."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “A judge lets California ban addictive feeds on children’s accounts”.",
+          "ours": "The law takes effect on January 1, and Google says it will appeal against the ruling.",
+          "revised": 2,
+          "theirHeadline": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
+          "ownHeadline": true
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "tech-1",
-          "story": "Judge rejects Google, Meta, TikTok bid to block California youth social media law",
+          "story": "A judge lets California ban addictive feeds on children’s accounts",
           "files": [
             "data/editions/2026-12-31-midday/tech/1/slide-1.jpg",
             "data/editions/2026-12-31-midday/tech/1/slide-2.jpg",
@@ -6714,7 +6800,7 @@
           ],
           "cover": "data/editions/2026-12-31-midday/tech/1/slide-1.jpg",
           "small": "data/editions/2026-12-31-midday/tech/1/small.jpg",
-          "drawn": "2026-12-31T07:04:50.684Z",
+          "drawn": "2026-12-31T07:11:51.098Z",
           "alts": "data/editions/2026-12-31-midday/tech/1/alt.json",
           "caption": "data/editions/2026-12-31-midday/caption-tech-1.txt",
           "commentOn": "",
@@ -6729,7 +6815,7 @@
       "stories": [
         {
           "headline": "Sir Kane Williamson: Former New Zealand captain receives knighthood",
-          "display": "Sir Kane Williamson: Former New Zealand captain receives knighthood",
+          "display": "Sir Kane: Williamson is New Zealand’s second cricketing knight, after Hadlee",
           "original": "Sir Kane Williamson: Former New Zealand captain receives knighthood",
           "truncated": false,
           "lostAttribution": false,
@@ -6845,7 +6931,7 @@
           "tier": "notable",
           "score": 9.3,
           "photo": {
-            "path": "work/photos/sports/photo-sports-2.jpg",
+            "path": "work/photos/sports/own-2026-12-31-midday-sports-1.jpg",
             "credit": "Photo: Times of India",
             "license": "publisher",
             "pageUrl": "https://timesofindia.indiatimes.com/sports/cricket/news/sir-kane-williamson-former-new-zealand-captain-receives-knighthood/articleshow/137187696.cms",
@@ -6858,11 +6944,103 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Sir Kane Williamson: Former New Zealand captain receives knighthood”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Sir Kane: Williamson is New Zealand’s second cricketing knight, after Hadlee”. The card carries the photograph published with the report.",
+          "theirHeadline": "Sir Kane Williamson: Former New Zealand captain receives knighthood",
+          "ownHeadline": true,
+          "revised": 8,
+          "pagesAt": "2026-12-31T07:12:58.460Z",
+          "picturePages": [
+            "now:https://www.thepost.co.nz/sport/361140939/sir-kane-williamson-nzs-greatest-batter-named-knight-companion-new-year-honours-list",
+            "now:https://www.thescore.com/news/3696286/arise-sir-kane-new-zealand-cricket-great-williamson-knighted",
+            "now:https://indiatvnews.com/sports/cricket/it-s-an-honour-former-new-zealand-skipper-kane-williamson-set-to-receive-knighthood-2026-12-31-1063276",
+            "now:https://www.crictracker.com/cricket-news/kane-williamson-set-to-receive-knighthood-in-new-zealands-2027-new-year-honours/",
+            "now:https://www.mykhel.com/cricket/sir-kane-williamson-former-new-zealand-captain-receives-knighthood-in-honours-list-463509.html"
+          ],
+          "ours": "He retired from international cricket earlier this year, after a career of 16 years.",
+          "looked": [
+            {
+              "say": "Kane Williamson took the email with the news of his knighthood for spam, because it came to an old Hotmail address, and opened it only after a nudge.",
+              "from": [
+                "https://argusenglish.in/sports/sir-kane-williamson-how-the-former-new-zealand-skipper-nearly-missed-his-knighthood",
+                "https://www.crictracker.com/cricket-news/kane-williamson-set-to-receive-knighthood-in-new-zealands-2027-new-year-honours/"
+              ]
+            },
+            {
+              "say": "Sir Kane is the second New Zealand cricketer to be knighted, after Richard Hadlee in 1990.",
+              "from": [
+                "https://www.nationpress.com/sports/sir-kane-williamson-knighted-joins-hadlee",
+                "https://www.thepost.co.nz/sport/361140939/sir-kane-williamson-nzs-greatest-batter-named-knight-companion-new-year-honours-list"
+              ]
+            },
+            {
+              "say": "Kane Williamson made 9,515 Test runs, more than anybody else for New Zealand, with 33 centuries, and retired from international cricket in June 2026.",
+              "from": [
+                "https://www.thescore.com/news/3696286/arise-sir-kane-new-zealand-cricket-great-williamson-knighted",
+                "https://www.newsbytesapp.com/news/sports/kane-williamson-set-to-receive-knighthood/story"
+              ]
+            },
+            {
+              "say": "Kane Williamson led New Zealand to the first World Test Championship, won against India in 2021.",
+              "from": [
+                "https://www.nationpress.com/sports/sir-kane-williamson-knighted-joins-hadlee",
+                "https://en.wikipedia.org/wiki/2021_World_Test_Championship_final"
+              ]
+            }
+          ],
+          "coverLine": "The spam that wasn't",
+          "hook": "Kane Williamson took the news of his knighthood for spam.",
+          "ask": "Would you have opened that email?",
+          "send": "someone who loves cricket",
+          "told": [
+            "The email had gone to an old Hotmail address, so he left it unopened until somebody gave him a nudge.",
+            "Now he is Sir Kane, and only one other New Zealand cricketer has been knighted, Richard Hadlee in 1990.",
+            "Nobody has made more Test runs for the country: 9,515 of them, with 33 centuries, before he retired in June.",
+            "He also led it to the first World Test Championship, won against India in 2021."
+          ],
+          "toldAt": "2026-12-31T07:13:30.430Z",
+          "whole": {
+            "news": "Now he is Sir Kane, and only one other New Zealand cricketer has been knighted, Richard Hadlee in 1990.",
+            "matters": "Nobody has made more Test runs for the country: 9,515 of them, with 33 centuries, before he retired in June."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "cricketer",
+              "stay": true,
+              "kind": "list",
+              "title": "New Zealand’s cricketing knights",
+              "items": [
+                {
+                  "label": "Richard Hadlee, 1990"
+                },
+                {
+                  "label": "Kane Williamson, now"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "9,515",
+              "stay": true,
+              "kind": "number",
+              "big": "9,515",
+              "small": "Test runs, New Zealand’s most",
+              "icon": "trophy"
+            },
+            {
+              "say": 4,
+              "word": "World",
+              "stay": true,
+              "kind": "number",
+              "big": "2021",
+              "small": "the first World Test champions",
+              "icon": "medal"
+            }
+          ]
         },
         {
           "headline": "Brazilian footballer Diogenes dies in speedboat accident",
-          "display": "Brazilian footballer Diogenes dies in speedboat accident",
+          "display": "Santos goalkeeper Diogenes dies in a boat accident with his mother and baby",
           "original": "Brazilian footballer Diogenes dies in speedboat accident",
           "truncated": false,
           "lostAttribution": false,
@@ -6964,7 +7142,7 @@
           "score": 8.4,
           "articlePhotoError": "Hindustan Times: the article declares no picture",
           "photo": {
-            "path": "work/photos/sports/photo-sports-3.jpg",
+            "path": "work/photos/sports/own-2026-12-31-midday-sports-2.jpg",
             "credit": "Photo: Al Jazeera",
             "license": "publisher",
             "pageUrl": "https://www.aljazeera.com/video/newsfeed/2026/12/31/aje-onl-nf_brazilian-footballer-diogenes-dies-in-speedboat-311226?traffic_source=rss",
@@ -6977,7 +7155,92 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Brazilian footballer Diogenes dies in speedboat accident”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Santos goalkeeper Diogenes dies in a boat accident with his mother and baby”. The card carries the photograph published with the report.",
+          "ours": "His agent says he jumped into the water to save his son, although he could not swim.",
+          "revised": 5,
+          "theirHeadline": "Brazilian footballer Diogenes dies in speedboat accident",
+          "ownHeadline": true,
+          "looked": [
+            {
+              "say": "The speedboat tipped over in strong wind and waves off Buzios, in Brazil, on December 29 and threw everyone into the sea; Diogenes, 25, his eleven-month-old son, his mother and the baby's nanny died.",
+              "from": [
+                "https://www.aljazeera.com/sports/2026/12/30/santos-goalkeeper-diogenes-missing-speedboat-accident-rio",
+                "https://www.lbc.co.uk/article/brazilian-footballer-diogenes-dead-speedboat-accident-5Hjdq7h_2/"
+              ]
+            },
+            {
+              "say": "Diogenes was expected to be the first-choice goalkeeper for Santos in 2027, in the same team as Neymar.",
+              "from": [
+                "https://www.riotimesonline.com/santos-goalkeeper-diogenes-found-dead-buzios-boat-crash/",
+                "https://www.cbssports.com/soccer/news/santos-goalkeeper-diogenes-dies-at-age-25-following-boating-accident-in-brazil/"
+              ]
+            }
+          ],
+          "coverLine": "He could not swim",
+          "hook": "His agent says he jumped in to save his baby.",
+          "send": "someone who loves football",
+          "told": [
+            "Diogenes was 25, a goalkeeper with Santos in Brazil, and he could not swim.",
+            "On December 29 strong wind and waves tipped a speedboat off Buzios, and everybody on it was thrown into the sea.",
+            "He died, and so did his eleven-month-old son, his mother and the baby's nanny, while 25 other people were rescued.",
+            "Santos had expected him to be its first-choice goalkeeper in 2027, in the same team as Neymar, who has posted a tribute to him."
+          ],
+          "toldAt": "2026-12-31T07:14:37.952Z",
+          "whole": {
+            "news": "He died, and so did his eleven-month-old son, his mother and the baby's nanny, while 25 other people were rescued.",
+            "matters": "Santos had expected him to be its first-choice goalkeeper in 2027, in the same team as Neymar, who has posted a tribute to him."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "speedboat",
+              "stay": true,
+              "kind": "map",
+              "map": "world",
+              "marks": [
+                {
+                  "id": "br",
+                  "label": "Buzios, Brazil",
+                  "ll": [
+                    -22.75,
+                    -41.88
+                  ]
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "while",
+              "stay": true,
+              "kind": "number",
+              "big": "25",
+              "small": "other people were rescued",
+              "icon": "users"
+            },
+            {
+              "say": 4,
+              "word": "2027",
+              "stay": true,
+              "kind": "list",
+              "title": "What Santos had planned",
+              "items": [
+                {
+                  "label": "First-choice goalkeeper, 2027"
+                },
+                {
+                  "label": "In the same team as Neymar"
+                }
+              ]
+            }
+          ],
+          "pagesAt": "2026-12-31T07:14:38.171Z",
+          "picturePages": [
+            "now:https://www.aljazeera.com/sports/2026/12/30/santos-goalkeeper-diogenes-missing-speedboat-accident-rio",
+            "now:https://www.cbssports.com/soccer/news/santos-goalkeeper-diogenes-dies-at-age-25-following-boating-accident-in-brazil/",
+            "now:https://www.cnnbrasil.com.br/esportes/futebol/santos/quem-e-diogenes-goleiro-do-santos-desaparecido-em-acidente-com-lanchas/",
+            "now:https://www.lbc.co.uk/article/brazilian-footballer-diogenes-dead-speedboat-accident-5Hjdq7h_2/",
+            "now:https://www.riotimesonline.com/santos-goalkeeper-diogenes-found-dead-buzios-boat-crash/"
+          ]
         },
         {
           "headline": "Sekhukhune, Luus, Wolvaardt star as South Africa beat India to clinch T20I series",
@@ -7242,7 +7505,7 @@
         {
           "kind": "carousel",
           "id": "sports-1",
-          "story": "Sir Kane Williamson: Former New Zealand captain receives knighthood",
+          "story": "Sir Kane: Williamson is New Zealand’s second cricketing knight, after Hadlee",
           "files": [
             "data/editions/2026-12-31-midday/sports/1/slide-1.jpg",
             "data/editions/2026-12-31-midday/sports/1/slide-2.jpg",
@@ -7250,7 +7513,7 @@
           ],
           "cover": "data/editions/2026-12-31-midday/sports/1/slide-1.jpg",
           "small": "data/editions/2026-12-31-midday/sports/1/small.jpg",
-          "drawn": "2026-12-31T07:04:53.853Z",
+          "drawn": "2026-12-31T07:13:24.981Z",
           "alts": "data/editions/2026-12-31-midday/sports/1/alt.json",
           "caption": "data/editions/2026-12-31-midday/caption-sports-1.txt",
           "commentOn": "",
@@ -7260,7 +7523,7 @@
         {
           "kind": "carousel",
           "id": "sports-2",
-          "story": "Brazilian footballer Diogenes dies in speedboat accident",
+          "story": "Santos goalkeeper Diogenes dies in a boat accident with his mother and baby",
           "files": [
             "data/editions/2026-12-31-midday/sports/2/slide-1.jpg",
             "data/editions/2026-12-31-midday/sports/2/slide-2.jpg",
@@ -7270,7 +7533,7 @@
           ],
           "cover": "data/editions/2026-12-31-midday/sports/2/slide-1.jpg",
           "small": "data/editions/2026-12-31-midday/sports/2/small.jpg",
-          "drawn": "2026-12-31T07:04:58.968Z",
+          "drawn": "2026-12-31T07:14:32.719Z",
           "alts": "data/editions/2026-12-31-midday/sports/2/alt.json",
           "caption": "data/editions/2026-12-31-midday/caption-sports-2.txt",
           "commentOn": "",
@@ -7666,31 +7929,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Kangana Ranaut calls Karan Johar a 'clown, sore loser’ over his claim that he refused to cut her nepotism remark from Koffee With Karan”."
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Kangana Ranaut calls Karan Johar a 'clown, sore loser’ over his claim that he refused to cut her nepotism remark from Koffee With Karan”.",
+          "withdrawn": "a quarrel of insults"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "entertainment-1",
-          "story": "Kangana Ranaut calls Karan Johar a 'clown, sore loser’ over his claim that he refused to cut her nepotism remark from Koffee With Karan",
-          "files": [
-            "data/editions/2026-12-31-midday/entertainment/1/slide-1.jpg",
-            "data/editions/2026-12-31-midday/entertainment/1/slide-2.jpg",
-            "data/editions/2026-12-31-midday/entertainment/1/slide-3.jpg",
-            "data/editions/2026-12-31-midday/entertainment/1/slide-4.jpg",
-            "data/editions/2026-12-31-midday/entertainment/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2026-12-31-midday/entertainment/1/slide-1.jpg",
-          "small": "data/editions/2026-12-31-midday/entertainment/1/small.jpg",
-          "drawn": "2026-12-31T07:05:04.895Z",
-          "alts": "data/editions/2026-12-31-midday/entertainment/1/alt.json",
-          "caption": "data/editions/2026-12-31-midday/caption-entertainment-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     },
     {
       "id": "science",
@@ -7778,51 +8021,31 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Before you miss out on this, make hearing health a New Year priority”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Before you miss out on this, make hearing health a New Year priority”. The card carries the photograph published with the report.",
+          "withdrawn": "health publicity from one newsroom"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "science-1",
-          "story": "Before you miss out on this, make hearing health a New Year priority",
-          "files": [
-            "data/editions/2026-12-31-midday/science/1/slide-1.jpg",
-            "data/editions/2026-12-31-midday/science/1/slide-2.jpg",
-            "data/editions/2026-12-31-midday/science/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2026-12-31-midday/science/1/slide-1.jpg",
-          "small": "data/editions/2026-12-31-midday/science/1/small.jpg",
-          "drawn": "2026-12-31T07:05:08.064Z",
-          "alts": "data/editions/2026-12-31-midday/science/1/alt.json",
-          "caption": "data/editions/2026-12-31-midday/caption-science-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
-    "INDIA: \"16 Indian fishermen arrested by Sri Lankan N…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “16 Indian fishermen from Rameswaram arrested by Sri Lankan Navy”.",
+    "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: \"Sri Lanka’s navy arrests 16 fishermen from R…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “16 Indian fishermen from Rameswaram arrested by Sri Lankan Navy”.",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: also carried by ThePrint — not counted as corroboration.",
-    "INDIA: \"Delhi wakes up to chilly New Year's Eve, Pal…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “Delhi Wakes Up To Another Chilly Morning, Air Quality Remains Poor”.",
-    "INDIA: \"Mohammed Shami's estranged wife seeks to con…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Wherever you go, my shadow will follow: Shami’s estranged wife wants to contest poll against him”.",
-    "INTERNATIONAL: \"'Tremors Got Stronger And Stronger': Magnitu…\" — The headline keeps this as somebody’s account; CNA states it as fact: “Magnitude 6.0 earthquake strikes off Indonesia's Java island”.",
-    "INTERNATIONAL: \"Polycab, Hindustan Copper, KEI shares gain a…\" — The headline says 15 per cent; The Economic Times says 10, Business Standard says 10. Figures like this move — check which is latest.",
-    "INTERNATIONAL: \"Polycab, Hindustan Copper, KEI shares gain a…\" — Told only by Indian outlets (India TV News, Livemint, The Economic Times, Business Standard, Business Today) — no outlet from any other country is among the sources.",
-    "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
-    "INTERNATIONAL: \"Epstein's New Mexico Ranch Staff Saw Girls T…\" — The headline keeps this as somebody’s account; CBC states it as fact: “Staff at Epstein's New Mexico ranch saw young women but no red flags: report”.",
+    "INDIA: \"Delhi ends 2026 in the cold: 4.9 degrees at …\" — The headline keeps this as somebody’s account; NDTV states it as fact: “Delhi Wakes Up To Another Chilly Morning, Air Quality Remains Poor”.",
+    "INDIA: no photo — no picture — the owner’s choice",
+    "INTERNATIONAL: \"An earthquake damages homes in Indonesia, an…\" — The headline keeps this as somebody’s account; CNA states it as fact: “Magnitude 6.0 earthquake strikes off Indonesia's Java island”.",
+    "INTERNATIONAL: no photo — no picture — the owner’s choice",
+    "INTERNATIONAL: \"New Mexico’s truth commission says instituti…\" — The headline keeps this as somebody’s account; CBC states it as fact: “Staff at Epstein's New Mexico ranch saw young women but no red flags: report”.",
+    "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: also carried by CNA — not counted as corroboration.",
-    "INTERNATIONAL: \"Cambodia detains North Korean on $1.2 billio…\" — CNA and Reuters carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
-    "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INTERNATIONAL: \"Cambodia holds a man from North Korea over a…\" — CNA and Reuters carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
     "TECHNOLOGY: no photo — every candidate failed to download (only 2 KB — furniture, not a photograph; HTTP 401)",
-    "SPORTS: \"Sir Kane Williamson: Former New Zealand capt…\" — The headline keeps this as somebody’s account; Dawn states it as fact: “Williamson to receive knighthood in New Zealand New Year Honours”.",
-    "ENTERTAINMENT: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "SCIENCE & HEALTH: \"Before you miss out on this, make hearing he…\" has only ONE newsroom behind it.",
-    "18 of 32 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "SPORTS: \"Sir Kane: Williamson is New Zealand’s second…\" — The headline keeps this as somebody’s account; Dawn states it as fact: “Williamson to receive knighthood in New Zealand New Year Honours”.",
+    "8 of 24 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T07:06:05.892Z",
-  "revisedAt": "2026-12-31T07:12:32.253Z"
+  "revisedAt": "2026-12-31T07:12:32.253Z",
+  "checkedAt": "2026-12-31T07:06:05.892Z"
 }
