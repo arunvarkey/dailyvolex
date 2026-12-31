@@ -8968,6 +8968,16 @@
               "url": "https://assets.maestronewsroom.com/media/276c92c3-d1b1-4810-a5a9-8c5a6a4488ae/proxies/f0264f31-4f83-4f73-b7b4-e589f7b5694b.webp",
               "page": "https://www.arabnews.com/middle-east/un-chief-calls-for-israeli-withdrawal-from-lebanon-as-peacekeeping-mandate-expires-after-48-years-3018355",
               "file": true
+            },
+            {
+              "url": "https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/751854",
+              "page": "https://www.jpost.com/middle-east/article-919012",
+              "file": true
+            },
+            {
+              "url": "https://www.aljazeera.com/wp-content/uploads/2026/05/2026-04-15T122037Z_1181660231_RC2MPKAH2FIC_RTRMADP_3_IRAN-CRISIS-LEBANON-ISRAEL-UN-1777697465.jpg",
+              "page": "https://www.aljazeera.com/features/2026/11/30/is-israel-trying-to-spoil-any-post-unifil-peacekeeping-force-in-lebanon",
+              "file": true
             }
           ],
           "photoPassed": [
@@ -8984,7 +8994,11 @@
             "1065333589277124"
           ],
           "pagesAt": "2026-12-31T11:24:24.556Z",
-          "revised": 1
+          "revised": 1,
+          "moving": {
+            "at": "2026-12-31T11:45:26.813Z",
+            "made": "world-20-moving"
+          }
         },
         {
           "headline": "The first living cat named in over a century had been a family's pet",
@@ -11558,6 +11572,191 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-20-moving",
+          "of": "world-20",
+          "story": "UN force in Lebanon ends after 48 years, with nobody agreed to replace it",
+          "files": [
+            "data/editions/2026-12-31-midday/world/20/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-31-midday/world/20/moving-cover.jpg",
+          "poster": "data/editions/2026-12-31-midday/world/20/moving-cover.jpg",
+          "small": "data/editions/2026-12-31-midday/world/20/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-31-midday/caption-world-20-moving.txt",
+          "alts": "",
+          "coverKey": "1|48 years, then nobody",
+          "drawn": "2026-12-31T11:45:26.813Z",
+          "seconds": 31,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-31T11:45:26.813Z",
+            "script": "Some 7,500 soldiers from 45 countries, hundreds of them from India, have a year to go home.",
+            "headline": "UN force in Lebanon ends after 48 years, with nobody agreed to replace it",
+            "figures": [
+              "48"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 24,
+            "signOff": "Follow us for more.",
+            "asked": "[null,null,null]",
+            "pagesAt": "2026-12-31T11:24:24.556Z",
+            "send": "someone who served abroad",
+            "better": [
+              "A drawing that names somebody stays up until the voice has finished with them",
+              "An app or a company is not taken for a person, so its own photographs can be shown",
+              "A picture library's photograph is not taken for one of the news",
+              "An old photograph is marked FILE even where its address hides its date",
+              "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
+            ],
+            "measured": {
+              "shot": 3.38,
+              "wpm": 159,
+              "sharp": 1280,
+              "asks": 2,
+              "mine": 0.43,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 8.92,
+              "quiet": false
+            },
+            "hook": "346 peacekeepers died in Lebanon, and now the rest leave.",
+            "heard": 0.9659442724458204,
+            "look": "top",
+            "mood": "conflict",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                5.2,
+                5
+              ],
+              [
+                8.1,
+                1
+              ],
+              [
+                11.5,
+                6
+              ],
+              [
+                13.8,
+                6
+              ],
+              [
+                17,
+                2
+              ],
+              [
+                20.2,
+                3
+              ],
+              [
+                22.4,
+                3
+              ],
+              [
+                24.8,
+                7
+              ],
+              [
+                26.7,
+                7
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              5.6,
+              9.6,
+              17,
+              23.1
+            ],
+            "narration": "346 peacekeepers died in Lebanon, and now the rest leave. They came in 1978, when Israel had invaded the south. The mandate ends with the year, and some 7,500 soldiers begin to go home, hundreds of them to India. Israel says they failed to stop Hezbollah, while people in the border villages are afraid of what follows. No new force is agreed, and the Security Council has until the end of March to decide.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "1978",
+                "kind": "number",
+                "big": "48 years",
+                "small": "in the south of Lebanon",
+                "icon": "calendar"
+              },
+              {
+                "say": 2,
+                "word": "7,500",
+                "stay": true,
+                "kind": "number",
+                "big": "7,500",
+                "small": "soldiers from 45 countries",
+                "icon": "globe"
+              },
+              {
+                "say": 4,
+                "word": "Security",
+                "stay": true,
+                "kind": "list",
+                "title": "What comes next",
+                "items": [
+                  {
+                    "label": "By March 31: the UN decides"
+                  },
+                  {
+                    "label": "By the end of 2027: all home"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/reuters_6b3410f1-1798574321.jpg",
+                "pageUrl": "https://www.aljazeera.com/news/2026/12/31/guterres-praises-unifil-mission-in-lebanon-as-peacekeepers-mandate-ends",
+                "look": "67b7976747e57838",
+                "middle": "c36353c1c5d2f9f9"
+              },
+              {
+                "url": "https://www.middleeasteye.net/sites/default/files/images-story/unifil-soldiers-southern-lebanon-mee-14-dec-2026.jpg",
+                "pageUrl": "https://www.middleeasteye.net/news/waiting-death-lebanese-villagers-left-behind-un-peacekeepers-withdraw",
+                "look": "09b0bab32133b2b4",
+                "middle": "187974e86a606262",
+                "file": true
+              },
+              {
+                "url": "https://assets.maestronewsroom.com/media/276c92c3-d1b1-4810-a5a9-8c5a6a4488ae/proxies/f0264f31-4f83-4f73-b7b4-e589f7b5694b.webp",
+                "pageUrl": "https://www.arabnews.com/middle-east/un-chief-calls-for-israeli-withdrawal-from-lebanon-as-peacekeeping-mandate-expires-after-48-years-3018355",
+                "look": "400fb33333b38f57",
+                "middle": "804d737b70f85b37",
+                "file": true
+              },
+              {
+                "url": "https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/751854",
+                "pageUrl": "https://www.jpost.com/middle-east/article-919012",
+                "look": "13794e0e0b0f0c0e",
+                "middle": "23d89e4609070e0f",
+                "file": true
+              },
+              {
+                "url": "https://www.aljazeera.com/wp-content/uploads/2026/05/2026-04-15T122037Z_1181660231_RC2MPKAH2FIC_RTRMADP_3_IRAN-CRISIS-LEBANON-ISRAEL-UN-1777697465.jpg",
+                "pageUrl": "https://www.aljazeera.com/features/2026/11/30/is-israel-trying-to-spoil-any-post-unifil-peacekeeping-force-in-lebanon",
+                "look": "0713134e3418c243",
+                "middle": "0371a32d66db2381",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -14673,6 +14872,6 @@
     "9 of 41 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T11:23:34.851Z",
-  "revisedAt": "2026-12-31T11:37:17.543Z",
+  "revisedAt": "2026-12-31T11:45:26.813Z",
   "checkedAt": "2026-12-31T11:23:34.851Z"
 }
