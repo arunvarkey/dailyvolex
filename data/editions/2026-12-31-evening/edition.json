@@ -3744,16 +3744,16 @@
           "coverLine": "Three kilometres to a signal",
           "hook": "A Gurez survivor walked nearly three kilometres to call for help.",
           "told": [
-            "An avalanche had buried his village on December 27, and with the phones dead nobody outside knew.",
+            "An avalanche had buried his village on December 27, and no phone there worked.",
             "He found a signal on a hilltop, and the news got out four days late.",
             "People from Gurez protested in Srinagar that day, saying no rescue team had come.",
-            "Officials blame the snow; by that night 31 bodies had been found, and 25 people were missing."
+            "Officials blame the snow; 31 bodies had been found by that night, and 25 people were missing."
           ],
           "whole": {
             "news": "He found a signal on a hilltop, and the news got out four days late.",
             "matters": "People from Gurez protested in Srinagar that day, saying no rescue team had come."
           },
-          "toldAt": "2026-12-31T16:39:14.630Z",
+          "toldAt": "2026-12-31T16:53:45.456Z",
           "looked": [
             {
               "say": "A survivor walked nearly three kilometres through deep snow to a hilltop with a phone signal and reached the local MLA, who told the Chief Minister on December 31, 2026.",
@@ -3803,7 +3803,7 @@
           "scenes": [
             {
               "say": 1,
-              "word": "phones",
+              "word": "phone",
               "kind": "list",
               "title": "In GG Sheikh",
               "items": [
@@ -3813,12 +3813,11 @@
                 {
                   "label": "No open road"
                 }
-              ],
-              "stay": true
+              ]
             },
             {
               "say": 2,
-              "word": "hilltop",
+              "word": "signal",
               "kind": "number",
               "big": "3 km",
               "small": "nearly, through deep snow",
@@ -3837,8 +3836,7 @@
                   "y": "December 31",
                   "t": "People protest in Srinagar"
                 }
-              ],
-              "stay": true
+              ]
             },
             {
               "say": 4,
@@ -3889,13 +3887,28 @@
               "page": "https://thefederal.com/category/states/north/jammu-and-kashmir/gurez-avalanche-what-went-wrong-in-tulail-and-why-is-the-rescue-so-difficult-268081"
             }
           ],
-          "revised": 3,
+          "revised": 4,
           "pagesAt": "2026-12-31T16:39:14.749Z",
           "pictureAt": [
+            {
+              "match": "5mj17pti",
+              "say": 1,
+              "word": "avalanche"
+            },
+            {
+              "match": "tribuneindia.com/sortd",
+              "say": 2,
+              "word": "news"
+            },
             {
               "match": "2133591-capture",
               "say": 3,
               "word": "people"
+            },
+            {
+              "match": "jp8pxqp9",
+              "say": 4,
+              "word": "officials"
             }
           ],
           "where": "none",
@@ -3903,7 +3916,10 @@
           "photoPassed": [
             "https://i0.wp.com/snowbrains.com/wp-content/uploads/2026/12/IMG_5539.jpeg?w=1200&ssl=1",
             "https://i0.wp.com/snowbrains.com/wp-content/uploads/2026/12/gurez-valley-village-kashmir.jpg?w=1200&ssl=1",
-            "https://www.knskashmir.com/userfiles/image/639343017944136534_massive-avalanche-hits-gurez-village-two-killed-in-ladakh-disaster-594eab1c.jpg"
+            "https://www.knskashmir.com/userfiles/image/639343017944136534_massive-avalanche-hits-gurez-village-two-killed-in-ladakh-disaster-594eab1c.jpg",
+            "https://thefederal.com/h-upload/2026/12/31/642402-gg-sheikh-village-1.jpg",
+            "https://jknewstoday.com/wp-content/uploads/2026/12/Chaudhary-Ramzan.jpg",
+            "http://www.kashmirindepth.com/wp-content/uploads/2026/12/IMG_20261231_132102-1.jpg"
           ],
           "photoPassedLooks": [
             "0101ac2c8c8e261b",
@@ -3911,7 +3927,13 @@
             "3fa6c2b0375184ff",
             "6f435b5073a22bbb",
             "0f1f1f3f7f7c696e",
-            "070f3f7d69facccb"
+            "070f3f7d69facccb",
+            "2761154dc9cca586",
+            "e76a229e84864203",
+            "316060622260e0cc",
+            "78c0c0c2c0e0e44d",
+            "190716e6a69989c5",
+            "3c2723c3433c0482"
           ],
           "moving": {
             "at": "2026-12-31T16:52:25.077Z",
@@ -16323,6 +16345,6 @@
     "6 of 40 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T15:49:35.205Z",
-  "revisedAt": "2026-12-31T16:52:25.077Z",
+  "revisedAt": "2026-12-31T16:53:45.457Z",
   "checkedAt": "2026-12-31T15:49:35.205Z"
 }
