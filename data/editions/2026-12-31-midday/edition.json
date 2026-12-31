@@ -2660,19 +2660,19 @@
           "alt": "A news card from @dailyvolex, headed INDIA NEWS. It reads: “A blind fish, a red eel and a frog with fangs: found in India in 2026”.",
           "ours": "Two of them came out of wells in Assam, and the third calls from a nest of mud in Arunachal Pradesh.",
           "ownHeadline": true,
-          "coverLine": "The fish with no eyes",
-          "hook": "A well in Assam gave up a blind, see-through fish.",
+          "coverLine": "A blood-red eel from a well",
+          "hook": "They cleaned a well in Assam, and found a blood-red eel.",
           "told": [
-            "It is two centimetres long, has no eyes, and is the first fish known to live in the groundwater of Northeast India.",
-            "From a well in Goalpara district came a blind eel too, blood-red and as long as a school ruler.",
-            "And in the forest of Arunachal Pradesh a frog with fangs was found calling from its nest of mud.",
+            "It is blind, it is as long as a school ruler, and its colour is its own blood showing through its skin.",
+            "From a well in the same district came a see-through fish, two centimetres long and with no eyes, the first known to live in the groundwater of Northeast India.",
+            "And in the forest of Arunachal Pradesh a frog with fangs was found, calling from a nest of mud.",
             "All three were new to science in 2026, and researchers think more life is hidden under the ground."
           ],
           "whole": {
-            "news": "It is two centimetres long, has no eyes, and is the first fish known to live in the groundwater of Northeast India.",
+            "news": "From a well in the same district came a see-through fish, two centimetres long and with no eyes, the first known to live in the groundwater of Northeast India.",
             "matters": "All three were new to science in 2026, and researchers think more life is hidden under the ground."
           },
-          "toldAt": "2026-12-31T07:24:54.308Z",
+          "toldAt": "2026-12-31T07:43:45.587Z",
           "looked": [
             {
               "say": "The loach, blind, see-through and two centimetres long with no eyes, came from a dug well in Assam and is the first fish known to live in the groundwater, the water under the ground, of Northeast India.",
@@ -2701,32 +2701,48 @@
                 "https://india.mongabay.com/2026/12/indias-remarkable-biodiversity-discoveries-in-2026/",
                 "https://nenow.in/environment/indias-remarkable-biodiversity-discoveries-in-2026.html"
               ]
+            },
+            {
+              "say": "The blood-red eel was found when a well was being cleaned in a village of Goalpara district, Assam, in May 2024",
+              "from": [
+                "https://india.mongabay.com/2026/10/two-new-to-science-subterranean-fishes-reveal-a-hidden-world-underneath/",
+                "https://www.downtoearth.org.in/wildlife-biodiversity/blind-blood-red-eel-found-inside-dug-out-wells-in-assams-goalpara"
+              ]
+            },
+            {
+              "say": "The eel is 31 cm long, about the length of a school ruler, and its red is its blood vessels showing through its skin",
+              "from": [
+                "https://www.downtoearth.org.in/wildlife-biodiversity/blind-blood-red-eel-found-inside-dug-out-wells-in-assams-goalpara",
+                "https://www.drishtiias.com/state-pcs-current-affairs/two-new-subterranean-fish-species-discovered-in-assam"
+              ]
             }
           ],
           "ask": "Which of the three would you want to see?",
           "send": "someone who loves animals",
           "picturePages": [
-            "https://researchmatters.in/news/researchers-discover-northeast-indias-first-underground-dwelling-blind-fish-assam-well",
-            "https://india.mongabay.com/2026/10/two-new-to-science-subterranean-fishes-reveal-a-hidden-world-underneath/",
-            "https://eastmojo.com/premium/2026/07/31/assam-blind-blood-red-eel-discovered-in-goalpara-well/",
-            "https://india.mongabay.com/2026/06/researchers-describe-a-new-fanged-frog-species-that-builds-mud-nests-on-the-forest-floor/",
-            "https://nenow.in/environment/assam-two-new-subterranean-fish-species-discovered-in-goalpara-wells.html",
-            "https://india.mongabay.com/2026/12/indias-remarkable-biodiversity-discoveries-in-2026/"
+            "now:https://india.mongabay.com/2026/10/two-new-to-science-subterranean-fishes-reveal-a-hidden-world-underneath/",
+            "now:https://researchmatters.in/news/researchers-discover-northeast-indias-first-underground-dwelling-blind-fish-assam-well",
+            "now:https://www.downtoearth.org.in/wildlife-biodiversity/blind-blood-red-eel-found-inside-dug-out-wells-in-assams-goalpara",
+            "now:https://india.mongabay.com/2026/06/researchers-describe-a-new-fanged-frog-species-that-builds-mud-nests-on-the-forest-floor/",
+            "now:https://eastmojo.com/premium/2026/04/23/arunachal-new-mud-nesting-fanged-frog-discovered-in-namdapha/",
+            "now:https://northeasttoday.in/northeast/arunachal-pradesh/new-fanged-frog-species-discovered-in-arunachals-namdapha-tiger-reserve/",
+            "now:https://nenow.in/environment/assam-two-new-subterranean-fish-species-discovered-in-goalpara-wells.html",
+            "now:https://india.mongabay.com/2026/12/indias-remarkable-biodiversity-discoveries-in-2026/",
+            "now:https://eastmojo.com/premium/2026/07/31/assam-blind-blood-red-eel-discovered-in-goalpara-well/"
           ],
           "scenes": [
             {
               "say": 1,
-              "word": "first",
+              "word": "school",
               "stay": true,
               "kind": "number",
-              "big": "2 cm",
-              "small": "long, and no eyes at all",
+              "big": "31 cm",
+              "small": "long, and blind",
               "icon": "search"
             },
             {
               "say": 2,
-              "word": "blood-red",
-              "stay": true,
+              "word": "district",
               "kind": "map",
               "map": "india",
               "marks": [
@@ -2742,16 +2758,16 @@
             },
             {
               "say": 4,
-              "word": "researchers",
+              "word": "three",
               "stay": true,
               "kind": "list",
               "title": "New to science in 2026",
               "items": [
                 {
-                  "label": "A fish with no eyes"
+                  "label": "A blood-red eel"
                 },
                 {
-                  "label": "A blood-red eel"
+                  "label": "A fish with no eyes"
                 },
                 {
                   "label": "A frog with fangs"
@@ -2762,7 +2778,7 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "revised": 1,
+          "revised": 4,
           "moving": {
             "at": "2026-12-31T07:42:18.251Z",
             "made": "india-15-moving"
@@ -2778,7 +2794,8 @@
               "page": "https://india.mongabay.com/2026/12/indias-remarkable-biodiversity-discoveries-in-2026/",
               "file": true
             }
-          ]
+          ],
+          "pagesAt": "2026-12-31T07:43:45.799Z"
         }
       ],
       "posts": [
@@ -7698,13 +7715,14 @@
           "theirHeadline": "Sir Kane Williamson: Former New Zealand captain receives knighthood",
           "ownHeadline": true,
           "revised": 8,
-          "pagesAt": "2026-12-31T07:12:58.460Z",
+          "pagesAt": "2026-12-31T07:43:45.909Z",
           "picturePages": [
-            "now:https://www.thepost.co.nz/sport/361140939/sir-kane-williamson-nzs-greatest-batter-named-knight-companion-new-year-honours-list",
-            "now:https://www.thescore.com/news/3696286/arise-sir-kane-new-zealand-cricket-great-williamson-knighted",
-            "now:https://indiatvnews.com/sports/cricket/it-s-an-honour-former-new-zealand-skipper-kane-williamson-set-to-receive-knighthood-2026-12-31-1063276",
+            "now:https://www.espn.com/cricket/story/_/id/50926421/sir-kane-williamson-former-new-zealand-captain-set-receive-knighthood",
+            "now:https://www.dailywaadaa.com/cricket/2026/12/30/new-zealand-great-kane-williamson-awarded-knighthood",
             "now:https://www.crictracker.com/cricket-news/kane-williamson-set-to-receive-knighthood-in-new-zealands-2027-new-year-honours/",
-            "now:https://www.mykhel.com/cricket/sir-kane-williamson-former-new-zealand-captain-receives-knighthood-in-honours-list-463509.html"
+            "now:https://www.thehawk.in/news/sports/cricket/ex-nz-skipper-kane-williamson-honoured-with-knighthood-for-services-to-cricket",
+            "now:https://sports.yahoo.com/cricket/articles/kane-williamson-knighted-list-cricketers-045043180.html",
+            "now:https://argusenglish.in/sports/sir-kane-williamson-how-the-former-new-zealand-skipper-nearly-missed-his-knighthood"
           ],
           "ours": "He retired from international cricket earlier this year, after a career of 16 years.",
           "looked": [
@@ -7804,6 +7822,13 @@
               "url": "https://images.mykhel.com/img/2026/12/kane-williamson-18231798693970.jpg",
               "page": "https://www.mykhel.com/cricket/sir-kane-williamson-former-new-zealand-captain-receives-knighthood-in-honours-list-463509.html"
             }
+          ],
+          "photoPassed": [
+            "https://images.mykhel.com/img/2026/12/kane-williamson-18231798693970.jpg"
+          ],
+          "photoPassedLooks": [
+            "dd599b9363339353",
+            "b99c1828d871b192"
           ]
         },
         {
@@ -9246,6 +9271,6 @@
     "8 of 25 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T07:24:41.873Z",
-  "revisedAt": "2026-12-31T07:42:18.251Z",
+  "revisedAt": "2026-12-31T07:43:45.587Z",
   "checkedAt": "2026-12-31T07:24:41.873Z"
 }
