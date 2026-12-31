@@ -3287,7 +3287,7 @@
           "stat": null,
           "backdrop": "editorial",
           "moving": {
-            "at": "2026-12-31T06:30:45.991Z",
+            "at": "2026-12-31T06:42:31.396Z",
             "made": "india-19-moving"
           },
           "hadPictures": [
@@ -3298,6 +3298,20 @@
             {
               "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Pappanji_burning%2C_Fort_Kochi_2011_%2801%29.jpg/1920px-Pappanji_burning%2C_Fort_Kochi_2011_%2801%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
               "page": "https://en.wikipedia.org/wiki/Pappanji",
+              "file": true
+            },
+            {
+              "url": "https://d13ehy1a2y7dij.cloudfront.net/images/3489009/1797437284475.jpeg",
+              "page": "https://khanlist.com/story/pappanji-to-be-set-ablaze-at-fort-kochis-veli-ground-too-as-9ec0996b"
+            },
+            {
+              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Thoppumpady_harbour_bridge.jpg/1920px-Thoppumpady_harbour_bridge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+              "page": "https://en.wikipedia.org/wiki/Cochin_Carnival",
+              "file": true
+            },
+            {
+              "url": "https://cf-images.assettype.com/thenewsminute%2F2024-01%2F464146e8-10ea-48f2-bffa-a5f7e36ec2cf%2F7df1a47d_7486_452a_af4b_5db38eb09f5a.jpg?rect=0%2C0%2C1600%2C840&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+              "page": "https://www.thenewsminute.com/kerala/fort-kochis-cochin-carnival-sees-huge-turnout-new-year-welcomed-in-style",
               "file": true
             }
           ],
@@ -3737,11 +3751,11 @@
           "caption": "data/editions/2026-12-31/caption-india-19-moving.txt",
           "alts": "",
           "coverKey": "1|The old man burns",
-          "drawn": "2026-12-31T06:30:45.991Z",
+          "drawn": "2026-12-31T06:42:31.396Z",
           "seconds": 34,
           "checked": null,
           "motion": {
-            "made": "2026-12-31T06:30:45.991Z",
+            "made": "2026-12-31T06:42:31.396Z",
             "script": "Two Pappanjis are up, on the Parade Ground and the Veli Ground, and both are to be burnt at midnight on December 31.",
             "headline": "In Kerala, the year that is ending is an old man, and he waits for the fire",
             "figures": [
@@ -3752,7 +3766,8 @@
             "cut": 3,
             "form": 24,
             "signOff": "Follow us for more.",
-            "asked": "[null,null,null]",
+            "asked": "[\"Pappanji_burning\",[{\"match\":\"Pappanji_burning\",\"say\":0,\"again\":true},{\"match\":\"1798682822280\",\"say\":3,\"word\":\"The\",\"again\":true},{\"match\":\"Pappanji_burning\",\"say\":4,\"word\":\"As\",\"again\":true}],null]",
+            "pagesAt": "2026-12-31T06:31:30.499Z",
             "send": "someone from Kerala",
             "better": [
               "A drawing that names somebody stays up until the voice has finished with them",
@@ -3766,72 +3781,68 @@
               "wpm": 175,
               "sharp": 1200,
               "asks": 2,
-              "mine": 0.48,
+              "mine": 0.44,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 15.85,
+              "stir": 3.83,
               "quiet": false
             },
             "hook": "Fort Kochi built two giants, only to burn them at midnight.",
             "heard": 0.9833333333333332,
-            "look": "paper",
+            "look": "frame",
             "mood": "alarm",
             "music": "news bed, urgent",
             "shown": [
               [
                 0,
-                0
+                1
               ],
               [
                 4.7,
-                1
+                2
               ],
               [
                 7.2,
-                0
+                3
               ],
               [
                 10,
-                2
+                5
               ],
               [
                 11.9,
-                2
+                5
               ],
               [
                 13.8,
-                3
+                6
               ],
               [
                 16.1,
-                3
+                6
               ],
               [
                 18.6,
-                3
+                6
               ],
               [
                 21.2,
-                1
+                0
               ],
               [
                 23.8,
                 0
               ],
               [
-                25.6,
-                0
+                25.9,
+                1
               ],
               [
-                27.5,
-                4
-              ],
-              [
-                29.4,
-                4
+                28.6,
+                7
               ]
             ],
             "partsAt": [
@@ -3897,13 +3908,33 @@
                 "look": "67a7a74fefefd670",
                 "middle": "e74747c7cfefb3a0",
                 "file": true
+              },
+              {
+                "url": "https://d13ehy1a2y7dij.cloudfront.net/images/3489009/1797437284475.jpeg",
+                "pageUrl": "https://khanlist.com/story/pappanji-to-be-set-ablaze-at-fort-kochis-veli-ground-too-as-9ec0996b",
+                "look": "331391052d765247",
+                "middle": "93311293cea29b0a"
+              },
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Thoppumpady_harbour_bridge.jpg/1920px-Thoppumpady_harbour_bridge.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Cochin_Carnival",
+                "look": "1606270f4f474b4c",
+                "middle": "3327664f8fd79c9d",
+                "file": true
+              },
+              {
+                "url": "https://cf-images.assettype.com/thenewsminute%2F2024-01%2F464146e8-10ea-48f2-bffa-a5f7e36ec2cf%2F7df1a47d_7486_452a_af4b_5db38eb09f5a.jpg?rect=0%2C0%2C1600%2C840&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+                "pageUrl": "https://www.thenewsminute.com/kerala/fort-kochis-cochin-carnival-sees-huge-turnout-new-year-welcomed-in-style",
+                "look": "c8c8d8d8d9d8d8d8",
+                "middle": "9898989a9a181c9a",
+                "file": true
               }
             ],
             "ear": {
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -8104,6 +8135,6 @@
     "5 of 20 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T06:25:49.362Z",
-  "revisedAt": "2026-12-31T06:30:45.991Z",
+  "revisedAt": "2026-12-31T06:42:31.396Z",
   "checkedAt": "2026-12-31T06:25:49.362Z"
 }
