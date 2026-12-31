@@ -4538,6 +4538,12 @@ sentence is over is not brought in on its cue (`past`, `shotPlan`), as a drawing
 leave comes in as soon as that shot may be left; and the review says which photograph missed its sentence (`notInTheirs`), and `--checked` refuses a Reel
 where it is shown under another.
 
+294. **The timing is tried on the voice before the film is made again.** (31 December) The same Reel was made six times that evening, twenty
+minutes each, for the want of one point or because a photograph stood over the next sentence. The voice is kept beside every film and the shots are planned
+from it by a pure function, so `automation/timing.mjs <edition>/<post>` shows what will be on the screen when, and `--best` moves the words the photographs
+and drawings are set on, one at a time and each within its own sentence, until nothing is out of place and the longest shot is as short as it gets (3.0
+seconds became 2.2). It proposes and changes nothing; a telling that is changed has another voice, and is made once first.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
