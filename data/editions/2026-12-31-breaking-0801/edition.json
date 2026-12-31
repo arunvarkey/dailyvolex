@@ -625,7 +625,7 @@
             "MTFmMi1hZGU5LTMxODg2YmY4ZTc3ZC5qcGc"
           ],
           "moving": {
-            "at": "2026-12-31T08:59:35.980Z",
+            "at": "2026-12-31T09:57:45.015Z",
             "made": "india-1-moving"
           },
           "picturesKept": [
@@ -669,13 +669,13 @@
           "caption": "data/editions/2026-12-31-breaking-0801/caption-india-1-moving.txt",
           "alts": "",
           "coverKey": "1|A Kashmir village under the snow",
-          "drawn": "2026-12-31T08:59:35.980Z",
+          "drawn": "2026-12-31T09:57:45.015Z",
           "seconds": 31,
-          "checked": "2026-12-31T09:00:21.573Z",
+          "checked": null,
           "motion": {
-            "made": "2026-12-31T08:59:35.980Z",
-            "script": "The snow came down on GG Sheikh village on Thursday, soon after a four-day search in the same area ended with 11 people found dead.",
-            "headline": "At least 28 people die as an avalanche buries a village in Kashmir’s Gurez",
+            "made": "2026-12-31T09:57:45.015Z",
+            "script": "The snow came down on GG Sheikh, in Gurez, on Thursday, soon after a four-day search nearby ended with 11 people found dead.",
+            "headline": "Officials say at least 28 are dead after snow buries a Kashmir village",
             "figures": [
               "28"
             ],
@@ -696,22 +696,27 @@
               "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
             ],
             "measured": {
-              "shot": 3.42,
-              "wpm": 172,
+              "shot": 2.96,
+              "wpm": 168,
               "sharp": 750,
               "asks": 2,
-              "mine": 0.64,
+              "mine": 0.56,
               "twoshot": 1,
               "dated": 1,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 2.58,
+              "stir": 2.51,
               "quiet": true
             },
             "hook": "The snow came down on a mountain village in Kashmir.",
-            "heard": 0.9422222222222223,
-            "look": "paper",
+            "strap": {
+              "where": "Gurez · December 31",
+              "on": 1,
+              "opens": 0
+            },
+            "heard": 0.9415686274509805,
+            "look": "frame",
             "mood": "grief",
             "music": "news bed, sombre",
             "shown": [
@@ -721,65 +726,65 @@
               ],
               [
                 3.4,
-                4
-              ],
-              [
-                5.4,
-                4
-              ],
-              [
-                8.8,
-                4
-              ],
-              [
-                10.6,
                 1
               ],
               [
-                12.6,
-                5
+                6.2,
+                4
               ],
               [
-                15,
-                5
+                8,
+                4
               ],
               [
-                17.1,
+                10.9,
                 2
+              ],
+              [
+                12.8,
+                5
+              ],
+              [
+                15.2,
+                5
+              ],
+              [
+                17.4,
+                3
               ],
               [
                 19.6,
                 6
               ],
               [
-                21.7,
+                21.9,
                 6
               ],
               [
-                24.1,
-                3
+                24.2,
+                0
               ],
               [
-                26.3,
+                26.5,
                 7
               ]
             ],
             "partsAt": [
               0.4,
-              3.8,
-              10.6,
-              17.1,
-              24.1
+              3.7,
+              10.9,
+              17.4,
+              24.2
             ],
-            "narration": "The snow came down on a mountain village in Kashmir. At least 28 people were found dead on December 31 in GG Sheikh, in Gurez, and dozens more were missing. Helicopters were sent, but they could not come close, because the wind from their blades could start another avalanche. A four-day search in the same area had only just ended, with 11 bodies recovered after earlier slides. And more snow is forecast for the high mountains on January 3.",
+            "narration": "The snow came down on a mountain village in Kashmir. By the afternoon of December 31 officials had counted at least 28 dead in GG Sheikh, and dozens were missing. Helicopters were sent, but they could not come close, because the wind from their blades could start another avalanche. A four-day search nearby in Gurez had only just ended, with 11 bodies recovered after earlier slides. And more snow is forecast for the high mountains on January 3.",
             "scenes": [
               {
                 "say": 1,
-                "word": "dead",
+                "word": "counted",
                 "stay": true,
                 "kind": "number",
                 "big": "28",
-                "small": "people found dead, at the least",
+                "small": "dead at the least, officials say",
                 "icon": "users"
               },
               {
@@ -844,11 +849,10 @@
               }
             ],
             "ear": {
-              "heard": 0.975,
+              "heard": 0.987,
               "bad": []
             },
-            "tries": 1,
-            "whole": true
+            "tries": 1
           },
           "against": {
             "better": [
@@ -916,6 +920,6 @@
     "no photo — no picture — the owner’s choice",
     "Feeds that failed: france24: HTTP 403; pti: HTTP 429; gnews-sports: HTTP 429"
   ],
-  "revisedAt": "2026-12-31T09:25:19.235Z",
+  "revisedAt": "2026-12-31T09:57:45.015Z",
   "checkedAt": "2026-12-31T08:01:40.855Z"
 }
