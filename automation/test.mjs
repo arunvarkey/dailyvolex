@@ -12954,6 +12954,8 @@ ok('and the word above the headline follows the desk',
   ok('a Reel made again starts from the pictures it had, but for a portrait, a place, a film and one passed over', JSON.stringify(had.map(x => x.url)) === JSON.stringify(['https://a.com/1.jpg', 'https://b.com/2.jpg', 'https://d.com/3.jpg'])
     && had[0].file === true && had[0].page === 'https://a.com/n' && !had[1].file && MO.hadPictures({}, null).length === 0
     && MO.hadPictures({ hadPictures: Array.from({ length: 30 }, (_, i) => ({ url: `https://a.com/${i}.jpg` })) }).length === MO.HAD_MOST, JSON.stringify(had));
+  { const st = { picturePages: ['now:https://www.a.com/n/', 'https://b.com/old'], hadPictures: [{ url: 'https://a.com/1.jpg', page: 'https://a.com/n', file: true }, { url: 'https://b.com/2.jpg', page: 'https://b.com/old', file: true }] }, h = MO.hadPictures(st, null);
+    ok('a photograph kept from the last film is FILE no longer once its page is said to be of this news, and others still are', !h[0].file && h[1].file === true && /named with no "now:"/.test(readFileSync(join(TEST_ROOT, 'automation/from-story.mjs'), 'utf8')), JSON.stringify(h)); }
   /* A Reel passed and made again is made from the pictures that were looked at: Serena Williams came into the man of 81's as the voice said his name (2026-12-27). */
   {
     const pic = n => ({ url: `https://a.com/${n}.jpg`, pageUrl: 'https://a.com/n' }), films = { checked: '2026-12-26T13:37:09Z', motion: { pictures: [pic(1), pic(2), { ...pic(3), who: 'Somebody' }] } };

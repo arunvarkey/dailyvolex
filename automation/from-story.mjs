@@ -55,6 +55,9 @@ async function main() {
     console.log(`${only ? 'fit to tell' : 'told'}: ${story.headline}\n  “${said}”\n  ${said.split(/\s+/).length} words · ${w.length ? `waits for a tap (${w.map(x => `${x.what}: ${x.word}`).join('; ')})` : 'may go by itself'}`);
     const look = toLookUp([story.hook, ...story.told, story.ours, story.headline].join(' '));
     if (look.length) console.log(`  CHECK outside its reports — ${look.join(', ')}`);
+    // Named with no "now:", a page's photographs are FILE. Six stories' own were, of the day itself (31 December 2026).
+    const own = new Set([...story.sources.map(x => x.link), ...(story.looked || []).flatMap(f => f.from || [])]), file = (story.picturePages || []).filter(p => own.has(p));
+    if (file.length) console.log(`  🟠 ${file.length} of its own reports named with no "now:", so their photographs will say FILE: put "now:" before each whose photograph is of this news`);
     for (const l of saidShort(scriptShort(story.hook, story.told, story.headline))) console.log(`  ${l}`);
   }
   if (wrong.length) throw new Error(`not fit to tell:\n  ${wrong.join('\n  ')}`);

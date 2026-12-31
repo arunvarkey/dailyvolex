@@ -813,12 +813,15 @@ export function underTheBlamed(voice, shown = [], photographs = 0) {
 /* The pictures a story's Reel had, kept with the story, so that one made again starts from them. The newsrooms are found
    through an aggregator, which refuses once it has been asked enough: on 2026-12-24 Hasina's was made again with better
    cutting and came back with three photographs of the six it had. The newest first; none passed over since, no portrait,
-   place or film (those are looked for again), one marked FILE still marked, and at most twelve. */
+   place or film (those are looked for again), one marked FILE still marked, and at most twelve. One off a page since said to be of
+   this news ("now:") is FILE no longer: the leopard cub's own photographs, and Rome's tunnels', kept it from the first film (31 December 2026). */
 export const HAD_MOST = 12;
 export function hadPictures(story, post = null) {
   const mine = (post?.motion?.pictures || []).filter(p => /^https?:/.test(String(p?.url || '')) && !p.who && !p.name && !p.clip && !p.own).map(p => ({ url: p.url, page: p.pageUrl || null, ...(p.file ? { file: true } : {}) }));
   const seen = new Set();
-  return [...mine, ...(story?.hadPictures || [])].filter(p => p?.url && !seen.has(p.url) && seen.add(p.url) && !passedOver(story, p.url, p.page)).slice(0, HAD_MOST);
+  const today = new Set((story?.picturePages || []).filter(p => /^(?:now|gallery):/.test(p)).map(p => pageKey(p.replace(/^(?:now|gallery):/, ''))).filter(Boolean));
+  return [...mine, ...(story?.hadPictures || [])].filter(p => p?.url && !seen.has(p.url) && seen.add(p.url) && !passedOver(story, p.url, p.page)).slice(0, HAD_MOST)
+    .map(p => { if (!p.file || !today.has(pageKey(p.page))) return p; const { file, ...rest } = p; return rest; });
 }
 
 /* The pictures somebody looked at when a Reel was passed. It is made again from these and no others: the man of 81's was made

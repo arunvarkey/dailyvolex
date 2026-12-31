@@ -4505,6 +4505,8 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 
 284. **No Reel without something a camera could have seen (31 December 2026).** The rule was written on 28 December, and three stories with nothing to photograph were told as Reels all the same: bird flu at a farm nobody had a picture of yet, rules for selling old cars, a bank's scheme for cheated customers. Each was made, looked at and thrown away for a picture made by AI, a branded one, library ones. `from-story.mjs` now refuses a story with neither `camera` (what a real photograph of this news shows) nor `cards` (why there is none: it goes in without a Reel). Bird flu is told again when the culling begins, with the photographs of it.
 
+285. **FILE on photographs of the day (31 December 2026).** The leopard cub's own rescue and the opening of Rome's tunnels were stamped FILE. Pages in a hand-written story are "older pictures of the same people" unless they say `now:`, and nothing said so; put right afterwards, the stamp came back, because the pictures kept from the first film kept their mark. `hadPictures()` now takes it off when the page has since been called `now:`, and `from-story.mjs --try` says how many of the story's own reports are named without it. It stays a choice: a report of this news may well lead with a photograph of last year.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
