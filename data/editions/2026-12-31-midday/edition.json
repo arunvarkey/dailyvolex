@@ -4888,7 +4888,7 @@
           "stat": null,
           "backdrop": "editorial",
           "moving": {
-            "at": "2026-12-31T06:49:23.160Z",
+            "at": "2026-12-31T07:12:32.253Z",
             "made": "world-11-moving"
           },
           "hadPictures": [
@@ -6199,11 +6199,11 @@
           "caption": "data/editions/2026-12-31-midday/caption-world-11-moving.txt",
           "alts": "",
           "coverKey": "1|Putin admits it",
-          "drawn": "2026-12-31T06:49:23.160Z",
-          "seconds": 35,
+          "drawn": "2026-12-31T07:12:32.253Z",
+          "seconds": 34,
           "checked": null,
           "motion": {
-            "made": "2026-12-31T06:49:23.160Z",
+            "made": "2026-12-31T07:12:32.253Z",
             "script": "Putin called it unintentional and blamed a technical fault; Finland says it will soon decide what to do next.",
             "headline": "In a rare admission, Moscow says its missile did cross into Finland",
             "figures": [],
@@ -6212,7 +6212,7 @@
             "cut": 3,
             "form": 24,
             "signOff": "Follow us for more.",
-            "asked": "[null,null,null]",
+            "asked": "[\"npr.brightspotcdn.com\",[{\"match\":\"npr.brightspotcdn.com\",\"say\":0,\"again\":true},{\"match\":\"d52789cd-c532-4721\",\"say\":1,\"word\":\"president\",\"again\":true},{\"match\":\"28569b1c-c694-4cb2\",\"say\":2,\"word\":\"Putin\",\"again\":true},{\"match\":\"AP26362657595062\",\"say\":3,\"word\":\"Such\",\"again\":true},{\"match\":\"d52789cd-c532-4721\",\"say\":4,\"word\":\"What\",\"again\":true}],null]",
             "send": "someone who follows the news",
             "better": [
               "A drawing that names somebody stays up until the voice has finished with them",
@@ -6222,90 +6222,86 @@
               "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
             ],
             "measured": {
-              "shot": 3.24,
-              "wpm": 176,
+              "shot": 3.14,
+              "wpm": 175,
               "sharp": 1200,
               "asks": 2,
-              "mine": 0.34,
+              "mine": 0.27,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 12.93,
+              "stir": 6.88,
               "quiet": false
             },
-            "hook": "Putin admitted that a Russian missile had flown into Finland.",
-            "heard": 0.9756410256410255,
-            "look": "top",
+            "hook": "Putin admitted a Russian missile had flown into Finland.",
+            "heard": 0.9839743589743591,
+            "look": "paper",
             "mood": "conflict",
             "music": "news bed, urgent",
             "shown": [
               [
                 0,
-                0
-              ],
-              [
-                3.9,
                 1
               ],
               [
-                6.1,
-                2
+                3.5,
+                1
               ],
               [
-                7.8,
-                2
+                5.5,
+                0
               ],
               [
-                10.7,
+                7.6,
+                0
+              ],
+              [
+                9.8,
                 4
               ],
               [
-                13.4,
+                12.5,
+                1
+              ],
+              [
+                15.1,
                 3
               ],
               [
-                16.6,
+                18,
                 5
               ],
               [
-                18.8,
-                5
+                20,
+                2
               ],
               [
-                20.5,
-                0
-              ],
-              [
-                22.3,
-                0
-              ],
-              [
-                24.1,
+                23.1,
                 6
               ],
               [
-                26.5,
+                24.9,
                 6
               ],
               [
-                28.4,
-                1
+                26.7,
+                0
               ],
               [
-                30.3,
-                1
+                28.7,
+                0
               ]
             ],
             "partsAt": [
               0.4,
-              4.3,
-              13.4,
-              20.5,
-              28.4
+              3.8,
+              12.5,
+              20,
+              26.7
             ],
-            "narration": "Putin admitted that a Russian missile had flown into Finland. By phone on December 28 he told the country's president, Alexander Stubb, that he regretted it, and that a technical fault had sent it off course. Finland shot it down on December 23, but Putin says his own forces had tried to stop it first and ran out of time. Such admissions are rare from Moscow, and this one matters because Finland belongs to NATO, whose members promise to defend one another. What to do next, Finland will soon decide with its allies.",
+            "narration": "Putin admitted a Russian missile had flown into Finland. By phone on December 28 he told the country's president, Alexander Stubb, that he regretted it, and that a technical fault had sent it off course. Finland shot it down on December 23, but Putin says his own forces had tried to stop it first and ran out of time. Such admissions are rare from Moscow, and Finland belongs to NATO, whose members promise to defend one another. What to do next, Finland will soon decide with its allies.",
             "scenes": [
               {
                 "say": 1,
@@ -7828,5 +7824,5 @@
     "18 of 32 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T07:06:05.892Z",
-  "revisedAt": "2026-12-31T07:12:16.215Z"
+  "revisedAt": "2026-12-31T07:12:32.253Z"
 }
