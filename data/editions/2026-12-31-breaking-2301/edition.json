@@ -1,0 +1,418 @@
+{
+  "id": "2026-12-31-breaking-2301",
+  "kind": "breaking",
+  "builtAt": "2026-12-31T23:01:59.278Z",
+  "pool": 1933,
+  "feedErrors": [
+    "gnews-world-topic: HTTP 429",
+    "barandbench: answered, with no stories in it",
+    "newslaundry: answered, with no stories in it",
+    "gnews-tech: HTTP 429",
+    "gnews-science: HTTP 429",
+    "gnews-sports: HTTP 429"
+  ],
+  "refusals": {
+    "read": 1933,
+    "published": 1,
+    "refused": 1857,
+    "consideredNotChosen": 75,
+    "byRule": {
+      "older than the window": {
+        "count": 1826,
+        "samples": [
+          {
+            "title": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
+            "source": "BBC News"
+          },
+          {
+            "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
+            "source": "BBC News"
+          },
+          {
+            "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
+            "source": "BBC News"
+          },
+          {
+            "title": "Actor sues over Grand Theft Auto 6 character's resemblance to him",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump signs legislation to ban Chinese cars from US market",
+            "source": "BBC News"
+          },
+          {
+            "title": "Tour bus crashes in Turkey, killing 23 and injuring 25",
+            "source": "BBC News"
+          },
+          {
+            "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+            "source": "BBC News"
+          },
+          {
+            "title": "UK woman trafficked to Epstein ranch, New Mexico investigation alleges",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 19,
+        "samples": [
+          {
+            "title": "Fireworks, drones and bell tolling at new year celebrations across the world",
+            "source": "BBC News"
+          },
+          {
+            "title": "World welcomes 2027 with fireworks and hopes for peace",
+            "source": "Reuters"
+          },
+          {
+            "title": "Trump's Washington makeover embroiled in New Year's Eve showdown",
+            "source": "Reuters"
+          },
+          {
+            "title": "India’s D Gukesh draws with Uzbekistan’s Javokhir Sindarov in Game 8 of World Chess Championship",
+            "source": "News On AIR"
+          },
+          {
+            "title": "New year celebrations around the world – in pictures",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Watch New Year's Eve celebrations live as world rings in 2027",
+            "source": "BBC"
+          },
+          {
+            "title": "World welcomes 2027 with fireworks and hopes for peace",
+            "source": "Reuters"
+          },
+          {
+            "title": "Trump's Washington makeover embroiled in New Year's Eve showdown",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "'The toughest year for Cubans' - BBC reports from Havana",
+            "source": "BBC News"
+          },
+          {
+            "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
+            "source": "BBC News"
+          },
+          {
+            "title": "UN Condemns drone strike that killed Al Jazeera cameraman in Sudan",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Man who retired at 35, Singapore’s hidden youth and more: 10 CNA stories from 2026",
+            "source": "CNA"
+          },
+          {
+            "title": "NYC Health + Hospitals/Metropolitan Inspires Future Health Care Leaders Through Second Annual Fireside Chat with Columbia University Students",
+            "source": "NYC Health + Hospitals"
+          }
+        ]
+      },
+      "not news": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "New Year celebrations LIVE: India rings in 2027",
+            "source": "The Hindu"
+          },
+          {
+            "title": "New Year celebrations LIVE: India rings in 2027",
+            "source": "The Hindu"
+          },
+          {
+            "title": "WATCH: Prabhas and Triptii Dimri turn up the heat in Spirit' pre-teaser",
+            "source": "Times of India"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Economy, D-Street toast 2027",
+            "source": "The Hans India"
+          },
+          {
+            "title": "Top Cancer News of 2026",
+            "source": "Cancer Health"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Opinion | India is happy to manufacture for the West – but it won’t cut China out",
+            "source": "South China Morning Post"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "'Focus on price stability, impact of rate hike on growth low, economy robust': RBI governor Sanjay Malhot",
+            "source": "The Times of India"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 37,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 0,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 9,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 0,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 17,
+    "gnews-newsminute": 3,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 0,
+    "gnews-science": 0,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 0,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 13,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 27,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 6,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "US Says Tariffs On Canadian Vehicles, Auto Parts To Rise To 35%",
+          "display": "US Says Tariffs On Canadian Vehicles, Auto Parts To Rise To 35%",
+          "original": "US Says Tariffs On Canadian Vehicles, Auto Parts To Rise To 35%",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "US Says Tariffs On Canadian Vehicles, Auto Parts To Rise To 35%",
+                "link": "https://www.ndtv.com/world-news/us-says-tariffs-on-canadian-vehicles-auto-parts-to-rise-to-35-12536618#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "South China Morning Post",
+                "title": "Trump raises Canada auto tariffs to 35%, escalating trade tensions",
+                "link": "https://www.scmp.com/news/world/united-states-canada/article/3380005/trump-raises-canada-auto-tariffs-35-escalating-trade-tensions",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "CBC",
+                "title": "White House plans tariffs hike on Canadian automobiles, parts to 35%",
+                "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQc1VjdXdtN2NneU5iMzBWdDhUbHJCV1A0LVNMdG1od3NyUlQ0aFpQZlNEaG1VeTZjVmxaUnI3ZGJLQm5UMzFMamNlUVMwVHR6eFRZOFBKaTNxS1hZcEhFMGJWemNHRWJsVjZJQV9hY3YtUHhCQ3RKaGstTEtCZHhIc3FES0tSa2JBMEJxYnpaUG85TGZFaWhDRGNreGdRU0xSMGJTeU1MaGQ0UQ?oc=5",
+                "owner": "Government of Canada (Crown corporation)",
+                "funding": "state",
+                "country": "CA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; South China Morning Post states it as fact: “Trump raises Canada auto tariffs to 35%, escalating trade tensions”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · CBC · South China Morning Post",
+          "sourceNames": [
+            "NDTV",
+            "CBC",
+            "South China Morning Post"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Government of Canada (Crown corporation)",
+            "Alibaba Group"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN",
+            "CA",
+            "HK"
+          ],
+          "fundings": [
+            "conglomerate",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.ndtv.com/world-news/us-says-tariffs-on-canadian-vehicles-auto-parts-to-rise-to-35-12536618#publisher=newsstand",
+          "summary": "US President Donald Trump on Thursday ordered that tariffs on vehicles and auto parts imported from Canada be raised from 25 percent to 35 percent, marking a new escalation in trade tensions between the North American neighbors.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "US President Donald Trump on Thursday ordered that tariffs on vehicles and auto parts imported from Canada be raised from 25 percent to 35 percent, marking a new escalation in trade tensions between the North American neighbors.",
+            "Industry figures in both Canada and the U.S. had warned that doubling the current tariffs would be \"catastrophic.\"",
+            "Exemptions for vehicles with U.S. components would remain in place."
+          ],
+          "readFrom": "CBC",
+          "more": [
+            [
+              "The published documents say the higher tariffs would take effect within one week of the Department of Commerce issuing a formal notice, but no such notice appeared in the Federal Register on Thursday.",
+              "Trump first threatened to further increase auto tariffs in August, after Prime Minister Mark Carney refused to agree to a deal that would reduce various tariffs in exchange for other concessions Carney said he could not support."
+            ],
+            [
+              "Ontario Premier Doug Ford, whose province dominates Canada's auto sector, said Ottawa should retaliate with its own tariff hike."
+            ]
+          ],
+          "feedImage": "https://c.ndtvimg.com/2026-08/f1ukqp14_canada-trucks_625x300_23_August_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPeEM1d0hXaXk3b2FsLVR0UUN3c00zNXpCWTlWN1hmeHIyQlhwSkpKSW40NFVtblB1em40SWdMZzNRMEJoU1Vtb25OcGQ0cWpXdnZVWHJCQkhKdzJDMklGNkdhY2FLcnNkN25raGtXOXNodEZoSWphcnpMeVlQRm5NdG55QUlCNGZMWWhNSW5ycVd5bXFDSk15bGozcFVXU0l3dG1ZaNIBrAFBVV95cUxQUXlDdmplZlR3M1U2SHNoekprd0lzMnlWOUdWNDk4dFZTeWgwWUJldDdBbzVKcDhrdmtjY0RubU5WUmlmOURwcHZoN0kzNG1Lemt5NnlSQmdIR0J1c1hFLUhyOGd5ZXhESmt2cjNwTkstM3dXbXo1bmhsSTUzV2p6SVQ0NG12SVV1cm1oNE4waXFadGp5WEhiUkdqMy1ISDdvYzZqYlBmMEJpZmFO?oc=5",
+              "source": "NDTV",
+              "feedImage": null,
+              "article": "https://www.ndtv.com/world-news/us-says-tariffs-on-canadian-vehicles-auto-parts-to-rise-to-35-12536618"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNR1YtZ3d4d2ZIWjhNREdSRmRfTkM0dkt5UkRvNXRFdmFSQlNTRm1lX0FNbGh6V25ybTBCdWlRM2VuXzRSVGs3WHhFMEdwMjlUbzFsdGE1bjhFYzN1bk9ITTNZbGhaekZiUmJjNmxDc21wMEZyaTV2TmJSWDlrbVZKMFZ3YnlUVnVMOXdILXU5ZUotbS03RGptbGpNRFBRZFN3cC00?oc=5",
+              "source": "CBC",
+              "feedImage": null,
+              "article": "https://www.cbc.ca/news/world/white-house-hikes-tariffs-on-canadian-automobiles-parts-to-35-9.7478575"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQc1VjdXdtN2NneU5iMzBWdDhUbHJCV1A0LVNMdG1od3NyUlQ0aFpQZlNEaG1VeTZjVmxaUnI3ZGJLQm5UMzFMamNlUVMwVHR6eFRZOFBKaTNxS1hZcEhFMGJWemNHRWJsVjZJQV9hY3YtUHhCQ3RKaGstTEtCZHhIc3FES0tSa2JBMEJxYnpaUG85TGZFaWhDRGNreGdRU0xSMGJTeU1MaGQ0UQ?oc=5",
+              "source": "CBC",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.scmp.com/news/world/united-states-canada/article/3380005/trump-raises-canada-auto-tariffs-35-escalating-trade-tensions",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2027/01/01/77e31fd8-09b6-479a-adfa-431483a0b993_5b5f77ee.jpg?itok=gTWhGB0F&v=1798757412"
+            }
+          ],
+          "published": "2026-12-31T22:50:16.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "significant",
+          "score": 12.9,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/news/world/united-states-canada/article/3380005/trump-raises-canada-auto-tariffs-35-escalating-trade-tensions",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2027/01/01/77e31fd8-09b6-479a-adfa-431483a0b993_5b5f77ee.jpg?itok=gTWhGB0F&v=1798757412",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US Says Tariffs On Canadian Vehicles, Auto Parts To Rise To 35%”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "US Says Tariffs On Canadian Vehicles, Auto Parts To Rise To 35%",
+          "files": [
+            "data/editions/2026-12-31-breaking-2301/world/1/slide-1.jpg",
+            "data/editions/2026-12-31-breaking-2301/world/1/slide-2.jpg",
+            "data/editions/2026-12-31-breaking-2301/world/1/slide-3.jpg",
+            "data/editions/2026-12-31-breaking-2301/world/1/slide-4.jpg",
+            "data/editions/2026-12-31-breaking-2301/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-31-breaking-2301/world/1/slide-1.jpg",
+          "small": "data/editions/2026-12-31-breaking-2301/world/1/small.jpg",
+          "drawn": "2026-12-31T23:02:06.167Z",
+          "alts": "data/editions/2026-12-31-breaking-2301/world/1/alt.json",
+          "caption": "data/editions/2026-12-31-breaking-2301/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"US Says Tariffs On Canadian Vehicles, Auto P…\" — The headline keeps this as somebody’s account; South China Morning Post states it as fact: “Trump raises Canada auto tariffs to 35%, escalating trade tensions”.",
+    "Feeds that failed: gnews-world-topic: HTTP 429; barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-tech: HTTP 429; gnews-science: HTTP 429; gnews-sports: HTTP 429",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
