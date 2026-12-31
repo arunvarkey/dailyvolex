@@ -8939,15 +8939,14 @@
             {
               "say": 3,
               "word": "Israel",
-              "stay": true,
               "kind": "list",
-              "title": "What is said of them",
+              "title": "What Israel says",
               "items": [
                 {
-                  "label": "Israel: they failed"
+                  "label": "The force failed"
                 },
                 {
-                  "label": "Border villages: afraid"
+                  "label": "Hezbollah was not stopped"
                 }
               ]
             },
@@ -9016,6 +9015,16 @@
             "made": "world-20-moving"
           },
           "pictureAt": [
+            {
+              "match": "unifil-soldiers",
+              "say": 2,
+              "word": "The mandate ends"
+            },
+            {
+              "match": "751854",
+              "say": 3,
+              "word": "people in the border"
+            },
             {
               "match": "maestronewsroom",
               "say": 4,
@@ -13550,15 +13559,12 @@
           "send": "someone who never misses a match",
           "picturePages": [
             "https://gulfnews.com/sport/cricket/icc/after-t20-world-cup-triumph-team-india-target-gold-in-la2028-1.500468339",
-            "https://thepeninsulaqatar.com/article/02/05/2026/harmanpreet-kaur-to-lead-india-in-womens-t20-world-cup",
             "https://supersport.com/cricket/news/e6dfcbe5-2742-4b32-8cde-20f4ccec8794/harmanpreet-kaur-to-lead-india-in-women-s-t20-world-cup",
-            "https://www.olympics.com/en/news/how-india-cricket-team-qualification-la-2028-olympics",
-            "https://www.olympics.com/en/news/harmanpreet-kaur-200-t20i-india-vs-south-africa-women-t20-world-cup-2026",
-            "https://www.icc-cricket.com/news/harmanpreet-places-full-confidence-in-india-s-t20-world-cup-squad",
-            "https://news24online.com/sports/cricket/la-2028-olympics-india-close-to-securing-mens-cricket-spot-pakistan-face-qualifier-challenge/953758",
-            "https://www.espn.com/cricket/story/_/id/44690844/cricket-venue-revealed-la28-olympics",
-            "https://www.olympics.com/en/news/la-2028-olympics-cricket-stadium-construction-pomona-start",
-            "https://www.usnews.com/news/us/articles/2026-12-31/cricket-us-womens-team-miss-out-on-home-olympics-in-la"
+            "https://www.stuff.co.nz/sport/360969464/new-cricket-stadium-southern-california-heralds-sport",
+            "https://sports.yahoo.com/articles/cricket-stadium-southern-california-heralds-110431730.html",
+            "https://finance.yahoo.com/real-estate/articles/cricket-returns-olympic-stage-128-140600544.html",
+            "https://www.landtekgroup.com/2026/07/06/landtek-group-completes-construction-of-knight-riders-cricket-ground-at-the-fairplex-in-pomona-la/",
+            "https://thepeninsulaqatar.com/article/02/05/2026/harmanpreet-kaur-to-lead-india-in-womens-t20-world-cup"
           ],
           "scenes": [
             {
@@ -13593,6 +13599,7 @@
             {
               "say": 3,
               "word": "five",
+              "stay": true,
               "kind": "number",
               "big": "5 of 6",
               "small": "men's places are taken",
@@ -13600,18 +13607,18 @@
             },
             {
               "say": 4,
-              "word": "20th",
+              "word": "America",
               "stay": true,
               "kind": "number",
               "big": "20th",
-              "small": "in the world, top 15 needed",
+              "small": "America's women, top 15 needed",
               "icon": "medal"
             }
           ],
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "pagesAt": "2026-12-31T11:47:10.312Z",
+          "pagesAt": "2026-12-31T12:07:16.408Z",
           "moving": {
             "at": "2026-12-31T12:05:48.119Z",
             "made": "sports-4-moving"
@@ -13627,7 +13634,18 @@
               "page": "https://supersport.com/cricket/news/e6dfcbe5-2742-4b32-8cde-20f4ccec8794/harmanpreet-kaur-to-lead-india-in-women-s-t20-world-cup",
               "file": true
             }
-          ]
+          ],
+          "pictureHold": [
+            {
+              "match": "harmanpreet-kaur-bats",
+              "at": 0.62
+            },
+            {
+              "match": "u2ve4pj0",
+              "at": 0.8
+            }
+          ],
+          "openWith": "harmanpreet-kaur-bats"
         }
       ],
       "posts": [
