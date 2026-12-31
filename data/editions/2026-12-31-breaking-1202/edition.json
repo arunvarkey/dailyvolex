@@ -1,0 +1,465 @@
+{
+  "id": "2026-12-31-breaking-1202",
+  "kind": "breaking",
+  "builtAt": "2026-12-31T12:02:13.563Z",
+  "pool": 2087,
+  "feedErrors": [
+    "gnews-business: HTTP 429"
+  ],
+  "refusals": {
+    "read": 2087,
+    "published": 1,
+    "refused": 1858,
+    "consideredNotChosen": 228,
+    "byRule": {
+      "older than the window": {
+        "count": 1778,
+        "samples": [
+          {
+            "title": "Trump signs legislation to ban Chinese cars from US market",
+            "source": "BBC News"
+          },
+          {
+            "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
+            "source": "BBC News"
+          },
+          {
+            "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
+            "source": "BBC News"
+          },
+          {
+            "title": "Former Liberia vice-president ordered back to prison over drug charges",
+            "source": "BBC News"
+          },
+          {
+            "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
+            "source": "BBC News"
+          },
+          {
+            "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+            "source": "BBC News"
+          },
+          {
+            "title": "Bishop says more than 30 Christians beheaded in Mozambique",
+            "source": "BBC News"
+          },
+          {
+            "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 46,
+        "samples": [
+          {
+            "title": "Trump vetoes amendment to infrastructure bill as Democrats ready to control Congress",
+            "source": "Reuters"
+          },
+          {
+            "title": "South Pacific islands first to welcome 2027, as fireworks light up Auckland",
+            "source": "AP News"
+          },
+          {
+            "title": "Russia and Ukraine enter 2-day New Year ceasefire and swap hundreds more prisoners",
+            "source": "AP News"
+          },
+          {
+            "title": "What happened to the year of peacemaking?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Russia, Ukraine swap 350 prisoners of war in latest exchange",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "World to Welcome 2027 With Fireworks and Hopes for Peace",
+            "source": "U.S. News & World Report"
+          },
+          {
+            "title": "Global New Year Celebrations Kick Off As New Zealand Rings In 2027",
+            "source": "NDTV"
+          },
+          {
+            "title": "Island nation Kiribati, New Zealand’s Auckland ring in New Year 2027",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "not news": {
+        "count": 16,
+        "samples": [
+          {
+            "title": "Iran’s foreign minister says his country is ready for war, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "Photos: New Year 2027 celebrations around the world",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Thursday briefing: What was it like to report on the biggest stories of 2026?",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Midterm surprises, AI backlash and the games heard ‘round the world: The 2026-in-review news quiz",
+            "source": "NBC News"
+          },
+          {
+            "title": "Indian shares rise in year's last session; register first annual loss since 2015",
+            "source": "Reuters"
+          },
+          {
+            "title": "New Year celebrations LIVE: World rings in 2027",
+            "source": "The Hindu"
+          },
+          {
+            "title": "J&K avalanche LIVE: Many feared dead as massive avalanche strikes Gurez area",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Guarding against gerrymandering | Explained",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "NBA Scores & Daily News",
+            "source": "AP News"
+          },
+          {
+            "title": "Soccer",
+            "source": "AP News"
+          },
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "Cuba",
+            "source": "AP News"
+          },
+          {
+            "title": "Gadi Eisenkot",
+            "source": "AP News"
+          },
+          {
+            "title": "UP Assembly Polls 2027",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "ptiprnews",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "The Best Anime of 2026",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Who is Ashim Kumar Ghosh? Why he was removed as Haryana Governor less than 18 months into his tenure?",
+            "source": "Mint"
+          },
+          {
+            "title": "PM Modi and boAt's Aman Gupta among world's 25 most-followed on LinkedIn: Check rankings and full list",
+            "source": "Mint"
+          },
+          {
+            "title": "Meet Pooja Kapur, diplomat who can become India’s next high commissioner to Canada as Dinesh Patnaik prepares to retire",
+            "source": "Mint"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Al Jazeera journalist killed in Sudan: Remembering 25 fallen colleagues",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "LiveLaw Karnataka High Court Annual Digest 2026: Part 1 Of 3",
+            "source": "LiveLaw"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Nari Shakti Vandan Adhiniyam will transform women’s political representation, says Nirmala Sitharaman",
+            "source": "The Hindu"
+          },
+          {
+            "title": "I&B Minister Ashwini Vaishanw launches Government of India Calendar 2027",
+            "source": "News On AIR"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Towards Accountable City Government - Centre for Public Policy Research (CPPR)",
+            "source": "Google News"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Wolfe Research Names Its Top Stock Buyback Candidates for 2027. These Are the Top Picks.",
+            "source": "Yahoo Finance Singapore"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Kriti Kharbanda humorously tackles marriage trouble rumours with Pulkit Samrat, calls it a mistake not to wish him on Instagram",
+            "source": "Hindustan Times"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 32,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 40,
+    "dw-world": 11,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 9,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 2,
+    "newslaundry": 2,
+    "altnews": 10,
+    "gnews-wire": 40,
+    "gnews-newsminute": 12,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 0,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 17,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 27,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 6,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Ensure early release of TN fishermen from Lanka, CM Vijay urges Centre",
+          "display": "Ensure early release of TN fishermen from Lanka, CM Vijay urges Centre",
+          "original": "Ensure early release of TN fishermen from Lanka, CM Vijay urges Centre",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Ensure early release of TN fishermen from Lanka, CM Vijay urges Centre",
+                "link": "https://www.hindustantimes.com/india-news/ensure-early-release-of-tn-fishermen-from-lanka-cm-vijay-urges-centre-101798714017724.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "India Today",
+                "title": "CM Vijay writes to S Jaishankar seeking release of 26 fishermen held by Sri Lanka",
+                "link": "https://www.indiatoday.in/india/tamil-nadu/story/tamil-nadu-fishermen-detained-sri-lanka-vijay-seeks-centre-intervention-ptag-3072596-2026-12-31?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "CM Vijay writes to Jaishankar seeking early release of 26 Tamil Nadu fishermen arrested by Sri Lankan Navy",
+                "link": "https://www.thehindu.com/news/national/tamil-nadu/cm-vijay-writes-to-jaishankar-seeking-early-release-of-26-tamil-nadu-fishermen-arrested-by-sri-lankan-navy/article71876199.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; India Today states it as fact: “CM Vijay writes to S Jaishankar seeking release of 26 fishermen held by Sri Lanka”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Hindustan Times · India Today",
+          "sourceNames": [
+            "The Hindu",
+            "Hindustan Times",
+            "India Today"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "HT Media / KK Birla family",
+            "Living Media"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.hindustantimes.com/india-news/ensure-early-release-of-tn-fishermen-from-lanka-cm-vijay-urges-centre-101798714017724.html",
+          "summary": "During December 2026 alone, 59 fishermen from Tamil Nadu were apprehended in six separate incidents, including the latest incident, wrote Mr. Vijay.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "During December 2026 alone, 59 fishermen from Tamil Nadu were apprehended in six separate incidents, including the latest incident, wrote Mr. Vijay.",
+            "In his letter, Mr. Vijay drew the attention of Mr. Jaishankar to the arrest of Indian fishermen from Tamil Nadu by the Sri Lankan Navy on December 30."
+          ],
+          "readFrom": "The Hindu",
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/17/1600x900/logo/India_News_Parliament_Generic_1797498126882_LUQI_1797498168542_j981_31e3255f-73dd-41f6-9e64-cf6fb349f09d_RlXQ.png",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/tamil-nadu/cm-vijay-writes-to-jaishankar-seeking-early-release-of-26-tamil-nadu-fishermen-arrested-by-sri-lankan-navy/article71876199.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/bdqtpf/article71876260.ece/alternates/LANDSCAPE_1200/20260629306L.jpg"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/ensure-early-release-of-tn-fishermen-from-lanka-cm-vijay-urges-centre-101798714017724.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/17/1600x900/logo/India_News_Parliament_Generic_1797498126882_LUQI_1797498168542_j981_31e3255f-73dd-41f6-9e64-cf6fb349f09d_RlXQ.png"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/tamil-nadu/story/tamil-nadu-fishermen-detained-sri-lanka-vijay-seeks-centre-intervention-ptag-3072596-2026-12-31?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202612/cm-vijay-215653836-16x9_1.png?VersionId=147hy0dhkW9Xjr2m5OV.KUSXWMekwL.M"
+            }
+          ],
+          "published": "2026-12-31T11:47:19.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 10.6,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/tamil-nadu/cm-vijay-writes-to-jaishankar-seeking-early-release-of-26-tamil-nadu-fishermen-arrested-by-sri-lankan-navy/article71876199.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/bdqtpf/article71876260.ece/alternates/LANDSCAPE_1200/20260629306L.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Ensure early release of TN fishermen from Lanka, CM Vijay urges Centre”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Ensure early release of TN fishermen from Lanka, CM Vijay urges Centre",
+          "files": [
+            "data/editions/2026-12-31-breaking-1202/india/1/slide-1.jpg",
+            "data/editions/2026-12-31-breaking-1202/india/1/slide-2.jpg",
+            "data/editions/2026-12-31-breaking-1202/india/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-31-breaking-1202/india/1/slide-1.jpg",
+          "small": "data/editions/2026-12-31-breaking-1202/india/1/small.jpg",
+          "drawn": "2026-12-31T12:02:34.403Z",
+          "alts": "data/editions/2026-12-31-breaking-1202/india/1/alt.json",
+          "caption": "data/editions/2026-12-31-breaking-1202/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Ensure early release of TN fishermen from La…\" — The headline keeps this as somebody’s account; India Today states it as fact: “CM Vijay writes to S Jaishankar seeking release of 26 fishermen held by Sri Lanka”.",
+    "Feeds that failed: gnews-business: HTTP 429",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
