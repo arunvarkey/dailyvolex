@@ -9590,10 +9590,10 @@
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump says talks with Cuba go well; Cuba says there are no talks”.",
           "ours": "The US says it has given Cuba its terms, and will not say what they are or who was given them.",
           "ownHeadline": true,
-          "coverLine": "Cuba says no talks",
+          "coverLine": "Cuba: no talks",
           "hook": "Trump praised his talks with Cuba, and Cuba denied having any.",
           "told": [
-            "On December 29 he said that Marco Rubio, his secretary of state, was in touch with Havana hourly and had delivered American terms.",
+            "On December 29 he said that Marco Rubio, his secretary of state, had delivered American terms to Havana.",
             "A day later Cuba's deputy foreign minister answered that there is no negotiation, only the contact that has always gone on.",
             "It comes just after US bombs hit Havana's port, where Cuba says one person was injured, and after Cuba cut its ties with the US.",
             "Rubio will not say whom he speaks to, and what Cuba is being asked to do has not been made public."
@@ -9603,7 +9603,7 @@
             "matters": "Rubio will not say whom he speaks to, and what Cuba is being asked to do has not been made public."
           },
           "development": "Trump says talks with Cuba are going well, and Cuba says that there are none.",
-          "toldAt": "2026-12-30T23:37:14.941Z",
+          "toldAt": "2026-12-31T00:14:30.384Z",
           "looked": [
             {
               "say": "Trump said on December 29, 2026, that his secretary of state, Marco Rubio, was having extremely good talks with Cuba, was in touch with its government hourly and had delivered American terms.",
@@ -9636,11 +9636,11 @@
           ],
           "send": "someone following Cuba",
           "picturePages": [
-            "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/",
-            "https://www.foxnews.com/live-news/trump-rubio-cuba-us-strikes-december-30",
-            "https://www.latintimes.com/trump-rubio-talks-cuba-after-havana-port-strikes-603705",
-            "https://www.cnn.com/2026/12/30/politics/live-news/us-cuba-strikes-fallout",
-            "https://www.cbc.ca/news/world/livestory/trump-us-cuba-strike-international-response-9.7476232"
+            "gallery:https://ca.news.yahoo.com/photos-show-scenes-havana-miami-124009378.html",
+            "gallery:https://ca.news.yahoo.com/photos-show-scenes-havana-miami-123859842.html",
+            "gallery:https://www.dailyindependent.com/national/photos-show-scenes-in-havana-and-miami-after-u-s-strikes-on-cuba/article_1dccefc2-a19f-5a89-a228-cbd00be739a7.html",
+            "now:https://www.foxnews.com/live-news/trump-rubio-cuba-us-strikes-december-30",
+            "now:https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/"
           ],
           "scenes": [
             {
@@ -9659,7 +9659,7 @@
             },
             {
               "say": 3,
-              "word": "bombs",
+              "word": "cut",
               "kind": "years",
               "title": "Three days in December",
               "items": [
@@ -9674,6 +9674,20 @@
                 {
                   "y": "Dec 30",
                   "t": "Cuba says there are none"
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "what",
+              "kind": "list",
+              "title": "Not made public",
+              "items": [
+                {
+                  "label": "Whom Rubio speaks to"
+                },
+                {
+                  "label": "What Cuba is asked to do"
                 }
               ]
             }
@@ -9697,7 +9711,31 @@
               "page": "https://www.foxnews.com/live-news/trump-rubio-cuba-us-strikes-december-30",
               "file": true
             }
-          ]
+          ],
+          "photoPassed": [
+            "https://d.latintimes.com/en/full/597347/trump-hosts-shield-americas-leaders-mar-lago.jpg"
+          ],
+          "photoPassedLooks": [
+            "63635e484a4ec6cc",
+            "c1dbdbdccd8b8fcf"
+          ],
+          "revised": 1,
+          "pagesAt": "2026-12-31T00:14:30.506Z",
+          "pictureAt": [
+            {
+              "match": "acb8278f28f060f95e81aea478e3e634",
+              "say": 1,
+              "word": "Rubio",
+              "again": true
+            },
+            {
+              "match": "acb8278f28f060f95e81aea478e3e634",
+              "say": 4,
+              "word": "Rubio",
+              "again": true
+            }
+          ],
+          "openWith": "acb8278f28f060f95e81aea478e3e634"
         }
       ],
       "posts": [
@@ -15959,6 +15997,6 @@
     "5 of 45 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-30T23:37:14.941Z",
-  "revisedAt": "2026-12-31T00:13:11.878Z",
+  "revisedAt": "2026-12-31T00:14:30.386Z",
   "checkedAt": "2026-12-30T23:37:14.941Z"
 }
