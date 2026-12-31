@@ -4284,7 +4284,7 @@
         },
         {
           "headline": "India sets up a commission to redraw its election map, with up to 850 seats",
-          "display": "India sets up a commission to redraw its election map, with up to 850 seats",
+          "display": "Lok Sabha may grow to 850 seats; a retired judge has two years to draw them",
           "original": "Govt constitutes delimitation commission; retired SC judge Satish Chandra Sharma appointed as chairperson",
           "truncated": false,
           "lostAttribution": false,
@@ -4341,22 +4341,22 @@
           "score": 10,
           "addedAt": "2026-12-31T01:24:51.976Z",
           "layout": "breaking",
-          "alt": "A news card from @dailyvolex, headed INDIA NEWS. It reads: “India sets up a commission to redraw its election map, with up to 850 seats”.",
+          "alt": "A news card from @dailyvolex, headed INDIA NEWS. It reads: “Lok Sabha may grow to 850 seats; a retired judge has two years to draw them”.",
           "ours": "Each state is to get half as many Lok Sabha seats again: Kerala goes from 20 to 30, and Uttar Pradesh from 80 to 120.",
           "ownHeadline": true,
-          "coverLine": "543 seats to 850",
+          "coverLine": "Up to 850 seats",
           "hook": "India set up a commission to redraw its voting areas.",
           "told": [
-            "Satish Chandra Sharma, a retired Supreme Court judge, heads it and has two years to finish, under a law passed in December.",
-            "That law lets the Lok Sabha grow from 543 seats to as many as 850, with a third of them kept for women.",
+            "Satish Chandra Sharma, a retired Supreme Court judge, heads it and has two years to finish.",
+            "A law passed in December lets the Lok Sabha grow from 543 seats to as many as 850, with a third of them kept for women.",
             "Each state is to get half as many seats again, so Kerala goes from 20 to 30, and Uttar Pradesh from 80 to 120.",
-            "Telangana says the gap grows and the south loses weight, and its assembly voted against the law on December 30."
+            "Telangana says that the south loses weight by this, and its assembly voted against the law on December 30."
           ],
           "whole": {
-            "news": "That law lets the Lok Sabha grow from 543 seats to as many as 850, with a third of them kept for women.",
+            "news": "A law passed in December lets the Lok Sabha grow from 543 seats to as many as 850, with a third of them kept for women.",
             "matters": "Each state is to get half as many seats again, so Kerala goes from 20 to 30, and Uttar Pradesh from 80 to 120."
           },
-          "toldAt": "2026-12-31T01:24:51.976Z",
+          "toldAt": "2026-12-31T01:42:09.754Z",
           "looked": [
             {
               "say": "India's government set up the Delimitation Commission on December 30, 2026, to redraw Lok Sabha and assembly constituencies; Satish Chandra Sharma, a retired Supreme Court judge, heads it, for two years.",
@@ -4390,14 +4390,31 @@
           "ask": "Is that fair to your state?",
           "send": "someone in Kerala",
           "picturePages": [
-            "https://www.deccanherald.com/india/govt-constitutes-delimitation-commission-retired-sc-judge-satish-chandra-sharma-appointed-as-chairperson-with-cec-gyanesh-kumar-as-member-4272913",
-            "https://www.india.com/news/india/delimitation-commission-formed-ex-sc-judge-satish-sharma-to-head-panel-cec-gyanesh-kumar-named-member-to-redraw-lok-sabha-assembly-constituencies-8558354/",
-            "https://www.nationpress.com/national/delimitation-panel-formed-under-justice-sharma",
-            "https://www.thedailyjagran.com/india/news/what-is-delimitation-bill-passed-in-lok-sabha-how-will-it-redraw-indias-parliamentary-constituencies-explained-10338348",
-            "https://www.deccanchronicle.com/southern-states/telangana/telangana-assembly-adopts-resolution-against-centres-delimitation-legislation-2018632",
-            "https://www.siasat.com/telangana-assembly-adopts-resolution-against-delimitation-bill-3610632/"
+            "now:https://www.india.com/news/india/delimitation-commission-formed-ex-sc-judge-satish-sharma-to-head-panel-cec-gyanesh-kumar-named-member-to-redraw-lok-sabha-assembly-constituencies-8558354/",
+            "now:https://www.deccanchronicle.com/southern-states/telangana/telangana-assembly-adopts-resolution-against-centres-delimitation-legislation-2018632",
+            "now:https://www.siasat.com/telangana-assembly-adopts-resolution-against-delimitation-bill-3610632/",
+            "https://www.aljazeera.com/gallery/2024/6/1/photos-india-votes-in-last-phase-of-worlds-largest-electoral-exercise",
+            "more:https://en.wikipedia.org/wiki/New_Parliament_House%2C_New_Delhi"
           ],
           "scenes": [
+            {
+              "say": 1,
+              "word": "heads",
+              "stay": true,
+              "kind": "list",
+              "title": "The commission",
+              "items": [
+                {
+                  "label": "Set up on December 30"
+                },
+                {
+                  "label": "Headed by a retired judge"
+                },
+                {
+                  "label": "Two years to finish"
+                }
+              ]
+            },
             {
               "say": 2,
               "word": "543",
@@ -4441,7 +4458,29 @@
               "page": "https://www.siasat.com/telangana-assembly-adopts-resolution-against-delimitation-bill-3610632/",
               "file": true
             }
-          ]
+          ],
+          "revised": 3,
+          "pagesAt": "2026-12-31T01:42:02.489Z",
+          "pictureAt": [
+            {
+              "match": "View_of_Lok_Sabha_chamber",
+              "say": 0,
+              "again": true
+            },
+            {
+              "match": "2133165-telangana-assembly",
+              "say": 4,
+              "word": "Telangana",
+              "again": true
+            },
+            {
+              "match": "Telangana-Legislative-Assembly-Winter-session",
+              "say": 4,
+              "word": "assembly",
+              "again": true
+            }
+          ],
+          "openWith": "View_of_Lok_Sabha_chamber"
         }
       ],
       "posts": [
@@ -5823,7 +5862,7 @@
         {
           "kind": "carousel",
           "id": "india-25",
-          "story": "India sets up a commission to redraw its election map, with up to 850 seats",
+          "story": "Lok Sabha may grow to 850 seats; a retired judge has two years to draw them",
           "files": [
             "data/editions/2026-12-30-evening/india/25/slide-1.jpg",
             "data/editions/2026-12-30-evening/india/25/slide-2.jpg",
@@ -5832,7 +5871,7 @@
           ],
           "cover": "data/editions/2026-12-30-evening/india/25/slide-1.jpg",
           "small": "data/editions/2026-12-30-evening/india/25/small.jpg",
-          "drawn": "2026-12-31T01:24:56.764Z",
+          "drawn": "2026-12-31T01:41:57.205Z",
           "alts": "data/editions/2026-12-30-evening/india/25/alt.json",
           "caption": "data/editions/2026-12-30-evening/caption-india-25.txt",
           "commentOn": "",
@@ -5843,7 +5882,7 @@
           "kind": "video",
           "id": "india-25-moving",
           "of": "india-25",
-          "story": "India sets up a commission to redraw its election map, with up to 850 seats",
+          "story": "Lok Sabha may grow to 850 seats; a retired judge has two years to draw them",
           "files": [
             "data/editions/2026-12-30-evening/india/25/moving.mp4"
           ],
@@ -17327,6 +17366,6 @@
     "5 of 47 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T01:24:51.976Z",
-  "revisedAt": "2026-12-31T01:40:31.576Z",
+  "revisedAt": "2026-12-31T01:42:09.754Z",
   "checkedAt": "2026-12-31T01:24:51.976Z"
 }
