@@ -66,7 +66,8 @@ async function main() {
   }
   // What the newsrooms' whole articles say may be told too, not only the lines the cards had room for.
   const read = (await reportFor(id, postId))?.paragraphs || [], known = { ...story, read };
-  if (!story.ours) throw new Error(`${postId} has no line of ours yet: write it first (ours.mjs)`);
+  // A fact alone may come first: our line was refused for a figure not in the reports, and the fact that has it for the want of our line (2026-12-31).
+  if (!story.ours && (say || cover || hook || ask || send || clear || news != null)) throw new Error(`${postId} has no line of ours yet: write it first (ours.mjs)`);
   /* Everything wrong with what was written is said at once: a telling that was refused for its cover, then its
      opening, then its question, then two sentences beginning alike took five goes to set (2026-12-29). Nothing is
      kept unless all of it is right. */
