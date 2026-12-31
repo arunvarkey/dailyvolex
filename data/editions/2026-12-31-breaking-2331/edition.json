@@ -226,7 +226,7 @@
       "stories": [
         {
           "headline": "Trump taps EPA chief Zeldin as acting US envoy to UN, replacing Mike Waltz",
-          "display": "Trump taps EPA chief Zeldin as acting US envoy to UN, replacing Mike Waltz",
+          "display": "Trump gives the UN job to Lee Zeldin, who also runs the environment agency",
           "original": "Trump taps EPA chief Zeldin as acting US envoy to UN, replacing Mike Waltz",
           "truncated": false,
           "lostAttribution": false,
@@ -344,7 +344,7 @@
           "tier": "notable",
           "score": 9.9,
           "photo": {
-            "path": "work/photos/world/photo-world-2.jpg",
+            "path": "work/photos/world/own-2026-12-31-breaking-2331-world-1.jpg",
             "credit": "Photo: South China Morning Post",
             "license": "publisher",
             "pageUrl": "https://www.scmp.com/news/world/united-states-canada/article/3380004/trump-taps-epa-chief-zeldin-acting-us-envoy-un-replacing-mike-waltz",
@@ -357,14 +357,19 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump taps EPA chief Zeldin as acting US envoy to UN, replacing Mike Waltz”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump gives the UN job to Lee Zeldin, who also runs the environment agency”. The card carries the photograph published with the report.",
+          "theirHeadline": "Trump taps EPA chief Zeldin as acting US envoy to UN, replacing Mike Waltz",
+          "ownHeadline": true,
+          "revised": 1,
+          "noReel": "an appointment, with nothing to see: cards only",
+          "photoPassed": []
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "Trump taps EPA chief Zeldin as acting US envoy to UN, replacing Mike Waltz",
+          "story": "Trump gives the UN job to Lee Zeldin, who also runs the environment agency",
           "files": [
             "data/editions/2026-12-31-breaking-2331/world/1/slide-1.jpg",
             "data/editions/2026-12-31-breaking-2331/world/1/slide-2.jpg",
@@ -373,7 +378,7 @@
           ],
           "cover": "data/editions/2026-12-31-breaking-2331/world/1/slide-1.jpg",
           "small": "data/editions/2026-12-31-breaking-2331/world/1/small.jpg",
-          "drawn": "2026-12-31T23:32:11.341Z",
+          "drawn": "2026-12-31T23:33:17.939Z",
           "alts": "data/editions/2026-12-31-breaking-2331/world/1/alt.json",
           "caption": "data/editions/2026-12-31-breaking-2331/caption-world-1.txt",
           "commentOn": "",
@@ -386,5 +391,7 @@
   "warnings": [
     "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+  ],
+  "revisedAt": "2026-12-31T23:33:13.340Z",
+  "checkedAt": "2026-12-31T23:31:57.344Z"
 }
