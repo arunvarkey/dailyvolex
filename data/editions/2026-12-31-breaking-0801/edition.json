@@ -639,7 +639,7 @@
             "MTFmMi1hZGU5LTMxODg2YmY4ZTc3ZC5qcGc"
           ],
           "moving": {
-            "at": "2026-12-31T10:28:50.731Z",
+            "at": "2026-12-31T13:32:11.686Z",
             "made": "india-1-moving"
           },
           "picturesKept": [
@@ -695,15 +695,16 @@
           "caption": "data/editions/2026-12-31-breaking-0801/caption-india-1-moving.txt",
           "alts": "",
           "coverKey": "1|A Kashmir village under the snow",
-          "drawn": "2026-12-31T10:28:50.731Z",
-          "seconds": 31,
+          "drawn": "2026-12-31T13:32:11.686Z",
+          "seconds": 28,
           "checked": null,
           "motion": {
-            "made": "2026-12-31T10:28:50.731Z",
-            "script": "The snow came down on GG Sheikh, in Gurez, on Thursday, soon after a four-day search nearby ended with 11 people found dead.",
-            "headline": "Officials say at least 28 are dead after snow buries a Kashmir village",
+            "made": "2026-12-31T13:32:11.686Z",
+            "script": "Officials have counted 28 bodies in GG Sheikh, in Gurez, and a Union minister says over 65 people have died.",
+            "headline": "28 bodies found in a Kashmir village under snow, and over 65 feared dead",
             "figures": [
-              "28"
+              "28",
+              "65"
             ],
             "voice": "presenter-whole-feel",
             "tone": "soft",
@@ -711,7 +712,7 @@
             "cut": 3,
             "form": 24,
             "signOff": "Follow us for more.",
-            "asked": "[null,[{\"match\":\"60g4r1myb9vt5n\",\"say\":2,\"word\":\"Helicopters\"},{\"match\":\"MTFmMi1hZGU5LTMxODg2YmY4ZTc3ZC5qcGc\",\"say\":3,\"word\":\"A\"}],null,{\"old\":[\"MTFmMi1hZGU5LTMxODg2YmY4ZTc3ZC5qcGc\"]},{\"where\":\"none\"}]",
+            "asked": "[null,[{\"match\":\"60g4r1myb9vt5n\",\"say\":2,\"word\":\"Helicopters\"},{\"match\":\"MTFmMi1hZGU5LTMxODg2YmY4ZTc3ZC5qcGc\",\"say\":3,\"word\":\"The\"}],null,{\"old\":[\"MTFmMi1hZGU5LTMxODg2YmY4ZTc3ZC5qcGc\"]},{\"where\":\"none\"}]",
             "pagesAt": "2026-12-31T08:34:55.822Z",
             "send": "someone in Kashmir",
             "better": [
@@ -722,22 +723,22 @@
               "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
             ],
             "measured": {
-              "shot": 2.96,
+              "shot": 3.38,
               "wpm": 168,
               "sharp": 750,
               "asks": 2,
-              "mine": 0.56,
+              "mine": 0.44,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 2.51,
+              "stir": 2.27,
               "quiet": true
             },
-            "hook": "The snow came down on a mountain village in Kashmir.",
-            "heard": 0.9415686274509805,
-            "look": "frame",
+            "hook": "A village in Gurez was buried where no phone worked.",
+            "heard": 0.9722222222222223,
+            "look": "top",
             "mood": "grief",
             "music": "news bed, sombre",
             "shown": [
@@ -746,71 +747,63 @@
                 0
               ],
               [
-                3.4,
+                3.6,
                 1
               ],
               [
-                6.2,
-                4
-              ],
-              [
-                8,
-                4
-              ],
-              [
-                10.9,
-                3
-              ],
-              [
-                12.8,
-                5
-              ],
-              [
-                15.2,
-                5
-              ],
-              [
-                17.4,
-                2
-              ],
-              [
-                19.6,
-                6
-              ],
-              [
-                21.9,
-                6
-              ],
-              [
-                24.2,
+                5.6,
                 0
               ],
               [
-                26.5,
+                9,
+                4
+              ],
+              [
+                11.1,
+                3
+              ],
+              [
+                13.1,
+                5
+              ],
+              [
+                16.3,
+                2
+              ],
+              [
+                19.5,
+                6
+              ],
+              [
+                21.6,
+                6
+              ],
+              [
+                23.4,
                 7
               ]
             ],
             "partsAt": [
               0.4,
-              3.7,
-              10.9,
-              17.4,
-              24.2
+              4,
+              11.1,
+              16.3,
+              21
             ],
-            "narration": "The snow came down on a mountain village in Kashmir. By the afternoon of December 31 officials had counted at least 28 dead in GG Sheikh, and dozens were missing. Helicopters were sent, but they could not come close, because the wind from their blades could start another avalanche. A four-day search nearby in Gurez had only just ended, with 11 bodies recovered after earlier slides. And more snow is forecast for the high mountains on January 3.",
+            "narration": "A village in Gurez was buried where no phone worked. By December 31 officials had counted 28 bodies, and a Union minister says over 65 people have died. Helicopters could not come close, because the wind from their blades could start another avalanche. The minister thinks it came down two or three days before anyone outside knew. And more snow is forecast for the high mountains on January 3.",
             "scenes": [
               {
                 "say": 1,
-                "word": "counted",
+                "word": "65",
                 "stay": true,
                 "kind": "number",
-                "big": "28",
-                "small": "dead at the least, officials say",
+                "big": "Over 65",
+                "small": "dead, a Union minister says",
                 "icon": "users"
               },
               {
                 "say": 2,
-                "word": "close",
+                "word": "wind",
                 "stay": true,
                 "kind": "list",
                 "title": "Why helicopters stayed back",
@@ -825,12 +818,12 @@
               },
               {
                 "say": 3,
-                "word": "ended",
+                "word": "two",
                 "stay": true,
                 "kind": "number",
-                "big": "11",
-                "small": "bodies found in the earlier search",
-                "icon": "search"
+                "big": "2 or 3 days",
+                "small": "before anyone outside knew",
+                "icon": "smartphone"
               },
               {
                 "say": 4,
@@ -870,11 +863,12 @@
               }
             ],
             "ear": {
-              "heard": 0.987,
-              "bad": []
+              "heard": 1,
+              "bad": [
+                "the voice begins on the very first moment, under the opening sound"
+              ]
             },
-            "tries": 2,
-            "whole": true
+            "tries": 1
           },
           "against": {
             "better": [
@@ -942,6 +936,6 @@
     "no photo — no picture — the owner’s choice",
     "Feeds that failed: france24: HTTP 403; pti: HTTP 429; gnews-sports: HTTP 429"
   ],
-  "revisedAt": "2026-12-31T12:56:49.003Z",
+  "revisedAt": "2026-12-31T13:32:11.686Z",
   "checkedAt": "2026-12-31T08:01:40.855Z"
 }
