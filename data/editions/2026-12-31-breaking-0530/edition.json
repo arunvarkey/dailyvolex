@@ -266,7 +266,7 @@
       "stories": [
         {
           "headline": "Trump signs legislation to ban Chinese cars from US market",
-          "display": "Trump signs legislation to ban Chinese cars from US market",
+          "display": "The US closes its market to China’s car makers as their exports break records",
           "original": "Trump signs legislation to ban Chinese cars from US market",
           "truncated": false,
           "lostAttribution": false,
@@ -409,7 +409,7 @@
           "tier": "significant",
           "score": 14.05,
           "photo": {
-            "path": "work/photos/world/photo-world-2.jpg",
+            "path": "work/photos/world/own-2026-12-31-breaking-0530-world-1.jpg",
             "credit": "Photo: BBC News",
             "license": "publisher",
             "pageUrl": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
@@ -422,14 +422,110 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump signs legislation to ban Chinese cars from US market”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “The US closes its market to China’s car makers as their exports break records”. The card carries the photograph published with the report.",
+          "ours": "The law takes effect on January 1, covers any company tied to China, and is meant to last until at least 2042.",
+          "revised": 7,
+          "theirHeadline": "Trump signs legislation to ban Chinese cars from US market",
+          "ownHeadline": true,
+          "pagesAt": "2026-12-31T05:33:20.695Z",
+          "picturePages": [
+            "now:https://www.straitstimes.com/world/united-states/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042",
+            "now:https://www.cnbc.com/2026/12/17/connected-vehicle-security-act-china-us-car-restrictions.html",
+            "now:https://thenextweb.com/news/us-ban-chinese-cars-connected-vehicle-security-act-congress",
+            "now:https://wtvbam.com/2026/12/30/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042/",
+            "now:https://www.caixinglobal.com/2026-12-11/chart-of-the-day-chinas-car-exports-top-10-million-for-first-time-102514238.html",
+            "https://carnewschina.com/2026/12/12/china-summons-gm-over-proposed-us-ban-on-chinese-cars/",
+            "now:https://insiderpaper.com/china-annual-vehicle-exports-top-10-million-for-first-time-industry-group/"
+          ],
+          "looked": [
+            {
+              "say": "The law takes effect on January 1, 2027 and bans Chinese cars from the US until at least 2042: no company tied to China may make, import or sell a car there, directly or through a partner.",
+              "from": [
+                "https://www.straitstimes.com/world/united-states/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042",
+                "https://jbiznews.com/trump-signs-ban-chinese-cars-connected-vehicle-security-act/"
+              ]
+            },
+            {
+              "say": "China sent more than 10 million vehicles abroad in 2026, for the first time; its exports are at a record.",
+              "from": [
+                "https://www.caixinglobal.com/2026-12-11/chart-of-the-day-chinas-car-exports-top-10-million-for-first-time-102514238.html",
+                "https://insiderpaper.com/china-annual-vehicle-exports-top-10-million-for-first-time-industry-group/"
+              ]
+            },
+            {
+              "say": "The law is about connected cars, those linked to the internet; lawmakers of both parties spoke of national security and American jobs.",
+              "from": [
+                "https://www.cnbc.com/2026/12/17/connected-vehicle-security-act-china-us-car-restrictions.html",
+                "https://thenextweb.com/news/us-ban-chinese-cars-connected-vehicle-security-act-congress"
+              ]
+            }
+          ],
+          "coverLine": "No Chinese cars",
+          "hook": "Trump banned Chinese cars from the US until at least 2042.",
+          "ask": "Would you buy a Chinese car?",
+          "send": "someone buying a new car",
+          "told": [
+            "The law starts on January 1, and no company tied to China may build, bring in or sell a car there, not even through a partner.",
+            "Few of them reach American drivers now, because high tariffs already keep them out, yet both parties wanted the door locked.",
+            "They spoke of national security, since new cars are linked to the internet, and of American jobs, while China calls the law economic coercion.",
+            "The rest of the world is buying: China sent more than 10 million vehicles abroad in 2026, for the first time."
+          ],
+          "toldAt": "2026-12-31T05:33:38.918Z",
+          "whole": {
+            "news": "The law starts on January 1, and no company tied to China may build, bring in or sell a car there, not even through a partner.",
+            "matters": "The rest of the world is buying: China sent more than 10 million vehicles abroad in 2026, for the first time."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "build",
+              "stay": true,
+              "kind": "list",
+              "title": "Not allowed from January 1",
+              "items": [
+                {
+                  "label": "Building them in the US"
+                },
+                {
+                  "label": "Bringing them in"
+                },
+                {
+                  "label": "Selling them"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "security",
+              "stay": true,
+              "kind": "list",
+              "title": "Why, say the lawmakers",
+              "items": [
+                {
+                  "label": "National security"
+                },
+                {
+                  "label": "American jobs"
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "10",
+              "stay": true,
+              "kind": "number",
+              "big": "10 million",
+              "small": "vehicles sent abroad by China",
+              "icon": "car"
+            }
+          ]
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "Trump signs legislation to ban Chinese cars from US market",
+          "story": "The US closes its market to China’s car makers as their exports break records",
           "files": [
             "data/editions/2026-12-31-breaking-0530/world/1/slide-1.jpg",
             "data/editions/2026-12-31-breaking-0530/world/1/slide-2.jpg",
@@ -439,7 +535,7 @@
           ],
           "cover": "data/editions/2026-12-31-breaking-0530/world/1/slide-1.jpg",
           "small": "data/editions/2026-12-31-breaking-0530/world/1/small.jpg",
-          "drawn": "2026-12-31T05:31:16.977Z",
+          "drawn": "2026-12-31T05:33:15.457Z",
           "alts": "data/editions/2026-12-31-breaking-0530/world/1/alt.json",
           "caption": "data/editions/2026-12-31-breaking-0530/caption-world-1.txt",
           "commentOn": "",
@@ -452,5 +548,7 @@
   "warnings": [
     "also carried by The Straits Times — not counted as corroboration.",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+  ],
+  "revisedAt": "2026-12-31T05:33:38.918Z",
+  "checkedAt": "2026-12-31T05:30:58.985Z"
 }
