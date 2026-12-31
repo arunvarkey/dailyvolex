@@ -131,7 +131,9 @@ export function isFurniture(url) {
  * Nothing this channel publishes names a newsroom, so the marked copy is
  * never used: it is asked for without the mark, and where that fails the
  * card goes without a picture. */
-const ITS_MARK_ON_IT = /ichef\.bbci\.co\.uk\/.*\/branded_[a-z]+\//i;
+// Detik's own address for a photograph with its name and a coloured band across the foot of it, ".../api/wm/2026/12/31/…": in the East Java
+// earthquake's Reel (31 December 2026). The other newsrooms' photographs of the same school had nothing on them.
+const ITS_MARK_ON_IT = /ichef\.bbci\.co\.uk\/.*\/branded_[a-z]+\/|\.detik\.net\.id\/api\/wm\//i;
 export function withoutItsMark(url) {
   return String(url || '').replace(/(ichef\.bbci\.co\.uk)\/(?:news|ace\/standard)\/(\d{2,4})\/branded_[a-z]+\//i, '$1/ace/standard/$2/cpsprodpb/')
     // …and a trade page's name laid over its picture, which is asked for in

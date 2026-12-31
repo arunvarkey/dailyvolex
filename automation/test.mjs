@@ -10080,6 +10080,23 @@ ok('and the word above the headline follows the desk',
         && A.imageUrlFrom(`<meta property="og:image" content="${marked}">`, 'https://www.bbc.com/news/articles/x') === plain
         && A.withoutItsMark('https://ichef.bbci.co.uk/news/1024/branded_sport/12ab/live/x.jpg') === 'https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/12ab/live/x.jpg';
     })());
+  ok('a photograph served with a newsroom’s name and band across its foot is not used',
+    await (async () => {
+      const A = await import('./lib/articleimage.mjs');
+      return A.isFurniture('https://awsimages.detik.net.id/api/wm/2026/12/31/dampak-gempa-di-trenggalek-1798686504858_169.jpeg?wid=54&w=1200&v=1&t=jpeg')
+        && !A.isFurniture('https://akcdn.detik.net.id/visual/2026/12/31/kerusakan-akibat-gempa-m68-trenggalek-di-tulungagung-1798691899049_169.png?w=1200');
+    })());
+  ok('nobody reported dead or hurt is said with by when, for a post waits hours and the count moves',
+    await (async () => {
+      const { noneSoFar, whyNotOurs } = await import('./lib/ours.mjs');
+      const story = { headline: 'Nobody has been reported dead after the earthquake by that afternoon, the agency said', details: ['A man was shot at and nobody was hurt.'] };
+      return noneSoFar('An earthquake damages homes in Indonesia, and nobody is reported hurt') && noneSoFar('But nobody has been reported dead, and there was no danger of a tsunami.')
+        && noneSoFar('The agency has reported no casualties.') && noneSoFar('No injuries were reported.')
+        && !noneSoFar('By that afternoon nobody had been reported dead.') && !noneSoFar('Up to noon no deaths were reported.') && !noneSoFar('Nobody was hurt, and police are looking at why.')
+        && !noneSoFar('The US bombed the port; Cuba says one person was injured and nobody was killed.')
+        && whyNotOurs('But nobody has been reported dead after the earthquake.', story).some(w => /by when/.test(w))
+        && !whyNotOurs('By that afternoon nobody had been reported dead after the earthquake.', story).some(w => /by when/.test(w));
+    })());
   ok('a cut from a bulletin is not a photograph, and a trade page’s name is not laid over its picture',
     await (async () => {
       const A = await import('./lib/articleimage.mjs');

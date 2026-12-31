@@ -4507,6 +4507,8 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 
 285. **FILE on photographs of the day (31 December 2026).** The leopard cub's own rescue and the opening of Rome's tunnels were stamped FILE. Pages in a hand-written story are "older pictures of the same people" unless they say `now:`, and nothing said so; put right afterwards, the stamp came back, because the pictures kept from the first film kept their mark. `hadPictures()` now takes it off when the page has since been called `now:`, and `from-story.mjs --try` says how many of the story's own reports are named without it. It stays a choice: a report of this news may well lead with a photograph of last year.
 
+286. **A count of nobody is only a count so far (31 December 2026).** "An earthquake damages homes in Indonesia, and nobody is reported hurt" was read, headed and made into a Reel at nine; by noon there a wall had fallen on a woman of 70 and 35 homes were damaged, not 13. It was found because a count is looked up again before a Reel is sent, and nobody had been sent it. `noneSoFar()` (`lib/ours.mjs`) now refuses "nobody has been reported dead" in any line of ours, headline, opening or telling, unless it says by when, which stays true however long the post waits. The same Reel had a photograph with a newsroom's name and band across its foot: its address says so (`/api/wm/`), and it is refused.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

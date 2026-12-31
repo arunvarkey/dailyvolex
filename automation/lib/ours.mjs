@@ -56,6 +56,14 @@ export function storyText(story) {
 // Figures as they would be compared: "1,456" and "1456" are one; "₹4.63" is "4.63".
 const figures = s => (flat(s).match(/\d[\d,]*(?:\.\d+)?/g) || []).map(n => n.replace(/,/g, ''));
 
+/* "An earthquake damages homes in Indonesia, and nobody is reported hurt" was true at nine in the morning and false by noon, when a woman of 70 lay
+   badly hurt (31 December 2026): found because the count was looked up again, before anybody was sent it. A count of nobody is only ever a count so
+   far, and a post waits hours, so it says by when: "By that afternoon nobody had been reported dead". What is over and known ("nobody was hurt") is
+   not asked. Pure. */
+const NONE_SO_FAR = /\b(?:nobody|no[- ]one|no (?:deaths?|injur(?:y|ies)|casualt(?:y|ies)|victims?))\b[^.;]{0,24}\breported\b|\breported\s+no\s+(?:deaths?|injur(?:y|ies)|casualt(?:y|ies))\b/i;
+const BY_WHEN = /\b(?:by|until|up to|as of|within)\s+(?:the |that |late |early |mid-?)?(?:\d|noon|midnight|midday|morning|afternoon|evening|night|end|time|then|(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day|(?:Jan|Febr)uary|March|April|May|June|July|August|(?:Septem|Octo|Novem|Decem)ber)/i;
+export const noneSoFar = line => NONE_SO_FAR.test(flat(line)) && !BY_WHEN.test(flat(line));
+
 /* What is wrong with a line of ours for this story: a list of reasons, empty
    when there is nothing. */
 export function whyNotOurs(line, story) {
@@ -70,6 +78,7 @@ export function whyNotOurs(line, story) {
   // (Not a plural's apostrophe: "families' patience", refused 2026-12-22.)
   if (/[“”"]|(?:^|\s)'|(?<!s)'(?:\s|$)/.test(text)) why.push('it quotes somebody; a quotation is not our own words');
   if ((text.match(/[.](?=\s+[A-Z])/g) || []).length) why.push('it is more than one sentence');
+  if (noneSoFar(text)) why.push('nobody reported dead or hurt is only a count so far, and this waits hours before it goes out: say by when (“By that afternoon nobody had been reported dead”)');
   const loaded = text.match(LOADED);
   if (loaded) why.push(`“${loaded[0]}” takes a side or raises the voice`);
   if (/\b(?:[Ww]e|[Oo]urs?|[Uu]s)\b|\bI\b/.test(text)) why.push('it speaks for the channel; it should speak about the story');
