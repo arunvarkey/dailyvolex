@@ -13336,7 +13336,8 @@ ok('and the word above the headline follows the desk',
     const { namesOne: n, UNNAMED } = await import('./lib/named.mjs'), learnt = readFileSync(new URL('./learnt.mjs', import.meta.url), 'utf8');
     return ['They dug in Tamil Nadu, and found stairs going down.', 'Cuba badly needs fuel, and this diesel never got there.', 'She went to Sri Lanka and back without a map.', "He ran Kerala's civil service, and wrote songs for its films."].every(n)
       && !['Five minutes were enough to change their minds.', 'On Christmas Eve, it rained until the hillsides came down.', 'In January she won, and in December she lost.', 'You will soon see if that discount is real.', ''].some(n)
-      && /namesOne\(hook\) \? \[\] : \[UNNAMED\]/.test(told) && /namesOne\(s\.hook\) \? \[\] : \[UNNAMED\]/.test(hand) && /naming a place or somebody/.test(learnt) && /50 in 100/.test(UNNAMED); })());
+      && n('Karnataka ran so dry that farmers bought water.', 'A drought in Karnataka, in 226 taluks.') && !n('Farmers bought water for their trees.', 'In Karnataka, farmers bring water by tanker; some Farmers say so.') && !n('Five minutes were enough.', 'It took five minutes.')
+      && /namesOne\(hook, storyText\(known\)\) \? \[\] : \[UNNAMED\]/.test(told) && /namesOne\(s\.hook, .*\) \? \[\] : \[UNNAMED\]/.test(hand) && /naming a place or somebody/.test(learnt) && /50 in 100/.test(UNNAMED); })());
   ok('everything wrong with a telling is said in one go, and nothing of it is kept', /const refused = \[\];/.test(told) && (told.match(/refused\.push\(/g) || []).length >= 6 && /if \(refused\.length\) throw new Error\(refused\.length > 1 \? `nothing is kept/.test(told) && told.indexOf('if (refused.length) throw') < told.indexOf('await saveInPlace(ROOT, edition)') && !/if \(why\.length\) throw new Error\(`the (?:cover|hook|question)/.test(told));
 }
 

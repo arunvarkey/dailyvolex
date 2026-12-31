@@ -27,7 +27,7 @@ import { dirname, join } from 'node:path';
 import { load, saveInPlace, validate } from './lib/edition.mjs';
 import { find, whyNot, stamp } from './lib/revise.mjs';
 import { namesOne, UNNAMED } from './lib/named.mjs';
-import { whyNotTold, whyNotCover, whyNotOpening, weakOpening, whyNotAsk, whyNotSend, whyNotWhole, whyNotLooked, lettersIn, toLookUp } from './lib/ours.mjs';
+import { whyNotTold, whyNotCover, whyNotOpening, weakOpening, whyNotAsk, whyNotSend, whyNotWhole, whyNotLooked, lettersIn, toLookUp, storyText } from './lib/ours.mjs';
 import { reportFor } from './reports.mjs';
 import { movingIdOf } from './lib/motion.mjs';
 import { fiveIdOf } from './lib/explain.mjs';
@@ -79,7 +79,7 @@ async function main() {
     else story.coverLine = cover.replace(/\s+/g, ' ').trim();
   }
   if (hook) {
-    const why = whyNotOpening(hook, known), weak = [...weakOpening(hook), ...(namesOne(hook) ? [] : [UNNAMED])], strange = arg('strange');
+    const why = whyNotOpening(hook, known), weak = [...weakOpening(hook), ...(namesOne(hook, storyText(known)) ? [] : [UNNAMED])], strange = arg('strange');
     if (why.length) refused.push(`the hook is not set on ${postId}: ${why.join('; ')}`);
     if (weak.length && !strange) refused.push(`the hook is not set on ${postId}: people leave openings like it. ${weak.join('; ')}. One thing happening that can be seen, 9 to 11 words; or --strange "why this one is different"`);
     if (weak.length && strange) console.log(`🟠 ${postId}: a weaker kind of opening, kept because: ${strange}`);
