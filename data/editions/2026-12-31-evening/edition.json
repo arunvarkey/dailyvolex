@@ -8785,25 +8785,21 @@
           "section": "business",
           "tier": "notable",
           "score": 7.8,
-          "photo": {
-            "path": "work/photos/business/own-2026-12-31-evening-business-1.jpg",
-            "credit": "Photo: Economic Times",
-            "license": "publisher",
-            "pageUrl": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-falls-for-ninth-year-as-oil-outflows-test-rbi-defences/articleshow/137197269.cms",
-            "query": "(the feed)",
-            "url": "https://img.etimg.com/photo/msid-137197269,imgsize-52326.cms",
-            "size": "1200×900",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “The rupee ends lower for the ninth year running”. The card carries the photograph published with the report.",
+          "backdrop": "chart",
+          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “The rupee ends lower for the ninth year running”.",
           "ours": "It ends 2026 about four per cent lower, after costly oil and foreign investors taking their money out.",
-          "revised": 2,
+          "revised": 3,
           "theirHeadline": "Rupee falls for ninth year as oil, outflows test RBI defences",
-          "ownHeadline": true
+          "ownHeadline": true,
+          "noPhoto": true,
+          "photoPassed": [
+            "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-falls-for-ninth-year-as-oil-outflows-test-rbi-defences/articleshow/137197269.cms",
+            "https://img.etimg.com/photo/msid-137197269,imgsize-52326.cms"
+          ],
+          "photoError": "no picture — the owner’s choice"
         }
       ],
       "posts": [
@@ -8818,7 +8814,7 @@
           ],
           "cover": "data/editions/2026-12-31-evening/business/1/slide-1.jpg",
           "small": "data/editions/2026-12-31-evening/business/1/small.jpg",
-          "drawn": "2026-12-31T12:13:23.535Z",
+          "drawn": "2026-12-31T12:15:37.020Z",
           "alts": "data/editions/2026-12-31-evening/business/1/alt.json",
           "caption": "data/editions/2026-12-31-evening/caption-business-1.txt",
           "commentOn": "",
@@ -10861,25 +10857,21 @@
           "section": "entertainment",
           "tier": "notable",
           "score": 7.65,
-          "photo": {
-            "path": "work/photos/entertainment/own-2026-12-31-evening-entertainment-1.jpg",
-            "credit": "Photo: The Hindu",
-            "license": "publisher",
-            "pageUrl": "https://www.thehindu.com/entertainment/movies/king-makers-issue-public-apology-for-controversial-durga-puja-scene-confirm-cbfc-recertification/article71875887.ece",
-            "query": "(the feed)",
-            "url": "https://th-i.thgim.com/public/entertainment/movies/czwbv1/article71875902.ece/alternates/LANDSCAPE_1200/Shah%20Rukh%20Khan%20in%20the%20now-deleted%20scene%20from%20%E2%80%98King%E2%80%99",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “The makers of King say sorry and cut a Durga Puja scene from the film”. The card carries the photograph published with the report.",
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “The makers of King say sorry and cut a Durga Puja scene from the film”.",
           "ours": "The makers of the Shah Rukh Khan film have cut the scene, and the film board has certified it again without it.",
-          "revised": 2,
+          "revised": 3,
           "theirHeadline": "‘King’ makers issue public apology for controversial Durga Puja scene, confirm CBFC recertification",
-          "ownHeadline": true
+          "ownHeadline": true,
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.thehindu.com/entertainment/movies/king-makers-issue-public-apology-for-controversial-durga-puja-scene-confirm-cbfc-recertification/article71875887.ece",
+            "https://th-i.thgim.com/public/entertainment/movies/czwbv1/article71875902.ece/alternates/LANDSCAPE_1200/Shah%20Rukh%20Khan%20in%20the%20now-deleted%20scene%20from%20%E2%80%98King%E2%80%99"
+          ],
+          "photoError": "no picture — the owner’s choice"
         }
       ],
       "posts": [
@@ -10896,7 +10888,7 @@
           ],
           "cover": "data/editions/2026-12-31-evening/entertainment/1/slide-1.jpg",
           "small": "data/editions/2026-12-31-evening/entertainment/1/small.jpg",
-          "drawn": "2026-12-31T12:13:43.405Z",
+          "drawn": "2026-12-31T12:15:47.196Z",
           "alts": "data/editions/2026-12-31-evening/entertainment/1/alt.json",
           "caption": "data/editions/2026-12-31-evening/caption-entertainment-1.txt",
           "commentOn": "",
@@ -11473,13 +11465,15 @@
     "INTERNATIONAL: no photo — no picture — the owner’s choice",
     "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
     "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "BUSINESS: no photo — no picture — the owner’s choice",
     "SPORTS: \"Sir Kane: Williamson is New Zealand’s second…\" — The headline keeps this as somebody’s account; Dawn states it as fact: “Williamson to receive knighthood in New Zealand New Year Honours”.",
+    "ENTERTAINMENT: no photo — no picture — the owner’s choice",
     "TECHNOLOGY: \"A cyberattack cost Australia’s biggest super…\" has only ONE newsroom behind it.",
     "TECHNOLOGY: \"A cyberattack cost Australia’s biggest super…\" — The headline says “massive” — a verdict on the event.",
     "TECHNOLOGY: no photo — no picture — the owner’s choice",
-    "7 of 30 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "5 of 30 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T12:14:42.022Z",
-  "revisedAt": "2026-12-31T12:14:56.482Z",
+  "revisedAt": "2026-12-31T12:15:42.105Z",
   "checkedAt": "2026-12-31T12:14:42.022Z"
 }
