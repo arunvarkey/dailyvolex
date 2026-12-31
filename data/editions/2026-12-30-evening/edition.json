@@ -8915,7 +8915,14 @@
               "page": "https://www.aciafrica.org/news/26263/vatican-releases-first-official-photos-of-max-the-papal-households-dog"
             }
           ],
-          "pagesAt": "2026-12-31T04:47:39.470Z"
+          "pagesAt": "2026-12-31T04:47:39.470Z",
+          "picturesKept": [
+            "https://i.cbc.ca/ais/9bf60acc-1b1b-4ded-8edf-903b1afda6d5,1798552332494/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C238%2C1443%2C811%29%3B",
+            "https://live-production.wcms.abc-cdn.net.au/7969f6747ef940bd7e4a2c797c9389a3?impolicy=wcms_crop_resize&cropH=3333&cropW=5000&xPos=0&yPos=416&width=1200&height=800",
+            "https://live-production.wcms.abc-cdn.net.au/8425a48da5e01aafe3fe0d0ba4dc8316?impolicy=wcms_crop_resize&cropH=720&cropW=1080&xPos=0&yPos=115&width=1200&height=800",
+            "https://www.aciafrica.org/images/36f12032-6058-4d97-8cc0-fec3e9a374bf_1798620700.jpg?w=1200&format=jpeg",
+            "https://cdn.ewtn.com/v1/d7f03088-1ac1-4d5a-90e3-cbac74dc4bb3"
+          ]
         },
         {
           "headline": "A pygmy hippo calf, brother of the famous Poppy, meets the public in Virginia",
@@ -11769,7 +11776,7 @@
           "coverKey": "1|The Vatican's puppy",
           "drawn": "2026-12-31T05:30:47.797Z",
           "seconds": 33,
-          "checked": null,
+          "checked": "2026-12-31T05:31:37.953Z",
           "motion": {
             "made": "2026-12-31T05:30:47.797Z",
             "script": "Max, six months old, was a gift from an anonymous donor, and the papal staff care for him together.",
@@ -11954,33 +11961,33 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 1,
+            "whole": true
           },
           "against": {
             "better": [
               "Shorter",
+              "More pictures",
               "Sharper pictures",
-              "Quicker cuts",
-              "A clearer voice",
-              "Fewer words on the cover",
-              "Plainer words",
-              "No shot that waits"
+              "A steadier speaking pace",
+              "Told as a story, one thing running into the next",
+              "No shot seen twice"
             ],
             "best": [
               "A quicker opening line",
-              "More pictures",
               "Bigger pictures",
+              "Quicker cuts",
               "Bigger words",
-              "A steadier speaking pace",
+              "A clearer voice",
+              "Fewer words on the cover",
               "A better ending",
-              "Told as a story, one thing running into the next",
               "Nothing too long for one breath",
+              "Plainer words",
               "An opening line that is not the headline again",
               "Nothing said twice",
               "An opening that fills the screen",
               "No empty moment after the opening line",
               "Numbers that stand out",
-              "No shot seen twice",
               "The person stays in the picture",
               "A whole story: what is new, and why it matters",
               "Numbers right from the moment they show",
@@ -11993,6 +12000,7 @@
               "Drawings on the story's own photograph",
               "Words you can read ahead of the voice",
               "Times said as people say them",
+              "No shot that waits",
               "What is new and why it matters, marked",
               "No picture too dark to see",
               "How many newsrooms it was checked against",
@@ -12011,7 +12019,8 @@
             "behind": [
               "Where and when, on the first picture"
             ]
-          }
+          },
+          "alone": "2026-12-31T05:31:37.953Z"
         },
         {
           "kind": "carousel",
