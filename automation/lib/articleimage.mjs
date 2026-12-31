@@ -103,7 +103,7 @@ const SHARE_CARD = /thenewsmill\.com\/tnm-og\//i;
    template for its social posts, a writer's profile picture. The Karnataka
    earthquake's Reel of 2026-12-22 cut to both ("…Social-Thumbnail-Template…",
    "5W1H-Profile-Pictures_Abhay…"). */
-const NOT_NEWS_BY_NAME = /(?:thumbnail[-_ ]?template|social[-_ ]?thumbnail|profile[-_ ]?pictures?|author[-_ ]?(?:bio[-_ ]?)?(?:photo|image|pic)|avatar)/i;
+const NOT_NEWS_BY_NAME = /(?:thumbnail[-_ ]?template|social[-_ ]?thumbnail|profile[-_ ]?pictures?|(?:^|\/)(?:img|images?|assets|static|public)\/(?:meta|og|share|social)(?:[-_]?(?:image|card|default))?\.(?:jpe?g|png|webp)$|author[-_ ]?(?:bio[-_ ]?)?(?:photo|image|pic)|avatar)/i;
 /* …and a picture its newsroom serves with a mark laid over it: Channel NewsAsia's address for a photograph names the layer,
    ".../fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/…", and it was on offer as the card of
    Bangladesh's unrest and opened its Reel (2026-12-29). A mark is never cut off a picture to use it; the picture is left.

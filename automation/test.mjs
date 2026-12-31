@@ -10080,6 +10080,12 @@ ok('and the word above the headline follows the desk',
         && A.imageUrlFrom(`<meta property="og:image" content="${marked}">`, 'https://www.bbc.com/news/articles/x') === plain
         && A.withoutItsMark('https://ichef.bbci.co.uk/news/1024/branded_sport/12ab/live/x.jpg') === 'https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/12ab/live/x.jpg';
     })());
+  ok('the picture a site keeps for sharing any page of it is its own name, not a photograph',
+    await (async () => {
+      const A = await import('./lib/articleimage.mjs');
+      return A.isFurniture('https://thenewregion.com/img/meta.jpg') && A.isFurniture('https://x.com/assets/og-image.png?v=2') && A.isFurniture('https://x.com/images/share.jpg')
+        && !A.isFurniture('https://www.garoweonline.com/storage/variants/105968-7f0d7502/og-top.jpg') && !A.isFurniture('https://i.cbc.ca/ais/d52789cd/full/max/0/default.jpg') && !A.isFurniture('https://x.com/2026/12/meta-lawsuit.jpg');
+    })());
   ok('a photograph served with a newsroom’s name and band across its foot is not used',
     await (async () => {
       const A = await import('./lib/articleimage.mjs');
