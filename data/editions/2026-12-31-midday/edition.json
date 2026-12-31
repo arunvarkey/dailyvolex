@@ -5924,16 +5924,16 @@
           "coverLine": "Two countries lose a trade deal",
           "hook": "Trump signed two African countries out of a trade deal.",
           "told": [
-            "From January 1, South Africa and Rwanda can no longer sell to the United States free of duty.",
-            "Cars, citrus fruit and wine from South Africa all went in that way.",
-            "Trump says neither of them meets its conditions, while the South African government wants to go on talking.",
+            "From January 1, Rwanda and South Africa can no longer sell to the United States free of duty.",
+            "Cars, citrus fruit and wine all went in that way.",
+            "He says neither of them meets its conditions, while the government in Pretoria wants to go on talking.",
             "Those exports had already fallen by more than half, to 1.7 billion dollars in 2025."
           ],
           "whole": {
-            "news": "From January 1, South Africa and Rwanda can no longer sell to the United States free of duty.",
+            "news": "From January 1, Rwanda and South Africa can no longer sell to the United States free of duty.",
             "matters": "Those exports had already fallen by more than half, to 1.7 billion dollars in 2025."
           },
-          "toldAt": "2026-12-31T08:41:03.334Z",
+          "toldAt": "2026-12-31T09:12:49.734Z",
           "looked": [
             {
               "say": "Donald Trump signed a proclamation on December 30, 2026 ending South Africa's and Rwanda's place in the African duty-free trade deal from January 1, 2027.",
@@ -5962,6 +5962,13 @@
                 "https://www.sanews.gov.za/south-africa/government-continues-engage-us-agoa",
                 "https://www.timeslive.co.za/news/2026-12-09-diversification-rebates-and-engagement-ramaphosa-unpacks-fix-for-agoa-ouster/"
               ]
+            },
+            {
+              "say": "South Africa's government in Pretoria says it wants to go on talking to the United States about the deal",
+              "from": [
+                "https://www.sanews.gov.za/south-africa/government-continues-engage-us-agoa",
+                "https://www.timeslive.co.za/news/2026-12-09-diversification-rebates-and-engagement-ramaphosa-unpacks-fix-for-agoa-ouster/"
+              ]
             }
           ],
           "ask": "Who loses most when a trade deal ends?",
@@ -5978,7 +5985,7 @@
           "scenes": [
             {
               "say": 1,
-              "word": "Rwanda",
+              "word": "Africa",
               "stay": true,
               "kind": "map",
               "map": "world",
@@ -6003,7 +6010,7 @@
             },
             {
               "say": 2,
-              "word": "wine",
+              "word": "went",
               "stay": true,
               "kind": "list",
               "title": "What South Africa sold",
@@ -6016,6 +6023,21 @@
                 },
                 {
                   "label": "Wine"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "conditions",
+              "stay": true,
+              "kind": "list",
+              "title": "What each side says",
+              "items": [
+                {
+                  "label": "Trump: conditions not met"
+                },
+                {
+                  "label": "Pretoria: wants to keep talking"
                 }
               ]
             },
@@ -6056,13 +6078,16 @@
             }
           ],
           "photoPassed": [
-            "https://www.timeslive.co.za/resizer/v2/EZIKDD3WVJCD5P47DG6RFZJGMU.jpg?smart=true&auth=495431179447f3e9af8c72693e7afe867c6acd1c205a13f4bb7ddca659530213&width=1200&height=630"
+            "https://www.timeslive.co.za/resizer/v2/EZIKDD3WVJCD5P47DG6RFZJGMU.jpg?smart=true&auth=495431179447f3e9af8c72693e7afe867c6acd1c205a13f4bb7ddca659530213&width=1200&height=630",
+            "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/31/thumbs_b_c_277131cac7b5239ff248ad66e26a735a.jpg"
           ],
           "photoPassedLooks": [
             "6f2f6ea28f67e7e6",
-            "cfcece686fe9e1c5"
+            "cfcece686fe9e1c5",
+            "476eefa426362411",
+            "c7cf6f2767e7c21a"
           ],
-          "revised": 1,
+          "revised": 3,
           "openWith": "6e3d79c4",
           "pictureAt": [
             {
@@ -6073,7 +6098,7 @@
             {
               "match": "662537310",
               "say": 3,
-              "word": "Trump"
+              "word": "He"
             },
             {
               "match": "d889cb0f",
@@ -10097,6 +10122,6 @@
     "8 of 27 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T08:25:28.128Z",
-  "revisedAt": "2026-12-31T09:11:45.568Z",
+  "revisedAt": "2026-12-31T09:12:49.734Z",
   "checkedAt": "2026-12-31T08:25:28.128Z"
 }
