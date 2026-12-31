@@ -200,6 +200,8 @@ The rules below win over them, and nothing is ever made up.
     discount is real" (72 to 91). A question only where the thing itself is strange: "How did an Indian insect get into this 700-year-old book?"
   - **Five signs of an opening people leave** (29 December 2026, 57 of ours): it asks, it says "you", it is under nine words, nothing happens in it, it begins
     on "This", "Its", "There was". With none of them 45 in 100 left (24 Reels); with one or more, 57 (33). `told.mjs` refuses them (`--strange "why"` keeps one).
+  - **The opening says where, or who** (31 December 2026, 81 of ours): of those that named a place or somebody 43 in 100 left, of those that named
+    none 50, in every desk alike. `told.mjs` refuses one that names none (`--strange "why"` keeps it).
   - **Real film beats photographs** (the same day; 79 films of 35 big pages, their best and their usual): the best are not said faster (158 words a minute, 179) nor cut
     quicker; something real moves in them. `.github/films-now` looks for film that anybody may use (NASA's, Wikimedia's), its sheet is looked at, and
     `scenes.mjs --film "address|from|seconds"` opens the Reel on it. Look for it for every story of space, weather, the sea, animals and big events abroad.

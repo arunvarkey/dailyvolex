@@ -11,6 +11,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { commonOf, notMeasured } from './lib/performance.mjs';
 import { weakOpening } from './lib/ours.mjs';
+import { namesOne } from './lib/named.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), at = process.argv.indexOf('--best'), best = at > 0 ? Number(process.argv[at + 1]) || 10 : 10;
 const rows = (JSON.parse(readFileSync(join(ROOT, 'data/ledger.json'), 'utf8')).posted || []).filter(r => r.kind === 'video');
 /* Whether people stay is what Instagram goes by (28 December 2026, the first 115 Reels it told us of): each is shown to about 110 people;
@@ -32,6 +33,11 @@ if (told.length) {
   for (const [name, is] of [['until 28 December, when they were chosen', r => day(r) <= '2026-12-28'], ['since', r => day(r) > '2026-12-28']]) {
     const p = told.filter(r => is(r) && r.made?.words && !r.made.drawn), ok = p.filter(r => !weakOpening(r.made.words).length), not = p.filter(r => weakOpening(r.made.words).length);
     if (p.length) console.log(`  openings, ${name}: with no weak sign ${mid(ok.map(left)) ?? '–'}% left (${ok.length}) · with one or more ${mid(not.map(left)) ?? '–'}% (${not.length})`);
+  }
+  // And the opening that names a place or somebody (lib/named.mjs), a rule since 31 December: does it hold on what comes after?
+  for (const [name, is] of [['until 30 December, when it was found', r => day(r) <= '2026-12-30'], ['since', r => day(r) > '2026-12-30']]) {
+    const p = told.filter(r => is(r) && r.made?.words && !r.made.drawn), yes = p.filter(r => namesOne(r.made.words)), no = p.filter(r => !namesOne(r.made.words));
+    if (p.length) console.log(`  openings, ${name}: naming a place or somebody ${mid(yes.map(left)) ?? '–'}% left (${yes.length}) · naming none ${mid(no.map(left)) ?? '–'}% (${no.length})`);
   }
   const g = told.filter(r => l.includes(day(r))).sort((a, b) => b.insights.views - a.insights.views);
   console.log('  the best:'); g.slice(0, 5).forEach(r => console.log(`   ${say(r)}`));

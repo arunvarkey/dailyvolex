@@ -49,7 +49,7 @@ Before writing, load where the session has them: `short-form-video-script`,
 `storytelling-and-narrative`, `hook-writer`, `reels-script`. Then:
 
 0. **What kept people, and what lost them** (CLAUDE.md, "What Instagram's numbers say"; `node automation/learnt.mjs --days 3` for the newest): one thing
-   happening that can be seen, named plainly, 9 to 11 words. "this", "an old number", "you will soon see" and "which … can you trust?" lost 7 to 9 in 10.
+   happening that can be seen, named plainly, 9 to 11 words. It names where or who (43 in 100 leave, 50 where nobody and nowhere is named: 31 December), and has a turn where it can ("…, and had to turn back"). "this", "an old number", "you will soon see" and "which … can you trust?" lost 7 to 9 in 10.
 1. **Five hooks of different kinds** — a surprise, a question, a number, a
    person, a turn. Keep the one a stranger must hear the end of. 11 words or
    fewer, true, not the headline.

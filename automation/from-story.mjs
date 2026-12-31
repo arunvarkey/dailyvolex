@@ -26,6 +26,7 @@ import { storyOf, whyNoCamera, whyNotComplete, whyNotFit, whyNotNew } from './li
 import { tapFor } from './lib/auto.mjs';
 import { scriptShort, saidShort } from './lib/better.mjs';
 import { toLookUp, weakOpening } from './lib/ours.mjs';
+import { namesOne, UNNAMED } from './lib/named.mjs';
 import { DESKS } from './lib/sections.mjs';
 import { serve, drawPost, renderOptions } from './render.mjs';
 
@@ -47,7 +48,7 @@ async function main() {
   for (const s of given) {
     const desk = DESKS.find(d => d.id === s.section), why = [...whyNotComplete(s), ...whyNoCamera(s)];
     if (!desk) why.push(`“${s.section}” is not a desk: ${DESKS.map(d => d.id).join(', ')}`);
-    if (!why.length) { const story = storyOf(s, now); if (s.cards) story.noReel = String(s.cards).trim(); why.push(...whyNotFit(s, story, kit), ...whyNotNew(story, { posted, near: [...near, ...ready.map(r => r.story)], off })); why.push(...(s.strange ? [] : weakOpening(s.hook).map(w => `people leave openings like the hook: ${w} ("strange": why this one is different)`))); if (!why.length) ready.push({ desk, story }); }
+    if (!why.length) { const story = storyOf(s, now); if (s.cards) story.noReel = String(s.cards).trim(); why.push(...whyNotFit(s, story, kit), ...whyNotNew(story, { posted, near: [...near, ...ready.map(r => r.story)], off })); why.push(...(s.strange ? [] : weakOpening(s.hook).concat(namesOne(s.hook) ? [] : [UNNAMED]).map(w => `people leave openings like the hook: ${w} ("strange": why this one is different)`))); if (!why.length) ready.push({ desk, story }); }
     if (why.length) wrong.push(`${s.headline || '(no headline)'}\n    ${why.join('\n    ')}`);
   }
   for (const { story } of ready) {

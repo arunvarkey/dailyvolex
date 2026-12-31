@@ -4513,6 +4513,8 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
 
 288. **A place is written only where it is known to be true (31 December 2026).** "Gurez · December 31" stood on a digger clearing a road nobody had said was in Gurez, for the strap goes on the first photograph after the opening line, not on the one it was checked against; "Kashmir" had stood there an hour before. Both were seen on the frames, and each cost another making while 28 people lay dead and the news waited. `strapTrue()` now leaves the strap off unless that photograph is the one the Reel opened on, or the one it was named for: `scenes.mjs --where "Place · day|part of its address"`.
 
+289. **The opening says where, or who (31 December 2026, the day's one change).** 124 Reels read: one is shown to about 125 people, 52 in 100 leave within three seconds, 1.6 in 100 like it, nobody answers. Of the 81 photographed ones with their opening line kept, those that named a place or somebody lost 43 in 100 by the third second and 7 of 26 went past 250 views; those that named none lost 50, and 6 of 55 did. It held in all four desks with enough to count (India 45 against 53, the world 44 against 50, sport 42 against 47, science 35 against 46). Two halves with a turn ("…, and had to turn back") lost 45 against 50 and were watched 8.9 seconds against 7.5: wanted, not asked for by the tool. `namesOne()` (`lib/named.mjs`): `told.mjs` and `from-story.mjs` refuse an opening that names none, unless `--strange` says why; `learnt.mjs` says every day whether it still holds on what came after, for the groups are small.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

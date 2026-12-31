@@ -13332,6 +13332,11 @@ ok('and the word above the headline follows the desk',
   ok('an opening where one thing happens, in nine words or more, is taken', ['They dug in Tamil Nadu, and found stairs going down.', 'The snow came down on their houses in the night.', 'A camera in the forest caught something black in the night.', 'Two tiger cubs were found dead in a mustard field.'].every(h => !weak(h).length));
   ok('one that asks, speaks of “you”, is short, has nothing happen or points at nothing says so', weak('How do you get out of Kashmir today?').length === 4 && weak('These Santas came by sea.').length === 2 && weak('Until now, every UN leader has been a man.').length === 2 && weak('They need a hundred more beds in the old hospital.').length === 1);
   ok('and it is refused, unless somebody says why this one is different', /weak\.length && !strange\) refused\.push/.test(told) && /s\.strange \? \[\] : weakOpening/.test(hand));
+  ok('an opening names a place or somebody, or says why it does not: fewer leave, in every desk', await (async () => {
+    const { namesOne: n, UNNAMED } = await import('./lib/named.mjs'), learnt = readFileSync(new URL('./learnt.mjs', import.meta.url), 'utf8');
+    return ['They dug in Tamil Nadu, and found stairs going down.', 'Cuba badly needs fuel, and this diesel never got there.', 'She went to Sri Lanka and back without a map.', "He ran Kerala's civil service, and wrote songs for its films."].every(n)
+      && !['Five minutes were enough to change their minds.', 'On Christmas Eve, it rained until the hillsides came down.', 'In January she won, and in December she lost.', 'You will soon see if that discount is real.', ''].some(n)
+      && /namesOne\(hook\) \? \[\] : \[UNNAMED\]/.test(told) && /namesOne\(s\.hook\) \? \[\] : \[UNNAMED\]/.test(hand) && /naming a place or somebody/.test(learnt) && /50 in 100/.test(UNNAMED); })());
   ok('everything wrong with a telling is said in one go, and nothing of it is kept', /const refused = \[\];/.test(told) && (told.match(/refused\.push\(/g) || []).length >= 6 && /if \(refused\.length\) throw new Error\(refused\.length > 1 \? `nothing is kept/.test(told) && told.indexOf('if (refused.length) throw') < told.indexOf('await saveInPlace(ROOT, edition)') && !/if \(why\.length\) throw new Error\(`the (?:cover|hook|question)/.test(told));
 }
 
