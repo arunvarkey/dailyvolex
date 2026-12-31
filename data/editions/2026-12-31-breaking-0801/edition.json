@@ -1,0 +1,480 @@
+{
+  "id": "2026-12-31-breaking-0801",
+  "kind": "breaking",
+  "builtAt": "2026-12-31T08:01:40.855Z",
+  "pool": 1993,
+  "feedErrors": [
+    "france24: HTTP 403",
+    "pti: HTTP 429",
+    "gnews-sports: HTTP 429"
+  ],
+  "refusals": {
+    "read": 1993,
+    "published": 1,
+    "refused": 1738,
+    "consideredNotChosen": 254,
+    "byRule": {
+      "older than the window": {
+        "count": 1653,
+        "samples": [
+          {
+            "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
+            "source": "BBC News"
+          },
+          {
+            "title": "Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack",
+            "source": "BBC News"
+          },
+          {
+            "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
+            "source": "BBC News"
+          },
+          {
+            "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+            "source": "BBC News"
+          },
+          {
+            "title": "Bishop says more than 30 Christians beheaded in Mozambique",
+            "source": "BBC News"
+          },
+          {
+            "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+            "source": "BBC News"
+          },
+          {
+            "title": "California's Rose Parade postponed for first time ever over relentless storm",
+            "source": "BBC News"
+          },
+          {
+            "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 61,
+        "samples": [
+          {
+            "title": "From Gucci to Abercrombie, corporate bosses' remarks that backfired",
+            "source": "Reuters"
+          },
+          {
+            "title": "On the streets of Sudan, hopes of unity fade as war barrels into 2027",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Cape Verde, Antonelli, Valkyries and more: Top six sports moments of 2026",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "I study war for a living. Here’s why I’m hopeful about 2027",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Wildcats breed in English countryside for first time in more than a century",
+            "source": "The Guardian"
+          },
+          {
+            "title": "AI-fuelled cyberattacks put the world on alert",
+            "source": "The Financial Express"
+          },
+          {
+            "title": "SCMP Plus previews what’s ahead in 2027",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Foreign tourists’ craving for Seoul’s bakeries whips up US$35 million windfall",
+            "source": "South China Morning Post"
+          }
+        ]
+      },
+      "not news": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "Thursday briefing: What was it like to report on the biggest stories of 2026?",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Jammu and Kashmir avalanche LIVE: Dozens feared buried as massive avalanche strikes Gurez area of Bandipora district",
+            "source": "The Hindu"
+          },
+          {
+            "title": "FTSE 100 heads for 10% gain in 2026 after positive year for global markets – business live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Indonesian Small-Business Owner Bucks Viral Drink Trends with a Traditional Family Recipe",
+            "source": "ANI News"
+          },
+          {
+            "title": "Who am I? Plus today's other quizzes",
+            "source": "BBC Sport"
+          },
+          {
+            "title": "Brisbane Heat v Hobart Hurricanes: match preview",
+            "source": "cricket.com.au"
+          },
+          {
+            "title": "Melbourne Renegades v Sydney Sixers: match preview",
+            "source": "cricket.com.au"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "Cuba is no Venezuela",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Newsmakers of 2026",
+            "source": "The Hindu"
+          },
+          {
+            "title": "SIR: What Counts",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "FX Daily Snapshot",
+            "source": "MUFG Research"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "TGT-PGT row: Rahul accuses Uttar Pradesh government of ruining students' future; Akhilesh says youth disillusioned",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Arunachal CM Pema Khandu urges people to protect Donyi Polo faith, traditions",
+            "source": "India Today"
+          },
+          {
+            "title": "Health Minister JP Nadda inaugurates Heeraba Bhavan at BHU Trauma Centre",
+            "source": "Medical Dialogues"
+          },
+          {
+            "title": "Only One Medical College's MBBS Permission Withdrawn, Health Minister Tells Parliament",
+            "source": "Medical Dialogues"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Opinion: Opinion | Akhilesh Yadav Needs Congress - Even If He'd Like To Pretend He Doesn't",
+            "source": "NDTV"
+          },
+          {
+            "title": "The changing definition of business: Why building a sustainable business matters more than just making money",
+            "source": "Firstpost"
+          },
+          {
+            "title": "Susan Boyle: 'There's more to come - I want to sing the James Bond theme'",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Top 10 most-read articles of The Hindu in 2026",
+            "source": "The Hindu"
+          },
+          {
+            "title": "LiveLaw Supreme Court Weekly Digest: November 07-25, 2026",
+            "source": "LiveLaw"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Who is M Saikumar? Tamil Nadu Chief Secretary could get State Planning Commission vice-chairman post after retirement",
+            "source": "Mint"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Paradeep Parivahan, IFFCO Partner on Phosphogypsum Technology",
+            "source": "Machine Maker"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Top 10 tech trends for 2027: IBM predicts what's next for AI, jobs, quantum computing and cybersecurity",
+            "source": "Business Today"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 28,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 40,
+    "dw-world": 12,
+    "france24": 0,
+    "npr-world": 10,
+    "cbc-world": 5,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 0,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 6,
+    "newslaundry": 3,
+    "altnews": 10,
+    "gnews-wire": 15,
+    "gnews-newsminute": 7,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 0,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 19,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 27,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 6,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Massive avalanche strikes Gurez area of Bandipora district in Jammu and Kashmir",
+          "display": "Massive avalanche strikes Gurez area of Bandipora district in Jammu and Kashmir",
+          "original": "Massive avalanche strikes Gurez area of Bandipora district in Jammu and Kashmir",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Massive avalanche strikes Gurez area of Bandipora district in Jammu and Kashmir",
+                "link": "https://www.thehindu.com/news/national/jammu-and-kashmir/massive-avalanche-strikes-gurez-area-of-bandipora-district-in-jammu-and-kashmir/article71875809.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [
+                  "massive"
+                ],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Massive avalanche hits Jammu and Kashmir’s Gurez, rescue and relief ops underway: CM’s office",
+                "link": "https://www.hindustantimes.com/india-news/massive-avalanche-hits-jammu-and-kashmir-gurez-rescue-and-relief-ops-cm-omar-abdullah-casualties-death-toll-101798703056797.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "massive"
+                ],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Massive avalanche strikes J&K's Gurez; dozens feared buried under snow",
+                "link": "https://timesofindia.indiatimes.com/india/massive-avalanche-strikes-gurez-area-of-jammu-and-kashmir/articleshow/137192064.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "massive"
+                ],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline says “massive” — a verdict on the event. Every outlet carrying it uses wording like this.",
+              "The second card says “massive” — a verdict on the event. It is the outlet’s word."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Times of India · Hindustan Times",
+          "sourceNames": [
+            "The Hindu",
+            "Times of India",
+            "Hindustan Times"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Bennett, Coleman & Co",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "CM_JnK",
+              "url": "https://x.com/CM_JnK/status/2138538419097829542",
+              "page": "The Hindu",
+              "whose": "other"
+            }
+          ],
+          "link": "https://www.thehindu.com/news/national/jammu-and-kashmir/massive-avalanche-strikes-gurez-area-of-bandipora-district-in-jammu-and-kashmir/article71875809.ece",
+          "summary": "Omar Abdullah said he is closely monitoring the situation arising out of the massive avalanche at GG Sheikh village in Gurez",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Omar Abdullah said he is closely monitoring the situation arising out of the massive avalanche at GG Sheikh village in Gurez"
+          ],
+          "readFrom": "The Hindu",
+          "feedImage": "https://th-i.thgim.com/public/incoming/upgczy/article71875816.ece/alternates/LANDSCAPE_1200/Screenshot%202026-12-31%20131742.png",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/jammu-and-kashmir/massive-avalanche-strikes-gurez-area-of-bandipora-district-in-jammu-and-kashmir/article71875809.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/upgczy/article71875816.ece/alternates/LANDSCAPE_1200/Screenshot%202026-12-31%20131742.png"
+            },
+            {
+              "link": "https://timesofindia.indiatimes.com/india/massive-avalanche-strikes-gurez-area-of-jammu-and-kashmir/articleshow/137192064.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-137192279,imgsize-63376.cms"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/massive-avalanche-hits-jammu-and-kashmir-gurez-rescue-and-relief-ops-cm-omar-abdullah-casualties-death-toll-101798703056797.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2026/12/31/1600x900/PTI12-31-2026-000005B-0_1798703191783_bdll_1798703201988_nHJ8_c76d23b0-cc34-4e63-ae02-a19bdfc184a2_FOeb.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNSXVTTjlMb1F3YTBzWnA1NlZFbjNQeEtTXzdOZmVsNVJEREZOYWtNRC1PaEQ0UDFucmZSR2x3aDdQcGgwQmFQanFhc2JQdmJYVkZJMG9JdVRSaW41MzA0bkFoLXJ1U1M0QVVqM3JNY3c3TDBRRk9kLUp3QzV2cmM2TWFTRjhpcUl6NWNIWEdLZC00c2tFREhGYmZ0TmtRYjhlUDNlQ3VrMG5SVjJGaWdVNlc4Q1B6cVFhUFRHNlEzQnFtNkU?oc=5",
+              "source": "The Times of India",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-31T07:54:19.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 17.6,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/jammu-and-kashmir/massive-avalanche-strikes-gurez-area-of-bandipora-district-in-jammu-and-kashmir/article71875809.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/upgczy/article71875816.ece/alternates/LANDSCAPE_1200/Screenshot%202026-12-31%20131742.png",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Massive avalanche strikes Gurez area of Bandipora district in Jammu and Kashmir”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Massive avalanche strikes Gurez area of Bandipora district in Jammu and Kashmir",
+          "files": [
+            "data/editions/2026-12-31-breaking-0801/india/1/slide-1.jpg",
+            "data/editions/2026-12-31-breaking-0801/india/1/slide-2.jpg",
+            "data/editions/2026-12-31-breaking-0801/india/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2026-12-31-breaking-0801/india/1/slide-1.jpg",
+          "small": "data/editions/2026-12-31-breaking-0801/india/1/small.jpg",
+          "drawn": "2026-12-31T08:01:46.327Z",
+          "alts": "data/editions/2026-12-31-breaking-0801/india/1/alt.json",
+          "caption": "data/editions/2026-12-31-breaking-0801/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Massive avalanche strikes Gurez area of Band…\" — The headline says “massive” — a verdict on the event. Every outlet carrying it uses wording like this.",
+    "\"Massive avalanche strikes Gurez area of Band…\" — The second card says “massive” — a verdict on the event. It is the outlet’s word.",
+    "Feeds that failed: france24: HTTP 403; pti: HTTP 429; gnews-sports: HTTP 429",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
