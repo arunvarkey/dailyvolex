@@ -3634,7 +3634,7 @@
         },
         {
           "headline": "One man and a hilltop signal: how news of the Gurez avalanche got out",
-          "display": "One man and a hilltop signal: how news of the Gurez avalanche got out",
+          "display": "How the world heard of a buried Kashmir village: one man on a hilltop",
           "original": "J&K avalanche: Zero signal, blocked roads, 3km of deep snow—how one man broke the silence on Gurez’s deadly disaster",
           "truncated": false,
           "lostAttribution": false,
@@ -3691,22 +3691,23 @@
           "score": 10,
           "addedAt": "2026-12-31T15:49:35.205Z",
           "layout": "breaking",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “One man and a hilltop signal: how news of the Gurez avalanche got out”.",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “How the world heard of a buried Kashmir village: one man on a hilltop”.",
           "ours": "The avalanche hit GG Sheikh in Gurez on December 27, and word got out only on December 31, when he found a phone signal.",
           "ownHeadline": true,
           "coverLine": "Three kilometres to a signal",
           "hook": "A Gurez survivor walked nearly three kilometres to call for help.",
           "told": [
             "An avalanche had buried his village on December 27, and with the phones dead nobody outside knew.",
-            "He reached a hilltop with a signal, and so the news got out four days later.",
-            "That day people from Gurez protested in Srinagar, saying no rescue team had got there.",
-            "Officials say heavy snow held them back, and by that night 31 bodies had been found and 25 people were missing."
+            "He found a signal on a hilltop, and so the news got out four days late.",
+            "People from Gurez protested in Srinagar that day, saying no rescue team had come.",
+            "Officials say heavy snow held them back.",
+            "By that night 31 bodies had been found, and 25 people were missing."
           ],
           "whole": {
-            "news": "He reached a hilltop with a signal, and so the news got out four days later.",
-            "matters": "That day people from Gurez protested in Srinagar, saying no rescue team had got there."
+            "news": "He found a signal on a hilltop, and so the news got out four days late.",
+            "matters": "People from Gurez protested in Srinagar that day, saying no rescue team had come."
           },
-          "toldAt": "2026-12-31T15:49:35.205Z",
+          "toldAt": "2026-12-31T16:15:34.826Z",
           "looked": [
             {
               "say": "A survivor walked nearly three kilometres through deep snow to a hilltop with a phone signal and reached the local MLA, who told the Chief Minister on December 31, 2026.",
@@ -3746,12 +3747,12 @@
           ],
           "send": "someone in Kashmir",
           "picturePages": [
-            "now:https://www.theweek.in/news/india/2026/12/31/jammu-and-kashmir-avalanche-survivor-trek.html",
-            "now:https://www.asianage.com/nation/gurez-avalanche-residents-protest-in-srinagar-allege-failure-of-administration-2018907",
-            "now:https://www.freepressjournal.in/india/jk-avalanche-residents-protest-in-srinagar-as-gurez-toll-reaches-28-allege-no-ndrf-team-has-reached-site",
-            "now:https://greaterkashmir.com/kashmir/gurez-avalanche-may-have-gone-undetected-for-days-amid-communication-blackout-12970364",
-            "now:https://www.deccanherald.com/india/jammu-and-kashmir/a-desperate-cry-for-help-from-gurez-kashmirs-mountain-villages-and-their-winter-fears-4273630",
-            "now:https://english.varthabharati.in/india/j-k-avalanche-gurez-residents-claim-no-ndrf-team-has-reached-affected-area-protest-against-govt-lg-2303120"
+            "now:https://www.aljazeera.com/wp-content/uploads/2026/12/2026-12-31T113812Z_1981621928_RC2YIPADJWOR_RTRMADP_3_ASIA-WEATHER-INDIA-1798719195.jpg",
+            "now:https://snowbrains.com/kashmir-avalanche-gurez-village-december-2026/",
+            "now:https://www.downtoearth.org.in/natural-disasters/kashmir-avalanche-leaves-gurez-village-buried-dozens-feared-dead",
+            "now:https://www.brecorder.com/news/40456169",
+            "now:https://english.varthabharati.in/india/j-k-avalanche-gurez-residents-claim-no-ndrf-team-has-reached-affected-area-protest-against-govt-lg-2303120",
+            "now:https://greaterkashmir.com/kashmir/gurez-avalanche-may-have-gone-undetected-for-days-amid-communication-blackout-12970364"
           ],
           "scenes": [
             {
@@ -3775,12 +3776,11 @@
               "kind": "number",
               "big": "3 km",
               "small": "nearly, through deep snow",
-              "icon": "snowflake",
-              "stay": true
+              "icon": "snowflake"
             },
             {
               "say": 3,
-              "word": "protested",
+              "word": "rescue",
               "kind": "years",
               "items": [
                 {
@@ -3791,10 +3791,11 @@
                   "y": "December 31",
                   "t": "People protest in Srinagar"
                 }
-              ]
+              ],
+              "stay": true
             },
             {
-              "say": 4,
+              "say": 5,
               "word": "31",
               "kind": "list",
               "title": "By the night of December 31",
@@ -3825,7 +3826,23 @@
               "url": "https://media.assettype.com/deccanherald%2F2026-12-31%2Fjp8pxqp9%2Fava.jpg?rect=0%2C29%2C1200%2C630&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop",
               "page": "https://www.deccanherald.com/india/jammu-and-kashmir/a-desperate-cry-for-help-from-gurez-kashmirs-mountain-villages-and-their-winter-fears-4273630"
             }
-          ]
+          ],
+          "revised": 2,
+          "pagesAt": "2026-12-31T16:15:34.961Z",
+          "pictureAt": [
+            {
+              "match": "2133591-capture",
+              "say": 3,
+              "word": "people"
+            },
+            {
+              "match": "RC2YIPADJWOR",
+              "say": 4,
+              "word": "officials"
+            }
+          ],
+          "where": "none",
+          "openWith": "ava.jpg"
         }
       ],
       "posts": [
@@ -4399,7 +4416,7 @@
         {
           "kind": "carousel",
           "id": "india-20",
-          "story": "One man and a hilltop signal: how news of the Gurez avalanche got out",
+          "story": "How the world heard of a buried Kashmir village: one man on a hilltop",
           "files": [
             "data/editions/2026-12-31-evening/india/20/slide-1.jpg",
             "data/editions/2026-12-31-evening/india/20/slide-2.jpg",
@@ -4408,7 +4425,7 @@
           ],
           "cover": "data/editions/2026-12-31-evening/india/20/slide-1.jpg",
           "small": "data/editions/2026-12-31-evening/india/20/small.jpg",
-          "drawn": "2026-12-31T15:49:39.848Z",
+          "drawn": "2026-12-31T16:15:29.778Z",
           "alts": "data/editions/2026-12-31-evening/india/20/alt.json",
           "caption": "data/editions/2026-12-31-evening/caption-india-20.txt",
           "commentOn": "",
@@ -4419,7 +4436,7 @@
           "kind": "video",
           "id": "india-20-moving",
           "of": "india-20",
-          "story": "One man and a hilltop signal: how news of the Gurez avalanche got out",
+          "story": "How the world heard of a buried Kashmir village: one man on a hilltop",
           "files": [
             "data/editions/2026-12-31-evening/india/20/moving.mp4"
           ],
