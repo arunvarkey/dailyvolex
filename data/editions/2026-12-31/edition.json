@@ -4643,7 +4643,33 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "where": "none"
+          "where": "none",
+          "moving": {
+            "at": "2026-12-31T05:16:30.251Z",
+            "made": "world-9-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://thedefensepost.com/wp-content/uploads/2026/12/iran-hormuz-tankers-mines.jpg",
+              "page": "https://thedefensepost.com/2026/12/30/iran-hormuz-tankers-mines/",
+              "file": true
+            },
+            {
+              "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTRmZjBlMzQwLTAyOWItMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
+              "page": "https://www.tribuneindia.com/news/world/tanker-hit-by-projectile-in-strait-of-hormuz-ukmto-reports-crew-safe",
+              "file": true
+            },
+            {
+              "url": "https://www.marineinsight.com/wp-content/uploads/2026/12/LPG-Tanker-hit.jpg",
+              "page": "https://www.marineinsight.com/lpg-tanker-indian-seafarers-projectile-strait-hormuz/",
+              "file": true
+            },
+            {
+              "url": "https://images.marinelink.com/images/maritime/w800/wojciech-wrzesie-175626.jpeg",
+              "page": "https://www.marinelink.com/news/lng-tanker-hit-hormuz-iran-reports-two-545066",
+              "file": true
+            }
+          ]
         }
       ],
       "posts": [
@@ -4779,6 +4805,210 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-9-moving",
+          "of": "world-9",
+          "story": "Iran and the United States give two accounts of ships burning near Hormuz",
+          "files": [
+            "data/editions/2026-12-31/world/9/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-31/world/9/moving-cover.jpg",
+          "poster": "data/editions/2026-12-31/world/9/moving-cover.jpg",
+          "small": "data/editions/2026-12-31/world/9/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-31/caption-world-9-moving.txt",
+          "alts": "",
+          "coverKey": "1|The Hormuz fires",
+          "drawn": "2026-12-31T05:16:30.251Z",
+          "seconds": 37,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-31T05:16:30.251Z",
+            "script": "The office that tracks attacks on ships has confirmed no mine there, but does report tankers hit by projectiles.",
+            "headline": "Iran and the United States give two accounts of ships burning near Hormuz",
+            "figures": [
+              "2"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 24,
+            "signOff": "Follow us for more.",
+            "asked": "[null,null,null,{\"where\":\"none\"}]",
+            "send": "someone with family at sea",
+            "better": [
+              "A drawing that names somebody stays up until the voice has finished with them",
+              "An app or a company is not taken for a person, so its own photographs can be shown",
+              "A picture library's photograph is not taken for one of the news",
+              "An old photograph is marked FILE even where its address hides its date",
+              "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
+            ],
+            "measured": {
+              "shot": 3.29,
+              "wpm": 175,
+              "sharp": 800,
+              "asks": 2,
+              "mine": 0.48,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 3.85,
+              "quiet": false
+            },
+            "hook": "Iran said six tankers caught fire near Hormuz in one day.",
+            "heard": 0.9721804511278197,
+            "look": "paper",
+            "mood": "conflict",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.8,
+                1
+              ],
+              [
+                8.1,
+                2
+              ],
+              [
+                9.9,
+                4
+              ],
+              [
+                12.6,
+                5
+              ],
+              [
+                15.9,
+                3
+              ],
+              [
+                18.9,
+                0
+              ],
+              [
+                21.3,
+                1
+              ],
+              [
+                24.1,
+                6
+              ],
+              [
+                27.4,
+                6
+              ],
+              [
+                30.7,
+                7
+              ],
+              [
+                32.9,
+                7
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              5.2,
+              11.2,
+              17.7,
+              23,
+              29.7
+            ],
+            "narration": "Iran said six tankers caught fire near Hormuz in one day. Its forces said the ships had switched off their trackers, entered waters it forbids, and hit mines. The United States has called such claims a lie, and the office that tracks attacks at sea has confirmed no mine. What it did report was a tanker struck by something unknown, with everyone on board safe. Five Indians were on a gas carrier hit in the same strait days before Christmas, all of them unharmed. Before the crisis, about nine-tenths of the cooking gas India bought abroad came that way.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "mines",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "om",
+                    "label": "Strait of Hormuz",
+                    "ll": [
+                      26.57,
+                      56.25
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "lie",
+                "kind": "list",
+                "title": "Two accounts",
+                "items": [
+                  {
+                    "label": "Iran: the ships hit mines"
+                  },
+                  {
+                    "label": "The US: that is a lie"
+                  },
+                  {
+                    "label": "Mines confirmed so far: none"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "gas",
+                "kind": "number",
+                "big": "5 Indians",
+                "small": "on a gas tanker, all unharmed",
+                "icon": "ship"
+              },
+              {
+                "say": 5,
+                "word": "nine-tenths",
+                "kind": "number",
+                "big": "About 90%",
+                "small": "of the cooking gas India imported",
+                "icon": "flame"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://thedefensepost.com/wp-content/uploads/2026/12/iran-hormuz-tankers-mines.jpg",
+                "pageUrl": "https://thedefensepost.com/2026/12/30/iran-hormuz-tankers-mines/",
+                "look": "cfcec7c3c387e3e3",
+                "middle": "8f9f93888183c141",
+                "file": true
+              },
+              {
+                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTRmZjBlMzQwLTAyOWItMTFmMi05MjEwLWQ5NDI5ZGU4MWRmNi5qcGc=",
+                "pageUrl": "https://www.tribuneindia.com/news/world/tanker-hit-by-projectile-in-strait-of-hormuz-ukmto-reports-crew-safe",
+                "look": "3f0fc767bb7fbf9f",
+                "middle": "3f0f87e73adf5f3f",
+                "file": true
+              },
+              {
+                "url": "https://www.marineinsight.com/wp-content/uploads/2026/12/LPG-Tanker-hit.jpg",
+                "pageUrl": "https://www.marineinsight.com/lpg-tanker-indian-seafarers-projectile-strait-hormuz/",
+                "look": "020c0818f0f0e0e0",
+                "middle": "02020608d8c8c880",
+                "file": true
+              },
+              {
+                "url": "https://images.marinelink.com/images/maritime/w800/wojciech-wrzesie-175626.jpeg",
+                "pageUrl": "https://www.marinelink.com/news/lng-tanker-hit-hormuz-iran-reports-two-545066",
+                "look": "0f07071f1f1f173e",
+                "middle": "0707071fbb3d3b3f",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -6233,6 +6463,6 @@
     "5 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T04:59:24.637Z",
-  "revisedAt": "2026-12-31T04:58:40.949Z",
+  "revisedAt": "2026-12-31T05:16:30.251Z",
   "checkedAt": "2026-12-31T04:59:24.637Z"
 }
