@@ -621,7 +621,9 @@ export function shotPlan(tl, pictures = 1) {
     /* …and never once its sentence is over: "63 brought out" had missed its place, and stood there two sentences later as the voice said
        that three had died somewhere else (Dras, 2026-12-26). A drawing not shown is a fault that is seen (`neverShown`); a number over
        the wrong words is a lie. */
-    const past = i => { const sc = list[i]?.scene; return !!sc && at >= (tl.voice?.partsAt?.[sc.say + 1] ?? tl.endAt) - 0.05; };
+    /* …nor a photograph set on words of a sentence: a protester's face, set on "People from Gurez protested", came on as the voice said
+       "Officials blame the snow", for a drawing had held two photographs back (31 December 2026, seen before it was sent). */
+    const past = i => { const sc = list[i]?.scene || (list[i]?.cue?.say ? list[i].cue : null); return !!sc && at >= (tl.voice?.partsAt?.[sc.say + 1] ?? tl.endAt) - 0.05; };
     const due = list.map((_, i) => i).filter(i => !shown.has(i) && said[i] != null && said[i] <= at + 1e-6 && !past(i));
     /* A drawing whose own word is being said comes in now, whatever photograph has been waiting longer: Rizwan's 1,326 came
        two shots late, and stood on the screen as the voice said Kishan's 1,343 (2026-12-24). */
@@ -674,6 +676,9 @@ export function shotPlan(tl, pictures = 1) {
     // …or until the next drawing of the same sentence is due, whose own word came too soon after for a cut of its own.
     if (over != null && list.some((p, j) => p?.scene?.say === on.say && !shown.has(j) && said[j] != null && said[j] <= c.at + 1e-6)) { push(c.at); continue; }
     if (over != null && c.at < over - 0.05) continue;
+    /* A photograph set on words that were said while another shot was still too new to leave comes in as soon as it may, while its own
+       sentence is on: it was passed over for the next drawing, and never seen (31 December 2026). */
+    if (list.some((p, j) => p?.cue?.say && !shown.has(j) && said[j] != null && said[j] <= c.at + 1e-6 && c.at < overAt(p.cue.say) - 0.66)) { push(c.at); continue; }
     // A caption a breath early is as good: cuts land on a caption, and they come every second or two.
     const scene = list[cuts[cuts.length - 1].pic]?.scene, hold = scene ? holdOf(scene) : aim, after = (tl.captions || [])[i + 1]?.at ?? tl.endAt;
     if (c.at - last >= hold - 0.25 || (after - last > SHOT_MOST && c.at - last >= (scene ? hold - 0.7 : SHOT_LEAST))) push(c.at);
@@ -685,6 +690,17 @@ export function shotPlan(tl, pictures = 1) {
 /* …and those that came on once their own sentence was over (a moment early, as the opening line ends, is no harm). `partsAt`: when each
    sentence begins, the opening line first. Pure. */
 export const outOfPlace = (m, partsAt) => { const n = (m?.pictures || []).length; return !partsAt?.length ? [] : (m?.shown || []).filter(([at, i], k, all) => { const sc = (m.scenes || [])[i - n]; return sc && all[k - 1]?.[1] !== i && at >= (partsAt[sc.say + 1] ?? Infinity) - 0.05; }).map(([, i]) => m.scenes[i - n]); };
+/* The photographs set on a sentence (scenes.mjs --at) that are not on the screen for two thirds of a second of it: `elsewhere` where one
+   was shown all the same, under words about somebody else. `cues`: the story's pictureAt. Pure. */
+export function notInTheirs(m, partsAt = [], cues = []) {
+  const shown = m?.shown || [], pics = m?.pictures || [];
+  if (!shown.length || !partsAt?.length) return [];
+  return (cues || []).filter(c => c.say >= 1 && partsAt[c.say] != null).map(c => {
+    const i = pics.findIndex(p => String(p?.url || '').includes(c.match)); if (i < 0) return null;
+    const from = partsAt[c.say], to = partsAt[c.say + 1] ?? Infinity, on = shown.map(([at, pic], k) => [at, shown[k + 1]?.[0] ?? Infinity, pic]).filter(x => x[2] === i);
+    return on.some(([a, b]) => Math.min(b, to) - Math.max(a, from) >= 0.66) ? null : { picture: i, say: c.say, word: c.word, elsewhere: on.length > 0 };
+  }).filter(Boolean);
+}
 export const neverShown = m => { const n = (m?.pictures || []).length, on = new Set((m?.shown || []).map(x => x[1])); return on.size ? (m?.scenes || []).filter((_, i) => !on.has(n + i)) : []; };
 /* A shot that runs past SHOT_MOST all the same is cut in two on the caption nearest its middle: a photograph to a nearer
    part of itself, a drawing to itself with another photograph behind it (`from`: when it began to be drawn). Pure. */

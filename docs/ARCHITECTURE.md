@@ -4531,6 +4531,13 @@ that line goes now, and `from-story.mjs` refuses one that would be drawn with no
      arrested by Sri Lankan Navy" was raised as breaking, a day after the arrests and hours after our card on them. By most of a
      story's headlines, a letter or an appeal to a government or a minister is words only (`A_LETTER`, lib/select.mjs).
 
+293. **A photograph set on a sentence stays in it.** (31 December) The Reel of the man who walked three kilometres to a phone signal set the
+protest in Srinagar on "People from Gurez protested". A drawing before it was still up, the photograph set on the sentence before that came first, and the
+protester's face arrived as the voice said "Officials blame the snow". It was seen by eye, before anybody was sent it. Three things now: a photograph whose
+sentence is over is not brought in on its cue (`past`, `shotPlan`), as a drawing never was; one whose word was said while the shot before it was too new to
+leave comes in as soon as that shot may be left; and the review says which photograph missed its sentence (`notInTheirs`), and `--checked` refuses a Reel
+where it is shown under another.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

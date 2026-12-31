@@ -68,7 +68,7 @@ import { fromElsewhere, countriesIn } from './lib/countries.mjs';
 import { seamOf } from './lib/seam.mjs';
 import { askX } from './lib/embed.mjs';
 import { pickFile, postNumber } from './lib/clip.mjs';
-import { LEAST_NAMED, sharpOnes, strapOn, strapTrue, HOOK_LIFT, neverShown, outOfPlace, stripsOf, STRIPS_W, STRIPS_H, signOffOf, cutFor, faceIn, askedOf, oldPicture, fromOlderPage, markedAt, newsroomsOf, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
+import { LEAST_NAMED, sharpOnes, strapOn, strapTrue, HOOK_LIFT, neverShown, notInTheirs, outOfPlace, stripsOf, STRIPS_W, STRIPS_H, signOffOf, cutFor, faceIn, askedOf, oldPicture, fromOlderPage, markedAt, newsroomsOf, clipForShot, CLIP_SHOT, forSpeech, pieces, alignWords, HEARD_ENOUGH, HEARD_TRIES, badlySaid, earOf } from './lib/motion.mjs';
 import { linesOf, explainTimeline, specOfFive, scriptOfFive, fiveCandidates, fiveStale, fiveIdOf, isFive,
   FIVE_FORM, FIVE_SHARE, MOST_PER_DAY as FIVE_PER_DAY } from './lib/explain.mjs';
 import { groupOf } from './lib/timing.mjs';
@@ -1592,7 +1592,7 @@ async function review() {
     const others = p.motion ? underAnother(m.pictures, m.shown, m.partsAt, story, whoLeads(p.motion.headline), n => countriesIn(n).size > 0) : [];
     const stands = [...others.filter(u => u.sure).map(u => `picture ${u.picture} is of ${u.who}, by its own name, and stands over words about somebody else: “${u.line.slice(0, 90)}” (scenes.mjs --at)`), ...(m.ear ? m.ear.bad : ['nobody has listened to it (automation/ear-setup.sh)']), ...(lost ? [`the picture it was to open on was not found: “${lost}” (scenes.mjs --pages another page of it, or --open another)`] : []), ...(m.heard != null && m.heard < HEARD_ENOUGH ? [`${Math.round(100 * m.heard)}% heard as it was made`] : []),
       ...(p.motion && !whole ? ['its story is not told whole'] : []), ...stillNone(story).map(l => `its caption still says that nobody was hurt: “${l.slice(0, 90)}” (headline.mjs --leave)`), ...(p.motion && whyStill(m) ? [whyStill(m)] : []), ...(p.motion && whyFew(m, story) ? [whyFew(m, story)] : []), ...(p.motion ? whyChoppy(story?.told).map(w => `it is read like a list: ${w}`) : []), ...(p.motion && !asTold(story, p) ? ['it was told again since'] : []),
-      ...(p.motion ? [...outOfPlace(m, m.partsAt).map(x => `a drawing stands over another sentence than its own: “${x.big || x.title || x.kind}”`), ...neverShown(m).map(x => `a drawing is never on the screen: “${x.big || x.title || x.kind}” (its word is too near another's: scenes.mjs --set with another word)`)] : []),
+      ...(p.motion ? [...outOfPlace(m, m.partsAt).map(x => `a drawing stands over another sentence than its own: “${x.big || x.title || x.kind}”`), ...neverShown(m).map(x => `a drawing is never on the screen: “${x.big || x.title || x.kind}” (its word is too near another's: scenes.mjs --set with another word)`), ...notInTheirs(m, m.partsAt, story?.pictureAt).map(x => `picture ${x.picture} was set on sentence ${x.say} (“${x.word}”) and is ${x.elsewhere ? 'shown only under another' : 'never shown'}: a drawing holds it back (scenes.mjs --at with another word, or fewer in that sentence)`)] : []),
       ...(side.ok ? [] : [`better than the last one posted in ${side.better.length} points, not five: still to better ${side.behind.join(', ')}`])];
     wrong += stands.length ? 1 : 0;
     say(`\n${stands.length ? '🔴' : '✅'} ${p.id} — ${p.seconds} s${m.ear ? `, ${Math.round(100 * m.ear.heard)}% heard` : ''}${out(p.id) ? ' (approved or posted: left as it is)' : ''}`);
@@ -1675,6 +1675,8 @@ async function checkedReels() {
       if (!asTold(story, p)) throw new Error(`${id}: it was told again since this film was made — it is made again first`);
       const choppy = whyChoppy(story.told);
       if (choppy.length) throw new Error(`${id}: it is told like a list, not a story — ${choppy.join('; ')}`);
+      const astray = passedBefore(p) ? [] : notInTheirs(p.motion, p.motion.partsAt, story?.pictureAt).filter(x => x.elsewhere);
+      if (astray.length) throw new Error(`${id}: picture ${astray[0].picture} was set on sentence ${astray[0].say} (“${astray[0].word}”) and is shown only under another: who is in it stands over words that are not about them`);
       if (whyStill(p.motion)) throw new Error(`${id}: ${whyStill(p.motion)}`);
       if (whyFew(p.motion, story) && !arg('anyway') && !passedBefore(p)) throw new Error(`${id}: ${whyFew(p.motion, story)}`);
       p.motion.whole = true;
