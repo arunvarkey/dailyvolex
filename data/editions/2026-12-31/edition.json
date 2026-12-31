@@ -2643,16 +2643,15 @@
           "coverLine": "Selling your old car",
           "hook": "India gave car owners ten days to change their minds.",
           "told": [
-            "From January 1, somebody who hands an old car to a dealer and files a form online can still take it back within that time, for free.",
-            "While it stands there the dealer answers for it, and after six months unsold the car becomes the dealer's own.",
-            "Owners also get an alert whenever one dealer passes it to another, which may happen no more than twice.",
-            "Old fines have to be paid first, because a dealer may not take a car with a pending challan or without valid insurance."
+            "From January 1, somebody who hands an old car to a dealer and files a form online can still take it back, free of charge.",
+            "If nobody buys it within six months, the ownership moves to the dealer.",
+            "Unpaid traffic fines have to be cleared first, and the insurance has to be valid, or the sale cannot begin."
           ],
           "whole": {
-            "news": "From January 1, somebody who hands an old car to a dealer and files a form online can still take it back within that time, for free.",
-            "matters": "While it stands there the dealer answers for it, and after six months unsold the car becomes the dealer's own."
+            "news": "From January 1, somebody who hands an old car to a dealer and files a form online can still take it back, free of charge.",
+            "matters": "If nobody buys it within six months, the ownership moves to the dealer."
           },
-          "toldAt": "2026-12-31T04:25:15.686Z",
+          "toldAt": "2026-12-31T04:46:57.014Z",
           "looked": [
             {
               "say": "New rules for selling used vehicles take effect in India on January 1, 2027; an owner who hands a vehicle to an authorised dealer files Form 29C online and can take it back within 10 days, free of charge.",
@@ -2686,16 +2685,18 @@
           "ask": "Would you sell your car to a dealer?",
           "send": "someone selling a car",
           "picturePages": [
-            "https://www.india.com/news/india/selling-your-old-car-centre-notifies-new-rules-from-january-1-5-key-changes-vehicle-owners-must-know-8553948/",
-            "https://www.motorbeam.com/used-car-ownership-transfer-rules-2027/",
-            "https://english.dainikjagranmpcg.com/business/used-vehicle-sale-rules-from-january-1-2027-key-changes/article-51698",
-            "https://www.nationpress.com/business/used-vehicle-transfer-rules-start-in-2027",
-            "https://www.timesindian.com/india/new-rules-from-1-january-2027-used-cars-whatsapp-sim-tax-deadlines"
+            "now:https://www.thestatesman.com/india/new-rules-for-buying-selling-used-cars-and-bikes-from-january-1-2027-key-changes-1503674689.html",
+            "now:https://www.businesstoday.in/auto/story/buying-or-selling-a-used-car-new-rules-put-six-month-deadline-on-dealers-to-transfer-ownership-573837-2026-12-16",
+            "now:https://www.goodreturns.in/news/selling-your-old-car-in-2027-govt-introduces-new-rules-for-used-vehicle-sales-from-january-1-check-1554407.html",
+            "now:https://www.timesdrive.in/news/used-vehicle-rules-2027-online-ownership-transfer-mandatory-pending-challans-to-block-sale-article-156681754",
+            "now:https://www.newsbytesapp.com/news/auto/used-car-rules-change-from-january-1-what-owners-must-know/story",
+            "now:https://www.timesindian.com/india/new-rules-from-1-january-2027-used-cars-whatsapp-sim-tax-deadlines"
           ],
           "scenes": [
             {
               "say": 1,
-              "word": "that time",
+              "word": "files",
+              "stay": true,
               "kind": "number",
               "big": "10 days",
               "small": "to take the car back for free",
@@ -2704,14 +2705,16 @@
             {
               "say": 2,
               "word": "six",
+              "stay": true,
               "kind": "number",
               "big": "6 months",
-              "small": "unsold, and it is the dealer's own",
+              "small": "unsold, and it is the dealer’s own",
               "icon": "car"
             },
             {
-              "say": 4,
-              "word": "pending",
+              "say": 3,
+              "word": "cleared",
+              "stay": true,
               "kind": "list",
               "title": "Before a car can be sold",
               "items": [
@@ -2746,7 +2749,19 @@
               "page": "https://www.motorbeam.com/used-car-ownership-transfer-rules-2027/",
               "file": true
             }
-          ]
+          ],
+          "photoPassed": [
+            "https://dvps8uz7lyvra.cloudfront.net/wp-content/uploads/Maruti-Jimny-Vs-Used-Toyota-Fortuner-Comparison.jpg",
+            "https://static.india.com/wp-content/uploads/2026/12/used-vehicles-rules.jpg"
+          ],
+          "photoPassedLooks": [
+            "642cba6665cc9c8c",
+            "e7ee68e5a3de1c8a",
+            "e8a79460a0309864",
+            "cc6733d2c0441cd6"
+          ],
+          "revised": 1,
+          "pagesAt": "2026-12-31T04:46:57.227Z"
         },
         {
           "headline": "From January 1, people cheated online can get back up to 25,000 rupees",
@@ -6122,6 +6137,6 @@
     "5 of 14 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T04:36:21.413Z",
-  "revisedAt": "2026-12-31T04:45:28.447Z",
+  "revisedAt": "2026-12-31T04:46:57.015Z",
   "checkedAt": "2026-12-31T04:36:21.413Z"
 }
