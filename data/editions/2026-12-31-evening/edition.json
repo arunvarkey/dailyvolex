@@ -3481,15 +3481,15 @@
           "hook": "India's main rocket failed twice, so a small one flies first.",
           "told": [
             "Its third stage failed in May 2025, and eight months later with 16 satellites on board.",
-            "So that part was made stronger, and fired on the ground in November.",
-            "Now a smaller rocket will carry it up from Sriharikota in the second half of January.",
-            "If that works, the rocket that took India to the Moon and Mars could fly again."
+            "It was made stronger, and fired on the ground in November.",
+            "Now a smaller rocket will test it in the sky, in the second half of January.",
+            "If that works, the rocket that took India to the Moon could fly again."
           ],
           "whole": {
-            "news": "Now a smaller rocket will carry it up from Sriharikota in the second half of January.",
-            "matters": "If that works, the rocket that took India to the Moon and Mars could fly again."
+            "news": "Now a smaller rocket will test it in the sky, in the second half of January.",
+            "matters": "If that works, the rocket that took India to the Moon could fly again."
           },
-          "toldAt": "2026-12-31T16:27:46.381Z",
+          "toldAt": "2026-12-31T16:52:56.930Z",
           "looked": [
             {
               "say": "The SSLV-D4 is to fly from the First Launch Pad at Sriharikota in the second half of January 2027, and putting it together there begins in the first week of January.",
@@ -3541,20 +3541,19 @@
               ]
             }
           ],
-          "ask": "Which rocket launch do you remember best?",
+          "ask": "Which launch do you remember best?",
           "send": "someone who loves rockets",
           "picturePages": [
+            "https://upload.wikimedia.org/wikipedia/commons/3/3b/SSLV-D3%2C_EOS-08_-_Liftoff_003.jpg",
             "https://www.siasat.com/in-pics-isro-launches-sslv-d3-eos-08-from-sriharikota-3079817/",
-            "https://commons.wikimedia.org/wiki/File:SSLV-D3%2C_EOS-08_-_Liftoff_003.jpg",
-            "https://www.etvbharat.com/en/technology/isro-successfully-conducts-ground-static-test-of-pslvs-third-stage-at-sriharikota-enn26111300085",
             "https://www.tribuneindia.com/news/science-technology/isro-successfully-conducts-ground-test-of-pslv-third-stage-at-sriharikota/",
             "https://www.newsgram.com/space/2026/01/12/isro-pslv-c62-mission-failure-16-satellites-lost",
-            "https://www.nasaspaceflight.com/2026/01/indias-pslv-solve-third-stage-second-failure/"
+            "https://www.etvbharat.com/en/technology/isro-successfully-conducts-ground-static-test-of-pslvs-third-stage-at-sriharikota-enn26111300085"
           ],
           "scenes": [
             {
               "say": 1,
-              "word": "May",
+              "word": "months",
               "kind": "years",
               "items": [
                 {
@@ -3570,16 +3569,15 @@
             },
             {
               "say": 2,
-              "word": "ground",
+              "word": "November",
               "kind": "number",
               "big": "November 12",
               "small": "the stronger stage is fired",
-              "icon": "calendar",
-              "stay": true
+              "icon": "calendar"
             },
             {
               "say": 3,
-              "word": "Sriharikota",
+              "word": "sky",
               "kind": "bars",
               "title": "Weight at lift-off, in tonnes",
               "items": [
@@ -3638,7 +3636,8 @@
           "photoPassed": [
             "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Mrm7669_Launch_of_SSLV-D1_from_Satish_Dhawan_FLP.jpg/1920px-Mrm7669_Launch_of_SSLV-D1_from_Satish_Dhawan_FLP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
             "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/PSLVC62_launch_trenches.webp/1920px-PSLVC62_launch_trenches.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-            "https://cdn.siasat.com/wp-content/uploads/2024/08/PTI08_16_2024_000081B.jpg"
+            "https://cdn.siasat.com/wp-content/uploads/2024/08/PTI08_16_2024_000081B.jpg",
+            "https://cdn.siasat.com/wp-content/uploads/2024/08/PTI08_16_2024_000126B.jpg"
           ],
           "photoPassedLooks": [
             "3f3339392929cdcd",
@@ -3646,24 +3645,31 @@
             "c2ce8e8682464ed1",
             "8686868282828282",
             "09092d2d2426a6b6",
-            "092c2d2525262626"
+            "092c2d2525262626",
+            "23333b39999a367d",
+            "61717c6c9c3cdbfb"
           ],
-          "revised": 5,
-          "pagesAt": "2026-12-31T16:02:47.128Z",
+          "revised": 6,
+          "pagesAt": "2026-12-31T16:53:07.052Z",
           "where": "none",
           "pictureAt": [
             {
+              "match": "G-dBeHpWcAAPJid",
+              "say": 1,
+              "word": "third"
+            },
+            {
               "match": "tribuneindia.com/sortd",
               "say": 2,
-              "word": "part"
+              "word": "stronger"
+            },
+            {
+              "match": "Liftoff_003",
+              "say": 3,
+              "word": "test"
             },
             {
               "match": "PTI08_16_2024_000076B",
-              "say": 3,
-              "word": "smaller"
-            },
-            {
-              "match": "PTI08_16_2024_000126B",
               "say": 4,
               "word": "works"
             }
