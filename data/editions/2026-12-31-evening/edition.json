@@ -3667,7 +3667,11 @@
               "say": 4,
               "word": "works"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2026-12-31T16:51:53.124Z",
+            "made": "india-19-moving"
+          }
         },
         {
           "headline": "One man and a hilltop signal: how news of the Gurez avalanche got out",
@@ -4475,6 +4479,204 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-19-moving",
+          "of": "india-19",
+          "story": "ISRO’s SSLV will test the repaired third stage of the PSLV in January",
+          "files": [
+            "data/editions/2026-12-31-evening/india/19/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-31-evening/india/19/moving-cover.jpg",
+          "poster": "data/editions/2026-12-31-evening/india/19/moving-cover.jpg",
+          "small": "data/editions/2026-12-31-evening/india/19/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-31-evening/caption-india-19-moving.txt",
+          "alts": "",
+          "coverKey": "1|Two failures, one small test",
+          "drawn": "2026-12-31T16:51:53.124Z",
+          "seconds": 30,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-31T16:51:53.124Z",
+            "script": "The small SSLV is to fly from Sriharikota in the second half of January, with the PSLV’s stronger third stage inside it.",
+            "headline": "ISRO’s SSLV will test the repaired third stage of the PSLV in January",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 24,
+            "signOff": "Which rocket launch do you remember best?",
+            "asked": "[null,[{\"match\":\"tribuneindia.com/sortd\",\"say\":2,\"word\":\"part\"},{\"match\":\"PTI08_16_2024_000076B\",\"say\":3,\"word\":\"smaller\"},{\"match\":\"PTI08_16_2024_000126B\",\"say\":4,\"word\":\"works\"}],null,{\"where\":\"none\"}]",
+            "pagesAt": "2026-12-31T16:02:47.128Z",
+            "send": "someone who loves rockets",
+            "better": [
+              "A drawing that names somebody stays up until the voice has finished with them",
+              "An app or a company is not taken for a person, so its own photographs can be shown",
+              "A picture library's photograph is not taken for one of the news",
+              "An old photograph is marked FILE even where its address hides its date",
+              "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
+            ],
+            "measured": {
+              "shot": 3.34,
+              "wpm": 169,
+              "sharp": 800,
+              "asks": 2,
+              "mine": 0.57,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 3.44,
+              "quiet": false
+            },
+            "hook": "India's main rocket failed twice, so a small one flies first.",
+            "heard": 0.9875,
+            "look": "frame",
+            "mood": "science",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.7,
+                4
+              ],
+              [
+                8.1,
+                4
+              ],
+              [
+                11.3,
+                3
+              ],
+              [
+                13.6,
+                5
+              ],
+              [
+                15.6,
+                2
+              ],
+              [
+                17.4,
+                6
+              ],
+              [
+                20.7,
+                1
+              ],
+              [
+                23.1,
+                7
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              5.1,
+              11.3,
+              15.6,
+              20.7
+            ],
+            "narration": "India's main rocket failed twice, so a small one flies first. Its third stage failed in May 2025, and eight months later with 16 satellites on board. So that part was made stronger, and fired on the ground in November. Now a smaller rocket will carry it up from Sriharikota in the second half of January. If that works, the rocket that took India to the Moon and Mars could fly again.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "May",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "May 2025",
+                    "t": "The third stage goes wrong"
+                  },
+                  {
+                    "y": "January 2026",
+                    "t": "It goes wrong again"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 2,
+                "word": "ground",
+                "kind": "number",
+                "big": "November 12",
+                "small": "the stronger stage is fired",
+                "icon": "calendar",
+                "stay": true
+              },
+              {
+                "say": 3,
+                "word": "Sriharikota",
+                "kind": "bars",
+                "title": "Weight at lift-off, in tonnes",
+                "items": [
+                  {
+                    "n": 320,
+                    "label": "The main rocket"
+                  },
+                  {
+                    "n": 120,
+                    "label": "The small one"
+                  }
+                ],
+                "stay": true
+              },
+              {
+                "say": 4,
+                "word": "Moon",
+                "kind": "list",
+                "title": "Where it took India",
+                "items": [
+                  {
+                    "label": "The Moon, in 2008"
+                  },
+                  {
+                    "label": "Mars, in 2013"
+                  }
+                ],
+                "stay": true
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://media.assettype.com/newsgram%2F2026-01-12%2F940velym%2FG-dBeHpWcAAPJid.webp?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+                "pageUrl": "https://www.newsgram.com/space/2026/01/12/isro-pslv-c62-mission-failure-16-satellites-lost",
+                "look": "0c3531350c8c0f0f",
+                "middle": "0e323a3a0a0e0e8f",
+                "file": true
+              },
+              {
+                "url": "https://cdn.siasat.com/wp-content/uploads/2024/08/PTI08_16_2024_000126B.jpg",
+                "pageUrl": "https://www.siasat.com/in-pics-isro-launches-sslv-d3-eos-08-from-sriharikota-3079817/",
+                "look": "23333b39999a367d",
+                "middle": "61717c6c9c3cdbfb",
+                "file": true
+              },
+              {
+                "url": "https://cdn.siasat.com/wp-content/uploads/2024/08/PTI08_16_2024_000076B.jpg",
+                "pageUrl": "https://www.siasat.com/in-pics-isro-launches-sslv-d3-eos-08-from-sriharikota-3079817/",
+                "look": "63618cc8e9e96b2f",
+                "middle": "c04a2f88c84ccd6f",
+                "file": true
+              },
+              {
+                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTYyMjQzMjAwLWRlYTctMTFmMS1iNDhmLTExMWE4MGEyNWU2MS5qcGc=",
+                "pageUrl": "https://www.tribuneindia.com/news/science-technology/isro-successfully-conducts-ground-test-of-pslv-third-stage-at-sriharikota/",
+                "look": "01c15853c3c61237",
+                "middle": "0020bc31011931f3",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -15881,6 +16083,6 @@
     "6 of 40 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T15:49:35.205Z",
-  "revisedAt": "2026-12-31T16:40:25.004Z",
+  "revisedAt": "2026-12-31T16:51:53.124Z",
   "checkedAt": "2026-12-31T15:49:35.205Z"
 }
