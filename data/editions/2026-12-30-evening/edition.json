@@ -8770,19 +8770,19 @@
           "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “The Vatican confirms a Chow Chow puppy, Max, lives in Pope Leo's household”.",
           "ours": "Max, six months old, was a gift from an anonymous donor, and the papal staff care for him together.",
           "ownHeadline": true,
-          "coverLine": "The Pope's puppy",
+          "coverLine": "The Vatican's puppy",
           "hook": "A white puppy rode in the Pope's motorcade to Castel Gandolfo.",
           "told": [
             "He is Max, a Chow Chow six months old, and the Vatican has confirmed he lives in the papal household.",
-            "An anonymous donor gave him, and Pope Leo agreed that his staff could keep and look after him together.",
-            "Officials say the dog belongs to the household and is not the Pope's own pet.",
-            "The limits on pets in Vatican buildings have not changed, the statement adds."
+            "His name comes from Pontifex Maximus, the old Latin title of the popes.",
+            "An anonymous donor gave him, and Pope Leo let his two secretaries and five nuns keep and look after him together.",
+            "But he is not the Pope's own pet, and the limits on pets in Vatican buildings have not changed."
           ],
           "whole": {
             "news": "He is Max, a Chow Chow six months old, and the Vatican has confirmed he lives in the papal household.",
-            "matters": "An anonymous donor gave him, and Pope Leo agreed that his staff could keep and look after him together."
+            "matters": "But he is not the Pope's own pet, and the limits on pets in Vatican buildings have not changed."
           },
-          "toldAt": "2026-12-30T16:01:18.273Z",
+          "toldAt": "2026-12-31T04:47:39.256Z",
           "looked": [
             {
               "say": "The Vatican confirmed on Tuesday, December 29, 2026, that Max, a six-month-old white Chow Chow puppy, has joined Pope Leo XIV's household, a gift from an anonymous donor.",
@@ -8811,16 +8811,29 @@
                 "https://www.abc.net.au/news/2026-12-30/pope-leo-welcomes-new-puppy-to-the-vatican/107544158",
                 "https://www.pbs.org/newshour/world/vatican-confirms-chow-chow-puppy-is-part-of-pope-leos-household"
               ]
+            },
+            {
+              "say": "The name Max was inspired by the Latin title Pontifex Maximus, traditionally associated with the popes.",
+              "from": [
+                "https://www.vaticannews.va/en/vatican-city/news/2026-12/max-puppy-welcomed-into-the-papal-household.html",
+                "https://www.ewtnnews.com/vatican/vatican-releases-first-official-photos-of-max-the-papal-household-s-dog"
+              ]
+            },
+            {
+              "say": "Max is looked after by the papal household together: the Pope's two secretaries and five nuns.",
+              "from": [
+                "https://www.vaticannews.va/en/vatican-city/news/2026-12/max-puppy-welcomed-into-the-papal-household.html",
+                "https://www.ewtnnews.com/vatican/vatican-releases-first-official-photos-of-max-the-papal-household-s-dog"
+              ]
             }
           ],
-          "ask": "What would you name the Pope's dog?",
+          "ask": "What would you have called this puppy?",
           "send": "someone who loves dogs",
           "picturePages": [
-            "now:https://www.abc.net.au/news/2026-12-30/pope-leo-welcomes-new-puppy-to-the-vatican/107544158",
-            "now:https://www.cbc.ca/news/world/pope-household-puppy-vatican-max-chow-chow-9.7476205",
-            "now:https://www.pbs.org/newshour/world/vatican-confirms-chow-chow-puppy-is-part-of-pope-leos-household",
-            "now:https://www.nbcnews.com/world/pope-leo-xiv/chowlelujah-pope-leo-welcomes-chow-chow-puppy-max-vatican-household-rcna616879",
-            "now:https://www.cbsnews.com/news/pope-leo-new-chow-chow-puppy-max/"
+            "now:https://www.vaticannews.va/en/vatican-city/news/2026-12/max-puppy-welcomed-into-the-papal-household.html",
+            "now:https://www.ewtnnews.com/vatican/vatican-releases-first-official-photos-of-max-the-papal-household-s-dog",
+            "now:https://www.aciafrica.org/news/26263/vatican-releases-first-official-photos-of-max-the-papal-households-dog",
+            "now:https://www.thecatholicspirit.com/news/nation-and-world/paws-in-the-apostolic-palace-a-chow-chow-puppy-named-max-has-joined-the-papal-household/"
           ],
           "scenes": [
             {
@@ -8833,32 +8846,32 @@
             },
             {
               "say": 2,
-              "word": "donor",
+              "word": "Pontifex",
+              "stay": true,
+              "kind": "number",
+              "big": "Maximus",
+              "small": "from the popes’ Latin title",
+              "icon": "landmark"
+            },
+            {
+              "say": 3,
+              "word": "secretaries",
+              "stay": true,
               "kind": "list",
-              "title": "How he came",
+              "title": "Who looks after him",
               "items": [
                 {
-                  "label": "A gift from an anonymous donor"
+                  "label": "The Pope’s two secretaries"
                 },
                 {
-                  "label": "The Pope let his staff keep him"
-                },
-                {
-                  "label": "They care for him together"
+                  "label": "Five nuns"
                 }
               ]
             },
             {
-              "say": 3,
-              "word": "household",
-              "kind": "number",
-              "big": "Not his pet",
-              "small": "the dog belongs to the household",
-              "icon": "house"
-            },
-            {
               "say": 4,
               "word": "limits",
+              "stay": true,
               "kind": "list",
               "title": "Still the rule",
               "items": [
@@ -8867,9 +8880,6 @@
                 },
                 {
                   "label": "In Vatican buildings"
-                },
-                {
-                  "label": "No change, the statement says"
                 }
               ]
             }
@@ -8877,7 +8887,7 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "revised": 1,
+          "revised": 4,
           "where": "none",
           "moving": {
             "at": "2026-12-30T16:18:47.236Z",
@@ -8897,11 +8907,7 @@
               "page": "https://www.abc.net.au/news/2026-12-30/pope-leo-welcomes-new-puppy-to-the-vatican/107544158"
             }
           ],
-          "picturesKept": [
-            "https://i.cbc.ca/ais/9bf60acc-1b1b-4ded-8edf-903b1afda6d5,1798552332494/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C238%2C1443%2C811%29%3B",
-            "https://live-production.wcms.abc-cdn.net.au/7969f6747ef940bd7e4a2c797c9389a3?impolicy=wcms_crop_resize&cropH=3333&cropW=5000&xPos=0&yPos=416&width=1200&height=800",
-            "https://live-production.wcms.abc-cdn.net.au/8425a48da5e01aafe3fe0d0ba4dc8316?impolicy=wcms_crop_resize&cropH=720&cropW=1080&xPos=0&yPos=115&width=1200&height=800"
-          ]
+          "pagesAt": "2026-12-31T04:47:39.470Z"
         },
         {
           "headline": "A pygmy hippo calf, brother of the famous Poppy, meets the public in Virginia",
@@ -11755,7 +11761,7 @@
           "coverKey": "1|The Pope's puppy",
           "drawn": "2026-12-30T16:18:47.236Z",
           "seconds": 31,
-          "checked": "2026-12-30T16:19:41.739Z",
+          "checked": null,
           "motion": {
             "made": "2026-12-30T16:18:47.236Z",
             "script": "Max, six months old, was a gift from an anonymous donor, and the papal staff care for him together.",
@@ -11984,8 +11990,7 @@
             "behind": [
               "Where and when, on the first picture"
             ]
-          },
-          "alone": "2026-12-30T16:19:41.739Z"
+          }
         },
         {
           "kind": "carousel",
@@ -17251,6 +17256,6 @@
     "5 of 46 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T01:24:51.976Z",
-  "revisedAt": "2026-12-31T04:37:17.406Z",
+  "revisedAt": "2026-12-31T04:47:39.256Z",
   "checkedAt": "2026-12-31T01:24:51.976Z"
 }
