@@ -3416,7 +3416,7 @@
         },
         {
           "headline": "A small ISRO launch in January will test the PSLV’s repaired third stage",
-          "display": "A small ISRO launch in January will test the PSLV’s repaired third stage",
+          "display": "ISRO’s SSLV will test the repaired third stage of the PSLV in January",
           "original": "ISRO is starting 2027 with SSLV launch. A small rocket, a crucial test",
           "truncated": false,
           "lostAttribution": false,
@@ -3474,22 +3474,22 @@
           "score": 10,
           "addedAt": "2026-12-31T15:37:27.705Z",
           "layout": "breaking",
-          "alt": "A news card from @dailyvolex, headed INDIA SPACE. It reads: “A small ISRO launch in January will test the PSLV’s repaired third stage”.",
+          "alt": "A news card from @dailyvolex, headed INDIA SPACE. It reads: “ISRO’s SSLV will test the repaired third stage of the PSLV in January”.",
           "ours": "The small SSLV is to fly from Sriharikota in the second half of January, with the PSLV’s stronger third stage inside it.",
           "ownHeadline": true,
           "coverLine": "Two failures, one small test",
           "hook": "India's main rocket failed twice, so a small one flies first.",
           "told": [
-            "Its third stage went wrong in May 2025, and again in January 2026 with 16 satellites on board.",
-            "So that part was made stronger, and in November it was fired on the ground.",
-            "Now it goes inside the lighter SSLV, which is to lift off from Sriharikota in the second half of January.",
-            "If it works, the PSLV, which took India to the Moon and to Mars, could be used again."
+            "Its third stage went wrong in May 2025, and again eight months later with 16 satellites on board.",
+            "That part was made stronger, and it was fired on the ground in November.",
+            "Now a smaller rocket will carry it up from Sriharikota in the second half of January.",
+            "If that works, the rocket that took India to the Moon and Mars could fly again."
           ],
           "whole": {
-            "news": "Now it goes inside the lighter SSLV, which is to lift off from Sriharikota in the second half of January.",
-            "matters": "If it works, the PSLV, which took India to the Moon and to Mars, could be used again."
+            "news": "Now a smaller rocket will carry it up from Sriharikota in the second half of January.",
+            "matters": "If that works, the rocket that took India to the Moon and Mars could fly again."
           },
-          "toldAt": "2026-12-31T15:37:27.705Z",
+          "toldAt": "2026-12-31T16:02:38.755Z",
           "looked": [
             {
               "say": "The SSLV-D4 is to fly from the First Launch Pad at Sriharikota in the second half of January 2027, and putting it together there begins in the first week of January.",
@@ -3532,17 +3532,24 @@
                 "https://www.dnaindia.com/india/report-dna-explainer-how-sslv-a-rocket-that-can-be-assembled-in-just-72-hours-will-transform-india-s-space-sector-2974519",
                 "https://www.onmanorama.com/news/india/2022/08/05/isro-sslv-launch-august-7.html"
               ]
+            },
+            {
+              "say": "The PSLV failed on May 18, 2025 and again on January 12, 2026, eight months later.",
+              "from": [
+                "https://www.newsgram.com/space/2026/01/12/isro-pslv-c62-mission-failure-16-satellites-lost",
+                "https://www.theregister.com/2026/01/14/isro_pslv_mission_fail/"
+              ]
             }
           ],
           "ask": "Which rocket launch do you remember best?",
           "send": "someone who loves rockets",
           "picturePages": [
-            "https://www.isro.gov.in/Ground_test_of_third_stage_of_PSLV_PS3.html",
+            "https://www.siasat.com/in-pics-isro-launches-sslv-d3-eos-08-from-sriharikota-3079817/",
+            "https://commons.wikimedia.org/wiki/File:SSLV-D3%2C_EOS-08_-_Liftoff_003.jpg",
             "https://www.etvbharat.com/en/technology/isro-successfully-conducts-ground-static-test-of-pslvs-third-stage-at-sriharikota-enn26111300085",
+            "https://www.tribuneindia.com/news/science-technology/isro-successfully-conducts-ground-test-of-pslv-third-stage-at-sriharikota/",
             "https://www.newsgram.com/space/2026/01/12/isro-pslv-c62-mission-failure-16-satellites-lost",
-            "https://en.wikipedia.org/wiki/PSLV-C62",
-            "https://www.nasaspaceflight.com/2026/01/indias-pslv-solve-third-stage-second-failure/",
-            "https://en.wikipedia.org/wiki/Small_Satellite_Launch_Vehicle"
+            "https://www.nasaspaceflight.com/2026/01/indias-pslv-solve-third-stage-second-failure/"
           ],
           "scenes": [
             {
@@ -3563,7 +3570,7 @@
             },
             {
               "say": 2,
-              "word": "November",
+              "word": "fired",
               "kind": "number",
               "big": "November 12",
               "small": "the stronger stage is fired",
@@ -3571,19 +3578,34 @@
             },
             {
               "say": 3,
-              "word": "lighter",
+              "word": "smaller",
               "kind": "bars",
               "title": "Weight at lift-off, in tonnes",
               "items": [
                 {
                   "n": 320,
-                  "label": "PSLV"
+                  "label": "The main rocket"
                 },
                 {
                   "n": 120,
-                  "label": "SSLV"
+                  "label": "The small one"
                 }
               ]
+            },
+            {
+              "say": 4,
+              "word": "Moon",
+              "kind": "list",
+              "title": "Where it took India",
+              "items": [
+                {
+                  "label": "The Moon, in 2008"
+                },
+                {
+                  "label": "Mars, in 2013"
+                }
+              ],
+              "stay": true
             }
           ],
           "byHand": true,
@@ -3609,7 +3631,20 @@
               "page": "https://en.wikipedia.org/wiki/Small_Satellite_Launch_Vehicle",
               "file": true
             }
-          ]
+          ],
+          "photoPassed": [
+            "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Mrm7669_Launch_of_SSLV-D1_from_Satish_Dhawan_FLP.jpg/1920px-Mrm7669_Launch_of_SSLV-D1_from_Satish_Dhawan_FLP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+            "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/PSLVC62_launch_trenches.webp/1920px-PSLVC62_launch_trenches.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+          ],
+          "photoPassedLooks": [
+            "3f3339392929cdcd",
+            "3339b939292929cd",
+            "c2ce8e8682464ed1",
+            "8686868282828282"
+          ],
+          "revised": 3,
+          "pagesAt": "2026-12-31T16:02:47.128Z",
+          "where": "none"
         },
         {
           "headline": "One man and a hilltop signal: how news of the Gurez avalanche got out",
@@ -4345,7 +4380,7 @@
         {
           "kind": "carousel",
           "id": "india-19",
-          "story": "A small ISRO launch in January will test the PSLV’s repaired third stage",
+          "story": "ISRO’s SSLV will test the repaired third stage of the PSLV in January",
           "files": [
             "data/editions/2026-12-31-evening/india/19/slide-1.jpg",
             "data/editions/2026-12-31-evening/india/19/slide-2.jpg",
@@ -4354,7 +4389,7 @@
           ],
           "cover": "data/editions/2026-12-31-evening/india/19/slide-1.jpg",
           "small": "data/editions/2026-12-31-evening/india/19/small.jpg",
-          "drawn": "2026-12-31T15:37:31.798Z",
+          "drawn": "2026-12-31T16:02:33.563Z",
           "alts": "data/editions/2026-12-31-evening/india/19/alt.json",
           "caption": "data/editions/2026-12-31-evening/caption-india-19.txt",
           "commentOn": "",
@@ -4384,7 +4419,7 @@
           "kind": "video",
           "id": "india-19-moving",
           "of": "india-19",
-          "story": "A small ISRO launch in January will test the PSLV’s repaired third stage",
+          "story": "ISRO’s SSLV will test the repaired third stage of the PSLV in January",
           "files": [
             "data/editions/2026-12-31-evening/india/19/moving.mp4"
           ],
@@ -15826,6 +15861,6 @@
     "6 of 40 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T15:49:35.205Z",
-  "revisedAt": "2026-12-31T16:01:25.881Z",
+  "revisedAt": "2026-12-31T16:02:38.755Z",
   "checkedAt": "2026-12-31T15:49:35.205Z"
 }
