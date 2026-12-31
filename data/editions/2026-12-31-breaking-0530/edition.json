@@ -518,6 +518,25 @@
               "small": "vehicles sent abroad by China",
               "icon": "car"
             }
+          ],
+          "moving": {
+            "at": "2026-12-31T06:05:02.890Z",
+            "made": "world-1-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/99bf/live/746fb2e0-04d1-11f2-955a-b9e0d271b841.jpg",
+              "page": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "url": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/31/2026-12-31T031355Z_3_LYNXMPEMBU03C_RTROPTP_3_USA-CHINA-CARS.JPG",
+              "page": "https://wtvbam.com/2026/12/30/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042/"
+            },
+            {
+              "url": "https://carnewschina.com/wp-content/uploads/2026/12/china-summons-gm-over-proposed-us-ban-on-chinese-cars-f4d876_webhook_1500x900_q85_1797104149.jpg",
+              "page": "https://carnewschina.com/2026/12/12/china-summons-gm-over-proposed-us-ban-on-chinese-cars/",
+              "file": true
+            }
           ]
         }
       ],
@@ -541,6 +560,200 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-1-moving",
+          "of": "world-1",
+          "story": "The US closes its market to China’s car makers as their exports break records",
+          "files": [
+            "data/editions/2026-12-31-breaking-0530/world/1/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-31-breaking-0530/world/1/moving-cover.jpg",
+          "poster": "data/editions/2026-12-31-breaking-0530/world/1/moving-cover.jpg",
+          "small": "data/editions/2026-12-31-breaking-0530/world/1/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-31-breaking-0530/caption-world-1-moving.txt",
+          "alts": "",
+          "coverKey": "1|No Chinese cars",
+          "drawn": "2026-12-31T06:05:02.890Z",
+          "seconds": 40,
+          "checked": null,
+          "motion": {
+            "made": "2026-12-31T06:05:02.890Z",
+            "script": "The law takes effect on January 1, covers any company tied to China, and is meant to last until at least 2042.",
+            "headline": "The US closes its market to China’s car makers as their exports break records",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 24,
+            "signOff": "Would you buy a Chinese car?",
+            "asked": "[null,null,null]",
+            "pagesAt": "2026-12-31T05:33:20.695Z",
+            "send": "someone buying a new car",
+            "better": [
+              "A drawing that names somebody stays up until the voice has finished with them",
+              "An app or a company is not taken for a person, so its own photographs can be shown",
+              "A picture library's photograph is not taken for one of the news",
+              "An old photograph is marked FILE even where its address hides its date",
+              "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
+            ],
+            "measured": {
+              "shot": 3,
+              "wpm": 172,
+              "sharp": 800,
+              "asks": 2,
+              "mine": 0.47,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 9.45,
+              "quiet": false
+            },
+            "hook": "Trump banned Chinese cars from the US until at least 2042.",
+            "heard": 0.9923076923076923,
+            "look": "paper",
+            "mood": "economy",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                5.4,
+                1
+              ],
+              [
+                7.1,
+                1
+              ],
+              [
+                9.2,
+                3
+              ],
+              [
+                11.6,
+                3
+              ],
+              [
+                13.9,
+                2
+              ],
+              [
+                16.9,
+                0
+              ],
+              [
+                19.2,
+                1
+              ],
+              [
+                21.3,
+                4
+              ],
+              [
+                23.9,
+                4
+              ],
+              [
+                26.4,
+                4
+              ],
+              [
+                29.3,
+                2
+              ],
+              [
+                32.2,
+                5
+              ],
+              [
+                34.8,
+                5
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              5.7,
+              13.9,
+              20.9,
+              29.3
+            ],
+            "narration": "Trump banned Chinese cars from the US until at least 2042. The law starts on January 1, and no company tied to China may build, bring in or sell a car there, not even through a partner. Few of them reach American drivers now, because high tariffs already keep them out, yet both parties wanted the door locked. They spoke of national security, since new cars are linked to the internet, and of American jobs, while China calls the law economic coercion. The rest of the world is buying: China sent more than 10 million vehicles abroad in 2026, for the first time.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "build",
+                "stay": true,
+                "kind": "list",
+                "title": "Not allowed from January 1",
+                "items": [
+                  {
+                    "label": "Building them in the US"
+                  },
+                  {
+                    "label": "Bringing them in"
+                  },
+                  {
+                    "label": "Selling them"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "security",
+                "stay": true,
+                "kind": "list",
+                "title": "Why, say the lawmakers",
+                "items": [
+                  {
+                    "label": "National security"
+                  },
+                  {
+                    "label": "American jobs"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "10",
+                "stay": true,
+                "kind": "number",
+                "big": "10 million",
+                "small": "vehicles sent abroad by China",
+                "icon": "car"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/99bf/live/746fb2e0-04d1-11f2-955a-b9e0d271b841.jpg",
+                "pageUrl": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+                "look": "79e8e955dc9c9c96",
+                "middle": "cadd9c3a3b1f3f33"
+              },
+              {
+                "url": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/31/2026-12-31T031355Z_3_LYNXMPEMBU03C_RTROPTP_3_USA-CHINA-CARS.JPG",
+                "pageUrl": "https://wtvbam.com/2026/12/30/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042/",
+                "look": "81014021a0b13213",
+                "middle": "2010d2a2223272b1"
+              },
+              {
+                "url": "https://carnewschina.com/wp-content/uploads/2026/12/china-summons-gm-over-proposed-us-ban-on-chinese-cars-f4d876_webhook_1500x900_q85_1797104149.jpg",
+                "pageUrl": "https://carnewschina.com/2026/12/12/china-summons-gm-over-proposed-us-ban-on-chinese-cars/",
+                "look": "acaf0d2f6b293f24",
+                "middle": "4d4d4e4dca5c7e4a",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     }
@@ -549,6 +762,6 @@
     "also carried by The Straits Times — not counted as corroboration.",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
-  "revisedAt": "2026-12-31T05:33:38.918Z",
+  "revisedAt": "2026-12-31T06:05:02.890Z",
   "checkedAt": "2026-12-31T05:30:58.985Z"
 }
