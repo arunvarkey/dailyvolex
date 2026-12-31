@@ -6782,15 +6782,7 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "moving": {
-            "at": "2026-12-31T13:45:55.745Z",
-            "made": "world-18-moving"
-          },
           "hadPictures": [
-            {
-              "url": "https://media.assettype.com/gulfnews%2F2026-12-30%2Fx97j8h07%2Fnewsml_afp_com_20261230T115654Z_doc_e3mw3wf.jpeg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
-              "page": "https://gulfnews.com/world/europe/russia-ukraine-new-year-ceasefire-holds-despite-claims-of-violations-1.500801638"
-            },
             {
               "url": "https://s.yimg.com/lo/mysterio/api/d4e63b6354f0e25d2b12ef33c67fcd7340613d415ed476db18226e65453d8528/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Freuters.com%2Fe04fec281cde6a6fe46780a1778af21a.jpg_up.jpg",
               "page": "https://uk.news.yahoo.com/russia-accuses-ukraine-violating-truce-103438210.html"
@@ -9580,188 +9572,6 @@
                 "pageUrl": "https://www.abc.net.au/news/2026-12-31/australia-celebrates-events-fireworks-for-2026-27-new-years-eve/107544430",
                 "look": "0383435199962c45",
                 "middle": "012183a03a3a2e86"
-              }
-            ],
-            "ear": {
-              "heard": 1,
-              "bad": []
-            },
-            "tries": 1
-          }
-        },
-        {
-          "kind": "video",
-          "id": "world-18-moving",
-          "of": "world-18",
-          "story": "A 48-hour truce begins in Ukraine, and 700 prisoners from each side are free",
-          "files": [
-            "data/editions/2026-12-31-evening/world/18/moving.mp4"
-          ],
-          "cover": "data/editions/2026-12-31-evening/world/18/moving-cover.jpg",
-          "poster": "data/editions/2026-12-31-evening/world/18/moving-cover.jpg",
-          "small": "data/editions/2026-12-31-evening/world/18/moving-cover-small.jpg",
-          "caption": "data/editions/2026-12-31-evening/caption-world-18-moving.txt",
-          "alts": "",
-          "coverKey": "1|1,400 prisoners go home",
-          "drawn": "2026-12-31T13:45:55.745Z",
-          "seconds": 29,
-          "checked": null,
-          "motion": {
-            "made": "2026-12-31T13:45:55.745Z",
-            "script": "The last of them crossed on December 31, and each side already accuses the other of breaking the truce.",
-            "headline": "A 48-hour truce begins in Ukraine, and 700 prisoners from each side are free",
-            "figures": [
-              "700"
-            ],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 24,
-            "signOff": "Follow us for more.",
-            "asked": "[null,null,null]",
-            "send": "someone following the war",
-            "better": [
-              "A drawing that names somebody stays up until the voice has finished with them",
-              "An app or a company is not taken for a person, so its own photographs can be shown",
-              "A picture library's photograph is not taken for one of the news",
-              "An old photograph is marked FILE even where its address hides its date",
-              "An encyclopaedia gives only the photograph it leads with, never its maps and drawings"
-            ],
-            "measured": {
-              "shot": 3.37,
-              "wpm": 162,
-              "sharp": 1200,
-              "asks": 2,
-              "mine": 0.62,
-              "twoshot": 1,
-              "dated": 0,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 10.49,
-              "quiet": false
-            },
-            "hook": "Russia and Ukraine sent 1,400 prisoners home in two days.",
-            "heard": 0.9800000000000001,
-            "look": "paper",
-            "mood": "conflict",
-            "music": "news bed, urgent",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                4.9,
-                1
-              ],
-              [
-                6.7,
-                3
-              ],
-              [
-                9.3,
-                3
-              ],
-              [
-                11.6,
-                4
-              ],
-              [
-                14.7,
-                2
-              ],
-              [
-                18,
-                5
-              ],
-              [
-                19.7,
-                5
-              ],
-              [
-                21.4,
-                6
-              ],
-              [
-                24.3,
-                6
-              ]
-            ],
-            "partsAt": [
-              0.4,
-              5.2,
-              10.8,
-              17.1,
-              20.1
-            ],
-            "narration": "Russia and Ukraine sent 1,400 prisoners home in two days. They crossed in Belarus, 700 from each side, and the United States helped to arrange it. A New Year truce of 48 hours began in between, and at first reporters in Kyiv heard no alerts. Each side still accuses the other of breaking it. Ukrainian officials say 500 more prisoners from each may follow, though Moscow has not confirmed that.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "700",
-                "kind": "list",
-                "title": "Freed in two days",
-                "items": [
-                  {
-                    "label": "From Russia: 700"
-                  },
-                  {
-                    "label": "From Ukraine: 700"
-                  }
-                ]
-              },
-              {
-                "say": 2,
-                "word": "48",
-                "kind": "number",
-                "big": "48 hours",
-                "small": "the New Year truce",
-                "icon": "clock"
-              },
-              {
-                "say": 3,
-                "word": "accuses",
-                "stay": true,
-                "kind": "list",
-                "title": "Who broke the truce?",
-                "items": [
-                  {
-                    "label": "Russia says: Ukraine"
-                  },
-                  {
-                    "label": "Ukraine says: Russia"
-                  }
-                ]
-              },
-              {
-                "say": 4,
-                "word": "500",
-                "stay": true,
-                "kind": "number",
-                "big": "500",
-                "small": "more from each side, perhaps",
-                "icon": "users"
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://media.assettype.com/gulfnews%2F2026-12-30%2Fx97j8h07%2Fnewsml_afp_com_20261230T115654Z_doc_e3mw3wf.jpeg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
-                "pageUrl": "https://gulfnews.com/world/europe/russia-ukraine-new-year-ceasefire-holds-despite-claims-of-violations-1.500801638",
-                "look": "757c74cbd999d958",
-                "middle": "d6d6d29d18181e98"
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/d4e63b6354f0e25d2b12ef33c67fcd7340613d415ed476db18226e65453d8528/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Freuters.com%2Fe04fec281cde6a6fe46780a1778af21a.jpg_up.jpg",
-                "pageUrl": "https://uk.news.yahoo.com/russia-accuses-ukraine-violating-truce-103438210.html",
-                "look": "0f0f8b9291455662",
-                "middle": "0e0799b979262724"
-              },
-              {
-                "url": "https://d.latintimes.com/en/full/597378/drone-unmanned-systems-forces-armed.jpg",
-                "pageUrl": "https://latintimes.com/russia-ukraine-new-year-ceasefire-prisoner-swap-603732",
-                "look": "27070f0f0f0b022e",
-                "middle": "2727070f0f090b6b"
               }
             ],
             "ear": {
@@ -12847,6 +12657,6 @@
     "4 of 32 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2026-12-31T13:24:51.326Z",
-  "revisedAt": "2026-12-31T13:46:53.987Z",
+  "revisedAt": "2026-12-31T13:52:04.287Z",
   "checkedAt": "2026-12-31T13:24:51.326Z"
 }
