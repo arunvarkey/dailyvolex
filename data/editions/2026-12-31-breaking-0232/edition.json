@@ -1,0 +1,461 @@
+{
+  "id": "2026-12-31-breaking-0232",
+  "kind": "breaking",
+  "builtAt": "2026-12-31T02:32:00.778Z",
+  "pool": 2039,
+  "feedErrors": [
+    "gnews-world-gb: HTTP 429",
+    "newslaundry: answered, with no stories in it",
+    "gnews-newsminute: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2039,
+    "published": 1,
+    "refused": 1870,
+    "consideredNotChosen": 168,
+    "byRule": {
+      "older than the window": {
+        "count": 1812,
+        "samples": [
+          {
+            "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
+            "source": "BBC News"
+          },
+          {
+            "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+            "source": "BBC News"
+          },
+          {
+            "title": "Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack",
+            "source": "BBC News"
+          },
+          {
+            "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
+            "source": "BBC News"
+          },
+          {
+            "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+            "source": "BBC News"
+          },
+          {
+            "title": "Bonding at Bite Club: The shark attack survivor group you hope to never join",
+            "source": "BBC News"
+          },
+          {
+            "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+            "source": "BBC News"
+          },
+          {
+            "title": "South Korea set to end year with no foreign adoptions, for first time in 70 years",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 32,
+        "samples": [
+          {
+            "title": "Trump vetoes amendment to infrastructure Bill as Democrats ready to control Congress",
+            "source": "The Straits Times"
+          },
+          {
+            "title": "Kalur Kot-DI Khan bridge awaits approach roads",
+            "source": "Dawn"
+          },
+          {
+            "title": "Women can access remote jobs via iWork4Sindh portal: Sharjeel",
+            "source": "Dawn"
+          },
+          {
+            "title": "Bilawal reviews LG models of different countries",
+            "source": "Dawn"
+          },
+          {
+            "title": "Cash, valuables worth millions of rupees stolen",
+            "source": "Dawn"
+          },
+          {
+            "title": "Cancellation of Khyber mining leases resented",
+            "source": "Dawn"
+          },
+          {
+            "title": "NP leader questions PPP’s stance on provinces",
+            "source": "Dawn"
+          },
+          {
+            "title": "Pappanjis and pop-up carnivals: How Kochi bids goodbye to 2026",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "‘Mills exploiting cane growers’",
+            "source": "Dawn"
+          },
+          {
+            "title": "Sea warfare",
+            "source": "Dawn"
+          },
+          {
+            "title": "Oil prices fall over 2pc",
+            "source": "Dawn"
+          },
+          {
+            "title": "Parking misery",
+            "source": "Dawn"
+          },
+          {
+            "title": "Too grateful",
+            "source": "Dawn"
+          },
+          {
+            "title": "Man slaughters estranged wife",
+            "source": "Dawn"
+          },
+          {
+            "title": "WINTER BREAK",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "not news": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "News in Pics | December 31, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Video: Huge Ball Of Fire Erupts As Ecuadorian Military Plane Crashes At Cuenca Airport",
+            "source": "NDTV"
+          },
+          {
+            "title": "Watch: Military plane crashes into buildings in Ecuador, erupts into massive fireball",
+            "source": "Times of India"
+          },
+          {
+            "title": "New Zealand players' secret exchange after MCG Test? Viral video",
+            "source": "Times of India"
+          },
+          {
+            "title": "Watch: Massive storm batters California, cause flooding in several areas",
+            "source": "Times of India"
+          },
+          {
+            "title": "News in Pics | December 31, 2026: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Cancer Horoscope Today, December 31, 2026: The day will be excellent, business will gain momentum",
+            "source": "India Today"
+          },
+          {
+            "title": "Sensex Today | Nifty 50 | Stock Market Live Updates: GIFT Nifty signals a muted start; Asian shares trade lower",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Al Jazeera cameraman Eltayib Hassan killed in drone attack in Sudan",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Zaffar Abbas retires as Dawn Editor today; Bahzad Alam takes over",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Opinion: Opinion | 2026: The Year India Delivered",
+            "source": "NDTV"
+          },
+          {
+            "title": "Opinion | 2026: The Year India Delivered",
+            "source": "NDTV"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Trump's new AI chip bill draws China's anger — Why is Beijing weighing rare earth export curbs: What we know",
+            "source": "Mint"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "What's next for chip stocks in 2027? Citi Research weighs in",
+            "source": "CNBC"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 27,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 0,
+    "reuters-world-day": 40,
+    "dw-world": 13,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 6,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 1,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 11,
+    "gnews-newsminute": 0,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 18,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 28,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 6,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Former Supreme Court Justice Satish Chandra Sharma appointed Chairperson of Delimitation Commission",
+          "display": "Former Supreme Court Justice Satish Chandra Sharma appointed Chairperson of Delimitation Commission",
+          "original": "Former Supreme Court Justice Satish Chandra Sharma appointed Chairperson of Delimitation Commission",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Bar and Bench",
+                "title": "Former Supreme Court Justice Satish Chandra Sharma appointed Chairperson of Delimitation Commission",
+                "link": "https://www.barandbench.com/news/former-supreme-court-justice-satish-chandra-sharma-appointed-chairperson-of-delimitation-commission",
+                "owner": "Bar & Bench",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "News18",
+                "title": "BIG Delimitation Move: Centre Appoints Satish Chandra Sharma As Commission Chairperson",
+                "link": "https://www.news18.com/videos/breakingnews/big-delimitation-move-centre-appoints-satish-chandra-sharma-as-commission-chairperson-news18-10489941.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hindu",
+                "title": "Centre constitutes Delimitation Commission, appoints former SC judge Satish Chandra Sharma as chairperson",
+                "link": "https://www.thehindu.com/news/national/centre-forms-delimitation-commission-former-sc-judge-satish-chandra-sharma-to-chair-cec-gyanesh-is-kumar-ex-officio-member/article71874093.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; News18 reports it as somebody’s claim: “BIG Delimitation Move: Centre Appoints Satish Chandra Sharma As Commission Chairperson”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · News18 · Bar and Bench",
+          "sourceNames": [
+            "The Hindu",
+            "News18",
+            "Bar and Bench"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Reliance Industries",
+            "Bar & Bench"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.barandbench.com/news/former-supreme-court-justice-satish-chandra-sharma-appointed-chairperson-of-delimitation-commission",
+          "summary": "Five Lok Sabha members and five MLAs from each State will be nominated as associate members to assist the Commission; they will not have voting rights or the authority to sign its decisions",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Five Lok Sabha members and five MLAs from each State will be nominated as associate members to assist the Commission; they will not have voting rights or the authority to sign its decisions",
+            "Chief Election Commissioner Gyanesh Kumar will be an ex officio member, as will be the State Election Commissioner of the State concerned.",
+            "The Constitution (107th Amendment) Act, 2026, raises the maximum strength of the Lok Sabha from 550 to 850, with up to 815 members from the States and 35 from the Union Territories."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The notification, issued by the Legislative Department under Section 3 of the Act, marks the beginning of the process to redraw Lok Sabha and Assembly constituencies, a key step towards implementing one-third reservation for women in the Lok Sabha and State Assemblies.",
+              "It also raises the ceiling for a State Assembly from 500 to 650.",
+              "The first delimitation under the amended law will increase the Lok Sabha and Assembly seats of every State and Union Territory with a legislature by 50%."
+            ],
+            [
+              "The inter-State proportion of Lok Sabha seats will remain unchanged, with the freeze extended till 2051.",
+              "Union Law Minister Arjun Ram Meghwal said on X, announcing the decision.",
+              "The Commission is required to publish draft proposals, invite objections and suggestions, and hold public hearings before finalising its orders."
+            ]
+          ],
+          "feedImage": "https://cf-images.assettype.com/barandbench/2026-09-23/2v2msyup/Karnataka-copy.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/centre-forms-delimitation-commission-former-sc-judge-satish-chandra-sharma-to-chair-cec-gyanesh-is-kumar-ex-officio-member/article71874093.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/ca74jo/article71874133.ece/alternates/LANDSCAPE_1200/20261201550L.jpg"
+            },
+            {
+              "link": "https://www.news18.com/videos/breakingnews/big-delimitation-move-centre-appoints-satish-chandra-sharma-as-commission-chairperson-news18-10489941.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/12/1798683422_45256bb7-1b5d-49f8-b042-3072b0ffddfb-1200x720.jpeg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPdnZaeE1ISUlUdFIydFMtRjFpYmstY01oSmpQSmZycEdwR1FHRlgtVVktbExsbFpKVnlyVEludk9hckYwVUVCSTl6cU5VaG01ZDVQS09DT0x1bGt5QWd5RUwzYnNXNVJ3czZyVXF6ek1FOFRodmRKNDM2bFBrZ0hhOWk1d2VnSjR3Yjd5elN3Q05aQUI1dEtIcWFWWllHU2N3R2ZZQzJMX29idnpfTndMOWlRVVRXMGdFX0o5bXFvakZ1OTVZTEtSQjRGcjhuRXpPUjkweUlodjNpUFc4b1VTcUhSSU41Tl9KaGFKN1Fld184akYyZno5US0tVmttSnVsX0d5STMyZTdramotQlE?oc=5",
+              "source": "The Hindu",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.barandbench.com/news/former-supreme-court-justice-satish-chandra-sharma-appointed-chairperson-of-delimitation-commission",
+              "source": "Bar and Bench",
+              "feedImage": "https://cf-images.assettype.com/barandbench/2026-09-23/2v2msyup/Karnataka-copy.jpg"
+            }
+          ],
+          "published": "2026-12-31T02:03:48.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 10.6,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/centre-forms-delimitation-commission-former-sc-judge-satish-chandra-sharma-to-chair-cec-gyanesh-is-kumar-ex-officio-member/article71874093.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/ca74jo/article71874133.ece/alternates/LANDSCAPE_1200/20261201550L.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Former Supreme Court Justice Satish Chandra Sharma appointed Chairperson of Delimitation Commission”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Former Supreme Court Justice Satish Chandra Sharma appointed Chairperson of Delimitation Commission",
+          "files": [
+            "data/editions/2026-12-31-breaking-0232/india/1/slide-1.jpg",
+            "data/editions/2026-12-31-breaking-0232/india/1/slide-2.jpg",
+            "data/editions/2026-12-31-breaking-0232/india/1/slide-3.jpg",
+            "data/editions/2026-12-31-breaking-0232/india/1/slide-4.jpg",
+            "data/editions/2026-12-31-breaking-0232/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2026-12-31-breaking-0232/india/1/slide-1.jpg",
+          "small": "data/editions/2026-12-31-breaking-0232/india/1/small.jpg",
+          "drawn": "2026-12-31T02:32:18.462Z",
+          "alts": "data/editions/2026-12-31-breaking-0232/india/1/alt.json",
+          "caption": "data/editions/2026-12-31-breaking-0232/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Former Supreme Court Justice Satish Chandra …\" — The headline states this as fact; News18 reports it as somebody’s claim: “BIG Delimitation Move: Centre Appoints Satish Chandra Sharma As Commission Chairperson”.",
+    "Feeds that failed: gnews-world-gb: HTTP 429; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
