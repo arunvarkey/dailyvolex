@@ -4369,18 +4369,35 @@
           "stat": null,
           "backdrop": "editorial",
           "revised": 2,
-          "moving": {
-            "at": "2027-01-01T00:45:51.478Z",
-            "made": "india-22-moving"
-          },
           "hadPictures": [
-            {
-              "url": "https://akm-img-a-in.tosshub.com/businesstoday/images/photo_gallery/202611/6b09925fdfba9-one-country--one-clock--two-skies-why-arunachal-sees-the-new-years-sun-1-hour-45-minutes-before-gu-272326621-16x9.jpeg",
-              "page": "https://www.businesstoday.in/latest/trends/photo/one-country-one-clock-two-skies-why-arunachal-sees-the-new-years-sun-1-hour-45-minutes-before-gujarat-570041-2026-11-28"
-            },
             {
               "url": "https://i0.wp.com/www.socialnews.xyz/wp-content/uploads/2026/04/18/20260418131F-scaled.jpg",
               "page": "https://www.socialnews.xyz/2026/04/18/nagaon-tea-garden-work-in-assam-gallery/",
+              "file": true
+            },
+            {
+              "url": "https://www.aljazeera.com/wp-content/uploads/2026/06/AFP__20260518__A6UR7EL__v3__MidRes__TopshotIndiaNicobarPoliticsEnvironmentEconomy-1780463643.jpg",
+              "page": "https://www.aljazeera.com/features/2026/6/3/is-the-great-nicobar-island-indias-hormuz-like-chokepoint-against-china",
+              "file": true
+            },
+            {
+              "url": "https://www.aljazeera.com/wp-content/uploads/2026/06/AFP__20260518__A6UP3R9__v1__MidRes__IndiaEnvironmentAndamanSentinel-1780463640.jpg",
+              "page": "https://www.aljazeera.com/features/2026/6/3/is-the-great-nicobar-island-indias-hormuz-like-chokepoint-against-china",
+              "file": true
+            },
+            {
+              "url": "https://www.aljazeera.com/wp-content/uploads/2026/06/AFP__20260326__A4TV6FN__v1__MidRes__IndiaLifestyle-1780463638.jpg",
+              "page": "https://www.aljazeera.com/features/2026/6/3/is-the-great-nicobar-island-indias-hormuz-like-chokepoint-against-china",
+              "file": true
+            },
+            {
+              "url": "https://nexplore.org/blog/wp-content/uploads/2026/12/dong-valley-arunachal-pradesh.webp",
+              "page": "https://nexplore.org/blog/dong-arunachal-pradesh-chasing-the-first-sunrise-in-india",
+              "file": true
+            },
+            {
+              "url": "https://nexplore.org/blog/wp-content/uploads/2026/06/hanging-bridge-dong.webp",
+              "page": "https://nexplore.org/blog/dong-arunachal-pradesh-chasing-the-first-sunrise-in-india",
               "file": true
             }
           ],
@@ -4397,7 +4414,11 @@
               "say": 4,
               "word": "tea"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2027-01-01T01:04:09.929Z",
+            "made": "india-22-moving"
+          }
         }
       ],
       "posts": [
@@ -5734,11 +5755,11 @@
           "caption": "data/editions/2026-12-31-evening/caption-india-22-moving.txt",
           "alts": "",
           "coverKey": "1|Nicobar, not Arunachal",
-          "drawn": "2027-01-01T00:45:51.478Z",
-          "seconds": 33,
+          "drawn": "2027-01-01T01:04:09.929Z",
+          "seconds": 30,
           "checked": null,
           "motion": {
-            "made": "2027-01-01T00:45:51.478Z",
+            "made": "2027-01-01T01:04:09.929Z",
             "script": "At this time of year the sun rises far to the south, so the Nicobar Islands see it before Dong, in Arunachal Pradesh.",
             "headline": "The dawn finds Indira Point before Dong in January, though it is further west",
             "figures": [],
@@ -5747,7 +5768,8 @@
             "cut": 3,
             "form": 25,
             "signOff": "What time did the sun come up where you are?",
-            "asked": "[null,null,null]",
+            "asked": "[null,[{\"match\":\"20260418131F\",\"say\":4,\"word\":\"tea\"}],null]",
+            "pagesAt": "2027-01-01T00:47:12.533Z",
             "send": "someone who gets up early",
             "better": [
               "A photograph set on a sentence is never held back into the next one",
@@ -5757,22 +5779,22 @@
               "A page that is a list of many things gives no photograph"
             ],
             "measured": {
-              "shot": 3.38,
-              "wpm": 162,
-              "sharp": 1200,
+              "shot": 3.34,
+              "wpm": 163,
+              "sharp": 1000,
               "asks": 2,
-              "mine": 0.57,
+              "mine": 0.4,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 2.26,
+              "stir": 9.29,
               "quiet": false
             },
             "hook": "India's first sun of 2027 rose over Nicobar, not Arunachal.",
-            "heard": 0.8789473684210527,
-            "look": "top",
+            "heard": 0.8932013574660633,
+            "look": "frame",
             "mood": "serious",
             "music": "news bed, standard",
             "shown": [
@@ -5781,12 +5803,12 @@
                 0
               ],
               [
-                4.8,
-                2
+                4.9,
+                6
               ],
               [
-                6.6,
-                2
+                7.9,
+                1
               ],
               [
                 9.6,
@@ -5794,37 +5816,33 @@
               ],
               [
                 11.7,
-                1
-              ],
-              [
-                14.7,
                 3
               ],
               [
-                17.4,
-                4
+                15,
+                7
               ],
               [
-                20.6,
+                16.9,
+                7
+              ],
+              [
+                19.1,
+                8
+              ],
+              [
+                22.3,
                 0
-              ],
-              [
-                23.4,
-                5
-              ],
-              [
-                26.8,
-                1
               ]
             ],
             "partsAt": [
               0.4,
-              5.1,
+              5.3,
               11.7,
-              16.8,
-              20.6
+              17.6,
+              21.9
             ],
-            "narration": "India's first sun of 2027 rose over Nicobar, not Arunachal. It came up there at about 5:30, while Dong, the village famous for the earliest dawn, waited until 5:53. Dong lies further east, but January's sunrise is far to the south, so the islands win. Guhar Moti in Gujarat did not see it until 7:38. All three keep one clock, so Dong's day ends by 4:30, and Assam's tea gardens set theirs an hour ahead.",
+            "narration": "India's first sun of 2027 rose over Nicobar, not Arunachal. It came up there at about 5:30, while Dong, the village famous for dawn, waited until 5:53. Dong lies further east, but January's sun rises far to the south, so the islands win. Guhar Moti in Gujarat saw it at 7:38, on the very same clock. That is why Assam's tea gardens set theirs an hour ahead.",
             "scenes": [
               {
                 "say": 1,
@@ -5848,8 +5866,7 @@
                       97.04
                     ]
                   }
-                ],
-                "stay": true
+                ]
               },
               {
                 "say": 2,
@@ -5867,7 +5884,7 @@
               },
               {
                 "say": 3,
-                "word": "Gujarat",
+                "word": "7:38",
                 "kind": "years",
                 "items": [
                   {
@@ -5886,30 +5903,59 @@
               },
               {
                 "say": 4,
-                "word": "ends",
+                "word": "hour",
                 "kind": "number",
-                "big": "4:16 pm",
-                "small": "sunset in Dong on January 1",
+                "big": "1 hour",
+                "small": "ahead: tea garden time in Assam",
                 "icon": "clock"
               }
             ],
             "pictures": [
-              {
-                "url": "https://akm-img-a-in.tosshub.com/businesstoday/images/photo_gallery/202611/6b09925fdfba9-one-country--one-clock--two-skies-why-arunachal-sees-the-new-years-sun-1-hour-45-minutes-before-gu-272326621-16x9.jpeg",
-                "pageUrl": "https://www.businesstoday.in/latest/trends/photo/one-country-one-clock-two-skies-why-arunachal-sees-the-new-years-sun-1-hour-45-minutes-before-gujarat-570041-2026-11-28",
-                "look": "0f0f0f0f0f0f0f0f",
-                "middle": "0f0f0f0f0f0f0f0f"
-              },
               {
                 "url": "https://i0.wp.com/www.socialnews.xyz/wp-content/uploads/2026/04/18/20260418131F-scaled.jpg",
                 "pageUrl": "https://www.socialnews.xyz/2026/04/18/nagaon-tea-garden-work-in-assam-gallery/",
                 "look": "939371a3a59cd256",
                 "middle": "1429b86824acb1b7",
                 "file": true
+              },
+              {
+                "url": "https://www.aljazeera.com/wp-content/uploads/2026/06/AFP__20260518__A6UR7EL__v3__MidRes__TopshotIndiaNicobarPoliticsEnvironmentEconomy-1780463643.jpg",
+                "pageUrl": "https://www.aljazeera.com/features/2026/6/3/is-the-great-nicobar-island-indias-hormuz-like-chokepoint-against-china",
+                "look": "1f4f4d9b3ba7af8f",
+                "middle": "9d9d8c2c7d626b1f",
+                "file": true
+              },
+              {
+                "url": "https://www.aljazeera.com/wp-content/uploads/2026/06/AFP__20260518__A6UP3R9__v1__MidRes__IndiaEnvironmentAndamanSentinel-1780463640.jpg",
+                "pageUrl": "https://www.aljazeera.com/features/2026/6/3/is-the-great-nicobar-island-indias-hormuz-like-chokepoint-against-china",
+                "look": "0080a08af13c1e01",
+                "middle": "801048cde03e1f48",
+                "file": true
+              },
+              {
+                "url": "https://www.aljazeera.com/wp-content/uploads/2026/06/AFP__20260326__A4TV6FN__v1__MidRes__IndiaLifestyle-1780463638.jpg",
+                "pageUrl": "https://www.aljazeera.com/features/2026/6/3/is-the-great-nicobar-island-indias-hormuz-like-chokepoint-against-china",
+                "look": "4f07376c69630f3f",
+                "middle": "970723ccd8c30f6b",
+                "file": true
+              },
+              {
+                "url": "https://nexplore.org/blog/wp-content/uploads/2026/12/dong-valley-arunachal-pradesh.webp",
+                "pageUrl": "https://nexplore.org/blog/dong-arunachal-pradesh-chasing-the-first-sunrise-in-india",
+                "look": "0118316366279125",
+                "middle": "001870e5d3263a26",
+                "file": true
+              },
+              {
+                "url": "https://nexplore.org/blog/wp-content/uploads/2026/06/hanging-bridge-dong.webp",
+                "pageUrl": "https://nexplore.org/blog/dong-arunachal-pradesh-chasing-the-first-sunrise-in-india",
+                "look": "3b7f3b8bcf6b0d8d",
+                "middle": "325e590d8f4d4c0c",
+                "file": true
               }
             ],
             "ear": {
-              "heard": 0.987,
+              "heard": 0.959,
               "bad": []
             },
             "tries": 1
@@ -17843,6 +17889,6 @@
     "6 of 43 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2027-01-01T00:27:52.614Z",
-  "revisedAt": "2027-01-01T00:47:12.401Z",
+  "revisedAt": "2027-01-01T01:04:09.929Z",
   "checkedAt": "2027-01-01T00:27:52.614Z"
 }
