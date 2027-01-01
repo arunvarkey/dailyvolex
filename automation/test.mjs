@@ -12866,6 +12866,8 @@ ok('and the word above the headline follows the desk',
     const T = day + '01:30:00Z', big = { big: true, checked: day + '00:00:00Z' };
     ok('a big story goes only when it was looked at within three hours, and before a light one', go([reel('w', 'world'), reel('b', 'world', big), reel('s', 'sports')]) === 'b,s' && go([reel('w', 'world'), reel('b', 'world', { big: true, checked: '2026-12-23T20:00:00Z' })]) === 'w'
       && A.freeToGo(reel('b', 'world', big), T) && !A.freeToGo(reel('b', 'world', big), day + '05:00:00Z'));
+    // 1 January 2027: seven Reels ready for the evening, and not a big one among them; nobody was told.
+    ok('it is said when no big story is ready to go by itself, one not looked at lately counted as none', A.noneBig([reel('w', 'world')], T) && A.noneBig([reel('b', 'world', { big: true, checked: '2026-12-23T20:00:00Z' })], T) && !A.noneBig([reel('w', 'world'), reel('b', 'world', big)], T));
     const st = { ...w('Trump calls Taiwan part of China', ['Taiwan says no.']) }, po = c => ({ checked: c, alone: 'x', motion: { narration: 'Taiwan says no.' } });
     const g = c => A.stillGoes({ state: on, said: { on: true }, notice: { state: 'open' }, owner: 'o', story: st, post: po(c), now: T });
     ok('and it is asked again in the minute before', g(day + '00:00:00Z').go === true && /not looked at/.test(g('2026-12-23T20:00:00Z').why || '')); }

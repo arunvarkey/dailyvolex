@@ -4590,6 +4590,13 @@ red and `--checked` does not pass the Reel until the fact has its real address. 
      holds it to that. And `learnt.mjs` had said six Reels were "taken down" when nobody had asked about five of them yet: a Reel is missing
      only where the measuring ran a day after it was posted and came back without it (`lib/performance.mjs`, notMeasured).
 
+303. **It is said when no big story is ready (1 January 2027, the day's one change).** 113 Reels read: one is shown to about 124 people, 51 in 100 leave within
+     three seconds, 1.5 in 100 like it, 12 comments in all. Of the 45 Reels people stayed with, a big story (deaths, war, politics, courts) had been shown to
+     454 in the middle and a light one to 130: a light one stops at the first people it is shown to, however long they stay (a whale and a panda kept more
+     than Gaganyaan did, and went nowhere). The best of the week was Taiwan's answer to Donald Trump, 29 in 100 gone and 1,275 views; the day after, seven
+     Reels were ready for the evening and not a big one among them. `auto.mjs --next` says so now, before every hour, while there is time to tell one or to
+     look up again one that was passed (`noneBig`, `lib/auto.mjs`). Nothing that waits for the owner is let through by it.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

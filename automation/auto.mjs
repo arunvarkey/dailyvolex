@@ -17,7 +17,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readJson } from './lib/store.mjs';
 import { lineUp, reelsOf } from './lib/board.mjs';
-import { EMPTY, asTold, choose, freeToGo, hourDue, nextHour, noticeOf, parseAsk, sayHours, sayTime, setTo, standing, stillGoes, stopFor, takeUp, toMind, tapFor, isBig, TWELVE_A_DAY } from './lib/auto.mjs';
+import { EMPTY, asTold, choose, freeToGo, noneBig, hourDue, nextHour, noticeOf, parseAsk, sayHours, sayTime, setTo, standing, stillGoes, stopFor, takeUp, toMind, tapFor, isBig, TWELVE_A_DAY } from './lib/auto.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FILE = 'data/auto.json';
@@ -114,6 +114,7 @@ async function nextUp() {
   const picks = choose({ ready, at: h ?? now, each: s.on ? s.each : 3, lined, state: s, out });
   console.log(picks.length ? `next: look each up again before it goes —` : 'next: nothing is ready to go by itself');
   for (const r of picks) console.log(`  ${r.edition} ${r.id} — ${r.head}`);
+  if (s.on && noneBig(ready, h ?? now)) console.log('🟠 no big story is ready to go by itself: tell one, of the world’s politics or its courts, or look up again one that was passed (a big one is shown to three times as many as a light one)');
   for (const r of ready) console.log(`${freeToGo(r, h ?? now) ? 'goes alone ' : r.waits ? 'waits      ' : 'not marked '} ${r.edition} ${r.id} — ${r.head}${r.waits ? ` (${r.why.map(w => `${w.what}: ${w.word}`).join('; ')})` : ''}`);
 }
 

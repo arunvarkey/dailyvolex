@@ -167,6 +167,10 @@ export const asTold = (story, post) => { const said = String(post?.motion?.narra
 export const freeToGo = (r, at = Date.now()) => !!r && r.kind === 'reel' && !!r.alone && !r.again && !r.waits && !r.old
   && !(r.big && !lookedAt(r.checked, at, LOOKED_HOURS))
   && ms(at) - ms(r.made || 0) < FRESH_HOURS * HOUR && ms(at) >= ms(r.made || 0) && !(r.by && ms(at) > ms(r.by));
+/* Is a big story among those that may go by themselves? On 1 January 2027 none of the seven ready for the evening was: a blind eel, a tornado, an eclipse,
+   the hottest year. Of 45 Reels people had stayed with, a big story had been shown to 454 in the middle and a light one to 130: a light one stops at the
+   first people it is shown to, however long they stay. So before each hour it is said when none is ready, while there is time to tell one. */
+export const noneBig = (ready, at = Date.now()) => !(ready || []).some(r => r.big && freeToGo(r, at));
 /* "17:00" as India's next five o'clock: when a Reel is no use any more (motion.mjs --by). */
 export const nextAt = (h, now = Date.now()) => { if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(String(h || ''))) return null; const t = atOf(midnight(now), h); return new Date(t > ms(now) ? t : t + DAY).toISOString(); };
 
