@@ -11652,6 +11652,16 @@ ok('and the word above the headline follows the desk',
       const { isStockish } = await import('./lib/newspics.mjs');
       return isStockish('https://bc.gmg.io/image/upload/q_auto,c_lfill,w_1440,h_2560,f_webp/media/exco/content/playlist_79de7344-ae7f-4658-9b16-cd87fb586b75_214d02ac.jpg') && !isStockish('https://x.example/2026/12/playlists-of-the-year-singer.jpg');
     })());
+    ok('a fact whose address is not there stops its Reel, and one put right does not', await (async () => {
+      const { addressesOf, isGone, goneOf, stillGone } = await import('./lib/addresses.mjs');
+      const story = { looked: [{ say: 'x', from: ['https://a.example/real-1', 'https://b.example/made-up'] }, { say: 'y', from: ['https://a.example/real-1', 'https://c.example/slow'] }] }, asked = [];
+      const ask = async u => { asked.push(u); return /made-up/.test(u) ? { status: 404 } : /slow/.test(u) ? { code: 'TimeoutError' } : { status: 200, url: u }; };
+      const gone = await goneOf(story, ask);
+      return addressesOf(story).length === 3 && gone.join() === 'https://b.example/made-up' && asked.filter(u => /made-up/.test(u)).length === 2
+        && stillGone({ gone }, story).length === 1 && stillGone({ gone }, { looked: [{ from: ['https://b.example/the-real-one'] }] }).length === 0 && stillGone({}, story).length === 0
+        && isGone('https://a.example/2027/x', { status: 200, url: 'https://a.example/' }) && !isGone('https://a.example/', { status: 200, url: 'https://a.example/' })
+        && !isGone('https://a.example/x', { status: 403 }) && !isGone('https://a.example/x', { status: 503 }) && isGone('https://nobody.example/x', { code: 'ENOTFOUND' });
+    })());
     ok('a picture nobody sees is not counted, nor one taken off tried in the timing', await (async () => {
       const { onScreen, marksOf } = await import('./lib/better.mjs'), { without } = await import('./timing.mjs');
       const m = { pictures: [{ url: 'a' }, { url: 'b' }, { url: 'c' }, { url: 'd' }], scenes: [{}, {}], shown: [[0, 0], [3, 4], [5, 1], [7, 1], [9, 5]] };

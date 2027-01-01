@@ -4557,6 +4557,11 @@ seen. `onScreen` (`lib/better.mjs`) counts each photograph and drawing that come
 tool leaves out the photographs taken off since (`without`), which are not in the next film. And a graduate's own portrait is no picture for a story about a
 visa: the words under it would be taken to be about them. Crowds, a procession, the place.
 
+297. **The address behind a fact is asked for.** (1 January 2027) A fact looked up by hand is kept with two addresses. Twice in two days one of them had been
+written as it would most likely be and not as it was read; both were seen and taken out before anything went out, and both times by chance. The machine
+that makes the Reels asks for every one of them (`goneOf`, `lib/addresses.mjs`), twice, and writes down those that are not there; `--review` shows them in
+red and `--checked` does not pass the Reel until the fact has its real address. A page that refuses us or is slow is not held against it.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
