@@ -409,21 +409,11 @@
           "section": "india",
           "tier": "notable",
           "score": 12.1,
-          "photo": {
-            "path": "work/photos/india/own-2027-01-01-breaking-0801-india-1.jpg",
-            "credit": "Photo: The Hindu",
-            "license": "publisher",
-            "pageUrl": "https://www.thehindu.com/news/cities/mumbai/sharad-pawar-hospitalised-mumbai-supriya-sule-updates/article71879458.ece",
-            "query": "(the feed)",
-            "url": "https://th-i.thgim.com/public/incoming/5q0s70/article71879468.ece/alternates/LANDSCAPE_1200/20261212241L.jpg",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sharad Pawar, 86, is back in a Mumbai hospital for tests”. The card carries the photograph published with the report.",
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sharad Pawar, 86, is back in a Mumbai hospital for tests”.",
           "looked": [
             {
               "say": "Supriya Sule said on January 1, 2027 that her father Sharad Pawar was being admitted to Breach Candy Hospital in Mumbai for follow-up tests; he had been treated there for dehydration from November 26.",
@@ -433,10 +423,16 @@
               ]
             }
           ],
-          "revised": 3,
+          "revised": 4,
           "ours": "His daughter says it is for a few follow-up tests, and has not said what they are for.",
           "theirHeadline": "Sharad Pawar admitted to south Mumbai hospital for follow-up tests: Supriya Sule",
-          "ownHeadline": true
+          "ownHeadline": true,
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.thehindu.com/news/cities/mumbai/sharad-pawar-hospitalised-mumbai-supriya-sule-updates/article71879458.ece",
+            "https://th-i.thgim.com/public/incoming/5q0s70/article71879468.ece/alternates/LANDSCAPE_1200/20261212241L.jpg"
+          ],
+          "photoError": "no picture — the owner’s choice"
         }
       ],
       "posts": [
@@ -451,7 +447,7 @@
           ],
           "cover": "data/editions/2027-01-01-breaking-0801/india/1/slide-1.jpg",
           "small": "data/editions/2027-01-01-breaking-0801/india/1/small.jpg",
-          "drawn": "2027-01-01T08:02:43.583Z",
+          "drawn": "2027-01-01T08:02:59.217Z",
           "alts": "data/editions/2027-01-01-breaking-0801/india/1/alt.json",
           "caption": "data/editions/2027-01-01-breaking-0801/caption-india-1.txt",
           "commentOn": "",
@@ -463,9 +459,9 @@
   ],
   "warnings": [
     "\"Sharad Pawar, 86, is back in a Mumbai hospit…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Sharad Pawar admitted to Mumbai hospital again, Supriya Sule cites follow-up tests”.",
-    "Feeds that failed: newslaundry: answered, with no stories in it",
-    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "no photo — no picture — the owner’s choice",
+    "Feeds that failed: newslaundry: answered, with no stories in it"
   ],
-  "revisedAt": "2027-01-01T08:02:40.518Z",
+  "revisedAt": "2027-01-01T08:02:56.450Z",
   "checkedAt": "2027-01-01T08:01:10.890Z"
 }
