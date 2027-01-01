@@ -2014,11 +2014,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'If SP wins in UP': Akhilesh promises Rs 40,000 for women, jobs and free healthcare”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “'If SP wins in UP': Akhilesh promises Rs 40,000 for women, jobs and free healthcare”. The card carries the photograph published with the report.",
+          "withdrawn": "An opposition leader's promise of money before an election. Talk, not news."
         },
         {
           "headline": "RBI Announces Changes To Rs 10, Rs 20, Rs 100 Notes: What You Must Know",
-          "display": "RBI Announces Changes To Rs 10, Rs 20, Rs 100 Notes: What You Must Know",
+          "display": "New ₹10, ₹20 and ₹100 notes are coming, and the old ones stay valid",
           "original": "RBI Announces Changes To Rs 10, Rs 20, Rs 100 Notes: What You Must Know",
           "truncated": false,
           "lostAttribution": false,
@@ -2141,25 +2142,125 @@
           "tier": "notable",
           "score": 10.3,
           "addedAt": "2027-01-01T09:34:06.362Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-8.jpg",
-            "credit": "Photo: NDTV",
-            "license": "publisher",
-            "pageUrl": "https://www.ndtv.com/business-news/rbi-new-rs-10-rs-20-rs-100-currency-notes-changes-security-features-old-notes-valid-12537796#publisher=newsstand",
-            "query": "(the feed)",
-            "url": "https://c.ndtvimg.com/2027-01/j73c9pzy3_rbi-new-notes_625x300_01_January_27.png?im=FitAndFill,algorithm=dnn,width=1280,height=720",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “RBI Announces Changes To Rs 10, Rs 20, Rs 100 Notes: What You Must Know”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “New ₹10, ₹20 and ₹100 notes are coming, and the old ones stay valid”.",
+          "ours": "The ten, twenty and hundred rupee notes are changing, and every old note stays good.",
+          "revised": 9,
+          "theirHeadline": "RBI Announces Changes To Rs 10, Rs 20, Rs 100 Notes: What You Must Know",
+          "ownHeadline": true,
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.ndtv.com/business-news/rbi-new-rs-10-rs-20-rs-100-currency-notes-changes-security-features-old-notes-valid-12537796#publisher=newsstand",
+            "https://c.ndtvimg.com/2027-01/j73c9pzy3_rbi-new-notes_625x300_01_January_27.png?im=FitAndFill,algorithm=dnn,width=1280,height=720"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "looked": [
+            {
+              "say": "New ₹100 notes will get a clear over-print varnish, a coating against dirt and moisture that makes them last longer and look slightly glossy.",
+              "from": [
+                "https://www.theweek.in/news/biz-tech/2027/01/01/rbi-new-glossy-100-rupee-notes-india.html",
+                "https://coastaldigest.com/rbi-announces-changes-to-rs-10-rs-20-and-rs-100-notes-what-consumers-should-know/"
+              ]
+            },
+            {
+              "say": "Both varnished and unvarnished ₹100 notes will stay valid, and nobody needs to queue at a bank to swap old notes.",
+              "from": [
+                "https://coastaldigest.com/rbi-announces-changes-to-rs-10-rs-20-and-rs-100-notes-what-consumers-should-know/",
+                "https://english.gujaratsamachar.com/news/national/rbi-upgrades-indian-rupee10-indian-rupee20-and-indian-rupee100-notes-with-new-security-features-existing-cash-remains-legal-tender-73460998712"
+              ]
+            },
+            {
+              "say": "The Reserve Bank destroyed nearly 24 billion worn and soiled notes in the financial year 2024-25.",
+              "from": [
+                "https://newsgolive.com/rbi-shredded-over-100-billion-soiled-banknotes-in-five-years-with-disposal-hitting-23-9-billion-in-fy25-now-plastic-notes-could-reduce-replacement-needs-as-india-explores-rs-10-and-rs-20-polymer-not/",
+                "https://kiosknews.app/article/5c120974a96dbd5b"
+              ]
+            },
+            {
+              "say": "The new notes will have fibres that glow in three colours under ultraviolet light, in place of two.",
+              "from": [
+                "https://www.socialnews.xyz/2027/01/01/rbi-to-issue-rs-10-rs-20-notes-with-enhanced-security-introduce-varnish-coating-on-rs-100/",
+                "https://tennews.in/rbi-to-issue-rs-10-rs-20-notes-with-enhanced-security-introduce-varnish-coating-on-rs-100/"
+              ]
+            }
+          ],
+          "coverLine": "Glossy ₹100 notes",
+          "hook": "The Reserve Bank coated India's hundred rupee note in varnish.",
+          "ask": "Which note in your wallet is the most worn?",
+          "send": "someone who still pays in cash",
+          "told": [
+            "The clear layer keeps out dirt and moisture, so each one lasts longer before it has to be replaced.",
+            "New tens and twenties are getting thicker paper and a clearer watermark of Gandhi, and fibres that glow in three colours under ultraviolet light.",
+            "Nearly 24 billion worn-out notes were shredded in one year.",
+            "Your old money is still good, so nobody needs to queue for a swap."
+          ],
+          "toldAt": "2027-01-01T09:42:18.834Z",
+          "whole": {
+            "news": "The clear layer keeps out dirt and moisture, so each one lasts longer before it has to be replaced.",
+            "matters": "Your old money is still good, so nobody needs to queue for a swap."
+          },
+          "scenes": [
+            {
+              "say": 2,
+              "word": "thicker",
+              "kind": "list",
+              "title": "New ₹10 and ₹20 notes",
+              "items": [
+                {
+                  "label": "Thicker paper"
+                },
+                {
+                  "label": "A clearer watermark"
+                },
+                {
+                  "label": "Fibres that glow in 3 colours"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "billion",
+              "kind": "number",
+              "big": "24 billion",
+              "small": "notes shredded in one year",
+              "icon": "banknote"
+            },
+            {
+              "say": 4,
+              "word": "good",
+              "kind": "list",
+              "title": "Still good to spend",
+              "items": [
+                {
+                  "label": "Old ₹10"
+                },
+                {
+                  "label": "Old ₹20"
+                },
+                {
+                  "label": "Old ₹100"
+                }
+              ]
+            }
+          ],
+          "pagesAt": "2027-01-01T09:42:27.418Z",
+          "picturePages": [
+            "https://www.theweek.in/news/biz-tech/2027/01/01/rbi-new-glossy-100-rupee-notes-india.html",
+            "https://coastaldigest.com/rbi-announces-changes-to-rs-10-rs-20-and-rs-100-notes-what-consumers-should-know/",
+            "https://english.gujaratsamachar.com/news/national/rbi-upgrades-indian-rupee10-indian-rupee20-and-indian-rupee100-notes-with-new-security-features-existing-cash-remains-legal-tender-73460998712",
+            "https://www.outlookmoney.com/personal-finance/rbi-plans-to-introduce-polymer-currency-notes-likely-to-start-with-rs-10-and-rs-20",
+            "https://www.etvbharat.com/en/business/rbi-revives-plan-for-plastic-currency-notes-new-pilot-project-likely-soon-enn26060407344",
+            "https://english.punjabkesari.com/business/rbi-to-issue-enhanced-security-rs-10-rs-20-notes-introduce-varnish-coating-on-rs-100-currency",
+            "https://www.haribhoomi.com/national/news/rbi-currency-notes-update-100-rupee-varnish-coating-10-20-thick-paper-old-notes-valid-128575",
+            "more:https://en.wikipedia.org/wiki/Indian_100-rupee_note"
+          ]
         },
         {
           "headline": "UP: Baghpat education officer arrested for wrongly promoting 538 teachers",
-          "display": "UP: Baghpat education officer arrested for wrongly promoting 538 teachers",
+          "display": "Baghpat schools officer arrested over 538 teachers' promotions",
           "original": "UP: Baghpat education officer arrested for wrongly promoting 538 teachers",
           "truncated": false,
           "lostAttribution": false,
@@ -2269,25 +2370,25 @@
           "tier": "notable",
           "score": 9.3,
           "addedAt": "2027-01-01T09:34:06.362Z",
-          "photo": {
-            "path": "work/photos/india/photo-india-9.jpg",
-            "credit": "Photo: India Today",
-            "license": "publisher",
-            "pageUrl": "https://www.indiatoday.in/india/story/up-teacher-promotion-case-baghpat-education-officer-geeta-chaudhary-arrested-ptag-3073009-2027-01-01?utm_source=rss",
-            "query": "(the feed)",
-            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202701/assam-news-314122845-16x9.jpg?VersionId=0hzlVQyIPyFVYYLrhIbf1rj7SC75deXC",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “UP: Baghpat education officer arrested for wrongly promoting 538 teachers”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Baghpat schools officer arrested over 538 teachers' promotions”.",
+          "theirHeadline": "UP: Baghpat education officer arrested for wrongly promoting 538 teachers",
+          "ownHeadline": true,
+          "revised": 3,
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.indiatoday.in/india/story/up-teacher-promotion-case-baghpat-education-officer-geeta-chaudhary-arrested-ptag-3073009-2027-01-01?utm_source=rss",
+            "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202701/assam-news-314122845-16x9.jpg?VersionId=0hzlVQyIPyFVYYLrhIbf1rj7SC75deXC"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "ours": "An officer in charge of schools in Baghpat was arrested after 538 teachers were promoted in a process that an inquiry has cancelled."
         },
         {
           "headline": "Indian national drowns at Australian beach, family seeks MEA’s help for emergency visas",
-          "display": "Indian national drowns at Australian beach, family seeks MEA’s help for emergency visas",
+          "display": "Hyderabad family asks for emergency visas after a drowning in Melbourne",
           "original": "Indian national drowns at Australian beach, family seeks MEA’s help for emergency visas",
           "truncated": false,
           "lostAttribution": false,
@@ -2385,8 +2486,7 @@
           "summary": "The family has appealed to external affairs minister S Jaishankar and Indian diplomatic missions in Australia to facilitate emergency visas.",
           "summaryFrom": "standfirst",
           "details": [
-            "The family has appealed to external affairs minister S Jaishankar and Indian diplomatic missions in Australia to facilitate emergency visas.",
-            "A Hyderabad family has sought the Centre's help to secure emergency visas for four relatives to travel to Australia and attend the final rites of a 51-year-old man from the city who died in a drowning incident near Melbourne."
+            "The family has appealed to external affairs minister S Jaishankar and Indian diplomatic missions in Australia to facilitate emergency visas."
           ],
           "readFrom": "Hindustan Times",
           "more": [
@@ -2426,7 +2526,7 @@
           "score": 9.1,
           "addedAt": "2027-01-01T09:34:06.362Z",
           "photo": {
-            "path": "work/photos/india/photo-india-10.jpg",
+            "path": "work/photos/india/own-2027-01-01-midday-india-9.jpg",
             "credit": "Photo: The Hindu",
             "license": "publisher",
             "pageUrl": "https://www.thehindu.com/news/national/indian-national-drowns-at-australian-beach-family-seeks-meas-help-for-emergency-visas/article71879604.ece",
@@ -2439,7 +2539,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Indian national drowns at Australian beach, family seeks MEA’s help for emergency visas”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Hyderabad family asks for emergency visas after a drowning in Melbourne”. The card carries the photograph published with the report.",
+          "ours": "A man from Hyderabad who had worked in Melbourne for nearly 20 years drowned at a family picnic, and four relatives need visas to reach his funeral.",
+          "revised": 2,
+          "theirHeadline": "Indian national drowns at Australian beach, family seeks MEA’s help for emergency visas",
+          "ownHeadline": true
         },
         {
           "headline": "India's Rs 31,000-Crore Underground Defence Push To Protect Troops At Border",
@@ -2568,7 +2672,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India's Rs 31,000-Crore Underground Defence Push To Protect Troops At Border”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India's Rs 31,000-Crore Underground Defence Push To Protect Troops At Border”. The card carries the photograph published with the report.",
+          "withdrawn": "A government plan described in its own praise, from one review; a push, not something that has happened."
         },
         {
           "headline": "Two German nationals arrested for obscenity at Varanasi ghat",
@@ -2683,7 +2788,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Two German nationals arrested for obscenity at Varanasi ghat”."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Two German nationals arrested for obscenity at Varanasi ghat”.",
+          "withdrawn": "Two people accused of something private by one report others copied; they are not charged with harming anybody."
         }
       ],
       "posts": [
@@ -4091,27 +4197,8 @@
         },
         {
           "kind": "carousel",
-          "id": "india-6",
-          "story": "'If SP wins in UP': Akhilesh promises Rs 40,000 for women, jobs and free healthcare",
-          "files": [
-            "data/editions/2027-01-01-midday/india/6/slide-1.jpg",
-            "data/editions/2027-01-01-midday/india/6/slide-2.jpg",
-            "data/editions/2027-01-01-midday/india/6/slide-3.jpg",
-            "data/editions/2027-01-01-midday/india/6/slide-4.jpg"
-          ],
-          "cover": "data/editions/2027-01-01-midday/india/6/slide-1.jpg",
-          "small": "data/editions/2027-01-01-midday/india/6/small.jpg",
-          "drawn": "2027-01-01T09:34:15.793Z",
-          "alts": "data/editions/2027-01-01-midday/india/6/alt.json",
-          "caption": "data/editions/2027-01-01-midday/caption-india-6.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "india-7",
-          "story": "RBI Announces Changes To Rs 10, Rs 20, Rs 100 Notes: What You Must Know",
+          "story": "New ₹10, ₹20 and ₹100 notes are coming, and the old ones stay valid",
           "files": [
             "data/editions/2027-01-01-midday/india/7/slide-1.jpg",
             "data/editions/2027-01-01-midday/india/7/slide-2.jpg",
@@ -4121,7 +4208,7 @@
           ],
           "cover": "data/editions/2027-01-01-midday/india/7/slide-1.jpg",
           "small": "data/editions/2027-01-01-midday/india/7/small.jpg",
-          "drawn": "2027-01-01T09:34:21.154Z",
+          "drawn": "2027-01-01T09:40:58.301Z",
           "alts": "data/editions/2027-01-01-midday/india/7/alt.json",
           "caption": "data/editions/2027-01-01-midday/caption-india-7.txt",
           "commentOn": "",
@@ -4131,7 +4218,7 @@
         {
           "kind": "carousel",
           "id": "india-8",
-          "story": "UP: Baghpat education officer arrested for wrongly promoting 538 teachers",
+          "story": "Baghpat schools officer arrested over 538 teachers' promotions",
           "files": [
             "data/editions/2027-01-01-midday/india/8/slide-1.jpg",
             "data/editions/2027-01-01-midday/india/8/slide-2.jpg",
@@ -4141,7 +4228,7 @@
           ],
           "cover": "data/editions/2027-01-01-midday/india/8/slide-1.jpg",
           "small": "data/editions/2027-01-01-midday/india/8/small.jpg",
-          "drawn": "2027-01-01T09:34:26.920Z",
+          "drawn": "2027-01-01T09:41:19.444Z",
           "alts": "data/editions/2027-01-01-midday/india/8/alt.json",
           "caption": "data/editions/2027-01-01-midday/caption-india-8.txt",
           "commentOn": "",
@@ -4151,7 +4238,7 @@
         {
           "kind": "carousel",
           "id": "india-9",
-          "story": "Indian national drowns at Australian beach, family seeks MEA’s help for emergency visas",
+          "story": "Hyderabad family asks for emergency visas after a drowning in Melbourne",
           "files": [
             "data/editions/2027-01-01-midday/india/9/slide-1.jpg",
             "data/editions/2027-01-01-midday/india/9/slide-2.jpg",
@@ -4161,49 +4248,9 @@
           ],
           "cover": "data/editions/2027-01-01-midday/india/9/slide-1.jpg",
           "small": "data/editions/2027-01-01-midday/india/9/small.jpg",
-          "drawn": "2027-01-01T09:34:31.975Z",
+          "drawn": "2027-01-01T09:39:49.162Z",
           "alts": "data/editions/2027-01-01-midday/india/9/alt.json",
           "caption": "data/editions/2027-01-01-midday/caption-india-9.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-10",
-          "story": "India's Rs 31,000-Crore Underground Defence Push To Protect Troops At Border",
-          "files": [
-            "data/editions/2027-01-01-midday/india/10/slide-1.jpg",
-            "data/editions/2027-01-01-midday/india/10/slide-2.jpg",
-            "data/editions/2027-01-01-midday/india/10/slide-3.jpg",
-            "data/editions/2027-01-01-midday/india/10/slide-4.jpg",
-            "data/editions/2027-01-01-midday/india/10/slide-5.jpg"
-          ],
-          "cover": "data/editions/2027-01-01-midday/india/10/slide-1.jpg",
-          "small": "data/editions/2027-01-01-midday/india/10/small.jpg",
-          "drawn": "2027-01-01T09:34:37.571Z",
-          "alts": "data/editions/2027-01-01-midday/india/10/alt.json",
-          "caption": "data/editions/2027-01-01-midday/caption-india-10.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "india-11",
-          "story": "Two German nationals arrested for obscenity at Varanasi ghat",
-          "files": [
-            "data/editions/2027-01-01-midday/india/11/slide-1.jpg",
-            "data/editions/2027-01-01-midday/india/11/slide-2.jpg",
-            "data/editions/2027-01-01-midday/india/11/slide-3.jpg",
-            "data/editions/2027-01-01-midday/india/11/slide-4.jpg",
-            "data/editions/2027-01-01-midday/india/11/slide-5.jpg"
-          ],
-          "cover": "data/editions/2027-01-01-midday/india/11/slide-1.jpg",
-          "small": "data/editions/2027-01-01-midday/india/11/small.jpg",
-          "drawn": "2027-01-01T09:34:42.602Z",
-          "alts": "data/editions/2027-01-01-midday/india/11/alt.json",
-          "caption": "data/editions/2027-01-01-midday/caption-india-11.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -6848,7 +6895,8 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Raul Castro says Cuba can ‘overcome all obstacles’ in first remarks since US attack”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Raul Castro says Cuba can ‘overcome all obstacles’ in first remarks since US attack”. The card carries the photograph published with the report.",
+          "withdrawn": "One side's talk. The story of the talks between the two countries is told already."
         }
       ],
       "posts": [
@@ -9176,24 +9224,6 @@
             ]
           },
           "alone": "2027-01-01T09:12:17.138Z"
-        },
-        {
-          "kind": "carousel",
-          "id": "world-15",
-          "story": "Raul Castro says Cuba can ‘overcome all obstacles’ in first remarks since US attack",
-          "files": [
-            "data/editions/2027-01-01-midday/world/15/slide-1.jpg",
-            "data/editions/2027-01-01-midday/world/15/slide-2.jpg",
-            "data/editions/2027-01-01-midday/world/15/slide-3.jpg"
-          ],
-          "cover": "data/editions/2027-01-01-midday/world/15/slide-1.jpg",
-          "small": "data/editions/2027-01-01-midday/world/15/small.jpg",
-          "drawn": "2027-01-01T09:34:45.903Z",
-          "alts": "data/editions/2027-01-01-midday/world/15/alt.json",
-          "caption": "data/editions/2027-01-01-midday/caption-world-15.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
         }
       ]
     },
@@ -9413,29 +9443,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Wembanyama makes San Antonio Spurs history in win over Charlotte Hornets”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Wembanyama makes San Antonio Spurs history in win over Charlotte Hornets”. The card carries the photograph published with the report.",
+          "withdrawn": "One newsroom only."
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "sports-2",
-          "story": "Wembanyama makes San Antonio Spurs history in win over Charlotte Hornets",
-          "files": [
-            "data/editions/2027-01-01-midday/sports/2/slide-1.jpg",
-            "data/editions/2027-01-01-midday/sports/2/slide-2.jpg",
-            "data/editions/2027-01-01-midday/sports/2/slide-3.jpg"
-          ],
-          "cover": "data/editions/2027-01-01-midday/sports/2/slide-1.jpg",
-          "small": "data/editions/2027-01-01-midday/sports/2/small.jpg",
-          "drawn": "2027-01-01T09:34:49.371Z",
-          "alts": "data/editions/2027-01-01-midday/sports/2/alt.json",
-          "caption": "data/editions/2027-01-01-midday/caption-sports-2.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     },
     {
       "id": "business",
@@ -9443,7 +9455,7 @@
       "stories": [
         {
           "headline": "UPI transactions hit record Rs 32.4 lakh crore in Dec as year-end spending picks up",
-          "display": "UPI transactions hit record Rs 32.4 lakh crore in Dec as year-end spending picks up",
+          "display": "UPI payments hit a record 25.85 billion in December",
           "original": "UPI transactions hit record Rs 32.4 lakh crore in Dec as year-end spending picks up",
           "truncated": false,
           "lostAttribution": false,
@@ -9548,21 +9560,21 @@
           "tier": "notable",
           "score": 9.65,
           "addedAt": "2027-01-01T09:34:06.362Z",
-          "photo": {
-            "path": "work/photos/business/photo-business-2.jpg",
-            "credit": "Photo: Times of India",
-            "license": "publisher",
-            "pageUrl": "https://timesofindia.indiatimes.com/business/india-business/upi-transactions-hit-record-rs-32-4-lakh-crore-in-december-as-year-end-spending-picks-up/articleshow/137217856.cms",
-            "query": "(the feed)",
-            "url": "https://static.toiimg.com/photo/msid-137217937,imgsize-101414.cms",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “UPI transactions hit record Rs 32.4 lakh crore in Dec as year-end spending picks up”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “UPI payments hit a record 25.85 billion in December”.",
+          "theirHeadline": "UPI transactions hit record Rs 32.4 lakh crore in Dec as year-end spending picks up",
+          "ownHeadline": true,
+          "revised": 3,
+          "noPhoto": true,
+          "photoPassed": [
+            "https://timesofindia.indiatimes.com/business/india-business/upi-transactions-hit-record-rs-32-4-lakh-crore-in-december-as-year-end-spending-picks-up/articleshow/137217856.cms",
+            "https://static.toiimg.com/photo/msid-137217937,imgsize-101414.cms"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "ours": "UPI payments were made 25.85 billion times in December, a record, and 20% more often than a year before."
         },
         {
           "headline": "Air India made meaningful improvements in customer experience; still much to accomplish: CEO",
@@ -9669,14 +9681,15 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Air India made meaningful improvements in customer experience; still much to accomplish: CEO”."
+          "alt": "A news card from @dailyvolex, headed BUSINESS. It reads: “Air India made meaningful improvements in customer experience; still much to accomplish: CEO”.",
+          "withdrawn": "The airline's own boss praising the airline."
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "business-1",
-          "story": "UPI transactions hit record Rs 32.4 lakh crore in Dec as year-end spending picks up",
+          "story": "UPI payments hit a record 25.85 billion in December",
           "files": [
             "data/editions/2027-01-01-midday/business/1/slide-1.jpg",
             "data/editions/2027-01-01-midday/business/1/slide-2.jpg",
@@ -9686,29 +9699,9 @@
           ],
           "cover": "data/editions/2027-01-01-midday/business/1/slide-1.jpg",
           "small": "data/editions/2027-01-01-midday/business/1/small.jpg",
-          "drawn": "2027-01-01T09:34:55.142Z",
+          "drawn": "2027-01-01T09:41:45.511Z",
           "alts": "data/editions/2027-01-01-midday/business/1/alt.json",
           "caption": "data/editions/2027-01-01-midday/caption-business-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
-          "id": "business-2",
-          "story": "Air India made meaningful improvements in customer experience; still much to accomplish: CEO",
-          "files": [
-            "data/editions/2027-01-01-midday/business/2/slide-1.jpg",
-            "data/editions/2027-01-01-midday/business/2/slide-2.jpg",
-            "data/editions/2027-01-01-midday/business/2/slide-3.jpg",
-            "data/editions/2027-01-01-midday/business/2/slide-4.jpg",
-            "data/editions/2027-01-01-midday/business/2/slide-5.jpg"
-          ],
-          "cover": "data/editions/2027-01-01-midday/business/2/slide-1.jpg",
-          "small": "data/editions/2027-01-01-midday/business/2/small.jpg",
-          "drawn": "2027-01-01T09:35:00.173Z",
-          "alts": "data/editions/2027-01-01-midday/business/2/alt.json",
-          "caption": "data/editions/2027-01-01-midday/caption-business-2.txt",
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
@@ -9803,29 +9796,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “OpenAI admits Codex desktop app sent private code despite privacy settings”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed TECHNOLOGY. It reads: “OpenAI admits Codex desktop app sent private code despite privacy settings”. The card carries the photograph published with the report.",
+          "withdrawn": "One newsroom only, and a maker's own mark for its picture."
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "tech-1",
-          "story": "OpenAI admits Codex desktop app sent private code despite privacy settings",
-          "files": [
-            "data/editions/2027-01-01-midday/tech/1/slide-1.jpg",
-            "data/editions/2027-01-01-midday/tech/1/slide-2.jpg",
-            "data/editions/2027-01-01-midday/tech/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2027-01-01-midday/tech/1/slide-1.jpg",
-          "small": "data/editions/2027-01-01-midday/tech/1/small.jpg",
-          "drawn": "2027-01-01T09:35:03.363Z",
-          "alts": "data/editions/2027-01-01-midday/tech/1/alt.json",
-          "caption": "data/editions/2027-01-01-midday/caption-tech-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     },
     {
       "id": "entertainment",
@@ -9833,7 +9808,7 @@
       "stories": [
         {
           "headline": "Ronny Chieng Undergoes Surgery After Hasan Minhaj Breaks His Arm, Gets 10 Screws And Metal Plate",
-          "display": "Ronny Chieng Undergoes Surgery After Hasan Minhaj Breaks His Arm, Gets 10 Screws And Metal Plate",
+          "display": "Comedian’s arm broken by a stool in a staged fight for Netflix",
           "original": "Ronny Chieng Undergoes Surgery After Hasan Minhaj Breaks His Arm, Gets 10 Screws And Metal Plate",
           "truncated": false,
           "lostAttribution": false,
@@ -9954,14 +9929,18 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Ronny Chieng Undergoes Surgery After Hasan Minhaj Breaks His Arm, Gets 10 Screws And Metal Plate”."
+          "alt": "A news card from @dailyvolex, headed ENTERTAINMENT. It reads: “Comedian’s arm broken by a stool in a staged fight for Netflix”.",
+          "ours": "A joke fight between two comedians at a Netflix taping in Oakland ended with a broken arm, a metal plate and 10 screws.",
+          "revised": 2,
+          "theirHeadline": "Ronny Chieng Undergoes Surgery After Hasan Minhaj Breaks His Arm, Gets 10 Screws And Metal Plate",
+          "ownHeadline": true
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "entertainment-1",
-          "story": "Ronny Chieng Undergoes Surgery After Hasan Minhaj Breaks His Arm, Gets 10 Screws And Metal Plate",
+          "story": "Comedian’s arm broken by a stool in a staged fight for Netflix",
           "files": [
             "data/editions/2027-01-01-midday/entertainment/1/slide-1.jpg",
             "data/editions/2027-01-01-midday/entertainment/1/slide-2.jpg",
@@ -9971,7 +9950,7 @@
           ],
           "cover": "data/editions/2027-01-01-midday/entertainment/1/slide-1.jpg",
           "small": "data/editions/2027-01-01-midday/entertainment/1/small.jpg",
-          "drawn": "2027-01-01T09:35:08.756Z",
+          "drawn": "2027-01-01T09:40:28.753Z",
           "alts": "data/editions/2027-01-01-midday/entertainment/1/alt.json",
           "caption": "data/editions/2027-01-01-midday/caption-entertainment-1.txt",
           "commentOn": "",
@@ -10080,31 +10059,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Nearly 75% of rural households have health insurance, but medical expenses remain crippling”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “Nearly 75% of rural households have health insurance, but medical expenses remain crippling”. The card carries the photograph published with the report.",
+          "withdrawn": "One newsroom only, and the survey is from 2023 and 2024."
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "science-1",
-          "story": "Nearly 75% of rural households have health insurance, but medical expenses remain crippling",
-          "files": [
-            "data/editions/2027-01-01-midday/science/1/slide-1.jpg",
-            "data/editions/2027-01-01-midday/science/1/slide-2.jpg",
-            "data/editions/2027-01-01-midday/science/1/slide-3.jpg",
-            "data/editions/2027-01-01-midday/science/1/slide-4.jpg",
-            "data/editions/2027-01-01-midday/science/1/slide-5.jpg"
-          ],
-          "cover": "data/editions/2027-01-01-midday/science/1/slide-1.jpg",
-          "small": "data/editions/2027-01-01-midday/science/1/small.jpg",
-          "drawn": "2027-01-01T09:35:13.999Z",
-          "alts": "data/editions/2027-01-01-midday/science/1/alt.json",
-          "caption": "data/editions/2027-01-01-midday/caption-science-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
@@ -10112,27 +10071,23 @@
     "INDIA: \"Fire on an oil ship bound for Fujairah leave…\" — The headline states this as fact; The Tribune reports it as somebody’s claim: “Two Indian seafarers missing after Liberia-flagged oil tanker attacked near Strait of Hormuz: Shipping…”.",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INDIA: Every outlet carrying this is a IN conglomerate-owned newsroom — no wire service, trust-owned or reader-funded outlet has it.",
-    "INDIA: \"'If SP wins in UP': Akhilesh promises Rs 40,…\" — The headline keeps this as somebody’s account; NDTV states it as fact: “Rs 40,000 For Women, Jobs, Free Healthcare: Akhilesh Yadav's Big Poll Promise”.",
-    "INDIA: \"RBI Announces Changes To Rs 10, Rs 20, Rs 10…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “RBI to issue new Rs 10, Rs 20 notes with enhanced security features: 3 changes to know”.",
-    "INDIA: \"UP: Baghpat education officer arrested for w…\" — The headline keeps this as somebody’s account; India Today states it as fact: “UP education officer arrested over irregularities in promotion of 538 teachers”.",
+    "INDIA: \"New ₹10, ₹20 and ₹100 notes are coming, and …\" — The headline keeps this as somebody’s account; Times of India states it as fact: “RBI to issue new Rs 10, Rs 20 notes with enhanced security features: 3 changes to know”.",
+    "INDIA: no photo — no picture — the owner’s choice",
+    "INDIA: \"Baghpat schools officer arrested over 538 te…\" — The headline keeps this as somebody’s account; India Today states it as fact: “UP education officer arrested over irregularities in promotion of 538 teachers”.",
+    "INDIA: no photo — no picture — the owner’s choice",
     "INDIA: also carried by Deccan Herald — not counted as corroboration.",
-    "INDIA: \"Indian national drowns at Australian beach, …\" — The Hindu and Deccan Herald carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
-    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: \"Hyderabad family asks for emergency visas af…\" — The Hindu and Deccan Herald carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
     "INTERNATIONAL: \"A Palestinian American held by Israel goes o…\" — The headline keeps this as somebody’s account; The Guardian states it as fact: “Palestinian-American goes on hunger strike in Israeli detention”.",
     "INTERNATIONAL: no photo — every candidate failed to download (only 2 KB — furniture, not a photograph; HTTP 401)",
     "INTERNATIONAL: \"A New Year bonfire explodes in France, and 2…\" — The headline says 23 injured; Hindustan Times says 20. Figures like this move — check which is latest.",
     "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INTERNATIONAL: no photo — every candidate failed to download (only 3 KB — furniture, not a photograph; HTTP 401)",
-    "SPORTS: \"Wembanyama makes San Antonio Spurs history i…\" has only ONE newsroom behind it.",
-    "BUSINESS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "TECHNOLOGY: \"OpenAI admits Codex desktop app sent private…\" has only ONE newsroom behind it.",
+    "BUSINESS: no photo — no picture — the owner’s choice",
     "ENTERTAINMENT: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "SCIENCE & HEALTH: \"Nearly 75% of rural households have health i…\" has only ONE newsroom behind it.",
     "Feeds that failed: newslaundry: answered, with no stories in it",
-    "11 of 29 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "2 of 21 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2027-01-01T09:34:06.362Z",
-  "revisedAt": "2027-01-01T09:34:23.009Z",
-  "checkedAt": "2027-01-01T08:25:57.563Z"
+  "revisedAt": "2027-01-01T09:42:18.834Z",
+  "checkedAt": "2027-01-01T09:34:06.362Z"
 }
