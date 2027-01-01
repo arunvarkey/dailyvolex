@@ -52,6 +52,12 @@ export function nextTick(at = Date.now(), every = TICK_MINUTES) {
   return new Date((Math.floor(ms(at) / step) + 1) * step);
 }
 
+/* When what was posted is measured (insights.yml, which only reads and writes the numbers down): twice a day, each well clear of
+   the hours anything is posted. GitHub was asked for 9:10 in the morning, India, and started it at 4:39, 4:44 and 5:04 in the
+   afternoon (29 to 31 December 2026): a Reel's numbers came a day and a half after it, and the day they were to teach was over. */
+export const MEASURE_AT = ['05:00', '17:00'];       // UTC: 10:30 in the morning and at night, India
+export const measures = at => MEASURE_AT.includes(new Date(ms(at)).toISOString().slice(11, 16));
+
 /* Every tick from `from` until `until`, and whether each starts the watch. */
 export function plan(from, until, every = TICK_MINUTES) {
   const out = [];

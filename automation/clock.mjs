@@ -7,9 +7,10 @@
  *
  * The token is the run's own (GITHUB_TOKEN). A run may start a workflow that
  * can be started by hand; the publisher cannot be, and is never named here.
- * On the hour it also starts the reading of comments, which only reads.
+ * On the hour it also starts the reading of comments, which only reads, and
+ * twice a day the measuring of what was posted.
  */
-import { nextTick, awake } from './lib/clock.mjs';
+import { nextTick, awake, measures } from './lib/clock.mjs';
 
 const arg = (name, fallback) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -22,7 +23,8 @@ const sleep = msec => new Promise(r => setTimeout(r, msec));
 // comment only on an issue the owner opened (comments.yml, lib/comments.mjs).
 // And auto-post, started by the watch when an hour of it is near: it does
 // nothing unless the owner's own "/auto on" stands (auto.yml, lib/auto.mjs).
-const MAY_START = new Set(['watch.yml', 'clock.yml', 'comments.yml', 'auto.yml']);
+// And the measuring of what was posted, twice a day: it asks for numbers, and posts nothing (insights.yml).
+const MAY_START = new Set(['watch.yml', 'clock.yml', 'comments.yml', 'auto.yml', 'insights.yml']);
 
 async function start(workflow) {
   if (!MAY_START.has(workflow)) throw new Error(`the clock does not start ${workflow}`);
@@ -64,6 +66,7 @@ async function main() {
     /* What people said under the posts, on the hour, day and night: GitHub
        started the hourly reading not once in its first three hours. */
     if (tick.getUTCMinutes() === 0) await start('comments.yml');
+    if (measures(tick)) await start('insights.yml');
   }
   console.log('time to hand over');
 }

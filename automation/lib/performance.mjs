@@ -192,9 +192,13 @@ export function commonOf(rows, views, { least = 4 } = {}) {
 /* Reels that Instagram ought to have told us of by now, and has not: posted more than a day and a half ago, within the last six
    days, with no numbers beside them. 29 December 2026: the key that reads the numbers had run out the evening before, the
    morning's measuring came back empty, and the day's report would have been read off three-day-old figures as if they were
-   yesterday's. Whoever reads the numbers (learnt.mjs) says this first, in red. */
+   yesterday's. Whoever reads the numbers (learnt.mjs) says this first, in red.
+   1 January 2027: five Reels were said to be taken down that nobody had asked about yet. A Reel is measured once it is a day old,
+   and they had been posted less than a day before the last measuring. So while the measuring runs, a Reel is due from the first
+   one a day after it; where none has run for a day and a half, all of them are. */
 export function notMeasured(rows, now = Date.now()) {
-  const due = (rows || []).filter(r => r.kind === 'video' && Date.parse(r.posted) && now - Date.parse(r.posted) > 36 * 3600e3
+  const last = Math.max(0, ...(rows || []).map(r => Date.parse(r.insights?.at) || 0)), running = now - last < 36 * 3600e3;
+  const due = (rows || []).filter(r => r.kind === 'video' && Date.parse(r.posted) && (running ? last : now) - Date.parse(r.posted) > (running ? 25 : 36) * 3600e3
     && now - Date.parse(r.posted) < 6 * 86400e3 && !Number.isFinite(r.insights?.views));
   return { n: due.length, since: due.length ? new Date(Math.min(...due.map(r => Date.parse(r.posted))) + 19800e3).toISOString().slice(0, 10) : null };
 }

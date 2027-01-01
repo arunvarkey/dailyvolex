@@ -52,7 +52,7 @@ import { buildOf, fingerprint, nextBuild, isStamped, stamp } from './lib/appvers
 import { WINDOWS, GAP_MINUTES, MIN_GAP_MINUTES, windowAt, nextGoodTime, slots, decide,
          indiaClock, fromNow, sayWhen, waits, EVERY, indiaMidnight, groupOf } from './lib/timing.mjs';
 import { entryFor, takenTimes, turnsFor, indexOf, isStale, next, claim, settled, alreadyPosted, lastDue } from './lib/held.mjs';
-import { nextTick, awake as isAwake, plan as clockPlan, TICK_MINUTES } from './lib/clock.mjs';
+import { nextTick, awake as isAwake, plan as clockPlan, measures, TICK_MINUTES } from './lib/clock.mjs';
 import { sleepUntil } from './lib/wait.mjs';
 import { secondLineOf } from './lib/compose.mjs';
 import { makeHeadline, tidy, sourceLine, categoryFor } from './lib/headline.mjs';
@@ -5726,6 +5726,9 @@ await (async () => {
   const g = notMeasured(rows, now);
   ok('a Reel a day and a half old with no numbers is said to be unmeasured; a fresh one, an old one and a photograph are not', g.n === 1 && g.since === '2026-12-27', JSON.stringify(g));
   ok('nothing is said where every Reel that is due has its numbers', notMeasured(rows.filter(r => r.insights || r.kind !== 'video'), now).n === 0);
+  // 1 January 2027: five Reels nobody had asked about yet were said to be taken down.
+  const ran = h => ({ kind: 'video', posted: at(70), insights: { views: 9, at: at(h) } });
+  ok('a Reel that was not a day old when the numbers were last asked for is not said to be missing; one that was is', notMeasured([ran(22), { kind: 'video', posted: at(46) }], now).n === 0 && notMeasured([ran(22), { kind: 'video', posted: at(50) }], now).n === 1 && notMeasured([ran(40), { kind: 'video', posted: at(46) }], now).n === 1);
 })();
 
 /* Measurements are written into the record as it stands, by media id — not
@@ -6002,6 +6005,11 @@ ok('a measurement lands beside the post it measured, and nowhere else', (() => {
     const day = clockPlan('2026-12-05T00:00:00Z', '2026-12-05T23:59:00Z').filter(t => t.start).map(t => t.at.slice(11, 16));
     return day.length === 47 && day.includes('02:30') && day.includes('07:00') && day.includes('12:00');
   })(), '08:00, 12:30 and 17:30 in India are 02:30, 07:00 and 12:00 UTC');
+  // GitHub started the morning's measuring at about five in the afternoon, India, three days running (29 to 31 December 2026).
+  ok('what was posted is measured twice a day, on the clock, clear of every hour it is posted at', (() => {
+    const day = clockPlan('2027-01-01T23:59:00Z', '2027-01-02T23:59:00Z').map(t => t.at).filter(measures).map(t => t.slice(11, 16));
+    return day.join() === '05:00,17:00' && !['01:30', '03:30', '07:30', '09:30', '11:30', '13:30', '15:30'].some(h => measures('2027-01-02T' + h + ':00Z'));
+  })());
   ok('the clock’s rule is pure: nothing in it is Node’s',
     !/from 'node:|require\(|process\./.test(readFileSync(join(TEST_ROOT, 'automation/lib/clock.mjs'), 'utf8')));
 }

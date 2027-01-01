@@ -609,7 +609,10 @@ ok('nothing starts any workflow but the builders, the watch and the clock — an
   const cm = docs['comments.yml']?.jobs || {};
   const readsOnly = /workflow_dispatch/.test(cm.read?.if || '')
     && ['send', 'drop'].every(j => /github\.event_name == 'issues'/.test(cm[j]?.if || '') && !/workflow_dispatch/.test(cm[j]?.if || ''));
-  return filesOk && may.replace(/\s/g, '') === "'watch.yml','clock.yml','comments.yml','auto.yml'" && readsOnly
+  /* 2027-01-01: and the measuring, twice a day: GitHub started it seven and a half hours late three days running. It asks for numbers and
+     writes them down: it has not the account's id, without which nothing can be posted, and it names no script that posts. */
+  const mt = fs.readFileSync(join(dir, 'insights.yml'), 'utf8'), measuresOnly = /workflow_dispatch/.test(mt) && !/IG_USER_ID|publish\.mjs|auto\.mjs|comment\.mjs/.test(mt.replace(/^\s*#.*$/gm, ''));
+  return filesOk && may.replace(/\s/g, '') === "'watch.yml','clock.yml','comments.yml','auto.yml','insights.yml'" && readsOnly && measuresOnly
     && /if \(!MAY_START\.has\(workflow\)\) throw/.test(clock)
     && named.join() === 'clock.yml' && /start\('watch\.yml'\)/.test(clock) && /start\('comments\.yml'\)/.test(clock);
 })());

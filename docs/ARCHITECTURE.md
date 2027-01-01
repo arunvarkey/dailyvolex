@@ -4583,6 +4583,12 @@ red and `--checked` does not pass the Reel until the fact has its real address. 
 301. **A soft photograph nobody sees does not make a Reel soft.** (1 January 2027) "Sharper pictures" was the width of the smallest photograph
     fetched, shown or not: Dracula's Reel, all of it 1,200 across and more, counted as 915 for one that never came on. Only those on the screen
     are measured now (`widthsSeen`, lib/better.mjs), as item 296 counts only what is seen. A soft one that is shown still holds the Reel back.
+302. **What was posted is measured twice a day, on our own clock.** (1 January 2027) GitHub was asked to measure at 9:10 in the morning, India,
+     and did at 4:39, 4:44 and 5:04 in the afternoon, three days running: a Reel's numbers came a day and a half after it, when the day they
+     were to teach was over. The clock that sleeps and wakes the watch now starts the measuring too, at 10:30 in the morning and at night, India
+     (`lib/clock.mjs`, MEASURE_AT), clear of every hour anything is posted. It has not the account's id, so it can post nothing, and a test
+     holds it to that. And `learnt.mjs` had said six Reels were "taken down" when nobody had asked about five of them yet: a Reel is missing
+     only where the measuring ran a day after it was posted and came back without it (`lib/performance.mjs`, notMeasured).
 
 ## What still grows
 
