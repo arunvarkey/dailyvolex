@@ -1526,11 +1526,6 @@
           "backdrop": "editorial",
           "hadPictures": [
             {
-              "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Sathyamoorthy_Sagar_Entrance.jpg/1920px-Sathyamoorthy_Sagar_Entrance.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-              "page": "https://en.wikipedia.org/wiki/Poondi_reservoir",
-              "file": true
-            },
-            {
               "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/East_Chembarambakkam_Lake_SE_Aerial_Jul25_A7CR_06036.jpg/1920px-East_Chembarambakkam_Lake_SE_Aerial_Jul25_A7CR_06036.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
               "page": "https://en.wikipedia.org/wiki/Chembarambakkam_Lake",
               "file": true
@@ -1573,10 +1568,6 @@
           ],
           "revised": 1,
           "pagesAt": "2027-01-01T08:38:24.048Z",
-          "moving": {
-            "at": "2027-01-01T08:51:02.166Z",
-            "made": "india-4-moving"
-          },
           "openWith": "Poondi-reservoir",
           "pictureAt": [
             {
@@ -1757,7 +1748,28 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "pagesAt": "2027-01-01T08:41:14.970Z"
+          "pagesAt": "2027-01-01T08:41:14.970Z",
+          "moving": {
+            "at": "2027-01-01T08:56:04.479Z",
+            "made": "india-5-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://cf-images.assettype.com/downtoearth%2F2026-08-03%2Fgtpgl6ag%2FRakthamichthys-anchi.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+              "page": "https://www.downtoearth.org.in/wildlife-biodiversity/blind-blood-red-eel-found-inside-dug-out-wells-in-assams-goalpara",
+              "file": true
+            },
+            {
+              "url": "https://eastmojo.com/wp-content/uploads/2026/07/Rakthamichthys-anchi.jpg",
+              "page": "https://eastmojo.com/premium/2026/07/31/assam-blind-blood-red-eel-discovered-in-goalpara-well/",
+              "file": true
+            },
+            {
+              "url": "https://assamtribune.com/h-upload/2026/08/05/1792840-goalpara-blind-eel.jpg",
+              "page": "https://assamtribune.com/assam/new-blind-eel-species-discovered-in-assams-goalpara-hidden-ecosystem-emerges-1615199",
+              "file": true
+            }
+          ]
         }
       ],
       "posts": [
@@ -2656,36 +2668,36 @@
         },
         {
           "kind": "video",
-          "id": "india-4-moving",
-          "of": "india-4",
-          "story": "All 38 districts of Tamil Nadu are in drought, and water is rationed",
+          "id": "india-5-moving",
+          "of": "india-5",
+          "story": "Two blind fish new to science came out of village wells in Assam",
           "files": [
-            "data/editions/2027-01-01-midday/india/4/moving.mp4"
+            "data/editions/2027-01-01-midday/india/5/moving.mp4"
           ],
-          "cover": "data/editions/2027-01-01-midday/india/4/moving-cover.jpg",
-          "poster": "data/editions/2027-01-01-midday/india/4/moving-cover.jpg",
-          "small": "data/editions/2027-01-01-midday/india/4/moving-cover-small.jpg",
-          "caption": "data/editions/2027-01-01-midday/caption-india-4-moving.txt",
+          "cover": "data/editions/2027-01-01-midday/india/5/moving-cover.jpg",
+          "poster": "data/editions/2027-01-01-midday/india/5/moving-cover.jpg",
+          "small": "data/editions/2027-01-01-midday/india/5/moving-cover-small.jpg",
+          "caption": "data/editions/2027-01-01-midday/caption-india-5-moving.txt",
           "alts": "",
-          "coverKey": "1|Every other day",
-          "drawn": "2027-01-01T08:51:02.166Z",
-          "seconds": 32,
+          "coverKey": "1|The eel in the well",
+          "drawn": "2027-01-01T08:56:04.479Z",
+          "seconds": 34,
           "checked": null,
           "motion": {
-            "made": "2027-01-01T08:51:02.166Z",
-            "script": "The city's water board says it will go on like this until the next monsoon comes.",
-            "headline": "All 38 districts of Tamil Nadu are in drought, and water is rationed",
+            "made": "2027-01-01T08:56:04.479Z",
+            "script": "Villagers in Goalpara had taken them for worms or young snakes, until a researcher from the village looked closer.",
+            "headline": "Two blind fish new to science came out of village wells in Assam",
             "figures": [
-              "38"
+              "2"
             ],
             "voice": "presenter-whole-feel",
             "pace": 1,
             "cut": 3,
             "form": 25,
-            "signOff": "How often does water come where you live?",
+            "signOff": "What is the strangest thing your well gave you?",
             "asked": "[null,null,null]",
-            "pagesAt": "2027-01-01T08:38:24.048Z",
-            "send": "someone in Chennai",
+            "pagesAt": "2027-01-01T08:41:14.970Z",
+            "send": "someone from Assam",
             "better": [
               "A photograph set on a sentence is never held back into the next one",
               "A place is written only on a photograph known to be of there",
@@ -2694,159 +2706,147 @@
               "A page that is a list of many things gives no photograph"
             ],
             "measured": {
-              "shot": 3.42,
-              "wpm": 171,
-              "sharp": 1200,
+              "shot": 3,
+              "wpm": 173,
+              "sharp": 717,
               "asks": 2,
-              "mine": 0.53,
+              "mine": 0.39,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 5.31,
+              "stir": 3.55,
               "quiet": false
             },
-            "hook": "Chennai has cut its tap water to every other day.",
-            "heard": 0.9578947368421051,
-            "look": "top",
-            "mood": "alarm",
-            "music": "news bed, urgent",
+            "hook": "An Assam village cleaned a well and found a blood-red eel.",
+            "heard": 0.8910685805422649,
+            "look": "frame",
+            "mood": "science",
+            "music": "news bed, standard",
             "shown": [
               [
                 0,
                 0
               ],
               [
-                3.4,
-                4
-              ],
-              [
-                5.6,
-                4
-              ],
-              [
-                7.6,
+                3.8,
                 1
               ],
               [
-                9.7,
-                1
-              ],
-              [
-                11.6,
-                5
-              ],
-              [
-                15,
-                2
-              ],
-              [
-                17.3,
-                2
-              ],
-              [
-                19.2,
-                6
-              ],
-              [
-                22.3,
+                5.8,
                 3
               ],
               [
-                24.1,
-                7
+                8.5,
+                3
               ],
               [
-                26.2,
-                7
+                10.5,
+                4
+              ],
+              [
+                13,
+                2
+              ],
+              [
+                15.3,
+                0
+              ],
+              [
+                18.1,
+                1
+              ],
+              [
+                20.3,
+                2
+              ],
+              [
+                22.5,
+                0
+              ],
+              [
+                25.5,
+                5
+              ],
+              [
+                27.8,
+                5
               ]
             ],
             "partsAt": [
               0.4,
-              3.7,
-              10.4,
-              17.3,
-              23.5
+              4.2,
+              9.6,
+              16.9,
+              25
             ],
-            "narration": "Chennai has cut its tap water to every other day. All 200 wards have lived like that since December 10, with the city's lakes less than a third full. The rains failed twice, and Poondi, one of the biggest of them, has shrunk to under 4 per cent. But it is not only the city: all 38 districts of Tamil Nadu have been declared in drought. The water board says the rationing will last until the next monsoon comes.",
+            "narration": "An Assam village cleaned a well and found a blood-red eel. It has no eyes, it is as long as a school ruler, and the red is blood, seen through its skin. Another well in Goalpara gave up a blind fish of 2 centimetres, with no bone over its brain. Villagers had taken them for worms or young snakes, until Wimarithy Marak, a researcher from the village, looked closer. Both were new to science in 2026, and the wells are kept secret to protect them.",
             "scenes": [
               {
                 "say": 1,
-                "word": "wards",
+                "word": "ruler",
                 "kind": "number",
-                "big": "200 wards",
-                "small": "water every other day",
-                "icon": "droplets"
+                "big": "31 cm",
+                "small": "long, and no eyes",
+                "icon": "fish"
               },
               {
                 "say": 2,
-                "word": "Poondi",
-                "kind": "number",
-                "big": "Under 4%",
-                "small": "is what Poondi still holds",
-                "icon": "waves"
-              },
-              {
-                "say": 3,
-                "word": "38",
+                "word": "Goalpara",
                 "kind": "map",
                 "map": "india",
                 "marks": [
                   {
-                    "id": "tn",
-                    "label": "Tamil Nadu: all 38 districts"
+                    "id": "as",
+                    "label": "Goalpara, Assam",
+                    "ll": [
+                      26.17,
+                      90.62
+                    ]
                   }
                 ]
               },
               {
                 "say": 4,
-                "word": "rationing",
-                "kind": "years",
+                "word": "science",
+                "kind": "list",
+                "title": "New to science in 2026",
                 "items": [
                   {
-                    "y": "December 10",
-                    "t": "The rationing begins"
+                    "label": "A blood-red eel, 31 cm"
                   },
                   {
-                    "y": "Next monsoon",
-                    "t": "It is to end"
+                    "label": "A see-through fish, 2 cm"
                   }
                 ]
               }
             ],
             "pictures": [
               {
-                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Sathyamoorthy_Sagar_Entrance.jpg/1920px-Sathyamoorthy_Sagar_Entrance.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-                "pageUrl": "https://en.wikipedia.org/wiki/Poondi_reservoir",
-                "look": "d997073ffffffc71",
-                "middle": "98950377e5fffcf0",
+                "url": "https://cf-images.assettype.com/downtoearth%2F2026-08-03%2Fgtpgl6ag%2FRakthamichthys-anchi.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+                "pageUrl": "https://www.downtoearth.org.in/wildlife-biodiversity/blind-blood-red-eel-found-inside-dug-out-wells-in-assams-goalpara",
+                "look": "f8f9d4bcf6c2c8b7",
+                "middle": "f8f83b7f770d2c7b",
                 "file": true
               },
               {
-                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/East_Chembarambakkam_Lake_SE_Aerial_Jul25_A7CR_06036.jpg/1920px-East_Chembarambakkam_Lake_SE_Aerial_Jul25_A7CR_06036.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-                "pageUrl": "https://en.wikipedia.org/wiki/Chembarambakkam_Lake",
-                "look": "0f0f0707998fe0d2",
-                "middle": "0f0f03021a0de955",
+                "url": "https://eastmojo.com/wp-content/uploads/2026/07/Rakthamichthys-anchi.jpg",
+                "pageUrl": "https://eastmojo.com/premium/2026/07/31/assam-blind-blood-red-eel-discovered-in-goalpara-well/",
+                "look": "0002660c081bd2cc",
+                "middle": "0419f30e0c19b1cc",
                 "file": true
               },
               {
-                "url": "https://media.assettype.com/dt-next%2F2026-12-19%2F1ctyag60%2FPoondi-reservoir.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
-                "pageUrl": "https://www.dtnext.in/news/tamilnadu/poondi-reservoir-at-7-storage-down-9254-from-last-year",
-                "look": "061f3b5b7f3f1f5d",
-                "middle": "033b352c5eaf6e1d",
-                "file": true
-              },
-              {
-                "url": "https://i.cbc.ca/ais/1.5181709,1560968067000/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C166%2C3500%2C1968%29%3B",
-                "pageUrl": "https://www.cbc.ca/1.5181641",
-                "look": "020216663535223d",
-                "middle": "91a1a7a7f263e67f",
+                "url": "https://assamtribune.com/h-upload/2026/08/05/1792840-goalpara-blind-eel.jpg",
+                "pageUrl": "https://assamtribune.com/assam/new-blind-eel-species-discovered-in-assams-goalpara-hidden-ecosystem-emerges-1615199",
+                "look": "94b6b6bef7e2c8e9",
+                "middle": "3b6b73df73600dcc",
                 "file": true
               }
             ],
             "ear": {
-              "heard": 0.976,
+              "heard": 1,
               "bad": []
             },
             "tries": 1
@@ -4839,11 +4839,6 @@
               "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Bela_Lugosi_as_Dracula.jpg/1920px-Bela_Lugosi_as_Dracula.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
               "page": "https://en.wikipedia.org/wiki/Dracula_(1931_English-language_film)",
               "file": true
-            },
-            {
-              "url": "https://www.thepinknews.com/wp-content/uploads/2026/12/dracula-and-frankenstein-enter-the-public-domain-in-2027-wha_fba5e9.jpg",
-              "page": "https://www.thepinknews.com/2026/12/11/dracula-frankenstein-public-domain-2027/",
-              "file": true
             }
           ],
           "photoPassed": [
@@ -4900,11 +4895,7 @@
               "say": 2,
               "word": "same"
             }
-          ],
-          "moving": {
-            "at": "2027-01-01T08:51:49.668Z",
-            "made": "world-12-moving"
-          }
+          ]
         },
         {
           "headline": "Cuba says serious talks with Washington are possible, days after the strikes",
@@ -6793,211 +6784,6 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
-        },
-        {
-          "kind": "video",
-          "id": "world-12-moving",
-          "of": "world-12",
-          "story": "Two film monsters of 1931 now belong to everyone, and so does City Lights",
-          "files": [
-            "data/editions/2027-01-01-midday/world/12/moving.mp4"
-          ],
-          "cover": "data/editions/2027-01-01-midday/world/12/moving-cover.jpg",
-          "poster": "data/editions/2027-01-01-midday/world/12/moving-cover.jpg",
-          "small": "data/editions/2027-01-01-midday/world/12/moving-cover-small.jpg",
-          "caption": "data/editions/2027-01-01-midday/caption-world-12-moving.txt",
-          "alts": "",
-          "coverKey": "1|Free after 95 years",
-          "drawn": "2027-01-01T08:51:49.668Z",
-          "seconds": 31,
-          "checked": null,
-          "motion": {
-            "made": "2027-01-01T08:51:49.668Z",
-            "script": "Bride of Frankenstein is not among them: it came four years later, and still belongs to its studio.",
-            "headline": "Two film monsters of 1931 now belong to everyone, and so does City Lights",
-            "figures": [
-              "2"
-            ],
-            "voice": "presenter-whole-feel",
-            "pace": 1,
-            "cut": 3,
-            "form": 25,
-            "signOff": "Which old film would you remake?",
-            "asked": "[\"2027-wha.jpg\",[{\"match\":\"Bela_Lugosi_as_Dracula\",\"say\":1,\"word\":\"On\"},{\"match\":\"City_Lights_promo\",\"say\":2,\"word\":\"Charlie\"},{\"match\":\"Einstein_and_Charlie\",\"say\":2,\"word\":\"same\"}],[\"City Lights\",\"Charlie Chaplin\"],[{\"match\":\"public-domain-in-2027-wha.jpg\",\"at\":0.28}]]",
-            "pagesAt": "2027-01-01T08:17:18.246Z",
-            "send": "someone who loves old films",
-            "better": [
-              "A photograph set on a sentence is never held back into the next one",
-              "A place is written only on a photograph known to be of there",
-              "That nobody was reported hurt is said with by when, on the cards and in the caption too",
-              "The opening line says where it was, or who it is about",
-              "A page that is a list of many things gives no photograph"
-            ],
-            "measured": {
-              "shot": 3.05,
-              "wpm": 171,
-              "sharp": 915,
-              "asks": 2,
-              "mine": 0.55,
-              "twoshot": 1,
-              "dated": 0,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 9.88,
-              "quiet": false
-            },
-            "hook": "America has set Dracula and Frankenstein free after 95 years.",
-            "heard": 0.990909090909091,
-            "look": "top",
-            "mood": "serious",
-            "music": "news bed, standard",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                4.6,
-                3
-              ],
-              [
-                7.7,
-                5
-              ],
-              [
-                10.5,
-                5
-              ],
-              [
-                12.9,
-                1
-              ],
-              [
-                14.8,
-                2
-              ],
-              [
-                17.7,
-                6
-              ],
-              [
-                19.9,
-                7
-              ],
-              [
-                22.9,
-                7
-              ],
-              [
-                25.1,
-                8
-              ]
-            ],
-            "partsAt": [
-              0.4,
-              5,
-              12.9,
-              19.7,
-              25.1
-            ],
-            "narration": "America has set Dracula and Frankenstein free after 95 years. On January 1 both films of 1931 lost their copyright, so anyone there can now show, copy or remake them without paying. Charlie Chaplin's City Lights became free the same day, and so did As Time Goes By, the song from Casablanca. But not the sequels: Bride of Frankenstein came four years later, so it still belongs to its studio. And other countries keep their own rules.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "copyright",
-                "kind": "list",
-                "title": "Now free to do in the US",
-                "items": [
-                  {
-                    "label": "Show them"
-                  },
-                  {
-                    "label": "Copy them"
-                  },
-                  {
-                    "label": "Remake them"
-                  }
-                ],
-                "stay": true
-              },
-              {
-                "say": 2,
-                "word": "Time",
-                "kind": "number",
-                "big": "1931",
-                "small": "when the song was written",
-                "icon": "file-text"
-              },
-              {
-                "say": 3,
-                "word": "sequels",
-                "kind": "years",
-                "items": [
-                  {
-                    "y": "1931",
-                    "t": "Frankenstein: free"
-                  },
-                  {
-                    "y": "1935",
-                    "t": "Bride of Frankenstein: still owned"
-                  }
-                ],
-                "stay": true
-              },
-              {
-                "say": 4,
-                "word": "countries",
-                "kind": "number",
-                "big": "US only",
-                "small": "other countries: their own rules",
-                "icon": "globe",
-                "stay": true
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://www.thepinknews.com/wp-content/uploads/2026/12/dracula-and-frankenstein-enter-the-public-domain-in-2027-wha.jpg",
-                "pageUrl": "https://www.thepinknews.com/2026/12/11/dracula-frankenstein-public-domain-2027/",
-                "look": "070f0f276f4b4949",
-                "middle": "232f27c7870c1d99",
-                "file": true
-              },
-              {
-                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/City_Lights_promo_still.jpg/1920px-City_Lights_promo_still.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-                "pageUrl": "https://en.wikipedia.org/wiki/City_Lights",
-                "look": "9f8f8fcfdf9ba8bc",
-                "middle": "8faf8fcfdf9b96a8",
-                "file": true
-              },
-              {
-                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Albert_Einstein_and_Charlie_Chaplin_City_Lights_premiere_1931.jpg/1920px-Albert_Einstein_and_Charlie_Chaplin_City_Lights_premiere_1931.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-                "pageUrl": "https://en.wikipedia.org/wiki/City_Lights",
-                "look": "38333b33339b2e24",
-                "middle": "38333b33339b2e24",
-                "file": true
-              },
-              {
-                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Bela_Lugosi_as_Dracula.jpg/1920px-Bela_Lugosi_as_Dracula.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-                "pageUrl": "https://en.wikipedia.org/wiki/Dracula_(1931_English-language_film)",
-                "look": "6c64e6e682c262a6",
-                "middle": "e4e6e7a303834363",
-                "file": true
-              },
-              {
-                "url": "https://www.thepinknews.com/wp-content/uploads/2026/12/dracula-and-frankenstein-enter-the-public-domain-in-2027-wha_fba5e9.jpg",
-                "pageUrl": "https://www.thepinknews.com/2026/12/11/dracula-frankenstein-public-domain-2027/",
-                "look": "ae17139899e0a090",
-                "middle": "1f13529899f0f8a0",
-                "file": true
-              }
-            ],
-            "ear": {
-              "heard": 1,
-              "bad": []
-            },
-            "tries": 1
-          }
         }
       ]
     },
@@ -7152,6 +6938,6 @@
     "1 of 16 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2027-01-01T08:25:57.563Z",
-  "revisedAt": "2027-01-01T08:52:01.988Z",
+  "revisedAt": "2027-01-01T08:56:04.479Z",
   "checkedAt": "2027-01-01T08:25:57.563Z"
 }
