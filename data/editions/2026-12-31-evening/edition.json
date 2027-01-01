@@ -4228,16 +4228,16 @@
           "coverLine": "Nicobar, not Arunachal",
           "hook": "India's first sun of 2027 rose over Nicobar, not Arunachal.",
           "told": [
-            "It came up there at about 5:30, while Dong, the village famous for the earliest dawn, waited until 5:53.",
-            "Dong lies further east, but January's sunrise is far to the south, so the islands win.",
-            "Guhar Moti in Gujarat did not see it until 7:38.",
-            "All three keep one clock, so Dong's day ends by 4:30, and Assam's tea gardens set theirs an hour ahead."
+            "It came up there at about 5:30, while Dong, the village famous for dawn, waited until 5:53.",
+            "Dong lies further east, but January's sun rises far to the south, so the islands win.",
+            "Guhar Moti in Gujarat saw it at 7:38, on the very same clock.",
+            "That is why Assam's tea gardens set theirs an hour ahead."
           ],
           "whole": {
-            "news": "It came up there at about 5:30, while Dong, the village famous for the earliest dawn, waited until 5:53.",
-            "matters": "All three keep one clock, so Dong's day ends by 4:30, and Assam's tea gardens set theirs an hour ahead."
+            "news": "It came up there at about 5:30, while Dong, the village famous for dawn, waited until 5:53.",
+            "matters": "That is why Assam's tea gardens set theirs an hour ahead."
           },
-          "toldAt": "2027-01-01T00:28:13.186Z",
+          "toldAt": "2027-01-01T00:47:12.399Z",
           "looked": [
             {
               "say": "At 0h UTC on January 1, which is 5:30 am in India, the sun is rising along a line that runs through the Nicobar Islands.",
@@ -4285,13 +4285,15 @@
           "ask": "What time did the sun come up where you are?",
           "send": "someone who gets up early",
           "picturePages": [
-            "https://www.dawn.com/news/2001145",
-            "https://scroll.in/article/1095825/turtles-nested-in-record-numbers-at-great-nicobar-project-site-rti-reply-confirms-scroll-report",
-            "https://en.wikipedia.org/wiki/Indira_Point",
-            "https://en.wikipedia.org/wiki/Great_Nicobar_Island",
+            "https://www.malaymail.com/news/world/2026/05/19/indias-rm35b-great-nicobar-megaport-reshapes-strategic-indian-ocean-power-play/220415",
+            "https://www.aljazeera.com/features/2026/6/3/is-the-great-nicobar-island-indias-hormuz-like-chokepoint-against-china",
+            "https://m.thewire.in/article/environment/could-rahul-gandhis-great-nicobar-visit-turn-the-tide-on-a-contested-project",
+            "https://dy365live.com/arunachal-pradesh/arunachals-dong-valley-set-to-greet-2027-with-second-sunrise-festival-12956041",
+            "https://arunachal24.in/dong-valley-set-to-host-second-sunrise-festival-from-december-30/",
+            "https://www.sentinelassam.com/breakingnews/sunrise-festival-20-dong-valley-to-host-new-year-celebrations-from-december-30",
+            "https://nexplore.org/blog/dong-arunachal-pradesh-chasing-the-first-sunrise-in-india",
+            "https://www.ourguest.in/impact/dong-valley-first-sunrise-India",
             "https://curlytales.com/your-guide-to-witnessing-the-first-sunrise-in-india-at-dong-arunachal/",
-            "https://odishabytes.com/catch-new-years-first-sunrise-at-dong-in-arunachal-last-at-kutch-village/",
-            "https://theshillongtimes.com/2020/11/01/the-land-of-indias-first-sunlight/",
             "https://www.socialnews.xyz/2026/04/18/nagaon-tea-garden-work-in-assam-gallery/"
           ],
           "scenes": [
@@ -4317,8 +4319,7 @@
                     97.04
                   ]
                 }
-              ],
-              "stay": true
+              ]
             },
             {
               "say": 2,
@@ -4336,7 +4337,7 @@
             },
             {
               "say": 3,
-              "word": "Gujarat",
+              "word": "7:38",
               "kind": "years",
               "items": [
                 {
@@ -4355,17 +4356,17 @@
             },
             {
               "say": 4,
-              "word": "ends",
+              "word": "hour",
               "kind": "number",
-              "big": "4:16 pm",
-              "small": "sunset in Dong on January 1",
+              "big": "1 hour",
+              "small": "ahead: tea garden time in Assam",
               "icon": "clock"
             }
           ],
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "revised": 1,
+          "revised": 2,
           "moving": {
             "at": "2027-01-01T00:45:51.478Z",
             "made": "india-22-moving"
@@ -4379,6 +4380,20 @@
               "url": "https://i0.wp.com/www.socialnews.xyz/wp-content/uploads/2026/04/18/20260418131F-scaled.jpg",
               "page": "https://www.socialnews.xyz/2026/04/18/nagaon-tea-garden-work-in-assam-gallery/",
               "file": true
+            }
+          ],
+          "photoPassed": [
+            "https://akm-img-a-in.tosshub.com/businesstoday/images/photo_gallery/202611/6b09925fdfba9-one-country--one-clock--two-skies-why-arunachal-sees-the-new-years-sun-1-hour-45-minutes-before-gu-272326621-16x9.jpeg"
+          ],
+          "photoPassedLooks": [
+            "0f0f0f0f0f0f0f0f"
+          ],
+          "pagesAt": "2027-01-01T00:47:12.533Z",
+          "pictureAt": [
+            {
+              "match": "20260418131F",
+              "say": 4,
+              "word": "tea"
             }
           ]
         }
@@ -17826,6 +17841,6 @@
     "6 of 43 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2027-01-01T00:27:52.614Z",
-  "revisedAt": "2027-01-01T00:45:51.478Z",
+  "revisedAt": "2027-01-01T00:47:12.401Z",
   "checkedAt": "2027-01-01T00:27:52.614Z"
 }
