@@ -1368,7 +1368,21 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2027-01-01T07:42:29.279Z",
+            "made": "india-4-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://th-i.thgim.com/public/incoming/jkj2bt/article71879066.ece/alternates/LANDSCAPE_1200/20260716247L.jpg",
+              "page": "https://www.thehindu.com/news/national/tamil-nadu/tn-drought-relief-cm-vijay-writes-to-pm-modi-seeking-8000-crore-central-aid-in-first-phase/article71879048.ece"
+            },
+            {
+              "url": "https://media.assettype.com/dt-next%2Fimport%2Fimported%2Fimport%2FImages%2FArticle%2F201703300122182200_Metro-Water-officials-keep-mum-as-tankers-flout-norms_SECVPF.gif?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+              "page": "https://www.dtnext.in/news/chennai/chennai-to-get-drinking-water-once-in-two-days-from-december-10"
+            }
+          ]
         },
         {
           "headline": "Two blind fish new to science came out of village wells in Assam",
@@ -1838,6 +1852,187 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-4-moving",
+          "of": "india-4",
+          "story": "All 38 districts of Tamil Nadu are in drought, and water is rationed",
+          "files": [
+            "data/editions/2027-01-01-midday/india/4/moving.mp4"
+          ],
+          "cover": "data/editions/2027-01-01-midday/india/4/moving-cover.jpg",
+          "poster": "data/editions/2027-01-01-midday/india/4/moving-cover.jpg",
+          "small": "data/editions/2027-01-01-midday/india/4/moving-cover-small.jpg",
+          "caption": "data/editions/2027-01-01-midday/caption-india-4-moving.txt",
+          "alts": "",
+          "coverKey": "1|Every other day",
+          "drawn": "2027-01-01T07:42:29.279Z",
+          "seconds": 32,
+          "checked": null,
+          "motion": {
+            "made": "2027-01-01T07:42:29.279Z",
+            "script": "The city's water board says it will go on like this until the next monsoon comes.",
+            "headline": "All 38 districts of Tamil Nadu are in drought, and water is rationed",
+            "figures": [
+              "38"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 25,
+            "signOff": "How often does water come where you live?",
+            "asked": "[null,null,null]",
+            "send": "someone in Chennai",
+            "better": [
+              "A photograph set on a sentence is never held back into the next one",
+              "A place is written only on a photograph known to be of there",
+              "That nobody was reported hurt is said with by when, on the cards and in the caption too",
+              "The opening line says where it was, or who it is about",
+              "A page that is a list of many things gives no photograph"
+            ],
+            "measured": {
+              "shot": 3.2,
+              "wpm": 170,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.53,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 8.52,
+              "quiet": false
+            },
+            "hook": "Chennai has cut its tap water to every other day.",
+            "heard": 0.9555555555555555,
+            "look": "frame",
+            "mood": "alarm",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                3.5,
+                2
+              ],
+              [
+                5.6,
+                2
+              ],
+              [
+                7.4,
+                1
+              ],
+              [
+                9.1,
+                1
+              ],
+              [
+                11,
+                3
+              ],
+              [
+                14.1,
+                0
+              ],
+              [
+                16.5,
+                1
+              ],
+              [
+                18.3,
+                4
+              ],
+              [
+                21.5,
+                0
+              ],
+              [
+                23.4,
+                5
+              ],
+              [
+                25.5,
+                5
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              3.8,
+              9.9,
+              16.5,
+              22.7
+            ],
+            "narration": "Chennai has cut its tap water to every other day. All 200 wards have lived like that since December 10, with the city's lakes only a third full. The rains failed twice, and Poondi, one of the biggest of them, was down to 5 per cent. But it is not only the city: all 38 districts of Tamil Nadu have been declared in drought. The water board says the rationing will last until the next monsoon comes.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "wards",
+                "kind": "number",
+                "big": "200 wards",
+                "small": "water every other day",
+                "icon": "droplets"
+              },
+              {
+                "say": 2,
+                "word": "Poondi",
+                "kind": "number",
+                "big": "5%",
+                "small": "is what Poondi still held",
+                "icon": "waves"
+              },
+              {
+                "say": 3,
+                "word": "38",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "tn",
+                    "label": "Tamil Nadu: all 38 districts"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "rationing",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "December 10",
+                    "t": "The rationing begins"
+                  },
+                  {
+                    "y": "Next monsoon",
+                    "t": "It is to end"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://th-i.thgim.com/public/incoming/jkj2bt/article71879066.ece/alternates/LANDSCAPE_1200/20260716247L.jpg",
+                "pageUrl": "https://www.thehindu.com/news/national/tamil-nadu/tn-drought-relief-cm-vijay-writes-to-pm-modi-seeking-8000-crore-central-aid-in-first-phase/article71879048.ece",
+                "look": "2424afc686862928",
+                "middle": "7366474b8b45c49c"
+              },
+              {
+                "url": "https://media.assettype.com/dt-next%2Fimport%2Fimported%2Fimport%2FImages%2FArticle%2F201703300122182200_Metro-Water-officials-keep-mum-as-tankers-flout-norms_SECVPF.gif?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+                "pageUrl": "https://www.dtnext.in/news/chennai/chennai-to-get-drinking-water-once-in-two-days-from-december-10",
+                "look": "9b94b0b9c8cca773",
+                "middle": "0b32705889ce43b1"
+              }
+            ],
+            "ear": {
+              "heard": 0.963,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -2916,10 +3111,6 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "moving": {
-            "at": "2027-01-01T07:31:27.782Z",
-            "made": "world-8-moving"
-          },
           "hadPictures": [
             {
               "url": "https://scx2.b-cdn.net/gfx/news/hires/2026/man-holds-shark.jpg",
@@ -2936,18 +3127,6 @@
             {
               "url": "https://s.yimg.com/lo/mysterio/api/16103b8d2a58fc4e82d0822767c6bcf4b44b74bbe4aed5e64e6492f58ad1718b/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_conversation_464%2F87abc653b02d79d8288fd0c4e691ac31.jpg",
               "page": "https://uk.news.yahoo.com/one-world-rarest-sharks-rediscovered-115654464.html"
-            },
-            {
-              "url": "https://s.yimg.com/lo/mysterio/api/888148614e037b8754eb7fc900c07aa9bacd6d3960f02333357191e0b116056b/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_cool_down_737%2Fa64a7ed141cce7c7a57a7c744cacf3a7.jpg",
-              "page": "https://www.yahoo.com/news/science/articles/online-videos-reveal-one-worlds-172600442.html"
-            },
-            {
-              "url": "https://s.yimg.com/lo/mysterio/api/457de871a0503617dcb2a0f6730eb8187c283202a9db0bdfbf7ac975a8e8e0c7/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fpeople_218%2Fa3259abb54da313cf9c6f8d7d1d63bea.jpg",
-              "page": "https://www.yahoo.com/news/science/articles/scientists-had-only-ever-found-171308089.html"
-            },
-            {
-              "url": "https://s.yimg.com/lo/mysterio/api/60798118e1a6bca1b1538604ec2dc204ab6ef10c4d528bb5d32b5da588c53b8f/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fpeople_218%2F647d364870020d4103dd35a0e3c48b33.jpg",
-              "page": "https://www.yahoo.com/news/science/articles/scientists-had-only-ever-found-171308089.html"
             }
           ],
           "photoPassed": [
@@ -4105,230 +4284,6 @@
           }
         },
         {
-          "kind": "video",
-          "id": "world-8-moving",
-          "of": "world-8",
-          "story": "Fishing videos show the smoothtooth blacktip alive for the first time",
-          "files": [
-            "data/editions/2027-01-01-midday/world/8/moving.mp4"
-          ],
-          "cover": "data/editions/2027-01-01-midday/world/8/moving-cover.jpg",
-          "poster": "data/editions/2027-01-01-midday/world/8/moving-cover.jpg",
-          "small": "data/editions/2027-01-01-midday/world/8/moving-cover-small.jpg",
-          "caption": "data/editions/2027-01-01-midday/caption-world-8-moving.txt",
-          "alts": "",
-          "coverKey": "1|Found on YouTube",
-          "drawn": "2027-01-01T07:31:27.782Z",
-          "seconds": 30,
-          "checked": null,
-          "motion": {
-            "made": "2027-01-01T07:31:27.782Z",
-            "script": "For a century science had one of them, caught in 1902, and every one seen since was dead in a fish market.",
-            "headline": "Fishing videos show the smoothtooth blacktip alive for the first time",
-            "figures": [],
-            "voice": "presenter-whole-feel",
-            "tone": "soft",
-            "pace": 1,
-            "cut": 3,
-            "form": 25,
-            "signOff": "Follow us for more.",
-            "asked": "[null,null,null]",
-            "send": "someone who loves fishing",
-            "better": [
-              "A photograph set on a sentence is never held back into the next one",
-              "A place is written only on a photograph known to be of there",
-              "That nobody was reported hurt is said with by when, on the cards and in the caption too",
-              "The opening line says where it was, or who it is about",
-              "A page that is a list of many things gives no photograph"
-            ],
-            "measured": {
-              "shot": 3.28,
-              "wpm": 166,
-              "sharp": 1200,
-              "asks": 2,
-              "mine": 0.46,
-              "twoshot": 1,
-              "dated": 0,
-              "vouched": 1,
-              "again": 0,
-              "blank": 0,
-              "stir": 5.38,
-              "quiet": true
-            },
-            "hook": "In Oman they filmed a shark that science knew only dead.",
-            "heard": 1,
-            "look": "top",
-            "mood": "grief",
-            "music": "news bed, sombre",
-            "shown": [
-              [
-                0,
-                0
-              ],
-              [
-                4.1,
-                7
-              ],
-              [
-                7.1,
-                1
-              ],
-              [
-                9.8,
-                2
-              ],
-              [
-                12.1,
-                8
-              ],
-              [
-                15.4,
-                3
-              ],
-              [
-                17.5,
-                9
-              ],
-              [
-                19.2,
-                9
-              ],
-              [
-                20.9,
-                4
-              ],
-              [
-                22.8,
-                10
-              ],
-              [
-                25.8,
-                5
-              ]
-            ],
-            "partsAt": [
-              0.4,
-              4.5,
-              9.8,
-              15.2,
-              22.5
-            ],
-            "narration": "In Oman they filmed a shark that science knew only dead. They put it on YouTube in 2021, and a British scientist came across it there. For 100 years all there was of it was a single one, caught in 1902. But in the videos they swim alive, up to 20 together, off beaches in Oman and reefs in Kuwait. Now that their home is known, fishing for them can be limited in those waters.",
-            "scenes": [
-              {
-                "say": 1,
-                "word": "YouTube",
-                "kind": "map",
-                "map": "world",
-                "marks": [
-                  {
-                    "id": "om",
-                    "label": "Oman",
-                    "ll": [
-                      20.5,
-                      57.5
-                    ]
-                  },
-                  {
-                    "id": "kw",
-                    "label": "Kuwait",
-                    "ll": [
-                      29.3,
-                      48
-                    ]
-                  }
-                ]
-              },
-              {
-                "say": 2,
-                "word": "single",
-                "kind": "years",
-                "items": [
-                  {
-                    "y": "1902",
-                    "t": "One dead shark"
-                  },
-                  {
-                    "y": "2021",
-                    "t": "Filmed alive in Oman"
-                  }
-                ]
-              },
-              {
-                "say": 3,
-                "word": "20",
-                "kind": "number",
-                "big": "20",
-                "small": "swimming together, at most",
-                "icon": "fish"
-              },
-              {
-                "say": 4,
-                "word": "home",
-                "kind": "list",
-                "title": "Where they live",
-                "items": [
-                  {
-                    "label": "Shallow beaches in Oman"
-                  },
-                  {
-                    "label": "Coral reefs in Kuwait"
-                  }
-                ]
-              }
-            ],
-            "pictures": [
-              {
-                "url": "https://scx2.b-cdn.net/gfx/news/hires/2026/man-holds-shark.jpg",
-                "pageUrl": "https://phys.org/news/2026-12-world-rarest-sharks-rediscovered-youtube.html",
-                "look": "d19b932b6f653bf3",
-                "middle": "da181bcbcfd335f2"
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/cc8d2232fb617adedbe4ddba62b4db0a019cf363aa174cc646a0bdcc6675dd9f/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_conversation_464%2Fa8e930f6be209f805e4ac3a480344b95.jpg",
-                "pageUrl": "https://uk.news.yahoo.com/one-world-rarest-sharks-rediscovered-115654464.html",
-                "look": "1654e2ce4ecee438",
-                "middle": "312d0c1e1f0766ee"
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/429512f47b6aceff4f8c6e44bd13e1690ffe708cd486b496e50f68509b31d297/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_conversation_464%2Fcb13679de25ebfd5019a95b24380d753.jpg",
-                "pageUrl": "https://uk.news.yahoo.com/one-world-rarest-sharks-rediscovered-115654464.html",
-                "look": "4a72cd551c8d8c0e",
-                "middle": "6cf51a11370d0f0f"
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/16103b8d2a58fc4e82d0822767c6bcf4b44b74bbe4aed5e64e6492f58ad1718b/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_conversation_464%2F87abc653b02d79d8288fd0c4e691ac31.jpg",
-                "pageUrl": "https://uk.news.yahoo.com/one-world-rarest-sharks-rediscovered-115654464.html",
-                "look": "000006b040094949",
-                "middle": "001012a0c2860429"
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/888148614e037b8754eb7fc900c07aa9bacd6d3960f02333357191e0b116056b/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_cool_down_737%2Fa64a7ed141cce7c7a57a7c744cacf3a7.jpg",
-                "pageUrl": "https://www.yahoo.com/news/science/articles/online-videos-reveal-one-worlds-172600442.html",
-                "look": "53e2ec9d95515169",
-                "middle": "924146327758b1ad"
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/457de871a0503617dcb2a0f6730eb8187c283202a9db0bdfbf7ac975a8e8e0c7/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fpeople_218%2Fa3259abb54da313cf9c6f8d7d1d63bea.jpg",
-                "pageUrl": "https://www.yahoo.com/news/science/articles/scientists-had-only-ever-found-171308089.html",
-                "look": "02030707070f0616",
-                "middle": "05010723079f4a33"
-              },
-              {
-                "url": "https://s.yimg.com/lo/mysterio/api/60798118e1a6bca1b1538604ec2dc204ab6ef10c4d528bb5d32b5da588c53b8f/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fpeople_218%2F647d364870020d4103dd35a0e3c48b33.jpg",
-                "pageUrl": "https://www.yahoo.com/news/science/articles/scientists-had-only-ever-found-171308089.html",
-                "look": "3f3f3747a7bf7f6f",
-                "middle": "ff7f7703677fffcf"
-              }
-            ],
-            "ear": {
-              "heard": 1,
-              "bad": []
-            },
-            "tries": 1
-          }
-        },
-        {
           "kind": "carousel",
           "id": "world-11",
           "story": "2027 brings the longest total eclipse on land until 2114",
@@ -4538,6 +4493,6 @@
     "1 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2027-01-01T07:40:14.270Z",
-  "revisedAt": "2027-01-01T07:40:10.421Z",
+  "revisedAt": "2027-01-01T07:42:29.279Z",
   "checkedAt": "2027-01-01T07:40:14.270Z"
 }
