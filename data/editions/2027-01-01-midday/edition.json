@@ -583,10 +583,11 @@
           "noPhoto": true,
           "photoPassed": [
             "https://www.indiatoday.in/india/story/gurez-avalanche-kills-65-after-villagers-sought-snow-barriers-3072979-2027-01-01?utm_source=rss",
-            "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202701/in-the-video--the-residents-said-their-demand-for-protective-barriers-had-been-pending-for-a-long-ti-01254637-16x9_0.png?VersionId=85VgTT23mtTib3CWlJKbG7uZKaF7KfpG"
+            "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202701/in-the-video--the-residents-said-their-demand-for-protective-barriers-had-been-pending-for-a-long-ti-01254637-16x9_0.png?VersionId=85VgTT23mtTib3CWlJKbG7uZKaF7KfpG",
+            "https://img-cdn.publive.online/fit-in/1200x675/greater-kashmir/media/media_files/2027/01/01/cm_omar-2027-01-01-11-39-16.jpg"
           ],
           "photoError": "no picture — the owner’s choice",
-          "revised": 9,
+          "revised": 10,
           "looked": [
             {
               "say": "On November 26, 2026 residents of GG Sheikh in Gurez filmed themselves asking for work on avalanche barriers on the slope above the village to begin.",
@@ -608,6 +609,13 @@
                 "https://greaterkashmir.com/kashmir/gurez-avalanche-30-bodies-recovered-28-still-missing-first-specific-information-received-thursday-morning-cm-omar-12974864",
                 "https://theshillongtimes.com/2027/01/01/31-bodies-recovered-as-many-as-25-missing-in-gurez-avalanche-tragedy/"
               ]
+            },
+            {
+              "say": "In the film of November 26 the villagers asked for the work on snow barriers to begin; they say money was released but the forest department had not given its certificate.",
+              "from": [
+                "https://www.dnaindia.com/india/report-could-gurez-landslide-be-prevented-residents-demanded-barriers-one-month-back-3226254",
+                "https://www.deccanherald.com/india/jammu-and-kashmir/in-kashmirs-gurez-villagers-had-sought-avalanche-protection-weeks-before-tragedy-4273871"
+              ]
             }
           ],
           "theirHeadline": "Month before avalanche, protest at ill-fated Gurez village had warned of danger",
@@ -617,21 +625,21 @@
           "hook": "A month before the avalanche, Gurez villagers begged for barriers.",
           "send": "someone who should hear them",
           "told": [
-            "On November 26 they filmed themselves under the bare slope above their homes, asking for the work to start.",
-            "Avalanches had killed people there before, and they said money had been set aside more than once.",
-            "But the slope is forest land, by their account, and the leave to build never came.",
+            "On November 26 they filmed themselves under the bare slope, asking for the work to start.",
+            "Money had been set aside more than once, they said, but the slope is forest land and the leave to build never came.",
             "Weeks later the snow buried the village, and by January 1 at least 30 bodies had been found.",
             "The reports carry no answer yet from the forest department."
           ],
-          "toldAt": "2027-01-01T07:18:31.760Z",
+          "toldAt": "2027-01-01T08:05:53.591Z",
           "whole": {
-            "news": "On November 26 they filmed themselves under the bare slope above their homes, asking for the work to start.",
-            "matters": "But the slope is forest land, by their account, and the leave to build never came."
+            "news": "On November 26 they filmed themselves under the bare slope, asking for the work to start.",
+            "matters": "Money had been set aside more than once, they said, but the slope is forest land and the leave to build never came."
           },
           "scenes": [
             {
               "say": 1,
               "word": "filmed",
+              "stay": true,
               "kind": "number",
               "big": "November 26",
               "small": "the day they filmed their plea",
@@ -639,7 +647,8 @@
             },
             {
               "say": 2,
-              "word": "money",
+              "word": "Money",
+              "stay": true,
               "kind": "list",
               "title": "What the villagers said",
               "items": [
@@ -647,27 +656,17 @@
                   "label": "Money was set aside"
                 },
                 {
-                  "label": "More than once"
+                  "label": "The slope is forest land"
+                },
+                {
+                  "label": "No leave to build came"
                 }
               ]
             },
             {
               "say": 3,
-              "word": "forest",
-              "kind": "list",
-              "title": "Why nothing was built",
-              "items": [
-                {
-                  "label": "The slope is forest land"
-                },
-                {
-                  "label": "No leave to build, they say"
-                }
-              ]
-            },
-            {
-              "say": 4,
               "word": "buried",
+              "stay": true,
               "kind": "years",
               "items": [
                 {
@@ -679,21 +678,28 @@
                   "t": "At least 30 bodies found"
                 }
               ]
+            },
+            {
+              "say": 4,
+              "word": "answer",
+              "kind": "number",
+              "big": "No answer",
+              "small": "from the forest department so far",
+              "icon": "message-square"
             }
           ],
-          "pagesAt": "2027-01-01T07:39:10.512Z",
+          "pagesAt": "2027-01-01T08:05:53.698Z",
           "picturePages": [
-            "now:https://theprint.in/india/eight-army-teams-reach-avalanche-hit-gurez-village-after-10-hour-trek-107-rescued/3141659",
-            "now:https://www.thequint.com/news/breaking-news/gurez-avalanche-rescue-operations-continue-amid-missing",
-            "now:https://www.thestatesman.com/india/gurez-avalanche-30-bodies-recovered-107-rescued-26-missing-army-teams-trek-overnight-to-reach-village-1503681019.html",
+            "now:https://www.greaterkashmir.com/kashmir/rescue-teams-trek-through-snow-to-reach-gurez-avalanche-site-12974060",
+            "now:https://www.greaterkashmir.com/kashmir/31-dead-25-missing-as-avalanche-buries-gurez-village-12974054",
+            "now:https://thefederal.com/category/states/north/jammu-and-kashmir/gurez-avalanche-what-went-wrong-in-tulail-and-why-is-the-rescue-so-difficult-268081",
+            "now:https://thekashmirimages.com/2027/01/01/gurez-avalanche-31-dead-25-missing-as-remote-village-buried-under-snow/",
+            "now:https://kashmirobserver.net/2026/12/31/avalanche-wipes-out-gurez-village-63-missing/",
+            "now:https://www.deccanherald.com/india/jammu-and-kashmir/in-kashmirs-gurez-villagers-had-sought-avalanche-protection-weeks-before-tragedy-4273871",
             "now:https://thenewsmill.com/2027/01/rescue-underway-in-gurez-after-avalanche-140-civilians-saved/",
             "now:https://newsable.asianetnews.com/india/indian-army-rescues-75-following-devastating-avalanche-in-gurez-region-articleshow-55k4lqb",
-            "now:https://thenewsmill.com/2027/01/helicopters-deployed-from-bandipora-for-gurez-avalanche-rescue/",
-            "now:https://earthnews.in/eight-army-teams-reach-avalanche-hit-gurez-village-after-10-hour-trek-107-rescued-26-missing/",
-            "now:https://greaterkashmir.com/kashmir/gurez-avalanche-30-bodies-recovered-28-still-missing-first-specific-information-received-thursday-morning-cm-omar-12974864",
-            "now:https://kashmirlife.net/gurez-avalanche-death-toll-mounts-to-31-25-still-missing-child-rescued-alive-468127/",
-            "now:https://www.freepressjournal.in/india/gurez-avalanche-death-toll-rises-to-31-child-rescued-alive-as-search-operation-continues",
-            "now:https://www.thewire.in/article/environment/around-65-feared-dead-tulail-avalanche-gurez-valley-humanitarian-crisis"
+            "now:https://theprint.in/india/eight-army-teams-reach-avalanche-hit-gurez-village-after-10-hour-trek-107-rescued/3141659",
+            "now:https://www.thequint.com/news/breaking-news/gurez-avalanche-rescue-operations-continue-amid-missing"
           ],
           "moving": {
             "at": "2027-01-01T08:03:12.184Z",
@@ -712,6 +718,10 @@
               "url": "https://img-cdn.publive.online/fit-in/1200x675/greater-kashmir/media/media_files/2027/01/01/cm_omar-2027-01-01-11-39-16.jpg",
               "page": "https://greaterkashmir.com/kashmir/gurez-avalanche-30-bodies-recovered-28-still-missing-first-specific-information-received-thursday-morning-cm-omar-12974864"
             }
+          ],
+          "photoPassedLooks": [
+            "47672726079b8694",
+            "16a7c7c3292992b7"
           ]
         },
         {
@@ -4125,14 +4135,14 @@
           "told": [
             "A deputy foreign minister says serious talks are possible, if Washington respects Cuba and international law.",
             "That is a softer tone, because after the strikes of December 28 Cuba cut its last ties and ordered US diplomats out.",
-            "Two days earlier the same man, Carlos Fernández de Cossío, had said there were no talks at all.",
-            "No time or place is set, and soldiers and armed vehicles still stand in the streets of the capital."
+            "Two days earlier the same man had said there were no talks at all.",
+            "No time or place is set, and armed vehicles still stand in the streets of the capital."
           ],
           "whole": {
             "news": "A deputy foreign minister says serious talks are possible, if Washington respects Cuba and international law.",
             "matters": "That is a softer tone, because after the strikes of December 28 Cuba cut its last ties and ordered US diplomats out."
           },
-          "toldAt": "2027-01-01T07:40:14.270Z",
+          "toldAt": "2027-01-01T08:05:53.806Z",
           "looked": [
             {
               "say": "Deputy Foreign Minister Carlos Fernández de Cossío said there is the possibility of a serious dialogue with the United States if Washington respects Cuba and international law, and that they could meet in person.",
@@ -4174,12 +4184,49 @@
           ],
           "scenes": [
             {
+              "say": 1,
+              "word": "possible",
+              "stay": true,
+              "kind": "list",
+              "title": "What Cuba asks of Washington",
+              "items": [
+                {
+                  "label": "Respect for Cuba"
+                },
+                {
+                  "label": "Respect for international law"
+                }
+              ]
+            },
+            {
               "say": 2,
               "word": "December",
-              "kind": "number",
-              "big": "December 28",
-              "small": "the US strikes on Havana",
-              "icon": "calendar"
+              "stay": true,
+              "kind": "list",
+              "title": "After December 28",
+              "items": [
+                {
+                  "label": "Cuba cut its last ties"
+                },
+                {
+                  "label": "US diplomats ordered out"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "same",
+              "stay": true,
+              "kind": "list",
+              "title": "The same man, two days apart",
+              "items": [
+                {
+                  "label": "First: no talks at all"
+                },
+                {
+                  "label": "Now: talks are possible"
+                }
+              ]
             },
             {
               "say": 4,
@@ -4216,7 +4263,9 @@
               "url": "https://img.etimg.com/photo/msid-137214249,imgsize-149202.cms",
               "page": "https://dailynews.us/cuba-signals-potential-for-dialogue-after-us-strikes-as-havana-sees-increased-military-presence-dn/"
             }
-          ]
+          ],
+          "revised": 1,
+          "where": "none"
         }
       ],
       "posts": [
@@ -5594,6 +5643,6 @@
     "1 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2027-01-01T07:40:14.270Z",
-  "revisedAt": "2027-01-01T08:03:12.184Z",
+  "revisedAt": "2027-01-01T08:05:53.806Z",
   "checkedAt": "2027-01-01T07:40:14.270Z"
 }
