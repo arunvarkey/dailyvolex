@@ -261,7 +261,7 @@
       "stories": [
         {
           "headline": "4 killed, 13 missing after flash floods sweep through villages in Indonesia",
-          "display": "4 killed, 13 missing after flash floods sweep through villages in Indonesia",
+          "display": "Floods in Sulawesi kill five people, and 12 are still missing",
           "original": "4 killed, 13 missing after flash floods sweep through villages in Indonesia",
           "truncated": false,
           "lostAttribution": false,
@@ -343,15 +343,12 @@
           "summary": "The floods affected the villages of Pebounang, Bobalo and Ogoansam, leaving dozens of families displaced and cutting off access to some communities.",
           "summaryFrom": "standfirst",
           "details": [
-            "The floods affected the villages of Pebounang, Bobalo and Ogoansam, leaving dozens of families displaced and cutting off access to some communities.",
-            "Flash floods triggered by heavy rains killed at least four people and left 13 others missing on Indonesia's Sulawesi island, disaster officials said Friday."
+            "The floods affected the villages of Pebounang, Bobalo and Ogoansam, leaving dozens of families displaced and cutting off access to some communities."
           ],
           "readFrom": "Hindustan Times",
           "more": [
             [
-              "The floods struck three villages in the Parigi Moutong district of Central Sulawesi province Thursday afternoon, inundating residential areas and washing away houses and bridges after torrential rains caused rivers to overflow, said Muhammad Rizal, the head of the local search and rescue agency.",
-              "One body was found Thursday evening, and rescuers recovered three more bodies as waters began to recede Friday morning, he said.",
-              "Search and rescue teams continued looking for 13 missing residents, Rizal said."
+              "The floods struck three villages in the Parigi Moutong district of Central Sulawesi province Thursday afternoon, inundating residential areas and washing away houses and bridges after torrential rains caused rivers to overflow, said Muhammad Rizal, the head of the local search and rescue agency."
             ],
             [
               "At least 76 people from 20 families were displaced in Bobalo, as well as two families in Ogoansam, according to the Parigi Moutong Disaster Management Office.",
@@ -382,28 +379,37 @@
           "section": "world",
           "tier": "lead",
           "score": 17.55,
-          "photo": {
-            "path": "work/photos/world/photo-world-2.jpg",
-            "credit": "Photo: Times of India",
-            "license": "publisher",
-            "pageUrl": "https://timesofindia.indiatimes.com/world/rest-of-world/4-killed-13-missing-after-flash-floods-sweep-through-villages-in-indonesias-central-sulawesi/articleshow/137221340.cms",
-            "query": "(the feed)",
-            "url": "https://static.toiimg.com/photo/msid-137221350,imgsize-336078.cms",
-            "size": "1280×720",
-            "edge": 1280,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “4 killed, 13 missing after flash floods sweep through villages in Indonesia”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Floods in Sulawesi kill five people, and 12 are still missing”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://timesofindia.indiatimes.com/world/rest-of-world/4-killed-13-missing-after-flash-floods-sweep-through-villages-in-indonesias-central-sulawesi/articleshow/137221340.cms",
+            "https://static.toiimg.com/photo/msid-137221350,imgsize-336078.cms"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 5,
+          "looked": [
+            {
+              "say": "By the afternoon of January 1, 2027 five people had been found dead after the flash floods in Parigi Moutong, Central Sulawesi, and 12 were still missing.",
+              "from": [
+                "https://www.cnnindonesia.com/nasional/20270101125210-20-1445171/banjir-parigi-moutong-5-korban-ditemukan-tewas-dan-12-masih-hilang",
+                "https://www.suara.com/news/2027/01/01/133442/banjir-bandang-parigi-moutong-tewaskan-lima-orang-12-warga-masih-dicari"
+              ]
+            }
+          ],
+          "theirHeadline": "4 killed, 13 missing after flash floods sweep through villages in Indonesia",
+          "ownHeadline": true,
+          "ours": "Eight bridges are down, so some of the villages in Central Sulawesi are cut off while the search goes on."
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "4 killed, 13 missing after flash floods sweep through villages in Indonesia",
+          "story": "Floods in Sulawesi kill five people, and 12 are still missing",
           "files": [
             "data/editions/2027-01-01-breaking-1034/world/1/slide-1.jpg",
             "data/editions/2027-01-01-breaking-1034/world/1/slide-2.jpg",
@@ -413,7 +419,7 @@
           ],
           "cover": "data/editions/2027-01-01-breaking-1034/world/1/slide-1.jpg",
           "small": "data/editions/2027-01-01-breaking-1034/world/1/small.jpg",
-          "drawn": "2027-01-01T10:34:19.207Z",
+          "drawn": "2027-01-01T10:35:37.047Z",
           "alts": "data/editions/2027-01-01-breaking-1034/world/1/alt.json",
           "caption": "data/editions/2027-01-01-breaking-1034/caption-world-1.txt",
           "commentOn": "",
@@ -424,7 +430,9 @@
     }
   ],
   "warnings": [
-    "Feeds that failed: reuters-world: HTTP 503; ap-world: HTTP 429; gnews-world: HTTP 503; gnews-world-topic: HTTP 503; gnews-world-gb: HTTP 503; reuters-world-day: HTTP 503; cbc-world: HTTP 503; dawn: HTTP 503; indian-express: HTTP 503; gnews-india: HTTP 503; newslaundry: answered, with no stories in it",
-    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "no photo — no picture — the owner’s choice",
+    "Feeds that failed: reuters-world: HTTP 503; ap-world: HTTP 429; gnews-world: HTTP 503; gnews-world-topic: HTTP 503; gnews-world-gb: HTTP 503; reuters-world-day: HTTP 503; cbc-world: HTTP 503; dawn: HTTP 503; indian-express: HTTP 503; gnews-india: HTTP 503; newslaundry: answered, with no stories in it"
+  ],
+  "revisedAt": "2027-01-01T10:35:33.165Z",
+  "checkedAt": "2027-01-01T10:34:02.360Z"
 }
