@@ -1649,19 +1649,19 @@
           "alt": "A news card from @dailyvolex, headed INDIA NEWS. It reads: “Two blind fish new to science came out of village wells in Assam”.",
           "ours": "Villagers in Goalpara had taken them for worms or young snakes, until a researcher from the village looked closer.",
           "ownHeadline": true,
-          "coverLine": "The eel in the well",
-          "hook": "An Assam village cleaned a well and found a blood-red eel.",
+          "coverLine": "Blood-red and blind",
+          "hook": "Assam villagers cleaned a well and found a blood-red eel.",
           "told": [
-            "It has no eyes, it is as long as a school ruler, and the red is blood, seen through its skin.",
+            "It has no eyes, it is as long as a school ruler, and that colour is its own blood, seen through the skin.",
             "Another well in Goalpara gave up a blind fish of 2 centimetres, with no bone over its brain.",
-            "Villagers had taken them for worms or young snakes, until Wimarithy Marak, a researcher from the village, looked closer.",
-            "Both were new to science in 2026, and the wells are kept secret to protect them."
+            "People had taken them for worms or young snakes, until a researcher from the village, Wimarithy Marak, looked closer.",
+            "Both were new to science in 2026, so the wells are kept secret to protect them."
           ],
           "whole": {
-            "news": "Both were new to science in 2026, and the wells are kept secret to protect them.",
-            "matters": "Villagers had taken them for worms or young snakes, until Wimarithy Marak, a researcher from the village, looked closer."
+            "news": "Both were new to science in 2026, so the wells are kept secret to protect them.",
+            "matters": "People had taken them for worms or young snakes, until a researcher from the village, Wimarithy Marak, looked closer."
           },
-          "toldAt": "2027-01-01T07:38:31.171Z",
+          "toldAt": "2027-01-01T08:57:09.842Z",
           "looked": [
             {
               "say": "The eel, Rakthamichthys anchi, is blind, about 31 centimetres long, and red because its blood shows through its skin; one was found when a well was cleaned in Goalpara, Assam.",
@@ -1695,20 +1695,22 @@
           "ask": "What is the strangest thing your well gave you?",
           "send": "someone from Assam",
           "picturePages": [
+            "more:https://www.nature.com/articles/s41598-026-40425-6",
+            "more:https://en.wikipedia.org/wiki/Gitchak",
+            "more:https://en.wikipedia.org/wiki/Rakthamichthys",
             "https://www.downtoearth.org.in/wildlife-biodiversity/blind-blood-red-eel-found-inside-dug-out-wells-in-assams-goalpara",
-            "https://www.downtoearth.org.in/wildlife-biodiversity/assams-underground-waters-reveal-a-blind-skull-less-fish-lineage-millions-of-years-old",
-            "https://indiawildlifenews.com/2026/10/20/assam-wells-blind-fishes-new-species-goalpara/",
             "https://eastmojo.com/premium/2026/07/31/assam-blind-blood-red-eel-discovered-in-goalpara-well/",
-            "https://ourguwahati.com/news/blind-groundwater-fish-discovered-in-assam/",
-            "https://assamtribune.com/assam/new-blind-eel-species-discovered-in-assams-goalpara-hidden-ecosystem-emerges-1615199",
-            "https://nenow.in/environment/assam-two-new-subterranean-fish-species-discovered-in-goalpara-wells.html",
-            "https://india.mongabay.com/2026/10/two-new-to-science-subterranean-fishes-reveal-a-hidden-world-underneath/",
-            "https://thecsrjournal.in/blind-fish-found-in-assam-wells-new-species-gitchak-nakana-stuns-researchers/"
+            "https://vajiramandravi.com/current-affairs/rakthamichthys-anchi/",
+            "https://northeastlivetv.com/around-ne/assam/assam-around-ne/hidden-for-millions-of-years-rare-blind-fish-discovered-in-a-well-in-assam/",
+            "https://hubnetwork.in/hiding-beneath-our-feet-blind-groundwater-fish-discovered-in-garo-village-near-meghalaya/",
+            "https://researchmatters.in/news/researchers-discover-northeast-indias-first-underground-dwelling-blind-fish-assam-well",
+            "https://www.nktv.in/two-new-subterranean-fish-species-discovered-in-wells-in-assams-goalpara/"
           ],
           "scenes": [
             {
               "say": 1,
               "word": "ruler",
+              "stay": true,
               "kind": "number",
               "big": "31 cm",
               "small": "long, and no eyes",
@@ -1731,8 +1733,24 @@
               ]
             },
             {
+              "say": 3,
+              "word": "worms",
+              "stay": true,
+              "kind": "list",
+              "title": "What people took them for",
+              "items": [
+                {
+                  "label": "Worms"
+                },
+                {
+                  "label": "Young snakes"
+                }
+              ]
+            },
+            {
               "say": 4,
               "word": "science",
+              "stay": true,
               "kind": "list",
               "title": "New to science in 2026",
               "items": [
@@ -1748,7 +1766,7 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "pagesAt": "2027-01-01T08:41:14.970Z",
+          "pagesAt": "2027-01-01T08:57:23.636Z",
           "moving": {
             "at": "2027-01-01T08:56:04.479Z",
             "made": "india-5-moving"
@@ -1769,7 +1787,15 @@
               "page": "https://assamtribune.com/assam/new-blind-eel-species-discovered-in-assams-goalpara-hidden-ecosystem-emerges-1615199",
               "file": true
             }
-          ]
+          ],
+          "photoPassed": [
+            "https://assamtribune.com/h-upload/2026/08/05/1792840-goalpara-blind-eel.jpg"
+          ],
+          "photoPassedLooks": [
+            "94b6b6bef7e2c8e9",
+            "3b6b73df73600dcc"
+          ],
+          "revised": 1
         }
       ],
       "posts": [
@@ -6938,6 +6964,6 @@
     "1 of 16 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2027-01-01T08:25:57.563Z",
-  "revisedAt": "2027-01-01T08:56:04.479Z",
+  "revisedAt": "2027-01-01T08:57:09.844Z",
   "checkedAt": "2027-01-01T08:25:57.563Z"
 }
