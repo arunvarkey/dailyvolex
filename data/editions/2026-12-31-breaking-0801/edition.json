@@ -303,7 +303,7 @@
       "stories": [
         {
           "headline": "Massive avalanche strikes Gurez area of Bandipora district in Jammu and Kashmir",
-          "display": "Gurez avalanche: 31 bodies are found, and 25 people are still missing",
+          "display": "Gurez avalanche: at least 36 bodies are found, and the search goes on",
           "original": "Massive avalanche strikes Gurez area of Bandipora district in Jammu and Kashmir",
           "truncated": false,
           "lostAttribution": false,
@@ -399,10 +399,9 @@
           ],
           "link": "https://www.thehindu.com/news/national/jammu-and-kashmir/massive-avalanche-strikes-gurez-area-of-bandipora-district-in-jammu-and-kashmir/article71875809.ece",
           "summary": "Chinook helicopters were sent but could not come close, because the wind from their blades could set off another avalanche.",
-          "summaryFrom": "standfirst",
+          "summaryFrom": "article",
           "details": [
-            "Chinook helicopters were sent but could not come close, because the wind from their blades could set off another avalanche.",
-            "25 people were still missing on the night of December 31, and one child had been rescued alive."
+            "Chinook helicopters were sent but could not come close, because the wind from their blades could set off another avalanche."
           ],
           "readFrom": "The Hindu",
           "feedImage": "https://th-i.thgim.com/public/incoming/upgczy/article71875816.ece/alternates/LANDSCAPE_1200/Screenshot%202026-12-31%20131742.png",
@@ -437,9 +436,9 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Gurez avalanche: 31 bodies are found, and 25 people are still missing”.",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Gurez avalanche: at least 36 bodies are found, and the search goes on”.",
           "ours": "It hit GG Sheikh on December 27, and one boy was pulled out alive after four days, says a villager who helped.",
-          "revised": 48,
+          "revised": 52,
           "looked": [
             {
               "say": "An official said on December 31, 2026 that at least 60 people were feared buried under the avalanche in GG Sheikh, Gurez",
@@ -573,6 +572,13 @@
                 "https://www.tribuneindia.com/news/j-k/gurez-avalanche-buried-under-snow-for-4-days-kashmir-boy-pulled-out-alive-in-miraculous-rescue",
                 "https://daijiworld.com/news/newsDisplay?newsID=1340452"
               ]
+            },
+            {
+              "say": "By January 1, 2027 at least 36 bodies had been found in GG Sheikh, Gurez; a later local report said 42.",
+              "from": [
+                "https://www.thehawk.in/news/states-and-uts/jammu-and-kashmir/gurez-avalanche-tragedy-gg-sheikh-village-death-toll-rises-to-36-seven-children-rescued",
+                "https://www.greaterkashmir.com/jammu-kashmir/gurez-avalanche-death-toll-rises-to-42-cm-omar-to-survey-affected-area-12975500"
+              ]
             }
           ],
           "theirHeadline": "Massive avalanche strikes Gurez area of Bandipora district in Jammu and Kashmir",
@@ -583,13 +589,13 @@
           "told": [
             "A villager who helped in the rescue says so, and police confirm he was saved.",
             "The avalanche hit GG Sheikh, in Gurez, on December 27, and word took days to get out.",
-            "Police had found 31 bodies by the end of the year, and 25 people were missing.",
+            "By January 1 at least 36 bodies had been found, and others were still missing.",
             "More snow is forecast for the mountains on January 3."
           ],
-          "toldAt": "2026-12-31T15:18:25.392Z",
+          "toldAt": "2027-01-01T10:24:50.644Z",
           "whole": {
             "news": "A villager who helped in the rescue says so, and police confirm he was saved.",
-            "matters": "Police had found 31 bodies by the end of the year, and 25 people were missing."
+            "matters": "By January 1 at least 36 bodies had been found, and others were still missing."
           },
           "pagesAt": "2026-12-31T13:33:17.950Z",
           "picturePages": [
@@ -635,24 +641,18 @@
                 },
                 {
                   "y": "December 31",
-                  "t": "31 bodies are found"
+                  "t": "The news gets out"
                 }
               ]
             },
             {
               "say": 3,
-              "word": "25",
+              "word": "36",
               "stay": true,
-              "kind": "list",
-              "title": "By the end of the year",
-              "items": [
-                {
-                  "label": "31 bodies found"
-                },
-                {
-                  "label": "25 people missing"
-                }
-              ]
+              "kind": "number",
+              "big": "36",
+              "small": "bodies found, at least",
+              "icon": "snowflake"
             },
             {
               "say": 4,
@@ -661,7 +661,7 @@
               "kind": "number",
               "big": "January 3",
               "small": "more snow is forecast",
-              "icon": "snowflake"
+              "icon": "cloud-rain"
             }
           ],
           "noPhoto": true,
@@ -767,7 +767,7 @@
         {
           "kind": "carousel",
           "id": "india-1",
-          "story": "Gurez avalanche: 31 bodies are found, and 25 people are still missing",
+          "story": "Gurez avalanche: at least 36 bodies are found, and the search goes on",
           "files": [
             "data/editions/2026-12-31-breaking-0801/india/1/slide-1.jpg",
             "data/editions/2026-12-31-breaking-0801/india/1/slide-2.jpg",
@@ -775,7 +775,7 @@
           ],
           "cover": "data/editions/2026-12-31-breaking-0801/india/1/slide-1.jpg",
           "small": "data/editions/2026-12-31-breaking-0801/india/1/small.jpg",
-          "drawn": "2026-12-31T14:51:40.853Z",
+          "drawn": "2027-01-01T10:24:28.245Z",
           "alts": "data/editions/2026-12-31-breaking-0801/india/1/alt.json",
           "caption": "data/editions/2026-12-31-breaking-0801/caption-india-1.txt",
           "commentOn": "",
@@ -786,7 +786,7 @@
           "kind": "video",
           "id": "india-1-moving",
           "of": "india-1",
-          "story": "Gurez avalanche: 31 bodies are found, and 25 people are still missing",
+          "story": "Gurez avalanche: at least 36 bodies are found, and the search goes on",
           "files": [
             "data/editions/2026-12-31-breaking-0801/india/1/moving.mp4"
           ],
@@ -1045,11 +1045,11 @@
     }
   ],
   "warnings": [
-    "\"Gurez avalanche: 31 bodies are found, and 25…\" — The headline says “massive” — a verdict on the event. Every outlet carrying it uses wording like this.",
-    "\"Gurez avalanche: 31 bodies are found, and 25…\" — The second card says “massive” — a verdict on the event. It is the outlet’s word.",
+    "\"Gurez avalanche: at least 36 bodies are foun…\" — The headline says “massive” — a verdict on the event. Every outlet carrying it uses wording like this.",
+    "\"Gurez avalanche: at least 36 bodies are foun…\" — The second card says “massive” — a verdict on the event. It is the outlet’s word.",
     "no photo — no picture — the owner’s choice",
     "Feeds that failed: france24: HTTP 403; pti: HTTP 429; gnews-sports: HTTP 429"
   ],
-  "revisedAt": "2026-12-31T15:44:57.659Z",
+  "revisedAt": "2027-01-01T10:24:50.644Z",
   "checkedAt": "2026-12-31T08:01:40.855Z"
 }
