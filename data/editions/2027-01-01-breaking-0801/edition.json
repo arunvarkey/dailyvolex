@@ -1,0 +1,456 @@
+{
+  "id": "2027-01-01-breaking-0801",
+  "kind": "breaking",
+  "builtAt": "2027-01-01T08:01:10.890Z",
+  "pool": 2094,
+  "feedErrors": [
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2094,
+    "published": 1,
+    "refused": 1891,
+    "consideredNotChosen": 202,
+    "byRule": {
+      "older than the window": {
+        "count": 1789,
+        "samples": [
+          {
+            "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+            "source": "BBC News"
+          },
+          {
+            "title": "'The toughest year for Cubans' - BBC reports from Havana",
+            "source": "BBC News"
+          },
+          {
+            "title": "Tornado hits LA as powerful storm upends California New Year celebrations",
+            "source": "BBC News"
+          },
+          {
+            "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
+            "source": "BBC News"
+          },
+          {
+            "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
+            "source": "BBC News"
+          },
+          {
+            "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
+            "source": "BBC News"
+          },
+          {
+            "title": "Actor sues over Grand Theft Auto 6 character's resemblance to him",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump signs legislation to ban Chinese cars from US market",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 75,
+        "samples": [
+          {
+            "title": "Eisenkot is carrying on Netanyahu’s settlement project",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Nigerian capital welcomes 2027 with first New Year fireworks",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Putin hails war effort as Russians wish for peace",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "World rings in 2027 with fireworks and festive celebrations",
+            "source": "Xinhua"
+          },
+          {
+            "title": "France News: Panic at Strasbourg Cathedral & Church After Slogans on New Year's Eve",
+            "source": "Sandesh"
+          },
+          {
+            "title": "‘Not in Maldives’s interest to pick fights with India’: Ex-Maldives president slams Muizzu",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "World welcomes 2027 with fireworks and celebration",
+            "source": "CBC"
+          },
+          {
+            "title": "Trinamool’s symbol wars to dominate Bengal politics in 2027",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "not news": {
+        "count": 17,
+        "samples": [
+          {
+            "title": "Photos: World welcomes 2027 with fireworks, music and tradition",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "North America is ringing in the new year after London fireworks welcome 2027 - follow live",
+            "source": "BBC"
+          },
+          {
+            "title": "Live: Russia and Ukraine mark New Year as truce appears to hold",
+            "source": "France 24"
+          },
+          {
+            "title": "New Year celebrations LIVE: India rings in 2027 as PM Modi wishes everyone a happy and successful life",
+            "source": "The Hindu"
+          },
+          {
+            "title": "J&K avalanche LIVE updates: Eight Army teams reach avalanche-hit Gurez village after 10-hour trek; 107 rescued",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Cauvery Authority’s latest direction and the responses of Tamil Nadu and Karnataka |Explained",
+            "source": "The Hindu"
+          },
+          {
+            "title": "New Year’s Eve: Fort Kochi sets Pappanji on fire. All you need to know",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Andhra Guv, CM, Jagan extend New Year wishes to people",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "USCIS to change and update these rules for Green Card applicants, H-1B visa holders and more starting thi",
+            "source": "The Times of India"
+          },
+          {
+            "title": "At 14, Indian-origin student Mihir Garimella from Pittsburgh built a fruit fly-inspired robot and won a G",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Mint explainer: why TReDS platforms are bringing in a second layer of financiers",
+            "source": "Mint"
+          },
+          {
+            "title": "What will Delimitation Commission do? Who are the members and what's the controversy? Explained",
+            "source": "Mint"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Steve Smith puts retirement rumours to rest, keen to help Australia retain BGT",
+            "source": "Times of India"
+          },
+          {
+            "title": "Amid Retirement Rumours, Steve Smith Makes Big India Test Tour Wish",
+            "source": "NDTV Sports"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Bridge magic",
+            "source": "The Hindu"
+          },
+          {
+            "title": "The names we forgot to keep",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "LiveLaw Calcutta High Court Annual Digest, 2026: Part 1 Of 3",
+            "source": "LiveLaw"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Defence Minister Rajnath Singh criticises Samajwadi Party and praises Yogi Adityanath ahead of 2027 Uttar Pradesh elections",
+            "source": "India Today"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 37,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 8,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 2,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 15,
+    "gnews-newsminute": 4,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 16,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 24,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Sharad Pawar admitted to south Mumbai hospital for follow-up tests: Supriya Sule",
+          "display": "Sharad Pawar admitted to south Mumbai hospital for follow-up tests: Supriya Sule",
+          "original": "Sharad Pawar admitted to south Mumbai hospital for follow-up tests: Supriya Sule",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Sharad Pawar admitted to south Mumbai hospital for follow-up tests: Supriya Sule",
+                "link": "https://www.thehindu.com/news/cities/mumbai/sharad-pawar-hospitalised-mumbai-supriya-sule-updates/article71879458.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "India Today",
+                "title": "Sharad Pawar admitted to Mumbai hospital again, Supriya Sule cites follow-up tests",
+                "link": "https://www.indiatoday.in/india/story/sharad-pawar-admitted-to-mumbai-hospital-again-supriya-sule-cites-follow-up-tests-3073035-2027-01-01?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Sharad Pawar admitted to Mumbai hospital, daughter Supriya Sule says ‘for a few follow-up tests’",
+                "link": "https://www.hindustantimes.com/india-news/sharad-pawar-to-be-admitted-for-follow-up-tests-after-dec-treatment-supriya-sule-101798783869478.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "News18",
+                "title": "Sharad Pawar Admitted To Mumbai's Breach Candy Hospital For Follow-Up Tests",
+                "link": "https://www.news18.com/india/sharad-pawar-admitted-to-mumbais-breach-candy-hospital-for-follow-up-tests-ws-kl-10491433.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; India Today states it as fact: “Sharad Pawar admitted to Mumbai hospital again, Supriya Sule cites follow-up tests”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Hindustan Times · India Today",
+          "sourceNames": [
+            "The Hindu",
+            "Hindustan Times",
+            "India Today",
+            "News18"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "HT Media / KK Birla family",
+            "Living Media",
+            "Reliance Industries"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "supriya_sule",
+              "url": "https://x.com/supriya_sule/status/2138874943110852927",
+              "page": "The Hindu",
+              "whose": "other"
+            }
+          ],
+          "link": "https://www.thehindu.com/news/cities/mumbai/sharad-pawar-hospitalised-mumbai-supriya-sule-updates/article71879458.ece",
+          "summary": "Earlier, the 86-year-old former Union minister was admitted to Breach Candy Hospital on November 26 with dehydration.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Earlier, the 86-year-old former Union minister was admitted to Breach Candy Hospital on November 26 with dehydration.",
+            "In a post on X, Ms. Sule said, “We are admitting Baba to Breach Candy Hospital for a few follow-up tests.”"
+          ],
+          "readFrom": "The Hindu",
+          "feedImage": "https://th-i.thgim.com/public/incoming/5q0s70/article71879468.ece/alternates/LANDSCAPE_1200/20261212241L.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/cities/mumbai/sharad-pawar-hospitalised-mumbai-supriya-sule-updates/article71879458.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/5q0s70/article71879468.ece/alternates/LANDSCAPE_1200/20261212241L.jpg"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/sharad-pawar-to-be-admitted-for-follow-up-tests-after-dec-treatment-supriya-sule-101798783869478.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2027/01/01/1600x900/logo/Lawande-met-with-party-supremo-Sharad-Pawar-on-Sun_1798784022920_YipV_1798784023056_csFh_cc13c613-31a5-4fd2-abee-2a2101895063_2Dem.jpg"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/story/sharad-pawar-admitted-to-mumbai-hospital-again-supriya-sule-cites-follow-up-tests-3073035-2027-01-01?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202701/sharad-pawar-014302699-16x9_0.jpeg?VersionId=F9ng1HBb4nAAwlhVLs0jumkshpnGSa4H"
+            },
+            {
+              "link": "https://www.news18.com/india/sharad-pawar-admitted-to-mumbais-breach-candy-hospital-for-follow-up-tests-ws-kl-10491433.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/04/1-2026-04-21T143334.084-2026-04-056528096bbc8af7d523b5b131e9e237.png"
+            }
+          ],
+          "published": "2027-01-01T07:43:49.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 12.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/cities/mumbai/sharad-pawar-hospitalised-mumbai-supriya-sule-updates/article71879458.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/5q0s70/article71879468.ece/alternates/LANDSCAPE_1200/20261212241L.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sharad Pawar admitted to south Mumbai hospital for follow-up tests: Supriya Sule”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Sharad Pawar admitted to south Mumbai hospital for follow-up tests: Supriya Sule",
+          "files": [
+            "data/editions/2027-01-01-breaking-0801/india/1/slide-1.jpg",
+            "data/editions/2027-01-01-breaking-0801/india/1/slide-2.jpg",
+            "data/editions/2027-01-01-breaking-0801/india/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2027-01-01-breaking-0801/india/1/slide-1.jpg",
+          "small": "data/editions/2027-01-01-breaking-0801/india/1/small.jpg",
+          "drawn": "2027-01-01T08:01:26.547Z",
+          "alts": "data/editions/2027-01-01-breaking-0801/india/1/alt.json",
+          "caption": "data/editions/2027-01-01-breaking-0801/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Sharad Pawar admitted to south Mumbai hospit…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Sharad Pawar admitted to Mumbai hospital again, Supriya Sule cites follow-up tests”.",
+    "Feeds that failed: newslaundry: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
