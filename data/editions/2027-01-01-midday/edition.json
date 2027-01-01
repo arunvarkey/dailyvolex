@@ -4455,8 +4455,7 @@
           "scenes": [
             {
               "say": 1,
-              "word": "show",
-              "stay": true,
+              "word": "copyright",
               "kind": "list",
               "title": "Now free to do in the US",
               "items": [
@@ -4469,7 +4468,8 @@
                 {
                   "label": "Remake them"
                 }
-              ]
+              ],
+              "stay": true
             },
             {
               "say": 2,
@@ -4482,7 +4482,6 @@
             {
               "say": 3,
               "word": "sequels",
-              "stay": true,
               "kind": "years",
               "items": [
                 {
@@ -4493,16 +4492,17 @@
                   "y": "1935",
                   "t": "Bride of Frankenstein: still owned"
                 }
-              ]
+              ],
+              "stay": true
             },
             {
               "say": 4,
               "word": "countries",
-              "stay": true,
               "kind": "number",
               "big": "US only",
               "small": "other countries: their own rules",
-              "icon": "globe"
+              "icon": "globe",
+              "stay": true
             }
           ],
           "byHand": true,
@@ -4545,7 +4545,8 @@
             "https://img.ksl.com/slc/3212/321200/32120070.jpeg?filter=ksl/1600x900",
             "https://hauntedattractionnetwork.com/wp-content/uploads/frankenstein-manor-night-epic-universe.jpg",
             "https://hauntedattractionnetwork.com/wp-content/uploads/universal-monsters-christmas-tree-horror-unleashed.jpg",
-            "https://static0.srcdn.com/wordpress/wp-content/uploads/2026/04/boris-karloff-as-im-ho-tep-in-the-mummy-1932.jpg"
+            "https://static0.srcdn.com/wordpress/wp-content/uploads/2026/04/boris-karloff-as-im-ho-tep-in-the-mummy-1932.jpg",
+            "https://th-thumbnailer.cdn-si-edu.com/U9EqgT66S_yJGBIfyHZ-IEVWV44=/fit-in/1200x0/filters:focal(750x500:751x501)/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer_public/6f/f4/6ff4102e-59f1-4150-a211-208f5cb0dece/smithmag-publicdomain-2026.jpg"
           ],
           "photoPassedLooks": [
             "920638342c2d2d9f",
@@ -4557,7 +4558,9 @@
             "51158d8d8d4189c1",
             "91260d0c2e414d51",
             "d098d8c88c96968a",
-            "3139391c0c35154c"
+            "3139391c0c35154c",
+            "99595b736135b3a7",
+            "2c3cb9b1e066e173"
           ],
           "revised": 4,
           "pagesAt": "2027-01-01T08:17:18.246Z",
@@ -4575,7 +4578,24 @@
           "moving": {
             "at": "2027-01-01T08:38:37.966Z",
             "made": "world-12-moving"
-          }
+          },
+          "pictureAt": [
+            {
+              "match": "Bela_Lugosi_as_Dracula",
+              "say": 1,
+              "word": "On"
+            },
+            {
+              "match": "City_Lights_promo",
+              "say": 2,
+              "word": "Charlie"
+            },
+            {
+              "match": "Einstein_and_Charlie",
+              "say": 2,
+              "word": "same"
+            }
+          ]
         },
         {
           "headline": "Cuba says serious talks with Washington are possible, days after the strikes",
