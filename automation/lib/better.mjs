@@ -320,10 +320,17 @@ export function mineOf(tl, ours) {
   return all > 0 ? +(long.reduce((a, x, i) => a + (ours.includes(cuts[i].pic) ? x : 0), 0) / all).toFixed(2) : null;
 }
 
+/* The pictures somebody watching sees: photographs and drawings that come on the screen, each once. Until 1 January 2027 every one fetched
+   was counted, and in 6 of 20 Reels some were never shown ("india-17" of the 30th had ten photographs and showed four): a Reel passed for
+   "More pictures" it did not have. Pure. */
+export const onScreen = m => {
+  const all = (m?.pictures || []).length + (m?.scenes || []).length, seen = new Set((m?.shown || []).map(x => x?.[1]).filter(i => Number.isInteger(i) && i >= 0 && i < all));
+  return seen.size || all;
+};
 /* A Reel's own numbers, from its post; null where nothing was measured (one made before this). */
 export function marksOf(post) {
   const kind = post?.explain ? 'five' : 'news', m = post?.motion || post?.explain || {}, x = m.measured || {};
-  return { kind, seconds: post?.seconds ?? null, hook: m.hook ? count(m.hook) : 99, pictures: (m.pictures || []).length + (m.scenes || []).length,
+  return { kind, seconds: post?.seconds ?? null, hook: m.hook ? count(m.hook) : 99, pictures: onScreen(m),
     ...SIZES[kind](m.form || 1), ...(kind === 'news' ? { dated: x.dated ?? 0, vouched: x.vouched ?? 0, whom: m.send ? 1 : 0, swift: x.shot == null ? null : +((m.form || 1) >= 16 && x.shot <= SWIFT), alive: x.stir == null ? ((m.form || 1) >= 17 ? null : 0) : +!whyStill(m), twoshot: (m.form || 1) >= 17 ? x.twoshot ?? null : 0 } : {}), ...(kind === 'news' && x.blank != null ? { blank: x.blank } : {}), again: kind === 'news' ? x.again ?? null : null, whole: kind === 'news' ? (m.whole ? 1 : 0) : null, mine: kind === 'news' ? x.mine ?? null : null, sharp: x.sharp ?? null, shot: x.shot ?? null, heard: m.ear?.heard ?? m.heard ?? null,
     pace: x.wpm != null ? Math.abs(x.wpm - NEWSREADER) : null,
     ...scriptMarks(m.hook, m.narration, m.headline || post?.story, kind),

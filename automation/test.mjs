@@ -11652,6 +11652,12 @@ ok('and the word above the headline follows the desk',
       const { isStockish } = await import('./lib/newspics.mjs');
       return isStockish('https://bc.gmg.io/image/upload/q_auto,c_lfill,w_1440,h_2560,f_webp/media/exco/content/playlist_79de7344-ae7f-4658-9b16-cd87fb586b75_214d02ac.jpg') && !isStockish('https://x.example/2026/12/playlists-of-the-year-singer.jpg');
     })());
+    ok('a picture nobody sees is not counted, nor one taken off tried in the timing', await (async () => {
+      const { onScreen, marksOf } = await import('./lib/better.mjs'), { without } = await import('./timing.mjs');
+      const m = { pictures: [{ url: 'a' }, { url: 'b' }, { url: 'c' }, { url: 'd' }], scenes: [{}, {}], shown: [[0, 0], [3, 4], [5, 1], [7, 1], [9, 5]] };
+      return onScreen(m) === 4 && onScreen({ pictures: [1, 2], scenes: [1] }) === 3 && onScreen({ ...m, shown: [[0, 9]] }) === 6 && marksOf({ seconds: 28, motion: { ...m, measured: {}, hook: 'One two' } }).pictures === 4
+        && without(m, { photoPassed: ['b', 'd'] }).pictures.map(p => p.url).join('') === 'ac' && without(m, {}).pictures.length === 4;
+    })());
     ok('a greeting card for the day is no photograph of the news', await (async () => {
       const { isStockish } = await import('./lib/newspics.mjs');
       return isStockish('https://media.assettype.com/freepressjournal/2026-12-31/dv8j0j0v/Happy-New-Year-2027-Messages.webp') && isStockish('https://x.example/merry_christmas_2027_wishes.jpg')

@@ -20,6 +20,10 @@ import { titlesFor } from './lib/filepics.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
+/* The film without the photographs taken off since (motion.mjs --drop): they are not in the next one, and three of them stood in the best
+   timing found for the Reel of Britain's graduate visa (1 January 2027). Pure. */
+export const without = (film, story) => { const off = (story?.photoPassed || []).map(x => String(x?.url || x)); return { ...film, pictures: (film?.pictures || []).filter(p => !off.includes(p.url)) }; };
+
 /* The shots of a story with these cues and drawings, and what is wrong with them. `film`: the Reel as made; `voice`: what was
    kept of its voice. Pure. */
 export function timed(story, film, voice, { cues = story.pictureAt || [], scenes = story.scenes || [], people = [] } = {}) {
@@ -57,10 +61,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const [edition, id] = String(process.argv[2] || '').replace(/-moving$/, '').split('/'), d = JSON.parse(readFileSync(join(ROOT, 'data/editions', edition, 'edition.json'), 'utf8'));
   const sec = d.sections.find(s => (s.posts || []).some(p => p.id === `${id}-moving`)), post = sec?.posts.find(p => p.id === `${id}-moving`), story = sec?.stories.find(s => (s.display || s.headline) === post?.story);
   if (!post?.motion || !story) { console.error(`timing: ${edition}/${id} has no film yet; it is made once first`); process.exit(1); }
+  const film = without(post.motion, story);
   const voice = JSON.parse(readFileSync(join(ROOT, dirname(post.files[0]), 'moving-voice.json'), 'utf8')), people = titlesFor(voice.told, { desk: sec.id });
   if (voice.told.slice(1).join(' ') !== (story.told || []).join(' ') && voice.told.join(' ') !== [story.hook, ...(story.told || [])].join(' ')) console.log('🟠 it was told again since: this is the timing of the voice it had');
-  const show = (r, cues, scenes) => { const n = post.motion.pictures.length; r.shown.forEach(([at, i], k) => console.log(`  ${String(at.toFixed(1)).padStart(5)}  sentence ${Math.max(0, r.partsAt.findLastIndex(x => x <= at + 0.05))}  ${i < n ? `picture ${i}` : `drawing “${scenes[i - n].big || scenes[i - n].title || scenes[i - n].kind}”`}`));
+  const show = (r, cues, scenes) => { const n = film.pictures.length; r.shown.forEach(([at, i], k) => console.log(`  ${String(at.toFixed(1)).padStart(5)}  sentence ${Math.max(0, r.partsAt.findLastIndex(x => x <= at + 0.05))}  ${i < n ? `picture ${i}` : `drawing “${scenes[i - n].big || scenes[i - n].title || scenes[i - n].kind}”`}`));
     console.log(`  the longest shot after the opening: ${r.longest} s`); r.astray.forEach(x => console.log(`  🔴 picture ${x.picture}, set on sentence ${x.say}, is ${x.elsewhere ? 'shown only under another' : 'never shown'}`)); r.never.forEach(x => console.log(`  🔴 never on the screen: “${x.big || x.title || x.kind}”`)); r.out.forEach(x => console.log(`  🔴 over another sentence: “${x.big || x.title || x.kind}”`)); };
-  console.log('as it is set'); show(timed(story, post.motion, voice, { people }), story.pictureAt || [], story.scenes || []);
-  if (process.argv.includes('--best')) { const b = best(story, post.motion, voice, { people }); console.log('the best found'); show(b, b.cues, b.scenes); if (b.cues.length) console.log(`  --at "${b.cues.map(c => `${c.match}|${c.say}|${c.word || ''}${c.again ? '|again' : ''}`).join(';;')}"`); console.log(`  the drawings' words: ${b.scenes.map(s => `sentence ${s.say} “${s.word}”`).join(', ')}`); }
+  console.log('as it is set'); show(timed(story, film, voice, { people }), story.pictureAt || [], story.scenes || []);
+  if (process.argv.includes('--best')) { const b = best(story, film, voice, { people }); console.log('the best found'); show(b, b.cues, b.scenes); if (b.cues.length) console.log(`  --at "${b.cues.map(c => `${c.match}|${c.say}|${c.word || ''}${c.again ? '|again' : ''}`).join(';;')}"`); console.log(`  the drawings' words: ${b.scenes.map(s => `sentence ${s.say} “${s.word}”`).join(', ')}`); }
 }

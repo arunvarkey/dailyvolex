@@ -4551,6 +4551,12 @@ bear the first out; the second was taken out of our telling before its Reel was 
 reckoned, and is. The same morning a greeting card ("Happy-New-Year-2027-Messages.webp", four people drawn by a machine) was shown under the words about
 Kashmir's silence in a Reel not yet offered: pictures so named are refused now (`GREETING`, `lib/newspics.mjs`).
 
+296. **Only what is seen is counted.** (1 January 2027) "More pictures" counted every photograph fetched for a Reel; of the last 20 posted, 6 had some that
+were never on the screen (one had ten and showed four), and the Reel of Britain's graduate visa would have passed on three graduates nobody would have
+seen. `onScreen` (`lib/better.mjs`) counts each photograph and drawing that comes on, once; the one it is set beside is counted the same way. The timing
+tool leaves out the photographs taken off since (`without`), which are not in the next film. And a graduate's own portrait is no picture for a story about a
+visa: the words under it would be taken to be about them. Crowds, a procession, the place.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
