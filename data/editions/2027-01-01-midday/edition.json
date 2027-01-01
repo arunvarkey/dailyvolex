@@ -742,7 +742,11 @@
               "say": 1,
               "word": "asking"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2027-01-01T08:38:04.480Z",
+            "made": "india-1-moving"
+          }
         },
         {
           "headline": "2 Indian seafarers missing after oil tanker attacked in Strait of Hormuz",
@@ -2182,6 +2186,203 @@
             ],
             "ear": {
               "heard": 0.976,
+              "bad": []
+            },
+            "tries": 1
+          }
+        },
+        {
+          "kind": "video",
+          "id": "india-1-moving",
+          "of": "india-1",
+          "story": "The barriers that GG Sheikh asked for never came; the avalanche did",
+          "files": [
+            "data/editions/2027-01-01-midday/india/1/moving.mp4"
+          ],
+          "cover": "data/editions/2027-01-01-midday/india/1/moving-cover.jpg",
+          "poster": "data/editions/2027-01-01-midday/india/1/moving-cover.jpg",
+          "small": "data/editions/2027-01-01-midday/india/1/moving-cover-small.jpg",
+          "caption": "data/editions/2027-01-01-midday/caption-india-1-moving.txt",
+          "alts": "",
+          "coverKey": "1|They had asked for barriers",
+          "drawn": "2027-01-01T08:38:04.480Z",
+          "seconds": 30,
+          "checked": null,
+          "motion": {
+            "made": "2027-01-01T08:38:04.480Z",
+            "script": "The villagers say the money was there, and that the forest department had not given its leave.",
+            "headline": "The barriers that GG Sheikh asked for never came; the avalanche did",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 25,
+            "signOff": "Follow us for more.",
+            "asked": "[null,[{\"match\":\"ffbla829y\",\"say\":2,\"word\":\"leave\"},{\"match\":\"20261231345l\",\"say\":3,\"word\":\"Weeks\"},{\"match\":\"91163693\",\"say\":1,\"word\":\"asking\"}],null]",
+            "pagesAt": "2027-01-01T08:05:53.698Z",
+            "send": "someone who should hear them",
+            "better": [
+              "A photograph set on a sentence is never held back into the next one",
+              "A place is written only on a photograph known to be of there",
+              "That nobody was reported hurt is said with by when, on the cards and in the caption too",
+              "The opening line says where it was, or who it is about",
+              "A page that is a list of many things gives no photograph"
+            ],
+            "measured": {
+              "shot": 2.94,
+              "wpm": 174,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.57,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 8.38,
+              "quiet": false
+            },
+            "hook": "A month before the avalanche, Gurez villagers begged for barriers.",
+            "heard": 0.9563888888888888,
+            "look": "frame",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.6,
+                4
+              ],
+              [
+                6.6,
+                4
+              ],
+              [
+                8.4,
+                1
+              ],
+              [
+                11.3,
+                5
+              ],
+              [
+                13.2,
+                5
+              ],
+              [
+                15.1,
+                3
+              ],
+              [
+                17.5,
+                2
+              ],
+              [
+                19.4,
+                6
+              ],
+              [
+                21.4,
+                6
+              ],
+              [
+                23.6,
+                7
+              ],
+              [
+                25.6,
+                7
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              5,
+              10.4,
+              17.5,
+              23.6
+            ],
+            "narration": "A month before the avalanche, Gurez villagers begged for barriers. On November 26 they filmed themselves under the bare slope, asking for the work to start. Money had been set aside more than once, they said, but the slope is forest land and the leave to build never came. Weeks later the snow buried the village, and by January 1 at least 30 bodies had been found. The reports carry no answer yet from the forest department.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "filmed",
+                "kind": "number",
+                "big": "November 26",
+                "small": "the day they filmed their plea",
+                "icon": "video"
+              },
+              {
+                "say": 2,
+                "word": "more",
+                "kind": "list",
+                "title": "What the villagers said",
+                "items": [
+                  {
+                    "label": "Money was set aside"
+                  },
+                  {
+                    "label": "The slope is forest land"
+                  },
+                  {
+                    "label": "No leave to build came"
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "January",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "November 26",
+                    "t": "They ask for barriers"
+                  },
+                  {
+                    "y": "January 1",
+                    "t": "At least 30 bodies found"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "carry",
+                "kind": "number",
+                "big": "No answer",
+                "small": "from the forest department so far",
+                "icon": "message-square"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://thenewsmill.com/wp-content/uploads/2027/01/rescue-underway-in-gurez-after-avalanche-140-civilians-saved.jpg",
+                "pageUrl": "https://thenewsmill.com/2027/01/rescue-underway-in-gurez-after-avalanche-140-civilians-saved/",
+                "look": "878e96be3e0a07c1",
+                "middle": "250eb36e7f0d0380"
+              },
+              {
+                "url": "https://static.asianetnews.com/images/w-1280,h-720,format-jpg,imgid-external,imgname-image-91163693-a3f9-4ae0-886f-bd3d08dc6dcc.jpg",
+                "pageUrl": "https://newsable.asianetnews.com/india/indian-army-rescues-75-following-devastating-avalanche-in-gurez-region-articleshow-55k4lqb",
+                "look": "18bcfb7b7a68f9f1",
+                "middle": "3c6eecfcdc545ce4"
+              },
+              {
+                "url": "https://img-cdn.publive.online/fit-in/1200x675/greater-kashmir/media/media_files/2027/01/01/20261231345l-2027-01-01-07-20-05.jpg",
+                "pageUrl": "https://www.greaterkashmir.com/kashmir/31-dead-25-missing-as-avalanche-buries-gurez-village-12974054",
+                "look": "071f7f35bc3841cc",
+                "middle": "033ffb32353d8087"
+              },
+              {
+                "url": "https://media.assettype.com/deccanherald%2F2026-12-31%2Ffbla829y%2Ffile8952fcbrmcp1ewexpcuy.jpg?rect=0%2C23%2C600%2C315&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop",
+                "pageUrl": "https://www.deccanherald.com/india/jammu-and-kashmir/in-kashmirs-gurez-villagers-had-sought-avalanche-protection-weeks-before-tragedy-4273871",
+                "look": "0b83dc5c1919783c",
+                "middle": "0d400b0cdc3edcdf"
+              }
+            ],
+            "ear": {
+              "heard": 0.987,
               "bad": []
             },
             "tries": 1
@@ -6219,6 +6420,6 @@
     "1 of 16 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2027-01-01T08:25:57.563Z",
-  "revisedAt": "2027-01-01T08:37:28.184Z",
+  "revisedAt": "2027-01-01T08:38:04.480Z",
   "checkedAt": "2027-01-01T08:25:57.563Z"
 }
