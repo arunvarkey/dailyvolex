@@ -173,7 +173,10 @@ const HURT_OR_DEAD = /(?:^|[-_ ])(?:injured|wounded|mortuary|morgue|dead-?bod(?:
 /* A card to send to friends, in the name of the day: "Happy-New-Year-2027-Messages.webp", four smiling people a machine had drawn behind a
    greeting card, stood under "But in Kashmir the celebrations were called off" (1 January 2027, seen before it was sent). */
 const GREETING = /(?:^|[-_ ])(?:happy|merry|shubh)[-_ ].*(?:messages?|wishes|greetings?|quotes|images|status)(?:[-_. \d]|$)/i;
-export const isStockish = url => STOCKISH.test(String(url || '')) || isGenericName(url) || MADE_FOLDER.test(String(url || '').split('?')[0]) || [MADE_UP, STAND_IN, DRAWN_BY_AI, HURT_OR_DEAD, GREETING].some(x => x.test(String(url || '').split('?')[0].split('/').pop() || ''));
+// (…and by the folder: ".../playlist_79de7344-…/thumbnail-1080.webp", the same station's presenter walking down his own street, stood under Trump's order
+// of 31 December: 1 January 2027, seen before it was sent.)
+const MADE_BY_PLAYLIST = /\/playlist_[0-9a-f]{6,}[^/]*\//i;
+export const isStockish = url => STOCKISH.test(String(url || '')) || MADE_BY_PLAYLIST.test(String(url || '').split('?')[0]) || isGenericName(url) || MADE_FOLDER.test(String(url || '').split('?')[0]) || [MADE_UP, STAND_IN, DRAWN_BY_AI, HURT_OR_DEAD, GREETING].some(x => x.test(String(url || '').split('?')[0].split('/').pop() || ''));
 
 /* A picture its newsroom put up a week or more before the story: a file
    picture, whatever it shows. Many addresses say when ("…/uploads/2026/11/

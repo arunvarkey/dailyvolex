@@ -11650,7 +11650,7 @@ ok('and the word above the headline follows the desk',
     })());
     ok('the front of a station\'s own video is no photograph of the news', await (async () => {
       const { isStockish } = await import('./lib/newspics.mjs');
-      return isStockish('https://bc.gmg.io/image/upload/q_auto,c_lfill,w_1440,h_2560,f_webp/media/exco/content/playlist_79de7344-ae7f-4658-9b16-cd87fb586b75_214d02ac.jpg') && !isStockish('https://x.example/2026/12/playlists-of-the-year-singer.jpg');
+      return isStockish('https://bc.gmg.io/image/upload/q_auto,c_lfill,w_1440,h_2560,f_webp/media/exco/content/playlist_79de7344-ae7f-4658-9b16-cd87fb586b75_214d02ac.jpg') && isStockish('https://bc.gmg.io/image/upload/q_auto,c_lfill,w_1440,h_2560,f_webp/media/exco/content/playlist_79de7344-ae7f-4658-9b16-cd87fb586b75_9a2db045-dd9c-4e03/thumbnail-1080.webp?api_key=x') && !isStockish('https://x.example/playlist_songs/2026/12/singer.jpg') && !isStockish('https://x.example/2026/12/playlists-of-the-year-singer.jpg');
     })());
     ok('a fact whose address is not there stops its Reel, and one put right does not', await (async () => {
       const { addressesOf, isGone, goneOf, stillGone } = await import('./lib/addresses.mjs');

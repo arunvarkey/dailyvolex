@@ -5313,7 +5313,7 @@
         },
         {
           "headline": "Trump seeks use of 1950s anti-communist law to target supporters of Cuban government",
-          "display": "The White House aims an old anti-communist law at friends of Cuban leaders",
+          "display": "The White House turns a Cold War rule on those who back Havana’s leaders",
           "original": "Trump seeks use of 1950s anti-communist law to target supporters of Cuban government",
           "truncated": false,
           "lostAttribution": false,
@@ -5418,10 +5418,10 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “The White House aims an old anti-communist law at friends of Cuban leaders”.",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “The White House turns a Cold War rule on those who back Havana’s leaders”.",
           "theirHeadline": "Trump seeks use of 1950s anti-communist law to target supporters of Cuban government",
           "ownHeadline": true,
-          "revised": 8,
+          "revised": 13,
           "looked": [
             {
               "say": "On December 31, 2026 Trump told his attorney general to see whether people and groups tied to Cuba's government can be held to the Communist Control Act of 1954, a law hardly used since it was signed.",
@@ -5443,23 +5443,36 @@
                 "https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-communist-law",
                 "https://www.axios.com/2026/12/31/trump-cuba-communist-control-act-red-scare"
               ]
+            },
+            {
+              "say": "The Communist Control Act dates from 1954, in the Cold War; Trump's order of December 31, 2026 is aimed at people and groups tied to the leaders in Havana.",
+              "from": [
+                "https://www.bloomberg.com/news/articles/2026-12-31/trump-cold-war-law-probe-cuba-democratic-socialists-america-dsa-communist-control-act",
+                "https://thehill.com/homenews/administration/6311182-trump-invokes-communist-control-act-cuba/"
+              ]
+            },
+            {
+              "say": "Mark Kelly says that he has seen no evidence of an imminent threat from Cuba, and that Trump has given no convincing proof.",
+              "from": [
+                "https://www.tbsnews.net/worldbiz/usa/no-evidence-imminent-threat-us-senator-challenges-trumps-cuba-strikes-1647806",
+                "https://www.yahoo.com/news/politics/articles/mark-kelly-blasts-trump-half-130554896.html"
+              ]
             }
           ],
           "ours": "A free-speech group says the law breaks the Constitution, and that Americans may praise whomever they like.",
           "coverLine": "A 1954 law returns",
-          "hook": "Trump revived a 1954 law to go after Cuba's supporters.",
-          "ask": "Is praising another country free speech?",
+          "hook": "Trump revived a 1954 law against friends of Cuba.",
           "send": "someone who follows America",
           "told": [
-            "It dates from America's hunt for communists, and has hardly been used since.",
-            "On December 31 he told his attorney general to find people and groups tied to its leaders.",
-            "Hours later the White House named lawmakers who, it says, defend Cuba, Senator Mark Kelly among them.",
-            "But a free-speech group says it breaks the Constitution, for in America people may praise whatever they please."
+            "It dates from America's Cold War hunt for communists, and has hardly been used since.",
+            "On December 31 he told his attorney general to find people and groups tied to Havana.",
+            "Hours later the White House listed lawmakers it says defend Cuba, Senator Mark Kelly among them.",
+            "But Kelly sees no proof of a threat, and a free-speech group calls the law unconstitutional."
           ],
-          "toldAt": "2027-01-01T02:44:38.618Z",
+          "toldAt": "2027-01-01T02:58:52.763Z",
           "whole": {
-            "news": "On December 31 he told his attorney general to find people and groups tied to its leaders.",
-            "matters": "But a free-speech group says it breaks the Constitution, for in America people may praise whatever they please."
+            "news": "On December 31 he told his attorney general to find people and groups tied to Havana.",
+            "matters": "But Kelly sees no proof of a threat, and a free-speech group calls the law unconstitutional."
           },
           "scenes": [
             {
@@ -5487,9 +5500,9 @@
             },
             {
               "say": 3,
-              "word": "lawmakers",
+              "word": "listed",
               "kind": "list",
-              "title": "Named by the White House",
+              "title": "Listed by the White House",
               "items": [
                 {
                   "label": "Senator Mark Kelly"
@@ -5501,22 +5514,21 @@
             },
             {
               "say": 4,
-              "word": "breaks",
+              "word": "proof",
               "kind": "number",
-              "big": "Free speech",
-              "small": "is what its critics point to",
+              "big": "No proof",
+              "small": "of a threat, Mark Kelly says",
               "icon": "megaphone"
             }
           ],
-          "pagesAt": "2027-01-01T02:45:16.398Z",
+          "pagesAt": "2027-01-01T02:58:43.747Z",
           "picturePages": [
-            "now:https://thehill.com/homenews/administration/6311182-trump-invokes-communist-control-act-cuba/",
-            "now:https://www.axios.com/2026/12/31/trump-cuba-communist-control-act-red-scare",
             "now:https://www.clickorlando.com/news/politics/2027/01/01/trump-administration-probes-supporters-of-cuban-government-citing-controversial-anti-communist-law/",
             "now:https://www.koreatimes.co.kr/world/20270101/trump-administration-probes-supporters-of-cuban-government-citing-controversial-anti-communist-law",
-            "now:https://www.upi.com/Top_News/US/2026/12/31/cuba-trump-anti-communist-act/7561798767694",
             "now:https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-communist-law",
-            "now:https://www.yahoo.com/news/articles/trump-urges-cold-war-era-222224399.html"
+            "now:https://www.yahoo.com/news/politics/articles/mark-kelly-blasts-trump-half-130554896.html",
+            "now:https://www.tbsnews.net/worldbiz/usa/no-evidence-imminent-threat-us-senator-challenges-trumps-cuba-strikes-1647806",
+            "now:https://www.yahoo.com/news/politics/articles/mark-kelly-did-3-30-045135323.html"
           ],
           "moving": {
             "at": "2027-01-01T02:56:51.933Z",
@@ -5544,7 +5556,21 @@
               "page": "https://www.yahoo.com/news/articles/trump-urges-cold-war-era-222224399.html"
             }
           ],
-          "withdrawn": "Carried into 2027-01-01-midday as world-7"
+          "withdrawn": "Carried into 2027-01-01-midday as world-7",
+          "photoPassed": [
+            "https://s.yimg.com/lo/mysterio/api/b84ff97eeb7de59a4a41315c4c77b63d73701012cc741ef8316b3f054e0cdc11/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Freuters.com%2F0847d79b8a19f0be7661b51e3222f66f.jpg_up.jpg",
+            "https://bc.gmg.io/image/upload/q_auto,c_lfill,w_1440,h_2560,f_webp/media/exco/content/playlist_79de7344-ae7f-4658-9b16-cd87fb586b75_9a2db045-dd9c-4e03-90cd-1ea2fd0cfa0e_79de7344-ae7f-4658-9b16-cd87fb586b75_premium_production/thumbnail-1080.webp?api_key=clickorlando_488cff2bcc157b2e"
+          ],
+          "photoPassedLooks": [
+            "e197076e6e069fcb",
+            "c23581cfcf033f8d",
+            "fd5e6ede96b2bcb4",
+            "1a6dfcd2d68492b0"
+          ],
+          "filesAlso": [
+            "Mark Kelly"
+          ],
+          "where": "none"
         },
         {
           "headline": "Ukraine war briefing: Russia made almost no battlefield advances in 2026, analysis shows",
