@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T09:31:51.388Z",
+  "at": "2027-01-01T09:34:07.369Z",
   "errors": [],
   "x": [
     {
@@ -7,7 +7,7 @@
       "on": "X",
       "rank": 1,
       "state": "reported",
-      "newsrooms": 8,
+      "newsrooms": 9,
       "onOffer": []
     },
     {
@@ -22,8 +22,8 @@
       "name": "#LoveAndWar",
       "on": "X",
       "rank": 3,
-      "state": "not reported",
-      "newsrooms": 0,
+      "state": "reported",
+      "newsrooms": 10,
       "onOffer": []
     },
     {
@@ -62,8 +62,8 @@
       "name": "You Can Imagine",
       "on": "X",
       "rank": 8,
-      "state": "not reported",
-      "newsrooms": 0,
+      "state": "reported",
+      "newsrooms": 1,
       "onOffer": []
     },
     {
@@ -102,8 +102,8 @@
       "name": "Ranbir Kapoor",
       "on": "X",
       "rank": 13,
-      "state": "not reported",
-      "newsrooms": 0,
+      "state": "reported",
+      "newsrooms": 12,
       "onOffer": []
     },
     {
@@ -111,15 +111,15 @@
       "on": "X",
       "rank": 14,
       "state": "reported",
-      "newsrooms": 6,
+      "newsrooms": 7,
       "onOffer": []
     },
     {
       "name": "Grok 5",
       "on": "X",
       "rank": 15,
-      "state": "not reported",
-      "newsrooms": 0,
+      "state": "reported",
+      "newsrooms": 28,
       "onOffer": []
     },
     {
@@ -165,18 +165,42 @@
   ],
   "google": [
     {
-      "name": "hyderabad",
+      "name": "பறவைகள்",
       "on": "Google",
       "rank": 1,
       "traffic": "200+",
-      "state": "reported",
-      "newsrooms": 4,
+      "state": "not reported",
+      "newsrooms": 0,
       "onOffer": []
+    },
+    {
+      "name": "பென் ஸ்டோக்ஸ்",
+      "on": "Google",
+      "rank": 2,
+      "traffic": "200+",
+      "state": "not reported",
+      "newsrooms": 0,
+      "onOffer": []
+    },
+    {
+      "name": "hyderabad",
+      "on": "Google",
+      "rank": 3,
+      "traffic": "2000+",
+      "state": "on offer",
+      "newsrooms": 5,
+      "onOffer": [
+        {
+          "edition": "2027-01-01-midday",
+          "post": "india-9",
+          "headline": "Indian national drowns at Australian beach, family seeks MEA’s help for emergency visas"
+        }
+      ]
     },
     {
       "name": "பார்டர் கவாஸ்கர் டிராபி",
       "on": "Google",
-      "rank": 2,
+      "rank": 4,
       "traffic": "500+",
       "state": "not reported",
       "newsrooms": 0,
@@ -185,7 +209,7 @@
     {
       "name": "ബസ്",
       "on": "Google",
-      "rank": 3,
+      "rank": 5,
       "traffic": "200+",
       "state": "not reported",
       "newsrooms": 0,
@@ -194,7 +218,7 @@
     {
       "name": "novak djokovic six kings slam",
       "on": "Google",
-      "rank": 4,
+      "rank": 6,
       "traffic": "200+",
       "state": "reported",
       "newsrooms": 1,
@@ -203,7 +227,7 @@
     {
       "name": "xavier bartlett",
       "on": "Google",
-      "rank": 5,
+      "rank": 7,
       "traffic": "200+",
       "state": "not reported",
       "newsrooms": 0,
@@ -212,46 +236,28 @@
     {
       "name": "australian cricket team",
       "on": "Google",
-      "rank": 6,
+      "rank": 8,
       "traffic": "200+",
       "state": "reported",
-      "newsrooms": 8,
+      "newsrooms": 9,
       "onOffer": []
     },
     {
       "name": "ind vs zim",
       "on": "Google",
-      "rank": 7,
-      "traffic": "5000+",
+      "rank": 9,
+      "traffic": "2000+",
       "state": "reported",
-      "newsrooms": 13,
+      "newsrooms": 14,
       "onOffer": []
     },
     {
       "name": "nathan ellis",
       "on": "Google",
-      "rank": 8,
+      "rank": 10,
       "traffic": "2000+",
       "state": "not reported",
       "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "shai hope",
-      "on": "Google",
-      "rank": 9,
-      "traffic": "200+",
-      "state": "not reported",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "anupam kher",
-      "on": "Google",
-      "rank": 10,
-      "traffic": "200+",
-      "state": "reported",
-      "newsrooms": 1,
       "onOffer": []
     }
   ]
