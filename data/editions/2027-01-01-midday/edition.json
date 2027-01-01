@@ -3603,7 +3603,7 @@
         },
         {
           "headline": "Anyone in America can now remake the Dracula and Frankenstein films of 1931",
-          "display": "Anyone in America can now remake the Dracula and Frankenstein films of 1931",
+          "display": "Two film monsters of 1931 now belong to everyone, and so does City Lights",
           "original": "Out of the shadows: 'Dracula' and 'Frankenstein' movies will enter the public domain in 2027",
           "truncated": false,
           "lostAttribution": false,
@@ -3660,22 +3660,22 @@
           "score": 10,
           "addedAt": "2027-01-01T07:36:47.575Z",
           "layout": "breaking",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Anyone in America can now remake the Dracula and Frankenstein films of 1931”.",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Two film monsters of 1931 now belong to everyone, and so does City Lights”.",
           "ours": "Nobody in the United States has to ask or pay to show them now, and Chaplin's City Lights is free too.",
           "ownHeadline": true,
           "coverLine": "Free after 95 years",
           "hook": "America has set Dracula and Frankenstein free after 95 years.",
           "told": [
-            "On January 1 the two horror films of 1931 lost their copyright in the United States, where it lasts 95 years.",
-            "So anyone there can now show them, copy them or build a new film on them, without asking or paying.",
-            "Charlie Chaplin's City Lights, also from 1931, became free the same day.",
-            "But sequels like Bride of Frankenstein still belong to their studio, and other countries keep their own rules."
+            "On January 1 both films of 1931 lost their copyright, so anyone there can now show, copy or remake them without paying.",
+            "Charlie Chaplin's City Lights became free the same day, and so did As Time Goes By, the song from Casablanca.",
+            "But not the sequels: Bride of Frankenstein came four years later, so it still belongs to its studio.",
+            "And other countries keep their own rules."
           ],
           "whole": {
-            "news": "On January 1 the two horror films of 1931 lost their copyright in the United States, where it lasts 95 years.",
-            "matters": "So anyone there can now show them, copy them or build a new film on them, without asking or paying."
+            "news": "On January 1 both films of 1931 lost their copyright, so anyone there can now show, copy or remake them without paying.",
+            "matters": "But not the sequels: Bride of Frankenstein came four years later, so it still belongs to its studio."
           },
-          "toldAt": "2027-01-01T07:36:47.575Z",
+          "toldAt": "2027-01-01T08:00:31.916Z",
           "looked": [
             {
               "say": "The 1931 films Dracula, with Bela Lugosi, and Frankenstein, with Boris Karloff, entered the public domain in the United States on January 1, 2027.",
@@ -3697,39 +3697,34 @@
                 "https://www.joblo.com/dracula-frankenstein-public-domain/",
                 "https://hauntedattractionnetwork.com/frankenstein-dracula-public-domain-2027/"
               ]
+            },
+            {
+              "say": "The song As Time Goes By, of 1931, famous from the film Casablanca, entered the public domain in the United States on January 1, 2027; Casablanca itself did not.",
+              "from": [
+                "https://stereogum.com/2640288/as-time-goes-by-minnie-the-moocher-more-famous-songs-enter-the-public-domain-in-2027/news",
+                "https://copyrightlately.com/public-domain-2027/"
+              ]
             }
           ],
           "ask": "Which old film would you remake?",
           "send": "someone who loves old films",
           "picturePages": [
-            "https://www.ctvnews.ca/entertainment/article/out-of-the-shadows-dracula-and-frankenstein-movies-will-enter-the-public-domain-in-2027/",
+            "https://www.smithsonianmag.com/arts-culture/happy-public-domain-day-starting-in-2027-you-will-be-free-to-summon-boris-karloffs-frankenstein-and-bela-lugosis-dracula-from-the-grave-180990117/",
+            "https://abc7.com/story/dracula-frankenstein-movies-will-enter-public-domain-2027/20157986/",
+            "https://screenrant.com/dracula-frankenstein-universal-monsters-public-domain-2027/",
             "https://www.joblo.com/dracula-frankenstein-public-domain/",
+            "https://hauntedattractionnetwork.com/frankenstein-dracula-public-domain-2027/",
             "https://www.thepinknews.com/2026/12/11/dracula-frankenstein-public-domain-2027/",
-            "https://blog.archive.org/2026/12/07/frankenstein-dracula-pd/",
-            "https://cspd.law.duke.edu/publicdomainday/2027",
-            "https://www.ksl.com/article/51655253/these-notable-works-are-entering-the-public-domain-in-2027"
+            "https://www.ctvnews.ca/entertainment/article/out-of-the-shadows-dracula-and-frankenstein-movies-will-enter-the-public-domain-in-2027/",
+            "https://cspd.law.duke.edu/publicdomainday/2027"
           ],
           "scenes": [
             {
               "say": 1,
-              "word": "1931",
-              "kind": "years",
-              "items": [
-                {
-                  "y": "1931",
-                  "t": "Both films come out"
-                },
-                {
-                  "y": "2027",
-                  "t": "Free for everyone in the US"
-                }
-              ]
-            },
-            {
-              "say": 2,
               "word": "show",
+              "stay": true,
               "kind": "list",
-              "title": "Now allowed in the US",
+              "title": "Now free to do in the US",
               "items": [
                 {
                   "label": "Show them"
@@ -3738,17 +3733,34 @@
                   "label": "Copy them"
                 },
                 {
-                  "label": "Build a new film on them"
+                  "label": "Remake them"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "sequels",
+              "stay": true,
+              "kind": "years",
+              "items": [
+                {
+                  "y": "1931",
+                  "t": "Frankenstein: free"
+                },
+                {
+                  "y": "1935",
+                  "t": "Bride of Frankenstein: still owned"
                 }
               ]
             },
             {
               "say": 4,
-              "word": "sequels",
+              "word": "countries",
+              "stay": true,
               "kind": "number",
-              "big": "1935",
-              "small": "Bride of Frankenstein: still owned",
-              "icon": "lock"
+              "big": "US only",
+              "small": "other countries: their own rules",
+              "icon": "globe"
             }
           ],
           "byHand": true,
@@ -3779,7 +3791,30 @@
               "page": "https://blog.archive.org/2026/12/07/frankenstein-dracula-pd/",
               "file": true
             }
-          ]
+          ],
+          "photoPassed": [
+            "https://blog.archive.org/wp-content/uploads/2026/12/TJOTPD_EVENTBRITE_UPDATED-2160.png",
+            "https://img.ksl.com/slc/3212/321200/32120070.jpeg?filter=ksl/1600x900"
+          ],
+          "photoPassedLooks": [
+            "920638342c2d2d9f",
+            "18296e62cace9f7f",
+            "c4a4d4d0b18060b0",
+            "c4a4d4d0f18060b0"
+          ],
+          "revised": 3,
+          "pagesAt": "2027-01-01T08:00:39.075Z",
+          "pictureHold": [
+            {
+              "match": "public-domain-in-2027-wha.jpg",
+              "at": 0.28
+            }
+          ],
+          "filesAlso": [
+            "City Lights",
+            "Charlie Chaplin"
+          ],
+          "openWith": "wha_fba5e9"
         },
         {
           "headline": "Cuba says serious talks with Washington are possible, days after the strikes",
@@ -4268,7 +4303,7 @@
         {
           "kind": "carousel",
           "id": "world-12",
-          "story": "Anyone in America can now remake the Dracula and Frankenstein films of 1931",
+          "story": "Two film monsters of 1931 now belong to everyone, and so does City Lights",
           "files": [
             "data/editions/2027-01-01-midday/world/12/slide-1.jpg",
             "data/editions/2027-01-01-midday/world/12/slide-2.jpg",
@@ -4277,7 +4312,7 @@
           ],
           "cover": "data/editions/2027-01-01-midday/world/12/slide-1.jpg",
           "small": "data/editions/2027-01-01-midday/world/12/small.jpg",
-          "drawn": "2027-01-01T07:36:51.438Z",
+          "drawn": "2027-01-01T07:59:57.695Z",
           "alts": "data/editions/2027-01-01-midday/world/12/alt.json",
           "caption": "data/editions/2027-01-01-midday/caption-world-12.txt",
           "commentOn": "",
@@ -4754,7 +4789,7 @@
           "kind": "video",
           "id": "world-12-moving",
           "of": "world-12",
-          "story": "Anyone in America can now remake the Dracula and Frankenstein films of 1931",
+          "story": "Two film monsters of 1931 now belong to everyone, and so does City Lights",
           "files": [
             "data/editions/2027-01-01-midday/world/12/moving.mp4"
           ],
@@ -5091,6 +5126,6 @@
     "1 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2027-01-01T07:40:14.270Z",
-  "revisedAt": "2027-01-01T07:59:01.058Z",
+  "revisedAt": "2027-01-01T08:00:31.916Z",
   "checkedAt": "2027-01-01T07:40:14.270Z"
 }
