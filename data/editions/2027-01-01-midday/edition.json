@@ -1561,7 +1561,9 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "movingTried": "2027-01-01T07:51:36.562Z",
+          "movingWhy": "17 photographs passed over, put up a week or more before the story: name those pages without “now:”, and they say FILE (scenes.mjs --pages)"
         }
       ],
       "posts": [
@@ -2757,7 +2759,7 @@
           ],
           "where": "none",
           "moving": {
-            "at": "2027-01-01T07:29:56.600Z",
+            "at": "2027-01-01T07:51:36.562Z",
             "made": "world-7-moving"
           },
           "pictureAt": [
@@ -3982,11 +3984,11 @@
           "caption": "data/editions/2027-01-01-midday/caption-world-7-moving.txt",
           "alts": "",
           "coverKey": "1|A 1954 law returns",
-          "drawn": "2027-01-01T07:29:56.600Z",
+          "drawn": "2027-01-01T07:51:36.562Z",
           "seconds": 30,
           "checked": null,
           "motion": {
-            "made": "2027-01-01T07:29:56.600Z",
+            "made": "2027-01-01T07:51:36.562Z",
             "script": "A free-speech group says the law breaks the Constitution, and that Americans may praise whomever they like.",
             "headline": "The White House turns a Cold War rule on those who back Havana’s leaders",
             "figures": [],
@@ -3995,7 +3997,7 @@
             "cut": 3,
             "form": 25,
             "signOff": "Follow us for more.",
-            "asked": "[null,null,[\"Mark Kelly\"],{\"where\":\"none\"}]",
+            "asked": "[null,[{\"match\":\"3f8a44cb\",\"say\":1,\"word\":\"It\"},{\"match\":\"750c34482\",\"say\":3,\"word\":\"defend\"},{\"match\":\"526d305e\",\"say\":4,\"word\":\"calls\"}],[\"Mark Kelly\"],{\"where\":\"none\"}]",
             "pagesAt": "2027-01-01T02:58:43.747Z",
             "send": "someone who follows America",
             "better": [
@@ -4006,11 +4008,11 @@
               "A page that is a list of many things gives no photograph"
             ],
             "measured": {
-              "shot": 3.26,
+              "shot": 2.75,
               "wpm": 164,
               "sharp": 1200,
               "asks": 2,
-              "mine": 0.69,
+              "mine": 0.5,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
@@ -4021,7 +4023,7 @@
             },
             "hook": "Trump revived a 1954 law against friends of Cuba.",
             "heard": 0.975,
-            "look": "top",
+            "look": "paper",
             "mood": "conflict",
             "music": "news bed, urgent",
             "shown": [
@@ -4034,11 +4036,11 @@
                 1
               ],
               [
-                5.9,
+                6.2,
                 4
               ],
               [
-                7.9,
+                8.7,
                 4
               ],
               [
@@ -4054,11 +4056,15 @@
                 6
               ],
               [
-                18.5,
-                6
+                17.4,
+                3
               ],
               [
-                21.6,
+                19.3,
+                3
+              ],
+              [
+                22.1,
                 7
               ],
               [
@@ -4077,7 +4083,7 @@
             "scenes": [
               {
                 "say": 1,
-                "word": "hunt",
+                "word": "communists",
                 "kind": "years",
                 "items": [
                   {
@@ -4114,7 +4120,7 @@
               },
               {
                 "say": 4,
-                "word": "proof",
+                "word": "threat",
                 "kind": "number",
                 "big": "No proof",
                 "small": "of a threat, Mark Kelly says",
@@ -4151,7 +4157,7 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         },
         {
@@ -4570,6 +4576,6 @@
     "1 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2027-01-01T07:40:14.270Z",
-  "revisedAt": "2027-01-01T07:51:08.896Z",
+  "revisedAt": "2027-01-01T07:51:36.562Z",
   "checkedAt": "2027-01-01T07:40:14.270Z"
 }
