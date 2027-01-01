@@ -1,0 +1,540 @@
+{
+  "id": "2027-01-01-breaking-0931",
+  "kind": "breaking",
+  "builtAt": "2027-01-01T09:31:50.516Z",
+  "pool": 2048,
+  "feedErrors": [
+    "reuters-world: HTTP 429",
+    "theprint-india: answered, with no stories in it",
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2048,
+    "published": 1,
+    "refused": 1836,
+    "consideredNotChosen": 211,
+    "byRule": {
+      "older than the window": {
+        "count": 1743,
+        "samples": [
+          {
+            "title": "'Nothing imminent' planned against Iran, Trump says after reports he was weighing strikes",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+            "source": "BBC News"
+          },
+          {
+            "title": "'The toughest year for Cubans' - BBC reports from Havana",
+            "source": "BBC News"
+          },
+          {
+            "title": "Tornado hits LA as powerful storm upends California New Year celebrations",
+            "source": "BBC News"
+          },
+          {
+            "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
+            "source": "BBC News"
+          },
+          {
+            "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
+            "source": "BBC News"
+          },
+          {
+            "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
+            "source": "BBC News"
+          },
+          {
+            "title": "Actor sues over Grand Theft Auto 6 character's resemblance to him",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 59,
+        "samples": [
+          {
+            "title": "‘The gay family doesn’t matter’: how conception technicality stripped non-birth mother of her rights",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Storm Eric ushers in UK new year with snow, ice and wind warnings",
+            "source": "The Guardian"
+          },
+          {
+            "title": "2027 World Junior Championship schedule, results",
+            "source": "NHL.com"
+          },
+          {
+            "title": "World welcomes 2027 with fireworks and hopes for peace",
+            "source": "Reuters"
+          },
+          {
+            "title": "World welcomes 2027 with fireworks and hopes for peace",
+            "source": "Reuters"
+          },
+          {
+            "title": "Analyst discusses the way forward on Iran",
+            "source": "NPR"
+          },
+          {
+            "title": "2027 is shaping up as a pivotal year for Hong Kong politics: 5 things to watch",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Focusing on Ocean Park’s finances ignores its scientific potential",
+            "source": "South China Morning Post"
+          }
+        ]
+      },
+      "not news": {
+        "count": 14,
+        "samples": [
+          {
+            "title": "North America rings in new year after UK welcomes 2027 - follow live",
+            "source": "BBC"
+          },
+          {
+            "title": "J&K avalanche LIVE updates: Army airlifts 75 people from avalanche-hit Gurez sector; 107 rescued",
+            "source": "The Hindu"
+          },
+          {
+            "title": "New Year celebrations LIVE: World welcomes 2027 with hopes and reflection",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Stock Market LIVE Updates, Sensex Today: Sensex, Nifty Trade Flat, Oil Prices Rise",
+            "source": "NDTV"
+          },
+          {
+            "title": "Gurez Avalanche News LIVE Updates: Five More Bodies Recovered, Death Toll Rises To 41 As Rescue Ops Continue",
+            "source": "News18"
+          },
+          {
+            "title": "New Year celebrations LIVE: India rings in 2027 as PM Modi wishes everyone a happy and successful life",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Watch | Who Will Draw India’s New Political Map?",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "How to make a great first impression—according to science",
+            "source": "Fast Company"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "NBA Scores & Daily News",
+            "source": "AP News"
+          },
+          {
+            "title": "Cuba",
+            "source": "AP News"
+          },
+          {
+            "title": "Gadi Eisenkot",
+            "source": "AP News"
+          },
+          {
+            "title": "Trump's Iran plans",
+            "source": "NPR"
+          },
+          {
+            "title": "Press Trust Of India",
+            "source": "Press Trust of India"
+          },
+          {
+            "title": "Aditi Khandelwal",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Opinion",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "Step up to bring hope",
+            "source": "Brain Tumour Research"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Why Trump can't use the Venezuela model for regime change in Cuba",
+            "source": "CBC"
+          },
+          {
+            "title": "Opinion: Opinion | Six AI Models, 20 Stocks Each: Can Chatbots Pick Stocks That Will Make You Rich In 2027?",
+            "source": "NDTV"
+          },
+          {
+            "title": "Knowledge Nugget | Alang on EU’s approved list: What does it mean for India’s ship recycling industry?",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "What the Trans Act 2026, SIR and Census Mean for Transgender Inclusion in India",
+            "source": "TheWire.in"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "‘Real King of 2026’: Piyush Goyal hails India’s trade deals in 2026 and $859 bn exports",
+            "source": "Times of India"
+          },
+          {
+            "title": "MoS Health and Family Welfare Prataprao Jadhav inaugurates New CGHS Wellness Centre in Thane",
+            "source": "www.pib.gov.in"
+          },
+          {
+            "title": "Assam’s Maternal Mortality Ratio Drops To 84, Below National Average: Health Minister",
+            "source": "Northeast Today"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Author discusses what's next for Taiwan",
+            "source": "NPR"
+          },
+          {
+            "title": "AI could transform cybersecurity; online world will 'never be the same again': Ashwini Vaishnaw",
+            "source": "Vartha Bharati"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Trump Signs Order to Prohibit Money Transfers to Somalia",
+            "source": "Mint"
+          },
+          {
+            "title": "Mint explainer: why TReDS platforms are bringing in a second layer of financiers",
+            "source": "Mint"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Batter & Berries joins list of restaurant chains filing for Chapter 11 bankruptcy due to ‘financial diffic",
+            "source": "The Economic Times"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 37,
+    "reuters-world": 0,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 7,
+    "cna-asia": 18,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 0,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 5,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 26,
+    "gnews-newsminute": 6,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 17,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 24,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "India, Pakistan exchange list of nuclear installations",
+          "display": "India, Pakistan exchange list of nuclear installations",
+          "original": "India, Pakistan exchange list of nuclear installations",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "India, Pakistan exchange list of nuclear installations",
+                "link": "https://www.thehindu.com/news/national/india-pakistan-exchange-list-of-nuclear-installations/article71879648.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "News On AIR",
+                "title": "India, Pakistan exchange lists of civil prisoners and fishermen",
+                "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQRDZMTTBZVGRjbEtfSVVfdWlTeHJPRzh5Rkp3b05OdTBVMjh5Q1BZTkNiekV3Mk8xSTBFU3dHSnlZN1Y0b2V0X2lDaVdiSXoxQjhWbllWRXBPTzJBU2NYb1N4TnlBZ2k3RUpFa0N5UXFJd3RBaEtNdmxFYXdvQ2o1TzY3SjdhdC1kczQ4SlEydVpwQQ?oc=5",
+                "owner": "Government of India",
+                "funding": "state",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "India, Pakistan exchange lists of nuclear installations amid strained ties",
+                "link": "https://www.deccanherald.com/india/india-pakistan-exchange-lists-of-nuclear-installations-amid-strained-ties-4274273",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "India, Pakistan exchange nuclear installation lists and details of prisoners in each other’s custody",
+                "link": "https://www.hindustantimes.com/india-news/india-pakistan-exchange-nuclear-installation-lists-and-details-of-prisoners-in-each-other-s-custody-101798793312361.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "News18",
+                "title": "India, Pakistan Exchange Lists Of Prisoners, Fishermen; New Delhi Seeks Release Of 196 Indians",
+                "link": "https://www.news18.com/india/india-pakistan-exchange-lists-of-prisoners-fishermen-new-delhi-seeks-release-of-196-indians-ws-l-10491642.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Tribune",
+                "title": "India, Pakistan exchange lists of prisoners, fishermen; New Delhi seeks release of 196 and consular access to 16 others",
+                "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQNnZmSk13aENQNzFlY08wbC15WkZVcW5RdldOUTlEWDhWUVpTY0xnWmRUZWV4UUhiX2JKVkhXa253cGQ2aXktR0ptdjg1SlQ4YzJuSFhJaWs4U2daSlRwcDRCNDN4dS1HZ0lGZnhsZ2tFS1lDSU9mSG1NOGhQOHhGQXVzdGxBUlN3R1ZYRVhybUprY0l4dWVQNERBREt3RHlIdkVMVzFvVHk1MXM5UWFweHFlM1BJMmlIRENucEF3SjZIZTFGSDFxYU44VXVtS0NBNkJ5NHhfa2E0V3VYWVV0T1g0RXZSMjhnT2liQXBB0gHyAUFVX3lxTE9JRVlWeUpOWDRycjZYMklnOU96NTJZeW5NVTVkRVdmT3AyZk9FNURTT1hFaXZTQld6Unl2UE9JOXhMTExpSDF5SklGdl9FQ3lENzNKdGpSa1k5UHR5blVsUTZGcUZMcFJMZWI0aV9aTlJLOWdyOTFIeXV1SWFHZk8yNTlhY1hxX21YNW1KdEtZa01Xdm5sTko4YlVvNXdTb3R5MUQtc2ZicU5nUkJrdUVDQUw1NFVjWlRsbEhtblRKcnFNUkFFME9TVEppRnliR1hvbUdJdWRMdlZmeFNSc3Zvei1DdWNtX3VmcUZjNWtWem1B?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Ministry of External Affairs",
+                "title": "Exchange of list of prisoners between India and Pakistan",
+                "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNN25WV3gtTTZyb3Y4M2s0Z0J2eUt1YmR3RFJFRE1WWVI1TE5JTVBmMS1OWkhRYXVIaU9fTlVpLUtrZzBScGJJVUNyVFFqYzFaVUlTT2ZJS1N0bVpVellOS25waTRvVXNhS3RtNkJpYm9RMmJsam5iQUtIYnNvNU9US2JBbEVERThIVWRNTWs1cURfMjNsS2NJX052cjhTZVBzOFhrNHIxSQ?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": true,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · News On AIR · Hindustan Times",
+          "sourceNames": [
+            "The Hindu",
+            "News On AIR",
+            "Hindustan Times",
+            "News18",
+            "The Tribune",
+            "Deccan Herald"
+          ],
+          "corroboration": 6,
+          "republishers": [
+            "Ministry of External Affairs"
+          ],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Government of India",
+            "HT Media / KK Birla family",
+            "Reliance Industries",
+            "The Tribune Trust",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 6,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "state",
+            "conglomerate",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/india-pakistan-exchange-list-of-nuclear-installations/article71879648.ece",
+          "summary": "The MEA said sustained efforts by the Indian government had resulted in the repatriation of 2,661 Indian fishermen and 78 civil prisoners from Pakistan since 2014.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The MEA said sustained efforts by the Indian government had resulted in the repatriation of 2,661 Indian fishermen and 78 civil prisoners from Pakistan since 2014.",
+            "India and Pakistan on Friday exchanged lists of civil prisoners and fishermen held in each other’s custody through diplomatic channels in New Delhi and Islamabad.",
+            "The exchange took place under the 2008 Agreement on Consular Access between the two countries, which requires both sides to share such lists twice a year, on January 1 and July 1."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "India has specifically asked Pakistan to expedite the release of 196 Indian fishermen and civil prisoners who have completed their sentences.",
+              "New Delhi has also sought immediate consular access to 16 civil prisoners in Pakistan who are believed to be Indian nationals but have not yet been provided such access.",
+              "The government has further called on Pakistan to ensure the safety, security and welfare of all Indian and believed-to-be-Indian prisoners until their release and repatriation."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/news/national/2blyhh/article71879658.ece/alternates/LANDSCAPE_1200/IndiaPak.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/india-pakistan-exchange-list-of-nuclear-installations/article71879648.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/news/national/2blyhh/article71879658.ece/alternates/LANDSCAPE_1200/IndiaPak.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNN25WV3gtTTZyb3Y4M2s0Z0J2eUt1YmR3RFJFRE1WWVI1TE5JTVBmMS1OWkhRYXVIaU9fTlVpLUtrZzBScGJJVUNyVFFqYzFaVUlTT2ZJS1N0bVpVellOS25waTRvVXNhS3RtNkJpYm9RMmJsam5iQUtIYnNvNU9US2JBbEVERThIVWRNTWs1cURfMjNsS2NJX052cjhTZVBzOFhrNHIxSQ?oc=5",
+              "source": "Ministry of External Affairs",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQRDZMTTBZVGRjbEtfSVVfdWlTeHJPRzh5Rkp3b05OdTBVMjh5Q1BZTkNiekV3Mk8xSTBFU3dHSnlZN1Y0b2V0X2lDaVdiSXoxQjhWbllWRXBPTzJBU2NYb1N4TnlBZ2k3RUpFa0N5UXFJd3RBaEtNdmxFYXdvQ2o1TzY3SjdhdC1kczQ4SlEydVpwQQ?oc=5",
+              "source": "News On AIR",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQcWJqNUExckh2QXNwdWxqQklHeW5DUDJyRndFZjlGN0htQTRZYmZyNXFkRmx6RGh2eDJ0TWVUYUdjUm0yaDVGQmdUalFYeXNIaTlVd1FUWDRaQVptSi1qSDE0WUtVWWlJYUZza0pUMnlUSGJTOEc0X3NFSzlFYjNBQjRQUjc5Nl85bWxHNjYxcDVaREd6NF9HRkliSk9sbjhyMGFKel9ybGNTMDNuLWc?oc=5",
+              "source": "News On AIR",
+              "feedImage": null
+            }
+          ],
+          "published": "2027-01-01T09:11:00.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 15.1,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/india-pakistan-exchange-list-of-nuclear-installations/article71879648.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/news/national/2blyhh/article71879658.ece/alternates/LANDSCAPE_1200/IndiaPak.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India, Pakistan exchange list of nuclear installations”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "India, Pakistan exchange list of nuclear installations",
+          "files": [
+            "data/editions/2027-01-01-breaking-0931/india/1/slide-1.jpg",
+            "data/editions/2027-01-01-breaking-0931/india/1/slide-2.jpg",
+            "data/editions/2027-01-01-breaking-0931/india/1/slide-3.jpg",
+            "data/editions/2027-01-01-breaking-0931/india/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2027-01-01-breaking-0931/india/1/slide-1.jpg",
+          "small": "data/editions/2027-01-01-breaking-0931/india/1/small.jpg",
+          "drawn": "2027-01-01T09:32:03.349Z",
+          "alts": "data/editions/2027-01-01-breaking-0931/india/1/alt.json",
+          "caption": "data/editions/2027-01-01-breaking-0931/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "also carried by Ministry of External Affairs — not counted as corroboration.",
+    "Feeds that failed: reuters-world: HTTP 429; theprint-india: answered, with no stories in it; newslaundry: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
