@@ -1744,7 +1744,6 @@
             {
               "say": 3,
               "word": "worms",
-              "stay": true,
               "kind": "list",
               "title": "What people took them for",
               "items": [
@@ -1758,7 +1757,7 @@
             },
             {
               "say": 4,
-              "word": "science",
+              "word": "new",
               "stay": true,
               "kind": "list",
               "title": "New to science in 2026",
@@ -1804,7 +1803,39 @@
           "moving": {
             "at": "2027-01-01T09:10:55.213Z",
             "made": "india-5-moving"
-          }
+          },
+          "onlyPictures": [
+            "Rakthamichthys-anchi",
+            "Gitchak_nakana"
+          ],
+          "pictureCut": [
+            {
+              "match": "Gitchak_nakana",
+              "box": [
+                0.06,
+                0.46,
+                0.35,
+                0.46
+              ]
+            }
+          ],
+          "pictureAt": [
+            {
+              "match": "eastmojo",
+              "say": 1,
+              "word": "It"
+            },
+            {
+              "match": "Gitchak",
+              "say": 2,
+              "word": "brain"
+            },
+            {
+              "match": "downtoearth",
+              "say": 3,
+              "word": "Wimarithy"
+            }
+          ]
         }
       ],
       "posts": [
@@ -5677,7 +5708,19 @@
           "moving": {
             "at": "2027-01-01T09:11:04.063Z",
             "made": "world-14-moving"
-          }
+          },
+          "picturesKept": [
+            "https://bnonews.com/wp-content/uploads/2026/12/20261231AltadenaTornado.jpg",
+            "https://hermes.media.static.aol.com/media/2027/01/01/72f24522-c33a-3be0-9a86-bcbf9a6fd9e4/518096d2-df8a-4b03-ab71-9ed81d93b7fc.jpg",
+            "https://hermes.media.static.aol.com/media/2027/01/01/72f24522-c33a-3be0-9a86-bcbf9a6fd9e4/17765cc6-5c69-48c2-a552-b39700b0d2df.jpg",
+            "https://s.yimg.com/lo/mysterio/api/53798d84aa60674c51b18f39d2e12c3524592d6ee3b1d13dcfd083d30f6c4d3b/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fcalifornia_post_772%2F3e03589c7fa64d2a2416be1a2862a06a.jpg",
+            "https://s.yimg.com/lo/mysterio/api/9de3e66e6d2a078deacfde9f986cd1c90ebb0668796e5082386f7449fcbacf12/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fcalifornia_post_772%2Faa64e0de2f96ae518c2d53e18ca25db9.jpg",
+            "https://s.yimg.com/lo/mysterio/api/4a47578c2d04f505c3e724399757cc0bd201b13c17ed11583c2472904c159782/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fcalifornia_post_772%2F47d9d43c3ae782c5258e5c1d91fd7073.jpg",
+            "https://s.yimg.com/lo/mysterio/api/92ddfc0f5b93bfebaabc2ba9b0210952e33327ae133ed78af9ee14f75f723b04/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fcalifornia_post_772%2Faba563f1bfe4ca9a3a9bd4f16940cb9c.jpg",
+            "https://hermes.media.static.aol.com/media/2027/01/01/6ea7f1dc-77b4-37e7-bf03-273b2d39a218/63d422f3-b62b-429f-b505-e521718b95c2.jpg",
+            "https://hermes.media.static.aol.com/media/2027/01/01/6ea7f1dc-77b4-37e7-bf03-273b2d39a218/5d8e47ba-45f4-47ad-a03f-901f2a403837.jpg",
+            "https://hermes.media.static.aol.com/media/2027/01/01/6ea7f1dc-77b4-37e7-bf03-273b2d39a218/0ead0041-5e2f-4c61-8671-3471c8b93393.jpg"
+          ]
         }
       ],
       "posts": [
@@ -7721,7 +7764,7 @@
           "coverKey": "1|Fire, then tornado",
           "drawn": "2027-01-01T09:11:04.063Z",
           "seconds": 35,
-          "checked": null,
+          "checked": "2027-01-01T09:12:17.138Z",
           "motion": {
             "made": "2027-01-01T09:11:04.063Z",
             "script": "Neil Smith, 66, was living on the plot where his house in Altadena had burned, near Los Angeles.",
@@ -7945,8 +7988,66 @@
               "heard": 1,
               "bad": []
             },
-            "tries": 1
-          }
+            "tries": 1,
+            "whole": true
+          },
+          "against": {
+            "better": [
+              "A quicker opening line",
+              "Sharper pictures",
+              "Fewer words on the cover",
+              "Told as a story, one thing running into the next",
+              "Plainer words",
+              "Nothing said twice",
+              "More of it our own work"
+            ],
+            "best": [
+              "Shorter",
+              "More pictures",
+              "Bigger pictures",
+              "Bigger words",
+              "A clearer voice",
+              "A steadier speaking pace",
+              "A better ending",
+              "Nothing too long for one breath",
+              "An opening line that is not the headline again",
+              "An opening that fills the screen",
+              "No empty moment after the opening line",
+              "Numbers that stand out",
+              "No shot seen twice",
+              "The person stays in the picture",
+              "A whole story: what is new, and why it matters",
+              "Numbers right from the moment they show",
+              "Drawings that come in as they are said",
+              "A line that shows how little is left",
+              "Drawings that move",
+              "A last page that says what happened",
+              "Every picture seen before one comes back",
+              "An opening that comes closer with each word",
+              "Drawings on the story's own photograph",
+              "Words you can read ahead of the voice",
+              "Times said as people say them",
+              "No shot that waits",
+              "What is new and why it matters, marked",
+              "No picture too dark to see",
+              "How many newsrooms it was checked against",
+              "A first second that moves",
+              "A second, closer shot in the opening",
+              "Opening words that land as they are said",
+              "An end that runs into the beginning",
+              "Asked for to be sent on",
+              "The word that matters jumps as it is said",
+              "Who to send it to, by the story",
+              "An opening held on the person",
+              "A whole face in the opening",
+              "Counts and dates that fit the page"
+            ],
+            "behind": [
+              "Quicker cuts",
+              "Where and when, on the first picture"
+            ]
+          },
+          "alone": "2027-01-01T09:12:17.138Z"
         }
       ]
     },
