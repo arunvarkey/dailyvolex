@@ -2515,6 +2515,10 @@
             {
               "url": "https://i.guim.co.uk/img/media/526d305e364475ded650fe42cce689e502eee896/337_0_4424_3539/master/4424.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=ff6d1e105a87f2e15ce72cfda1ffe0db",
               "page": "https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-communist-law"
+            },
+            {
+              "url": "https://s.yimg.com/lo/mysterio/api/24d167126078021482209f4138eeb55bd989b78ef9a904ef2888fa1e59ad8b73/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_hill_articles_341%2F750c3448279d0d5ee14a7ce5dad9616c.jpg_up.jpg",
+              "page": "https://www.yahoo.com/news/politics/articles/mark-kelly-blasts-trump-half-130554896.html"
             }
           ],
           "carriedFrom": "2027-01-01 world-7",
@@ -2532,7 +2536,11 @@
           "filesAlso": [
             "Mark Kelly"
           ],
-          "where": "none"
+          "where": "none",
+          "moving": {
+            "at": "2027-01-01T07:29:56.600Z",
+            "made": "world-7-moving"
+          }
         },
         {
           "headline": "Fishing videos show the smoothtooth blacktip alive for the first time",
@@ -3180,6 +3188,192 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-7-moving",
+          "of": "world-7",
+          "story": "The White House turns a Cold War rule on those who back Havana’s leaders",
+          "files": [
+            "data/editions/2027-01-01-midday/world/7/moving.mp4"
+          ],
+          "cover": "data/editions/2027-01-01-midday/world/7/moving-cover.jpg",
+          "poster": "data/editions/2027-01-01-midday/world/7/moving-cover.jpg",
+          "small": "data/editions/2027-01-01-midday/world/7/moving-cover-small.jpg",
+          "caption": "data/editions/2027-01-01-midday/caption-world-7-moving.txt",
+          "alts": "",
+          "coverKey": "1|A 1954 law returns",
+          "drawn": "2027-01-01T07:29:56.600Z",
+          "seconds": 30,
+          "checked": null,
+          "motion": {
+            "made": "2027-01-01T07:29:56.600Z",
+            "script": "A free-speech group says the law breaks the Constitution, and that Americans may praise whomever they like.",
+            "headline": "The White House turns a Cold War rule on those who back Havana’s leaders",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 25,
+            "signOff": "Follow us for more.",
+            "asked": "[null,null,[\"Mark Kelly\"],{\"where\":\"none\"}]",
+            "pagesAt": "2027-01-01T02:58:43.747Z",
+            "send": "someone who follows America",
+            "better": [
+              "A photograph set on a sentence is never held back into the next one",
+              "A place is written only on a photograph known to be of there",
+              "That nobody was reported hurt is said with by when, on the cards and in the caption too",
+              "The opening line says where it was, or who it is about",
+              "A page that is a list of many things gives no photograph"
+            ],
+            "measured": {
+              "shot": 3.26,
+              "wpm": 164,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.69,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 5.5,
+              "quiet": false
+            },
+            "hook": "Trump revived a 1954 law against friends of Cuba.",
+            "heard": 0.975,
+            "look": "top",
+            "mood": "conflict",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                5.9,
+                4
+              ],
+              [
+                7.9,
+                4
+              ],
+              [
+                10.9,
+                5
+              ],
+              [
+                13.2,
+                5
+              ],
+              [
+                15.2,
+                6
+              ],
+              [
+                18.5,
+                6
+              ],
+              [
+                21.6,
+                7
+              ],
+              [
+                24.6,
+                2
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.3,
+              9.5,
+              14.6,
+              20.7
+            ],
+            "narration": "Trump revived a 1954 law against friends of Cuba. It dates from America's Cold War hunt for communists, and has hardly been used since. On December 31 he told his attorney general to find people and groups tied to Havana. Hours later the White House listed lawmakers it says defend Cuba, Senator Mark Kelly among them. But Kelly sees no proof of a threat, and a free-speech group calls the law unconstitutional.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "hunt",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "1954",
+                    "t": "The law is signed"
+                  },
+                  {
+                    "y": "2026",
+                    "t": "Trump orders it used"
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "attorney",
+                "kind": "number",
+                "big": "December 31",
+                "small": "the order to the attorney general",
+                "icon": "file-text"
+              },
+              {
+                "say": 3,
+                "word": "listed",
+                "kind": "list",
+                "title": "Listed by the White House",
+                "items": [
+                  {
+                    "label": "Senator Mark Kelly"
+                  },
+                  {
+                    "label": "Representative Robert Garcia"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "proof",
+                "kind": "number",
+                "big": "No proof",
+                "small": "of a threat, Mark Kelly says",
+                "icon": "megaphone"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_1600,f_jpg/media/gmg/PL273RNIBVEAPHTTDND3HET4YA.jpg?api_key=clickorlando_488cff2bcc157b2e",
+                "pageUrl": "https://www.clickorlando.com/news/politics/2027/01/01/trump-administration-probes-supporters-of-cuban-government-citing-controversial-anti-communist-law/",
+                "look": "9c8c9c4d5577b6d6",
+                "middle": "2f0f1e86b6f76b13"
+              },
+              {
+                "url": "https://newsimg.koreatimes.co.kr/2027/01/01/3f8a44cb-7d93-47dc-bcf8-3a70d9295d9a.jpg",
+                "pageUrl": "https://www.koreatimes.co.kr/world/20270101/trump-administration-probes-supporters-of-cuban-government-citing-controversial-anti-communist-law",
+                "look": "2579d985393849cd",
+                "middle": "e3fa3c06767cc406"
+              },
+              {
+                "url": "https://i.guim.co.uk/img/media/526d305e364475ded650fe42cce689e502eee896/337_0_4424_3539/master/4424.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=ff6d1e105a87f2e15ce72cfda1ffe0db",
+                "pageUrl": "https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-communist-law",
+                "look": "0f4e6c7c21b13034",
+                "middle": "0f4e6c7c21b13034"
+              },
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/24d167126078021482209f4138eeb55bd989b78ef9a904ef2888fa1e59ad8b73/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthe_hill_articles_341%2F750c3448279d0d5ee14a7ce5dad9616c.jpg_up.jpg",
+                "pageUrl": "https://www.yahoo.com/news/politics/articles/mark-kelly-blasts-trump-half-130554896.html",
+                "look": "8f1d1e1313121212",
+                "middle": "0b17392931b93120"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -3336,6 +3530,6 @@
     "1 of 12 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2027-01-01T07:24:03.334Z",
-  "revisedAt": "2027-01-01T07:24:51.819Z",
+  "revisedAt": "2027-01-01T07:29:56.600Z",
   "checkedAt": "2027-01-01T07:24:03.334Z"
 }
