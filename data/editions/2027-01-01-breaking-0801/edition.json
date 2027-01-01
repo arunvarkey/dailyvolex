@@ -272,7 +272,7 @@
       "stories": [
         {
           "headline": "Sharad Pawar admitted to south Mumbai hospital for follow-up tests: Supriya Sule",
-          "display": "Sharad Pawar admitted to south Mumbai hospital for follow-up tests: Supriya Sule",
+          "display": "Sharad Pawar, 86, is back in a Mumbai hospital for tests",
           "original": "Sharad Pawar admitted to south Mumbai hospital for follow-up tests: Supriya Sule",
           "truncated": false,
           "lostAttribution": false,
@@ -410,7 +410,7 @@
           "tier": "notable",
           "score": 12.1,
           "photo": {
-            "path": "work/photos/india/photo-india-2.jpg",
+            "path": "work/photos/india/own-2027-01-01-breaking-0801-india-1.jpg",
             "credit": "Photo: The Hindu",
             "license": "publisher",
             "pageUrl": "https://www.thehindu.com/news/cities/mumbai/sharad-pawar-hospitalised-mumbai-supriya-sule-updates/article71879458.ece",
@@ -423,14 +423,27 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sharad Pawar admitted to south Mumbai hospital for follow-up tests: Supriya Sule”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Sharad Pawar, 86, is back in a Mumbai hospital for tests”. The card carries the photograph published with the report.",
+          "looked": [
+            {
+              "say": "Supriya Sule said on January 1, 2027 that her father Sharad Pawar was being admitted to Breach Candy Hospital in Mumbai for follow-up tests; he had been treated there for dehydration from November 26.",
+              "from": [
+                "https://www.indiatvnews.com/maharashtra/sharad-pawar-admitted-to-breach-candy-hospital-for-follow-up-tests-supriya-sule-shares-health-update-2027-01-01-1063361",
+                "https://www.thestatesman.com/india/sharad-pawar-hospitalised-again-at-mumbais-breach-candy-hospital-supriya-sule-shares-health-update-amid-ncp-crisis-1503681065.html"
+              ]
+            }
+          ],
+          "revised": 3,
+          "ours": "His daughter says it is for a few follow-up tests, and has not said what they are for.",
+          "theirHeadline": "Sharad Pawar admitted to south Mumbai hospital for follow-up tests: Supriya Sule",
+          "ownHeadline": true
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "india-1",
-          "story": "Sharad Pawar admitted to south Mumbai hospital for follow-up tests: Supriya Sule",
+          "story": "Sharad Pawar, 86, is back in a Mumbai hospital for tests",
           "files": [
             "data/editions/2027-01-01-breaking-0801/india/1/slide-1.jpg",
             "data/editions/2027-01-01-breaking-0801/india/1/slide-2.jpg",
@@ -438,7 +451,7 @@
           ],
           "cover": "data/editions/2027-01-01-breaking-0801/india/1/slide-1.jpg",
           "small": "data/editions/2027-01-01-breaking-0801/india/1/small.jpg",
-          "drawn": "2027-01-01T08:01:26.547Z",
+          "drawn": "2027-01-01T08:02:43.583Z",
           "alts": "data/editions/2027-01-01-breaking-0801/india/1/alt.json",
           "caption": "data/editions/2027-01-01-breaking-0801/caption-india-1.txt",
           "commentOn": "",
@@ -449,8 +462,10 @@
     }
   ],
   "warnings": [
-    "\"Sharad Pawar admitted to south Mumbai hospit…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Sharad Pawar admitted to Mumbai hospital again, Supriya Sule cites follow-up tests”.",
+    "\"Sharad Pawar, 86, is back in a Mumbai hospit…\" — The headline keeps this as somebody’s account; India Today states it as fact: “Sharad Pawar admitted to Mumbai hospital again, Supriya Sule cites follow-up tests”.",
     "Feeds that failed: newslaundry: answered, with no stories in it",
     "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+  ],
+  "revisedAt": "2027-01-01T08:02:40.518Z",
+  "checkedAt": "2027-01-01T08:01:10.890Z"
 }
