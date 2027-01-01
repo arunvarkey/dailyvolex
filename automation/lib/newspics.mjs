@@ -170,7 +170,10 @@ const STAND_IN = /^playlist_|news[-_]?default|(?:^|[-_])default[-_](?:image|img|
 /* Somebody hurt, or the dead, by the name the newsroom gave the picture: "…_manipur-attack-injured_625x300_…", the face of a wounded
    survivor asleep in a hospital bed, was the first card of seven people shot dead in Kamjong (28 December 2026, seen before it was offered). */
 const HURT_OR_DEAD = /(?:^|[-_ ])(?:injured|wounded|mortuary|morgue|dead-?bod(?:y|ies)|corpses?|coffins?)(?:[-_. \d]|$)/i;
-export const isStockish = url => STOCKISH.test(String(url || '')) || isGenericName(url) || MADE_FOLDER.test(String(url || '').split('?')[0]) || [MADE_UP, STAND_IN, DRAWN_BY_AI, HURT_OR_DEAD].some(x => x.test(String(url || '').split('?')[0].split('/').pop() || ''));
+/* A card to send to friends, in the name of the day: "Happy-New-Year-2027-Messages.webp", four smiling people a machine had drawn behind a
+   greeting card, stood under "But in Kashmir the celebrations were called off" (1 January 2027, seen before it was sent). */
+const GREETING = /(?:^|[-_ ])(?:happy|merry|shubh)[-_ ].*(?:messages?|wishes|greetings?|quotes|images|status)(?:[-_. \d]|$)/i;
+export const isStockish = url => STOCKISH.test(String(url || '')) || isGenericName(url) || MADE_FOLDER.test(String(url || '').split('?')[0]) || [MADE_UP, STAND_IN, DRAWN_BY_AI, HURT_OR_DEAD, GREETING].some(x => x.test(String(url || '').split('?')[0].split('/').pop() || ''));
 
 /* A picture its newsroom put up a week or more before the story: a file
    picture, whatever it shows. Many addresses say when ("…/uploads/2026/11/

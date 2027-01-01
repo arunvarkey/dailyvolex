@@ -11652,6 +11652,11 @@ ok('and the word above the headline follows the desk',
       const { isStockish } = await import('./lib/newspics.mjs');
       return isStockish('https://bc.gmg.io/image/upload/q_auto,c_lfill,w_1440,h_2560,f_webp/media/exco/content/playlist_79de7344-ae7f-4658-9b16-cd87fb586b75_214d02ac.jpg') && !isStockish('https://x.example/2026/12/playlists-of-the-year-singer.jpg');
     })());
+    ok('a greeting card for the day is no photograph of the news', await (async () => {
+      const { isStockish } = await import('./lib/newspics.mjs');
+      return isStockish('https://media.assettype.com/freepressjournal/2026-12-31/dv8j0j0v/Happy-New-Year-2027-Messages.webp') && isStockish('https://x.example/merry_christmas_2027_wishes.jpg')
+        && !isStockish('https://media.assettype.com/freepressjournal/2026-12-31/jhmqnoz9/new-year-main.jpg') && !isStockish('https://x.example/2027/01/happy-rescuers-after-the-boy-was-found.jpg');
+    })());
     ok('a picture its newsroom named for the wounded or the dead is not chosen; a boat brought back is', await (async () => {
       const { isStockish } = await import('./lib/newspics.mjs');
       return isStockish('https://c.ndtvimg.com/2026-12/9r0olxdrq_manipur-attack-injured_625x300_28_December_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720')

@@ -4544,6 +4544,13 @@ from it by a pure function, so `automation/timing.mjs <edition>/<post>` shows wh
 and drawings are set on, one at a time and each within its own sentence, until nothing is out of place and the longest shot is as short as it gets (3.0
 seconds became 2.2). It proposes and changes nothing; a telling that is changed has another voice, and is made once first.
 
+295. **What everybody repeats is worked out before it is told.** (1 January 2027) Every report of the year's first sunrise gave it to Dong, in
+Arunachal Pradesh, and the last to Guhar Moti, in Gujarat. The sun's own places say otherwise: on 1 January it is so far to the south that the Nicobar
+Islands have it at about 5:30 am and Dong at 5:53, and Teetwal and Uri in Kashmir have it later than Guhar Moti. The US Naval Observatory and two almanacs
+bear the first out; the second was taken out of our telling before its Reel was made. A "first" or a "last" of the sky, the map or the calendar can be
+reckoned, and is. The same morning a greeting card ("Happy-New-Year-2027-Messages.webp", four people drawn by a machine) was shown under the words about
+Kashmir's silence in a Reel not yet offered: pictures so named are refused now (`GREETING`, `lib/newspics.mjs`).
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
