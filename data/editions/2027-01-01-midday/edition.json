@@ -3753,7 +3753,33 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2027-01-01T07:59:01.058Z",
+            "made": "world-12-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://img.ksl.com/slc/3212/321200/32120070.jpeg?filter=ksl/1600x900",
+              "page": "https://www.ksl.com/article/51655253/these-notable-works-are-entering-the-public-domain-in-2027",
+              "file": true
+            },
+            {
+              "url": "https://www.thepinknews.com/wp-content/uploads/2026/12/dracula-and-frankenstein-enter-the-public-domain-in-2027-wha.jpg",
+              "page": "https://www.thepinknews.com/2026/12/11/dracula-frankenstein-public-domain-2027/",
+              "file": true
+            },
+            {
+              "url": "https://www.thepinknews.com/wp-content/uploads/2026/12/dracula-and-frankenstein-enter-the-public-domain-in-2027-wha_fba5e9.jpg",
+              "page": "https://www.thepinknews.com/2026/12/11/dracula-frankenstein-public-domain-2027/",
+              "file": true
+            },
+            {
+              "url": "https://blog.archive.org/wp-content/uploads/2026/12/TJOTPD_EVENTBRITE_UPDATED-2160.png",
+              "page": "https://blog.archive.org/2026/12/07/frankenstein-dracula-pd/",
+              "file": true
+            }
+          ]
         },
         {
           "headline": "Cuba says serious talks with Washington are possible, days after the strikes",
@@ -4723,6 +4749,194 @@
             },
             "tries": 1
           }
+        },
+        {
+          "kind": "video",
+          "id": "world-12-moving",
+          "of": "world-12",
+          "story": "Anyone in America can now remake the Dracula and Frankenstein films of 1931",
+          "files": [
+            "data/editions/2027-01-01-midday/world/12/moving.mp4"
+          ],
+          "cover": "data/editions/2027-01-01-midday/world/12/moving-cover.jpg",
+          "poster": "data/editions/2027-01-01-midday/world/12/moving-cover.jpg",
+          "small": "data/editions/2027-01-01-midday/world/12/moving-cover-small.jpg",
+          "caption": "data/editions/2027-01-01-midday/caption-world-12-moving.txt",
+          "alts": "",
+          "coverKey": "1|Free after 95 years",
+          "drawn": "2027-01-01T07:59:01.058Z",
+          "seconds": 34,
+          "checked": null,
+          "motion": {
+            "made": "2027-01-01T07:59:01.058Z",
+            "script": "Nobody in the United States has to ask or pay to show them now, and Chaplin's City Lights is free too.",
+            "headline": "Anyone in America can now remake the Dracula and Frankenstein films of 1931",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 25,
+            "signOff": "Which old film would you remake?",
+            "asked": "[null,null,null]",
+            "send": "someone who loves old films",
+            "better": [
+              "A photograph set on a sentence is never held back into the next one",
+              "A place is written only on a photograph known to be of there",
+              "That nobody was reported hurt is said with by when, on the cards and in the caption too",
+              "The opening line says where it was, or who it is about",
+              "A page that is a list of many things gives no photograph"
+            ],
+            "measured": {
+              "shot": 3.3,
+              "wpm": 163,
+              "sharp": 880,
+              "asks": 2,
+              "mine": 0.32,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 3.55,
+              "quiet": false
+            },
+            "hook": "America has set Dracula and Frankenstein free after 95 years.",
+            "heard": 0.980952380952381,
+            "look": "frame",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.9,
+                1
+              ],
+              [
+                7.3,
+                4
+              ],
+              [
+                10.3,
+                2
+              ],
+              [
+                13.6,
+                5
+              ],
+              [
+                16.6,
+                3
+              ],
+              [
+                18.4,
+                0
+              ],
+              [
+                21.7,
+                1
+              ],
+              [
+                24,
+                6
+              ],
+              [
+                26,
+                6
+              ],
+              [
+                27.8,
+                2
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              5.3,
+              12.9,
+              18.4,
+              24
+            ],
+            "narration": "America has set Dracula and Frankenstein free after 95 years. On January 1 the two horror films of 1931 lost their copyright in the United States, where it lasts 95 years. So anyone there can now show them, copy them or build a new film on them, without asking or paying. Charlie Chaplin's City Lights, also from 1931, became free the same day. But sequels like Bride of Frankenstein still belong to their studio, and other countries keep their own rules.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "1931",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "1931",
+                    "t": "Both films come out"
+                  },
+                  {
+                    "y": "2027",
+                    "t": "Free for everyone in the US"
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "show",
+                "kind": "list",
+                "title": "Now allowed in the US",
+                "items": [
+                  {
+                    "label": "Show them"
+                  },
+                  {
+                    "label": "Copy them"
+                  },
+                  {
+                    "label": "Build a new film on them"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "sequels",
+                "kind": "number",
+                "big": "1935",
+                "small": "Bride of Frankenstein: still owned",
+                "icon": "lock"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://img.ksl.com/slc/3212/321200/32120070.jpeg?filter=ksl/1600x900",
+                "pageUrl": "https://www.ksl.com/article/51655253/these-notable-works-are-entering-the-public-domain-in-2027",
+                "look": "c4a4d4d0b18060b0",
+                "middle": "c4a4d4d0f18060b0",
+                "file": true
+              },
+              {
+                "url": "https://www.thepinknews.com/wp-content/uploads/2026/12/dracula-and-frankenstein-enter-the-public-domain-in-2027-wha.jpg",
+                "pageUrl": "https://www.thepinknews.com/2026/12/11/dracula-frankenstein-public-domain-2027/",
+                "look": "070f0f276f4b4949",
+                "middle": "232f27c7870c1d99",
+                "file": true
+              },
+              {
+                "url": "https://www.thepinknews.com/wp-content/uploads/2026/12/dracula-and-frankenstein-enter-the-public-domain-in-2027-wha_fba5e9.jpg",
+                "pageUrl": "https://www.thepinknews.com/2026/12/11/dracula-frankenstein-public-domain-2027/",
+                "look": "ae17139899e0a090",
+                "middle": "1f13529899f0f8a0",
+                "file": true
+              },
+              {
+                "url": "https://blog.archive.org/wp-content/uploads/2026/12/TJOTPD_EVENTBRITE_UPDATED-2160.png",
+                "pageUrl": "https://blog.archive.org/2026/12/07/frankenstein-dracula-pd/",
+                "look": "920638342c2d2d9f",
+                "middle": "18296e62cace9f7f",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -4877,6 +5091,6 @@
     "1 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2027-01-01T07:40:14.270Z",
-  "revisedAt": "2027-01-01T07:55:25.998Z",
+  "revisedAt": "2027-01-01T07:59:01.058Z",
   "checkedAt": "2027-01-01T07:40:14.270Z"
 }
