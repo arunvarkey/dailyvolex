@@ -10401,7 +10401,38 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "pagesAt": "2027-01-01T01:50:09.115Z"
+          "pagesAt": "2027-01-01T01:50:09.115Z",
+          "moving": {
+            "at": "2027-01-01T02:01:04.664Z",
+            "made": "world-22-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://news.st-andrews.ac.uk/wp-content/uploads/2026/12/2026-12-02-Winter-Graduation-Wed-AM-IMG_5904-WEB.jpg",
+              "page": "https://news.st-andrews.ac.uk/archive/winter-sunshine-greets-graduates-on-second-day-of-st-andrews-celebrations/",
+              "file": true
+            },
+            {
+              "url": "https://news.st-andrews.ac.uk/wp-content/uploads/2026/12/2026-12-02-Winter-Graduation-Wed-AM-IMG_6017-WEB-2.jpg",
+              "page": "https://news.st-andrews.ac.uk/archive/winter-sunshine-greets-graduates-on-second-day-of-st-andrews-celebrations/",
+              "file": true
+            },
+            {
+              "url": "https://news.st-andrews.ac.uk/wp-content/uploads/2026/12/2026-12-01-Winter-Graduation-2026-IMG_1961-WEB.jpg",
+              "page": "https://news.st-andrews.ac.uk/archive/winter-graduation-celebrations-begin-in-st-andrews/",
+              "file": true
+            },
+            {
+              "url": "https://news.st-andrews.ac.uk/wp-content/uploads/2026/12/2026-12-01-Winter-Graduation-2026-IMG_2200-WEB-2-1.jpg",
+              "page": "https://news.st-andrews.ac.uk/archive/winter-graduation-celebrations-begin-in-st-andrews/",
+              "file": true
+            },
+            {
+              "url": "https://news.st-andrews.ac.uk/wp-content/uploads/2026/12/2026-12-01-Winter-Graduation-2026-IMG_2235-WEB-2-1.jpg",
+              "page": "https://news.st-andrews.ac.uk/archive/winter-graduation-celebrations-begin-in-st-andrews/",
+              "file": true
+            }
+          ]
         }
       ],
       "posts": [
@@ -14035,6 +14066,211 @@
           "commentOn": "",
           "commentFile": "",
           "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-22-moving",
+          "of": "world-22",
+          "story": "A degree in the UK, then a job there: the visa for that is shorter now",
+          "files": [
+            "data/editions/2026-12-31-evening/world/22/moving.mp4"
+          ],
+          "cover": "data/editions/2026-12-31-evening/world/22/moving-cover.jpg",
+          "poster": "data/editions/2026-12-31-evening/world/22/moving-cover.jpg",
+          "small": "data/editions/2026-12-31-evening/world/22/moving-cover-small.jpg",
+          "caption": "data/editions/2026-12-31-evening/caption-world-22-moving.txt",
+          "alts": "",
+          "coverKey": "1|Six months shorter",
+          "drawn": "2027-01-01T02:01:04.664Z",
+          "seconds": 30,
+          "checked": null,
+          "motion": {
+            "made": "2027-01-01T02:01:04.664Z",
+            "script": "What counts is the day of applying, so a degree finished in 2026 but applied for in January gets the shorter stay.",
+            "headline": "A degree in the UK, then a job there: the visa for that is shorter now",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 25,
+            "signOff": "Would 18 months be enough to find a first job?",
+            "asked": "[null,null,null]",
+            "pagesAt": "2027-01-01T01:50:09.115Z",
+            "send": "someone studying in Britain",
+            "better": [
+              "A photograph set on a sentence is never held back into the next one",
+              "A place is written only on a photograph known to be of there",
+              "That nobody was reported hurt is said with by when, on the cards and in the caption too",
+              "The opening line says where it was, or who it is about",
+              "A page that is a list of many things gives no photograph"
+            ],
+            "measured": {
+              "shot": 3.15,
+              "wpm": 171,
+              "sharp": 1281,
+              "asks": 2,
+              "mine": 0.5,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 5.42,
+              "quiet": false
+            },
+            "hook": "Britain took six months from Indian graduates on January 1.",
+            "heard": 0.9675,
+            "look": "paper",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.1,
+                5
+              ],
+              [
+                7.3,
+                1
+              ],
+              [
+                9.5,
+                1
+              ],
+              [
+                11.5,
+                6
+              ],
+              [
+                14.3,
+                2
+              ],
+              [
+                16.7,
+                2
+              ],
+              [
+                18.9,
+                7
+              ],
+              [
+                21.2,
+                8
+              ],
+              [
+                23.7,
+                8
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.5,
+              9.5,
+              14.3,
+              20.6
+            ],
+            "narration": "Britain took six months from Indian graduates on January 1. A degree there brought two years to stay and work, and now it brings 18 months. Indians feel it most, because two in every five of these visas go to them. What counts is the day of applying, so whoever finished in 2026 but waited gets less. Britain has promised some universities the old length back, but has not said which.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "two",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "Two years",
+                    "t": "Applied in 2026"
+                  },
+                  {
+                    "y": "18 months",
+                    "t": "Applied from January 1, 2027"
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "five",
+                "kind": "people",
+                "parts": [
+                  {
+                    "n": 2,
+                    "label": "Indians"
+                  },
+                  {
+                    "n": 3,
+                    "label": "Everybody else"
+                  }
+                ],
+                "total": 5
+              },
+              {
+                "say": 3,
+                "word": "waited",
+                "kind": "number",
+                "big": "18 months",
+                "small": "for those who waited",
+                "icon": "calendar"
+              },
+              {
+                "say": 4,
+                "word": "some",
+                "kind": "list",
+                "title": "Promised",
+                "items": [
+                  {
+                    "label": "Two years, at some universities"
+                  },
+                  {
+                    "label": "No list of them yet"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://news.st-andrews.ac.uk/wp-content/uploads/2026/12/2026-12-02-Winter-Graduation-Wed-AM-IMG_5904-WEB.jpg",
+                "pageUrl": "https://news.st-andrews.ac.uk/archive/winter-sunshine-greets-graduates-on-second-day-of-st-andrews-celebrations/",
+                "look": "cf4f4f0e3d3f9eaa",
+                "middle": "9f9f8f8f7c763d65",
+                "file": true
+              },
+              {
+                "url": "https://news.st-andrews.ac.uk/wp-content/uploads/2026/12/2026-12-02-Winter-Graduation-Wed-AM-IMG_6017-WEB-2.jpg",
+                "pageUrl": "https://news.st-andrews.ac.uk/archive/winter-sunshine-greets-graduates-on-second-day-of-st-andrews-celebrations/",
+                "look": "c6ced9c9c1e8ec69",
+                "middle": "dad9c3c9c1c5e8ec",
+                "file": true
+              },
+              {
+                "url": "https://news.st-andrews.ac.uk/wp-content/uploads/2026/12/2026-12-01-Winter-Graduation-2026-IMG_1961-WEB.jpg",
+                "pageUrl": "https://news.st-andrews.ac.uk/archive/winter-graduation-celebrations-begin-in-st-andrews/",
+                "look": "114d76354d6f2323",
+                "middle": "50ace762aeaf6562",
+                "file": true
+              },
+              {
+                "url": "https://news.st-andrews.ac.uk/wp-content/uploads/2026/12/2026-12-01-Winter-Graduation-2026-IMG_2200-WEB-2-1.jpg",
+                "pageUrl": "https://news.st-andrews.ac.uk/archive/winter-graduation-celebrations-begin-in-st-andrews/",
+                "look": "22022aa92d39b131",
+                "middle": "0b03292964712530",
+                "file": true
+              },
+              {
+                "url": "https://news.st-andrews.ac.uk/wp-content/uploads/2026/12/2026-12-01-Winter-Graduation-2026-IMG_2235-WEB-2-1.jpg",
+                "pageUrl": "https://news.st-andrews.ac.uk/archive/winter-graduation-celebrations-begin-in-st-andrews/",
+                "look": "a505a161e9d33332",
+                "middle": "222222e1c1f13131",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -17981,6 +18217,6 @@
     "6 of 44 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2027-01-01T01:41:37.592Z",
-  "revisedAt": "2027-01-01T01:32:15.090Z",
+  "revisedAt": "2027-01-01T02:01:04.664Z",
   "checkedAt": "2027-01-01T01:41:37.592Z"
 }
