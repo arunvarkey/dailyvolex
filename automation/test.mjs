@@ -11385,6 +11385,13 @@ ok('and the word above the headline follows the desk',
         && near(W.onWorld([31.67, 24.7]), [544.2, 369.3]) && near(W.onWorld([22, 36.9]), [578.4, 399.6]) && near(W.onWorld([-0.04, -81.33]), [246.6, 462.9]) && near(W.onWorld([-18.35, -68.65]), [281.9, 514.3])
         && near(W.pinned(mark('eg', 'Saqqara, Egypt', { ll: [29.84, 31.22] })[0]).marks[0].xy, [562.5, 375.2]);
     })());
+    // 2027-01-01: "Spain" stood in southern Africa, its latitude and longitude the wrong way round.
+    ok('a dot on a map stands in the country or state it is said to be in, or just off its coast; the wrong way round it is refused', await (async () => {
+      const SC = await import('./lib/scenes.mjs'), MAPS = JSON.parse(readFileSync(join(TEST_ROOT, 'automation/explain/maps.json'), 'utf8')), st = { headline: 'There', hook: 'There', told: ['There', 'y'] };
+      const off = (map, id, ll) => SC.whyNotScenes([{ say: 1, kind: 'map', map, marks: [{ id, label: 'There', ll }] }], st, { maps: MAPS }).some(x => /is not in/.test(x));
+      return off('world', 'es', [-5.6, 36.2]) && off('world', 'eg', [32.6, 25.7]) && off('world', 'so', [50.5, 11.5]) && off('india', 'as', [10.5, 76.3])
+        && !off('world', 'es', [36.5, -5.6]) && !off('world', 'eg', [25.7, 32.6]) && !off('world', 'om', [26.57, 56.25]) && !off('india', 'as', [26.17, 90.62]);
+    })());
     ok('a town is pinned where it is, not in the middle of its state, and one the table has not needs its place given', await (async () => {
       const SC = await import('./lib/scenes.mjs'), MAPS = JSON.parse(readFileSync(join(TEST_ROOT, 'automation/explain/maps.json'), 'utf8'));
       const at = (id, label, more = {}) => ({ say: 1, kind: 'map', map: 'india', marks: [{ id, label, ...more }] }), xy = s => SC.pinned(s).marks[0].xy;

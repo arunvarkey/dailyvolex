@@ -3681,17 +3681,16 @@
           "coverLine": "Six dark minutes",
           "hook": "Luxor in Egypt will be plunged into six minutes of darkness.",
           "told": [
-            "On August 2 the moon will cover the whole sun there, just after one in the afternoon.",
-            "Nobody on land will see a longer total eclipse until 2114.",
+            "On August 2 the moon will hide the whole sun there, and nobody on land will see it last longer until 2114.",
             "The shadow starts in Spain, crosses North Africa, and reaches Saudi Arabia and Somalia.",
             "India gets a part of it: half the sun in Kochi, but only 8 per cent in Delhi.",
-            "Even then, it is safe only through eclipse glasses."
+            "Even that is safe to watch only through eclipse glasses."
           ],
           "whole": {
-            "news": "On August 2 the moon will cover the whole sun there, just after one in the afternoon.",
+            "news": "On August 2 the moon will hide the whole sun there, and nobody on land will see it last longer until 2114.",
             "matters": "India gets a part of it: half the sun in Kochi, but only 8 per cent in Delhi."
           },
-          "toldAt": "2027-01-01T07:36:43.537Z",
+          "toldAt": "2027-01-01T08:04:05.388Z",
           "looked": [
             {
               "say": "The total solar eclipse of August 2, 2027 lasts about 6 minutes 23 seconds at its longest, near Luxor in Egypt.",
@@ -3732,25 +3731,18 @@
           "ask": "Would you travel to stand in the dark?",
           "send": "someone in Kochi",
           "picturePages": [
-            "https://www.space.com/total-solar-eclipse-2027-complete-guide-where-when-how-to-see-it",
-            "https://www.space.com/stargazing/solar-eclipses/where-will-the-eclipse-of-the-century-be-visible-on-aug-2-2027",
-            "https://skyandtelescope.org/astronomy-news/plan-for-the-2027-eclipse-of-the-century-one-year-from-now/",
-            "https://openthemagazine.com/world/2027-watch-total-solar-eclipse-on-august-2-why-will-millions-see-the-sun-disappear-and-what-will-india-see",
-            "https://www.atlasobscura.com/articles/guide-to-2027-total-eclipse",
+            "https://www.npr.org/2026/08/13/g-s1-138556/spain-solar-eclipse",
+            "https://www.pbs.org/newshour/world/photos-millions-gather-to-watch-europes-first-total-solar-eclipse-in-decades",
+            "https://www.esa.int/ESA_Multimedia/Images/2026/08/Celebrating_the_2026_solar_eclipse",
+            "https://www.nationalgeographic.com/photography/article/total-solar-eclipse-europe-2026-photos",
+            "https://www.smithsonianmag.com/blogs/smithsonian-journeys/2026/08/31/total-eclipse-of-the-sun-photo-gallery/",
             "https://www.india.com/news/india/next-solar-eclipse-on-august-2-2027-check-india-timings-visibility-city-wise-details-8528396/"
           ],
           "scenes": [
             {
               "say": 1,
-              "word": "moon",
-              "kind": "number",
-              "big": "6 minutes",
-              "small": "and more, of darkness in Luxor",
-              "icon": "sun"
-            },
-            {
-              "say": 2,
-              "word": "2114",
+              "word": "nobody",
+              "stay": true,
               "kind": "years",
               "items": [
                 {
@@ -3764,8 +3756,9 @@
               ]
             },
             {
-              "say": 3,
+              "say": 2,
               "word": "Spain",
+              "stay": true,
               "kind": "map",
               "map": "world",
               "marks": [
@@ -3773,31 +3766,32 @@
                   "id": "es",
                   "label": "Spain",
                   "ll": [
-                    -5.6,
-                    36.2
+                    36.5,
+                    -5.6
                   ]
                 },
                 {
                   "id": "eg",
                   "label": "Luxor",
                   "ll": [
-                    32.6,
-                    25.7
+                    25.7,
+                    32.6
                   ]
                 },
                 {
                   "id": "so",
                   "label": "Somalia",
                   "ll": [
-                    50.5,
-                    11.5
+                    11.3,
+                    50.5
                   ]
                 }
               ]
             },
             {
-              "say": 4,
+              "say": 3,
               "word": "Kochi",
+              "stay": true,
               "kind": "list",
               "title": "The sun covered, in India",
               "items": [
@@ -3808,6 +3802,14 @@
                   "label": "Delhi: about 8 per cent"
                 }
               ]
+            },
+            {
+              "say": 4,
+              "word": "only",
+              "kind": "number",
+              "big": "Glasses",
+              "small": "the only safe way to watch it",
+              "icon": "sun"
             }
           ],
           "byHand": true,
@@ -3833,7 +3835,19 @@
               "page": "https://www.india.com/news/india/next-solar-eclipse-on-august-2-2027-check-india-timings-visibility-city-wise-details-8528396/",
               "file": true
             }
-          ]
+          ],
+          "photoPassed": [
+            "https://cdn.mos.cms.futurecdn.net/AmcQm456bT4sdz7JSA6Qv3-2121-80.jpg",
+            "https://cdn.mos.cms.futurecdn.net/UUcyvSL6wn3iWSpjCcwgKB-2121-80.jpg"
+          ],
+          "photoPassedLooks": [
+            "f8c8ccc8b8697128",
+            "bc9c0c2e2e2aba9c",
+            "1f4de1d45c181507",
+            "3686823635393b26"
+          ],
+          "revised": 1,
+          "pagesAt": "2027-01-01T08:04:18.757Z"
         },
         {
           "headline": "Anyone in America can now remake the Dracula and Frankenstein films of 1931",

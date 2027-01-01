@@ -4569,6 +4569,12 @@ red and `--checked` does not pass the Reel until the fact has its real address. 
     Prime Minister, New Year's Eve) names none of them: where the story names anything else, something else of it has to be in the other headline
     too (`itsOwnNames`, lib/newspics.mjs). A story that names nothing else is matched as before.
 
+299. **A dot on a map stands where it is said to.** (1 January 2027) The path of August's eclipse was drawn with "Spain" in southern Africa and
+    "Somalia" off the top of the map: the three places had been given longitude first. Each pair is a true place on Earth, so nothing refused it.
+    Now a dot is measured against the outline of the country or state it names (`outsideBy`, lib/scenes.mjs) and refused when it falls more than
+    about 110 kilometres outside it, 70 in India, which leaves room for a ship off a coast. Of the 41 dots placed by hand so far, the three wrong
+    ones are refused and no other.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -81,6 +81,7 @@ export function whyNotScenes(scenes, story, { maps = null, icons = null } = {}) 
         if (maps && !maps[s.map]?.regions?.[m.id]) why.push(`${at}: the ${s.map} map has no ${m.id}`);
         if (m.ll && s.map === 'world' && !(Array.isArray(m.ll) && m.ll[0] > -58 && m.ll[0] < 83 && Math.abs(m.ll[1]) <= 180)) why.push(`${at}: ll is [latitude, longitude]`);
         else if (m.ll && s.map === 'india' && !(Array.isArray(m.ll) && m.ll[0] > 6 && m.ll[0] < 38 && m.ll[1] > 68 && m.ll[1] < 98)) why.push(`${at}: ll is [latitude, longitude], in India`);
+        else if (m.ll && maps?.[s.map]?.regions?.[m.id]?.d && outsideBy(maps[s.map].regions[m.id].d, s.map === 'india' ? onIndia(m.ll) : onWorld(m.ll)) > OFF_LAND[s.map]) why.push(`${at}: “${m.label}” is not in ${maps[s.map].regions[m.id].name}, by the place it was given: ll is [latitude, longitude], in that order`);
         else if (s.map === 'world' && /,/.test(String(m.label || '')) && !m.ll) why.push(`${at}: “${m.label}” is a place in the country, and the dot would go to the country's middle: give it ll: [latitude, longitude], or name the country alone`);
         else if (s.map === 'india' && /,/.test(String(m.label || '')) && !m.ll && !townIn(m.label)) why.push(`${at}: “${m.label}” is a place in the state, and the dot would go to the state's middle: give it ll: [latitude, longitude]`);
       }
@@ -104,6 +105,33 @@ export const onIndia = ([lat, lon]) => [+(20.937 * lon - 1427.64).toFixed(1), +(
 /* The world's outlines are Mercator too, 169.11 W to 190.49 E and 83.6 N to 58.51 S over 1009.67 by 665.96: the borders of
    ten countries fall within a unit or two of it. Saqqara, by Cairo, had its dot in the middle of the desert (2026-12-24). */
 export const onWorld = ([lat, lon]) => [+((lon + 169.110266) / 359.596545 * 1009.6727).toFixed(1), +((mercator(83.600842) - mercator(lat)) / (mercator(83.600842) - mercator(-58.508473)) * 665.963).toFixed(1)];
+/* How far a dot falls outside the country or state it is said to be in, in the map's own units (0 inside): the outline's corners walked,
+   the point counted in or out, and then the nearest edge. "Spain" was marked with its latitude and longitude the wrong way round, which is
+   a true place on Earth, and its dot stood in southern Africa with the name beside it (1 January 2027, seen before it was sent). Pure. */
+const outlines = new Map();
+const ringsOf = d => {
+  if (outlines.has(d)) return outlines.get(d);
+  const rings = []; let ring = null, x = 0, y = 0, cmd = 'm';
+  for (const t of String(d || '').match(/[a-zA-Z](?![-\d])|[mMlLzZ]|-?\d*\.?\d+(?:e-?\d+)?,-?\d*\.?\d+(?:e-?\d+)?/g) || []) {
+    if (/^[a-zA-Z]$/.test(t)) { cmd = t; if (/z/i.test(t) && ring) [x, y] = ring[0]; else if (/m/i.test(t)) ring = null; continue; }
+    const [a, b] = t.split(',').map(Number);
+    [x, y] = cmd === cmd.toUpperCase() ? [a, b] : [x + a, y + b];
+    if (!ring) { ring = []; rings.push(ring); }
+    ring.push([x, y]);
+  }
+  outlines.set(d, rings); return rings;
+};
+export function outsideBy(d, [px, py]) {
+  let inside = false, near = Infinity;
+  for (const r of ringsOf(d)) for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+    const [ax, ay] = r[i], [bx, by] = r[j];
+    if ((ay > py) !== (by > py) && px < ((bx - ax) * (py - ay)) / (by - ay) + ax) inside = !inside;
+    const l = (bx - ax) ** 2 + (by - ay) ** 2, t = l ? Math.max(0, Math.min(1, ((px - ax) * (bx - ax) + (py - ay) * (by - ay)) / l)) : 0;
+    near = Math.min(near, Math.hypot(px - ax - t * (bx - ax), py - ay - t * (by - ay)));
+  }
+  return inside ? 0 : near;
+}
+export const OFF_LAND = { world: 3, india: 14 };   // a ship off a coast, a small island: about 110 and 70 kilometres
 const townIn = label => TOWNS[Object.keys(TOWNS).find(t => new RegExp(`\\b${t}\\b`).test(String(label || '')))] || null;
 export function pinned(scene) {
   // America named by itself: with Alaska counted in, its middle was on the border of Canada (2026-12-26).
