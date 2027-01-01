@@ -498,10 +498,12 @@
           "noPhoto": true,
           "photoPassed": [
             "https://www.thehindu.com/news/national/india-pakistan-exchange-list-of-nuclear-installations/article71879648.ece",
-            "https://th-i.thgim.com/public/news/national/2blyhh/article71879658.ece/alternates/LANDSCAPE_1200/IndiaPak.jpg"
+            "https://th-i.thgim.com/public/news/national/2blyhh/article71879658.ece/alternates/LANDSCAPE_1200/IndiaPak.jpg",
+            "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTVkYWVkYTcwLTRlODItMTFlZi05NmNkLTAzMWE4OWU3OWU1ZC5qcGc=",
+            "https://images.thedailyjagran.com/images/2025/02/22/article/image/PAKISTAN-P-1740236059588.webp"
           ],
           "photoError": "no picture — the owner’s choice",
-          "revised": 10,
+          "revised": 11,
           "looked": [
             {
               "say": "Pakistan's list of January 1, 2027 has 252 Indian prisoners: 55 civilians and 197 fishermen; India asked for the early release of 196 who have completed their sentences.",
@@ -539,27 +541,19 @@
           "hook": "India says Pakistan still holds 196 Indians who finished their sentences.",
           "send": "someone from Gujarat",
           "told": [
-            "On January 1 the two countries swapped their lists of prisoners, and Pakistan's has 252 Indians, 197 of them fishermen.",
-            "Most come from Gujarat and Diu, and were caught when their boats crossed the line at sea.",
-            "One of them, arrested in 2022, died in a Karachi jail in January 2026, with his sentence already over.",
+            "Most are fishermen from Gujarat and Diu, who were caught when their boats crossed the line at sea.",
+            "On January 1 the two countries swapped their lists of prisoners, and India asked for the 196 to be sent home.",
+            "One fisherman, arrested in 2022, died in a Karachi jail in January 2026, when his sentence was already over.",
             "But Pakistan is waiting too, for 85 of its own people whose time in Indian jails is done."
           ],
-          "toldAt": "2027-01-01T09:33:59.787Z",
+          "toldAt": "2027-01-01T10:09:59.357Z",
           "whole": {
-            "news": "On January 1 the two countries swapped their lists of prisoners, and Pakistan's has 252 Indians, 197 of them fishermen.",
-            "matters": "One of them, arrested in 2022, died in a Karachi jail in January 2026, with his sentence already over."
+            "news": "On January 1 the two countries swapped their lists of prisoners, and India asked for the 196 to be sent home.",
+            "matters": "One fisherman, arrested in 2022, died in a Karachi jail in January 2026, when his sentence was already over."
           },
           "scenes": [
             {
               "say": 1,
-              "word": "252",
-              "kind": "number",
-              "big": "252",
-              "small": "Indians in Pakistani jails",
-              "icon": "users"
-            },
-            {
-              "say": 2,
               "word": "Gujarat",
               "kind": "map",
               "map": "india",
@@ -571,8 +565,17 @@
               ]
             },
             {
+              "say": 2,
+              "word": "196",
+              "kind": "number",
+              "big": "196",
+              "small": "finished their sentences",
+              "icon": "users"
+            },
+            {
               "say": 3,
               "word": "arrested",
+              "stay": true,
               "kind": "years",
               "items": [
                 {
@@ -603,16 +606,16 @@
               ]
             }
           ],
-          "pagesAt": "2027-01-01T09:43:01.697Z",
+          "pagesAt": "2027-01-01T10:10:08.328Z",
           "picturePages": [
             "https://www.dawn.com/news/1787984",
-            "https://theprint.in/india/22-indian-fishermen-released-from-pak-jail-reach-gujarat/2510607/",
-            "https://www.dawn.com/news/1695661",
-            "https://deshgujarat.com/2025/02/22/pakistan-releases-22-indian-fishermen-from-jail/",
-            "https://www.thedailyjagran.com/world/pakistan-to-send-back-22-indian-fishermen-after-they-serve-their-sentences-edhi-foundation-10220032",
-            "https://www.deccanherald.com/india/pak-frees-55-indian-fishermen-2353778",
+            "https://www.dawn.com/news/1658084",
+            "https://www.deccanherald.com/amp/story/india/22-indian-fishermen-sent-home-from-pakistan-3417629",
+            "https://www.nationalheraldindia.com/national/20-indian-fishermen-released-from-karachi-jail",
+            "https://www.wionews.com/india-news/pakistan-releases-200-indian-fishermen-languishing-in-karachi-jail-599846",
             "https://www.tribuneindia.com/news/nation/198-indian-fishermen-released-from-pakistani-jail-hands-them-over-to-india-at-wagah-border-507424",
-            "https://www.icsf.net/newss/gujarat-80-fishermen-released-from-pakistan-jail-reunited-with-kin-on-diwali-after-3-years/"
+            "https://www.dawn.com/news/1695661",
+            "https://theprint.in/india/22-indian-fishermen-released-from-pak-jail-reach-gujarat/2510607/"
           ],
           "moving": {
             "at": "2027-01-01T10:09:02.588Z",
@@ -634,6 +637,12 @@
               "page": "https://www.tribuneindia.com/news/nation/198-indian-fishermen-released-from-pakistani-jail-hands-them-over-to-india-at-wagah-border-507424",
               "file": true
             }
+          ],
+          "photoPassedLooks": [
+            "393131752f1b0b1b",
+            "f960f2b2cddd5dd9",
+            "797e99282c2c38ac",
+            "36bdbcec6cee2e6e"
           ]
         }
       ],
@@ -865,6 +874,6 @@
     "no photo — no picture — the owner’s choice",
     "Feeds that failed: reuters-world: HTTP 429; theprint-india: answered, with no stories in it; newslaundry: answered, with no stories in it"
   ],
-  "revisedAt": "2027-01-01T10:09:02.588Z",
+  "revisedAt": "2027-01-01T10:09:59.359Z",
   "checkedAt": "2027-01-01T09:31:50.516Z"
 }
