@@ -4562,6 +4562,13 @@ written as it would most likely be and not as it was read; both were seen and ta
 that makes the Reels asks for every one of them (`goneOf`, `lib/addresses.mjs`), twice, and writes down those that are not there; `--review` shows them in
 red and `--checked` does not pass the Reel until the fact has its real address. A page that refuses us or is slow is not held against it.
 
+298. **A name everybody carries matches nobody.** (1 January 2027) Other newsrooms' reports of a story are found by four words in common, one of
+    them a name. The Emirates' record firework shared "Guinness", "World", "Records" and "title" with a phone's battery and with a ball of rubber
+    bands in South Africa: the phone's advert opened the Reel, the ball stood under "The record had been theirs", and every check passed it. It was
+    seen in the frames before anything went out. Now a name that any number of stories carry (a Guinness World Record, the Supreme Court, the
+    Prime Minister, New Year's Eve) names none of them: where the story names anything else, something else of it has to be in the other headline
+    too (`itsOwnNames`, lib/newspics.mjs). A story that names nothing else is matched as before.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

@@ -91,13 +91,20 @@ const KINDS = [
 ];
 export const kindsOf = text => new Set(KINDS.filter(([, re]) => re.test(String(text || ''))).map(([k]) => k));
 
+/* A name that any number of stories carry names none of them: a phone that "earns a Guinness World Record before launch" and a
+   ball of rubber bands with "Guinness World Records title" in its headline were taken for reports of the Emirates' record firework, and the phone's
+   advert opened its Reel (1 January 2027, seen before it was sent). Of such a name alone, no two stories are one: where ours names
+   anything else, something else of it has to be there too. Pure. */
+const ANYBODYS = /\b(?:guinness(?: book of)?(?: world)? records?|world records?|nobel (?:\w+ )?prizes?|supreme court|high court|prime minister|chief minister|white house|united nations|security council|world cup|new year(?:['’]?s)?(?: eve| day)?|happy new year)\b/gi;
+export const itsOwnNames = text => namingWords(String(text || '').replace(ANYBODYS, ' , '));
+
 /* Is this report of the same event as the story? Four of the words of our
    headline and line in its headline, one of them a word that names
    something, and published within REPORT_HOURS of ours. "Fire at Surat
    textile market" shares three — and is another fire. */
 export function sameEvent(story, item, { hours = REPORT_HOURS } = {}) {
   const text = `${story?.display || story?.headline || ''}. ${story?.ours || ''}`;
-  const mine = keyWords(text), names = namingWords(text);
+  const mine = keyWords(text), own = itsOwnNames(text), names = own.size ? own : namingWords(text);
   let shared = 0, byName = 0;
   for (const w of keyWords(item?.title || '')) if (mine.has(w)) { shared++; if (names.has(w)) byName++; }
   const ourKind = kindsOf(`${text} ${story?.summary || ''}`), theirKind = kindsOf(item?.title);

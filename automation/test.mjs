@@ -11710,6 +11710,14 @@ ok('and the word above the headline follows the desk',
       && NP.sameEvent(kyiv, { title: 'Russian missiles set Kyiv flats on fire: one person dead, 13 hurt after truce', published: at(2) }).same
       && NP.sameEvent(kyiv, { title: 'One person dead, 13 people hurt in Kyiv after Christmas truce', published: at(2) }).same
       && !NP.kindsOf('Police open fire on protesters as ceasefire ends').size);
+    // 2027-01-01: a phone's advert opened the Reel of the Emirates' record firework, and a ball of rubber bands stood in it: both had a Guinness World Record too.
+    const rak = { display: 'Ras Al Khaimah takes a record back from Colorado with a 1,500-kg shell', ours: 'A judge from Guinness World Records was there, and gave it the title that night.', published: at(0) };
+    ok('a name any number of stories carry — a Guinness World Record, the Supreme Court — makes no two of them one, where the story names anything else',
+      !NP.sameEvent(rak, { title: 'Chicken Licken claims Guinness World Records title for largest rubber band ball', published: at(2) }).same
+      && !NP.sameEvent(rak, { title: 'New smartphone with big battery earns a Guinness World Records title before launch, judge there', published: at(2) }).same
+      && NP.sameEvent(rak, { title: 'Ras Al Khaimah wins Guinness World Records title with giant firework shell', published: at(2) }).same
+      && [...NP.itsOwnNames(`${rak.display}. ${rak.ours}`)].every(w => !/guinness|records?$/i.test(w))
+      && NP.itsOwnNames('Supreme Court stays the ban').size === 0);
     const found = [
       { source: 'Times of India', title: 'Surat fire: nine killed at furniture warehouse in Ichhapore', link: 'x1', published: at(1) },
       { source: 'NDTV', title: '9 killed as fire breaks out at furniture warehouse in Gujarat\'s Surat', link: 'x2', published: at(1) },
