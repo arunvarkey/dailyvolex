@@ -1,0 +1,2922 @@
+{
+  "id": "2027-01-01-midday",
+  "kind": "daily",
+  "slot": "midday",
+  "builtAt": "2027-01-01T07:02:52.372Z",
+  "pool": 2172,
+  "feedErrors": [
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2172,
+    "published": 8,
+    "refused": 1379,
+    "consideredNotChosen": 785,
+    "byRule": {
+      "older than the window": {
+        "count": 1019,
+        "samples": [
+          {
+            "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
+            "source": "BBC News"
+          },
+          {
+            "title": "Former Liberia vice-president ordered back to prison over drug charges",
+            "source": "BBC News"
+          },
+          {
+            "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
+            "source": "BBC News"
+          },
+          {
+            "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+            "source": "BBC News"
+          },
+          {
+            "title": "Bishop says more than 30 Christians beheaded in Mozambique",
+            "source": "BBC News"
+          },
+          {
+            "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+            "source": "BBC News"
+          },
+          {
+            "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+            "source": "BBC News"
+          },
+          {
+            "title": "South Korea set to end year with no foreign adoptions, for first time in 70 years",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 219,
+        "samples": [
+          {
+            "title": "Fireworks, drones and bell tolling at new year celebrations across the world",
+            "source": "BBC News"
+          },
+          {
+            "title": "Anthropic to audit data practices, vendor ties after privacy incidents",
+            "source": "Reuters"
+          },
+          {
+            "title": "World welcomes 2027 with fireworks and hopes for peace",
+            "source": "Reuters"
+          },
+          {
+            "title": "From Kenya to South Korea to New York City, crowds ring in 2027 with fireworks and hopes for peace",
+            "source": "AP News"
+          },
+          {
+            "title": "Putin hails war effort as Russians wish for peace",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Biggest sporting events of 2027: AFCON, Cricket World Cup and more",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Gaza families live in dire conditions as world ushers in New Year",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Danes brave icy North Sea for New Year’s Eve swim",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "not news": {
+        "count": 63,
+        "samples": [
+          {
+            "title": "Indian shares slip as Middle East worries push oil above $90",
+            "source": "Reuters"
+          },
+          {
+            "title": "UN peacekeepers’ nearly 50-year mandate in Lebanon is ending, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "Markets slide, oil prices soar and Treasury yields tick higher to close out a turbulent 2026",
+            "source": "AP News"
+          },
+          {
+            "title": "Photos: World welcomes 2027 with fireworks, music and tradition",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Betting on the Cuba strike: What we know",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Iran war live: Tehran to host talks as Trump says no attack ‘imminent’",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "UK bans sale of cigarettes and other tobacco products to anyone born after 2008",
+            "source": "The Guardian"
+          },
+          {
+            "title": "World News in Brief: Escalating violence in Sudan’s Gedaref state, ‘Gruesome killings’ in Mozambique, UN peacekeepers in Lebanon begin withdrawal",
+            "source": "UN News"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 24,
+        "samples": [
+          {
+            "title": "NBA Scores & Daily News",
+            "source": "AP News"
+          },
+          {
+            "title": "Tariffs and global trade",
+            "source": "AP News"
+          },
+          {
+            "title": "Gadi Eisenkot",
+            "source": "AP News"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "Youth’s hopes",
+            "source": "Dawn"
+          },
+          {
+            "title": "A new chapter",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 12,
+        "samples": [
+          {
+            "title": "'The toughest year for Cubans' - BBC reports from Havana",
+            "source": "BBC News"
+          },
+          {
+            "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
+            "source": "BBC News"
+          },
+          {
+            "title": "UN condemns drone strike that killed Al Jazeera cameraman in Sudan",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "NDTV Live TV, Live English News Channel, Free Live Streaming Online, Watch Live News",
+            "source": "NDTV"
+          },
+          {
+            "title": "Xinhua Pictures of the Year 2026: World News",
+            "source": "Xinhua"
+          },
+          {
+            "title": "The Hindu Morning Digest: January 1, 2027",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Man who retired at 35, Singapore’s hidden youth and more: 10 CNA stories from 2026",
+            "source": "CNA"
+          },
+          {
+            "title": "From The Past Pages Of Dawn: 1977: Fifty Years Ago: Polls on time: Bhutto",
+            "source": "Dawn"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "An Ohio couple bought about 76 acres and went to court to stop two neighbouring households using a 60-foo",
+            "source": "The Times of India"
+          },
+          {
+            "title": "A California couple were married for 56 days, but his name stayed on the house deed; after 15 years and o",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'Happiness, success, good health: PM Modi greets nation on New Year",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "US rings in 2027: Trump hails 'thriving economy' in new year message, thousands watch Times Square ball d",
+            "source": "The Times of India"
+          },
+          {
+            "title": "He quit an Bengaluru IT job paying Rs 75,000 a month after eight years at Genpact and Societe Generale, r",
+            "source": "The Times of India"
+          },
+          {
+            "title": "He left school at 13 and struggled with dyslexia throughout his life; Australian businessman went on to d",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'Happiness, success, good health: PM Modi greets nation on New Year",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "'My respect for Gukesh wasn't all that high before the match': New world chess champion Javokhir Sindarov",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "How Hong Kong must combat rising sea levels and threat of inundation",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "What do the US military’s 2026 advances mean for its arms race with China?",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Why Cuba matters",
+            "source": "Dawn"
+          },
+          {
+            "title": "Navigating 2027",
+            "source": "Dawn"
+          },
+          {
+            "title": "From Nehru to Modi—India’s Cuba policy shows why strategic autonomy matters",
+            "source": "ThePrint"
+          },
+          {
+            "title": "Uttar Pradesh Test, Lessons From 2026: Why BJP's Road To 2029 Runs Through 2027",
+            "source": "News18"
+          },
+          {
+            "title": "I was 2 years old then: 31 years later, 1995 milk packet found in Yamuna, raises plastic alarm",
+            "source": "The Tribune"
+          },
+          {
+            "title": "What do you mean we don't play cricket on New Year's Day?",
+            "source": "Cricinfo"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "Mumbai Bomb Threat: Amitabh Bachchan's Jalsa, Maharashtra CM Office Named In Fresh Email",
+            "source": "News18"
+          },
+          {
+            "title": "Sharad Pawar admitted to Mumbai hospital, daughter Supriya Sule says ‘for a few follow-up tests’",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "RBI Chief Sees Limited Hit to India’s Growth From Rate Hike",
+            "source": "Bloomberg.com"
+          },
+          {
+            "title": "EXCLUSIVE: China reliant on foreign chipmaking gear as US curbs loom, records show",
+            "source": "Reuters"
+          },
+          {
+            "title": "South Korea exports post best year in more than half a century on AI boom",
+            "source": "Reuters"
+          },
+          {
+            "title": "India Head Coach Gautam Gambhir, BCCI Extend New Year Greetings",
+            "source": "NDTV Sports"
+          },
+          {
+            "title": "More than 1,000 under-fives with obesity treated in English hospitals in 2026",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Can Kohli and Rohit have a last dance? Will Neeraj soar? The sporting questions of 2027",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Four Stocks To Buy Today, January 1: HCL Technologies, Bajaj Auto, Lenskart, Jyoti CNC",
+            "source": "NDTV Profit"
+          },
+          {
+            "title": "Stocks to buy: Top recommendations by brokerages to light up your portfolio in 2027",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Stocks to buy in 2027! PL Capital selects Sona BLW, KEI Industries, 3 others as its top technical picks for new year",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Positive Breakout: These 4 stocks closed above their 200-DMAs",
+            "source": "Economic Times"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "What will Delimitation Commission do? Who are the members and what's the controversy? Explained",
+            "source": "Mint"
+          },
+          {
+            "title": "Morocco sees India as key partner in Africa, says ambassador Mohamed Maliki",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Justice P Sam Koshy? Meet the new Chief Justice of Delhi High Court — Know about his career, education",
+            "source": "Mint"
+          },
+          {
+            "title": "Northwest India may see severe cold wave, fresh snowfall likely from Jan 2; IMD issues dense fog alert in these states",
+            "source": "Mint"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Steve Smith puts retirement rumours to rest, keen to help Australia retain BGT",
+            "source": "Times of India"
+          },
+          {
+            "title": "Amid Retirement Rumours, Steve Smith Makes Big India Test Tour Wish",
+            "source": "NDTV Sports"
+          },
+          {
+            "title": "Australia's Smith puts retirement rumours to rest, eyes India tour to retain BGT",
+            "source": "ANI News"
+          },
+          {
+            "title": "SS Rajamouli’s Varanasi Is Set to Release in 2027 Amid Recent Delay Rumours",
+            "source": "IGN India"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "BJP hits back at Rahul Gandhi, says past CECs also part of delimitation panel",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Defence Minister Rajnath Singh criticises Samajwadi Party and praises Yogi Adityanath ahead of 2027 Uttar Pradesh elections",
+            "source": "India Today"
+          },
+          {
+            "title": "'Day Not Far When PoK Becomes Part Of India Again': Union Minister Ashwini Vaishnaw",
+            "source": "News18"
+          },
+          {
+            "title": "‘Wishing you all a happy 2027’: PM Modi extends New Year greetings, prays for happiness, good health",
+            "source": "DD News"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 37,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 9,
+    "cna-asia": 20,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 1,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 9,
+    "gnews-newsminute": 3,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 16,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 24,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Month before avalanche, protest at ill-fated Gurez village had warned of danger",
+          "display": "Month before avalanche, protest at ill-fated Gurez village had warned of danger",
+          "original": "Month before avalanche, protest at ill-fated Gurez village had warned of danger",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Indian Express",
+                "title": "Month before avalanche, protest at ill-fated Gurez village had warned of danger",
+                "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPN0V1R21MMUNxVTJDVzBfa3l2Q0xkTmxlbHpHNTh0d2plLTFDLVlUN2RCY3gtVTdZaDRMRW1DbGpSLWxQemNMbXlGX0ZudjMwN0JYbTdlT3JpanlZNWF1Zmp5bkk5NmJEV0VzNUJHNlJEMTdwMGFJSk1TWWFRbXFiZHRJQVdSQlVYdnZ1NG9ZcDZqb2owZUZIcWNTczJwbVVXUVVhenJ1dy16LWx2NGfSAbQBQVVfeXFMUDJMX2I2RWJpM1U5SzVoSjRCcEU0R3dOd1VpQWJwSl9LNTI0eEpJSkJSdUpfcVVNYVBFZjBEUzAzY3NlXzl1amlBTWpybHNRSlpNXzFaRWxSS1hlT0RVSnVFNG5QMUl5eDBnb1BrN29fUjJQM0UteTB6eTNUSC1DTzIyaXBJN1JSa0ZQUU9wc1IzU1JiVnVuU1llWmI0MkNVczIxX1VfTE1PZGozWk9Eblh5Zkdo?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "India Today",
+                "title": "Gurez residents warned of avalanche, appealed to administration a month before",
+                "link": "https://www.indiatoday.in/india/story/gurez-avalanche-kills-65-after-villagers-sought-snow-barriers-3072979-2027-01-01?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Indian Express · India Today",
+          "sourceNames": [
+            "The Indian Express",
+            "India Today"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Indian Express Group",
+            "Living Media"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "protest"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPN0V1R21MMUNxVTJDVzBfa3l2Q0xkTmxlbHpHNTh0d2plLTFDLVlUN2RCY3gtVTdZaDRMRW1DbGpSLWxQemNMbXlGX0ZudjMwN0JYbTdlT3JpanlZNWF1Zmp5bkk5NmJEV0VzNUJHNlJEMTdwMGFJSk1TWWFRbXFiZHRJQVdSQlVYdnZ1NG9ZcDZqb2owZUZIcWNTczJwbVVXUVVhenJ1dy16LWx2NGfSAbQBQVVfeXFMUDJMX2I2RWJpM1U5SzVoSjRCcEU0R3dOd1VpQWJwSl9LNTI0eEpJSkJSdUpfcVVNYVBFZjBEUzAzY3NlXzl1amlBTWpybHNRSlpNXzFaRWxSS1hlT0RVSnVFNG5QMUl5eDBnb1BrN29fUjJQM0UteTB6eTNUSC1DTzIyaXBJN1JSa0ZQUU9wc1IzU1JiVnVuU1llWmI0MkNVczIxX1VfTE1PZGozWk9Eblh5Zkdo?oc=5",
+          "summary": "Gurez villagers urged their MLA to secure avalanche barriers weeks before the disaster.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Gurez villagers urged their MLA to secure avalanche barriers weeks before the disaster.",
+            "Weeks later, the village was buried under snow, leaving at least 65 people dead.",
+            "A video recorded on November 26 shows men from the village appealing to Gurez MLA Nazir Ahmad Gurezi to intervene and ensure that the long-pending work of installing avalanche protection structures is taken up."
+          ],
+          "readFrom": "India Today",
+          "more": [
+            [
+              "Standing below a largely barren mountain slope, they point towards the vulnerable stretch and recall previous avalanches that had claimed lives in the area.",
+              "The structures sought by the villagers are known as pit plates or avalanche snow barriers.",
+              "Installed on steep mountain slopes, these permanent structures help stabilise the snowpack and prevent large masses of snow from sliding down towards settlements."
+            ],
+            [
+              "According to local allegations, funds had already been released for the project, but the Jammu and Kashmir Forest Department had not issued the mandatory No Objection Certificate (NOC).",
+              "The Roads and Buildings Division in Gurez had also floated a tender for the work in August, but there is no clarity on what happened to the project thereafter.",
+              "The allegations have brought the focus on the apparent gap between the warnings issued by residents and the preventive measures taken on the ground."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPN0V1R21MMUNxVTJDVzBfa3l2Q0xkTmxlbHpHNTh0d2plLTFDLVlUN2RCY3gtVTdZaDRMRW1DbGpSLWxQemNMbXlGX0ZudjMwN0JYbTdlT3JpanlZNWF1Zmp5bkk5NmJEV0VzNUJHNlJEMTdwMGFJSk1TWWFRbXFiZHRJQVdSQlVYdnZ1NG9ZcDZqb2owZUZIcWNTczJwbVVXUVVhenJ1dy16LWx2NGfSAbQBQVVfeXFMUDJMX2I2RWJpM1U5SzVoSjRCcEU0R3dOd1VpQWJwSl9LNTI0eEpJSkJSdUpfcVVNYVBFZjBEUzAzY3NlXzl1amlBTWpybHNRSlpNXzFaRWxSS1hlT0RVSnVFNG5QMUl5eDBnb1BrN29fUjJQM0UteTB6eTNUSC1DTzIyaXBJN1JSa0ZQUU9wc1IzU1JiVnVuU1llWmI0MkNVczIxX1VfTE1PZGozWk9Eblh5Zkdo?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null,
+              "article": "https://indianexpress.com/article/india/gurez-avalanche-kashmir-protest-death-toll-rescue-operation-11029188/"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/story/gurez-avalanche-kills-65-after-villagers-sought-snow-barriers-3072979-2027-01-01?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202701/in-the-video--the-residents-said-their-demand-for-protective-barriers-had-been-pending-for-a-long-ti-01254637-16x9_0.png?VersionId=85VgTT23mtTib3CWlJKbG7uZKaF7KfpG"
+            }
+          ],
+          "published": "2027-01-01T05:37:09.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 15.8,
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: India Today",
+            "license": "publisher",
+            "pageUrl": "https://www.indiatoday.in/india/story/gurez-avalanche-kills-65-after-villagers-sought-snow-barriers-3072979-2027-01-01?utm_source=rss",
+            "query": "(the feed)",
+            "url": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202701/in-the-video--the-residents-said-their-demand-for-protective-barriers-had-been-pending-for-a-long-ti-01254637-16x9_0.png?VersionId=85VgTT23mtTib3CWlJKbG7uZKaF7KfpG",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Month before avalanche, protest at ill-fated Gurez village had warned of danger”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "2 Indian seafarers missing after oil tanker attacked in Strait of Hormuz",
+          "display": "Fire on an oil ship bound for Fujairah leaves three of the crew missing",
+          "original": "2 Indian seafarers missing after oil tanker attacked in Strait of Hormuz",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Business Standard",
+                "title": "2 Indian seafarers missing after oil tanker attacked in Strait of Hormuz",
+                "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQNHBZOHRQSlh4NVRDNDRRa2dkS2pWR3VCU1BfeFFtQkg1aWl0YlViTEdpeVlZNlZCR3dBY21MSkFlY1c0UWRTZ3FfY0xGdnZRSUlNMU5FaGVieF9nSWpOdVdveDRwNFNQV3FRU1VIaExaeWJzSkx6dVdLMXdTSFh1eTJxQTA4T2M5bWw3T3h5eHlOOFlfSEZJemJmNFAzd2VUX2NhNnpLekVmbHZ3NHRXa1UwZWxKX3VSTEk5QXBwWlRFQXBjdW9HMmZ2X1NSTDE0bzR30gHYAUFVX3lxTFB2WGl4cEo3bnI3ZDkxZm5DZ0JtNzhPa3lrZXBrY2trZURrR01KalNOTUl3QWxDdXZSN1NQeDNNMVdfQ2RtU1hPaWUxZ3ozcUxMWHFnakZRcnJuQVlvWEE3bXdNR21VSUdfRklTelNKeHJjUlJUVVlMN0h6b1VIZXV4Mmk2LUpCZzNZM3JFeFhweWgtcjRtaUdyRktTb0FaZjh2Wm14dzlzd012QjliYTZleFlyUklVRU4zU0pETDljVlJySVgyWlVmNDQtRDU4cEJGRHB5OGd2SA?oc=5",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "Two Indian seafarers missing after oil tanker attacked in Strait of Hormuz",
+                "link": "https://www.thehindu.com/news/national/two-indian-seafarers-missing-after-oil-tanker-attacked-in-strait-of-hormuz/article71877866.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Tribune",
+                "title": "Two Indian seafarers missing after Liberia-flagged oil tanker attacked near Strait of Hormuz: Shipping Minister Sonowal",
+                "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQTzhMRzdnRHAzNnptQlh1dXZIMk5YRVc3cjFsaDdHTW9wQ3dvekVrLXNLTGZiNkFXZzNVa3BZYi1DcVA5OUVlTWh2U2FCS3VYbFdCNDM5dzUweUo1UkJja1NSWFg4ZWVSWEgtZThxUDVvS3hVNXVyLTdjWjFxX05fVHpxRU12cE9jTEpOR0l3Vlhsa1ltZU0tck1mdS1tenI2TVhIaGRJdmVCM3V1eXVPTkN2NXlVUlVUSUJUQU93SG5CU1ZZejRYd1I4WU15NEhMbGQwT25FTnAzSFJNaUFSSVp6VWZQVzI5VFlzSWo2dk5uWFJMS1EzWGZ1M2NodTIzUmtTVEg1NDfSAfQBQVVfeXFMTktWUkFabUtQOU9EelNKRVVocENXUGU0aTRlUm5mdURaVkFFSEVtRmRnc29ocHhZeXpFTk9LUTF2QUNvZExyQ2IwekFnMG93SjBWUzVJNjFraG9NTWZSTGRCUnBTREVtMHBZZG5HRk91dWV6LVFKaTQxYTdBbE51RDFHOGFKNlJ2XzVublNQZEEtMXVpY0JxNnk0M1RuMVBQRVpXZ0cyanVYV05CVlhRS0FZb0hfX0tINWFrdV95SkR5VEdxTlU1S3NmeVdTUGgtWTBhamJtY2VaclliLWcwa0tfNFF3RjlZVm9QOHZCY0txb3pGTg?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "News18",
+                "title": "Two Indian Seafarers Among 3 Missing After Liberia-Flagged Oil Tanker Attacked In Hormuz",
+                "link": "https://www.news18.com/india/two-indian-seafarers-among-3-missing-after-liberia-flagged-oil-tanker-attacked-in-hormuz-ws-l-10491157.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; The Tribune reports it as somebody’s claim: “Two Indian seafarers missing after Liberia-flagged oil tanker attacked near Strait of Hormuz: Shipping…”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Business Standard · The Hindu · News18",
+          "sourceNames": [
+            "Business Standard",
+            "The Hindu",
+            "News18",
+            "The Tribune"
+          ],
+          "corroboration": 4,
+          "republishers": [],
+          "owners": [
+            "Business Standard Pvt Ltd",
+            "The Hindu Group (family-held)",
+            "Reliance Industries",
+            "The Tribune Trust"
+          ],
+          "ownerCount": 4,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQNHBZOHRQSlh4NVRDNDRRa2dkS2pWR3VCU1BfeFFtQkg1aWl0YlViTEdpeVlZNlZCR3dBY21MSkFlY1c0UWRTZ3FfY0xGdnZRSUlNMU5FaGVieF9nSWpOdVdveDRwNFNQV3FRU1VIaExaeWJzSkx6dVdLMXdTSFh1eTJxQTA4T2M5bWw3T3h5eHlOOFlfSEZJemJmNFAzd2VUX2NhNnpLekVmbHZ3NHRXa1UwZWxKX3VSTEk5QXBwWlRFQXBjdW9HMmZ2X1NSTDE0bzR30gHYAUFVX3lxTFB2WGl4cEo3bnI3ZDkxZm5DZ0JtNzhPa3lrZXBrY2trZURrR01KalNOTUl3QWxDdXZSN1NQeDNNMVdfQ2RtU1hPaWUxZ3ozcUxMWHFnakZRcnJuQVlvWEE3bXdNR21VSUdfRklTelNKeHJjUlJUVVlMN0h6b1VIZXV4Mmk2LUpCZzNZM3JFeFhweWgtcjRtaUdyRktTb0FaZjh2Wm14dzlzd012QjliYTZleFlyUklVRU4zU0pETDljVlJySVgyWlVmNDQtRDU4cEJGRHB5OGd2SA?oc=5",
+          "summary": "The consulate said search-and-rescue operations were underway and it was in contact with the authorities concerned and the ship management company to provide all possible assistance",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The consulate said search-and-rescue operations were underway and it was in contact with the authorities concerned and the ship management company to provide all possible assistance",
+            "“Firefighting and SAR operations are actively underway,” Union Shipping Minister Sarbananda Sonowal said in a post on X."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The latest incident comes days after an Indian seafarer was killed in an attack on another commercial vessel in the Strait of Hormuz.",
+              "Tudar Bellarmine Fernando died after the Antigua and Barbuda-flagged MV Ocean Freedom was targeted in a drone attack on Monday and diverted to the UAE.",
+              "The remaining 16 Indian seafarers onboard were safe, the Ministry of External Affairs (MEA) had said."
+            ],
+            [
+              "India had condemned the attack, saying repeated targeting of commercial vessels and seafarers was a matter of grave concern.",
+              "Commercial vessels have repeatedly been targeted since the U.S. and Israel launched strikes on Iran at the end of February.",
+              "The International Maritime Organisation reported more than 187 incidents of attacks against commercial vessels since March 1."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQNHBZOHRQSlh4NVRDNDRRa2dkS2pWR3VCU1BfeFFtQkg1aWl0YlViTEdpeVlZNlZCR3dBY21MSkFlY1c0UWRTZ3FfY0xGdnZRSUlNMU5FaGVieF9nSWpOdVdveDRwNFNQV3FRU1VIaExaeWJzSkx6dVdLMXdTSFh1eTJxQTA4T2M5bWw3T3h5eHlOOFlfSEZJemJmNFAzd2VUX2NhNnpLekVmbHZ3NHRXa1UwZWxKX3VSTEk5QXBwWlRFQXBjdW9HMmZ2X1NSTDE0bzR30gHYAUFVX3lxTFB2WGl4cEo3bnI3ZDkxZm5DZ0JtNzhPa3lrZXBrY2trZURrR01KalNOTUl3QWxDdXZSN1NQeDNNMVdfQ2RtU1hPaWUxZ3ozcUxMWHFnakZRcnJuQVlvWEE3bXdNR21VSUdfRklTelNKeHJjUlJUVVlMN0h6b1VIZXV4Mmk2LUpCZzNZM3JFeFhweWgtcjRtaUdyRktTb0FaZjh2Wm14dzlzd012QjliYTZleFlyUklVRU4zU0pETDljVlJySVgyWlVmNDQtRDU4cEJGRHB5OGd2SA?oc=5",
+              "source": "Business Standard",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.thehindu.com/news/national/two-indian-seafarers-missing-after-oil-tanker-attacked-in-strait-of-hormuz/article71877866.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/nxmhti/article71878602.ece/alternates/LANDSCAPE_1200/2026-10-06T130445Z_1863441662_RC2JXNAIVS32_RTRMADP_3_IRAN-CRISIS-HORMUZ.JPG"
+            },
+            {
+              "link": "https://www.news18.com/india/two-indian-seafarers-among-3-missing-after-liberia-flagged-oil-tanker-attacked-in-hormuz-ws-l-10491157.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2026/09/300x300_1788608924724-1200x800.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQTzhMRzdnRHAzNnptQlh1dXZIMk5YRVc3cjFsaDdHTW9wQ3dvekVrLXNLTGZiNkFXZzNVa3BZYi1DcVA5OUVlTWh2U2FCS3VYbFdCNDM5dzUweUo1UkJja1NSWFg4ZWVSWEgtZThxUDVvS3hVNXVyLTdjWjFxX05fVHpxRU12cE9jTEpOR0l3Vlhsa1ltZU0tck1mdS1tenI2TVhIaGRJdmVCM3V1eXVPTkN2NXlVUlVUSUJUQU93SG5CU1ZZejRYd1I4WU15NEhMbGQwT25FTnAzSFJNaUFSSVp6VWZQVzI5VFlzSWo2dk5uWFJMS1EzWGZ1M2NodTIzUmtTVEg1NDfSAfQBQVVfeXFMTktWUkFabUtQOU9EelNKRVVocENXUGU0aTRlUm5mdURaVkFFSEVtRmRnc29ocHhZeXpFTk9LUTF2QUNvZExyQ2IwekFnMG93SjBWUzVJNjFraG9NTWZSTGRCUnBTREVtMHBZZG5HRk91dWV6LVFKaTQxYTdBbE51RDFHOGFKNlJ2XzVublNQZEEtMXVpY0JxNnk0M1RuMVBQRVpXZ0cyanVYV05CVlhRS0FZb0hfX0tINWFrdV95SkR5VEdxTlU1S3NmeVdTUGgtWTBhamJtY2VaclliLWcwa0tfNFF3RjlZVm9QOHZCY0txb3pGTg?oc=5",
+              "source": "The Tribune",
+              "feedImage": null
+            }
+          ],
+          "published": "2027-01-01T02:09:42.000Z",
+          "topic": "world",
+          "section": "india",
+          "tier": "notable",
+          "score": 12.1,
+          "articlePhotoError": "Business Standard: the article declares no picture; The Tribune: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Fire on an oil ship bound for Fujairah leaves three of the crew missing”.",
+          "looked": [
+            {
+              "say": "The Liberia-flagged tanker MT Al Faya, with 13 Indians in its crew, was hit in the Strait of Hormuz on December 31, 2026; three of the crew are missing, two of them Indians.",
+              "from": [
+                "https://www.deccanherald.com/world/west-asia/two-indian-seafarers-missing-after-oil-tanker-attacked-in-strait-of-hormuz-4273910",
+                "https://www.etvbharat.com/en/bharat/two-indian-seafarers-missing-after-oil-tanker-attacked-in-strait-of-hormuz-enn27010100109"
+              ]
+            },
+            {
+              "say": "On December 28, 2026 an Indian sailor was killed when a drone hit another ship, the MV Ocean Freedom, in the Strait of Hormuz.",
+              "from": [
+                "https://www.business-standard.com/world-news/2-indian-seafarers-missing-after-oil-tanker-attacked-in-strait-of-hormuz-127010100007_1.html",
+                "https://www.thehansindia.com/news/international/two-indian-seafarers-missing-after-oil-tanker-attacked-in-strait-of-hormuz-1158220"
+              ]
+            },
+            {
+              "say": "The Al Faya was heading for Fujairah when something struck it on December 31, and a fire had to be fought on board while the sea was searched.",
+              "from": [
+                "https://www.aninews.in/news/world/middle-east/two-indian-seafarers-missing-after-liberia-flagged-oil-tanker-attacked-near-strait-of-hormuz-shipping-minister-sonowal20270101025128/",
+                "https://www.thedailyjagran.com/world/news/liberia-flagged-oil-tanker-hit-by-projectile-near-hormuz-2-indian-sailors-among-3-crew-members-missing-10342083"
+              ]
+            }
+          ],
+          "revised": 9,
+          "theirHeadline": "2 Indian seafarers missing after oil tanker attacked in Strait of Hormuz",
+          "ownHeadline": true,
+          "ours": "The MT Al Faya had 13 Indians in its crew, and a third person is missing as well.",
+          "coverLine": "Missing near Hormuz",
+          "hook": "Two Indian sailors disappeared when a tanker was hit near Hormuz.",
+          "send": "someone with family at sea",
+          "told": [
+            "The Al Faya was bound for Fujairah on December 31, with 13 Indians in its crew, when something struck it.",
+            "Fire broke out, and as it was fought the sea was searched for them and one more of the crew.",
+            "Just days earlier a drone had killed another Indian sailor in the same waters.",
+            "The first reports do not say who was behind it, but ships there have been attacked 187 times since March."
+          ],
+          "toldAt": "2027-01-01T02:45:38.616Z",
+          "whole": {
+            "news": "The Al Faya was bound for Fujairah on December 31, with 13 Indians in its crew, when something struck it.",
+            "matters": "Just days earlier a drone had killed another Indian sailor in the same waters."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "Fujairah",
+              "kind": "map",
+              "map": "world",
+              "marks": [
+                {
+                  "id": "ae",
+                  "label": "Strait of Hormuz",
+                  "ll": [
+                    26.4,
+                    56.5
+                  ]
+                }
+              ]
+            },
+            {
+              "say": 2,
+              "word": "searched",
+              "kind": "people",
+              "parts": [
+                {
+                  "n": 2,
+                  "label": "Indians"
+                },
+                {
+                  "n": 1,
+                  "label": "from elsewhere"
+                }
+              ],
+              "total": 3
+            },
+            {
+              "say": 3,
+              "word": "drone",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "December 28",
+                  "t": "An Indian sailor is killed"
+                },
+                {
+                  "y": "December 31",
+                  "t": "Two more are missing"
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "187",
+              "kind": "number",
+              "big": "187",
+              "small": "attacks on ships since March",
+              "icon": "ship"
+            }
+          ],
+          "pagesAt": "2027-01-01T02:45:26.246Z",
+          "picturePages": [
+            "now:https://www.deccanherald.com/world/west-asia/two-indian-seafarers-missing-after-oil-tanker-attacked-in-strait-of-hormuz-4273910",
+            "now:https://www.etvbharat.com/en/bharat/two-indian-seafarers-missing-after-oil-tanker-attacked-in-strait-of-hormuz-enn27010100109",
+            "now:https://thefederal.com/category/news/two-indian-seafarers-missing-oil-tanker-attacked-in-strait-of-hormuz-268107",
+            "now:https://www.thehansindia.com/news/international/two-indian-seafarers-missing-after-oil-tanker-attacked-in-strait-of-hormuz-1158220",
+            "now:https://www.thedailyjagran.com/world/news/liberia-flagged-oil-tanker-hit-by-projectile-near-hormuz-2-indian-sailors-among-3-crew-members-missing-10342083",
+            "now:https://www.business-standard.com/world-news/2-indian-seafarers-missing-after-oil-tanker-attacked-in-strait-of-hormuz-127010100007_1.html"
+          ],
+          "moving": {
+            "at": "2027-01-01T02:57:25.449Z",
+            "made": "india-2-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTQ0MmM5YjQwLTA1NjAtMTFmMi1hZGU5LTMxODg2YmY4ZTc3ZC5qcGc=",
+              "page": "https://www.tribuneindia.com/news/indian-seafarers-missing/two-indian-seafarers-missing-after-liberia-flagged-oil-tanker-attacked-near-strait-of-hormuz-shipping-minister-sonowal"
+            },
+            {
+              "url": "https://images.timesnownews.com/thumb/msid-156745941,thumbsize-1920090,width-1280,height-720,resizemode-75/156745941.jpg",
+              "page": "https://www.timesnownews.com/world/middle-east/oil-tanker-carrying-13-indians-hit-near-strait-of-hormuz-2-seafarers-missing-article-156745941"
+            },
+            {
+              "url": "https://media.assettype.com/deccanherald%2F2026-12-31%2Fewpmwuxa%2Ffile8952cw5mzno11ii1wdxe.jpg?rect=0%2C0%2C600%2C315&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop",
+              "page": "https://www.deccanherald.com/world/west-asia/two-indian-seafarers-missing-after-oil-tanker-attacked-in-strait-of-hormuz-4273910"
+            }
+          ],
+          "carriedFrom": "2027-01-01 india-4",
+          "addedAt": "2027-01-01T07:03:38.948Z"
+        },
+        {
+          "headline": "2026 hottest year for India since 1901, breaks 2024 record: IMD",
+          "display": "2026 breaks the 2024 heat record, with a warm January to come",
+          "original": "2026 hottest year for India since 1901, breaks 2024 record: IMD",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Indian Express",
+                "title": "2026 hottest year for India since 1901, breaks 2024 record: IMD",
+                "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOSkVPdV81Vm5ZNkhUVS0xbVNFRmt2clhMZzNNVXBKdkJyWGE3UjNocDFKdVFBejJ3WmJCZ05MVEthRGhLNWp5WUVqaFpDd3p0Z2hJN3k1aU1GSDE4NnRwLV9PUmtrc2hSUlJJYm1vOG1QVXE5MVlNN2VaejZKME9qbWdYM1JXTUF3U2VreNIBkwFBVV95cUxPSWZYdUFWTjN1enZNcWUyWi1lLUJKcVZnT2pEN3hPNjRucGhycXh1TkYtVVFHdmNGT051QzdaUmxnZFVnOElnU2ZOQXh6LXI3QmFyNXJydmctWmlENE9Ob0xudUxPc1JJbEVvNmJGT18yWFlpZlhjQzVhTm9paGhJWFJMMVlSc3g5MWpHRGhDdjU0QkE?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "2026 was India's hottest year since 1901, says IMD; January to remain warmer than normal",
+                "link": "https://www.deccanherald.com/india/2026-was-indias-hottest-year-since-1901-says-imd-january-to-remain-warmer-than-normal-4273778",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Indian Express · Deccan Herald",
+          "sourceNames": [
+            "The Indian Express",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Indian Express Group",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "a first, a record or a largest",
+            "it happened where the readers are"
+          ],
+          "sharePick": true,
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOSkVPdV81Vm5ZNkhUVS0xbVNFRmt2clhMZzNNVXBKdkJyWGE3UjNocDFKdVFBejJ3WmJCZ05MVEthRGhLNWp5WUVqaFpDd3p0Z2hJN3k1aU1GSDE4NnRwLV9PUmtrc2hSUlJJYm1vOG1QVXE5MVlNN2VaejZKME9qbWdYM1JXTUF3U2VreNIBkwFBVV95cUxPSWZYdUFWTjN1enZNcWUyWi1lLUJKcVZnT2pEN3hPNjRucGhycXh1TkYtVVFHdmNGT051QzdaUmxnZFVnOElnU2ZOQXh6LXI3QmFyNXJydmctWmlENE9Ob0xudUxPc1JJbEVvNmJGT18yWFlpZlhjQzVhTm9paGhJWFJMMVlSc3g5MWpHRGhDdjU0QkE?oc=5",
+          "summary": "After a warm December, the temperature in January too will be \"above normal\" for most of the country barring Punjab and Haryana in the north west and parts of east India.",
+          "summaryFrom": "article",
+          "details": [
+            "After a warm December, the temperature in January too will be \"above normal\" for most of the country barring Punjab and Haryana in the north west and parts of east India.",
+            "The southern states including Karnataka are expected to experience a warm January when day temperatures will be high and nights won't cool.",
+            "The annual average temperature in 2026 was 0.67 degrees Celsius above normal, making it the hottest year since 1901."
+          ],
+          "readFrom": "Deccan Herald",
+          "more": [
+            [
+              "A longer spell of cold wave days in January would be unlikely in most states and union territories except parts of Ladakh and isolated areas of east India, the weather agency said while sharing the January weather forecast and outlook for the next three months.",
+              "The temperature rise was maximum in the post-monsoon months of Oct-Nov-Dec due to the El Nino.",
+              "The previous four hottest years on record were 2024 (0.65 degrees C higher), 2016 (0.54 C), 2009 (0.40 C) and 2010 (0.39 C)."
+            ],
+            [
+              "All five hottest years occurred within the last two decades signalling how India is getting warmer in recent years because of climate change.",
+              "A region-wise analysis shows that in south peninsular India, the day-time temperature and mean temperature were the highest since 1901, whereas the night-time temperature was the sixth highest.",
+              "For the rest of the country, the cold wave days will either be less than normal or what normally happens every year."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOSkVPdV81Vm5ZNkhUVS0xbVNFRmt2clhMZzNNVXBKdkJyWGE3UjNocDFKdVFBejJ3WmJCZ05MVEthRGhLNWp5WUVqaFpDd3p0Z2hJN3k1aU1GSDE4NnRwLV9PUmtrc2hSUlJJYm1vOG1QVXE5MVlNN2VaejZKME9qbWdYM1JXTUF3U2VreNIBkwFBVV95cUxPSWZYdUFWTjN1enZNcWUyWi1lLUJKcVZnT2pEN3hPNjRucGhycXh1TkYtVVFHdmNGT051QzdaUmxnZFVnOElnU2ZOQXh6LXI3QmFyNXJydmctWmlENE9Ob0xudUxPc1JJbEVvNmJGT18yWFlpZlhjQzVhTm9paGhJWFJMMVlSc3g5MWpHRGhDdjU0QkE?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null,
+              "article": "https://indianexpress.com/article/india/india-hottest-year-2026-imd-report-11028959/"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/2026-was-indias-hottest-year-since-1901-says-imd-january-to-remain-warmer-than-normal-4273778",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2026-12-31/1ab42px7/istockphoto-1628053299-612x612.jpg"
+            }
+          ],
+          "published": "2027-01-01T01:30:38.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 9.4,
+          "articlePhotoError": "The Indian Express: HTTP 403",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “2026 breaks the 2024 heat record, with a warm January to come”.",
+          "theirHeadline": "2026 hottest year for India since 1901, breaks 2024 record: IMD",
+          "ownHeadline": true,
+          "revised": 7,
+          "ours": "It was 0.67 degrees above normal across India, and the five hottest years have all come in the last two decades.",
+          "looked": [
+            {
+              "say": "India's average temperature in 2026 was 0.67 degrees above normal, the most since 1901 and past the 0.65 of 2024, the weather department said on December 31.",
+              "from": [
+                "https://www.deccanherald.com/india/2026-was-indias-hottest-year-since-1901-says-imd-january-to-remain-warmer-than-normal-4273778",
+                "https://www.sentinelassam.com/north-east-india-news/assam-news/india-records-warmest-year-in-2026-temperature-067c-above-normal"
+              ]
+            },
+            {
+              "say": "October to December 2026 was 0.87 degrees above normal, further above it than summer or any other season of the year.",
+              "from": [
+                "https://www.siasat.com/2026-indias-warmest-year-since-1901-imd-3611316/",
+                "https://navhindtimes.in/national-news/2026-was-indias-warmest-year-since-1901-says-imd/"
+              ]
+            },
+            {
+              "say": "India's rain in 2026 was 86 per cent of a normal year's, the sixth lowest since 1901.",
+              "from": [
+                "https://www.siasat.com/2026-indias-warmest-year-since-1901-imd-3611316/",
+                "https://udayavani.com/national/2026-warmest-year-for-india-since-1901-imd-831146?lang=en"
+              ]
+            }
+          ],
+          "coverLine": "Hottest since 1901",
+          "hook": "India sweated through 2026, its hottest year since 1901.",
+          "ask": "Was it hotter where you live?",
+          "send": "someone who felt the heat",
+          "told": [
+            "The country was 0.67 degrees warmer than normal, just past the record 2024 had set.",
+            "But summer was not the oddest part: October to December was 0.87 degrees too warm.",
+            "It was dry as well, with the sixth lowest rain in all those years.",
+            "January brings no rest, because most of India is forecast to be warmer than usual again."
+          ],
+          "toldAt": "2027-01-01T02:44:38.721Z",
+          "whole": {
+            "news": "The country was 0.67 degrees warmer than normal, just past the record 2024 had set.",
+            "matters": "January brings no rest, because most of India is forecast to be warmer than usual again."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "past",
+              "kind": "bars",
+              "title": "Degrees above normal",
+              "items": [
+                {
+                  "label": "2024",
+                  "n": 0.65
+                },
+                {
+                  "label": "2026",
+                  "n": 0.67
+                }
+              ]
+            },
+            {
+              "say": 2,
+              "word": "October",
+              "kind": "bars",
+              "title": "Degrees above normal, 2026",
+              "items": [
+                {
+                  "label": "The whole year",
+                  "n": 0.67
+                },
+                {
+                  "label": "October to December",
+                  "n": 0.87
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "sixth",
+              "kind": "number",
+              "big": "86%",
+              "small": "of the rain of a normal year",
+              "icon": "cloud-rain"
+            },
+            {
+              "say": 4,
+              "word": "most",
+              "kind": "number",
+              "big": "January",
+              "small": "warmer again for most of India",
+              "icon": "thermometer"
+            }
+          ],
+          "pagesAt": "2027-01-01T02:45:38.526Z",
+          "picturePages": [
+            "now:https://www.siasat.com/2026-indias-warmest-year-since-1901-imd-3611316/",
+            "now:https://www.deccanherald.com/india/2026-was-indias-hottest-year-since-1901-says-imd-january-to-remain-warmer-than-normal-4273778",
+            "now:https://nenow.in/top-news/india-records-warmest-year-in-2026-since-1901-breaks-2024-record-imd.html",
+            "now:https://kashmirreader.com/2027/01/01/2026-warmest-year-for-india-since-1901-breaks-2024-record-says-imd/",
+            "https://www.timeout.com/india/news/delhi-sees-warmest-night-in-14-years-where-indias-heat-is-hitting-hardest-052226",
+            "https://dailypioneer.com/news/delhi-records-hottest-may-day-in-2-years",
+            "https://dailytips.in/culture/india-heatwave-delhi-43-degrees-hottest-may-day-power-demand-record-2026/"
+          ],
+          "moving": {
+            "at": "2027-01-01T03:03:28.358Z",
+            "made": "india-3-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://media.timeout.com/images/106407711/image.jpg",
+              "page": "https://www.timeout.com/india/news/delhi-sees-warmest-night-in-14-years-where-indias-heat-is-hitting-hardest-052226",
+              "file": true
+            },
+            {
+              "url": "https://media.assettype.com/dailypioneer%2Fimport%2Fuploads%2F2026%2Fstory%2Fimages%2Fbig%2Fdelhi-records-hottest-may-day-in-2-years-2026-05-19.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+              "page": "https://dailypioneer.com/news/delhi-records-hottest-may-day-in-2-years",
+              "file": true
+            },
+            {
+              "url": "https://dailytips.in/wp-content/uploads/2026/06/india-heatwave-delhi-43-degrees-featured-optimized.webp",
+              "page": "https://dailytips.in/culture/india-heatwave-delhi-43-degrees-hottest-may-day-power-demand-record-2026/",
+              "file": true
+            }
+          ],
+          "carriedFrom": "2027-01-01 india-8",
+          "addedAt": "2027-01-01T07:03:43.111Z"
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Month before avalanche, protest at ill-fated Gurez village had warned of danger",
+          "files": [
+            "data/editions/2027-01-01-midday/india/1/slide-1.jpg",
+            "data/editions/2027-01-01-midday/india/1/slide-2.jpg",
+            "data/editions/2027-01-01-midday/india/1/slide-3.jpg",
+            "data/editions/2027-01-01-midday/india/1/slide-4.jpg",
+            "data/editions/2027-01-01-midday/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2027-01-01-midday/india/1/slide-1.jpg",
+          "small": "data/editions/2027-01-01-midday/india/1/small.jpg",
+          "drawn": "2027-01-01T07:03:00.821Z",
+          "alts": "data/editions/2027-01-01-midday/india/1/alt.json",
+          "caption": "data/editions/2027-01-01-midday/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Fire on an oil ship bound for Fujairah leaves three of the crew missing",
+          "files": [
+            "data/editions/2027-01-01-midday/india/2/slide-1.jpg",
+            "data/editions/2027-01-01-midday/india/2/slide-2.jpg",
+            "data/editions/2027-01-01-midday/india/2/slide-3.jpg",
+            "data/editions/2027-01-01-midday/india/2/slide-4.jpg",
+            "data/editions/2027-01-01-midday/india/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2027-01-01-midday/india/2/slide-1.jpg",
+          "small": "data/editions/2027-01-01-midday/india/2/small.jpg",
+          "drawn": "2027-01-01T07:03:43.035Z",
+          "alts": "data/editions/2027-01-01-midday/india/2/alt.json",
+          "caption": "data/editions/2027-01-01-midday/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-2-moving",
+          "of": "india-2",
+          "story": "Fire on an oil ship bound for Fujairah leaves three of the crew missing",
+          "files": [
+            "data/editions/2027-01-01-midday/india/2/moving.mp4"
+          ],
+          "cover": "data/editions/2027-01-01-midday/india/2/moving-cover.jpg",
+          "poster": "data/editions/2027-01-01-midday/india/2/moving-cover.jpg",
+          "small": "data/editions/2027-01-01-midday/india/2/moving-cover-small.jpg",
+          "caption": "data/editions/2027-01-01-midday/caption-india-2-moving.txt",
+          "alts": "",
+          "coverKey": "1|Missing near Hormuz",
+          "drawn": "2027-01-01T02:57:25.449Z",
+          "seconds": 34,
+          "checked": null,
+          "motion": {
+            "made": "2027-01-01T02:57:25.449Z",
+            "script": "The MT Al Faya had 13 Indians in its crew, and a third person is missing as well.",
+            "headline": "Fire on an oil ship bound for Fujairah leaves three of the crew missing",
+            "figures": [
+              "13"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 25,
+            "signOff": "Follow us for more.",
+            "asked": "[null,null,null]",
+            "pagesAt": "2027-01-01T02:45:26.246Z",
+            "send": "someone with family at sea",
+            "better": [
+              "A photograph set on a sentence is never held back into the next one",
+              "A place is written only on a photograph known to be of there",
+              "That nobody was reported hurt is said with by when, on the cards and in the caption too",
+              "The opening line says where it was, or who it is about",
+              "A page that is a list of many things gives no photograph"
+            ],
+            "measured": {
+              "shot": 2.83,
+              "wpm": 169,
+              "sharp": 800,
+              "asks": 2,
+              "mine": 0.48,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 2.14,
+              "quiet": false
+            },
+            "hook": "Two Indian sailors disappeared when a tanker was hit near Hormuz.",
+            "strap": {
+              "where": "Fujairah",
+              "on": 1,
+              "opens": 0
+            },
+            "heard": 0.99,
+            "look": "top",
+            "mood": "alarm",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.9,
+                3
+              ],
+              [
+                7.8,
+                1
+              ],
+              [
+                10.2,
+                2
+              ],
+              [
+                12.9,
+                0
+              ],
+              [
+                15,
+                4
+              ],
+              [
+                17.1,
+                4
+              ],
+              [
+                19.4,
+                5
+              ],
+              [
+                21.3,
+                5
+              ],
+              [
+                23.2,
+                1
+              ],
+              [
+                25.2,
+                1
+              ],
+              [
+                27.2,
+                6
+              ],
+              [
+                29.1,
+                6
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              5.3,
+              12.9,
+              18.4,
+              23.2
+            ],
+            "narration": "Two Indian sailors disappeared when a tanker was hit near Hormuz. The Al Faya was bound for Fujairah on December 31, with 13 Indians in its crew, when something struck it. Fire broke out, and as it was fought the sea was searched for them and one more of the crew. Just days earlier a drone had killed another Indian sailor in the same waters. The first reports do not say who was behind it, but ships there have been attacked 187 times since March.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "Fujairah",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "ae",
+                    "label": "Strait of Hormuz",
+                    "ll": [
+                      26.4,
+                      56.5
+                    ]
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "searched",
+                "kind": "people",
+                "parts": [
+                  {
+                    "n": 2,
+                    "label": "Indians"
+                  },
+                  {
+                    "n": 1,
+                    "label": "from elsewhere"
+                  }
+                ],
+                "total": 3
+              },
+              {
+                "say": 3,
+                "word": "drone",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "December 28",
+                    "t": "An Indian sailor is killed"
+                  },
+                  {
+                    "y": "December 31",
+                    "t": "Two more are missing"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "187",
+                "kind": "number",
+                "big": "187",
+                "small": "attacks on ships since March",
+                "icon": "ship"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTQ0MmM5YjQwLTA1NjAtMTFmMi1hZGU5LTMxODg2YmY4ZTc3ZC5qcGc=",
+                "pageUrl": "https://www.tribuneindia.com/news/indian-seafarers-missing/two-indian-seafarers-missing-after-liberia-flagged-oil-tanker-attacked-near-strait-of-hormuz-shipping-minister-sonowal",
+                "look": "b24d6379f8e8f0f0",
+                "middle": "738ec9f9f8e8b2b0"
+              },
+              {
+                "url": "https://images.timesnownews.com/thumb/msid-156745941,thumbsize-1920090,width-1280,height-720,resizemode-75/156745941.jpg",
+                "pageUrl": "https://www.timesnownews.com/world/middle-east/oil-tanker-carrying-13-indians-hit-near-strait-of-hormuz-2-seafarers-missing-article-156745941",
+                "look": "2b477377ed3f1fdf",
+                "middle": "6586e363d6bb393d"
+              },
+              {
+                "url": "https://media.assettype.com/deccanherald%2F2026-12-31%2Fewpmwuxa%2Ffile8952cw5mzno11ii1wdxe.jpg?rect=0%2C0%2C600%2C315&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop",
+                "pageUrl": "https://www.deccanherald.com/world/west-asia/two-indian-seafarers-missing-after-oil-tanker-attacked-in-strait-of-hormuz-4273910",
+                "look": "030fbd3365ce0e00",
+                "middle": "024ffe70429e8c40"
+              }
+            ],
+            "ear": {
+              "heard": 0.976,
+              "bad": []
+            },
+            "tries": 1
+          }
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "2026 breaks the 2024 heat record, with a warm January to come",
+          "files": [
+            "data/editions/2027-01-01-midday/india/3/slide-1.jpg",
+            "data/editions/2027-01-01-midday/india/3/slide-2.jpg",
+            "data/editions/2027-01-01-midday/india/3/slide-3.jpg",
+            "data/editions/2027-01-01-midday/india/3/slide-4.jpg",
+            "data/editions/2027-01-01-midday/india/3/slide-5.jpg"
+          ],
+          "cover": "data/editions/2027-01-01-midday/india/3/slide-1.jpg",
+          "small": "data/editions/2027-01-01-midday/india/3/small.jpg",
+          "drawn": "2027-01-01T07:03:47.750Z",
+          "alts": "data/editions/2027-01-01-midday/india/3/alt.json",
+          "caption": "data/editions/2027-01-01-midday/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "india-3-moving",
+          "of": "india-3",
+          "story": "2026 breaks the 2024 heat record, with a warm January to come",
+          "files": [
+            "data/editions/2027-01-01-midday/india/3/moving.mp4"
+          ],
+          "cover": "data/editions/2027-01-01-midday/india/3/moving-cover.jpg",
+          "poster": "data/editions/2027-01-01-midday/india/3/moving-cover.jpg",
+          "small": "data/editions/2027-01-01-midday/india/3/moving-cover-small.jpg",
+          "caption": "data/editions/2027-01-01-midday/caption-india-3-moving.txt",
+          "alts": "",
+          "coverKey": "1|Hottest since 1901",
+          "drawn": "2027-01-01T03:03:28.358Z",
+          "seconds": 31,
+          "checked": null,
+          "motion": {
+            "made": "2027-01-01T03:03:28.358Z",
+            "script": "It was 0.67 degrees above normal across India, and the five hottest years have all come in the last two decades.",
+            "headline": "2026 breaks the 2024 heat record, with a warm January to come",
+            "figures": [
+              "0.67"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 25,
+            "signOff": "Was it hotter where you live?",
+            "asked": "[null,null,null]",
+            "pagesAt": "2027-01-01T02:45:38.526Z",
+            "send": "someone who felt the heat",
+            "better": [
+              "A photograph set on a sentence is never held back into the next one",
+              "A place is written only on a photograph known to be of there",
+              "That nobody was reported hurt is said with by when, on the cards and in the caption too",
+              "The opening line says where it was, or who it is about",
+              "A page that is a list of many things gives no photograph"
+            ],
+            "measured": {
+              "shot": 3.1,
+              "wpm": 151,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.61,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 1.57,
+              "quiet": false
+            },
+            "hook": "India sweated through 2026, its hottest year since 1901.",
+            "heard": 0.9466666666666667,
+            "look": "paper",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                5.2,
+                1
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                9.1,
+                3
+              ],
+              [
+                12.2,
+                2
+              ],
+              [
+                14.1,
+                4
+              ],
+              [
+                16.6,
+                4
+              ],
+              [
+                19.4,
+                5
+              ],
+              [
+                21.5,
+                5
+              ],
+              [
+                23.6,
+                6
+              ],
+              [
+                26.3,
+                6
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              5.5,
+              12.2,
+              18,
+              22.2
+            ],
+            "narration": "India sweated through 2026, its hottest year since 1901. The country was 0.67 degrees warmer than normal, just past the record 2024 had set. But summer was not the oddest part: October to December was 0.87 degrees too warm. It was dry as well, with the sixth lowest rain in all those years. January brings no rest, because most of India is forecast to be warmer than usual again.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "past",
+                "kind": "bars",
+                "title": "Degrees above normal",
+                "items": [
+                  {
+                    "label": "2024",
+                    "n": 0.65
+                  },
+                  {
+                    "label": "2026",
+                    "n": 0.67
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "October",
+                "kind": "bars",
+                "title": "Degrees above normal, 2026",
+                "items": [
+                  {
+                    "label": "The whole year",
+                    "n": 0.67
+                  },
+                  {
+                    "label": "October to December",
+                    "n": 0.87
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "sixth",
+                "kind": "number",
+                "big": "86%",
+                "small": "of the rain of a normal year",
+                "icon": "cloud-rain"
+              },
+              {
+                "say": 4,
+                "word": "most",
+                "kind": "number",
+                "big": "January",
+                "small": "warmer again for most of India",
+                "icon": "thermometer"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://media.timeout.com/images/106407711/image.jpg",
+                "pageUrl": "https://www.timeout.com/india/news/delhi-sees-warmest-night-in-14-years-where-indias-heat-is-hitting-hardest-052226",
+                "look": "7f5f5f1f1f195bb5",
+                "middle": "bf3f1f3f3f3c3c77",
+                "file": true
+              },
+              {
+                "url": "https://media.assettype.com/dailypioneer%2Fimport%2Fuploads%2F2026%2Fstory%2Fimages%2Fbig%2Fdelhi-records-hottest-may-day-in-2-years-2026-05-19.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+                "pageUrl": "https://dailypioneer.com/news/delhi-records-hottest-may-day-in-2-years",
+                "look": "80a2a61c1ada4a6b",
+                "middle": "20a1c337149999cc",
+                "file": true
+              },
+              {
+                "url": "https://dailytips.in/wp-content/uploads/2026/06/india-heatwave-delhi-43-degrees-featured-optimized.webp",
+                "pageUrl": "https://dailytips.in/culture/india-heatwave-delhi-43-degrees-hottest-may-day-power-demand-record-2026/",
+                "look": "0787870f0f8a0b03",
+                "middle": "0707231f1fd90901",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 0.957,
+              "bad": []
+            },
+            "tries": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "UN mandate in Lebanon ends: Peacekeeping forces to withdraw after nearly 50 years",
+          "display": "UN mandate in Lebanon ends: Peacekeeping forces to withdraw after nearly 50 years",
+          "original": "UN mandate in Lebanon ends: Peacekeeping forces to withdraw after nearly 50 years",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "France 24",
+                "title": "UN mandate in Lebanon ends: Peacekeeping forces to withdraw after nearly 50 years",
+                "link": "https://www.france24.com/en/video/20261231-un-mandate-in-lebanon-ends-peacekeeing-forces-to-withdraw-after-nearly-50-years",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Devon Live",
+                "title": "After nearly 50 years it's time for this hack to move over",
+                "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPbEdYOUUydU9OeU43M3NacEpFZ2VHeFI2WE5NUWlLQ3p3UjFCVDFQd1BTcmpweEUzTHJoMW43SDB4RUhGUXRrbWEtckdwMXBfakJucDJ0VllJODhNdVhHMVRjUENrSnZ6VW1zYjBQUEFILTdLQnJuX0ZLU3RqYWR0MVVR?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "France 24 · Devon Live",
+          "sourceNames": [
+            "France 24",
+            "Devon Live"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Government of France (France Médias Monde)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "FR"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat"
+          ],
+          "passOn": true,
+          "link": "https://www.france24.com/en/video/20261231-un-mandate-in-lebanon-ends-peacekeeing-forces-to-withdraw-after-nearly-50-years",
+          "summary": "UN Secretary-General Antonio Guterres praised the work of the United Nations Interim Force in Lebanon (UNIFIL) on Wednesday, saying the peacekeeping mission had \"saved countless lives\" ahead of its mandate expiration Thursday.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "UN Secretary-General Antonio Guterres praised the work of the United Nations Interim Force in Lebanon (UNIFIL) on Wednesday, saying the peacekeeping mission had \"saved countless lives\" ahead of its mandate expiration Thursday.",
+            "UNIFIL has around 7,500 personnel and a total of 72 countries have contributed to the force which was deployed in 1978 to act as a buffer with Israel."
+          ],
+          "feedImage": "https://s.france24.com/media/display/aaacc150-0525-11f2-9e60-59ec80bf33d0/w:1024/p:16x9/EN-20261231-140550-140733-CS.jpg",
+          "sources": [
+            {
+              "link": "https://www.france24.com/en/video/20261231-un-mandate-in-lebanon-ends-peacekeeing-forces-to-withdraw-after-nearly-50-years",
+              "source": "France 24",
+              "feedImage": "https://s.france24.com/media/display/aaacc150-0525-11f2-9e60-59ec80bf33d0/w:1024/p:16x9/EN-20261231-140550-140733-CS.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPbEdYOUUydU9OeU43M3NacEpFZ2VHeFI2WE5NUWlLQ3p3UjFCVDFQd1BTcmpweEUzTHJoMW43SDB4RUhGUXRrbWEtckdwMXBfakJucDJ0VllJODhNdVhHMVRjUENrSnZ6VW1zYjBQUEFILTdLQnJuX0ZLU3RqYWR0MVVR?oc=5",
+              "source": "Devon Live",
+              "feedImage": null,
+              "article": "https://www.devonlive.com/news/devon-news/after-nearly-50-years-its-11298028"
+            }
+          ],
+          "published": "2027-01-01T06:03:01.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 9.05,
+          "articlePhotoError": "France 24: HTTP 403; Devon Live: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “UN mandate in Lebanon ends: Peacekeeping forces to withdraw after nearly 50 years”."
+        },
+        {
+          "headline": "Taiwan’s Lai calls for peace with China as Xi urges reunification",
+          "display": "Taiwan’s Lai calls for peace with China as Xi urges reunification",
+          "original": "Taiwan’s Lai calls for peace with China as Xi urges reunification",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "AP News",
+                "title": "Taiwan’s Lai calls for peace with China as Xi urges reunification",
+                "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQWjE2YmpnZFBNNVdjX3dtYjU2SVJUUjF0WFJjbHZGMl9LNTEwZkJQMkNkcEFwNUlTSXlXcEhOOU1GWnljMTBFLTV5blhfVGhXd3ptWjJGS3h2bE9vTEV3S2o0NzhpcEdmTVNPUEtMQ3lJM2tsdjBpam9HemNrQlRoVlVIdThqQlZZaUxDTWFVdUd5ZG1PMG5yOURxV0Q2SDQ?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "China’s Xi urges Taiwanese to support ‘reunification’ in New Year address",
+                "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPOFR6Y2VCOE9Zci0wUklKMjBpLUJpZkZ0ZmRPT0JFcmprWUtEMkZhM2JPa2VoUkkzdWR3akVQbTNsWlVFZUVWTnNyWXdKQ2ZzWGlWbkpYend3ZTNwYTVWTHdnYzBSTWlSTWR3ZXZ5QjVSb0hKTXhfbENjdG9fTzNJQlRHUGxaeTFHcFN0b2dNQ0Q1dmRTSmx1ajZkLVlxNlFsVVV5Znp6RTkySmw4UG44NlB30gG3AUFVX3lxTE9wcVNnMEMyczN1TExZYjRQRVFIaXQ1THc1LTZyRHpOR01ySjdFY3pIaVpWYzRSaEhCc0VRNGtsLU1nRzlfYTMzam12dmJtcGpHcUxsWFBWOFNtOFNlM1BoWFdXdTBTTml5T0lGZkEwLVVtTUNVdGJxLTVhWkdOb09nMlBrUVp6SlplOWR5LVdwZFhqNnd1TVU0TUpWUkg2dk1pRXV1bzlWZWprTjY4TWxkVmlWWTBkbw?oc=5",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · Al Jazeera",
+          "sourceNames": [
+            "AP News",
+            "Al Jazeera"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "Government of Qatar"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "QA"
+          ],
+          "fundings": [
+            "cooperative",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQWjE2YmpnZFBNNVdjX3dtYjU2SVJUUjF0WFJjbHZGMl9LNTEwZkJQMkNkcEFwNUlTSXlXcEhOOU1GWnljMTBFLTV5blhfVGhXd3ptWjJGS3h2bE9vTEV3S2o0NzhpcEdmTVNPUEtMQ3lJM2tsdjBpam9HemNrQlRoVlVIdThqQlZZaUxDTWFVdUd5ZG1PMG5yOURxV0Q2SDQ?oc=5",
+          "summary": "Xi’s call comes days after Trump suggested Taiwan was part of China, raising concerns in Taipei over US policy.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Xi’s call comes days after Trump suggested Taiwan was part of China, raising concerns in Taipei over US policy.",
+            "In his televised New Year’s Eve address on Thursday, Xi emphasised the cultural and historical ties between people on both sides of the Taiwan Strait."
+          ],
+          "readFrom": "Al Jazeera",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQWjE2YmpnZFBNNVdjX3dtYjU2SVJUUjF0WFJjbHZGMl9LNTEwZkJQMkNkcEFwNUlTSXlXcEhOOU1GWnljMTBFLTV5blhfVGhXd3ptWjJGS3h2bE9vTEV3S2o0NzhpcEdmTVNPUEtMQ3lJM2tsdjBpam9HemNrQlRoVlVIdThqQlZZaUxDTWFVdUd5ZG1PMG5yOURxV0Q2SDQ?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2026/12/31/chinas-xi-urges-taiwanese-to-support-reunification-in-new-year-address?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPOFR6Y2VCOE9Zci0wUklKMjBpLUJpZkZ0ZmRPT0JFcmprWUtEMkZhM2JPa2VoUkkzdWR3akVQbTNsWlVFZUVWTnNyWXdKQ2ZzWGlWbkpYend3ZTNwYTVWTHdnYzBSTWlSTWR3ZXZ5QjVSb0hKTXhfbENjdG9fTzNJQlRHUGxaeTFHcFN0b2dNQ0Q1dmRTSmx1ajZkLVlxNlFsVVV5Znp6RTkySmw4UG44NlB30gG3AUFVX3lxTE9wcVNnMEMyczN1TExZYjRQRVFIaXQ1THc1LTZyRHpOR01ySjdFY3pIaVpWYzRSaEhCc0VRNGtsLU1nRzlfYTMzam12dmJtcGpHcUxsWFBWOFNtOFNlM1BoWFdXdTBTTml5T0lGZkEwLVVtTUNVdGJxLTVhWkdOb09nMlBrUVp6SlplOWR5LVdwZFhqNnd1TVU0TUpWUkg2dk1pRXV1bzlWZWprTjY4TWxkVmlWWTBkbw?oc=5",
+              "source": "Al Jazeera",
+              "feedImage": null
+            }
+          ],
+          "published": "2027-01-01T03:37:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.25,
+          "articlePhotoError": "AP News: the article declares no picture; Al Jazeera: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/news/2026/12/31/chinas-xi-urges-taiwanese-to-support-reunification-in-new-year-address?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/AFP__20261231__E3Q29MM__v1__HighRes__ChinaPolitics-1798756025.jpg",
+            "size": "5382×3588",
+            "edge": 5382,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Taiwan’s Lai calls for peace with China as Xi urges reunification”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "'Did Plane Hit Pentagon?' Ex-Australian Minister Questions 9/11 Attack",
+          "display": "'Did Plane Hit Pentagon?' Ex-Australian Minister Questions 9/11 Attack",
+          "original": "'Did Plane Hit Pentagon?' Ex-Australian Minister Questions 9/11 Attack",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "'Did Plane Hit Pentagon?' Ex-Australian Minister Questions 9/11 Attack",
+                "link": "https://www.ndtv.com/world-news/did-plane-hit-pentagon-ex-australian-minister-questions-9-11-attack-12536901#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "South China Morning Post",
+                "title": "Australian ex-minister questions whether plane hit Pentagon on 9/11",
+                "link": "https://www.scmp.com/news/asia/australasia/article/3380013/australian-ex-minister-questions-whether-plane-hit-pentagon-9/11",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · South China Morning Post",
+          "sourceNames": [
+            "NDTV",
+            "South China Morning Post"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "Alibaba Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN",
+            "HK"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.ndtv.com/world-news/did-plane-hit-pentagon-ex-australian-minister-questions-9-11-attack-12536901#publisher=newsstand",
+          "summary": "Australia’s former finance minister has questioned whether a plane actually hit the Pentagon during the September 11, 2001 attacks on the United States, in comments released Friday quickly disavowed by the country’s ex-leader.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Australia’s former finance minister has questioned whether a plane actually hit the Pentagon during the September 11, 2001 attacks on the United States, in comments released Friday quickly disavowed by the country’s ex-leader.",
+            "Nineteen Al-Qaeda operatives hijacked four planes on that day."
+          ],
+          "feedImage": "https://c.ndtvimg.com/2027-01/j4gexc8um_911-attacks_625x300_01_January_27.jpeg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNWm9LbVBmcDRqWnBvWnhwN2lTVXFHSkc5WGJla2I3UnRDM09Tekd4VmhIY1ZWQjdxMkpjeEtVUk1jTzdnQnhLLWd3NlpuTXpreUNDdVZrYW9tbEJDcE1GUWx6VU4xNXM1cl90cTFBcmdHLWlNYmdlUURMRTdKc253TTNKaGwweWNoYmw4T1dnQWR1eW52dGZMcFAzYXFSTk5vODBvdko1OHBKR3M00gG0AUFVX3lxTE1LR3N0M1Rta0ZOUG9CMjV1U3FxMmQ2YnVBQ25vbTBxVWN2S1puX2x0WlZVOXNOdTJLQXVNb2dOaFp0Z1hHOUtXaW5wOTlPNVY1S2hseFJyYzFabkJZMmVjZkxFR25MaTFyRHpmUEVVZFdRVzNLSklYb3RtS3RwVnJmYUpac2J2QVlhQ1FXMHA4eXh3S1VCaGFwWWp2WFJiTjhadXh6dEZvMW5odWltRFFfWWJWag?oc=5",
+              "source": "NDTV",
+              "feedImage": null,
+              "article": "https://www.ndtv.com/world-news/did-plane-hit-pentagon-ex-australian-minister-questions-9-11-attack-12536901"
+            },
+            {
+              "link": "https://www.scmp.com/news/asia/australasia/article/3380013/australian-ex-minister-questions-whether-plane-hit-pentagon-9/11",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2027/01/01/5f815191-b1b8-4a38-bd8e-0a1d46d16bf8_bc48cb9a.jpg?itok=HWnkPw_Z&v=1798773122"
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/did-plane-hit-pentagon-ex-australian-minister-questions-9-11-attack-12536901#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2027-01/j4gexc8um_911-attacks_625x300_01_January_27.jpeg"
+            }
+          ],
+          "published": "2027-01-01T04:36:01.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.1,
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/news/asia/australasia/article/3380013/australian-ex-minister-questions-whether-plane-hit-pentagon-9/11",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2027/01/01/5f815191-b1b8-4a38-bd8e-0a1d46d16bf8_bc48cb9a.jpg?itok=HWnkPw_Z&v=1798773122",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “'Did Plane Hit Pentagon?' Ex-Australian Minister Questions 9/11 Attack”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Palestinian US citizen detained by Israel begins hunger strike, family says",
+          "display": "Palestinian US citizen detained by Israel begins hunger strike, family says",
+          "original": "Palestinian US citizen detained by Israel begins hunger strike, family says",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Palestinian US citizen detained by Israel begins hunger strike, family says",
+                "link": "https://www.straitstimes.com/world/middle-east/palestinian-us-citizen-detained-by-israel-begins-hunger-strike-family-says",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Guardian",
+                "title": "Palestinian-American goes on hunger strike in Israeli detention",
+                "link": "https://www.theguardian.com/world/2026/dec/31/palestinian-american-goes-on-hunger-strike-in-israeli-detention",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The Guardian states it as fact: “Palestinian-American goes on hunger strike in Israeli detention”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Guardian · The Straits Times",
+          "sourceNames": [
+            "The Guardian",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Scott Trust",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/middle-east/palestinian-us-citizen-detained-by-israel-begins-hunger-strike-family-says",
+          "summary": "A Palestinian American detained by Israel has begun a hunger strike to demand his immediate release and faces a January 4 hearing before an Israeli military court, his wife said on Thursday.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "A Palestinian American detained by Israel has begun a hunger strike to demand his immediate release and faces a January 4 hearing before an Israeli military court, his wife said on Thursday."
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.theguardian.com/world/2026/dec/31/palestinian-american-goes-on-hunger-strike-in-israeli-detention",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/befe92f51a17fccb83948d1197244a9b795168aa/421_236_1085_868/master/1085.jpg?width=140&quality=85&auto=format&fit=max&s=02a9b0b71d6346dd66930a400ef9a13e"
+            },
+            {
+              "link": "https://www.straitstimes.com/world/middle-east/palestinian-us-citizen-detained-by-israel-begins-hunger-strike-family-says",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-31T19:47:38.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.65,
+          "photoError": "every candidate failed to download (only 2 KB — furniture, not a photograph; HTTP 401)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Palestinian US citizen detained by Israel begins hunger strike, family says”."
+        },
+        {
+          "headline": "France New Year bonfire blast injures 23",
+          "display": "France New Year bonfire blast injures 23",
+          "original": "France New Year bonfire blast injures 23",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "France New Year bonfire blast injures 23",
+                "link": "https://www.straitstimes.com/world/europe/france-new-year-bonfire-blast-injures-20",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "France New Year bonfire blast injures 20, six in critical condition",
+                "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPMDhqR3QzQkduZHlkTC1NeFY0X1Y5MkpISEF1a3JPd1BONXZJY3llZEEyV3gyY1FHeEZvOGlsQmdZWjZzeDJYalFoZWtuZ3Z5bEtPS1dnM2ZWazAzZUlMTk9mZjJSMlBERUpLVlg1N0wyQWwxLWE2LUVkUjBxS1prM0hfbmpDcU4zV2VhUmJFY1hrVWJrZ01CbExzSlkwSVNlb3dRbXpBQjcyMk9YTnZuVU90NHU3MVU2ZGcyTlZtbzIyWWdXUVdEMtIBzgFBVV95cUxPUm14SkpMY2pGQmxnWDJBYmtHdGpNcUFTN005ZjE3NDhUQ1ZjNV9sTGg3Ri1tTFVQTkkyN1MyMWhOdEladmNjclpYOTlxYlQ3YjFILTVqQm1vUThSYXRRODY1RXFmSDJxSlZLUFY1T1pwWXlqWjczbzBqVHItMWdKbGlJU3haUS1qRTZOSHp1X1RFU0tSN2dDV0lKU01KVjdqVkFmRjdFcG5zX2FaS3pfejRyTzg0SHBvU3JDdjd1Q3BhcnNwTVZrdkhRdVdrUQ?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline says 23 injured; Hindustan Times says 20. Figures like this move — check which is latest."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · The Straits Times",
+          "sourceNames": [
+            "Hindustan Times",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN",
+            "SG"
+          ],
+          "fundings": [
+            "conglomerate",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/europe/france-new-year-bonfire-blast-injures-20",
+          "summary": "The injuries were caused by “flying glass or ruptured eardrums”, said the prefecture.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The injuries were caused by “flying glass or ruptured eardrums”, said the prefecture."
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPMDhqR3QzQkduZHlkTC1NeFY0X1Y5MkpISEF1a3JPd1BONXZJY3llZEEyV3gyY1FHeEZvOGlsQmdZWjZzeDJYalFoZWtuZ3Z5bEtPS1dnM2ZWazAzZUlMTk9mZjJSMlBERUpLVlg1N0wyQWwxLWE2LUVkUjBxS1prM0hfbmpDcU4zV2VhUmJFY1hrVWJrZ01CbExzSlkwSVNlb3dRbXpBQjcyMk9YTnZuVU90NHU3MVU2ZGcyTlZtbzIyWWdXUVdEMtIBzgFBVV95cUxPUm14SkpMY2pGQmxnWDJBYmtHdGpNcUFTN005ZjE3NDhUQ1ZjNV9sTGg3Ri1tTFVQTkkyN1MyMWhOdEladmNjclpYOTlxYlQ3YjFILTVqQm1vUThSYXRRODY1RXFmSDJxSlZLUFY1T1pwWXlqWjczbzBqVHItMWdKbGlJU3haUS1qRTZOSHp1X1RFU0tSN2dDV0lKU01KVjdqVkFmRjdFcG5zX2FaS3pfejRyTzg0SHBvU3JDdjd1Q3BhcnNwTVZrdkhRdVdrUQ?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/europe/france-new-year-bonfire-blast-injures-20",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2027-01-01T04:12:36.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.5,
+          "articlePhotoError": "Hindustan Times: the article declares no picture; The Straits Times: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “France New Year bonfire blast injures 23”."
+        },
+        {
+          "headline": "Armed military vehicles and soldiers posted in Cuba's capital days after US attack",
+          "display": "Armed military vehicles and soldiers posted in Cuba's capital days after US attack",
+          "original": "Armed military vehicles and soldiers posted in Cuba's capital days after US attack",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "Armed military vehicles and soldiers posted in Cuba's capital days after US attack",
+                "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNRmlmcmY5eEoxd19qWG85V0laMDBDS0Fjd1kyNEN5T3lsUl9vWlNleEFfeHpzRnVTTFgwWTUteHhvcy1Qa243M2xWcncwVmU0ZEVCVDhKRVVwWnhRbkVpMEVIVlRqYXh4NU1GVjN6dmVaMmRVdXRmVlRidnFZQS1NaEtmdzc5VHlfcS14R19fS1FzRl9fbkhtMWUxU19Yc2hIUnhBRjI0SXFnaTNfVV9KOWV4azQ0Zmx1U0czVg?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Armed military vehicles, soldiers, posted in Cuba’s capital, Reuters witnesses say",
+                "link": "https://www.straitstimes.com/world/armed-military-vehicles-soldiers-posted-in-cubas-capital-reuters-witnesses-say",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline states this as fact; The Straits Times reports it as somebody’s claim: “Armed military vehicles, soldiers, posted in Cuba’s capital, Reuters witnesses say”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNRmlmcmY5eEoxd19qWG85V0laMDBDS0Fjd1kyNEN5T3lsUl9vWlNleEFfeHpzRnVTTFgwWTUteHhvcy1Qa243M2xWcncwVmU0ZEVCVDhKRVVwWnhRbkVpMEVIVlRqYXh4NU1GVjN6dmVaMmRVdXRmVlRidnFZQS1NaEtmdzc5VHlfcS14R19fS1FzRl9fbkhtMWUxU19Yc2hIUnhBRjI0SXFnaTNfVV9KOWV4azQ0Zmx1U0czVg?oc=5",
+          "summary": "Cuba’s armed forces have ratcheted up their military presence following US strikes on Dec 28.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Cuba’s armed forces have ratcheted up their military presence following US strikes on Dec 28."
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNRmlmcmY5eEoxd19qWG85V0laMDBDS0Fjd1kyNEN5T3lsUl9vWlNleEFfeHpzRnVTTFgwWTUteHhvcy1Qa243M2xWcncwVmU0ZEVCVDhKRVVwWnhRbkVpMEVIVlRqYXh4NU1GVjN6dmVaMmRVdXRmVlRidnFZQS1NaEtmdzc5VHlfcS14R19fS1FzRl9fbkhtMWUxU19Yc2hIUnhBRjI0SXFnaTNfVV9KOWV4azQ0Zmx1U0czVg?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/armed-military-vehicles-soldiers-posted-in-cubas-capital-reuters-witnesses-say",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2026-12-31T18:14:59.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 7.425,
+          "articlePhotoError": "Reuters: the article declares no picture; The Straits Times: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Armed military vehicles and soldiers posted in Cuba's capital days after US attack”."
+        },
+        {
+          "headline": "Trump seeks use of 1950s anti-communist law to target supporters of Cuban government",
+          "display": "The White House aims an old anti-communist law at friends of Cuban leaders",
+          "original": "Trump seeks use of 1950s anti-communist law to target supporters of Cuban government",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Guardian",
+                "title": "Trump seeks use of 1950s anti-communist law to target supporters of Cuban government",
+                "link": "https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-communist-law",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "Trump administration probes supporters of Cuban government, citing controversial anti-communist law",
+                "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOSWI2XzBmYWI3LThpNF8xenhjRVRqWWcxRlBESkpDamQ3TWJzajNGa3lZNWI3eTNBNzIyUWZ2Z21DN0tBb1V3eUhMRnFhdG5XbG9FN1hRUmNsNWZJai1OQWRRUlNlbjhOOEI0TGw4WDJ4LXpDMTVyWDAydFA0dU9nSC1TeUxDb2JVMkp3TE9RaHdlME91Q2lVYWJiMDdvNGFINERGenN5R3g0TlZ0VThSZVNOVG5yOWtwb3hXeHIyRQ?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · The Guardian",
+          "sourceNames": [
+            "AP News",
+            "The Guardian"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "Scott Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "GB"
+          ],
+          "fundings": [
+            "cooperative",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-communist-law",
+          "summary": "Critics say application of Communist Control Act to pursue pro-Cuba groups or individuals ‘unconstitutional on its face’",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Critics say application of Communist Control Act to pursue pro-Cuba groups or individuals ‘unconstitutional on its face’",
+            "On Thursday, Trump invoked the 1954 Communist Control Act, which opens the door to federal prosecution of anyone affiliated with that party who tries to overthrow the government of the United States.",
+            "The law was signed by President Dwight D Eisenhower at the height of the red scare, when paranoia about communist infiltration in the US government was at its peak."
+          ],
+          "readFrom": "The Guardian",
+          "more": [
+            [
+              "The president ordered his attorney general, in consultation with others in his administration, to “determine whether liability under the Communist Control Act may lie against persons and organizations involved with the Communist Cuban regime”.",
+              "It exposes Communist party supporters who try to overthrow the government to up to five years in prison.",
+              "Several new Democratic members of Congress belong to the organization, as does Zohran Mamdani, the New York mayor."
+            ],
+            [
+              "The use of the act drew deep skepticism from legal experts.",
+              "“The Act is unconstitutional on its face,” said Nico Perrino, senior vice-president of the free-speech organization Fire, in a post on X. He said using it against those who have praised Cuba’s government would “100% be unconstitutional”.",
+              "“In America, you are free to praise or condemn whatever you damn well please,” Perrino wrote."
+            ]
+          ],
+          "feedImage": "https://i.guim.co.uk/img/media/526d305e364475ded650fe42cce689e502eee896/337_0_4424_3539/master/4424.jpg?width=140&quality=85&auto=format&fit=max&s=7d6876caab5e2706d9f702af9f2296f7",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOSWI2XzBmYWI3LThpNF8xenhjRVRqWWcxRlBESkpDamQ3TWJzajNGa3lZNWI3eTNBNzIyUWZ2Z21DN0tBb1V3eUhMRnFhdG5XbG9FN1hRUmNsNWZJai1OQWRRUlNlbjhOOEI0TGw4WDJ4LXpDMTVyWDAydFA0dU9nSC1TeUxDb2JVMkp3TE9RaHdlME91Q2lVYWJiMDdvNGFINERGenN5R3g0TlZ0VThSZVNOVG5yOWtwb3hXeHIyRQ?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-communist-law",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/526d305e364475ded650fe42cce689e502eee896/337_0_4424_3539/master/4424.jpg?width=140&quality=85&auto=format&fit=max&s=7d6876caab5e2706d9f702af9f2296f7"
+            }
+          ],
+          "published": "2027-01-01T01:02:27.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.55,
+          "photoError": "every candidate failed to download (only 3 KB — furniture, not a photograph; HTTP 401)",
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “The White House aims an old anti-communist law at friends of Cuban leaders”.",
+          "theirHeadline": "Trump seeks use of 1950s anti-communist law to target supporters of Cuban government",
+          "ownHeadline": true,
+          "revised": 9,
+          "looked": [
+            {
+              "say": "On December 31, 2026 Trump told his attorney general to see whether people and groups tied to Cuba's government can be held to the Communist Control Act of 1954, a law hardly used since it was signed.",
+              "from": [
+                "https://thehill.com/homenews/administration/6311182-trump-invokes-communist-control-act-cuba/",
+                "https://www.axios.com/2026/12/31/trump-cuba-communist-control-act-red-scare"
+              ]
+            },
+            {
+              "say": "Hours later the White House named members of Congress who, it says, defend Cuba, Senator Mark Kelly and Representative Robert Garcia among them.",
+              "from": [
+                "https://thehill.com/homenews/administration/6311182-trump-invokes-communist-control-act-cuba/",
+                "https://www.upi.com/Top_News/US/2026/12/31/cuba-trump-anti-communist-act/7561798767694"
+              ]
+            },
+            {
+              "say": "A free-speech group says the law breaks the Constitution, and that Americans may praise or condemn whatever they please.",
+              "from": [
+                "https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-communist-law",
+                "https://www.axios.com/2026/12/31/trump-cuba-communist-control-act-red-scare"
+              ]
+            }
+          ],
+          "ours": "A free-speech group says the law breaks the Constitution, and that Americans may praise whomever they like.",
+          "coverLine": "A 1954 law returns",
+          "hook": "Trump revived a 1954 law to go after Cuba's supporters.",
+          "ask": "Is praising another country free speech?",
+          "send": "someone who follows America",
+          "told": [
+            "It dates from America's hunt for communists, and has hardly been used since.",
+            "On December 31 he told his attorney general to find people and groups tied to its leaders.",
+            "Hours later the White House named lawmakers who, it says, defend Cuba, Senator Mark Kelly among them.",
+            "But a free-speech group says it breaks the Constitution, for in America people may praise whatever they please."
+          ],
+          "toldAt": "2027-01-01T02:44:38.618Z",
+          "whole": {
+            "news": "On December 31 he told his attorney general to find people and groups tied to its leaders.",
+            "matters": "But a free-speech group says it breaks the Constitution, for in America people may praise whatever they please."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "hunt",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "1954",
+                  "t": "The law is signed"
+                },
+                {
+                  "y": "2026",
+                  "t": "Trump orders it used"
+                }
+              ]
+            },
+            {
+              "say": 2,
+              "word": "attorney",
+              "kind": "number",
+              "big": "December 31",
+              "small": "the order to the attorney general",
+              "icon": "file-text"
+            },
+            {
+              "say": 3,
+              "word": "lawmakers",
+              "kind": "list",
+              "title": "Named by the White House",
+              "items": [
+                {
+                  "label": "Senator Mark Kelly"
+                },
+                {
+                  "label": "Representative Robert Garcia"
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "breaks",
+              "kind": "number",
+              "big": "Free speech",
+              "small": "is what its critics point to",
+              "icon": "megaphone"
+            }
+          ],
+          "pagesAt": "2027-01-01T02:45:16.398Z",
+          "picturePages": [
+            "now:https://thehill.com/homenews/administration/6311182-trump-invokes-communist-control-act-cuba/",
+            "now:https://www.axios.com/2026/12/31/trump-cuba-communist-control-act-red-scare",
+            "now:https://www.clickorlando.com/news/politics/2027/01/01/trump-administration-probes-supporters-of-cuban-government-citing-controversial-anti-communist-law/",
+            "now:https://www.koreatimes.co.kr/world/20270101/trump-administration-probes-supporters-of-cuban-government-citing-controversial-anti-communist-law",
+            "now:https://www.upi.com/Top_News/US/2026/12/31/cuba-trump-anti-communist-act/7561798767694",
+            "now:https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-communist-law",
+            "now:https://www.yahoo.com/news/articles/trump-urges-cold-war-era-222224399.html"
+          ],
+          "moving": {
+            "at": "2027-01-01T02:56:51.933Z",
+            "made": "world-7-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_1600,f_jpg/media/gmg/PL273RNIBVEAPHTTDND3HET4YA.jpg?api_key=clickorlando_488cff2bcc157b2e",
+              "page": "https://www.clickorlando.com/news/politics/2027/01/01/trump-administration-probes-supporters-of-cuban-government-citing-controversial-anti-communist-law/"
+            },
+            {
+              "url": "https://bc.gmg.io/image/upload/q_auto,c_lfill,w_1440,h_2560,f_webp/media/exco/content/playlist_79de7344-ae7f-4658-9b16-cd87fb586b75_9a2db045-dd9c-4e03-90cd-1ea2fd0cfa0e_79de7344-ae7f-4658-9b16-cd87fb586b75_premium_production/thumbnail-1080.webp?api_key=clickorlando_488cff2bcc157b2e",
+              "page": "https://www.clickorlando.com/news/politics/2027/01/01/trump-administration-probes-supporters-of-cuban-government-citing-controversial-anti-communist-law/"
+            },
+            {
+              "url": "https://newsimg.koreatimes.co.kr/2027/01/01/3f8a44cb-7d93-47dc-bcf8-3a70d9295d9a.jpg",
+              "page": "https://www.koreatimes.co.kr/world/20270101/trump-administration-probes-supporters-of-cuban-government-citing-controversial-anti-communist-law"
+            },
+            {
+              "url": "https://i.guim.co.uk/img/media/526d305e364475ded650fe42cce689e502eee896/337_0_4424_3539/master/4424.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=ff6d1e105a87f2e15ce72cfda1ffe0db",
+              "page": "https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-communist-law"
+            },
+            {
+              "url": "https://s.yimg.com/lo/mysterio/api/b84ff97eeb7de59a4a41315c4c77b63d73701012cc741ef8316b3f054e0cdc11/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Freuters.com%2F0847d79b8a19f0be7661b51e3222f66f.jpg_up.jpg",
+              "page": "https://www.yahoo.com/news/articles/trump-urges-cold-war-era-222224399.html"
+            }
+          ],
+          "carriedFrom": "2027-01-01 world-7",
+          "addedAt": "2027-01-01T07:03:47.820Z"
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "UN mandate in Lebanon ends: Peacekeeping forces to withdraw after nearly 50 years",
+          "files": [
+            "data/editions/2027-01-01-midday/world/1/slide-1.jpg",
+            "data/editions/2027-01-01-midday/world/1/slide-2.jpg",
+            "data/editions/2027-01-01-midday/world/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2027-01-01-midday/world/1/slide-1.jpg",
+          "small": "data/editions/2027-01-01-midday/world/1/small.jpg",
+          "drawn": "2027-01-01T07:03:04.381Z",
+          "alts": "data/editions/2027-01-01-midday/world/1/alt.json",
+          "caption": "data/editions/2027-01-01-midday/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Taiwan’s Lai calls for peace with China as Xi urges reunification",
+          "files": [
+            "data/editions/2027-01-01-midday/world/2/slide-1.jpg",
+            "data/editions/2027-01-01-midday/world/2/slide-2.jpg",
+            "data/editions/2027-01-01-midday/world/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2027-01-01-midday/world/2/slide-1.jpg",
+          "small": "data/editions/2027-01-01-midday/world/2/small.jpg",
+          "drawn": "2027-01-01T07:03:07.016Z",
+          "alts": "data/editions/2027-01-01-midday/world/2/alt.json",
+          "caption": "data/editions/2027-01-01-midday/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "'Did Plane Hit Pentagon?' Ex-Australian Minister Questions 9/11 Attack",
+          "files": [
+            "data/editions/2027-01-01-midday/world/3/slide-1.jpg",
+            "data/editions/2027-01-01-midday/world/3/slide-2.jpg",
+            "data/editions/2027-01-01-midday/world/3/slide-3.jpg"
+          ],
+          "cover": "data/editions/2027-01-01-midday/world/3/slide-1.jpg",
+          "small": "data/editions/2027-01-01-midday/world/3/small.jpg",
+          "drawn": "2027-01-01T07:03:09.662Z",
+          "alts": "data/editions/2027-01-01-midday/world/3/alt.json",
+          "caption": "data/editions/2027-01-01-midday/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-4",
+          "story": "Palestinian US citizen detained by Israel begins hunger strike, family says",
+          "files": [
+            "data/editions/2027-01-01-midday/world/4/slide-1.jpg",
+            "data/editions/2027-01-01-midday/world/4/slide-2.jpg",
+            "data/editions/2027-01-01-midday/world/4/slide-3.jpg"
+          ],
+          "cover": "data/editions/2027-01-01-midday/world/4/slide-1.jpg",
+          "small": "data/editions/2027-01-01-midday/world/4/small.jpg",
+          "drawn": "2027-01-01T07:03:11.979Z",
+          "alts": "data/editions/2027-01-01-midday/world/4/alt.json",
+          "caption": "data/editions/2027-01-01-midday/caption-world-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-5",
+          "story": "France New Year bonfire blast injures 23",
+          "files": [
+            "data/editions/2027-01-01-midday/world/5/slide-1.jpg",
+            "data/editions/2027-01-01-midday/world/5/slide-2.jpg",
+            "data/editions/2027-01-01-midday/world/5/slide-3.jpg"
+          ],
+          "cover": "data/editions/2027-01-01-midday/world/5/slide-1.jpg",
+          "small": "data/editions/2027-01-01-midday/world/5/small.jpg",
+          "drawn": "2027-01-01T07:03:14.533Z",
+          "alts": "data/editions/2027-01-01-midday/world/5/alt.json",
+          "caption": "data/editions/2027-01-01-midday/caption-world-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-6",
+          "story": "Armed military vehicles and soldiers posted in Cuba's capital days after US attack",
+          "files": [
+            "data/editions/2027-01-01-midday/world/6/slide-1.jpg",
+            "data/editions/2027-01-01-midday/world/6/slide-2.jpg",
+            "data/editions/2027-01-01-midday/world/6/slide-3.jpg"
+          ],
+          "cover": "data/editions/2027-01-01-midday/world/6/slide-1.jpg",
+          "small": "data/editions/2027-01-01-midday/world/6/small.jpg",
+          "drawn": "2027-01-01T07:03:17.497Z",
+          "alts": "data/editions/2027-01-01-midday/world/6/alt.json",
+          "caption": "data/editions/2027-01-01-midday/caption-world-6.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-7",
+          "story": "The White House aims an old anti-communist law at friends of Cuban leaders",
+          "files": [
+            "data/editions/2027-01-01-midday/world/7/slide-1.jpg",
+            "data/editions/2027-01-01-midday/world/7/slide-2.jpg",
+            "data/editions/2027-01-01-midday/world/7/slide-3.jpg",
+            "data/editions/2027-01-01-midday/world/7/slide-4.jpg",
+            "data/editions/2027-01-01-midday/world/7/slide-5.jpg"
+          ],
+          "cover": "data/editions/2027-01-01-midday/world/7/slide-1.jpg",
+          "small": "data/editions/2027-01-01-midday/world/7/small.jpg",
+          "drawn": "2027-01-01T07:03:52.493Z",
+          "alts": "data/editions/2027-01-01-midday/world/7/alt.json",
+          "caption": "data/editions/2027-01-01-midday/caption-world-7.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "video",
+          "id": "world-7-moving",
+          "of": "world-7",
+          "story": "The White House aims an old anti-communist law at friends of Cuban leaders",
+          "files": [
+            "data/editions/2027-01-01-midday/world/7/moving.mp4"
+          ],
+          "cover": "data/editions/2027-01-01-midday/world/7/moving-cover.jpg",
+          "poster": "data/editions/2027-01-01-midday/world/7/moving-cover.jpg",
+          "small": "data/editions/2027-01-01-midday/world/7/moving-cover-small.jpg",
+          "caption": "data/editions/2027-01-01-midday/caption-world-7-moving.txt",
+          "alts": "",
+          "coverKey": "1|A 1954 law returns",
+          "drawn": "2027-01-01T02:56:51.933Z",
+          "seconds": 32,
+          "checked": null,
+          "motion": {
+            "made": "2027-01-01T02:56:51.933Z",
+            "script": "A free-speech group says the law breaks the Constitution, and that Americans may praise whomever they like.",
+            "headline": "The White House aims an old anti-communist law at friends of Cuban leaders",
+            "figures": [],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 25,
+            "signOff": "Is praising another country free speech?",
+            "asked": "[null,null,null]",
+            "pagesAt": "2027-01-01T02:45:16.398Z",
+            "send": "someone who follows America",
+            "better": [
+              "A photograph set on a sentence is never held back into the next one",
+              "A place is written only on a photograph known to be of there",
+              "That nobody was reported hurt is said with by when, on the cards and in the caption too",
+              "The opening line says where it was, or who it is about",
+              "A page that is a list of many things gives no photograph"
+            ],
+            "measured": {
+              "shot": 3.2,
+              "wpm": 164,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.67,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 5.5,
+              "quiet": false
+            },
+            "hook": "Trump revived a 1954 law to go after Cuba's supporters.",
+            "strap": {
+              "where": "Constitution",
+              "on": 1,
+              "opens": 0
+            },
+            "heard": 0.9688888888888888,
+            "look": "frame",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                4.4,
+                5
+              ],
+              [
+                7.6,
+                1
+              ],
+              [
+                10.4,
+                6
+              ],
+              [
+                13.2,
+                6
+              ],
+              [
+                15.9,
+                7
+              ],
+              [
+                18.2,
+                7
+              ],
+              [
+                20.2,
+                7
+              ],
+              [
+                23,
+                8
+              ],
+              [
+                26.2,
+                2
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              4.8,
+              9.2,
+              14.4,
+              21.6
+            ],
+            "narration": "Trump revived a 1954 law to go after Cuba's supporters. It dates from America's hunt for communists, and has hardly been used since. On December 31 he told his attorney general to find people and groups tied to its leaders. Hours later the White House named lawmakers who, it says, defend Cuba, Senator Mark Kelly among them. But a free-speech group says it breaks the Constitution, for in America people may praise whatever they please.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "hunt",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "1954",
+                    "t": "The law is signed"
+                  },
+                  {
+                    "y": "2026",
+                    "t": "Trump orders it used"
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "attorney",
+                "kind": "number",
+                "big": "December 31",
+                "small": "the order to the attorney general",
+                "icon": "file-text"
+              },
+              {
+                "say": 3,
+                "word": "lawmakers",
+                "kind": "list",
+                "title": "Named by the White House",
+                "items": [
+                  {
+                    "label": "Senator Mark Kelly"
+                  },
+                  {
+                    "label": "Representative Robert Garcia"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "breaks",
+                "kind": "number",
+                "big": "Free speech",
+                "small": "is what its critics point to",
+                "icon": "megaphone"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_1600,f_jpg/media/gmg/PL273RNIBVEAPHTTDND3HET4YA.jpg?api_key=clickorlando_488cff2bcc157b2e",
+                "pageUrl": "https://www.clickorlando.com/news/politics/2027/01/01/trump-administration-probes-supporters-of-cuban-government-citing-controversial-anti-communist-law/",
+                "look": "9c8c9c4d5577b6d6",
+                "middle": "2f0f1e86b6f76b13"
+              },
+              {
+                "url": "https://bc.gmg.io/image/upload/q_auto,c_lfill,w_1440,h_2560,f_webp/media/exco/content/playlist_79de7344-ae7f-4658-9b16-cd87fb586b75_9a2db045-dd9c-4e03-90cd-1ea2fd0cfa0e_79de7344-ae7f-4658-9b16-cd87fb586b75_premium_production/thumbnail-1080.webp?api_key=clickorlando_488cff2bcc157b2e",
+                "pageUrl": "https://www.clickorlando.com/news/politics/2027/01/01/trump-administration-probes-supporters-of-cuban-government-citing-controversial-anti-communist-law/",
+                "look": "fd5e6ede96b2bcb4",
+                "middle": "1a6dfcd2d68492b0"
+              },
+              {
+                "url": "https://newsimg.koreatimes.co.kr/2027/01/01/3f8a44cb-7d93-47dc-bcf8-3a70d9295d9a.jpg",
+                "pageUrl": "https://www.koreatimes.co.kr/world/20270101/trump-administration-probes-supporters-of-cuban-government-citing-controversial-anti-communist-law",
+                "look": "2579d985393849cd",
+                "middle": "e3fa3c06767cc406"
+              },
+              {
+                "url": "https://i.guim.co.uk/img/media/526d305e364475ded650fe42cce689e502eee896/337_0_4424_3539/master/4424.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=ff6d1e105a87f2e15ce72cfda1ffe0db",
+                "pageUrl": "https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-communist-law",
+                "look": "0f4e6c7c21b13034",
+                "middle": "0f4e6c7c21b13034"
+              },
+              {
+                "url": "https://s.yimg.com/lo/mysterio/api/b84ff97eeb7de59a4a41315c4c77b63d73701012cc741ef8316b3f054e0cdc11/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Freuters.com%2F0847d79b8a19f0be7661b51e3222f66f.jpg_up.jpg",
+                "pageUrl": "https://www.yahoo.com/news/articles/trump-urges-cold-war-era-222224399.html",
+                "look": "e197076e6e069fcb",
+                "middle": "c23581cfcf033f8d"
+              }
+            ],
+            "ear": {
+              "heard": 1,
+              "bad": []
+            },
+            "tries": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Starc wants more Test cricket but might quit ODIs after 2027 World Cup",
+          "display": "Starc wants more Test cricket but might quit ODIs after 2027 World Cup",
+          "original": "Starc wants more Test cricket but might quit ODIs after 2027 World Cup",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "ESPNcricinfo",
+                "title": "Starc wants more Test cricket but might quit ODIs after 2027 World Cup",
+                "link": "https://www.cricinfo.com/ci/content/story/1569990.html?ex_cid=OTC-RSS",
+                "owner": "The Walt Disney Company (ESPN)",
+                "funding": "conglomerate",
+                "country": "US",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "KalingaTV",
+                "title": "Team India's 2027 Cricket Calendar: check schedule of Australia Tests, Asia Cup and World Cup in details",
+                "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE4weldSNlowUXBYRmREdXlTMEYycGY1VnR1bnVCNWVGcFlqTnNzX3BMR2dHYlQ0aWs2dVhOX3ZubGlrRktfY1libWUwVDBRNW5GNk5tbk1STmo2bWlKazJGYjE4N3ZPcHV5SXIwM19SYw?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "India Cricket Team Full Schedule 2027: Tests, ODIs, IPL, Asia Cup and World Cup",
+                "link": "https://timesofindia.indiatimes.com/sports/cricket/news/india-cricket-team-full-schedule-2027-tests-odis-ipl-asia-cup-and-world-cup/articleshow/137215399.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · ESPNcricinfo · KalingaTV",
+          "sourceNames": [
+            "Times of India",
+            "ESPNcricinfo",
+            "KalingaTV"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "The Walt Disney Company (ESPN)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN",
+            "US"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.cricinfo.com/ci/content/story/1569990.html?ex_cid=OTC-RSS",
+          "summary": "\"If I get to the World Cup, I don't expect to be playing white-ball cricket past it,\" Mitchell Starc says as he goes through the grind to make Australia's XI for the final Test against New Zealand",
+          "summaryFrom": "standfirst",
+          "details": [
+            "\"If I get to the World Cup, I don't expect to be playing white-ball cricket past it,\" Mitchell Starc says as he goes through the grind to make Australia's XI for the final Test against New Zealand",
+            "India's 2027 cricket calendar features the five-Test Border-Gavaskar Trophy against Australia, IPL 2027, the Asia Cup in Bangladesh and tours of the West Indies and South Africa."
+          ],
+          "feedImage": "http://p.imgci.com/db/PICTURES/CMS/427500/427538.jpg",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/sports/cricket/news/india-cricket-team-full-schedule-2027-tests-odis-ipl-asia-cup-and-world-cup/articleshow/137215399.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-137215678,imgsize-120785.cms"
+            },
+            {
+              "link": "https://www.cricinfo.com/ci/content/story/1569990.html?ex_cid=OTC-RSS",
+              "source": "ESPNcricinfo",
+              "feedImage": "http://p.imgci.com/db/PICTURES/CMS/427500/427538.jpg"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPVDFNMEl2YUVVdTkxLUpYY1NmUG94b2ZBcmpZbjEzX2hXaHFFUktCUnYxeEdGOU1JaDJnZkJwNGIwS1RTZ09aaTlHWGdKSklsVDhBdDUxX0FERkl6cjFUUzdlbTlrWkZhTElKaktRbFV4M0xMdHBfNlY3Ty1mdlJySHZ0OUpqNnVkdm84LTZlR241OTljNUE0SldBMFRRbTFpZUZad1FjaU53OWlPQmQzN204M1BmYTNsWGo5ZV9vcw?oc=5",
+              "source": "ESPN",
+              "feedImage": null,
+              "article": "https://www.espn.com/cricket/story/_/id/50934847/aus-vs-nz-mitchell-starc-wants-more-test-cricket-quit-odis-2027-world-cup"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE4weldSNlowUXBYRmREdXlTMEYycGY1VnR1bnVCNWVGcFlqTnNzX3BMR2dHYlQ0aWs2dVhOX3ZubGlrRktfY1libWUwVDBRNW5GNk5tbk1STmo2bWlKazJGYjE4N3ZPcHV5SXIwM19SYw?oc=5",
+              "source": "KalingaTV",
+              "feedImage": null,
+              "article": "https://kalingatv.com/sports/india-cricket-team-schedule-2027/"
+            }
+          ],
+          "published": "2027-01-01T06:06:45.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 9.6,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/sports/cricket/news/india-cricket-team-full-schedule-2027-tests-odis-ipl-asia-cup-and-world-cup/articleshow/137215399.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-137215678,imgsize-120785.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Starc wants more Test cricket but might quit ODIs after 2027 World Cup”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Starc wants more Test cricket but might quit ODIs after 2027 World Cup",
+          "files": [
+            "data/editions/2027-01-01-midday/sports/1/slide-1.jpg",
+            "data/editions/2027-01-01-midday/sports/1/slide-2.jpg",
+            "data/editions/2027-01-01-midday/sports/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2027-01-01-midday/sports/1/slide-1.jpg",
+          "small": "data/editions/2027-01-01-midday/sports/1/small.jpg",
+          "drawn": "2027-01-01T07:03:20.736Z",
+          "alts": "data/editions/2027-01-01-midday/sports/1/alt.json",
+          "caption": "data/editions/2027-01-01-midday/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"Fire on an oil ship bound for Fujairah leave…\" — The headline states this as fact; The Tribune reports it as somebody’s claim: “Two Indian seafarers missing after Liberia-flagged oil tanker attacked near Strait of Hormuz: Shipping…”.",
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INTERNATIONAL: \"Palestinian US citizen detained by Israel be…\" — The headline keeps this as somebody’s account; The Guardian states it as fact: “Palestinian-American goes on hunger strike in Israeli detention”.",
+    "INTERNATIONAL: no photo — every candidate failed to download (only 2 KB — furniture, not a photograph; HTTP 401)",
+    "INTERNATIONAL: \"France New Year bonfire blast injures 23…\" — The headline says 23 injured; Hindustan Times says 20. Figures like this move — check which is latest.",
+    "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INTERNATIONAL: \"Armed military vehicles and soldiers posted …\" — The headline states this as fact; The Straits Times reports it as somebody’s claim: “Armed military vehicles, soldiers, posted in Cuba’s capital, Reuters witnesses say”.",
+    "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INTERNATIONAL: no photo — every candidate failed to download (only 3 KB — furniture, not a photograph; HTTP 401)",
+    "Feeds that failed: newslaundry: answered, with no stories in it",
+    "4 of 11 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ],
+  "toppedAt": "2027-01-01T07:03:47.820Z",
+  "revisedAt": "2027-01-01T07:03:47.821Z"
+}
