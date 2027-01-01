@@ -1329,7 +1329,11 @@
               "say": 4,
               "word": "January"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2027-01-01T08:38:17.329Z",
+            "made": "india-3-moving"
+          }
         },
         {
           "headline": "All 38 districts of Tamil Nadu are in drought, and water is rationed",
@@ -2383,6 +2387,209 @@
             ],
             "ear": {
               "heard": 0.987,
+              "bad": []
+            },
+            "tries": 1
+          }
+        },
+        {
+          "kind": "video",
+          "id": "india-3-moving",
+          "of": "india-3",
+          "story": "2026 breaks the 2024 heat record, with a warm January to come",
+          "files": [
+            "data/editions/2027-01-01-midday/india/3/moving.mp4"
+          ],
+          "cover": "data/editions/2027-01-01-midday/india/3/moving-cover.jpg",
+          "poster": "data/editions/2027-01-01-midday/india/3/moving-cover.jpg",
+          "small": "data/editions/2027-01-01-midday/india/3/moving-cover-small.jpg",
+          "caption": "data/editions/2027-01-01-midday/caption-india-3-moving.txt",
+          "alts": "",
+          "coverKey": "1|Hottest since 1901",
+          "drawn": "2027-01-01T08:38:17.329Z",
+          "seconds": 31,
+          "checked": null,
+          "motion": {
+            "made": "2027-01-01T08:38:17.329Z",
+            "script": "It was 0.67 degrees above normal across India, and the five hottest years have all come in the last two decades.",
+            "headline": "2026 breaks the 2024 heat record, with a warm January to come",
+            "figures": [
+              "0.67"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 25,
+            "signOff": "Was it hotter where you live?",
+            "asked": "[\"7VVZLOES\",[{\"match\":\"GPOATIUV\",\"say\":1,\"word\":\"The\"},{\"match\":\"2042841-aa\",\"say\":2,\"word\":\"But\"},{\"match\":\"7VVZLOES\",\"say\":3,\"word\":\"It\"},{\"match\":\"5087838\",\"say\":4,\"word\":\"January\"}],null]",
+            "pagesAt": "2027-01-01T07:53:21.672Z",
+            "send": "someone who felt the heat",
+            "better": [
+              "A photograph set on a sentence is never held back into the next one",
+              "A place is written only on a photograph known to be of there",
+              "That nobody was reported hurt is said with by when, on the cards and in the caption too",
+              "The opening line says where it was, or who it is about",
+              "A page that is a list of many things gives no photograph"
+            ],
+            "measured": {
+              "shot": 2.56,
+              "wpm": 151,
+              "sharp": 1600,
+              "asks": 2,
+              "mine": 0.44,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 7.78,
+              "quiet": false
+            },
+            "hook": "India sweated through 2026, its hottest year since 1901.",
+            "heard": 0.9466666666666667,
+            "look": "top",
+            "mood": "serious",
+            "music": "news bed, standard",
+            "shown": [
+              [
+                0,
+                0
+              ],
+              [
+                5.2,
+                1
+              ],
+              [
+                7.4,
+                1
+              ],
+              [
+                9.6,
+                4
+              ],
+              [
+                12.2,
+                3
+              ],
+              [
+                14.1,
+                5
+              ],
+              [
+                15.9,
+                5
+              ],
+              [
+                18,
+                0
+              ],
+              [
+                19.8,
+                6
+              ],
+              [
+                22.2,
+                2
+              ],
+              [
+                24.5,
+                7
+              ],
+              [
+                26.3,
+                7
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              5.5,
+              12.2,
+              18,
+              22.2
+            ],
+            "narration": "India sweated through 2026, its hottest year since 1901. The country was 0.67 degrees warmer than normal, just past the record 2024 had set. But summer was not the oddest part: October to December was 0.87 degrees too warm. It was dry as well, with the sixth lowest rain in all those years. January brings no rest, because most of India is forecast to be warmer than usual again.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "record",
+                "kind": "bars",
+                "title": "Degrees above normal",
+                "items": [
+                  {
+                    "label": "2024",
+                    "n": 0.65
+                  },
+                  {
+                    "label": "2026",
+                    "n": 0.67
+                  }
+                ]
+              },
+              {
+                "say": 2,
+                "word": "October",
+                "kind": "bars",
+                "title": "Degrees above normal, 2026",
+                "items": [
+                  {
+                    "label": "The whole year",
+                    "n": 0.67
+                  },
+                  {
+                    "label": "October to December",
+                    "n": 0.87
+                  }
+                ]
+              },
+              {
+                "say": 3,
+                "word": "lowest",
+                "kind": "number",
+                "big": "86%",
+                "small": "of the rain of a normal year",
+                "icon": "cloud-rain"
+              },
+              {
+                "say": 4,
+                "word": "forecast",
+                "kind": "number",
+                "big": "January",
+                "small": "warmer again for most of India",
+                "icon": "thermometer"
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://bc.gmg.io/image/upload/c_thumb,q_auto,w_1600,f_jpg/media/gmg/7VVZLOESGJHGHKBQKHBBNJOZTE.jpg?api_key=clickondetroit_06f87fefb2123598",
+                "pageUrl": "https://www.clickondetroit.com/tech/2026/05/21/heat-wave-empties-roads-and-markets-in-north-india-as-some-farmers-turn-to-nighttime-work/",
+                "look": "2928a8a0c3c3d253",
+                "middle": "c84c445a44041232",
+                "file": true
+              },
+              {
+                "url": "https://bc.gmg.io/image/upload/q_auto,c_lfill,w_2560,h_1707,f_webp/media/gmg/GPOATIUV2RBZLK3BNQ5UV34MQA.jpg?api_key=clickondetroit_06f87fefb2123598",
+                "pageUrl": "https://www.clickondetroit.com/tech/2026/05/21/heat-wave-empties-roads-and-markets-in-north-india-as-some-farmers-turn-to-nighttime-work/",
+                "look": "3e38353537272691",
+                "middle": "377df66677675712",
+                "file": true
+              },
+              {
+                "url": "https://www.irishexaminer.com/cms_media/module_img/10175/5087838_2_org_7ae5fd4ed3c14915b640714fc51cb39b.jpg.jpg",
+                "pageUrl": "https://www.irishexaminer.com/world/arid-41848620.html",
+                "look": "e10eb6b2e2e62633",
+                "middle": "c2262661c1e1a361",
+                "file": true
+              },
+              {
+                "url": "https://www.deccanchronicle.com/h-upload/2026/05/21/2042841-aa-7264277.jpg",
+                "pageUrl": "https://www.deccanchronicle.com/lifestyle/environment/heatwave-empties-north-india-streets-farmers-shift-to-night-work-1958140",
+                "look": "073f373333373733",
+                "middle": "25a7276373373771",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 0.957,
               "bad": []
             },
             "tries": 1
@@ -6420,6 +6627,6 @@
     "1 of 16 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2027-01-01T08:25:57.563Z",
-  "revisedAt": "2027-01-01T08:38:04.480Z",
+  "revisedAt": "2027-01-01T08:38:17.329Z",
   "checkedAt": "2027-01-01T08:25:57.563Z"
 }
