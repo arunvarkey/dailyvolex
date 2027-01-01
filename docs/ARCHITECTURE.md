@@ -4597,6 +4597,12 @@ red and `--checked` does not pass the Reel until the fact has its real address. 
      Reels were ready for the evening and not a big one among them. `auto.mjs --next` says so now, before every hour, while there is time to tell one or to
      look up again one that was passed (`noneBig`, `lib/auto.mjs`). Nothing that waits for the owner is let through by it.
 
+304. **A face the telling does not name is asked about.** (1 January 2027) "A year ago he called joining it to China unstoppable" is of Xi Jinping, and over
+     it stood Taiwan's president, Lai Ching-te, whom the telling calls only that. The checks know people by the names said aloud, so nothing was said; it
+     was seen on the sheet of frames before the Reel was sent. Now somebody named in the story's kept facts and not in its telling, whose picture's file
+     says it is of them, is read out with every line they stand over (`unnamedFaces`, `lib/motion.mjs`). Three of the last 35 Reels have one: a hint for
+     whoever looks, never a refusal. The remedy there was to keep a drawing up for the whole of his sentence, and Xi's own photograph under Xi's words.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

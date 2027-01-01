@@ -350,6 +350,21 @@ export function underAnother(pictures = [], shown = [], partsAt = [], story = {}
   });
   return out;
 }
+/* Somebody the telling speaks of without a name ("Taiwan's president answered") and whom the kept facts do name: his picture's file says "taiwan-lai", no line
+   does, and nothing was said when Lai Ching-te stood over "A year ago he called joining it to China unstoppable", which was Xi Jinping (1 January 2027, seen
+   before it was sent). Every line he stands over is read out to whoever looks; which are his, only they can tell. A hint, never a refusal. Pure. */
+export function unnamedFaces(pictures = [], shown = [], partsAt = [], story = {}, place = () => false) {
+  if (!partsAt.length) return [];
+  const lines = [story.hook || '', ...(story.told || [])], said = lines.join(' '), facts = [...(story.details || []), ...(story.more || []).flat(), ...(story.looked || []).map(x => x.say)].join(' . ');
+  const people = [...new Set([...facts.matchAll(/((?:\b[\p{Ll}]+\s+)?)(\p{Lu}[\p{L}'’-]+(?:\s+\p{Lu}[\p{L}'’-]+)+)/gu)].filter(([, b]) => !/^(?:the|in|at|from|near|of|to|across|for)\s+$/i.test(b)).map(m => m[2].replace(/['’]s$/, '')))]
+    .filter(somebody).filter(n => !place(n)).filter(n => !n.split(/\s+/).some(w => w.length > 2 && said.includes(w)));
+  return pictures.flatMap((p, i) => {
+    let file = String(p?.url || '').split(/[?#]/)[0].split('/').pop(); try { file = decodeURIComponent(file); } catch {}
+    const slug = `-${slugOf(file)}-`, who = people.find(n => n.split(/\s+/).some(w => slugOf(w).length > 2 && slug.includes(`-${slugOf(w)}-`)));
+    const over = who ? [...new Set(shown.filter(([, k]) => k === i).map(([t]) => lines[Math.max(0, partsAt.filter(x => x <= t + 0.2).length - 1)] || ''))] : [];
+    return over.length ? [{ picture: i, who, lines: over }] : [];
+  });
+}
 /* Two capitalised words side by side are not always somebody: "On Monday" was told of as a person over IIT Madras's front (30 December 2026).
    Nor is an office, a body or a place: "Deputy National Security Advisor" was taken for a man in the Foreign Secretary's own Reel, the same day.
    Nor a company or what it makes: "Truth Social" refused a Reel in which Trump stood over words about his own posts (31 December 2026). */

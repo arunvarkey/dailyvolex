@@ -13261,6 +13261,11 @@ ok('and the word above the headline follows the desk',
 {
   // The golfer's rival under the golfer's words (28 December 2026).
   const { underAnother } = await import('./lib/motion.mjs'), lead = { name: 'Kshitij Naveed Kaul', others: [] };
+  // 1 January 2027: Taiwan's president, never named in the telling, stood over what Xi Jinping had said a year ago.
+  const { unnamedFaces } = await import('./lib/motion.mjs'), tw = { hook: 'Xi Jinping dropped one word when he spoke of Taiwan.', told: ['A year ago he called joining it to China unstoppable.', "Taiwan's president answered the next day."], looked: [{ say: "On January 1, 2027 Taiwan's president, Lai Ching-te, called for peace, said President Donald Trump in Mar Lago." }] };
+  const lai = [{ url: 'https://x.y/xi.jpg' }, { url: 'https://x.y/20270101-taiwan-lai-jj-1204a.jpg?w=9' }], faces = (shown, st = tw) => unnamedFaces(lai, shown, [0, 4, 9], st).map(x => [x.picture, x.who, x.lines.map(l => [st.hook, ...st.told].indexOf(l)).join()].join('|')).join(';');
+  ok('a face the telling never names, whom its kept facts do, is told of with every line it stands over', faces([[0, 0], [4, 1], [9, 1]]) === '1|Lai Ching-te|1,2');
+  ok('… and not where it is not shown, nor where the telling names them', faces([[0, 0], [4, 0]]) === '' && faces([[0, 0], [4, 1]], { ...tw, told: [tw.told[0], 'Lai answered the next day.'] }) === '');
   const story = { hook: 'Six holes left, three shots behind, and he still won.', told: ['Kshitij Naveed Kaul had started the last day of the Tata Open in front.', 'But his rival, Shubhankar Sharma, went past him.', 'It is his first title since August 2025.'] };
   const pics = [{ url: 'https://a.com/prize.jpg', pageUrl: 'https://a.com/kshitij-naveed-kauls-late-birdie-blitz-at-tata-open/' }, { url: 'https://b.com/Shubhankar-Sharma.jpg', pageUrl: 'https://b.com/x' }, { url: 'https://a.com/WhatsApp-Image.jpeg', pageUrl: 'https://a.com/shubhankar-sharma-displays-affinity-for-tata-open/' }];
   const over = shown => underAnother(pics, shown, [0.4, 5, 10, 15], story, lead).map(x => [x.picture, x.sure, story.told.indexOf(x.line)]);
