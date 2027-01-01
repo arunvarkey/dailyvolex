@@ -4531,11 +4531,6 @@
               "file": true
             },
             {
-              "url": "https://th-thumbnailer.cdn-si-edu.com/U9EqgT66S_yJGBIfyHZ-IEVWV44=/fit-in/1200x0/filters:focal(750x500:751x501)/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer_public/6f/f4/6ff4102e-59f1-4150-a211-208f5cb0dece/smithmag-publicdomain-2026.jpg",
-              "page": "https://www.smithsonianmag.com/arts-culture/happy-public-domain-day-starting-in-2027-you-will-be-free-to-summon-boris-karloffs-frankenstein-and-bela-lugosis-dracula-from-the-grave-180990117/",
-              "file": true
-            },
-            {
               "url": "https://www.thepinknews.com/wp-content/uploads/2026/12/dracula-and-frankenstein-enter-the-public-domain-in-2027-wha_fba5e9.jpg",
               "page": "https://www.thepinknews.com/2026/12/11/dracula-frankenstein-public-domain-2027/",
               "file": true
@@ -4576,10 +4571,6 @@
             "Charlie Chaplin"
           ],
           "openWith": "2027-wha.jpg",
-          "moving": {
-            "at": "2027-01-01T08:38:37.966Z",
-            "made": "world-12-moving"
-          },
           "pictureAt": [
             {
               "match": "Bela_Lugosi_as_Dracula",
@@ -4989,7 +4980,25 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2027-01-01T08:43:51.173Z",
+            "made": "world-14-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://www.pasadenastarnews.com/wp-content/uploads/2026/12/PAS-L-TORNADO-0101-18_2fb8ea.jpg?w=1200&#038;h=1226",
+              "page": "https://www.pasadenastarnews.com/2026/12/31/was-that-a-tornado-in-altadena-national-weather-service-is-investigating/"
+            },
+            {
+              "url": "https://img.particlenews.com/img/id/4CWyoe_1IbkoEkJ00",
+              "page": "https://www.newsbreak.com/inquisitr-news-522568/5101861028059-los-angeles-area-tornado-hits-fire-ravaged-altadena-at-75-mph"
+            },
+            {
+              "url": "https://bnonews.com/wp-content/uploads/2026/12/20261231AltadenaTornado.jpg",
+              "page": "https://bnonews.com/index.php/2026/12/tornado-hits-altadena-california-flipping-rv-with-wildfire-survivor-inside/"
+            }
+          ]
         }
       ],
       "posts": [
@@ -6467,36 +6476,35 @@
         },
         {
           "kind": "video",
-          "id": "world-12-moving",
-          "of": "world-12",
-          "story": "Two film monsters of 1931 now belong to everyone, and so does City Lights",
+          "id": "world-14-moving",
+          "of": "world-14",
+          "story": "After the fire took his house, a tornado took his trailer in Altadena",
           "files": [
-            "data/editions/2027-01-01-midday/world/12/moving.mp4"
+            "data/editions/2027-01-01-midday/world/14/moving.mp4"
           ],
-          "cover": "data/editions/2027-01-01-midday/world/12/moving-cover.jpg",
-          "poster": "data/editions/2027-01-01-midday/world/12/moving-cover.jpg",
-          "small": "data/editions/2027-01-01-midday/world/12/moving-cover-small.jpg",
-          "caption": "data/editions/2027-01-01-midday/caption-world-12-moving.txt",
+          "cover": "data/editions/2027-01-01-midday/world/14/moving-cover.jpg",
+          "poster": "data/editions/2027-01-01-midday/world/14/moving-cover.jpg",
+          "small": "data/editions/2027-01-01-midday/world/14/moving-cover-small.jpg",
+          "caption": "data/editions/2027-01-01-midday/caption-world-14-moving.txt",
           "alts": "",
-          "coverKey": "1|Free after 95 years",
-          "drawn": "2027-01-01T08:38:37.966Z",
-          "seconds": 31,
+          "coverKey": "1|Fire, then tornado",
+          "drawn": "2027-01-01T08:43:51.173Z",
+          "seconds": 37,
           "checked": null,
           "motion": {
-            "made": "2027-01-01T08:38:37.966Z",
-            "script": "Bride of Frankenstein is not among them: it came four years later, and still belongs to its studio.",
-            "headline": "Two film monsters of 1931 now belong to everyone, and so does City Lights",
+            "made": "2027-01-01T08:43:51.173Z",
+            "script": "Neil Smith, 66, was living on the plot where his house in Altadena had burned, near Los Angeles.",
+            "headline": "After the fire took his house, a tornado took his trailer in Altadena",
             "figures": [
-              "2"
+              "66"
             ],
             "voice": "presenter-whole-feel",
             "pace": 1,
             "cut": 3,
             "form": 25,
-            "signOff": "Which old film would you remake?",
-            "asked": "[\"2027-wha.jpg\",null,[\"City Lights\",\"Charlie Chaplin\"],[{\"match\":\"public-domain-in-2027-wha.jpg\",\"at\":0.28}]]",
-            "pagesAt": "2027-01-01T08:17:18.246Z",
-            "send": "someone who loves old films",
+            "signOff": "Follow us for more.",
+            "asked": "[null,null,null]",
+            "send": "someone in California",
             "better": [
               "A photograph set on a sentence is never held back into the next one",
               "A place is written only on a photograph known to be of there",
@@ -6505,162 +6513,167 @@
               "A page that is a list of many things gives no photograph"
             ],
             "measured": {
-              "shot": 3.4,
-              "wpm": 171,
-              "sharp": 1200,
+              "shot": 3.22,
+              "wpm": 159,
+              "sharp": 960,
               "asks": 2,
-              "mine": 0.54,
+              "mine": 0.35,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 9.88,
+              "stir": 8.04,
               "quiet": false
             },
-            "hook": "America has set Dracula and Frankenstein free after 95 years.",
-            "heard": 0.990909090909091,
-            "look": "frame",
-            "mood": "serious",
-            "music": "news bed, standard",
+            "hook": "A California tornado rolled a trailer over with a man inside.",
+            "heard": 0.9875,
+            "look": "paper",
+            "mood": "alarm",
+            "music": "news bed, urgent",
             "shown": [
               [
                 0,
                 0
               ],
               [
-                4.6,
+                4.5,
                 1
               ],
               [
-                7.7,
-                2
+                6.3,
+                1
               ],
               [
-                9.5,
-                5
-              ],
-              [
-                12.9,
+                8.1,
                 3
               ],
               [
-                16.3,
+                11.3,
+                2
+              ],
+              [
+                14.4,
+                4
+              ],
+              [
+                17,
+                0
+              ],
+              [
+                18.9,
+                0
+              ],
+              [
+                20.8,
+                5
+              ],
+              [
+                23.9,
+                1
+              ],
+              [
+                26.9,
                 6
               ],
               [
-                18,
-                6
+                30.1,
+                2
               ],
               [
-                19.9,
-                7
-              ],
-              [
-                22.9,
-                7
-              ],
-              [
-                25.1,
-                8
+                31.9,
+                2
               ]
             ],
             "partsAt": [
               0.4,
-              5,
-              12.9,
-              19.7,
-              25.1
+              4.9,
+              13.3,
+              19.8,
+              25.5
             ],
-            "narration": "America has set Dracula and Frankenstein free after 95 years. On January 1 both films of 1931 lost their copyright, so anyone there can now show, copy or remake them without paying. Charlie Chaplin's City Lights became free the same day, and so did As Time Goes By, the song from Casablanca. But not the sequels: Bride of Frankenstein came four years later, so it still belongs to its studio. And other countries keep their own rules.",
+            "narration": "A California tornado rolled a trailer over with a man inside. Neil Smith, who is 66, was living in it because a wildfire had taken his house in Altadena in January 2025. On New Year's Eve it rolled at least three times, yet he crawled out, and could laugh about it afterwards. Then he went looking for his wallet and his laptop, the same two things he had carried out of the fire. That fire took 6,746 homes in Altadena, and by November only 179 had been built again.",
             "scenes": [
               {
                 "say": 1,
-                "word": "show",
-                "stay": true,
-                "kind": "list",
-                "title": "Now free to do in the US",
+                "word": "wildfire",
+                "kind": "years",
                 "items": [
                   {
-                    "label": "Show them"
+                    "y": "January 2025",
+                    "t": "The wildfire takes his house"
                   },
                   {
-                    "label": "Copy them"
-                  },
-                  {
-                    "label": "Remake them"
+                    "y": "December 31, 2026",
+                    "t": "The tornado takes his trailer"
                   }
                 ]
               },
               {
                 "say": 2,
-                "word": "Time",
-                "kind": "number",
-                "big": "1931",
-                "small": "when the song was written",
-                "icon": "file-text"
+                "word": "rolled",
+                "kind": "map",
+                "map": "world",
+                "marks": [
+                  {
+                    "id": "us",
+                    "label": "Altadena, California",
+                    "ll": [
+                      34.19,
+                      -118.13
+                    ]
+                  }
+                ]
               },
               {
                 "say": 3,
-                "word": "sequels",
-                "stay": true,
-                "kind": "years",
+                "word": "wallet",
+                "kind": "list",
+                "title": "What he went looking for",
                 "items": [
                   {
-                    "y": "1931",
-                    "t": "Frankenstein: free"
+                    "label": "His wallet"
                   },
                   {
-                    "y": "1935",
-                    "t": "Bride of Frankenstein: still owned"
+                    "label": "His laptop"
                   }
                 ]
               },
               {
                 "say": 4,
-                "word": "countries",
-                "stay": true,
-                "kind": "number",
-                "big": "US only",
-                "small": "other countries: their own rules",
-                "icon": "globe"
+                "word": "homes",
+                "kind": "bars",
+                "title": "Homes in Altadena",
+                "items": [
+                  {
+                    "label": "Taken by the fire",
+                    "n": 6746
+                  },
+                  {
+                    "label": "Built again by November",
+                    "n": 179
+                  }
+                ]
               }
             ],
             "pictures": [
               {
-                "url": "https://www.thepinknews.com/wp-content/uploads/2026/12/dracula-and-frankenstein-enter-the-public-domain-in-2027-wha.jpg",
-                "pageUrl": "https://www.thepinknews.com/2026/12/11/dracula-frankenstein-public-domain-2027/",
-                "look": "070f0f276f4b4949",
-                "middle": "232f27c7870c1d99",
-                "file": true
+                "url": "https://www.pasadenastarnews.com/wp-content/uploads/2026/12/PAS-L-TORNADO-0101-18_2fb8ea.jpg?w=1200&#038;h=1226",
+                "pageUrl": "https://www.pasadenastarnews.com/2026/12/31/was-that-a-tornado-in-altadena-national-weather-service-is-investigating/",
+                "look": "1271307261e170f3",
+                "middle": "18f0e3e3cac8e0d1"
               },
               {
-                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/City_Lights_promo_still.jpg/1920px-City_Lights_promo_still.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-                "pageUrl": "https://en.wikipedia.org/wiki/City_Lights",
-                "look": "9f8f8fcfdf9ba8bc",
-                "middle": "8faf8fcfdf9b96a8",
-                "file": true
+                "url": "https://img.particlenews.com/img/id/4CWyoe_1IbkoEkJ00",
+                "pageUrl": "https://www.newsbreak.com/inquisitr-news-522568/5101861028059-los-angeles-area-tornado-hits-fire-ravaged-altadena-at-75-mph",
+                "look": "3f0f3f06238aa637",
+                "middle": "4f075f13c1146765"
               },
               {
-                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Albert_Einstein_and_Charlie_Chaplin_City_Lights_premiere_1931.jpg/1920px-Albert_Einstein_and_Charlie_Chaplin_City_Lights_premiere_1931.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-                "pageUrl": "https://en.wikipedia.org/wiki/City_Lights",
-                "look": "38333b33339b2e24",
-                "middle": "38333b33339b2e24",
-                "file": true
-              },
-              {
-                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Bela_Lugosi_as_Dracula.jpg/1920px-Bela_Lugosi_as_Dracula.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-                "pageUrl": "https://en.wikipedia.org/wiki/Dracula_(1931_English-language_film)",
-                "look": "6c64e6e682c262a6",
-                "middle": "e4e6e7a303834363",
-                "file": true
-              },
-              {
-                "url": "https://th-thumbnailer.cdn-si-edu.com/U9EqgT66S_yJGBIfyHZ-IEVWV44=/fit-in/1200x0/filters:focal(750x500:751x501)/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer_public/6f/f4/6ff4102e-59f1-4150-a211-208f5cb0dece/smithmag-publicdomain-2026.jpg",
-                "pageUrl": "https://www.smithsonianmag.com/arts-culture/happy-public-domain-day-starting-in-2027-you-will-be-free-to-summon-boris-karloffs-frankenstein-and-bela-lugosis-dracula-from-the-grave-180990117/",
-                "look": "99595b736135b3a7",
-                "middle": "2c3cb9b1e066e173",
-                "file": true
+                "url": "https://bnonews.com/wp-content/uploads/2026/12/20261231AltadenaTornado.jpg",
+                "pageUrl": "https://bnonews.com/index.php/2026/12/tornado-hits-altadena-california-flipping-rv-with-wildfire-survivor-inside/",
+                "look": "91270f3f5b6367b4",
+                "middle": "5061073e384ae7f3"
               }
             ],
             "ear": {
@@ -6823,6 +6836,6 @@
     "1 of 16 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2027-01-01T08:25:57.563Z",
-  "revisedAt": "2027-01-01T08:38:37.966Z",
+  "revisedAt": "2027-01-01T08:43:51.173Z",
   "checkedAt": "2027-01-01T08:25:57.563Z"
 }
