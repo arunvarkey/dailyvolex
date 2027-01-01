@@ -3599,7 +3599,28 @@
           ],
           "byHand": true,
           "stat": null,
-          "backdrop": "editorial"
+          "backdrop": "editorial",
+          "moving": {
+            "at": "2027-01-01T08:02:23.142Z",
+            "made": "world-11-moving"
+          },
+          "hadPictures": [
+            {
+              "url": "https://cdn.mos.cms.futurecdn.net/UUcyvSL6wn3iWSpjCcwgKB-2121-80.jpg",
+              "page": "https://www.space.com/stargazing/solar-eclipses/where-will-the-eclipse-of-the-century-be-visible-on-aug-2-2027",
+              "file": true
+            },
+            {
+              "url": "https://cdn.mos.cms.futurecdn.net/AmcQm456bT4sdz7JSA6Qv3-2121-80.jpg",
+              "page": "https://www.space.com/total-solar-eclipse-2027-complete-guide-where-when-how-to-see-it",
+              "file": true
+            },
+            {
+              "url": "https://static.india.com/wp-content/uploads/2026/08/Solar-Eclipse.jpg",
+              "page": "https://www.india.com/news/india/next-solar-eclipse-on-august-2-2027-check-india-timings-visibility-city-wise-details-8528396/",
+              "file": true
+            }
+          ]
         },
         {
           "headline": "Anyone in America can now remake the Dracula and Frankenstein films of 1931",
@@ -3774,16 +3795,7 @@
           "byHand": true,
           "stat": null,
           "backdrop": "editorial",
-          "moving": {
-            "at": "2027-01-01T07:59:01.058Z",
-            "made": "world-12-moving"
-          },
           "hadPictures": [
-            {
-              "url": "https://img.ksl.com/slc/3212/321200/32120070.jpeg?filter=ksl/1600x900",
-              "page": "https://www.ksl.com/article/51655253/these-notable-works-are-entering-the-public-domain-in-2027",
-              "file": true
-            },
             {
               "url": "https://www.thepinknews.com/wp-content/uploads/2026/12/dracula-and-frankenstein-enter-the-public-domain-in-2027-wha.jpg",
               "page": "https://www.thepinknews.com/2026/12/11/dracula-frankenstein-public-domain-2027/",
@@ -3792,11 +3804,6 @@
             {
               "url": "https://www.thepinknews.com/wp-content/uploads/2026/12/dracula-and-frankenstein-enter-the-public-domain-in-2027-wha_fba5e9.jpg",
               "page": "https://www.thepinknews.com/2026/12/11/dracula-frankenstein-public-domain-2027/",
-              "file": true
-            },
-            {
-              "url": "https://blog.archive.org/wp-content/uploads/2026/12/TJOTPD_EVENTBRITE_UPDATED-2160.png",
-              "page": "https://blog.archive.org/2026/12/07/frankenstein-dracula-pd/",
               "file": true
             }
           ],
@@ -4795,33 +4802,35 @@
         },
         {
           "kind": "video",
-          "id": "world-12-moving",
-          "of": "world-12",
-          "story": "Two film monsters of 1931 now belong to everyone, and so does City Lights",
+          "id": "world-11-moving",
+          "of": "world-11",
+          "story": "2027 brings the longest total eclipse on land until 2114",
           "files": [
-            "data/editions/2027-01-01-midday/world/12/moving.mp4"
+            "data/editions/2027-01-01-midday/world/11/moving.mp4"
           ],
-          "cover": "data/editions/2027-01-01-midday/world/12/moving-cover.jpg",
-          "poster": "data/editions/2027-01-01-midday/world/12/moving-cover.jpg",
-          "small": "data/editions/2027-01-01-midday/world/12/moving-cover-small.jpg",
-          "caption": "data/editions/2027-01-01-midday/caption-world-12-moving.txt",
+          "cover": "data/editions/2027-01-01-midday/world/11/moving-cover.jpg",
+          "poster": "data/editions/2027-01-01-midday/world/11/moving-cover.jpg",
+          "small": "data/editions/2027-01-01-midday/world/11/moving-cover-small.jpg",
+          "caption": "data/editions/2027-01-01-midday/caption-world-11-moving.txt",
           "alts": "",
-          "coverKey": "1|Free after 95 years",
-          "drawn": "2027-01-01T07:59:01.058Z",
+          "coverKey": "1|Six dark minutes",
+          "drawn": "2027-01-01T08:02:23.142Z",
           "seconds": 34,
           "checked": null,
           "motion": {
-            "made": "2027-01-01T07:59:01.058Z",
-            "script": "Nobody in the United States has to ask or pay to show them now, and Chaplin's City Lights is free too.",
-            "headline": "Anyone in America can now remake the Dracula and Frankenstein films of 1931",
-            "figures": [],
+            "made": "2027-01-01T08:02:23.142Z",
+            "script": "On August 2 the sun goes dark over Luxor for more than six minutes, and Kochi sees half of it covered.",
+            "headline": "2027 brings the longest total eclipse on land until 2114",
+            "figures": [
+              "2114"
+            ],
             "voice": "presenter-whole-feel",
             "pace": 1,
             "cut": 3,
             "form": 25,
-            "signOff": "Which old film would you remake?",
+            "signOff": "Would you travel to stand in the dark?",
             "asked": "[null,null,null]",
-            "send": "someone who loves old films",
+            "send": "someone in Kochi",
             "better": [
               "A photograph set on a sentence is never held back into the next one",
               "A place is written only on a photograph known to be of there",
@@ -4830,22 +4839,22 @@
               "A page that is a list of many things gives no photograph"
             ],
             "measured": {
-              "shot": 3.3,
+              "shot": 3.16,
               "wpm": 163,
-              "sharp": 880,
+              "sharp": 1280,
               "asks": 2,
-              "mine": 0.32,
+              "mine": 0.46,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
               "again": 0,
               "blank": 0,
-              "stir": 3.55,
+              "stir": 7.37,
               "quiet": false
             },
-            "hook": "America has set Dracula and Frankenstein free after 95 years.",
-            "heard": 0.980952380952381,
-            "look": "frame",
+            "hook": "Luxor in Egypt will be plunged into six minutes of darkness.",
+            "heard": 0.9565260447613388,
+            "look": "top",
             "mood": "serious",
             "music": "news bed, standard",
             "shown": [
@@ -4854,128 +4863,159 @@
                 0
               ],
               [
-                4.9,
-                1
-              ],
-              [
-                7.3,
-                4
-              ],
-              [
-                10.3,
-                2
-              ],
-              [
-                13.6,
-                5
-              ],
-              [
-                16.6,
+                4.5,
                 3
               ],
               [
-                18.4,
-                0
+                6.4,
+                3
               ],
               [
-                21.7,
+                8.3,
                 1
               ],
               [
-                24,
-                6
-              ],
-              [
-                26,
-                6
-              ],
-              [
-                27.8,
+                11.4,
                 2
+              ],
+              [
+                13.1,
+                4
+              ],
+              [
+                14.8,
+                4
+              ],
+              [
+                16.5,
+                5
+              ],
+              [
+                18.5,
+                5
+              ],
+              [
+                20.4,
+                0
+              ],
+              [
+                23.5,
+                6
+              ],
+              [
+                26.5,
+                1
+              ],
+              [
+                28.3,
+                1
               ]
             ],
             "partsAt": [
               0.4,
-              5.3,
-              12.9,
-              18.4,
-              24
+              4.8,
+              10.5,
+              15.9,
+              21.7,
+              26.5
             ],
-            "narration": "America has set Dracula and Frankenstein free after 95 years. On January 1 the two horror films of 1931 lost their copyright in the United States, where it lasts 95 years. So anyone there can now show them, copy them or build a new film on them, without asking or paying. Charlie Chaplin's City Lights, also from 1931, became free the same day. But sequels like Bride of Frankenstein still belong to their studio, and other countries keep their own rules.",
+            "narration": "Luxor in Egypt will be plunged into six minutes of darkness. On August 2 the moon will cover the whole sun there, just after one in the afternoon. Nobody on land will see a longer total eclipse until 2114. The shadow starts in Spain, crosses North Africa, and reaches Saudi Arabia and Somalia. India gets a part of it: half the sun in Kochi, but only 8 per cent in Delhi. Even then, it is safe only through eclipse glasses.",
             "scenes": [
               {
                 "say": 1,
-                "word": "1931",
+                "word": "moon",
+                "kind": "number",
+                "big": "6 minutes",
+                "small": "and more, of darkness in Luxor",
+                "icon": "sun"
+              },
+              {
+                "say": 2,
+                "word": "2114",
                 "kind": "years",
                 "items": [
                   {
-                    "y": "1931",
-                    "t": "Both films come out"
+                    "y": "2027",
+                    "t": "More than six minutes over Luxor"
                   },
                   {
-                    "y": "2027",
-                    "t": "Free for everyone in the US"
+                    "y": "2114",
+                    "t": "The next one on land this long"
                   }
                 ]
               },
               {
-                "say": 2,
-                "word": "show",
-                "kind": "list",
-                "title": "Now allowed in the US",
-                "items": [
+                "say": 3,
+                "word": "Spain",
+                "kind": "map",
+                "map": "world",
+                "marks": [
                   {
-                    "label": "Show them"
+                    "id": "es",
+                    "label": "Spain",
+                    "ll": [
+                      -5.6,
+                      36.2
+                    ]
                   },
                   {
-                    "label": "Copy them"
+                    "id": "eg",
+                    "label": "Luxor",
+                    "ll": [
+                      32.6,
+                      25.7
+                    ]
                   },
                   {
-                    "label": "Build a new film on them"
+                    "id": "so",
+                    "label": "Somalia",
+                    "ll": [
+                      50.5,
+                      11.5
+                    ]
                   }
                 ]
               },
               {
                 "say": 4,
-                "word": "sequels",
-                "kind": "number",
-                "big": "1935",
-                "small": "Bride of Frankenstein: still owned",
-                "icon": "lock"
+                "word": "Kochi",
+                "kind": "list",
+                "title": "The sun covered, in India",
+                "items": [
+                  {
+                    "label": "Kochi: about half"
+                  },
+                  {
+                    "label": "Delhi: about 8 per cent"
+                  }
+                ]
               }
             ],
             "pictures": [
               {
-                "url": "https://img.ksl.com/slc/3212/321200/32120070.jpeg?filter=ksl/1600x900",
-                "pageUrl": "https://www.ksl.com/article/51655253/these-notable-works-are-entering-the-public-domain-in-2027",
-                "look": "c4a4d4d0b18060b0",
-                "middle": "c4a4d4d0f18060b0",
+                "url": "https://cdn.mos.cms.futurecdn.net/UUcyvSL6wn3iWSpjCcwgKB-2121-80.jpg",
+                "pageUrl": "https://www.space.com/stargazing/solar-eclipses/where-will-the-eclipse-of-the-century-be-visible-on-aug-2-2027",
+                "look": "1f4de1d45c181507",
+                "middle": "3686823635393b26",
                 "file": true
               },
               {
-                "url": "https://www.thepinknews.com/wp-content/uploads/2026/12/dracula-and-frankenstein-enter-the-public-domain-in-2027-wha.jpg",
-                "pageUrl": "https://www.thepinknews.com/2026/12/11/dracula-frankenstein-public-domain-2027/",
-                "look": "070f0f276f4b4949",
-                "middle": "232f27c7870c1d99",
+                "url": "https://cdn.mos.cms.futurecdn.net/AmcQm456bT4sdz7JSA6Qv3-2121-80.jpg",
+                "pageUrl": "https://www.space.com/total-solar-eclipse-2027-complete-guide-where-when-how-to-see-it",
+                "look": "f8c8ccc8b8697128",
+                "middle": "bc9c0c2e2e2aba9c",
                 "file": true
               },
               {
-                "url": "https://www.thepinknews.com/wp-content/uploads/2026/12/dracula-and-frankenstein-enter-the-public-domain-in-2027-wha_fba5e9.jpg",
-                "pageUrl": "https://www.thepinknews.com/2026/12/11/dracula-frankenstein-public-domain-2027/",
-                "look": "ae17139899e0a090",
-                "middle": "1f13529899f0f8a0",
-                "file": true
-              },
-              {
-                "url": "https://blog.archive.org/wp-content/uploads/2026/12/TJOTPD_EVENTBRITE_UPDATED-2160.png",
-                "pageUrl": "https://blog.archive.org/2026/12/07/frankenstein-dracula-pd/",
-                "look": "920638342c2d2d9f",
-                "middle": "18296e62cace9f7f",
+                "url": "https://static.india.com/wp-content/uploads/2026/08/Solar-Eclipse.jpg",
+                "pageUrl": "https://www.india.com/news/india/next-solar-eclipse-on-august-2-2027-check-india-timings-visibility-city-wise-details-8528396/",
+                "look": "0c0e1616170f071b",
+                "middle": "0f0f3333130f0718",
                 "file": true
               }
             ],
             "ear": {
-              "heard": 1,
+              "heard": 0.976,
               "bad": []
             },
             "tries": 1
@@ -5134,6 +5174,6 @@
     "1 of 15 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2027-01-01T07:40:14.270Z",
-  "revisedAt": "2027-01-01T08:00:47.711Z",
+  "revisedAt": "2027-01-01T08:02:23.142Z",
   "checkedAt": "2027-01-01T07:40:14.270Z"
 }
