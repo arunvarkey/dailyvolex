@@ -1585,7 +1585,11 @@
               "say": 2,
               "word": "under"
             }
-          ]
+          ],
+          "moving": {
+            "at": "2027-01-01T09:06:26.141Z",
+            "made": "india-4-moving"
+          }
         },
         {
           "headline": "Two blind fish new to science came out of village wells in Assam",
@@ -2682,6 +2686,197 @@
             ]
           },
           "alone": "2027-01-01T08:38:52.393Z"
+        },
+        {
+          "kind": "video",
+          "id": "india-4-moving",
+          "of": "india-4",
+          "story": "All 38 districts of Tamil Nadu are in drought, and water is rationed",
+          "files": [
+            "data/editions/2027-01-01-midday/india/4/moving.mp4"
+          ],
+          "cover": "data/editions/2027-01-01-midday/india/4/moving-cover.jpg",
+          "poster": "data/editions/2027-01-01-midday/india/4/moving-cover.jpg",
+          "small": "data/editions/2027-01-01-midday/india/4/moving-cover-small.jpg",
+          "caption": "data/editions/2027-01-01-midday/caption-india-4-moving.txt",
+          "alts": "",
+          "coverKey": "1|Every other day",
+          "drawn": "2027-01-01T09:06:26.141Z",
+          "seconds": 32,
+          "checked": null,
+          "motion": {
+            "made": "2027-01-01T09:06:26.141Z",
+            "script": "The city's water board says it will go on like this until the next monsoon comes.",
+            "headline": "All 38 districts of Tamil Nadu are in drought, and water is rationed",
+            "figures": [
+              "38"
+            ],
+            "voice": "presenter-whole-feel",
+            "pace": 1,
+            "cut": 3,
+            "form": 25,
+            "signOff": "How often does water come where you live?",
+            "asked": "[\"Poondi-reservoir\",[{\"match\":\"1.5181709\",\"say\":1,\"word\":\"All\"},{\"match\":\"Chembarambakkam\",\"say\":4,\"word\":\"next\"},{\"match\":\"Poondi-res\",\"say\":2,\"word\":\"under\"}],null]",
+            "pagesAt": "2027-01-01T08:38:24.048Z",
+            "send": "someone in Chennai",
+            "better": [
+              "A photograph set on a sentence is never held back into the next one",
+              "A place is written only on a photograph known to be of there",
+              "That nobody was reported hurt is said with by when, on the cards and in the caption too",
+              "The opening line says where it was, or who it is about",
+              "A page that is a list of many things gives no photograph"
+            ],
+            "measured": {
+              "shot": 2.72,
+              "wpm": 171,
+              "sharp": 1200,
+              "asks": 2,
+              "mine": 0.57,
+              "twoshot": 1,
+              "dated": 0,
+              "vouched": 1,
+              "again": 0,
+              "blank": 0,
+              "stir": 6.9,
+              "quiet": false
+            },
+            "hook": "Chennai has cut its tap water to every other day.",
+            "heard": 0.9578947368421051,
+            "look": "top",
+            "mood": "alarm",
+            "music": "news bed, urgent",
+            "shown": [
+              [
+                0,
+                1
+              ],
+              [
+                3.4,
+                2
+              ],
+              [
+                5.6,
+                3
+              ],
+              [
+                8.2,
+                3
+              ],
+              [
+                10.4,
+                4
+              ],
+              [
+                13.1,
+                4
+              ],
+              [
+                15,
+                1
+              ],
+              [
+                17.3,
+                1
+              ],
+              [
+                19.2,
+                5
+              ],
+              [
+                21.4,
+                5
+              ],
+              [
+                23.5,
+                6
+              ],
+              [
+                26.2,
+                0
+              ]
+            ],
+            "partsAt": [
+              0.4,
+              3.7,
+              10.4,
+              17.3,
+              23.5
+            ],
+            "narration": "Chennai has cut its tap water to every other day. All 200 wards have lived like that since December 10, with the city's lakes less than a third full. The rains failed twice, and Poondi, one of the biggest of them, has shrunk to under 4 per cent. But it is not only the city: all 38 districts of Tamil Nadu have been declared in drought. The water board says the rationing will last until the next monsoon comes.",
+            "scenes": [
+              {
+                "say": 1,
+                "word": "December",
+                "kind": "number",
+                "big": "200 wards",
+                "small": "water every other day",
+                "icon": "droplets"
+              },
+              {
+                "say": 2,
+                "word": "rains",
+                "kind": "number",
+                "big": "Under 4%",
+                "small": "is what Poondi still holds",
+                "icon": "waves"
+              },
+              {
+                "say": 3,
+                "word": "38",
+                "kind": "map",
+                "map": "india",
+                "marks": [
+                  {
+                    "id": "tn",
+                    "label": "Tamil Nadu: all 38 districts"
+                  }
+                ]
+              },
+              {
+                "say": 4,
+                "word": "water",
+                "kind": "years",
+                "items": [
+                  {
+                    "y": "December 10",
+                    "t": "The rationing begins"
+                  },
+                  {
+                    "y": "Next monsoon",
+                    "t": "It is to end"
+                  }
+                ]
+              }
+            ],
+            "pictures": [
+              {
+                "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/East_Chembarambakkam_Lake_SE_Aerial_Jul25_A7CR_06036.jpg/1920px-East_Chembarambakkam_Lake_SE_Aerial_Jul25_A7CR_06036.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+                "pageUrl": "https://en.wikipedia.org/wiki/Chembarambakkam_Lake",
+                "look": "0f0f0707998fe0d2",
+                "middle": "0f0f03021a0de955",
+                "file": true
+              },
+              {
+                "url": "https://media.assettype.com/dt-next%2F2026-12-19%2F1ctyag60%2FPoondi-reservoir.jpg?w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop&enlarge=true&overlay=false&overlay_position=bottom&overlay_width=100",
+                "pageUrl": "https://www.dtnext.in/news/tamilnadu/poondi-reservoir-at-7-storage-down-9254-from-last-year",
+                "look": "061f3b5b7f3f1f5d",
+                "middle": "033b352c5eaf6e1d",
+                "file": true
+              },
+              {
+                "url": "https://i.cbc.ca/ais/1.5181709,1560968067000/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C166%2C3500%2C1968%29%3B",
+                "pageUrl": "https://www.cbc.ca/1.5181641",
+                "look": "020216663535223d",
+                "middle": "91a1a7a7f263e67f",
+                "file": true
+              }
+            ],
+            "ear": {
+              "heard": 0.976,
+              "bad": []
+            },
+            "tries": 1
+          }
         }
       ]
     },
@@ -7069,6 +7264,6 @@
     "1 of 16 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2027-01-01T08:25:57.563Z",
-  "revisedAt": "2027-01-01T08:59:18.808Z",
+  "revisedAt": "2027-01-01T09:06:26.141Z",
   "checkedAt": "2027-01-01T08:25:57.563Z"
 }
