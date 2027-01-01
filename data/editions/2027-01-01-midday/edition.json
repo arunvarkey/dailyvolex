@@ -1780,11 +1780,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “UN mandate in Lebanon ends: Peacekeeping forces to withdraw after nearly 50 years”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “UN mandate in Lebanon ends: Peacekeeping forces to withdraw after nearly 50 years”.",
+          "withdrawn": "told already: the UN force leaving Lebanon, with its Reel, on last evening's list"
         },
         {
           "headline": "Taiwan’s Lai calls for peace with China as Xi urges reunification",
-          "display": "Taiwan’s Lai calls for peace with China as Xi urges reunification",
+          "display": "Taiwan’s president asks China for peace as Xi calls for the two to unite",
           "original": "Taiwan’s Lai calls for peace with China as Xi urges reunification",
           "truncated": false,
           "lostAttribution": false,
@@ -1878,7 +1879,7 @@
           "score": 8.25,
           "articlePhotoError": "AP News: the article declares no picture; Al Jazeera: the article declares no picture",
           "photo": {
-            "path": "work/photos/world/photo-world-3.jpg",
+            "path": "work/photos/world/own-2027-01-01-midday-world-2.jpg",
             "credit": "Photo: Al Jazeera",
             "license": "publisher",
             "pageUrl": "https://www.aljazeera.com/news/2026/12/31/chinas-xi-urges-taiwanese-to-support-reunification-in-new-year-address?traffic_source=rss",
@@ -1891,7 +1892,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Taiwan’s Lai calls for peace with China as Xi urges reunification”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Taiwan’s president asks China for peace as Xi calls for the two to unite”. The card carries the photograph published with the report.",
+          "theirHeadline": "Taiwan’s Lai calls for peace with China as Xi urges reunification",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "Days before, Trump had suggested that Taiwan was part of China, which worried many in Taipei."
         },
         {
           "headline": "'Did Plane Hit Pentagon?' Ex-Australian Minister Questions 9/11 Attack",
@@ -2000,11 +2005,12 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “'Did Plane Hit Pentagon?' Ex-Australian Minister Questions 9/11 Attack”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “'Did Plane Hit Pentagon?' Ex-Australian Minister Questions 9/11 Attack”. The card carries the photograph published with the report.",
+          "withdrawn": "a former minister's doubts about 9/11: a claim nobody has shown, and talk"
         },
         {
           "headline": "Palestinian US citizen detained by Israel begins hunger strike, family says",
-          "display": "Palestinian US citizen detained by Israel begins hunger strike, family says",
+          "display": "A Palestinian American held by Israel goes on hunger strike, his wife says",
           "original": "Palestinian US citizen detained by Israel begins hunger strike, family says",
           "truncated": false,
           "lostAttribution": false,
@@ -2096,11 +2102,15 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Palestinian US citizen detained by Israel begins hunger strike, family says”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “A Palestinian American held by Israel goes on hunger strike, his wife says”.",
+          "theirHeadline": "Palestinian US citizen detained by Israel begins hunger strike, family says",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "He wants to be freed at once, and is due before an Israeli military court on January 4."
         },
         {
           "headline": "France New Year bonfire blast injures 23",
-          "display": "France New Year bonfire blast injures 23",
+          "display": "A New Year bonfire explodes in France, and 23 people are hurt",
           "original": "France New Year bonfire blast injures 23",
           "truncated": false,
           "lostAttribution": false,
@@ -2193,11 +2203,15 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “France New Year bonfire blast injures 23”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “A New Year bonfire explodes in France, and 23 people are hurt”.",
+          "theirHeadline": "France New Year bonfire blast injures 23",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "Flying glass and burst eardrums did it, the prefecture says."
         },
         {
           "headline": "Armed military vehicles and soldiers posted in Cuba's capital days after US attack",
-          "display": "Armed military vehicles and soldiers posted in Cuba's capital days after US attack",
+          "display": "Soldiers and armed vehicles stand in Cuba’s capital days after US strikes",
           "original": "Armed military vehicles and soldiers posted in Cuba's capital days after US attack",
           "truncated": false,
           "lostAttribution": false,
@@ -2290,7 +2304,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Armed military vehicles and soldiers posted in Cuba's capital days after US attack”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Soldiers and armed vehicles stand in Cuba’s capital days after US strikes”.",
+          "ours": "Cuba has put more of its forces on show since the strikes of December 28.",
+          "revised": 2,
+          "theirHeadline": "Armed military vehicles and soldiers posted in Cuba's capital days after US attack",
+          "ownHeadline": true
         },
         {
           "headline": "Trump seeks use of 1950s anti-communist law to target supporters of Cuban government",
@@ -2881,26 +2899,8 @@
       "posts": [
         {
           "kind": "carousel",
-          "id": "world-1",
-          "story": "UN mandate in Lebanon ends: Peacekeeping forces to withdraw after nearly 50 years",
-          "files": [
-            "data/editions/2027-01-01-midday/world/1/slide-1.jpg",
-            "data/editions/2027-01-01-midday/world/1/slide-2.jpg",
-            "data/editions/2027-01-01-midday/world/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2027-01-01-midday/world/1/slide-1.jpg",
-          "small": "data/editions/2027-01-01-midday/world/1/small.jpg",
-          "drawn": "2027-01-01T07:03:04.381Z",
-          "alts": "data/editions/2027-01-01-midday/world/1/alt.json",
-          "caption": "data/editions/2027-01-01-midday/caption-world-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "world-2",
-          "story": "Taiwan’s Lai calls for peace with China as Xi urges reunification",
+          "story": "Taiwan’s president asks China for peace as Xi calls for the two to unite",
           "files": [
             "data/editions/2027-01-01-midday/world/2/slide-1.jpg",
             "data/editions/2027-01-01-midday/world/2/slide-2.jpg",
@@ -2908,7 +2908,7 @@
           ],
           "cover": "data/editions/2027-01-01-midday/world/2/slide-1.jpg",
           "small": "data/editions/2027-01-01-midday/world/2/small.jpg",
-          "drawn": "2027-01-01T07:03:07.016Z",
+          "drawn": "2027-01-01T07:19:36.314Z",
           "alts": "data/editions/2027-01-01-midday/world/2/alt.json",
           "caption": "data/editions/2027-01-01-midday/caption-world-2.txt",
           "commentOn": "",
@@ -2917,26 +2917,8 @@
         },
         {
           "kind": "carousel",
-          "id": "world-3",
-          "story": "'Did Plane Hit Pentagon?' Ex-Australian Minister Questions 9/11 Attack",
-          "files": [
-            "data/editions/2027-01-01-midday/world/3/slide-1.jpg",
-            "data/editions/2027-01-01-midday/world/3/slide-2.jpg",
-            "data/editions/2027-01-01-midday/world/3/slide-3.jpg"
-          ],
-          "cover": "data/editions/2027-01-01-midday/world/3/slide-1.jpg",
-          "small": "data/editions/2027-01-01-midday/world/3/small.jpg",
-          "drawn": "2027-01-01T07:03:09.662Z",
-          "alts": "data/editions/2027-01-01-midday/world/3/alt.json",
-          "caption": "data/editions/2027-01-01-midday/caption-world-3.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        },
-        {
-          "kind": "carousel",
           "id": "world-4",
-          "story": "Palestinian US citizen detained by Israel begins hunger strike, family says",
+          "story": "A Palestinian American held by Israel goes on hunger strike, his wife says",
           "files": [
             "data/editions/2027-01-01-midday/world/4/slide-1.jpg",
             "data/editions/2027-01-01-midday/world/4/slide-2.jpg",
@@ -2944,7 +2926,7 @@
           ],
           "cover": "data/editions/2027-01-01-midday/world/4/slide-1.jpg",
           "small": "data/editions/2027-01-01-midday/world/4/small.jpg",
-          "drawn": "2027-01-01T07:03:11.979Z",
+          "drawn": "2027-01-01T07:19:51.426Z",
           "alts": "data/editions/2027-01-01-midday/world/4/alt.json",
           "caption": "data/editions/2027-01-01-midday/caption-world-4.txt",
           "commentOn": "",
@@ -2954,7 +2936,7 @@
         {
           "kind": "carousel",
           "id": "world-5",
-          "story": "France New Year bonfire blast injures 23",
+          "story": "A New Year bonfire explodes in France, and 23 people are hurt",
           "files": [
             "data/editions/2027-01-01-midday/world/5/slide-1.jpg",
             "data/editions/2027-01-01-midday/world/5/slide-2.jpg",
@@ -2962,7 +2944,7 @@
           ],
           "cover": "data/editions/2027-01-01-midday/world/5/slide-1.jpg",
           "small": "data/editions/2027-01-01-midday/world/5/small.jpg",
-          "drawn": "2027-01-01T07:03:14.533Z",
+          "drawn": "2027-01-01T07:20:06.201Z",
           "alts": "data/editions/2027-01-01-midday/world/5/alt.json",
           "caption": "data/editions/2027-01-01-midday/caption-world-5.txt",
           "commentOn": "",
@@ -2972,7 +2954,7 @@
         {
           "kind": "carousel",
           "id": "world-6",
-          "story": "Armed military vehicles and soldiers posted in Cuba's capital days after US attack",
+          "story": "Soldiers and armed vehicles stand in Cuba’s capital days after US strikes",
           "files": [
             "data/editions/2027-01-01-midday/world/6/slide-1.jpg",
             "data/editions/2027-01-01-midday/world/6/slide-2.jpg",
@@ -2980,7 +2962,7 @@
           ],
           "cover": "data/editions/2027-01-01-midday/world/6/slide-1.jpg",
           "small": "data/editions/2027-01-01-midday/world/6/small.jpg",
-          "drawn": "2027-01-01T07:03:17.497Z",
+          "drawn": "2027-01-01T07:20:45.089Z",
           "alts": "data/editions/2027-01-01-midday/world/6/alt.json",
           "caption": "data/editions/2027-01-01-midday/caption-world-6.txt",
           "commentOn": "",
@@ -3177,29 +3159,11 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Starc wants more Test cricket but might quit ODIs after 2027 World Cup”. The card carries the photograph published with the report."
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Starc wants more Test cricket but might quit ODIs after 2027 World Cup”. The card carries the photograph published with the report.",
+          "withdrawn": "a player's talk of what he may do after a tournament next autumn"
         }
       ],
-      "posts": [
-        {
-          "kind": "carousel",
-          "id": "sports-1",
-          "story": "Starc wants more Test cricket but might quit ODIs after 2027 World Cup",
-          "files": [
-            "data/editions/2027-01-01-midday/sports/1/slide-1.jpg",
-            "data/editions/2027-01-01-midday/sports/1/slide-2.jpg",
-            "data/editions/2027-01-01-midday/sports/1/slide-3.jpg"
-          ],
-          "cover": "data/editions/2027-01-01-midday/sports/1/slide-1.jpg",
-          "small": "data/editions/2027-01-01-midday/sports/1/small.jpg",
-          "drawn": "2027-01-01T07:03:20.736Z",
-          "alts": "data/editions/2027-01-01-midday/sports/1/alt.json",
-          "caption": "data/editions/2027-01-01-midday/caption-sports-1.txt",
-          "commentOn": "",
-          "commentFile": "",
-          "theme": "paper"
-        }
-      ]
+      "posts": []
     }
   ],
   "warnings": [
@@ -3207,17 +3171,17 @@
     "INDIA: \"Fire on an oil ship bound for Fujairah leave…\" — The headline states this as fact; The Tribune reports it as somebody’s claim: “Two Indian seafarers missing after Liberia-flagged oil tanker attacked near Strait of Hormuz: Shipping…”.",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INTERNATIONAL: \"Palestinian US citizen detained by Israel be…\" — The headline keeps this as somebody’s account; The Guardian states it as fact: “Palestinian-American goes on hunger strike in Israeli detention”.",
+    "INTERNATIONAL: \"A Palestinian American held by Israel goes o…\" — The headline keeps this as somebody’s account; The Guardian states it as fact: “Palestinian-American goes on hunger strike in Israeli detention”.",
     "INTERNATIONAL: no photo — every candidate failed to download (only 2 KB — furniture, not a photograph; HTTP 401)",
-    "INTERNATIONAL: \"France New Year bonfire blast injures 23…\" — The headline says 23 injured; Hindustan Times says 20. Figures like this move — check which is latest.",
+    "INTERNATIONAL: \"A New Year bonfire explodes in France, and 2…\" — The headline says 23 injured; Hindustan Times says 20. Figures like this move — check which is latest.",
     "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
-    "INTERNATIONAL: \"Armed military vehicles and soldiers posted …\" — The headline states this as fact; The Straits Times reports it as somebody’s claim: “Armed military vehicles, soldiers, posted in Cuba’s capital, Reuters witnesses say”.",
+    "INTERNATIONAL: \"Soldiers and armed vehicles stand in Cuba’s …\" — The headline states this as fact; The Straits Times reports it as somebody’s claim: “Armed military vehicles, soldiers, posted in Cuba’s capital, Reuters witnesses say”.",
     "INTERNATIONAL: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "INTERNATIONAL: no photo — every candidate failed to download (only 3 KB — furniture, not a photograph; HTTP 401)",
     "Feeds that failed: newslaundry: answered, with no stories in it",
-    "3 of 13 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+    "1 of 10 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2027-01-01T07:19:01.424Z",
-  "revisedAt": "2027-01-01T07:18:31.761Z"
+  "revisedAt": "2027-01-01T07:20:42.173Z",
+  "checkedAt": "2027-01-01T07:19:01.424Z"
 }

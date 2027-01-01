@@ -281,7 +281,7 @@
       "stories": [
         {
           "headline": "Trump says no attacks imminent but Iran is ‘misbehaving’",
-          "display": "Trump says no attacks imminent but Iran is ‘misbehaving’",
+          "display": "Trump says no strike on Iran is about to come, but Iran is misbehaving",
           "original": "Trump says no attacks imminent but Iran is ‘misbehaving’",
           "truncated": false,
           "lostAttribution": false,
@@ -451,14 +451,18 @@
           "layout": "breaking",
           "stat": null,
           "backdrop": "editorial",
-          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump says no attacks imminent but Iran is ‘misbehaving’”."
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Trump says no strike on Iran is about to come, but Iran is misbehaving”.",
+          "theirHeadline": "Trump says no attacks imminent but Iran is ‘misbehaving’",
+          "ownHeadline": true,
+          "revised": 2,
+          "ours": "He added that he would not say so if he were planning one."
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "world-1",
-          "story": "Trump says no attacks imminent but Iran is ‘misbehaving’",
+          "story": "Trump says no strike on Iran is about to come, but Iran is misbehaving",
           "files": [
             "data/editions/2027-01-01-breaking-0431/world/1/slide-1.jpg",
             "data/editions/2027-01-01-breaking-0431/world/1/slide-2.jpg",
@@ -467,7 +471,7 @@
           ],
           "cover": "data/editions/2027-01-01-breaking-0431/world/1/slide-1.jpg",
           "small": "data/editions/2027-01-01-breaking-0431/world/1/small.jpg",
-          "drawn": "2027-01-01T04:31:57.054Z",
+          "drawn": "2027-01-01T07:20:30.109Z",
           "alts": "data/editions/2027-01-01-breaking-0431/world/1/alt.json",
           "caption": "data/editions/2027-01-01-breaking-0431/caption-world-1.txt",
           "commentOn": "",
@@ -479,8 +483,10 @@
   ],
   "warnings": [
     "also carried by The Straits Times — not counted as corroboration.",
-    "\"Trump says no attacks imminent but Iran is ‘…\" — The Straits Times and The Economic Times carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
+    "\"Trump says no strike on Iran is about to com…\" — The Straits Times and The Economic Times carry the same sentence word for word — probably one agency report, so that is one source, not 2.",
     "no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
     "Feeds that failed: newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it"
-  ]
+  ],
+  "revisedAt": "2027-01-01T07:20:27.161Z",
+  "checkedAt": "2027-01-01T04:31:37.026Z"
 }
