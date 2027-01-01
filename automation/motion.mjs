@@ -62,7 +62,7 @@ import { tapFor, isBig, LOOKED_HOURS, toMind, nextAt, sayTime, asTold } from './
 import { finder, nameIn, willNotBeRead } from './lib/roundabout.mjs';
 import { fetchFeed } from './lib/rss.mjs';
 import { lettered, wordsOn } from './lib/letters.mjs';
-import { isPng, pngsLast, PNG_WHILE, coverageFeeds, otherReports, isStockish, isPlate, plateAsked, oldPrint, fileWanted, fileByAddress } from './lib/newspics.mjs';
+import { isPng, pngsLast, PNG_WHILE, coverageFeeds, otherReports, isStockish, isPlate, plateAsked, oldPrint, fileWanted, agedAs } from './lib/newspics.mjs';
 import { downloadImage, WIKIMEDIA } from './lib/imagery.mjs';
 import { fromElsewhere, countriesIn } from './lib/countries.mjs';
 import { seamOf } from './lib/seam.mjs';
@@ -648,7 +648,10 @@ async function photographsFor(edition, story, post, key, { told = [], desk = '' 
        exercise in Iraq to a Reel about hospitals in England (2026-12-30, seen before it was sent). Not a picture named itself, nor one asked for (--only). */
     { const there = g.file && !g.named ? null : tries.filter(u => !(story.onlyPictures || []).some(x => u.includes(x))).map(u => fromElsewhere(u, story)).find(Boolean); if (there) { say(`  pictures: ${g.who || 'a newsroom'} — its own name says ${there.join(' and ')}, where the story is not: passed over`); continue; } }
     // (Not the news's own of today, but its page may be one asked for as a file picture, further on: a frog found in April, 2026-12-25.)
-    if (!g.file && tries.some(u => fileByAddress(u, story.published))) { tries.forEach(u => seen.delete(u)); say(`  pictures: ${g.who || 'a newsroom'} — put up a week or more before the story, a file picture: passed over`); AGED.push(tries[0]); continue; }
+    // Off a page named for it by hand it is kept, and says FILE; off any other it is passed over (lib/newspics.mjs, agedAs).
+    const aged = agedAs(g, tries, story.published);
+    if (aged === 'file') { g.file = true; say(`  pictures: ${g.who} — put up a week or more before the story: it says FILE`); }
+    if (aged === 'over') { tries.forEach(u => seen.delete(u)); say(`  pictures: ${g.who || 'a newsroom'} — put up a week or more before the story, a file picture: passed over`); AGED.push(tries[0]); continue; }
     for (const url of tries) {
       n++;
       const raw = join(dir, `${key}-c${n}.raw`), out = join(dir, `${key}-c${n}.jpg`);

@@ -11717,6 +11717,13 @@ ok('and the word above the headline follows the desk',
       && NP.sameEvent(kyiv, { title: 'Russian missiles set Kyiv flats on fire: one person dead, 13 hurt after truce', published: at(2) }).same
       && NP.sameEvent(kyiv, { title: 'One person dead, 13 people hurt in Kyiv after Christmas truce', published: at(2) }).same
       && !NP.kindsOf('Police open fire on protesters as ceasefire ends').size);
+    // 2027-01-01: the blind fish's 17 photographs, of October, were on pages named "now:" by mistake, and every one was thrown away without a word to anybody.
+    ok('a photograph older than its story is kept, and says FILE, off a page named for it by hand; off any other it is passed over',
+      NP.agedAs({ named: true }, ['https://a.org/wp-content/uploads/2026/10/eel.jpg'], '2027-01-01T04:00:00Z') === 'file'
+      && NP.agedAs({ named: false }, ['https://a.org/wp-content/uploads/2026/10/eel.jpg'], '2027-01-01T04:00:00Z') === 'over'
+      && NP.agedAs({ named: true }, ['https://a.org/wp-content/uploads/2026/12/31/eel.jpg'], '2027-01-01T04:00:00Z') === null
+      && NP.agedAs({ named: true, file: true }, ['https://a.org/wp-content/uploads/2026/10/eel.jpg'], '2027-01-01T04:00:00Z') === null
+      && /const aged = agedAs\(g, tries, story\.published\)/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
     // 2027-01-01: a phone's advert opened the Reel of the Emirates' record firework, and a ball of rubber bands stood in it: both had a Guinness World Record too.
     const rak = { display: 'Ras Al Khaimah takes a record back from Colorado with a 1,500-kg shell', ours: 'A judge from Guinness World Records was there, and gave it the title that night.', published: at(0) };
     ok('a name any number of stories carry — a Guinness World Record, the Supreme Court — makes no two of them one, where the story names anything else',
@@ -11879,7 +11886,7 @@ ok('and the word above the headline follows the desk',
         && n({ desk: 'entertainment', text: 'x' }, { query: { pages: [who('Imran Khan', 'Indian actor (born 1983)')] } }) === 1
         && FP.withNamesakes(['Imran Khan', 'Kyiv', 'Imran Khan (actor)']).join('|') === 'Imran Khan|Kyiv|Imran Khan (actor)|Imran Khan (disambiguation)'
         && /withNamesakes\(asked/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')); })());
-    ok('an old picture passed over as today’s may still be had as a file picture, from the page named for it', /fileByAddress\(u, story\.published\)\)\) \{ tries\.forEach\(u => seen\.delete\(u\)\);/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
+    ok('an old picture passed over as today’s may still be had as a file picture, from the page named for it', /if \(aged === 'over'\) \{ tries\.forEach\(u => seen\.delete\(u\)\);/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8')));
     ok('a portrait asked for by name has room beyond the three', (() => {
       const four = ['A One', 'B Two', 'C Three', 'D Four'].map(t => ({ title: t, name: t }));
       const back = { query: { pages: four.map((x, i) => ({ title: x.title, description: 'Chess player', pageimage: `${i}.jpg`, thumbnail: { source: `https://upload.wikimedia.org/a/${i}.jpg`, width: 1200, height: 1600 } })) } };

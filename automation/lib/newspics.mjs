@@ -238,6 +238,14 @@ export function fileByAddress(url, published, { days = 7 } = {}) {
   return at - Date.UTC(+m[1], +m[2] - 1, day, 23, 59) > days * 86_400_000;
 }
 
+/* What is done with a photograph older than the story: of a page named for it by hand ("now:https://…" of October's article, in January's Reel) it is
+   kept and says FILE; of any other page it is passed over. The blind fish of Assam had 17 good photographs, on pages wrongly said to be of this
+   week, and every one was thrown away: no Reel was made, and nothing said so (1 January 2027). Pure. */
+export function agedAs(group, tries, published) {
+  if (group?.file || !(tries || []).some(u => fileByAddress(u, published))) return null;
+  return group?.named ? 'file' : 'over';
+}
+
 /* Who a file picture may be of: someone the story is about — named in its
    headline or our own line, by the name the page goes by or its last word —
    and never a place. */

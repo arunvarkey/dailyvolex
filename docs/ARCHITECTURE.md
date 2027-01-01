@@ -4575,6 +4575,11 @@ red and `--checked` does not pass the Reel until the fact has its real address. 
     about 110 kilometres outside it, 70 in India, which leaves room for a ship off a coast. Of the 41 dots placed by hand so far, the three wrong
     ones are refused and no other.
 
+300. **An older photograph off a page named by hand says FILE; it is not thrown away.** (1 January 2027) The blind fish of Assam's wells were news
+    of October told at the turn of the year. Their pages were named with "now:", and all 17 photographs on them were passed over as older than
+    the story: no film was made, the story was not to be tried again for 12 hours, and nobody was told. A page named by hand was chosen for this
+    story, so its photograph is used and marked FILE (`agedAs`, lib/newspics.mjs); an old one off any other page is still passed over.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history
