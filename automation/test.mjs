@@ -11675,6 +11675,12 @@ ok('and the word above the headline follows the desk',
       return onScreen(m) === 4 && onScreen({ pictures: [1, 2], scenes: [1] }) === 3 && onScreen({ ...m, shown: [[0, 9]] }) === 6 && marksOf({ seconds: 28, motion: { ...m, measured: {}, hook: 'One two' } }).pictures === 4
         && without(m, { photoPassed: ['b', 'd'] }).pictures.map(p => p.url).join('') === 'ac' && without(m, {}).pictures.length === 4;
     })());
+    ok('a soft photograph that is never shown does not make a Reel soft; one that is shown does', await (async () => {
+      const { widthsSeen, measure } = await import('./lib/better.mjs'), tl = pics => ({ cuts: pics.map((pic, i) => ({ at: i * 3, pic })), endAt: pics.length * 3, hookEnd: 2, voice: { lineAt: 0.12 }, captions: [] });
+      return widthsSeen([1200, 1920, 915], tl([0, 1, 0])).join() === '1200,1920' && widthsSeen([1200, 915], tl([0, 1])).join() === '1200,915' && widthsSeen([0, 900], { cuts: [{ at: 0 }] }).join() === '900'
+        && measure('news', { tl: tl([0, 1, 0]), words: 25, widths: [1200, 1920, 915] }).sharp === 1200 && measure('news', { tl: tl([0, 2]), words: 25, widths: [1200, 1920, 915] }).sharp === 915
+        && /widths: r\.pics\.map\(p => p\.width \|\| 0\), asks: asksOf\(r\.story\), where/.test(readFileSync(join(TEST_ROOT, 'automation/motion.mjs'), 'utf8'));
+    })());
     ok('a greeting card for the day is no photograph of the news', await (async () => {
       const { isStockish } = await import('./lib/newspics.mjs');
       return isStockish('https://media.assettype.com/freepressjournal/2026-12-31/dv8j0j0v/Happy-New-Year-2027-Messages.webp') && isStockish('https://x.example/merry_christmas_2027_wishes.jpg')

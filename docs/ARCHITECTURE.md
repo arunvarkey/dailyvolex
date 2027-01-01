@@ -4580,6 +4580,10 @@ red and `--checked` does not pass the Reel until the fact has its real address. 
     the story: no film was made, the story was not to be tried again for 12 hours, and nobody was told. A page named by hand was chosen for this
     story, so its photograph is used and marked FILE (`agedAs`, lib/newspics.mjs); an old one off any other page is still passed over.
 
+301. **A soft photograph nobody sees does not make a Reel soft.** (1 January 2027) "Sharper pictures" was the width of the smallest photograph
+    fetched, shown or not: Dracula's Reel, all of it 1,200 across and more, counted as 915 for one that never came on. Only those on the screen
+    are measured now (`widthsSeen`, lib/better.mjs), as item 296 counts only what is seen. A soft one that is shown still holds the Reel back.
+
 ## What still grows
 
 An edition is about 4.3 MB — fifteen JPEG slides and a reel — and the history

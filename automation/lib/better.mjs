@@ -310,7 +310,15 @@ export function measure(kind, { tl, words, widths = [], asks = 1, where = null, 
     more = { ...(ours ? { mine: mineOf(tl, ours) } : {}), ...(tl.hook?.cut != null ? { twoshot: 1 } : {}), dated: where ? 1 : 0, vouched: checked >= 2 ? 1 : 0, again: seen.length - new Set(seen).size, ...(tl.hook && tl.captions[0] ? { blank: +Math.max(0, tl.captions[0].at - tl.hookEnd - 0.35).toFixed(2) } : {}) };
   }
   return { shot: +Math.max(0, ...shots).toFixed(2), wpm: Math.round(words / Math.max(1, spoken) * 60),
-    sharp: widths.length ? Math.min(...widths) : null, asks, ...more };
+    sharp: widthsSeen(widths, tl).length ? Math.min(...widthsSeen(widths, tl)) : null, asks, ...more };
+}
+
+/* The widths of the photographs somebody sees. One fetched and never shown, 915 across, made the sharpest Reel of the day count as its least
+   sharp (Dracula's, 1 January 2027); a soft one that is shown still holds the whole Reel back. `tl.cuts` name each picture by its number;
+   where they do not (a 5 Ws), every one is counted. Pure. */
+export function widthsSeen(widths, tl) {
+  const shown = new Set((tl?.cuts || []).map(c => c.pic).filter(Number.isInteger)), kept = (widths || []).filter((w, i) => w && shown.has(i));
+  return kept.length ? kept : (widths || []).filter(Boolean);
 }
 
 /* The share of the story's time under a picture of our own: `ours`, the numbers of those drawn by us or filmed by the
