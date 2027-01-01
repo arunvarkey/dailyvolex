@@ -314,7 +314,7 @@
       "stories": [
         {
           "headline": "India, Pakistan exchange list of nuclear installations",
-          "display": "India, Pakistan exchange list of nuclear installations",
+          "display": "Fishermen from Gujarat wait in Pakistan’s jails after serving their time",
           "original": "India, Pakistan exchange list of nuclear installations",
           "truncated": false,
           "lostAttribution": false,
@@ -492,28 +492,137 @@
           "section": "india",
           "tier": "notable",
           "score": 15.1,
-          "photo": {
-            "path": "work/photos/india/photo-india-2.jpg",
-            "credit": "Photo: The Hindu",
-            "license": "publisher",
-            "pageUrl": "https://www.thehindu.com/news/national/india-pakistan-exchange-list-of-nuclear-installations/article71879648.ece",
-            "query": "(the feed)",
-            "url": "https://th-i.thgim.com/public/news/national/2blyhh/article71879658.ece/alternates/LANDSCAPE_1200/IndiaPak.jpg",
-            "size": "1200×675",
-            "edge": 1200,
-            "from": "article"
-          },
+          "photo": null,
           "layout": "breaking",
           "stat": null,
-          "backdrop": null,
-          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “India, Pakistan exchange list of nuclear installations”. The card carries the photograph published with the report."
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Fishermen from Gujarat wait in Pakistan’s jails after serving their time”.",
+          "noPhoto": true,
+          "photoPassed": [
+            "https://www.thehindu.com/news/national/india-pakistan-exchange-list-of-nuclear-installations/article71879648.ece",
+            "https://th-i.thgim.com/public/news/national/2blyhh/article71879658.ece/alternates/LANDSCAPE_1200/IndiaPak.jpg"
+          ],
+          "photoError": "no picture — the owner’s choice",
+          "revised": 9,
+          "looked": [
+            {
+              "say": "Pakistan's list of January 1, 2027 has 252 Indian prisoners: 55 civilians and 197 fishermen; India asked for the early release of 196 who have completed their sentences.",
+              "from": [
+                "https://www.dawn.com/news/2055213/pakistan-india-exchange-lists-of-prisoners-nuclear-facilities-fo",
+                "https://www.aninews.in/news/world/asia/india-exchanges-prisoners-and-nuclear-installation-lists-with-pakistan-presses-for-early-repatriation20270101140557/"
+              ]
+            },
+            {
+              "say": "Pakistan asked India to release 85 Pakistanis, 59 civilians and 26 fishermen, who have completed their sentences and whose nationality is confirmed.",
+              "from": [
+                "https://www.dawn.com/news/2055213/pakistan-india-exchange-lists-of-prisoners-nuclear-facilities-fo",
+                "https://dunyanews.tv/en/Pakistan/991372-pakistan-india-exchange-nuclear-installation-and-prisoner-lists-under"
+              ]
+            },
+            {
+              "say": "A fisherman from Gujarat, arrested in February 2022 after his boat crossed the boundary at sea, died in Karachi's Malir jail on January 16, 2026, his sentence already completed.",
+              "from": [
+                "https://theprint.in/india/body-of-fisherman-who-died-in-pak-jail-brought-back-to-his-hometown-in-gujarat/2848992/",
+                "https://www.etvbharat.com/en/state/body-of-fisherman-who-died-in-pak-jail-brought-back-to-his-hometown-in-gujarat-enn26020800739"
+              ]
+            },
+            {
+              "say": "Most of the Indian fishermen in Pakistan's jails are from Gujarat and Diu.",
+              "from": [
+                "https://www.vibesofindia.com/indian-fishermen-in-pakistan-jails-families-seek-release-before-independence-day/",
+                "https://dailypioneer.com/news/gujarat-fisherman-dies-in-pakistan-jail-after-3-years-of-incarceration"
+              ]
+            }
+          ],
+          "ours": "Most of them are fishermen, and Pakistan says 85 of its own people are waiting in Indian jails in the same way.",
+          "theirHeadline": "India, Pakistan exchange list of nuclear installations",
+          "ownHeadline": true,
+          "coverLine": "Still not home",
+          "hook": "India says Pakistan still holds 196 Indians who finished their sentences.",
+          "send": "someone from Gujarat",
+          "told": [
+            "On January 1 the two countries swapped their lists of prisoners, and Pakistan's has 252 Indians, 197 of them fishermen.",
+            "Most come from Gujarat and Diu, and were caught when their boats crossed the line at sea.",
+            "One of them, arrested in 2022, died in a Karachi jail in January 2026, with his sentence already over.",
+            "But Pakistan is waiting too, for 85 of its own people whose time in Indian jails is done."
+          ],
+          "toldAt": "2027-01-01T09:33:59.787Z",
+          "whole": {
+            "news": "On January 1 the two countries swapped their lists of prisoners, and Pakistan's has 252 Indians, 197 of them fishermen.",
+            "matters": "One of them, arrested in 2022, died in a Karachi jail in January 2026, with his sentence already over."
+          },
+          "scenes": [
+            {
+              "say": 1,
+              "word": "252",
+              "kind": "number",
+              "big": "252",
+              "small": "Indians in Pakistani jails",
+              "icon": "users"
+            },
+            {
+              "say": 2,
+              "word": "Gujarat",
+              "kind": "map",
+              "map": "india",
+              "marks": [
+                {
+                  "id": "gj",
+                  "label": "Gujarat"
+                }
+              ]
+            },
+            {
+              "say": 3,
+              "word": "arrested",
+              "kind": "years",
+              "items": [
+                {
+                  "y": "2022",
+                  "t": "Arrested at sea"
+                },
+                {
+                  "y": "January 2026",
+                  "t": "Dies in a Karachi jail"
+                }
+              ]
+            },
+            {
+              "say": 4,
+              "word": "85",
+              "stay": true,
+              "kind": "bars",
+              "title": "Time served, not yet home",
+              "items": [
+                {
+                  "label": "Indians in Pakistan",
+                  "n": 196
+                },
+                {
+                  "label": "Pakistanis in India",
+                  "n": 85
+                }
+              ]
+            }
+          ],
+          "pagesAt": "2027-01-01T09:34:18.472Z",
+          "picturePages": [
+            "https://www.aninews.in/news/world/asia/22-indian-fishermen-released-from-pakistans-custody-arrive-at-attari-wagah-border20250222223235/",
+            "https://www.babushahi.com/view-news.php?id=199749",
+            "https://www.vibesofindia.com/indian-fishermen-in-pakistan-jails-families-seek-release-before-independence-day/",
+            "https://dailypioneer.com/news/gujarat-fisherman-dies-in-pakistan-jail-after-3-years-of-incarceration",
+            "https://www.arabnews.pk/pakistan/pakistan-says-25-fishermen-return-home-after-release-from-indian-jails-2656287",
+            "https://www.freepressjournal.in/india/india-repatriates-25-pakistani-prisoners-including-8-fishermen-call-for-release-of-177-indian-detainees",
+            "https://www.freepressjournal.in/mumbai/indian-fisherman-dies-in-pakistan-jail-after-sentence-completion-raising-questions-over-delayed-repatriation",
+            "now:https://www.dawn.com/news/2055213/pakistan-india-exchange-lists-of-prisoners-nuclear-facilities-fo"
+          ]
         }
       ],
       "posts": [
         {
           "kind": "carousel",
           "id": "india-1",
-          "story": "India, Pakistan exchange list of nuclear installations",
+          "story": "Fishermen from Gujarat wait in Pakistan’s jails after serving their time",
           "files": [
             "data/editions/2027-01-01-breaking-0931/india/1/slide-1.jpg",
             "data/editions/2027-01-01-breaking-0931/india/1/slide-2.jpg",
@@ -522,7 +631,7 @@
           ],
           "cover": "data/editions/2027-01-01-breaking-0931/india/1/slide-1.jpg",
           "small": "data/editions/2027-01-01-breaking-0931/india/1/small.jpg",
-          "drawn": "2027-01-01T09:32:03.349Z",
+          "drawn": "2027-01-01T09:34:13.400Z",
           "alts": "data/editions/2027-01-01-breaking-0931/india/1/alt.json",
           "caption": "data/editions/2027-01-01-breaking-0931/caption-india-1.txt",
           "commentOn": "",
@@ -534,7 +643,9 @@
   ],
   "warnings": [
     "also carried by Ministry of External Affairs — not counted as corroboration.",
-    "Feeds that failed: reuters-world: HTTP 429; theprint-india: answered, with no stories in it; newslaundry: answered, with no stories in it",
-    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
-  ]
+    "no photo — no picture — the owner’s choice",
+    "Feeds that failed: reuters-world: HTTP 429; theprint-india: answered, with no stories in it; newslaundry: answered, with no stories in it"
+  ],
+  "revisedAt": "2027-01-01T09:34:09.286Z",
+  "checkedAt": "2027-01-01T09:31:50.516Z"
 }
