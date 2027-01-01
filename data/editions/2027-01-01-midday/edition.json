@@ -1801,7 +1801,7 @@
           ],
           "revised": 1,
           "moving": {
-            "at": "2027-01-01T09:10:55.213Z",
+            "at": "2027-01-01T09:19:25.029Z",
             "made": "india-5-moving"
           },
           "onlyPictures": [
@@ -2995,11 +2995,11 @@
           "caption": "data/editions/2027-01-01-midday/caption-india-5-moving.txt",
           "alts": "",
           "coverKey": "1|Blood-red and blind",
-          "drawn": "2027-01-01T09:10:55.213Z",
+          "drawn": "2027-01-01T09:19:25.029Z",
           "seconds": 35,
           "checked": null,
           "motion": {
-            "made": "2027-01-01T09:10:55.213Z",
+            "made": "2027-01-01T09:19:25.029Z",
             "script": "Villagers in Goalpara had taken them for worms or young snakes, until a researcher from the village looked closer.",
             "headline": "Two blind fish new to science came out of village wells in Assam",
             "figures": [
@@ -3010,7 +3010,7 @@
             "cut": 3,
             "form": 25,
             "signOff": "What is the strangest thing your well gave you?",
-            "asked": "[null,null,null]",
+            "asked": "[null,[{\"match\":\"eastmojo\",\"say\":1,\"word\":\"It\"},{\"match\":\"Gitchak\",\"say\":2,\"word\":\"brain\"},{\"match\":\"downtoearth\",\"say\":3,\"word\":\"Wimarithy\"}],null,{\"cut\":[{\"match\":\"Gitchak_nakana\",\"box\":[0.06,0.46,0.35,0.46]}]},{\"only\":[\"Rakthamichthys-anchi\",\"Gitchak_nakana\"]}]",
             "pagesAt": "2027-01-01T08:57:23.636Z",
             "send": "someone from Assam",
             "better": [
@@ -3023,9 +3023,9 @@
             "measured": {
               "shot": 3.12,
               "wpm": 173,
-              "sharp": 717,
+              "sharp": 611,
               "asks": 2,
-              "mine": 0.69,
+              "mine": 0.63,
               "twoshot": 1,
               "dated": 0,
               "vouched": 1,
@@ -3061,11 +3061,11 @@
                 4
               ],
               [
-                13.6,
+                14,
                 4
               ],
               [
-                15.6,
+                16.2,
                 2
               ],
               [
@@ -3073,19 +3073,19 @@
                 5
               ],
               [
-                21.1,
+                20.5,
                 5
               ],
               [
-                23.8,
-                5
+                22.7,
+                0
               ],
               [
-                25.8,
+                25.3,
                 6
               ],
               [
-                28.2,
+                27.9,
                 6
               ]
             ],
@@ -3126,7 +3126,6 @@
               {
                 "say": 3,
                 "word": "worms",
-                "stay": true,
                 "kind": "list",
                 "title": "What people took them for",
                 "items": [
@@ -3140,7 +3139,7 @@
               },
               {
                 "say": 4,
-                "word": "science",
+                "word": "new",
                 "stay": true,
                 "kind": "list",
                 "title": "New to science in 2026",
@@ -3172,8 +3171,8 @@
               {
                 "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Gitchak_nakana_%28anatomy%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
                 "pageUrl": "https://en.wikipedia.org/wiki/Gitchak",
-                "look": "0f47477565466424",
-                "middle": "c745677161e64764",
+                "look": "711ecec060301808",
+                "middle": "4ed4c8c060303018",
                 "file": true
               }
             ],
@@ -3181,7 +3180,7 @@
               "heard": 0.989,
               "bad": []
             },
-            "tries": 1
+            "tries": 2
           }
         }
       ]
@@ -8202,6 +8201,6 @@
     "1 of 16 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
   ],
   "toppedAt": "2027-01-01T08:25:57.563Z",
-  "revisedAt": "2027-01-01T09:11:04.063Z",
+  "revisedAt": "2027-01-01T09:19:25.029Z",
   "checkedAt": "2027-01-01T08:25:57.563Z"
 }
