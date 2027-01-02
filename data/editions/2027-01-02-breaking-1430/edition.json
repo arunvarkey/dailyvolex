@@ -1,0 +1,530 @@
+{
+  "id": "2027-01-02-breaking-1430",
+  "kind": "breaking",
+  "builtAt": "2027-01-02T14:30:54.580Z",
+  "pool": 2103,
+  "feedErrors": [
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2103,
+    "published": 1,
+    "refused": 1912,
+    "consideredNotChosen": 190,
+    "byRule": {
+      "older than the window": {
+        "count": 1844,
+        "samples": [
+          {
+            "title": "Cuba says drones targeted in US strikes were for defensive use",
+            "source": "BBC News"
+          },
+          {
+            "title": "Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say",
+            "source": "BBC News"
+          },
+          {
+            "title": "Myanmar rings in new year with Rain, the biggest K-pop act to perform since the coup",
+            "source": "BBC News"
+          },
+          {
+            "title": "Celebratory gunfire during Texas new year celebrations leaves one dead and eight hurt",
+            "source": "BBC News"
+          },
+          {
+            "title": "David Miliband warns of 'dangerous' 2027 for world with 'no-one really in charge'",
+            "source": "BBC News"
+          },
+          {
+            "title": "Truck explosion in New York City injures eight people",
+            "source": "BBC News"
+          },
+          {
+            "title": "Rose Bowl halted for first time ever as tornado and heavy rain slam Los Angeles",
+            "source": "BBC News"
+          },
+          {
+            "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 43,
+        "samples": [
+          {
+            "title": "EXCLUSIVE: Iran's security chiefs poised to steer war as Khamenei's fate unclear",
+            "source": "Reuters"
+          },
+          {
+            "title": "EXCLUSIVE: Iran's security chiefs poised to steer war as Khamenei's fate unclear",
+            "source": "Reuters"
+          },
+          {
+            "title": "Crypto panic, uncrewed stealth fighter, G20’s hot dresses: 7 global relations reads",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Kids paint school’s compound wall in Walajah to prevent garbage dumping",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Mishap averted at SCCL’s RK-7 underground coal mine in Mancherial district",
+            "source": "The Hindu"
+          },
+          {
+            "title": "CMP leader expresses dissatisfaction with UDF government in Keralam",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Andhra Pradesh pursuing Central approvals for three high speed rail corridors",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Ahobilam temple adopts solar power, aims green-energy model",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "not news": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "What we know about US and Israel's latest strikes on Iran",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump to give update after US-Israel strikes on Iran prompt retaliation across the Middle East – live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "What we know about US and Israel's latest strikes on Iran",
+            "source": "BBC"
+          },
+          {
+            "title": "Iran war news LIVE: Trump briefs media on Iran war; Araghchi says Khamenei fine, admits no contact with him",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Live Updates: U.S., Israel Reignite Iran War With New Strikes",
+            "source": "WSJ"
+          },
+          {
+            "title": "US-Israel strikes on Iran live: Trump giving update after US-Israeli strikes",
+            "source": "BBC"
+          },
+          {
+            "title": "Video: US Releases Footage Of Airstrikes On Iranian Military Sites",
+            "source": "NDTV"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Beyond US’ Golden Dome: what China’s reported orbital test means for the space arms race",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Opinion: The Return Of War: America, Israel And The Unfinished Iran Question",
+            "source": "NDTV"
+          },
+          {
+            "title": "India vs Zimbabwe ODIs: I had to abide by team decision, says Shreyas on being benched for the Sri Lanka series",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Indian Super League: I have pushed myself as much as possible, says Sunil Chhetri",
+            "source": "The Hindu"
+          },
+          {
+            "title": "India vs Zimbabwe ODIs: I had to abide by team decision, says Shreyas on being benched for the Sri Lanka series",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 4,
+        "samples": [
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "The masculinity trap",
+            "source": "The Hindu"
+          },
+          {
+            "title": "UP Assembly Polls 2027",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Black Box: The Chatbots",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Who is Debasweta Banik? IAS officer who secured UPSC AIR 14 at 21, now Private Secretary to President Murmu",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is PC Mody? Why did the former CBDT chief leave office as Rajya Sabha Secretary General after over five years?",
+            "source": "Mint"
+          },
+          {
+            "title": "Bengaluru’s Koramangala sees 3.5 lakh visitors on New Year’s Eve: Police struggle as crowds exceed capacity 10 times",
+            "source": "Mint"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Delhi’s toxic air cuts life expectancy by nine years, costs economy Rs 35,300 crore annually: IIT-Kgp stu",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Karan Johar fully supports Shah Rukh Khan's silence, saying it's a loss for media; adds, 'Everything we h",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "the newsrooms give different figures": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Central Bank of India Q3 Business Grows 19% to ₹9.21 Lakh Crore",
+            "source": "India Business Trade"
+          },
+          {
+            "title": "IDBI Bank Q3 business rises 16% to ₹6.36 lakh crore; net advances up 18%",
+            "source": "CNBC TV18"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Human-elephant conflict: Kuvempu University in Karnataka recommends multi-departmental ‘coexistence board’ to tackle conflict",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "More families join Delhi protest over young Indian men missing in Russia; demand meeting with PM Modi, Jaishankar",
+            "source": "The Hindu"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 40,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 1,
+    "cna-asia": 9,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 1,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 29,
+    "gnews-newsminute": 12,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 17,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 26,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "Middle East: Airspace over Iran empties out after US-Israeli strikes",
+          "display": "Middle East: Airspace over Iran empties out after US-Israeli strikes",
+          "original": "Middle East: Airspace over Iran empties out after US-Israeli strikes",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "France 24",
+                "title": "Middle East: Airspace over Iran empties out after US-Israeli strikes",
+                "link": "https://www.france24.com/en/video/20270102-middle-east-airspace-over-iran-empties-out-after-us-israeli-strikes",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Business Standard",
+                "title": "Strait of Hormuz shipping grinds to a halt as US-Israel strikes hit Iran",
+                "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPTEE0QUoyNXNUYzZJVURtdWZidVVLUnozSll4NktRRi1lT01oakdfeDZqTnhWNTZBSE43ZjQyMXBxZk03SkhuVGZTZVN2TnZBdDhCbEU3eVViWlRkaHhzMUthTTcyUnI4dDBsdGNxOGRoYjNtcjJHblgzVjlCMVlWeTlkXzV4MmNCLXU5d2drc0RScWVQSm1Pdl82UnlBamlvWHc4WklPTzEyQ0ZtcEkyb1dpS0s1cHRaTDFXVDRsNlVqQlpzQWg1RVJTZ3pPSmRKRF9v0gHYAUFVX3lxTFBkYnJHaGRneGp5S2pXdXVzS1d1RjkwWHZIbGt0OFZHNENCZVY1Ny1ZN1o2eFRVOEVHTVFEa2N2MkhaNU5fNzhKbG5mR19tVW96MWZBTXFQbWRSUUMyYmR2elVqTEtKVmQzbHFWenZKWTZ6T004bTFhck5sN1dXTkUyMU1TTFB5SEJvTjJmMTBIYXNqZDZWVC1GY2VLb3hWMUVHNGJwYkZFdEhvVHZSdy1ZN3JRTjlKZE1NV2wxZkZtaUdlMGFFZFRqMXZZNU9ZR3pKVGtVNjMyeA?oc=5",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Reaction to renewed US and Israeli strikes on Iran",
+                "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUnkzZnhHeG82bXRIcFMzcUpzQ3o4Nk0ta0xpNGt0eExyQl9CZjBWZ0Z5N3dFbFFtRXZ2WXB0WllBTnBZYXp1ZkVndmR2OEV5c3ZpOGNSU2cwUUx2YllvZ2pDMG9IU0J0czNzbXQwX0RBUmxUQzI3OFA0YUJiX0Fyd09BWlVacWhkaXZ6STFpckdMVmY2QTdEOUdB?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "Bitcoin falls below $47,000 after US-Israel strikes on Iran intensify market fears",
+                "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOaVo5MGd2YUlZOW90R0w0QXFCXzk3ZGNoVjJUMnk3cmZIVEZwZzZwUS12cUgyVnVFTVRSOWYzWm5MVGRXNi1xaWZFNlJqZGFJdkE3VEoyVldkb0F2REdFQjgxTzNldGJZU2lDRUw3Z2xlZl9SMVJGdC12TjRIMXBoMVdZMlRFS1h4a3RPNl9IbDduY3VpRmtiNkdYMklIQkxjNHNkZUFXQlZBcWxwM0JpNTBxSnFfa3AtZ05HZVE3eDZZQVJWMzRjbXZoZXMyZW1Kd0NQNXBpWUlzSkVzM1h1elRMdWRfU2vSAewBQVVfeXFMTnpCa3BpZW1MNldLY2dfMjJHV1JLSHJVbkNTcURPdjJCOFdnaldVRFREZlJqOEx0OFZySXBKb1g0VG1nSHJxazhzM1hybzdtT2tKU0hyeTFCUjNNMGNWMFFNZ1pKTEFHZ0x0aVZfMU52eFUySUVkaTBnTk80WWs3YmhBLUJKa0UyQi02RjFQRmdVQ2JvZXMwVS1idW1FNDl0QzdUejVCUTlPWHFYdXVLNTJjREszQlFnWnQ4eGtyX0V2bXRQYWNlTlFWQzlpM1B4N0tRUTNDbERBTlJ3Yl9VRi1YY0l2LTl4ekJxQXA?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "US-Israeli strikes on Iran risk unleashing civilian suffering on ‘shocking scale’: UN",
+                "link": "https://www.straitstimes.com/world/middle-east/us-israeli-strikes-on-iran-risk-unleashing-civilian-suffering-on-shocking-scale-un",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [
+                  "shocking"
+                ],
+                "claim": true
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "Missiles over occupied West Bank as Iran retaliates for US-Israeli strikes",
+                "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/missiles-over-occupied-west-bank-as-iran-retaliates-for-us-israeli-strikes?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Trump shares map of strikes on 159 Iran locations; Israel says 200 jets joined assault",
+                "link": "https://timesofindia.indiatimes.com/world/middle-east/trump-shares-map-of-strikes-on-159-iran-locations-israel-says-200-jets-joined-assault/articleshow/137247815.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Business Standard states it as fact: “Strait of Hormuz shipping grinds to a halt as US-Israel strikes hit Iran”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Al Jazeera · Business Standard",
+          "sourceNames": [
+            "Reuters",
+            "Al Jazeera",
+            "Business Standard",
+            "Hindustan Times",
+            "France 24",
+            "The Straits Times",
+            "Times of India"
+          ],
+          "corroboration": 7,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Government of Qatar",
+            "Business Standard Pvt Ltd",
+            "HT Media / KK Birla family",
+            "Government of France (France Médias Monde)",
+            "SPH Media Trust (government-funded)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 7,
+          "countries": [
+            "GB",
+            "QA",
+            "IN",
+            "FR",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state",
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.france24.com/en/video/20270102-middle-east-airspace-over-iran-empties-out-after-us-israeli-strikes",
+          "summary": "At around 1.30am on Saturday, January 2, the United States and Israel launched a new wave of strikes against Iran, marking a major escalation after months of relative calm.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "At around 1.30am on Saturday, January 2, the United States and Israel launched a new wave of strikes against Iran, marking a major escalation after months of relative calm.",
+            "The attacks hit at least 27 of Iran's 31 provinces.",
+            "Iran's health ministry says nearly 100 people have been killed and 389 wounded."
+          ],
+          "feedImage": "https://s.france24.com/media/display/2b30604c-06b7-11f2-a498-b345180e84f4/w:1024/p:16x9/Minia-EN-Iran.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUnkzZnhHeG82bXRIcFMzcUpzQ3o4Nk0ta0xpNGt0eExyQl9CZjBWZ0Z5N3dFbFFtRXZ2WXB0WllBTnBZYXp1ZkVndmR2OEV5c3ZpOGNSU2cwUUx2YllvZ2pDMG9IU0J0czNzbXQwX0RBUmxUQzI3OFA0YUJiX0Fyd09BWlVacWhkaXZ6STFpckdMVmY2QTdEOUdB?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/missiles-over-occupied-west-bank-as-iran-retaliates-for-us-israeli-strikes?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPTEE0QUoyNXNUYzZJVURtdWZidVVLUnozSll4NktRRi1lT01oakdfeDZqTnhWNTZBSE43ZjQyMXBxZk03SkhuVGZTZVN2TnZBdDhCbEU3eVViWlRkaHhzMUthTTcyUnI4dDBsdGNxOGRoYjNtcjJHblgzVjlCMVlWeTlkXzV4MmNCLXU5d2drc0RScWVQSm1Pdl82UnlBamlvWHc4WklPTzEyQ0ZtcEkyb1dpS0s1cHRaTDFXVDRsNlVqQlpzQWg1RVJTZ3pPSmRKRF9v0gHYAUFVX3lxTFBkYnJHaGRneGp5S2pXdXVzS1d1RjkwWHZIbGt0OFZHNENCZVY1Ny1ZN1o2eFRVOEVHTVFEa2N2MkhaNU5fNzhKbG5mR19tVW96MWZBTXFQbWRSUUMyYmR2elVqTEtKVmQzbHFWenZKWTZ6T004bTFhck5sN1dXTkUyMU1TTFB5SEJvTjJmMTBIYXNqZDZWVC1GY2VLb3hWMUVHNGJwYkZFdEhvVHZSdy1ZN3JRTjlKZE1NV2wxZkZtaUdlMGFFZFRqMXZZNU9ZR3pKVGtVNjMyeA?oc=5",
+              "source": "Business Standard",
+              "feedImage": null,
+              "article": "https://www.business-standard.com/world-news/strait-of-hormuz-shipping-grinds-to-a-halt-as-us-israel-strikes-hit-iran-127010200751_1.html"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOaVo5MGd2YUlZOW90R0w0QXFCXzk3ZGNoVjJUMnk3cmZIVEZwZzZwUS12cUgyVnVFTVRSOWYzWm5MVGRXNi1xaWZFNlJqZGFJdkE3VEoyVldkb0F2REdFQjgxTzNldGJZU2lDRUw3Z2xlZl9SMVJGdC12TjRIMXBoMVdZMlRFS1h4a3RPNl9IbDduY3VpRmtiNkdYMklIQkxjNHNkZUFXQlZBcWxwM0JpNTBxSnFfa3AtZ05HZVE3eDZZQVJWMzRjbXZoZXMyZW1Kd0NQNXBpWUlzSkVzM1h1elRMdWRfU2vSAewBQVVfeXFMTnpCa3BpZW1MNldLY2dfMjJHV1JLSHJVbkNTcURPdjJCOFdnaldVRFREZlJqOEx0OFZySXBKb1g0VG1nSHJxazhzM1hybzdtT2tKU0hyeTFCUjNNMGNWMFFNZ1pKTEFHZ0x0aVZfMU52eFUySUVkaTBnTk80WWs3YmhBLUJKa0UyQi02RjFQRmdVQ2JvZXMwVS1idW1FNDl0QzdUejVCUTlPWHFYdXVLNTJjREszQlFnWnQ4eGtyX0V2bXRQYWNlTlFWQzlpM1B4N0tRUTNDbERBTlJ3Yl9VRi1YY0l2LTl4ekJxQXA?oc=5",
+              "source": "Hindustan Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2027-01-02T14:19:48.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 16.05,
+          "articlePhotoError": "Reuters: the article declares no picture; Business Standard: HTTP 403; Hindustan Times: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/video/newsfeed/2027/1/2/missiles-over-occupied-west-bank-as-iran-retaliates-for-us-israeli-strikes?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2027/01/image-1798896264.jpg",
+            "size": "1620×1080",
+            "edge": 1620,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Middle East: Airspace over Iran empties out after US-Israeli strikes”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "Middle East: Airspace over Iran empties out after US-Israeli strikes",
+          "files": [
+            "data/editions/2027-01-02-breaking-1430/world/1/slide-1.jpg",
+            "data/editions/2027-01-02-breaking-1430/world/1/slide-2.jpg",
+            "data/editions/2027-01-02-breaking-1430/world/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2027-01-02-breaking-1430/world/1/slide-1.jpg",
+          "small": "data/editions/2027-01-02-breaking-1430/world/1/small.jpg",
+          "drawn": "2027-01-02T14:31:09.915Z",
+          "alts": "data/editions/2027-01-02-breaking-1430/world/1/alt.json",
+          "caption": "data/editions/2027-01-02-breaking-1430/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"Middle East: Airspace over Iran empties out …\" — The headline keeps this as somebody’s account; Business Standard states it as fact: “Strait of Hormuz shipping grinds to a halt as US-Israel strikes hit Iran”.",
+    "Feeds that failed: newslaundry: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
