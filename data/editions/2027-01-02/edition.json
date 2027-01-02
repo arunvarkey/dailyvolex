@@ -1,0 +1,3200 @@
+{
+  "id": "2027-01-02",
+  "kind": "daily",
+  "slot": "morning",
+  "builtAt": "2027-01-02T02:33:53.707Z",
+  "pool": 2165,
+  "feedErrors": [
+    "barandbench: answered, with no stories in it",
+    "newslaundry: answered, with no stories in it",
+    "gnews-newsminute: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2165,
+    "published": 19,
+    "refused": 1066,
+    "consideredNotChosen": 1080,
+    "byRule": {
+      "older than the window": {
+        "count": 585,
+        "samples": [
+          {
+            "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
+            "source": "BBC News"
+          },
+          {
+            "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
+            "source": "BBC News"
+          },
+          {
+            "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
+            "source": "BBC News"
+          },
+          {
+            "title": "Actor sues over Grand Theft Auto 6 character's resemblance to him",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump signs legislation to ban Chinese cars from US market",
+            "source": "BBC News"
+          },
+          {
+            "title": "Tour bus crashes in Turkey, killing 23 and injuring 25",
+            "source": "BBC News"
+          },
+          {
+            "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+            "source": "BBC News"
+          },
+          {
+            "title": "UK woman trafficked to Epstein ranch, New Mexico investigation alleges",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 270,
+        "samples": [
+          {
+            "title": "As war drags on, what are Russians' hopes and fears for 2027?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Palestinians remove floodwater from Nasser hospital following heavy rains, in Khan Younis",
+            "source": "Reuters"
+          },
+          {
+            "title": "Storm Éric slams France, snarling holiday travel with wind, rain and snow",
+            "source": "AP News"
+          },
+          {
+            "title": "Iowa fools Notre Dame on 1st fake punt, but not the 2nd in Cotton Bowl CFP quarterfinal loss",
+            "source": "AP News"
+          },
+          {
+            "title": "NBA enters 2027 with Wembanyama dominating, the Lakers and Celtics rolling, and maybe some surprises",
+            "source": "AP News"
+          },
+          {
+            "title": "Rams are still clinging to slim playoff hopes entering Sunday’s game at Tampa Bay",
+            "source": "AP News"
+          },
+          {
+            "title": "Sirens sound loudly behind AP reporter in Tel Aviv",
+            "source": "AP News"
+          },
+          {
+            "title": "Celebration and fear collide on Cuba’s revolutionary anniversary",
+            "source": "Al Jazeera"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 73,
+        "samples": [
+          {
+            "title": "العالم في أسبوع",
+            "source": "Reuters"
+          },
+          {
+            "title": "Tariffs and global trade",
+            "source": "AP News"
+          },
+          {
+            "title": "Cuba",
+            "source": "AP News"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          }
+        ]
+      },
+      "not news": {
+        "count": 61,
+        "samples": [
+          {
+            "title": "In pictures: World rings in new year with spectacular celebrations",
+            "source": "BBC News"
+          },
+          {
+            "title": "PODCAST: British tobacco ban, Canada tariffs and AI hacking",
+            "source": "Reuters"
+          },
+          {
+            "title": "The US and Israel launch new joint strikes on Iran, Tehran fires missiles, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "Iran war live: US, Israel launch air strikes as blasts rock Iran",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Did Iran supply Cuba with drones? What we know about US claims",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Middle East crisis live: Trump says US conducted major strikes on Iran",
+            "source": "The Guardian"
+          },
+          {
+            "title": "News in Pics | January 2, 2027: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Live updates: U.S., Israel launch new strikes against Iran",
+            "source": "PBS"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 18,
+        "samples": [
+          {
+            "title": "US-Israel launch strikes targeting Mojtaba Khamenei, key Iranian sites; Islamic Republic vows retaliation",
+            "source": "Mint"
+          },
+          {
+            "title": "US immigration rules from January 2027: Higher Green Card investment, social media checks & new forms among key changes",
+            "source": "Mint"
+          },
+          {
+            "title": "New foreign trip rules 2027: Travelling abroad? Good news as India ends boarding pass stamping at immigration counters",
+            "source": "Mint"
+          },
+          {
+            "title": "Flying abroad? India ends boarding pass stamping at immigration counters; digital passes now accepted: Check details",
+            "source": "Mint"
+          },
+          {
+            "title": "Explainer: What is NSPM-7? Trump admin says it will be a major priority in 2027, signals wider investigations",
+            "source": "Mint"
+          },
+          {
+            "title": "Tornado Threat Sweeps Los Angeles With El Niño Storms Raging",
+            "source": "Mint"
+          },
+          {
+            "title": "Why can't China make its own Nvidia? The four big challenges holding back its AI chip ambitions",
+            "source": "Mint"
+          },
+          {
+            "title": "Did Putin undergo cosmetic surgery or get cheek fillers? Russian president’s New Year appearance sparks buzz",
+            "source": "Mint"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 15,
+        "samples": [
+          {
+            "title": "24 Amrit Bharat train services will be introduced in next 12 months: Vaishnaw",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Govt targets launch of 24 Amrit Bharat train services in 2027, to upgrade reservation system six-fold from June",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Government of India Calendar 2027 launched",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Union Minister Pralhad Joshi says SAHAS scheme to strengthen India’s green hydrogen ecosystem",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Akhilesh Yadav takes dig at Congress, stresses winnability as rift over UP poll pact simmers",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "L-G to host centenary book launch on reformist Teja Singh Samundri",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Govt to inaugurate Rs 82-crore healthcare projects: Health Minister",
+            "source": "The Tribune"
+          },
+          {
+            "title": "Karnataka CM asks all govt secretaries to propose 'innovative and impactful' programmes for 2027-28 Budget",
+            "source": "Deccan Herald"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 14,
+        "samples": [
+          {
+            "title": "'He is considering another dust off': Donald Trump discusses Iran with Israel PM Eisenkot amid fresh stri",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Five states across America have declared emergency after increase in AI-driven cyber attacks: What these",
+            "source": "The Times of India"
+          },
+          {
+            "title": "USCIS to change and update these rules for Green Card applicants, H-1B visa holders and more starting thi",
+            "source": "The Times of India"
+          },
+          {
+            "title": "‘Where Do We Get the Money? Why Are Farmers in Drought-Hit Maharashtra District Demanding Euthanasia?",
+            "source": "TheWire.in"
+          },
+          {
+            "title": "Russell Wilson and Ciara make an unexpected move into health technology as QALO reports 400% growth in we",
+            "source": "The Times of India"
+          },
+          {
+            "title": "The dodo has been called stupid for 300 years, but CT scans of the only three complete dodo skulls show i",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Late-night parties celebrating New Year? Changing your bedtime by even 30 minutes can affect your heart h",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'Telling it affects his life': Mohammed Shami keeps Sooryavanshi's batting flaws secret, says career shou",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 9,
+        "samples": [
+          {
+            "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
+            "source": "BBC News"
+          },
+          {
+            "title": "Reuters | Breaking International News & Views",
+            "source": "Reuters"
+          },
+          {
+            "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
+            "source": "BBC"
+          },
+          {
+            "title": "The Tribune - TT_01_January_2027 - 2027-01-01 01:16:21",
+            "source": "The Tribune"
+          },
+          {
+            "title": "LiveLaw Calcutta High Court Annual Digest, 2026: Part 1 Of 3",
+            "source": "LiveLaw"
+          },
+          {
+            "title": "Noida SSR draft roll: Same photo, multiple voters, different genders; Alt News probe flags discrepancies",
+            "source": "Alt News"
+          },
+          {
+            "title": "Making sure UCLA Health is prepared for women’s blood transfusion needs",
+            "source": "UCLA Health"
+          },
+          {
+            "title": "Penn State Health welcomes the first babies of 2027",
+            "source": "Penn State Health News"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 7,
+        "samples": [
+          {
+            "title": "Why Trump can't use the Venezuela model for regime change in Cuba",
+            "source": "CBC"
+          },
+          {
+            "title": "Lessons from the Gurez avalanche",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "India, Oman agree to expand scope of joint military exercise, Al Najah, incorporating lessons from recent global conflicts",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Side quest: Surfing lessons from the Bay of Bengal",
+            "source": "Scroll"
+          },
+          {
+            "title": "Exclusive | Rashmika Mandanna on completing 10 years: I wanted to do variety of characters",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Opinion | Bad, Vibe. Very Bad.",
+            "source": "The New York Times"
+          },
+          {
+            "title": "Opinion: After hate and division, find common ground with Muslim neighbors",
+            "source": "Manistee News Advocate"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "Can Japan break China's grip on rare earths?",
+            "source": "DW"
+          },
+          {
+            "title": "Saudi Arabia plans to borrow $67 billion: Who will lend the money and where will it go",
+            "source": "Times of India"
+          },
+          {
+            "title": "Stocks to buy: Top recommendations by brokerages to light up your portfolio in 2027",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Stocks to buy in 2027! PL Capital selects Sona BLW, KEI Industries, 3 others as its top technical picks for new year",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Positive Breakout: These 4 stocks closed above their 200-DMAs",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Match Predictions: Super Smash 2026-27 – Matches 7, 8 and 9 – January 2",
+            "source": "Cricket World"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "Deep snow, bad weather hamper rescue efforts at Indian Kashmir avalanche site",
+            "source": "Reuters"
+          },
+          {
+            "title": "US and Israel launch airstrikes against Iran as Trump reignites conflict",
+            "source": "The Guardian"
+          },
+          {
+            "title": "Five hospitalised after JetBlue flight carrying 141 skids off Florida runway",
+            "source": "Times of India"
+          },
+          {
+            "title": "US nationals told not to travel to the UAE",
+            "source": "Dawn"
+          },
+          {
+            "title": "South Korea’s annual exports rise fastest in 53 years on AI boom amid uneven growth fears",
+            "source": "South China Morning Post"
+          }
+        ]
+      },
+      "unverified or rumour": {
+        "count": 2,
+        "samples": [
+          {
+            "title": "Steve Smith puts retirement rumours to rest, keen to help Australia retain Border-Gavaskar Trophy in Indi",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Salman Khan’s New Year photo with Iulia Vantur sparks fresh romance rumours",
+            "source": "The Indian Express"
+          }
+        ]
+      },
+      "marketing, not reporting": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Meet top 5 batters in the latest ICC T20I Rankings 2027",
+            "source": "WION"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 40,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 8,
+    "cna-asia": 16,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 0,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 7,
+    "gnews-newsminute": 0,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 17,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 25,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "Indian-origin nurse stabbed to death at Canadian hospital, patient charged with murder",
+          "display": "Indian-origin nurse stabbed to death at Canadian hospital, patient charged with murder",
+          "original": "Indian-origin nurse stabbed to death at Canadian hospital, patient charged with murder",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Tribune",
+                "title": "Indian-origin nurse stabbed to death at Canadian hospital, patient charged with murder",
+                "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxObDhkM2FMbUxWVnNQMGtETExEMnpHUE5GZGJKX3hkY2ZvUUhBRTM0WE5URUFSMkMyWDh2dzg0UnZYUGttUkxPTXdZQW93eWRlUDFKZFFXaG53YkRUM1ZqcFRub2pqSEdTbGpVbXlrRlA2aDlZQWFvMEVSVF9IUC1rckFiMWFfeFN6RjlPUmJnbUc3TGZwUjhpRWtBMG54VUJWSlJMS2dqTlFDdnlocVdjQzN5YzVtNGlmYjh4M1FGSUF2UGMyU1HSAcoBQVVfeXFMT3RIVzdMZURkZXZnZDduaEtRcmRxMEl2WFU1LTVBdXpsUEd0OEtueHA1ZzJJZmdRMkdlLVpoQmt6bkdvenQ4dDY4YVVENWRGS1VtT0oxLVluSUl3cGg2akcyOUltM1BERmtuQ1ZBazNRck42bzZJbWU5VGU1WDAzRVRqbUNmR1dETl9DSDZKakljQko1SW9RUVlsWXhiZU82WjFRWWE5YWRuS3RhUDhjbWl0VC1xQlA0U1FFWG83LTBIRjdUaERfV3dYdw?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Rediff.com",
+                "title": "Indian-origin nurse stabbed to death at Canada hospital",
+                "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQV2JHQ1lpS3d2VXhWSHo4d2tNMldzNDNjbTI5ZzBUMDlzT1MxY182Y3p2bVhZc2pNWENQRW1UNWVzLVdHUjJQYzc4N3BKY3RtYUxzUld3ZnJzYTRlNjR6akVGeUI5Vjl6RlJFODZRaEJfRUJoMUZZeFNFRXN3ZG5sT3kxNmVGZ016cXhYdlR4TU44ZU55MjlHclpnODRuR0F6Q2hOVVFn0gGrAUFVX3lxTFBEa3lPVlNFMm1nOGx3WE5wZHVLdDVqakhDSjFlQUVIc3JoMDQ5WnVwX1JCQUgtbnRVLXhNS255eEVWYVpZcUV5NUlNQ1o4UkpxRmRQT2VsT0tXT3NYVzFpOVRpQWJISDU2WDZoZFdiWlNkOC1aUUZuLThJZXpabHJuajBHWk5xZW5CRVdXYmxLdU8xR3JPYWt1ZWRPandjak1PTjd5eUd4MWxqRQ?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Rediff.com · The Tribune",
+          "sourceNames": [
+            "Rediff.com",
+            "The Tribune"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Tribune Trust"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "trust"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [
+            "somebody is held to account",
+            "it happened where the readers are"
+          ],
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxObDhkM2FMbUxWVnNQMGtETExEMnpHUE5GZGJKX3hkY2ZvUUhBRTM0WE5URUFSMkMyWDh2dzg0UnZYUGttUkxPTXdZQW93eWRlUDFKZFFXaG53YkRUM1ZqcFRub2pqSEdTbGpVbXlrRlA2aDlZQWFvMEVSVF9IUC1rckFiMWFfeFN6RjlPUmJnbUc3TGZwUjhpRWtBMG54VUJWSlJMS2dqTlFDdnlocVdjQzN5YzVtNGlmYjh4M1FGSUF2UGMyU1HSAcoBQVVfeXFMT3RIVzdMZURkZXZnZDduaEtRcmRxMEl2WFU1LTVBdXpsUEd0OEtueHA1ZzJJZmdRMkdlLVpoQmt6bkdvenQ4dDY4YVVENWRGS1VtT0oxLVluSUl3cGg2akcyOUltM1BERmtuQ1ZBazNRck42bzZJbWU5VGU1WDAzRVRqbUNmR1dETl9DSDZKakljQko1SW9RUVlsWXhiZU82WjFRWWE5YWRuS3RhUDhjbWl0VC1xQlA0U1FFWG83LTBIRjdUaERfV3dYdw?oc=5",
+          "summary": "Neeraj Datta, a registered nurse at the Royal Ottawa Mental Health Centre, was stabbed on the second floor of the facility on December 29, the Ottawa Police Service (OPS) said in a statement on Wednesday.",
+          "summaryFrom": "article",
+          "details": [
+            "Neeraj Datta, a registered nurse at the Royal Ottawa Mental Health Centre, was stabbed on the second floor of the facility on December 29, the Ottawa Police Service (OPS) said in a statement on Wednesday.",
+            "The suspect, identified as 45-year-old Michael Lavergne of Ottawa, has been charged with second-degree murder, robbery and uttering threats in connection with Datta’s death, it said."
+          ],
+          "readFrom": "The Tribune",
+          "more": [
+            [
+              "According to police, officers responded to reports of a stabbing at the hospital on Carling Avenue in Ottawa’s west end at around 12.45 pm (local time) on Tuesday and found Datta with a wound caused by an edged weapon.",
+              "She was rushed to a trauma centre with life-threatening injuries but later succumbed to them, the Canadian Broadcasting Corporation (CBC) reported.",
+              "Royal Ottawa president and CEO Cara Vaccarino said the hospital had followed all standard security procedures and would conduct a review of the incident."
+            ],
+            [
+              "“Out of respect for the family and to protect the integrity of the investigation and court proceedings, the OPS will not be commenting on evidence, potential motives or the personal histories of those involved,” the police said.",
+              "The ONA, which represents 68,000 registered nurses and health-care professionals, as well as 18,000 nursing students, said Datta’s death followed “repeated attempts” to persuade the hospital authorities to improve security measures, including the use of handheld metal detectors."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQV2JHQ1lpS3d2VXhWSHo4d2tNMldzNDNjbTI5ZzBUMDlzT1MxY182Y3p2bVhZc2pNWENQRW1UNWVzLVdHUjJQYzc4N3BKY3RtYUxzUld3ZnJzYTRlNjR6akVGeUI5Vjl6RlJFODZRaEJfRUJoMUZZeFNFRXN3ZG5sT3kxNmVGZ016cXhYdlR4TU44ZU55MjlHclpnODRuR0F6Q2hOVVFn0gGrAUFVX3lxTFBEa3lPVlNFMm1nOGx3WE5wZHVLdDVqakhDSjFlQUVIc3JoMDQ5WnVwX1JCQUgtbnRVLXhNS255eEVWYVpZcUV5NUlNQ1o4UkpxRmRQT2VsT0tXT3NYVzFpOVRpQWJISDU2WDZoZFdiWlNkOC1aUUZuLThJZXpabHJuajBHWk5xZW5CRVdXYmxLdU8xR3JPYWt1ZWRPandjak1PTjd5eUd4MWxqRQ?oc=5",
+              "source": "Rediff.com",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxObDhkM2FMbUxWVnNQMGtETExEMnpHUE5GZGJKX3hkY2ZvUUhBRTM0WE5URUFSMkMyWDh2dzg0UnZYUGttUkxPTXdZQW93eWRlUDFKZFFXaG53YkRUM1ZqcFRub2pqSEdTbGpVbXlrRlA2aDlZQWFvMEVSVF9IUC1rckFiMWFfeFN6RjlPUmJnbUc3TGZwUjhpRWtBMG54VUJWSlJMS2dqTlFDdnlocVdjQzN5YzVtNGlmYjh4M1FGSUF2UGMyU1HSAcoBQVVfeXFMT3RIVzdMZURkZXZnZDduaEtRcmRxMEl2WFU1LTVBdXpsUEd0OEtueHA1ZzJJZmdRMkdlLVpoQmt6bkdvenQ4dDY4YVVENWRGS1VtT0oxLVluSUl3cGg2akcyOUltM1BERmtuQ1ZBazNRck42bzZJbWU5VGU1WDAzRVRqbUNmR1dETl9DSDZKakljQko1SW9RUVlsWXhiZU82WjFRWWE5YWRuS3RhUDhjbWl0VC1xQlA0U1FFWG83LTBIRjdUaERfV3dYdw?oc=5",
+              "source": "The Tribune",
+              "feedImage": null,
+              "article": "https://www.tribuneindia.com/news/canada/indian-origin-nurse-stabbed-to-death-at-canadian-hospital-patient-charged-with-murder/"
+            }
+          ],
+          "published": "2027-01-01T15:18:17.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 15.25,
+          "articlePhotoError": "Rediff.com: the article declares no picture",
+          "photo": {
+            "path": "work/photos/india/photo-india-2.jpg",
+            "credit": "Photo: The Tribune",
+            "license": "publisher",
+            "pageUrl": "https://www.tribuneindia.com/news/canada/indian-origin-nurse-stabbed-to-death-at-canadian-hospital-patient-charged-with-murder/",
+            "query": "(the article)",
+            "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTk2MjVhNTkwLTA1ZjYtMTFmMi1hZGU5LTMxODg2YmY4ZTc3ZC5qcGc=",
+            "size": "800×533",
+            "edge": 800,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Indian-origin nurse stabbed to death at Canadian hospital, patient charged with murder”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Bharatiya Kisan Union Leader Shot Dead In UP: Cops",
+          "display": "Bharatiya Kisan Union Leader Shot Dead In UP: Cops",
+          "original": "Bharatiya Kisan Union Leader Shot Dead In UP: Cops",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "Bharatiya Kisan Union Leader Shot Dead In UP: Cops",
+                "link": "https://www.ndtv.com/india-news/bharatiya-kisan-union-mandhar-leader-shot-dead-in-ups-hapur-12539892#publisher=newsstand",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "Bharatiya Kisan Union (Mandhar) leader shot dead in UP's Hapur",
+                "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMmtBYnE2YVNnMmg4NG43WXIxTk1acm1KS1NNSW84LU5yOFE4TUJyeE9rU2x2UV9xMGc0cEdpRXJNZ0tJaS1jNHJ2eHhham40TDRXVmU0SjNhaWRTS1B5elBUazU3UDlZX2c5VTZsN1ZCblFvWTlQbDJ5UFdNMGs1Q3hZZXZoeXJKZ0tmOF9DR29XZU5DOUdlYk1ibmxmUUs1RmdJb2RsdWJEcFlidG9mQ0p3?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Press Trust of India states it as fact: “Bharatiya Kisan Union (Mandhar) leader shot dead in UP's Hapur”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · Press Trust of India",
+          "sourceNames": [
+            "NDTV",
+            "Press Trust of India"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "PTI (newspaper cooperative)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.ndtv.com/india-news/bharatiya-kisan-union-mandhar-leader-shot-dead-in-ups-hapur-12539892#publisher=newsstand",
+          "summary": "The victim was identified as Manoj Teotia (55), the district vice-president of the outfit and a resident of Bhopa village under the Kapurpur police station area.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The victim was identified as Manoj Teotia (55), the district vice-president of the outfit and a resident of Bhopa village under the Kapurpur police station area."
+          ],
+          "feedImage": "https://c.ndtvimg.com/2024-07/oia0qjtg_police-generic_625x300_30_July_24.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720",
+          "sources": [
+            {
+              "link": "https://www.ndtv.com/india-news/bharatiya-kisan-union-mandhar-leader-shot-dead-in-ups-hapur-12539892#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2024-07/oia0qjtg_police-generic_625x300_30_July_24.jpg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMmtBYnE2YVNnMmg4NG43WXIxTk1acm1KS1NNSW84LU5yOFE4TUJyeE9rU2x2UV9xMGc0cEdpRXJNZ0tJaS1jNHJ2eHhham40TDRXVmU0SjNhaWRTS1B5elBUazU3UDlZX2c5VTZsN1ZCblFvWTlQbDJ5UFdNMGs1Q3hZZXZoeXJKZ0tmOF9DR29XZU5DOUdlYk1ibmxmUUs1RmdJb2RsdWJEcFlidG9mQ0p3?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null,
+              "article": "https://www.ptinews.com/story/entertainment/bharatiya-kisan-union-mandhar-leader-shot-dead-in-up-s-hapur/4417784"
+            }
+          ],
+          "published": "2027-01-01T19:08:29.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "lead",
+          "score": 15.05,
+          "articlePhotoError": "NDTV: HTTP 403; Press Trust of India: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Bharatiya Kisan Union Leader Shot Dead In UP: Cops”."
+        },
+        {
+          "headline": "Asaram Bapu's wife Laxmi Devi dies in Gujarat's Vadodara",
+          "display": "Asaram Bapu's wife Laxmi Devi dies in Gujarat's Vadodara",
+          "original": "Asaram Bapu's wife Laxmi Devi dies in Gujarat's Vadodara",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Deccan Herald",
+                "title": "Asaram Bapu's wife Laxmi Devi dies in Gujarat's Vadodara",
+                "link": "https://www.deccanherald.com/india/gujarat/asaram-bapus-wife-laxmi-devi-dies-in-gujarats-vadodara-4274894",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Press Trust of India",
+                "title": "Asaram's wife Laxmi Devi dies in Vadodara",
+                "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVC1YMUl3aWZzRXNtVlY3bVJEbERPQVhOaWl3V2Z1aElLODZTa0dUbnBJeFdmVVNhVjExb3dVMzJMdk0tUm1QNFJZOFB2Zkc4ejZ3Q29zOXI1TFZKS3Noa3diN041SXBvYkswR3Z2NE8xT05UajZXdS1XLWx6OVc0d0hScXNnYTNLNUxkRThGSmQ?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Press Trust of India states it as fact: “Asaram's wife Laxmi Devi dies in Vadodara”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Press Trust of India · Deccan Herald",
+          "sourceNames": [
+            "Press Trust of India",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "PTI (newspaper cooperative)",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "cooperative",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.deccanherald.com/india/gujarat/asaram-bapus-wife-laxmi-devi-dies-in-gujarats-vadodara-4274894",
+          "summary": "Asaram's legal team is planning to approach a Jodhpur court on Saturday to seek bail so that he can attend the last rites of his wife, the associate said.",
+          "summaryFrom": "article",
+          "details": [
+            "Asaram's legal team is planning to approach a Jodhpur court on Saturday to seek bail so that he can attend the last rites of his wife, the associate said.",
+            "The funeral arrangements will be decided after the court's order, he added."
+          ],
+          "readFrom": "Deccan Herald",
+          "more": [
+            [
+              "Asaram has been sentenced to life imprisonment in two separate rape cases registered in Jodhpur and Gandhinagar.",
+              "A Gandhinagar court convicted him in 2023 for repeatedly raping a disciple in his Ahmedabad-based ashram between 2001 and 2006.",
+              "Before that, a Jodhpur court convicted him in April 2018 for sexually assaulting a minor student at his ashram and sentenced him to life imprisonment."
+            ]
+          ],
+          "feedImage": "https://cf-images.assettype.com/deccanherald/2027-01-02/n1syi5zx/file6zv4nho8zc53t2ug3g.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVC1YMUl3aWZzRXNtVlY3bVJEbERPQVhOaWl3V2Z1aElLODZTa0dUbnBJeFdmVVNhVjExb3dVMzJMdk0tUm1QNFJZOFB2Zkc4ejZ3Q29zOXI1TFZKS3Noa3diN041SXBvYkswR3Z2NE8xT05UajZXdS1XLWx6OVc0d0hScXNnYTNLNUxkRThGSmQ?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.deccanherald.com/india/gujarat/asaram-bapus-wife-laxmi-devi-dies-in-gujarats-vadodara-4274894",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2027-01-02/n1syi5zx/file6zv4nho8zc53t2ug3g.jpg"
+            }
+          ],
+          "published": "2027-01-02T01:53:42.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.8,
+          "articlePhotoError": "Press Trust of India: the article declares no picture",
+          "photo": {
+            "path": "work/photos/india/photo-india-4.jpg",
+            "credit": "Photo: Deccan Herald",
+            "license": "publisher",
+            "pageUrl": "https://www.deccanherald.com/india/gujarat/asaram-bapus-wife-laxmi-devi-dies-in-gujarats-vadodara-4274894",
+            "query": "(the feed)",
+            "url": "https://media.assettype.com/deccanherald%2F2027-01-02%2Fn1syi5zx%2Ffile6zv4nho8zc53t2ug3g.jpg?rect=0%2C0%2C600%2C315&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Asaram Bapu's wife Laxmi Devi dies in Gujarat's Vadodara”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Vehicle insurance premiums may rise 1-2% for traffic violations, fall for clean records",
+          "display": "Vehicle insurance premiums may rise 1-2% for traffic violations, fall for clean records",
+          "original": "Vehicle insurance premiums may rise 1-2% for traffic violations, fall for clean records",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Vehicle insurance premiums may rise 1-2% for traffic violations, fall for clean records",
+                "link": "https://www.hindustantimes.com/india-news/vehicle-insurance-premiums-may-rise-1-2-for-traffic-violations-fall-for-clean-records-101798829978910.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Indian Express",
+                "title": "Frequent traffic offenders may face up to 2% higher insurance premiums",
+                "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNQm9fc2QzYmUxZFdMazlHNXJVVkJKWFpIWDRCOEdJN2ZjUXNuZDVNVWo5cXhOWlJTQlI0b0xPMHprQTJpakRRUHFOU0VvdUY0Wk9zb3NtdXlpT1VlanlVVkVtU25ucUxwck9RTGlyYl83LUk0WTBvSXF6ZEFxYXBnei1kdlc0THZYX2xFVmt2RWZNaEhhNVNCTmpmU1JLU04tcGVRMUVzNGrSAa8BQVVfeXFMTUpwc2FBZDlnX215eXJBVHBxYm40U1VfZkc1M2pBUktfd0p0TlZjaXExVHByUUphNkhDcHJ1NF9GZ0s3elZxVHctcm1jWkN0cUREcG5VVFFYMzhOOEpVVTZ0ZERvdElQYThUQjdVR3d2OHBiUGpsaXlNU29jT2dTNGFjSk00bkJSdWtncElETjMwUDBvM3RYX3FQSUxDR3FKdjJuckRyUmRVY1ZaYU9rdw?oc=5",
+                "owner": "Indian Express Group",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Indian Express · Hindustan Times",
+          "sourceNames": [
+            "The Indian Express",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Indian Express Group",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.hindustantimes.com/india-news/vehicle-insurance-premiums-may-rise-1-2-for-traffic-violations-fall-for-clean-records-101798829978910.html",
+          "summary": "Vehicles with traffic violations recorded against them could face higher third-party insurance premiums, while those with a clean record may get discounts, under draft changes to the motor insurance framework published by the Centre.",
+          "summaryFrom": "article",
+          "details": [
+            "Vehicles with traffic violations recorded against them could face higher third-party insurance premiums, while those with a clean record may get discounts, under draft changes to the motor insurance framework published by the Centre.",
+            "The Union ministry of road transport and highways (MoRTH) has proposed an additional charge of 1% of the base premium for one to five specified offences in the year before a policy is renewed, and 2% for more than five."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "The adjustment will be calculated only on the third-party base premium, which the government sets for each category of vehicle.",
+              "However, the amounts may be too small to deter violations.",
+              "For cars above 1,500 cc, it would be about ₹81 and ₹163."
+            ],
+            [
+              "The charge is capped at 2%, with no higher slab for vehicles with many more violations.",
+              "The adjustment will not apply to the long-term premiums paid for new vehicles.",
+              "While the additional charge applies only to 13 listed provisions of the Motor Vehicles Act, the discount requires that no offence or contravention be recorded against the vehicle under the Act or its rules."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2027/01/01/1600x900/logo/The-Union-ministry-of-road-transport-and-highways-_1798829971545_JOHm.jpg",
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNQm9fc2QzYmUxZFdMazlHNXJVVkJKWFpIWDRCOEdJN2ZjUXNuZDVNVWo5cXhOWlJTQlI0b0xPMHprQTJpakRRUHFOU0VvdUY0Wk9zb3NtdXlpT1VlanlVVkVtU25ucUxwck9RTGlyYl83LUk0WTBvSXF6ZEFxYXBnei1kdlc0THZYX2xFVmt2RWZNaEhhNVNCTmpmU1JLU04tcGVRMUVzNGrSAa8BQVVfeXFMTUpwc2FBZDlnX215eXJBVHBxYm40U1VfZkc1M2pBUktfd0p0TlZjaXExVHByUUphNkhDcHJ1NF9GZ0s3elZxVHctcm1jWkN0cUREcG5VVFFYMzhOOEpVVTZ0ZERvdElQYThUQjdVR3d2OHBiUGpsaXlNU29jT2dTNGFjSk00bkJSdWtncElETjMwUDBvM3RYX3FQSUxDR3FKdjJuckRyUmRVY1ZaYU9rdw?oc=5",
+              "source": "The Indian Express",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/vehicle-insurance-premiums-may-rise-1-2-for-traffic-violations-fall-for-clean-records-101798829978910.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2027/01/01/1600x900/logo/The-Union-ministry-of-road-transport-and-highways-_1798829971545_JOHm.jpg"
+            }
+          ],
+          "published": "2027-01-02T02:13:10.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.4,
+          "articlePhotoError": "The Indian Express: the article declares no picture; Hindustan Times: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Vehicle insurance premiums may rise 1-2% for traffic violations, fall for clean records”."
+        },
+        {
+          "headline": "Govt leaves petrol, diesel prices unchanged",
+          "display": "Govt leaves petrol, diesel prices unchanged",
+          "original": "Govt leaves petrol, diesel prices unchanged",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Dawn",
+                "title": "Govt leaves petrol, diesel prices unchanged",
+                "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOVTcxZ1RVcUFVb3VmcXJUNmp0SW9uc2NNX2puWWQ4Tk1IMkh1WXNQR1JyUHNMaHNrcVRVRUp5dWJhMWsyNDh5X2ZtSU91TXdKUlpHcEdqSHVFd05tTzd3SHZWZzlsUlBoWVJ0ZEdTOWxzWm1kUWpmYW45VTVJZF9mS0pB?oc=5",
+                "owner": "Pakistan Herald Publications",
+                "funding": "commercial",
+                "country": "PK",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Hindu",
+                "title": "ATF prices cut ₹19.68/litre; petrol, diesel and LPG remain unchanged",
+                "link": "https://www.thehindu.com/business/Economy/atf-price-cut-no-change-in-lpg-rates/article71878892.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Dawn · The Hindu",
+          "sourceNames": [
+            "Dawn",
+            "The Hindu"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Pakistan Herald Publications",
+            "The Hindu Group (family-held)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "PK",
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "beat": [
+            "cost of living"
+          ],
+          "beatPick": true,
+          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOVTcxZ1RVcUFVb3VmcXJUNmp0SW9uc2NNX2puWWQ4Tk1IMkh1WXNQR1JyUHNMaHNrcVRVRUp5dWJhMWsyNDh5X2ZtSU91TXdKUlpHcEdqSHVFd05tTzd3SHZWZzlsUlBoWVJ0ZEdTOWxzWm1kUWpmYW45VTVJZF9mS0pB?oc=5",
+          "summary": "This is the second straight monthly reduction, with rates being cut by ₹23.5 a litre on December 1, 2026.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "This is the second straight monthly reduction, with rates being cut by ₹23.5 a litre on December 1, 2026.",
+            "State-owned oil-marketing companies (OMCs) Friday (January 1, 2027) reduced prices of aviation turbine fuel (ATF) for domestic scheduled carriers by ₹19.68 per litre to ₹95.33 per litre, making it the second consecutive month wherein prices have reduced."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The status quo follows four consecutive months of hikes which saw prices cumulatively increase by about ₹105 per cylinder since the two consecutive cuts in July and August.",
+              "This exceeds the cumulative ₹28.65 per litre increase in prices spanning across four consecutive months starting August.",
+              "The continuing reverse course in ATF prices largely align with international trends."
+            ],
+            [
+              "The IATA – S&P Global Energy’s Jet Fuel Price Monitor, which shows the global average price of the fuel paid at the refinery on a specific date, indicates that global index prices have moderated from $149.61 per barrel on December 1 to $119.87 per barrel on December 31.",
+              "It stood at $181.65 per barrel on November 2."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOVTcxZ1RVcUFVb3VmcXJUNmp0SW9uc2NNX2puWWQ4Tk1IMkh1WXNQR1JyUHNMaHNrcVRVRUp5dWJhMWsyNDh5X2ZtSU91TXdKUlpHcEdqSHVFd05tTzd3SHZWZzlsUlBoWVJ0ZEdTOWxzWm1kUWpmYW45VTVJZF9mS0pB?oc=5",
+              "source": "Dawn",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.thehindu.com/business/Economy/atf-price-cut-no-change-in-lpg-rates/article71878892.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/gvqlnz/article71878916.ece/alternates/LANDSCAPE_1200/IMG_AVIATION_TURBINE_FUE_2_1_BSA292VG.jpg"
+            }
+          ],
+          "published": "2027-01-01T17:51:20.000Z",
+          "topic": "world",
+          "section": "india",
+          "tier": "notable",
+          "score": 7.6,
+          "photo": {
+            "path": "work/photos/india/photo-india-6.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/business/Economy/atf-price-cut-no-change-in-lpg-rates/article71878892.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/gvqlnz/article71878916.ece/alternates/LANDSCAPE_1200/IMG_AVIATION_TURBINE_FUE_2_1_BSA292VG.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Govt leaves petrol, diesel prices unchanged”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Karnataka caps cab surge pricing at 20%, revises minimum fares across vehicle categories",
+          "display": "Karnataka caps cab surge pricing at 20%, revises minimum fares across vehicle categories",
+          "original": "Karnataka caps cab surge pricing at 20%, revises minimum fares across vehicle categories",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Hindu",
+                "title": "Karnataka caps cab surge pricing at 20%, revises minimum fares across vehicle categories",
+                "link": "https://www.thehindu.com/news/national/karnataka/karnataka-caps-cab-surge-pricing-at-20-revises-minimum-fares-across-vehicle-categories/article71880640.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Deccan Herald",
+                "title": "Karnataka revises cab fares based on vehicle type, surge pricing capped at 20%",
+                "link": "https://www.deccanherald.com/india/karnataka/karnataka-revises-cab-fares-introduces-20-surge-pricing-4274778",
+                "owner": "Printers (Mysore)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Deccan Herald",
+          "sourceNames": [
+            "The Hindu",
+            "Deccan Herald"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "Printers (Mysore)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.thehindu.com/news/national/karnataka/karnataka-caps-cab-surge-pricing-at-20-revises-minimum-fares-across-vehicle-categories/article71880640.ece",
+          "summary": "The new rates, which take immediate effect, cover taxis operating across Bengaluru, including areas within 40 km of the Greater Bengaluru Authority (GBA) limits, and introduce revised provisions for cab services across the State.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The new rates, which take immediate effect, cover taxis operating across Bengaluru, including areas within 40 km of the Greater Bengaluru Authority (GBA) limits, and introduce revised provisions for cab services across the State.",
+            "The government has directed taxi operators and aggregators to adhere to the notified fares and prohibited the collection of unauthorised charges.",
+            "It has also called for the installation of taxi meters and digital fare meters in accordance with the applicable motor vehicle rules."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The notification, issued by the Transport Department on December 31, 2026, seeks to address several long-standing issues related to cab fares, including surge pricing, minimum fares, waiting charges, night-time travel and outstation journeys.",
+              "Under the revised structure, the minimum fare for hatchback taxis has been fixed at ₹100 for the first 4 km, with an additional charge of ₹24 per km.",
+              "The maximum permissible surge rate is ₹29 per km."
+            ],
+            [
+              "For sedans, the minimum fare is ₹115 for the first 4 km, followed by ₹28 per km, with the surge price capped at ₹34 per km.",
+              "The government has also prescribed separate fare structures for outstation and hourly cab bookings across Karnataka.",
+              "For an eight-hour booking covering up to 80 km, hatchbacks will cost ₹2,000, sedans ₹2,500 and SUVs ₹4,000."
+            ]
+          ],
+          "feedImage": "https://th-i.thgim.com/public/incoming/iodkdz/article71880796.ece/alternates/LANDSCAPE_1200/Bengaluru-commuGRQGIJ68J.3.jpg.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/karnataka/karnataka-caps-cab-surge-pricing-at-20-revises-minimum-fares-across-vehicle-categories/article71880640.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/iodkdz/article71880796.ece/alternates/LANDSCAPE_1200/Bengaluru-commuGRQGIJ68J.3.jpg.jpg"
+            },
+            {
+              "link": "https://www.deccanherald.com/india/karnataka/karnataka-revises-cab-fares-introduces-20-surge-pricing-4274778",
+              "source": "Deccan Herald",
+              "feedImage": "https://cf-images.assettype.com/deccanherald/2025-10-29/45m9w7kv/KIA_cab_DH_1541763549.jpg"
+            }
+          ],
+          "published": "2027-01-01T19:24:51.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.35,
+          "photo": {
+            "path": "work/photos/india/photo-india-7.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/karnataka/karnataka-caps-cab-surge-pricing-at-20-revises-minimum-fares-across-vehicle-categories/article71880640.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/iodkdz/article71880796.ece/alternates/LANDSCAPE_1200/Bengaluru-commuGRQGIJ68J.3.jpg.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Karnataka caps cab surge pricing at 20%, revises minimum fares across vehicle categories”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "PM Modi replies to Tarique Rahman's call for reset in ties: 'Shared aspirations for peace'",
+          "display": "PM Modi replies to Tarique Rahman's call for reset in ties: 'Shared aspirations for peace'",
+          "original": "PM Modi replies to Tarique Rahman's call for reset in ties: 'Shared aspirations for peace'",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "PM Modi replies to Tarique Rahman's call for reset in ties: 'Shared aspirations for peace'",
+                "link": "https://www.hindustantimes.com/india-news/look-forward-to-advancing-shared-aspirations-for-peace-modi-on-bangladesh-pm-s-new-year-wish-101798809161579.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Times of India",
+                "title": "Amid Hasina row, PM Modi and Tarique Rahman hit reset",
+                "link": "https://timesofindia.indiatimes.com/india/amid-hasina-row-pm-modi-and-tarique-rahman-hit-reset/articleshow/137233750.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Times of India states it as fact: “Amid Hasina row, PM Modi and Tarique Rahman hit reset”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India · Hindustan Times",
+          "sourceNames": [
+            "Times of India",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.hindustantimes.com/india-news/look-forward-to-advancing-shared-aspirations-for-peace-modi-on-bangladesh-pm-s-new-year-wish-101798809161579.html",
+          "summary": "The Bangladesh PM on Friday called for a reset of relations with India in a New Year’s message to Modi, against the backdrop of fresh strains in ties.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The Bangladesh PM on Friday called for a reset of relations with India in a New Year’s message to Modi, against the backdrop of fresh strains in ties.",
+            "Extending his wishes to the people of Bangladesh, PM Modi said, \"As close neighbours bound by deep-rooted historical and cultural ties, I look forward to advancing our shared aspirations for peace, progress and prosperity of both our peoples.\""
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "“Let 2027 be the year where we can re-set into a new horizon for Bangladesh-India relations and strengthen our bilateral ties and cooperation between the people of Bangladesh and India,” Rahman posted on the Bangladesh Prime Minister’s official Facebook page.",
+              "Rahman's message marked the first positive signal from Dhaka amid tensions triggered by former Bangladesh prime minister Sheikh Hasina's attempt to return to the country after spending more than two years in self-exile in India."
+            ],
+            [
+              "Earlier on Thursday, Rahman sent personal greetings to Modi and the heads of government of five other Saarc member states, including Bhutan, the Maldives, Nepal, Pakistan and Sri Lanka.",
+              "Bangladesh Prime Minister also sent a jamdani kurta as a personal gift to Prime Minister Narendra Modi.",
+              "The garment was delivered to the Ministry of External Affairs by the Bangladesh High Commission in New Delhi."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2027/01/01/1600x900/India_Bangladesh_Modi_Rahman_1798809804486_EkwU_1798809804699_GdSD_567a9455-f2d5-47ae-a878-7e93331496fb_ljuM.png",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/india/amid-hasina-row-pm-modi-and-tarique-rahman-hit-reset/articleshow/137233750.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-137233753,imgsize-1321825.cms"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/look-forward-to-advancing-shared-aspirations-for-peace-modi-on-bangladesh-pm-s-new-year-wish-101798809161579.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2027/01/01/1600x900/India_Bangladesh_Modi_Rahman_1798809804486_EkwU_1798809804699_GdSD_567a9455-f2d5-47ae-a878-7e93331496fb_ljuM.png"
+            }
+          ],
+          "published": "2027-01-01T20:40:19.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.35,
+          "photo": {
+            "path": "work/photos/india/photo-india-8.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/india/amid-hasina-row-pm-modi-and-tarique-rahman-hit-reset/articleshow/137233750.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-137233753,imgsize-1321825.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “PM Modi replies to Tarique Rahman's call for reset in ties: 'Shared aspirations for peace'”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Assam could become rare earth minerals hub in 5-10 years, says CM Himanta Biswa Sarma",
+          "display": "Assam could become rare earth minerals hub in 5-10 years, says CM Himanta Biswa Sarma",
+          "original": "Assam could become rare earth minerals hub in 5-10 years, says CM Himanta Biswa Sarma",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "Assam could become rare earth minerals hub in 5-10 years, says CM Himanta Biswa Sarma",
+                "link": "https://www.hindustantimes.com/india-news/assam-could-become-rare-earth-minerals-hub-in-5-10-years-says-cm-himanta-biswa-sarma-101798806274717.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "The Hindu",
+                "title": "Assam CM hopes State becomes a rare earth minerals hub in 10 years",
+                "link": "https://www.thehindu.com/news/national/assam/assam-cm-hopes-state-becomes-a-rare-earth-minerals-hub-in-10-years/article71880694.ece",
+                "owner": "The Hindu Group (family-held)",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; The Hindu states it as fact: “Assam CM hopes State becomes a rare earth minerals hub in 10 years”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "The Hindu · Hindustan Times",
+          "sourceNames": [
+            "The Hindu",
+            "Hindustan Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "The Hindu Group (family-held)",
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.hindustantimes.com/india-news/assam-could-become-rare-earth-minerals-hub-in-5-10-years-says-cm-himanta-biswa-sarma-101798806274717.html",
+          "summary": "Chief Minister Himanta Biswa Sarma says the State is exploring rare earth mineral deposits in 16 locations, and Karbi Anglong’s Jashora block has been identified for potential auction",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Chief Minister Himanta Biswa Sarma says the State is exploring rare earth mineral deposits in 16 locations, and Karbi Anglong’s Jashora block has been identified for potential auction",
+            "Scandium and yttrium are among 17 RREs that share similar chemical behaviour.",
+            "These are termed “rare earth” because they are extremely difficult and expensive to concentrate, separate and refine into usable metals."
+          ],
+          "readFrom": "The Hindu",
+          "more": [
+            [
+              "The Chief Minister said Assam is exploring rare earth mineral deposits across a stretch from Goalpara in the southwest to Karbi Anglong via Nellie in Morigaon district, with advanced surveys being conducted in collaboration with the GSI.",
+              "A G2 survey is the third stage of mineral exploration, which is conducted before extraction.",
+              "The Chief Minister said extraction of RREs would help Assam become a major hub."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2027/01/01/1600x900/logo/Himanta-Biswa-Sarma-said-Assam-is-looking-to-devel_1798806267170_1mus.jpg",
+          "sources": [
+            {
+              "link": "https://www.thehindu.com/news/national/assam/assam-cm-hopes-state-becomes-a-rare-earth-minerals-hub-in-10-years/article71880694.ece",
+              "source": "The Hindu",
+              "feedImage": "https://th-i.thgim.com/public/incoming/vf9c1b/article71881522.ece/alternates/LANDSCAPE_1200/20270101186L.jpg"
+            },
+            {
+              "link": "https://www.hindustantimes.com/india-news/assam-could-become-rare-earth-minerals-hub-in-5-10-years-says-cm-himanta-biswa-sarma-101798806274717.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2027/01/01/1600x900/logo/Himanta-Biswa-Sarma-said-Assam-is-looking-to-devel_1798806267170_1mus.jpg"
+            }
+          ],
+          "published": "2027-01-01T20:23:28.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 7.95,
+          "photo": {
+            "path": "work/photos/india/photo-india-9.jpg",
+            "credit": "Photo: The Hindu",
+            "license": "publisher",
+            "pageUrl": "https://www.thehindu.com/news/national/assam/assam-cm-hopes-state-becomes-a-rare-earth-minerals-hub-in-10-years/article71880694.ece",
+            "query": "(the feed)",
+            "url": "https://th-i.thgim.com/public/incoming/vf9c1b/article71881522.ece/alternates/LANDSCAPE_1200/20270101186L.jpg",
+            "size": "1200×675",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Assam could become rare earth minerals hub in 5-10 years, says CM Himanta Biswa Sarma”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "RBI plans new 100 rupee notes with transparent coating for durability",
+          "display": "RBI plans new 100 rupee notes with transparent coating for durability",
+          "original": "RBI plans new 100 rupee notes with transparent coating for durability",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA MARKETS",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "India Today",
+                "title": "RBI plans new 100 rupee notes with transparent coating for durability",
+                "link": "https://www.indiatoday.in/india/video/rbi-to-issue-new-100-rupee-notes-with-protective-coating-ytvd-3073582-2027-01-02?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "News18",
+                "title": "RBI To Issue Shiny Rs 100 Notes With Protective Coating",
+                "link": "https://www.news18.com/india/rbi-to-issue-shiny-rs-100-notes-with-protective-coating-what-happens-to-old-ones-ws-l-10492065.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "India Today · News18",
+          "sourceNames": [
+            "India Today",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Living Media",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.indiatoday.in/india/video/rbi-to-issue-new-100-rupee-notes-with-protective-coating-ytvd-3073582-2027-01-02?utm_source=rss",
+          "summary": "The RBI will issue Rs 100 notes with a clear protective coating to make them last longer.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The RBI will issue Rs 100 notes with a clear protective coating to make them last longer.",
+            "The design will not change, and old notes will remain valid.",
+            "The design of the note will stay the same."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "The new notes will have an “over-print varnish\", a see-through layer on the surface.",
+              "It is meant to protect them from dirt, moisture and extreme weather.",
+              "People will be able to spot the difference, as the notes will look slightly glossy."
+            ],
+            [
+              "The RBI has said that all Rs 100 notes issued earlier, with or without the varnish, will continue to be legal tender.",
+              "Back in its 2018-19 annual report, the central bank had spoken of testing varnished Rs 100 notes through a field trial.",
+              "Longer-lasting notes need replacing less often, which can bring down printing costs."
+            ]
+          ],
+          "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202701/newrbi100rupeenotes-s0-original-sixteen-to-nine.jpg?VersionId=PPM4x5xyudE.ejzwIVRAKEcKHfQawOjp",
+          "sources": [
+            {
+              "link": "https://www.indiatoday.in/india/video/rbi-to-issue-new-100-rupee-notes-with-protective-coating-ytvd-3073582-2027-01-02?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202701/newrbi100rupeenotes-s0-original-sixteen-to-nine.jpg?VersionId=PPM4x5xyudE.ejzwIVRAKEcKHfQawOjp"
+            },
+            {
+              "link": "https://www.indiatoday.in/india/video/rbi-to-issue-new-rs100-notes-with-transparent-coating-and-enhanced-security-features-ytvd-3073538-2027-01-01?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202701/01_jan_27_newstrack_brk_new_100_poster.0000009-original-sixteen-to-nine.jpg?VersionId=nV3oYQllKU7KD7xdaVESfY0F0HPr_JXY"
+            },
+            {
+              "link": "https://www.news18.com/india/rbi-to-issue-shiny-rs-100-notes-with-protective-coating-what-happens-to-old-ones-ws-l-10492065.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2027/01/rs100note-2027-01-07e1a8d926e6a82bbf0a49a959ba7f04-1200x800.jpg"
+            }
+          ],
+          "published": "2027-01-01T18:32:55.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 7.75,
+          "photo": {
+            "path": "work/photos/india/photo-india-10.jpg",
+            "credit": "Photo: News18",
+            "license": "publisher",
+            "pageUrl": "https://www.news18.com/india/rbi-to-issue-shiny-rs-100-notes-with-protective-coating-what-happens-to-old-ones-ws-l-10492065.html",
+            "query": "(the feed)",
+            "url": "https://images.news18.com/ibnlive/uploads/2027/01/rs100note-2027-01-07e1a8d926e6a82bbf0a49a959ba7f04-1200x800.jpg",
+            "size": "1200×800",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “RBI plans new 100 rupee notes with transparent coating for durability”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Seven die in andhra pradesh highway collision as container truck fire engulfs vehicles",
+          "display": "Seven die in andhra pradesh highway collision as container truck fire engulfs vehicles",
+          "original": "Seven die in andhra pradesh highway collision as container truck fire engulfs vehicles",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "India Today",
+                "title": "Seven die in andhra pradesh highway collision as container truck fire engulfs vehicles",
+                "link": "https://www.indiatoday.in/india/video/seven-killed-in-highway-collision-and-fire-in-andhra-pradesh-on-new-year-day-ytvd-3073557-2027-01-01?utm_source=rss",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "News18",
+                "title": "7 Killed In Andhra Pradesh As Container Truck Hits Divider, Two Cars Catch Fire On Highway",
+                "link": "https://www.news18.com/india/7-killed-in-andhra-pradesh-as-container-truck-hits-divider-two-cars-catch-fire-on-highway-10492171.html",
+                "owner": "Reliance Industries",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "India Today · News18",
+          "sourceNames": [
+            "India Today",
+            "News18"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Living Media",
+            "Reliance Industries"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "footage": [
+            {
+              "on": "x",
+              "by": "CNNnews18",
+              "url": "https://x.com/CNNnews18/status/2139041624902807583",
+              "page": "News18",
+              "whose": "newsroom"
+            }
+          ],
+          "link": "https://www.indiatoday.in/india/video/seven-killed-in-highway-collision-and-fire-in-andhra-pradesh-on-new-year-day-ytvd-3073557-2027-01-01?utm_source=rss",
+          "summary": "A container truck hit a divider in Somandepalli, sparking a fire that engulfed two cars coming from the opposite side.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "A container truck hit a divider in Somandepalli, sparking a fire that engulfed two cars coming from the opposite side.",
+            "The accident took place on National Highway-44, near the Mandal Revenue Officer’s (MRO) office in Somandepalli.",
+            "Ayyappa devotees from Telangana’s Karimnagar were among those killed."
+          ],
+          "readFrom": "News18",
+          "more": [
+            [
+              "The truck was going towards Bengaluru when the driver reportedly tried to avoid a motorcycle and lost control.",
+              "It hit the divider, went to the other side of the road and collided head-on with the cars, which were travelling from Bengaluru to Anantapur.",
+              "The crash set off an intense fire, trapping people inside the cars."
+            ],
+            [
+              "Fire and emergency teams rushed to the spot to control the blaze.",
+              "Police also reached the area to manage traffic.",
+              "Telangana Chief Minister Revanth Reddy said he was deeply shocked by the accident and mourned the devotees from Karimnagar."
+            ]
+          ],
+          "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202701/01_jan_27_110pm_brk_1ap_poster.0000009-original-sixteen-to-nine.jpg?VersionId=_d4o.Ix1f_3e._g3BUTk6hLx6fLaAMNu",
+          "sources": [
+            {
+              "link": "https://www.indiatoday.in/india/video/seven-killed-in-highway-collision-and-fire-in-andhra-pradesh-on-new-year-day-ytvd-3073557-2027-01-01?utm_source=rss",
+              "source": "India Today",
+              "feedImage": "https://akm-img-a-in.tosshub.com/indiatoday/images/video/202701/01_jan_27_110pm_brk_1ap_poster.0000009-original-sixteen-to-nine.jpg?VersionId=_d4o.Ix1f_3e._g3BUTk6hLx6fLaAMNu"
+            },
+            {
+              "link": "https://www.news18.com/india/7-killed-in-andhra-pradesh-as-container-truck-hits-divider-two-cars-catch-fire-on-highway-10492171.html",
+              "source": "News18",
+              "feedImage": "https://images.news18.com/ibnlive/uploads/2027/01/truckandhra-2027-01-a2af9f929c4d13f9790a33dc37c8452e-1200x800.jpg"
+            }
+          ],
+          "published": "2027-01-01T17:49:21.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 7.75,
+          "photo": {
+            "path": "work/photos/india/photo-india-11.jpg",
+            "credit": "Photo: News18",
+            "license": "publisher",
+            "pageUrl": "https://www.news18.com/india/7-killed-in-andhra-pradesh-as-container-truck-hits-divider-two-cars-catch-fire-on-highway-10492171.html",
+            "query": "(the feed)",
+            "url": "https://images.news18.com/ibnlive/uploads/2027/01/truckandhra-2027-01-a2af9f929c4d13f9790a33dc37c8452e-1200x800.jpg",
+            "size": "1200×800",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “Seven die in andhra pradesh highway collision as container truck fire engulfs vehicles”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "Indian-origin nurse stabbed to death at Canadian hospital, patient charged with murder",
+          "files": [
+            "data/editions/2027-01-02/india/1/slide-1.jpg",
+            "data/editions/2027-01-02/india/1/slide-2.jpg",
+            "data/editions/2027-01-02/india/1/slide-3.jpg",
+            "data/editions/2027-01-02/india/1/slide-4.jpg",
+            "data/editions/2027-01-02/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2027-01-02/india/1/slide-1.jpg",
+          "small": "data/editions/2027-01-02/india/1/small.jpg",
+          "drawn": "2027-01-02T02:34:09.873Z",
+          "alts": "data/editions/2027-01-02/india/1/alt.json",
+          "caption": "data/editions/2027-01-02/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-2",
+          "story": "Bharatiya Kisan Union Leader Shot Dead In UP: Cops",
+          "files": [
+            "data/editions/2027-01-02/india/2/slide-1.jpg",
+            "data/editions/2027-01-02/india/2/slide-2.jpg",
+            "data/editions/2027-01-02/india/2/slide-3.jpg"
+          ],
+          "cover": "data/editions/2027-01-02/india/2/slide-1.jpg",
+          "small": "data/editions/2027-01-02/india/2/small.jpg",
+          "drawn": "2027-01-02T02:34:12.410Z",
+          "alts": "data/editions/2027-01-02/india/2/alt.json",
+          "caption": "data/editions/2027-01-02/caption-india-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-3",
+          "story": "Asaram Bapu's wife Laxmi Devi dies in Gujarat's Vadodara",
+          "files": [
+            "data/editions/2027-01-02/india/3/slide-1.jpg",
+            "data/editions/2027-01-02/india/3/slide-2.jpg",
+            "data/editions/2027-01-02/india/3/slide-3.jpg",
+            "data/editions/2027-01-02/india/3/slide-4.jpg"
+          ],
+          "cover": "data/editions/2027-01-02/india/3/slide-1.jpg",
+          "small": "data/editions/2027-01-02/india/3/small.jpg",
+          "drawn": "2027-01-02T02:34:15.874Z",
+          "alts": "data/editions/2027-01-02/india/3/alt.json",
+          "caption": "data/editions/2027-01-02/caption-india-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-4",
+          "story": "Vehicle insurance premiums may rise 1-2% for traffic violations, fall for clean records",
+          "files": [
+            "data/editions/2027-01-02/india/4/slide-1.jpg",
+            "data/editions/2027-01-02/india/4/slide-2.jpg",
+            "data/editions/2027-01-02/india/4/slide-3.jpg",
+            "data/editions/2027-01-02/india/4/slide-4.jpg",
+            "data/editions/2027-01-02/india/4/slide-5.jpg"
+          ],
+          "cover": "data/editions/2027-01-02/india/4/slide-1.jpg",
+          "small": "data/editions/2027-01-02/india/4/small.jpg",
+          "drawn": "2027-01-02T02:34:20.446Z",
+          "alts": "data/editions/2027-01-02/india/4/alt.json",
+          "caption": "data/editions/2027-01-02/caption-india-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-5",
+          "story": "Govt leaves petrol, diesel prices unchanged",
+          "files": [
+            "data/editions/2027-01-02/india/5/slide-1.jpg",
+            "data/editions/2027-01-02/india/5/slide-2.jpg",
+            "data/editions/2027-01-02/india/5/slide-3.jpg",
+            "data/editions/2027-01-02/india/5/slide-4.jpg",
+            "data/editions/2027-01-02/india/5/slide-5.jpg"
+          ],
+          "cover": "data/editions/2027-01-02/india/5/slide-1.jpg",
+          "small": "data/editions/2027-01-02/india/5/small.jpg",
+          "drawn": "2027-01-02T02:34:25.203Z",
+          "alts": "data/editions/2027-01-02/india/5/alt.json",
+          "caption": "data/editions/2027-01-02/caption-india-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-6",
+          "story": "Karnataka caps cab surge pricing at 20%, revises minimum fares across vehicle categories",
+          "files": [
+            "data/editions/2027-01-02/india/6/slide-1.jpg",
+            "data/editions/2027-01-02/india/6/slide-2.jpg",
+            "data/editions/2027-01-02/india/6/slide-3.jpg",
+            "data/editions/2027-01-02/india/6/slide-4.jpg",
+            "data/editions/2027-01-02/india/6/slide-5.jpg"
+          ],
+          "cover": "data/editions/2027-01-02/india/6/slide-1.jpg",
+          "small": "data/editions/2027-01-02/india/6/small.jpg",
+          "drawn": "2027-01-02T02:34:30.306Z",
+          "alts": "data/editions/2027-01-02/india/6/alt.json",
+          "caption": "data/editions/2027-01-02/caption-india-6.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-7",
+          "story": "PM Modi replies to Tarique Rahman's call for reset in ties: 'Shared aspirations for peace'",
+          "files": [
+            "data/editions/2027-01-02/india/7/slide-1.jpg",
+            "data/editions/2027-01-02/india/7/slide-2.jpg",
+            "data/editions/2027-01-02/india/7/slide-3.jpg",
+            "data/editions/2027-01-02/india/7/slide-4.jpg",
+            "data/editions/2027-01-02/india/7/slide-5.jpg"
+          ],
+          "cover": "data/editions/2027-01-02/india/7/slide-1.jpg",
+          "small": "data/editions/2027-01-02/india/7/small.jpg",
+          "drawn": "2027-01-02T02:34:35.285Z",
+          "alts": "data/editions/2027-01-02/india/7/alt.json",
+          "caption": "data/editions/2027-01-02/caption-india-7.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-8",
+          "story": "Assam could become rare earth minerals hub in 5-10 years, says CM Himanta Biswa Sarma",
+          "files": [
+            "data/editions/2027-01-02/india/8/slide-1.jpg",
+            "data/editions/2027-01-02/india/8/slide-2.jpg",
+            "data/editions/2027-01-02/india/8/slide-3.jpg",
+            "data/editions/2027-01-02/india/8/slide-4.jpg"
+          ],
+          "cover": "data/editions/2027-01-02/india/8/slide-1.jpg",
+          "small": "data/editions/2027-01-02/india/8/small.jpg",
+          "drawn": "2027-01-02T02:34:39.085Z",
+          "alts": "data/editions/2027-01-02/india/8/alt.json",
+          "caption": "data/editions/2027-01-02/caption-india-8.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-9",
+          "story": "RBI plans new 100 rupee notes with transparent coating for durability",
+          "files": [
+            "data/editions/2027-01-02/india/9/slide-1.jpg",
+            "data/editions/2027-01-02/india/9/slide-2.jpg",
+            "data/editions/2027-01-02/india/9/slide-3.jpg",
+            "data/editions/2027-01-02/india/9/slide-4.jpg",
+            "data/editions/2027-01-02/india/9/slide-5.jpg"
+          ],
+          "cover": "data/editions/2027-01-02/india/9/slide-1.jpg",
+          "small": "data/editions/2027-01-02/india/9/small.jpg",
+          "drawn": "2027-01-02T02:34:44.295Z",
+          "alts": "data/editions/2027-01-02/india/9/alt.json",
+          "caption": "data/editions/2027-01-02/caption-india-9.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "india-10",
+          "story": "Seven die in andhra pradesh highway collision as container truck fire engulfs vehicles",
+          "files": [
+            "data/editions/2027-01-02/india/10/slide-1.jpg",
+            "data/editions/2027-01-02/india/10/slide-2.jpg",
+            "data/editions/2027-01-02/india/10/slide-3.jpg",
+            "data/editions/2027-01-02/india/10/slide-4.jpg",
+            "data/editions/2027-01-02/india/10/slide-5.jpg"
+          ],
+          "cover": "data/editions/2027-01-02/india/10/slide-1.jpg",
+          "small": "data/editions/2027-01-02/india/10/small.jpg",
+          "drawn": "2027-01-02T02:34:49.015Z",
+          "alts": "data/editions/2027-01-02/india/10/alt.json",
+          "caption": "data/editions/2027-01-02/caption-india-10.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "UK Withdraws Diplomatic Staff From Iran Over Security Concerns",
+          "display": "UK Withdraws Diplomatic Staff From Iran Over Security Concerns",
+          "original": "UK Withdraws Diplomatic Staff From Iran Over Security Concerns",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "NDTV",
+                "title": "UK Withdraws Diplomatic Staff From Iran Over Security Concerns",
+                "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPUEY2WXppZHA4V25hUmNhT0IzeGkwQmh6cF9PWTJTOGM3TVlGZnZITGpUc1dVeURyZC1uUmxHbTRjbTBONUtJdDR6VVM0QjI1T1p6c2JRc0xwWnFNeE9RZUtpd0Q0cm42Qk5nLVdvd3RuR1lZcGwycldFX1NkeVRKNEJfNjNCU1FJNlRKV2pMOW5MSnY4WFdGZGxoSFlkN3FZNGo1aHNR0gGuAUFVX3lxTFB3LUJQeXE1YTd2c2NRX3I1RUtYbHlYNHdydzdEQWtXc2Y3V2h6clR2QXh4WWNrOHcyZVNkeml2WC1ZVkcyTVoxMHA1YWpkRUFfMm5VMDVmSlNUOUstd2daZWF0WXN4bVpWQVpQemJISENVMk95cjZFLVptSGJyU0F1M05PVnVaZk13VWhJbUh6UENPdHY3VUZjZzRHdmU0cVdNZjQyV1VuVmFicDVBQQ?oc=5",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "UK pulls diplomatic staff from Iran on security grounds",
+                "link": "https://www.straitstimes.com/world/middle-east/uk-pulls-diplomatic-staff-from-iran-on-security-grounds",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Dawn",
+                "title": "British foreign office withdraws staff from embassy in Iran",
+                "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNSDhhTWFrSkwwRV8wY0o2VnhzbWtpTmFKNFc1MFhmdktTdFRIdE5BTVE0UGNMeWJlZzNlNEI2U2VuN0lmMVdjcDA2MWVKeVFZWmpjU2VRRkhNUDNOTVhScjljYXBaNVpvQ1owMFViOVBpNzdET1puX3JrQ3RGRktzZGpwcUNLTlIyOThiMFN0M3V6NUlQSVJGTw?oc=5",
+                "owner": "Pakistan Herald Publications",
+                "funding": "commercial",
+                "country": "PK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "NDTV · The Straits Times · Dawn",
+          "sourceNames": [
+            "NDTV",
+            "The Straits Times",
+            "Dawn"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Adani Group",
+            "SPH Media Trust (government-funded)",
+            "Pakistan Herald Publications"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN",
+            "SG",
+            "PK"
+          ],
+          "fundings": [
+            "conglomerate",
+            "state",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "trending": [
+            {
+              "name": "Iran",
+              "on": "X"
+            }
+          ],
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPUEY2WXppZHA4V25hUmNhT0IzeGkwQmh6cF9PWTJTOGM3TVlGZnZITGpUc1dVeURyZC1uUmxHbTRjbTBONUtJdDR6VVM0QjI1T1p6c2JRc0xwWnFNeE9RZUtpd0Q0cm42Qk5nLVdvd3RuR1lZcGwycldFX1NkeVRKNEJfNjNCU1FJNlRKV2pMOW5MSnY4WFdGZGxoSFlkN3FZNGo1aHNR0gGuAUFVX3lxTFB3LUJQeXE1YTd2c2NRX3I1RUtYbHlYNHdydzdEQWtXc2Y3V2h6clR2QXh4WWNrOHcyZVNkeml2WC1ZVkcyTVoxMHA1YWpkRUFfMm5VMDVmSlNUOUstd2daZWF0WXN4bVpWQVpQemJISENVMk95cjZFLVptSGJyU0F1M05PVnVaZk13VWhJbUh6UENPdHY3VUZjZzRHdmU0cVdNZjQyV1VuVmFicDVBQQ?oc=5",
+          "summary": "Britain's foreign ministry on Friday announced that it had withdrawn its diplomatic personnel from Iran as a \"precautionary measure\", due to concerns about the security situation.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Britain's foreign ministry on Friday announced that it had withdrawn its diplomatic personnel from Iran as a \"precautionary measure\", due to concerns about the security situation.",
+            "Reports say US President Donald Trump is weighing up the possibility of renewed strikes on Iran."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "The US president on Dec 31 said there was “nothing imminent” but accused Tehran of “misbehaving”, without elaborating."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPUEY2WXppZHA4V25hUmNhT0IzeGkwQmh6cF9PWTJTOGM3TVlGZnZITGpUc1dVeURyZC1uUmxHbTRjbTBONUtJdDR6VVM0QjI1T1p6c2JRc0xwWnFNeE9RZUtpd0Q0cm42Qk5nLVdvd3RuR1lZcGwycldFX1NkeVRKNEJfNjNCU1FJNlRKV2pMOW5MSnY4WFdGZGxoSFlkN3FZNGo1aHNR0gGuAUFVX3lxTFB3LUJQeXE1YTd2c2NRX3I1RUtYbHlYNHdydzdEQWtXc2Y3V2h6clR2QXh4WWNrOHcyZVNkeml2WC1ZVkcyTVoxMHA1YWpkRUFfMm5VMDVmSlNUOUstd2daZWF0WXN4bVpWQVpQemJISENVMk95cjZFLVptSGJyU0F1M05PVnVaZk13VWhJbUh6UENPdHY3VUZjZzRHdmU0cVdNZjQyV1VuVmFicDVBQQ?oc=5",
+              "source": "NDTV",
+              "feedImage": null,
+              "article": "https://www.ndtv.com/world-news/uk-withdraws-diplomatic-staff-from-iran-over-security-concerns-12540089"
+            },
+            {
+              "link": "https://www.straitstimes.com/world/middle-east/uk-pulls-diplomatic-staff-from-iran-on-security-grounds",
+              "source": "The Straits Times",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNSDhhTWFrSkwwRV8wY0o2VnhzbWtpTmFKNFc1MFhmdktTdFRIdE5BTVE0UGNMeWJlZzNlNEI2U2VuN0lmMVdjcDA2MWVKeVFZWmpjU2VRRkhNUDNOTVhScjljYXBaNVpvQ1owMFViOVBpNzdET1puX3JrQ3RGRktzZGpwcUNLTlIyOThiMFN0M3V6NUlQSVJGTw?oc=5",
+              "source": "Dawn",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.ndtv.com/world-news/uk-withdraws-diplomatic-staff-from-iran-over-security-concerns-12540089#publisher=newsstand",
+              "source": "NDTV",
+              "feedImage": "https://c.ndtvimg.com/2026-07/sva5v5p8_iran-war-news_625x300_21_July_26.jpeg?im=FeatureCrop,algorithm=dnn,width=1280,height=720"
+            }
+          ],
+          "published": "2027-01-01T22:47:15.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "significant",
+          "score": 12.6,
+          "articlePhotoError": "NDTV: HTTP 403; Dawn: the article declares no picture; NDTV: HTTP 403",
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/middle-east/uk-pulls-diplomatic-staff-from-iran-on-security-grounds",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/bdac28e5e7ec63a8176f0ef2c15baa316a9d41fea6c0601a8a19febaa60430fd?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “UK Withdraws Diplomatic Staff From Iran Over Security Concerns”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Burnham Holds Iran Meeting as UK Government Evacuates Diplomats",
+          "display": "Burnham Holds Iran Meeting as UK Government Evacuates Diplomats",
+          "original": "Burnham Holds Iran Meeting as UK Government Evacuates Diplomats",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Bloomberg.com",
+                "title": "Burnham Holds Iran Meeting as UK Government Evacuates Diplomats",
+                "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbDFRT3h4eU84ZHJ5a1VIUG4wbEZGR1JZcXhnX1lQM3Q0M3NLc3Y0S0ZBYUtZMmVGNE5ibk9oNm1OMXNON0NFcjNKNTMzN1J2ZE1HLS1ZeS1LODM2MXpRMVllbkszVVR1Wl9ISlh4a1p4b2xrdlBOS09pQXY0bDBHVmc2ZXE2N1czaWtKaGw2SVNEQXN4anhqR1NEekswUzFKR0YzdmtCeWVUWEZVOU01SS1jdFg?oc=5",
+                "owner": "Bloomberg LP",
+                "funding": "conglomerate",
+                "country": "US",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Straits Times",
+                "title": "Burnham holds Iran meeting as UK government evacuates diplomats, Bloomberg News reports",
+                "link": "https://www.straitstimes.com/world/europe/burnham-holds-iran-meeting-as-uk-government-evacuates-diplomats-bloomberg-news-reports",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Reuters",
+                "title": "Burnham holds Iran meeting as UK government evacuates diplomats, Bloomberg News reports",
+                "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxORnJTeldGZkdqSXJsdzI3dWRERXJzZlIxclBuOTQ2eklNTnV3N2dDS2poblBFNTFsQ3lmckNxdEtGVENrZjZrWFludmJNQmVURWV2LUZ0aUdlSzFtSTMyaVhFUTltZ1FSUjJrWmRrcVEyME1HZHJ6d3paUXM3MjNZZFktZ1h4QXRreDRoUWRNUkhnUVdVTFVPWHMySUFoSklNVk8xSmpyZllvR2RKRk11aFE5LXFlcDVncmhuYWdVcmJMQQ?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Bloomberg.com",
+          "sourceNames": [
+            "Reuters",
+            "Bloomberg.com"
+          ],
+          "corroboration": 2,
+          "republishers": [
+            "The Straits Times"
+          ],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Bloomberg LP"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "US"
+          ],
+          "fundings": [
+            "trust",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "a rescue, a release or a recovery"
+          ],
+          "trending": [
+            {
+              "name": "Iran",
+              "on": "X"
+            }
+          ],
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbDFRT3h4eU84ZHJ5a1VIUG4wbEZGR1JZcXhnX1lQM3Q0M3NLc3Y0S0ZBYUtZMmVGNE5ibk9oNm1OMXNON0NFcjNKNTMzN1J2ZE1HLS1ZeS1LODM2MXpRMVllbkszVVR1Wl9ISlh4a1p4b2xrdlBOS09pQXY0bDBHVmc2ZXE2N1czaWtKaGw2SVNEQXN4anhqR1NEekswUzFKR0YzdmtCeWVUWEZVOU01SS1jdFg?oc=5",
+          "summary": "The meeting between Burnham and his senior team should not be read as confirmation that US strikes on Iran are about to resume, the report said.",
+          "summaryFrom": "article",
+          "details": [
+            "The meeting between Burnham and his senior team should not be read as confirmation that US strikes on Iran are about to resume, the report said."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "\"Due to the ongoing security situation, we have taken the precautionary measure to temporarily withdraw UK staff from Iran,\" Britain's foreign office said in an update to its travel advice webpage."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxORnJTeldGZkdqSXJsdzI3dWRERXJzZlIxclBuOTQ2eklNTnV3N2dDS2poblBFNTFsQ3lmckNxdEtGVENrZjZrWFludmJNQmVURWV2LUZ0aUdlSzFtSTMyaVhFUTltZ1FSUjJrWmRrcVEyME1HZHJ6d3paUXM3MjNZZFktZ1h4QXRreDRoUWRNUkhnUVdVTFVPWHMySUFoSklNVk8xSmpyZllvR2RKRk11aFE5LXFlcDVncmhuYWdVcmJMQQ?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPbDFRT3h4eU84ZHJ5a1VIUG4wbEZGR1JZcXhnX1lQM3Q0M3NLc3Y0S0ZBYUtZMmVGNE5ibk9oNm1OMXNON0NFcjNKNTMzN1J2ZE1HLS1ZeS1LODM2MXpRMVllbkszVVR1Wl9ISlh4a1p4b2xrdlBOS09pQXY0bDBHVmc2ZXE2N1czaWtKaGw2SVNEQXN4anhqR1NEekswUzFKR0YzdmtCeWVUWEZVOU01SS1jdFg?oc=5",
+              "source": "Bloomberg.com",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/europe/burnham-holds-iran-meeting-as-uk-government-evacuates-diplomats-bloomberg-news-reports",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2027-01-01T22:20:05.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "significant",
+          "score": 11.75,
+          "articlePhotoError": "Reuters: the article declares no picture; Bloomberg.com: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-3.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/europe/burnham-holds-iran-meeting-as-uk-government-evacuates-diplomats-bloomberg-news-reports",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/b073e8c70769ab74d76d21901700f636664252038e2efee1cb5fc504192b6721?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Burnham Holds Iran Meeting as UK Government Evacuates Diplomats”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Italian utility company A2A says customer data stolen in AI-assisted cyberattack",
+          "display": "Italian utility company A2A says customer data stolen in AI-assisted cyberattack",
+          "original": "Italian utility company A2A says customer data stolen in AI-assisted cyberattack",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "Italian utility company A2A says customer data stolen in AI-assisted cyberattack",
+                "link": "https://www.straitstimes.com/world/europe/italian-utility-company-a2a-says-customer-data-stolen-in-ai-assisted-cyberattack",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Reuters",
+                "title": "Italian utility A2A says customer data stolen in AI-assisted cyberattack",
+                "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUzFhUFNkZlE3clRWVDBFNEs1NFRLaXJlTWhLY0xNYmZybGZFZGFNdzFwVDJOVHp0bVh6Q19lWFAyZmRkdlJ0blFrNzFaRUozX2p3SnRWMkZZMkFLV2hOb0RqNml1VFc3NXVsd2RoWV96cGM3VGpKMS01dHU0d0NuUVd0UWZuUWg5QlNGUzREbWNZdGp6ZDRmTTNkOVdxdGoxejZUc29JcmsxdjlOaXVFUTRmTnc0M0xVaVk2R0VZbw?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · The Straits Times",
+          "sourceNames": [
+            "Reuters",
+            "The Straits Times"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "SPH Media Trust (government-funded)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/europe/italian-utility-company-a2a-says-customer-data-stolen-in-ai-assisted-cyberattack",
+          "summary": "A2A was forced to suspend online services.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "A2A was forced to suspend online services.",
+            "The company said in a statement that the Dec 24 attack had compromised names, tax identification numbers and contact details, warning that the information could be used for fraudulent purposes.",
+            "The attack hit several servers supporting the a2a.it website, the company’s customer portal and its MyA2A app."
+          ],
+          "readFrom": "The Straits Times",
+          "more": [
+            [
+              "The company did not say how many customers were affected or how AI was used in the attack.",
+              "The disclosure comes amid a sharp increase in cyberattacks in Italy, with the government this week reporting 1,422 cyberincidents between Oct 1 and Dec 28, compared with 137 in the same period of 2025."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUzFhUFNkZlE3clRWVDBFNEs1NFRLaXJlTWhLY0xNYmZybGZFZGFNdzFwVDJOVHp0bVh6Q19lWFAyZmRkdlJ0blFrNzFaRUozX2p3SnRWMkZZMkFLV2hOb0RqNml1VFc3NXVsd2RoWV96cGM3VGpKMS01dHU0d0NuUVd0UWZuUWg5QlNGUzREbWNZdGp6ZDRmTTNkOVdxdGoxejZUc29JcmsxdjlOaXVFUTRmTnc0M0xVaVk2R0VZbw?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.straitstimes.com/world/europe/italian-utility-company-a2a-says-customer-data-stolen-in-ai-assisted-cyberattack",
+              "source": "The Straits Times",
+              "feedImage": null
+            }
+          ],
+          "published": "2027-01-01T15:09:48.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "significant",
+          "score": 10.8,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-4.jpg",
+            "credit": "Photo: The Straits Times",
+            "license": "publisher",
+            "pageUrl": "https://www.straitstimes.com/world/europe/italian-utility-company-a2a-says-customer-data-stolen-in-ai-assisted-cyberattack",
+            "query": "(the article)",
+            "url": "https://cassette.sphdigital.com.sg/image/straitstimes/18cdd82eaf08fdf975bcdaacf45f70f4f4c94effce81be02a0328230f9aa47e0?t=og",
+            "size": "1200×630",
+            "edge": 1200,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Italian utility company A2A says customer data stolen in AI-assisted cyberattack”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "UK temporarily withdraws staff from Tehran embassy amid tensions in region",
+          "display": "UK temporarily withdraws staff from Tehran embassy amid tensions in region",
+          "original": "UK temporarily withdraws staff from Tehran embassy amid tensions in region",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Business Standard",
+                "title": "UK temporarily withdraws staff from Tehran embassy amid tensions in region",
+                "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQODN3YVRsSUtEU0I0WG80RVBwZ29zc1VIb0dtUU9xQURiSl9ORDM0ckpuMGZ3TWRIWkd6WkN5T1V1UmtValNVU29ISi1hcHQ0M2N2THAyV2hGVjVReUlWRkUwekxYcFlocy1iZ2s4dDQ0Z3RrZ0FjQTROTENoUzBlSDhURzl5aEU0MlNGQUpmVjJVby1oRktCUXYybkZFMV9NTlE5ZnlDTk16X1AyUlJWQ1lOSV9lREZ0MXJzUmxXWUc2R3VlMlA4YkVOVGxLUUNDb1FNMFNB0gHbAUFVX3lxTE84YUU1SlNlVVZ1dEJnVlVTR2pCdGxLTGpRanVmS3AzUThtckJNS1RZRDhQNmMyVm5VMUlNblpwM21fcENJWFkzOGFxNE05RmJGTUthTTdVOTFzVm1OUjZ0UnJqaHRjVk1tdVRpTUNMbUdrNG1kYkRaMzJnb0c5OFhhaVFuS3B5ODdKenVUMGg2NlJfTW5lcHdBRnQtWlVYcFZLT0lFN2I1RU1GSnQtV1M1RlBBSFJYZE85a0V0aUJGbHBXQ1V1YW1rcWdtTENXQVJRSWRWQmpULUVISQ?oc=5",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Tribune",
+                "title": "UK temporarily withdraws staff from Tehran embassy amid escalating tensions in region",
+                "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOVzVId1lUcGFDX3J4dmVocW02V0NST1BGWjJMZE9HcUdOWHc5ZEVMcmxYMlBTMFUyeldXZ2d2Mmdoa2x4T0lGMVlPM2cwTTlVRndja09zc1JWUEtTdi1WOHM0YklUQ21POTdLUjBWN1lpZm1xUmxydXdFdzNTWnlRU3pxeEFhMWhiVDhxc1JqV3RwaXZ4RE5FU2dGWC1XdVlqYVV6Qi1OMTlnOXFGNHV2bGFMT3ZaRWNhTEQzLVFSY0JTYmpH0gHIAUFVX3lxTFBmcUNvWktEb0dTNWlZSXhMNE1jbU54YUVMVUplb3lRNU5JbkVEbkNwUDlKRVhKbDFWN2d1ZHJlLUZrbHBySXFRTldxc0t4RzdBUTIxMmNsSWdFUk45ZUNkUXl1WHBNMXBNT1pRRVlQUG90cl83bGw2UG1PUEd4Ql9URWtZdXdWMDQ2czZwaFNYTEhzZUVJRWctZ1E3ZXpFR2FPOXFadjhhbXR0V0pBZlFjbkI5c1o0SVRLZEZSVlNIeFlCbXVDX3Vu?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "Told only by Indian outlets (Business Standard, The Tribune) — no outlet from any other country is among the sources."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Business Standard · The Tribune",
+          "sourceNames": [
+            "Business Standard",
+            "The Tribune"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Business Standard Pvt Ltd",
+            "The Tribune Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "commercial",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "trending": [
+            {
+              "name": "Tehran",
+              "on": "X"
+            }
+          ],
+          "trendPick": true,
+          "footage": [
+            {
+              "on": "x",
+              "by": "FCDOtravelGovUK",
+              "url": "https://x.com/FCDOtravelGovUK/status/2139046756662837695",
+              "page": "The Tribune",
+              "whose": "other"
+            }
+          ],
+          "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQODN3YVRsSUtEU0I0WG80RVBwZ29zc1VIb0dtUU9xQURiSl9ORDM0ckpuMGZ3TWRIWkd6WkN5T1V1UmtValNVU29ISi1hcHQ0M2N2THAyV2hGVjVReUlWRkUwekxYcFlocy1iZ2s4dDQ0Z3RrZ0FjQTROTENoUzBlSDhURzl5aEU0MlNGQUpmVjJVby1oRktCUXYybkZFMV9NTlE5ZnlDTk16X1AyUlJWQ1lOSV9lREZ0MXJzUmxXWUc2R3VlMlA4YkVOVGxLUUNDb1FNMFNB0gHbAUFVX3lxTE84YUU1SlNlVVZ1dEJnVlVTR2pCdGxLTGpRanVmS3AzUThtckJNS1RZRDhQNmMyVm5VMUlNblpwM21fcENJWFkzOGFxNE05RmJGTUthTTdVOTFzVm1OUjZ0UnJqaHRjVk1tdVRpTUNMbUdrNG1kYkRaMzJnb0c5OFhhaVFuS3B5ODdKenVUMGg2NlJfTW5lcHdBRnQtWlVYcFZLT0lFN2I1RU1GSnQtV1M1RlBBSFJYZE85a0V0aUJGbHBXQ1V1YW1rcWdtTENXQVJRSWRWQmpULUVISQ?oc=5",
+          "summary": "According to the official UK government website, the travel advisory was updated on Friday (local time), with the latest update confirming the temporary withdrawal of British staff from Iran as a precautionary measure.",
+          "summaryFrom": "article",
+          "details": [
+            "According to the official UK government website, the travel advisory was updated on Friday (local time), with the latest update confirming the temporary withdrawal of British staff from Iran as a precautionary measure.",
+            "The UK continues to advise against all travel to Iran and has urged British nationals already in the country, including residents and visitors, to carefully consider their presence and the risks associated with staying there."
+          ],
+          "readFrom": "The Tribune",
+          "more": [
+            [
+              "The FCDO has also warned that British and British-Iranian dual nationals face a significant risk of arrest, questioning or detention by Iranian authorities, adding that holding a British passport or having perceived connections to the UK could be sufficient grounds for detention.",
+              "In its travel advisory, the UK government stated that the situation across West Asia remains \"deeply unpredictable\" and that the risk of sudden escalation is high."
+            ],
+            [
+              "On Thursday (local time), Trump, while speaking to reporters at his Mar-a-Lago residence, said that although no attack was imminent, he remained dissatisfied with Iran's conduct.",
+              "The US President also criticised Iranian Foreign Minister Abbas Araghchi for using his expression \"locked and loaded\" while warning Washington against any military aggression.",
+              "At the diplomatic level, Tehran has also indicated plans to engage with regional countries amid the ongoing conflict."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQODN3YVRsSUtEU0I0WG80RVBwZ29zc1VIb0dtUU9xQURiSl9ORDM0ckpuMGZ3TWRIWkd6WkN5T1V1UmtValNVU29ISi1hcHQ0M2N2THAyV2hGVjVReUlWRkUwekxYcFlocy1iZ2s4dDQ0Z3RrZ0FjQTROTENoUzBlSDhURzl5aEU0MlNGQUpmVjJVby1oRktCUXYybkZFMV9NTlE5ZnlDTk16X1AyUlJWQ1lOSV9lREZ0MXJzUmxXWUc2R3VlMlA4YkVOVGxLUUNDb1FNMFNB0gHbAUFVX3lxTE84YUU1SlNlVVZ1dEJnVlVTR2pCdGxLTGpRanVmS3AzUThtckJNS1RZRDhQNmMyVm5VMUlNblpwM21fcENJWFkzOGFxNE05RmJGTUthTTdVOTFzVm1OUjZ0UnJqaHRjVk1tdVRpTUNMbUdrNG1kYkRaMzJnb0c5OFhhaVFuS3B5ODdKenVUMGg2NlJfTW5lcHdBRnQtWlVYcFZLT0lFN2I1RU1GSnQtV1M1RlBBSFJYZE85a0V0aUJGbHBXQ1V1YW1rcWdtTENXQVJRSWRWQmpULUVISQ?oc=5",
+              "source": "Business Standard",
+              "feedImage": null,
+              "article": "https://www.business-standard.com/world-news/uk-temporarily-withdraws-staff-from-tehran-embassy-amid-tensions-in-region-127010200041_1.html"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOVzVId1lUcGFDX3J4dmVocW02V0NST1BGWjJMZE9HcUdOWHc5ZEVMcmxYMlBTMFUyeldXZ2d2Mmdoa2x4T0lGMVlPM2cwTTlVRndja09zc1JWUEtTdi1WOHM0YklUQ21POTdLUjBWN1lpZm1xUmxydXdFdzNTWnlRU3pxeEFhMWhiVDhxc1JqV3RwaXZ4RE5FU2dGWC1XdVlqYVV6Qi1OMTlnOXFGNHV2bGFMT3ZaRWNhTEQzLVFSY0JTYmpH0gHIAUFVX3lxTFBmcUNvWktEb0dTNWlZSXhMNE1jbU54YUVMVUplb3lRNU5JbkVEbkNwUDlKRVhKbDFWN2d1ZHJlLUZrbHBySXFRTldxc0t4RzdBUTIxMmNsSWdFUk45ZUNkUXl1WHBNMXBNT1pRRVlQUG90cl83bGw2UG1PUEd4Ql9URWtZdXdWMDQ2czZwaFNYTEhzZUVJRWctZ1E3ZXpFR2FPOXFadjhhbXR0V0pBZlFjbkI5c1o0SVRLZEZSVlNIeFlCbXVDX3Vu?oc=5",
+              "source": "The Tribune",
+              "feedImage": null,
+              "article": "https://www.tribuneindia.com/news/world/uk-temporarily-withdraws-staff-from-tehran-embassy-amid-escalating-tensions-in-region/"
+            }
+          ],
+          "published": "2027-01-02T02:11:16.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.1,
+          "articlePhotoError": "Business Standard: HTTP 403",
+          "photo": {
+            "path": "work/photos/world/photo-world-5.jpg",
+            "credit": "Photo: The Tribune",
+            "license": "publisher",
+            "pageUrl": "https://www.tribuneindia.com/news/world/uk-temporarily-withdraws-staff-from-tehran-embassy-amid-escalating-tensions-in-region/",
+            "query": "(the article)",
+            "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTllNTU0MGMwLTA2MzQtMTFmMi1hZGU5LTMxODg2YmY4ZTc3ZC5qcGc=",
+            "size": "800×600",
+            "edge": 800,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “UK temporarily withdraws staff from Tehran embassy amid tensions in region”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Britain bans tobacco sales for anyone born after 2008",
+          "display": "Britain bans tobacco sales for anyone born after 2008",
+          "original": "Britain bans tobacco sales for anyone born after 2008",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "Britain bans tobacco sales for anyone born after 2008",
+                "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5FRTFRaUVyWDhYTDhQSkxZUC0tLUkxbW1LMVl4U2Z5NTVzM3ZHQ0FxUlJqLTZLSmNMUU9XVjhhc0hESHI4ZVdJbmdkbWUzVm9WOWtwQzVUamhXSmRpWXZ1WnhCV2JzRk0?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "CBC",
+                "title": "What London teens think of the U.K.'s ban on tobacco sales to those born after 2008",
+                "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE50QVZDdnBHRlZRM3BLTnJsamEtVUwtYVEwakdvSkRKMklsYlRtdnJMSTR6djZGcjZ2NmtZTGJNdGJXdl9kYkttaEJ4dDlBNThhTzBsVno5QV9uN0lTbGVJaXp5a0w5LU9OWll6d3lXbHl6WEFVU3BhcVVOUQ?oc=5",
+                "owner": "Government of Canada (Crown corporation)",
+                "funding": "state",
+                "country": "CA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · CBC",
+          "sourceNames": [
+            "Reuters",
+            "CBC"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Government of Canada (Crown corporation)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB",
+            "CA"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it changes something for the reader"
+          ],
+          "sharePick": true,
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5FRTFRaUVyWDhYTDhQSkxZUC0tLUkxbW1LMVl4U2Z5NTVzM3ZHQ0FxUlJqLTZLSmNMUU9XVjhhc0hESHI4ZVdJbmdkbWUzVm9WOWtwQzVUamhXSmRpWXZ1WnhCV2JzRk0?oc=5",
+          "summary": "The Tobacco and Vapes Act, approved by lawmakers last April, effectively raises the legal age for buying tobacco by one year every year, starting with those turning 18 on this New Year's Day.",
+          "summaryFrom": "article",
+          "details": [
+            "The Tobacco and Vapes Act, approved by lawmakers last April, effectively raises the legal age for buying tobacco by one year every year, starting with those turning 18 on this New Year's Day.",
+            "Britain's National Health Service said the legislation will help create the U.K.'s first \"smoke-free generation.\"",
+            "The country is the first in Europe to enforce restrictions designed to prevent successive generations from legally buying cigarettes."
+          ],
+          "readFrom": "CBC",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5FRTFRaUVyWDhYTDhQSkxZUC0tLUkxbW1LMVl4U2Z5NTVzM3ZHQ0FxUlJqLTZLSmNMUU9XVjhhc0hESHI4ZVdJbmdkbWUzVm9WOWtwQzVUamhXSmRpWXZ1WnhCV2JzRk0?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE50QVZDdnBHRlZRM3BLTnJsamEtVUwtYVEwakdvSkRKMklsYlRtdnJMSTR6djZGcjZ2NmtZTGJNdGJXdl9kYkttaEJ4dDlBNThhTzBsVno5QV9uN0lTbGVJaXp5a0w5LU9OWll6d3lXbHl6WEFVU3BhcVVOUQ?oc=5",
+              "source": "CBC",
+              "feedImage": null,
+              "article": "https://www.cbc.ca/news/world/uk-tobacco-ban-what-teens-think-9.7478935"
+            }
+          ],
+          "published": "2027-01-01T18:47:56.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 8.5,
+          "articlePhotoError": "Reuters: the article declares no picture",
+          "photoSmall": "620×349",
+          "photo": {
+            "path": "work/photos/world/photo-world-6.jpg",
+            "credit": "Photo: CBC",
+            "license": "publisher",
+            "pageUrl": "https://www.cbc.ca/news/world/uk-tobacco-ban-what-teens-think-9.7478935",
+            "query": "(the article)",
+            "url": "https://i.cbc.ca/ais/2d9bc990-4abf-48e2-bcc8-2eaa839c670d,1798827973299/full/max/0/default.jpg?im=Crop%2Crect%3D%280%2C277%2C7957%2C4475%29%3BResize%3D620",
+            "size": "620×349",
+            "edge": 620,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “Britain bans tobacco sales for anyone born after 2008”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "UK Withdraws Diplomatic Staff From Iran Over Security Concerns",
+          "files": [
+            "data/editions/2027-01-02/world/1/slide-1.jpg",
+            "data/editions/2027-01-02/world/1/slide-2.jpg",
+            "data/editions/2027-01-02/world/1/slide-3.jpg",
+            "data/editions/2027-01-02/world/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2027-01-02/world/1/slide-1.jpg",
+          "small": "data/editions/2027-01-02/world/1/small.jpg",
+          "drawn": "2027-01-02T02:34:53.143Z",
+          "alts": "data/editions/2027-01-02/world/1/alt.json",
+          "caption": "data/editions/2027-01-02/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "Burnham Holds Iran Meeting as UK Government Evacuates Diplomats",
+          "files": [
+            "data/editions/2027-01-02/world/2/slide-1.jpg",
+            "data/editions/2027-01-02/world/2/slide-2.jpg",
+            "data/editions/2027-01-02/world/2/slide-3.jpg",
+            "data/editions/2027-01-02/world/2/slide-4.jpg"
+          ],
+          "cover": "data/editions/2027-01-02/world/2/slide-1.jpg",
+          "small": "data/editions/2027-01-02/world/2/small.jpg",
+          "drawn": "2027-01-02T02:34:56.387Z",
+          "alts": "data/editions/2027-01-02/world/2/alt.json",
+          "caption": "data/editions/2027-01-02/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-3",
+          "story": "Italian utility company A2A says customer data stolen in AI-assisted cyberattack",
+          "files": [
+            "data/editions/2027-01-02/world/3/slide-1.jpg",
+            "data/editions/2027-01-02/world/3/slide-2.jpg",
+            "data/editions/2027-01-02/world/3/slide-3.jpg",
+            "data/editions/2027-01-02/world/3/slide-4.jpg"
+          ],
+          "cover": "data/editions/2027-01-02/world/3/slide-1.jpg",
+          "small": "data/editions/2027-01-02/world/3/small.jpg",
+          "drawn": "2027-01-02T02:35:00.198Z",
+          "alts": "data/editions/2027-01-02/world/3/alt.json",
+          "caption": "data/editions/2027-01-02/caption-world-3.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-4",
+          "story": "UK temporarily withdraws staff from Tehran embassy amid tensions in region",
+          "files": [
+            "data/editions/2027-01-02/world/4/slide-1.jpg",
+            "data/editions/2027-01-02/world/4/slide-2.jpg",
+            "data/editions/2027-01-02/world/4/slide-3.jpg",
+            "data/editions/2027-01-02/world/4/slide-4.jpg",
+            "data/editions/2027-01-02/world/4/slide-5.jpg"
+          ],
+          "cover": "data/editions/2027-01-02/world/4/slide-1.jpg",
+          "small": "data/editions/2027-01-02/world/4/small.jpg",
+          "drawn": "2027-01-02T02:35:04.835Z",
+          "alts": "data/editions/2027-01-02/world/4/alt.json",
+          "caption": "data/editions/2027-01-02/caption-world-4.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-5",
+          "story": "Britain bans tobacco sales for anyone born after 2008",
+          "files": [
+            "data/editions/2027-01-02/world/5/slide-1.jpg",
+            "data/editions/2027-01-02/world/5/slide-2.jpg",
+            "data/editions/2027-01-02/world/5/slide-3.jpg"
+          ],
+          "cover": "data/editions/2027-01-02/world/5/slide-1.jpg",
+          "small": "data/editions/2027-01-02/world/5/small.jpg",
+          "drawn": "2027-01-02T02:35:07.828Z",
+          "alts": "data/editions/2027-01-02/world/5/alt.json",
+          "caption": "data/editions/2027-01-02/caption-world-5.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "label": "BUSINESS",
+      "stories": [
+        {
+          "headline": "RBI seeks technology, AI and cybersecurity experts as cyber threats mount",
+          "display": "RBI seeks technology, AI and cybersecurity experts as cyber threats mount",
+          "original": "RBI seeks technology, AI and cybersecurity experts as cyber threats mount",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA MARKETS",
+          "desk": "business",
+          "framing": {
+            "versions": [
+              {
+                "source": "Livemint",
+                "title": "RBI seeks technology, AI and cybersecurity experts as cyber threats mount",
+                "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQTlNsWE55eEcwZmlTbm1tS1V5SVFPYWt4UHFTVjVFcEt3T3dDVjVXbWxxOG9aTDJZcFlUa2tHdDNIUlg3clRpXzJmMTBDM3ZIaXUweFZsZzVpWmxidHF2OGxHeXR6dHFRSEk0eE1iaFpNQTd2SGU1WTFzd0hubUE1cUk0QTVqNDFvTDBiVEFSWkpJQm56ZVJJeWJfUnBFbnNrdjNQRFoxazVVN01WZGIxNG5LaDB1N1NFTFZ2Ymp0QWo5UEtk0gHKAUFVX3lxTE5lUFJ5SzdPVTZUaUJ2emdxZnl0WlRscEM0LXQ1V05CWGFXd0VTQ1ZTamxrSGwxZVdMTTZWNVBiaFBQYzZQVGR2WUstdU02NG1seVNfVG9qMVVIQXZTVUUtTVFWOG5CLW1vaTRuLXdZMXFsbndHZ0lTTFNpSHg5UFF3UGljZUxPZWhOcVBfczVYWkc1ZE8tQkFvMS1zczlGVG1aWmVyMHAtWkk4TE1RemNuWnQ0bmpMeFA3c2RaZE9vbFlodjREWDVMaVE?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Wocult",
+                "title": "RBI is hiring outside experts for four top technology, AI and cyber security jobs",
+                "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZGZObVdtR2R0TW8xMUlVNTdMcGJNMFl2bVFkNmtRN1FJbnU2Q2J0eTRmbnJYNW9VVDFQZDUwZUFuX2laZC1ES3RZdG1PRGwxR2RVbURMYTZjTUNzS0JIWlVaejBpc1hNeFlaVndobWFLR1N5b254Q05TbWllLU1pY282SWdEQ2tY?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Pioneer",
+                "title": "RBI seeks technology experts for four top-level positions",
+                "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQOEtscl9aTFFEakFRd2dkVUhxeUlQWWtIUWVCNWZRa25CUl9selNIdzh4czQ4TnRoeC02b21ISDcxcG5mZHdUTXJKVVljQXZ5S2V3MHdiQ2VHS2swNUxIM0NKOF9UVS1IUTVCTzl0Q0k1NkExWVFLZ0NxUTNxYUN3REpMcUswVnfSAZQBQVVfeXFMTUlsdjlMR1FBVTNVVVM1emdidWdqcjFxbWFlYzRCV0RrcTNVSkZmZWdlWERvZU5ocG5EVlJIM0JIaVJlLVkzT0hNVG1vMEpNWXpZVGpNcWJ4ZGRoWDROT0hIREhtdW9oTDk3TnVvQ0ZCQ1FLMmVPazZUeEo4dUh1RU5zQzZOdzVsTnRDd3UxWThVbWlhUQ?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Wocult · Livemint · The Pioneer",
+          "sourceNames": [
+            "Wocult",
+            "Livemint",
+            "The Pioneer"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 2,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQTlNsWE55eEcwZmlTbm1tS1V5SVFPYWt4UHFTVjVFcEt3T3dDVjVXbWxxOG9aTDJZcFlUa2tHdDNIUlg3clRpXzJmMTBDM3ZIaXUweFZsZzVpWmxidHF2OGxHeXR6dHFRSEk0eE1iaFpNQTd2SGU1WTFzd0hubUE1cUk0QTVqNDFvTDBiVEFSWkpJQm56ZVJJeWJfUnBFbnNrdjNQRFoxazVVN01WZGIxNG5LaDB1N1NFTFZ2Ymp0QWo5UEtk0gHKAUFVX3lxTE5lUFJ5SzdPVTZUaUJ2emdxZnl0WlRscEM0LXQ1V05CWGFXd0VTQ1ZTamxrSGwxZVdMTTZWNVBiaFBQYzZQVGR2WUstdU02NG1seVNfVG9qMVVIQXZTVUUtTVFWOG5CLW1vaTRuLXdZMXFsbndHZ0lTTFNpSHg5UFF3UGljZUxPZWhOcVBfczVYWkc1ZE8tQkFvMS1zczlGVG1aWmVyMHAtWkk4TE1RemNuWnQ0bmpMeFA3c2RaZE9vbFlodjREWDVMaVE?oc=5",
+          "summary": "The recruitment comes amid a spate of cyberattacks targeting Indian banks, including State Bank of India, Bank of India, Bank of Maharashtra, Kotak Mahindra Bank, Indian Bank, Axis Bank and Saraswat Bank.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "The recruitment comes amid a spate of cyberattacks targeting Indian banks, including State Bank of India, Bank of India, Bank of Maharashtra, Kotak Mahindra Bank, Indian Bank, Axis Bank and Saraswat Bank.",
+            "The Reserve Bank of India (RBI) on Friday invited applications for four senior lateral-entry positions in technology, artificial intelligence (AI), fintech and cybersecurity, as cyber threats to India's financial sector grow in scale and sophistication."
+          ],
+          "readFrom": "Livemint",
+          "more": [
+            [
+              "The positions are chief technology officer (CTO), chief artificial intelligence officer (CAIO), chief fintech officer (CFTO) and chief information security officer (CISO).",
+              "RBI-regulated entities, including banks and non-bank lenders, reported 384 cybersecurity incidents resulting in losses of ₹419 crore in 2026 up to 21 December, according to data presented in Parliament on 29 December.",
+              "The number of incidents was 181 in 2025 and 125 in 2024."
+            ],
+            [
+              "The appointments will initially be for up to three years, extendable by another two.",
+              "The CTO will report to a deputy governor, while the CAIO and CFTO will report to the CTO.",
+              "The CISO will report to the executive director in charge of risk management."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZGZObVdtR2R0TW8xMUlVNTdMcGJNMFl2bVFkNmtRN1FJbnU2Q2J0eTRmbnJYNW9VVDFQZDUwZUFuX2laZC1ES3RZdG1PRGwxR2RVbURMYTZjTUNzS0JIWlVaejBpc1hNeFlaVndobWFLR1N5b254Q05TbWllLU1pY282SWdEQ2tY?oc=5",
+              "source": "Wocult",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQTlNsWE55eEcwZmlTbm1tS1V5SVFPYWt4UHFTVjVFcEt3T3dDVjVXbWxxOG9aTDJZcFlUa2tHdDNIUlg3clRpXzJmMTBDM3ZIaXUweFZsZzVpWmxidHF2OGxHeXR6dHFRSEk0eE1iaFpNQTd2SGU1WTFzd0hubUE1cUk0QTVqNDFvTDBiVEFSWkpJQm56ZVJJeWJfUnBFbnNrdjNQRFoxazVVN01WZGIxNG5LaDB1N1NFTFZ2Ymp0QWo5UEtk0gHKAUFVX3lxTE5lUFJ5SzdPVTZUaUJ2emdxZnl0WlRscEM0LXQ1V05CWGFXd0VTQ1ZTamxrSGwxZVdMTTZWNVBiaFBQYzZQVGR2WUstdU02NG1seVNfVG9qMVVIQXZTVUUtTVFWOG5CLW1vaTRuLXdZMXFsbndHZ0lTTFNpSHg5UFF3UGljZUxPZWhOcVBfczVYWkc1ZE8tQkFvMS1zczlGVG1aWmVyMHAtWkk4TE1RemNuWnQ0bmpMeFA3c2RaZE9vbFlodjREWDVMaVE?oc=5",
+              "source": "Livemint",
+              "feedImage": null,
+              "article": "https://www.livemint.com/industry/rbi-seeks-technology-ai-and-cybersecurity-experts-as-cyber-threats-mount-11798817550255.html"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQOEtscl9aTFFEakFRd2dkVUhxeUlQWWtIUWVCNWZRa25CUl9selNIdzh4czQ4TnRoeC02b21ISDcxcG5mZHdUTXJKVVljQXZ5S2V3MHdiQ2VHS2swNUxIM0NKOF9UVS1IUTVCTzl0Q0k1NkExWVFLZ0NxUTNxYUN3REpMcUswVnfSAZQBQVVfeXFMTUlsdjlMR1FBVTNVVVM1emdidWdqcjFxbWFlYzRCV0RrcTNVSkZmZWdlWERvZU5ocG5EVlJIM0JIaVJlLVkzT0hNVG1vMEpNWXpZVGpNcWJ4ZGRoWDROT0hIREhtdW9oTDk3TnVvQ0ZCQ1FLMmVPazZUeEo4dUh1RU5zQzZOdzVsTnRDd3UxWThVbWlhUQ?oc=5",
+              "source": "The Pioneer",
+              "feedImage": null
+            }
+          ],
+          "published": "2027-01-01T23:51:48.000Z",
+          "topic": "tech",
+          "section": "business",
+          "tier": "notable",
+          "score": 9,
+          "articlePhotoError": "Wocult: the article declares no picture; The Pioneer: the article declares no picture",
+          "photoSmall": "600×338",
+          "photo": {
+            "path": "work/photos/business/photo-business-2.jpg",
+            "credit": "Photo: Livemint",
+            "license": "publisher",
+            "pageUrl": "https://www.livemint.com/industry/rbi-seeks-technology-ai-and-cybersecurity-experts-as-cyber-threats-mount-11798817550255.html",
+            "query": "(the article)",
+            "url": "https://www.livemint.com/lm-img/img/2027/01/01/600x338/INDIA-RBI-19_1798817616753_B2gR_1798817627082_wCTL_07e611d0-fdc0-4c8d-87e6-17dbdffa1113_BZXY.jpg",
+            "size": "600×338",
+            "edge": 600,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed INDIA MARKETS. It reads: “RBI seeks technology, AI and cybersecurity experts as cyber threats mount”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "business-1",
+          "story": "RBI seeks technology, AI and cybersecurity experts as cyber threats mount",
+          "files": [
+            "data/editions/2027-01-02/business/1/slide-1.jpg",
+            "data/editions/2027-01-02/business/1/slide-2.jpg",
+            "data/editions/2027-01-02/business/1/slide-3.jpg",
+            "data/editions/2027-01-02/business/1/slide-4.jpg",
+            "data/editions/2027-01-02/business/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2027-01-02/business/1/slide-1.jpg",
+          "small": "data/editions/2027-01-02/business/1/small.jpg",
+          "drawn": "2027-01-02T02:35:13.724Z",
+          "alts": "data/editions/2027-01-02/business/1/alt.json",
+          "caption": "data/editions/2027-01-02/caption-business-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "Coach should be a friend, not a Hitler: Shami takes swipe at Gambhir",
+          "display": "Coach should be a friend, not a Hitler: Shami takes swipe at Gambhir",
+          "original": "Coach should be a friend, not a Hitler: Shami takes swipe at Gambhir",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Press Trust of India",
+                "title": "Coach should be a friend, not a Hitler: Shami takes swipe at Gambhir",
+                "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNekNTT3FXWWJsRFBlZHdoamdtQnF2d0h2ajloWmNNMGRLa09fZm5qaEhFZ3d5bXJoRndlUkJlZUJyRkptS1YtSlBiRUNYMGE1RHhRZTVIQWdIT3Z3UFpqNjFxZFNvd2RKT1FoaEwzSE5obVhmUWcxTElfbFM5LUwyLTM1VWFKWVJzMklxWS11OEs1ZmVPUTR4QUNxdlBpVHozMmM0ZUZveFQwa1l3Zy1jYQ?oc=5",
+                "owner": "PTI (newspaper cooperative)",
+                "funding": "cooperative",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Tribune",
+                "title": "Coach should be a friend, not a Hitler: Mohammed Shami takes swipe at Gautam Gambhir",
+                "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQNlBLN3NwcnlOSWtXQVFhVlVtdDIya0Z4bTAyNjNXOW9wbDRXRktMZkM5dHlJOFk3ZHM4ejdWTDFaTDJ2MFBnOVAydkM2bUxIY2VzVnBoNkphQ043dzNyZ0ducF9GMzhXX1lYM0VMQ0l3cG9oTGVjUW9DODFUNkYxRW5DN2RkeDhWb2ZDNGRTT0NLcmhxTS1YQjY1Rm9hV3U4WEY0WEMzR2JEbXVaQXpsSENCdTNueEVGbERUaG1RbXRJclXSAccBQVVfeXFMUHBtMWQ5eEh2aGZpUkVMc3E3ZUxSWGpaTzVUVlVTZXpUQTg3NGV1N044RTVjWVV3NmVSYklSa0VsMWtRclF3cE9Bbml1a1JDVUpRWTFPdFlkZGkwU1RZNlN2WVVWNEM4V1YydTE2OHJvVklpWUdqNG9IeW43R3E1azdfUktPS1FCWXNkT1J3UU5EODljX3JFTWdTeldXYWFBenExdW5uOEZZWFBjeTB0T1BrZGp0Rl9DdG1mSkY5cjdSUFpXVVlnZw?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "India Today",
+                "title": "Be a friend, not Hitler: Shami takes brutal swipe at Gambhir's coaching style",
+                "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNbnFtNUhqck5tbUVKX0tna0lPa2JKVmhweUFPTFNhZkw1U0QxWEN6eThHSnlLb1RvckVEdEY3SFdrbHZiWWt5M1lCNHI2RFl2YmphQzNiOHpBT2oxRkRSbHFJX3k1LVRlMmFYNzZpSW9yTWN6MUpMZHVRaHctMks2dVlqclRLY25DUVJZUHgwVkpveHFKV2dzNmpKTUxocXlRS3NHd0Q4Tm85VEFxVlZBZjBWeVZ3eTVCd0FuWjZtWDlFcG5ZeTdibGZVU2F1SVJT0gHWAUFVX3lxTE9oSXVRNDN6SmVPNEpkY3o5ekpKTGlTYkRtWE1nZ0sxM3N1bl9QYVBWQ29WY1l2NmFaZE4xZkpJcG5iVmI4cFl5Q3dpWEZoMGp1Zko2RHNtQVNlRWlqR2JuRTduMVZtOGNnT2J1OXhZNXVjZzBfX28wd1ZwMktYOVJEZ2VsQnFuZUNGS1JQZ09XX2tIdUdxeXhBTXgyWFFxQmxwdlNrNHBMUFJvTGRLNFpzaFdBVWtzWWx1OGxDWEFBUGt5ODlEOVN0NVc1d1BHeGRuUDNEcWc?oc=5",
+                "owner": "Living Media",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Press Trust of India · The Tribune · India Today",
+          "sourceNames": [
+            "Press Trust of India",
+            "The Tribune",
+            "India Today"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "PTI (newspaper cooperative)",
+            "The Tribune Trust",
+            "Living Media"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "cooperative",
+            "trust",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNekNTT3FXWWJsRFBlZHdoamdtQnF2d0h2ajloWmNNMGRLa09fZm5qaEhFZ3d5bXJoRndlUkJlZUJyRkptS1YtSlBiRUNYMGE1RHhRZTVIQWdIT3Z3UFpqNjFxZFNvd2RKT1FoaEwzSE5obVhmUWcxTElfbFM5LUwyLTM1VWFKWVJzMklxWS11OEs1ZmVPUTR4QUNxdlBpVHozMmM0ZUZveFQwa1l3Zy1jYQ?oc=5",
+          "summary": "Shami, who has not played for India since the Champions Trophy in March 2025, also alleged that selection now runs on “likes and dislikes” and that the team is being “compromised”.",
+          "summaryFrom": "article",
+          "details": [
+            "Shami, who has not played for India since the Champions Trophy in March 2025, also alleged that selection now runs on “likes and dislikes” and that the team is being “compromised”.",
+            "“I feel that as a coach or as a guardian, if you can become a friend to your students and your children, you will be more successful, not a Hitler,” Shami said on the YouTube channel ‘Beyond Grey’.",
+            "The 36-year-old was responding to a question on former India captain Kapil Dev’s view that the team needs a manager rather than a coach."
+          ],
+          "readFrom": "The Tribune",
+          "more": [
+            [
+              "“If parents are friendly with their children instead of being stiff-necked, they will get better results,” said Shami, who has recently joined the Rashtriya Lok Dal (RLD) as its national general secretary.",
+              "Shami said he did play the Champions Trophy under Gambhir, but wondered what changed after that.",
+              "Shami quit Test cricket in November last year with 229 wickets from 64 matches at 27.71, including six five-wicket hauls."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNekNTT3FXWWJsRFBlZHdoamdtQnF2d0h2ajloWmNNMGRLa09fZm5qaEhFZ3d5bXJoRndlUkJlZUJyRkptS1YtSlBiRUNYMGE1RHhRZTVIQWdIT3Z3UFpqNjFxZFNvd2RKT1FoaEwzSE5obVhmUWcxTElfbFM5LUwyLTM1VWFKWVJzMklxWS11OEs1ZmVPUTR4QUNxdlBpVHozMmM0ZUZveFQwa1l3Zy1jYQ?oc=5",
+              "source": "Press Trust of India",
+              "feedImage": null,
+              "article": "https://www.ptinews.com/story/sports/coach-should-be-a-friend-not-a-hitler-shami-takes-swipe-at-gambhir/4417742"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQNlBLN3NwcnlOSWtXQVFhVlVtdDIya0Z4bTAyNjNXOW9wbDRXRktMZkM5dHlJOFk3ZHM4ejdWTDFaTDJ2MFBnOVAydkM2bUxIY2VzVnBoNkphQ043dzNyZ0ducF9GMzhXX1lYM0VMQ0l3cG9oTGVjUW9DODFUNkYxRW5DN2RkeDhWb2ZDNGRTT0NLcmhxTS1YQjY1Rm9hV3U4WEY0WEMzR2JEbXVaQXpsSENCdTNueEVGbERUaG1RbXRJclXSAccBQVVfeXFMUHBtMWQ5eEh2aGZpUkVMc3E3ZUxSWGpaTzVUVlVTZXpUQTg3NGV1N044RTVjWVV3NmVSYklSa0VsMWtRclF3cE9Bbml1a1JDVUpRWTFPdFlkZGkwU1RZNlN2WVVWNEM4V1YydTE2OHJvVklpWUdqNG9IeW43R3E1azdfUktPS1FCWXNkT1J3UU5EODljX3JFTWdTeldXYWFBenExdW5uOEZZWFBjeTB0T1BrZGp0Rl9DdG1mSkY5cjdSUFpXVVlnZw?oc=5",
+              "source": "The Tribune",
+              "feedImage": null,
+              "article": "https://www.tribuneindia.com/news/cricket/coach-should-be-a-friend-not-a-hitler-mohammed-shami-takes-swipe-at-gautam-gambhir/"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNbnFtNUhqck5tbUVKX0tna0lPa2JKVmhweUFPTFNhZkw1U0QxWEN6eThHSnlLb1RvckVEdEY3SFdrbHZiWWt5M1lCNHI2RFl2YmphQzNiOHpBT2oxRkRSbHFJX3k1LVRlMmFYNzZpSW9yTWN6MUpMZHVRaHctMks2dVlqclRLY25DUVJZUHgwVkpveHFKV2dzNmpKTUxocXlRS3NHd0Q4Tm85VEFxVlZBZjBWeVZ3eTVCd0FuWjZtWDlFcG5ZeTdibGZVU2F1SVJT0gHWAUFVX3lxTE9oSXVRNDN6SmVPNEpkY3o5ekpKTGlTYkRtWE1nZ0sxM3N1bl9QYVBWQ29WY1l2NmFaZE4xZkpJcG5iVmI4cFl5Q3dpWEZoMGp1Zko2RHNtQVNlRWlqR2JuRTduMVZtOGNnT2J1OXhZNXVjZzBfX28wd1ZwMktYOVJEZ2VsQnFuZUNGS1JQZ09XX2tIdUdxeXhBTXgyWFFxQmxwdlNrNHBMUFJvTGRLNFpzaFdBVWtzWWx1OGxDWEFBUGt5ODlEOVN0NVc1d1BHeGRuUDNEcWc?oc=5",
+              "source": "India Today",
+              "feedImage": null
+            }
+          ],
+          "published": "2027-01-01T19:53:07.000Z",
+          "topic": "india",
+          "section": "sports",
+          "tier": "notable",
+          "score": 9.15,
+          "articlePhotoError": "Press Trust of India: the article declares no picture; India Today: the article declares no picture",
+          "photo": {
+            "path": "work/photos/sports/photo-sports-2.jpg",
+            "credit": "Photo: The Tribune",
+            "license": "publisher",
+            "pageUrl": "https://www.tribuneindia.com/news/cricket/coach-should-be-a-friend-not-a-hitler-mohammed-shami-takes-swipe-at-gautam-gambhir/",
+            "query": "(the article)",
+            "url": "https://www.tribuneindia.com/sortd-service/imaginary/v22-01/jpg/large/high?url=dGhldHJpYnVuZS1zb3J0ZC1wcm8tcHJvZC1zb3J0ZC9tZWRpYTgzMTkzYzMwLTA2MGMtMTFmMi1hZGU5LTMxODg2YmY4ZTc3ZC5qcGc=",
+            "size": "800×542",
+            "edge": 800,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Coach should be a friend, not a Hitler: Shami takes swipe at Gambhir”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "Sundowns’ Brazilian forward Sales dies after training-ground injury",
+          "display": "Sundowns’ Brazilian forward Sales dies after training-ground injury",
+          "original": "Sundowns’ Brazilian forward Sales dies after training-ground injury",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "Sundowns’ Brazilian forward Sales dies after training-ground injury",
+                "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPRlZ0ckxlN2dweHRMV0cyZE9iTmI5Y2pkQTF4MXMzcmN4cmhqNFNrMUlkaEVucFZxMFhOcnlZOXVQbjU3WHhjaHNSdUJVTk9NSlJKWnpQaGhoWDM4c1E3WFFHbTh2VDBkeW5JWm9MMGljMWdWSDBjOGhDaEJxcjJxak5MNXRfRmJhM0RPbGhQVk9ObjZyMzBMMnlTd19nRmRORDBoWDFCQ2QzR01yU2twbFdhc1dOdVU?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "BBC Sport",
+                "title": "Brazilian striker Sales, 24, dies after suffering head injury in training",
+                "link": "https://www.bbc.co.uk/sport/football/articles/cwm223yggr3no?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · BBC Sport",
+          "sourceNames": [
+            "Reuters",
+            "BBC Sport"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "BBC (licence fee)"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "trust",
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPRlZ0ckxlN2dweHRMV0cyZE9iTmI5Y2pkQTF4MXMzcmN4cmhqNFNrMUlkaEVucFZxMFhOcnlZOXVQbjU3WHhjaHNSdUJVTk9NSlJKWnpQaGhoWDM4c1E3WFFHbTh2VDBkeW5JWm9MMGljMWdWSDBjOGhDaEJxcjJxak5MNXRfRmJhM0RPbGhQVk9ObjZyMzBMMnlTd19nRmRORDBoWDFCQ2QzR01yU2twbFdhc1dOdVU?oc=5",
+          "summary": "Brazilian striker Arthur Sales dies at the age of 24 after suffering a serious head injury during a training session last month.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Brazilian striker Arthur Sales dies at the age of 24 after suffering a serious head injury during a training session last month.",
+            "South African Premiership side Mamelodi Sundowns announced Sales' death via a statement on Friday, saying the club are \"deeply saddened\" by the player's passing.",
+            "Sales was involved in a collision on 19 December in Cape Town as Sundowns prepared for their league game against Stellenbosch."
+          ],
+          "readFrom": "BBC Sport",
+          "more": [
+            [
+              "Sales made his last appearance for Sundowns as a first-half substitute in their 2-0 defeat by Paris St-Germain in the Intercontinental Cup final in Qatar last month, three days before the incident.",
+              "\"May God comfort and console Arthur Sales' family and loved ones and the Mamelodi Sundowns players, technical team, board, supporters, staff and all members of the Mamelodi Sundowns Family during this painful and difficult period,\" the statement added."
+            ],
+            [
+              "The Brazilian Football Confederation (CBF) said Sales \"took Brazilian football talent beyond our borders, building a career marked by achievements and dedication to the sport.\"",
+              "The post on X added: \"At this time of immense grief, the CBF expresses its solidarity with his family, friends, teammates and the entire Brazilian and South African football community.\"",
+              "Barcelona and French Ligue 1 side Marseille have also posted condolence messages to Sales' family, friends and team-mates via posts on X."
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPRlZ0ckxlN2dweHRMV0cyZE9iTmI5Y2pkQTF4MXMzcmN4cmhqNFNrMUlkaEVucFZxMFhOcnlZOXVQbjU3WHhjaHNSdUJVTk9NSlJKWnpQaGhoWDM4c1E3WFFHbTh2VDBkeW5JWm9MMGljMWdWSDBjOGhDaEJxcjJxak5MNXRfRmJhM0RPbGhQVk9ObjZyMzBMMnlTd19nRmRORDBoWDFCQ2QzR01yU2twbFdhc1dOdVU?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.bbc.co.uk/sport/football/articles/cwm223yggr3no?at_medium=RSS&at_campaign=rss",
+              "source": "BBC Sport",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/938f/live/3449ed90-0605-11f2-9482-1fe8b740ebf2.jpg"
+            }
+          ],
+          "published": "2027-01-01T22:24:37.000Z",
+          "topic": "world",
+          "section": "sports",
+          "tier": "notable",
+          "score": 8.25,
+          "photo": {
+            "path": "work/photos/sports/photo-sports-3.jpg",
+            "credit": "Photo: BBC Sport",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/sport/football/articles/cwm223yggr3no?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/938f/live/3449ed90-0605-11f2-9482-1fe8b740ebf2.jpg",
+            "size": "1024×575",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “Sundowns’ Brazilian forward Sales dies after training-ground injury”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "Coach should be a friend, not a Hitler: Shami takes swipe at Gambhir",
+          "files": [
+            "data/editions/2027-01-02/sports/1/slide-1.jpg",
+            "data/editions/2027-01-02/sports/1/slide-2.jpg",
+            "data/editions/2027-01-02/sports/1/slide-3.jpg",
+            "data/editions/2027-01-02/sports/1/slide-4.jpg"
+          ],
+          "cover": "data/editions/2027-01-02/sports/1/slide-1.jpg",
+          "small": "data/editions/2027-01-02/sports/1/small.jpg",
+          "drawn": "2027-01-02T02:35:18.425Z",
+          "alts": "data/editions/2027-01-02/sports/1/alt.json",
+          "caption": "data/editions/2027-01-02/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "sports-2",
+          "story": "Sundowns’ Brazilian forward Sales dies after training-ground injury",
+          "files": [
+            "data/editions/2027-01-02/sports/2/slide-1.jpg",
+            "data/editions/2027-01-02/sports/2/slide-2.jpg",
+            "data/editions/2027-01-02/sports/2/slide-3.jpg",
+            "data/editions/2027-01-02/sports/2/slide-4.jpg",
+            "data/editions/2027-01-02/sports/2/slide-5.jpg"
+          ],
+          "cover": "data/editions/2027-01-02/sports/2/slide-1.jpg",
+          "small": "data/editions/2027-01-02/sports/2/small.jpg",
+          "drawn": "2027-01-02T02:35:23.527Z",
+          "alts": "data/editions/2027-01-02/sports/2/alt.json",
+          "caption": "data/editions/2027-01-02/caption-sports-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "label": "SCIENCE & HEALTH",
+      "stories": [
+        {
+          "headline": "My best friend tried to be my surrogate three times after cancer left me infertile",
+          "display": "My best friend tried to be my surrogate three times after cancer left me infertile",
+          "original": "My best friend tried to be my surrogate three times after cancer left me infertile",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "HEALTH",
+          "desk": "science",
+          "framing": {
+            "versions": [
+              {
+                "source": "BBC News",
+                "title": "My best friend tried to be my surrogate three times after cancer left me infertile",
+                "link": "https://www.bbc.co.uk/news/articles/cqe9kepynk38o?at_medium=RSS&at_campaign=rss",
+                "owner": "BBC (licence fee)",
+                "funding": "state",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "BBC News",
+          "sourceNames": [
+            "BBC News"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "BBC (licence fee)"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "GB"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.bbc.co.uk/news/articles/cqe9kepynk38o?at_medium=RSS&at_campaign=rss",
+          "summary": "Jordan went through three rounds of IVF to try and make her best friend's dream of having a child come true.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Jordan went through three rounds of IVF to try and make her best friend's dream of having a child come true.",
+            "When Josie Lee was diagnosed with cervical cancer aged just 23, the course of her whole life changed.",
+            "As a result of her treatment Josie, now 34, was be unable to have children despite an operation to lift her ovaries, so she froze her eggs to protect her future."
+          ],
+          "readFrom": "BBC News",
+          "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e8db/live/a117f820-febe-11f1-b629-6b90790b66f4.jpg",
+          "sources": [
+            {
+              "link": "https://www.bbc.co.uk/news/articles/cqe9kepynk38o?at_medium=RSS&at_campaign=rss",
+              "source": "BBC News",
+              "feedImage": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e8db/live/a117f820-febe-11f1-b629-6b90790b66f4.jpg"
+            }
+          ],
+          "published": "2027-01-01T21:49:30.000Z",
+          "topic": "health",
+          "section": "science",
+          "tier": "notable",
+          "score": 6.15,
+          "photo": {
+            "path": "work/photos/science/photo-science-2.jpg",
+            "credit": "Photo: BBC News",
+            "license": "publisher",
+            "pageUrl": "https://www.bbc.co.uk/news/articles/cqe9kepynk38o?at_medium=RSS&at_campaign=rss",
+            "query": "(the feed)",
+            "url": "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/e8db/live/a117f820-febe-11f1-b629-6b90790b66f4.jpg",
+            "size": "1024×575",
+            "edge": 1024,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed HEALTH. It reads: “My best friend tried to be my surrogate three times after cancer left me infertile”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "science-1",
+          "story": "My best friend tried to be my surrogate three times after cancer left me infertile",
+          "files": [
+            "data/editions/2027-01-02/science/1/slide-1.jpg",
+            "data/editions/2027-01-02/science/1/slide-2.jpg",
+            "data/editions/2027-01-02/science/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2027-01-02/science/1/slide-1.jpg",
+          "small": "data/editions/2027-01-02/science/1/small.jpg",
+          "drawn": "2027-01-02T02:35:26.496Z",
+          "alts": "data/editions/2027-01-02/science/1/alt.json",
+          "caption": "data/editions/2027-01-02/caption-science-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: \"Bharatiya Kisan Union Leader Shot Dead In UP…\" — The headline keeps this as somebody’s account; Press Trust of India states it as fact: “Bharatiya Kisan Union (Mandhar) leader shot dead in UP's Hapur”.",
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: \"Asaram Bapu's wife Laxmi Devi dies in Gujara…\" — The headline keeps this as somebody’s account; Press Trust of India states it as fact: “Asaram's wife Laxmi Devi dies in Vadodara”.",
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INDIA: \"PM Modi replies to Tarique Rahman's call for…\" — The headline keeps this as somebody’s account; Times of India states it as fact: “Amid Hasina row, PM Modi and Tarique Rahman hit reset”.",
+    "INDIA: \"Assam could become rare earth minerals hub i…\" — The headline keeps this as somebody’s account; The Hindu states it as fact: “Assam CM hopes State becomes a rare earth minerals hub in 10 years”.",
+    "INTERNATIONAL: also carried by The Straits Times — not counted as corroboration.",
+    "INTERNATIONAL: \"UK temporarily withdraws staff from Tehran e…\" — Told only by Indian outlets (Business Standard, The Tribune) — no outlet from any other country is among the sources.",
+    "INTERNATIONAL: the only picture any outlet offered is 620×349 — smaller than the card, so it will look soft.",
+    "BUSINESS: the only picture any outlet offered is 600×338 — smaller than the card, so it will look soft.",
+    "SCIENCE & HEALTH: \"My best friend tried to be my surrogate thre…\" has only ONE newsroom behind it.",
+    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it",
+    "17 of 19 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
