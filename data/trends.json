@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T05:30:48.650Z",
+  "at": "2027-01-02T05:32:43.845Z",
   "errors": [],
   "x": [
     {
@@ -7,7 +7,7 @@
       "on": "X",
       "rank": 1,
       "state": "on offer",
-      "newsrooms": 31,
+      "newsrooms": 32,
       "onOffer": [
         {
           "edition": "2027-01-02",
@@ -28,6 +28,16 @@
           "edition": "2027-01-02",
           "post": "world-8",
           "headline": "US, Israel launch airstrikes against Iran in major escalation of conflict"
+        },
+        {
+          "edition": "2027-01-02",
+          "post": "world-10",
+          "headline": "Iran's effort to weaponize fentanyl started after February US-Israeli attacks, sources say"
+        },
+        {
+          "edition": "2027-01-02",
+          "post": "tech-1",
+          "headline": "A look at ‘mother of all bombs’ that U.S. Military says it used against Iran"
         },
         {
           "edition": "2027-01-02-breaking-0530",
@@ -60,25 +70,37 @@
       "name": "#JanAshirwadYatraGoa",
       "on": "X",
       "rank": 2,
-      "state": "not reported",
-      "newsrooms": 0,
+      "state": "reported",
+      "newsrooms": 1,
       "onOffer": []
     },
     {
       "name": "Mother of All Bombs",
       "on": "X",
       "rank": 3,
-      "state": "reported",
-      "newsrooms": 11,
-      "onOffer": []
+      "state": "on offer",
+      "newsrooms": 10,
+      "onOffer": [
+        {
+          "edition": "2027-01-02",
+          "post": "tech-1",
+          "headline": "A look at ‘mother of all bombs’ that U.S. Military says it used against Iran"
+        }
+      ]
     },
     {
       "name": "MOAB",
       "on": "X",
       "rank": 4,
-      "state": "reported",
+      "state": "on offer",
       "newsrooms": 2,
-      "onOffer": []
+      "onOffer": [
+        {
+          "edition": "2027-01-02",
+          "post": "tech-1",
+          "headline": "A look at ‘mother of all bombs’ that U.S. Military says it used against Iran"
+        }
+      ]
     },
     {
       "name": "Tel Aviv",
@@ -247,8 +269,8 @@
       "on": "Google",
       "rank": 2,
       "traffic": "200+",
-      "state": "not reported",
-      "newsrooms": 0,
+      "state": "reported",
+      "newsrooms": 5,
       "onOffer": []
     },
     {
@@ -293,7 +315,7 @@
       "rank": 7,
       "traffic": "200+",
       "state": "reported",
-      "newsrooms": 3,
+      "newsrooms": 2,
       "onOffer": []
     },
     {
@@ -311,7 +333,7 @@
       "rank": 9,
       "traffic": "1000+",
       "state": "reported",
-      "newsrooms": 1,
+      "newsrooms": 2,
       "onOffer": []
     },
     {
