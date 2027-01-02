@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T03:32:49.418Z",
+  "at": "2027-01-02T04:30:54.518Z",
   "errors": [],
   "x": [
     {
@@ -7,7 +7,7 @@
       "on": "X",
       "rank": 1,
       "state": "on offer",
-      "newsrooms": 42,
+      "newsrooms": 27,
       "onOffer": [
         {
           "edition": "2027-01-02",
@@ -25,6 +25,11 @@
           "headline": "Iran Arrests Dozens Over Alleged Links To Anti-Government Protests"
         },
         {
+          "edition": "2027-01-02-breaking-0430",
+          "post": "india-1",
+          "headline": "‘Stay Near Shelters, Avoid Non-Essential Travel’: Govt Issues Advisory For Indian Nationals In Israel"
+        },
+        {
           "edition": "2027-01-02-breaking-0201",
           "post": "world-1",
           "headline": "Iran's Mojtaba Khamenei, Other Top Leaders Targeted In New US-Israel Strikes: Report"
@@ -38,74 +43,21 @@
           "edition": "2027-01-01-breaking-2331",
           "post": "world-1",
           "headline": "Explosions reported in Iran, including Tehran, as tensions with US spike"
-        },
-        {
-          "edition": "2027-01-01-breaking-0431",
-          "post": "world-1",
-          "headline": "Trump says no attacks imminent but Iran is ‘misbehaving’"
         }
       ]
     },
     {
-      "name": "israel",
-      "on": "X",
-      "rank": 2,
-      "state": "unmatched",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
       "name": "Mother of All Bombs",
       "on": "X",
-      "rank": 3,
+      "rank": 2,
       "state": "reported",
-      "newsrooms": 3,
+      "newsrooms": 5,
       "onOffer": []
     },
     {
       "name": "#StopReligiousConversion",
       "on": "X",
-      "rank": 4,
-      "state": "not reported",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "Hindu Sant Targeted",
-      "on": "X",
-      "rank": 5,
-      "state": "not reported",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "शनि देव",
-      "on": "X",
-      "rank": 6,
-      "state": "unmatched",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "#GodMorningSaturday",
-      "on": "X",
-      "rank": 7,
-      "state": "not reported",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "Release INNOCENT",
-      "on": "X",
-      "rank": 8,
-      "state": "not reported",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "Ghar Wapsi",
-      "on": "X",
-      "rank": 9,
+      "rank": 3,
       "state": "not reported",
       "newsrooms": 0,
       "onOffer": []
@@ -113,17 +65,73 @@
     {
       "name": "Tel Aviv",
       "on": "X",
-      "rank": 10,
+      "rank": 4,
       "state": "reported",
       "newsrooms": 2,
       "onOffer": []
     },
     {
-      "name": "Mojtaba Khamenei",
+      "name": "शनि देव",
+      "on": "X",
+      "rank": 5,
+      "state": "unmatched",
+      "newsrooms": 0,
+      "onOffer": []
+    },
+    {
+      "name": "Hindu Sant Targeted",
+      "on": "X",
+      "rank": 6,
+      "state": "not reported",
+      "newsrooms": 0,
+      "onOffer": []
+    },
+    {
+      "name": "Release INNOCENT",
+      "on": "X",
+      "rank": 7,
+      "state": "not reported",
+      "newsrooms": 0,
+      "onOffer": []
+    },
+    {
+      "name": "#GodMorningSaturday",
+      "on": "X",
+      "rank": 8,
+      "state": "not reported",
+      "newsrooms": 0,
+      "onOffer": []
+    },
+    {
+      "name": "MOAB",
+      "on": "X",
+      "rank": 9,
+      "state": "reported",
+      "newsrooms": 1,
+      "onOffer": []
+    },
+    {
+      "name": "Ghar Wapsi",
+      "on": "X",
+      "rank": 10,
+      "state": "not reported",
+      "newsrooms": 0,
+      "onOffer": []
+    },
+    {
+      "name": "Saeed Jalili",
       "on": "X",
       "rank": 11,
+      "state": "reported",
+      "newsrooms": 3,
+      "onOffer": []
+    },
+    {
+      "name": "Mojtaba Khamenei",
+      "on": "X",
+      "rank": 12,
       "state": "on offer",
-      "newsrooms": 14,
+      "newsrooms": 9,
       "onOffer": [
         {
           "edition": "2027-01-02-breaking-0201",
@@ -135,33 +143,17 @@
     {
       "name": "Mashhad",
       "on": "X",
-      "rank": 12,
-      "state": "reported",
-      "newsrooms": 20,
-      "onOffer": []
-    },
-    {
-      "name": "MOAB",
-      "on": "X",
       "rank": 13,
       "state": "not reported",
       "newsrooms": 0,
       "onOffer": []
     },
     {
-      "name": "Saeed Jalili",
-      "on": "X",
-      "rank": 14,
-      "state": "reported",
-      "newsrooms": 3,
-      "onOffer": []
-    },
-    {
       "name": "Tehran",
       "on": "X",
-      "rank": 15,
+      "rank": 14,
       "state": "on offer",
-      "newsrooms": 13,
+      "newsrooms": 7,
       "onOffer": [
         {
           "edition": "2027-01-02",
@@ -172,16 +164,19 @@
           "edition": "2027-01-01-breaking-2331",
           "post": "world-1",
           "headline": "Explosions reported in Iran, including Tehran, as tensions with US spike"
-        },
-        {
-          "edition": "2027-01-01-breaking-0431",
-          "post": "world-1",
-          "headline": "Trump says no attacks imminent but Iran is ‘misbehaving’"
         }
       ]
     },
     {
-      "name": "IRGC",
+      "name": "GBU-43",
+      "on": "X",
+      "rank": 15,
+      "state": "not reported",
+      "newsrooms": 0,
+      "onOffer": []
+    },
+    {
+      "name": "Middle East",
       "on": "X",
       "rank": 16,
       "state": "reported",
@@ -189,23 +184,23 @@
       "onOffer": []
     },
     {
-      "name": "शनि महाराज",
+      "name": "CENTCOM",
       "on": "X",
       "rank": 17,
-      "state": "unmatched",
-      "newsrooms": 0,
+      "state": "reported",
+      "newsrooms": 1,
       "onOffer": []
     },
     {
-      "name": "Middle East",
+      "name": "Bahrain",
       "on": "X",
       "rank": 18,
       "state": "reported",
-      "newsrooms": 4,
+      "newsrooms": 1,
       "onOffer": []
     },
     {
-      "name": "Kuwait",
+      "name": "Operation Epic Fury",
       "on": "X",
       "rank": 19,
       "state": "reported",
@@ -213,7 +208,7 @@
       "onOffer": []
     },
     {
-      "name": "Jai Shani Dev",
+      "name": "Fordow",
       "on": "X",
       "rank": 20,
       "state": "not reported",
@@ -223,34 +218,34 @@
   ],
   "google": [
     {
-      "name": "రైలు టికెట్",
+      "name": "यमुना एक्सप्रेसवे",
       "on": "Google",
       "rank": 1,
       "traffic": "200+",
-      "state": "reported",
-      "newsrooms": 3,
-      "onOffer": []
-    },
-    {
-      "name": "જાન્યુઆરી ૨",
-      "on": "Google",
-      "rank": 2,
-      "traffic": "100+",
-      "state": "reported",
-      "newsrooms": 1,
-      "onOffer": []
-    },
-    {
-      "name": "aaj ka panchang",
-      "on": "Google",
-      "rank": 3,
-      "traffic": "5000+",
       "state": "not reported",
       "newsrooms": 0,
       "onOffer": []
     },
     {
-      "name": "വനിത",
+      "name": "wellington phoenix vs newcastle jets",
+      "on": "Google",
+      "rank": 2,
+      "traffic": "200+",
+      "state": "not reported",
+      "newsrooms": 0,
+      "onOffer": []
+    },
+    {
+      "name": "etihad",
+      "on": "Google",
+      "rank": 3,
+      "traffic": "100+",
+      "state": "not reported",
+      "newsrooms": 0,
+      "onOffer": []
+    },
+    {
+      "name": "ദുബായ്",
       "on": "Google",
       "rank": 4,
       "traffic": "100+",
@@ -259,57 +254,63 @@
       "onOffer": []
     },
     {
-      "name": "sas",
+      "name": "suryansh shedge",
       "on": "Google",
       "rank": 5,
-      "traffic": "200+",
-      "state": "not reported",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "ईरान",
-      "on": "Google",
-      "rank": 6,
-      "traffic": "1000+",
-      "state": "not reported",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "jazz vs celtics",
-      "on": "Google",
-      "rank": 7,
-      "traffic": "200+",
-      "state": "reported",
-      "newsrooms": 5,
-      "onOffer": []
-    },
-    {
-      "name": "மதுரை மத்திய சிறைச்சாலை",
-      "on": "Google",
-      "rank": 8,
-      "traffic": "100+",
-      "state": "not reported",
-      "newsrooms": 0,
-      "onOffer": []
-    },
-    {
-      "name": "పోలీసులు",
-      "on": "Google",
-      "rank": 9,
       "traffic": "500+",
       "state": "not reported",
       "newsrooms": 0,
       "onOffer": []
     },
     {
-      "name": "मौनी रॉय",
+      "name": "ghosh haryana governor removal",
+      "on": "Google",
+      "rank": 6,
+      "traffic": "100+",
+      "state": "reported",
+      "newsrooms": 1,
+      "onOffer": []
+    },
+    {
+      "name": "cold wave",
+      "on": "Google",
+      "rank": 7,
+      "traffic": "200+",
+      "state": "reported",
+      "newsrooms": 3,
+      "onOffer": []
+    },
+    {
+      "name": "ఇరాన్",
+      "on": "Google",
+      "rank": 8,
+      "traffic": "200+",
+      "state": "on offer",
+      "newsrooms": 9,
+      "onOffer": [
+        {
+          "edition": "2027-01-02-breaking-0201",
+          "post": "world-1",
+          "headline": "Iran's Mojtaba Khamenei, Other Top Leaders Targeted In New US-Israel Strikes: Report"
+        }
+      ]
+    },
+    {
+      "name": "rinku singh",
+      "on": "Google",
+      "rank": 9,
+      "traffic": "1000+",
+      "state": "reported",
+      "newsrooms": 3,
+      "onOffer": []
+    },
+    {
+      "name": "rrb ntpc ug admit card",
       "on": "Google",
       "rank": 10,
-      "traffic": "100+",
-      "state": "not reported",
-      "newsrooms": 0,
+      "traffic": "200+",
+      "state": "reported",
+      "newsrooms": 2,
       "onOffer": []
     }
   ]
