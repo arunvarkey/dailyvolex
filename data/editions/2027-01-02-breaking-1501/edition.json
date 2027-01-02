@@ -1,0 +1,515 @@
+{
+  "id": "2027-01-02-breaking-1501",
+  "kind": "breaking",
+  "builtAt": "2027-01-02T15:01:30.143Z",
+  "pool": 2064,
+  "feedErrors": [
+    "gnews-india-independent: HTTP 429",
+    "newslaundry: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2064,
+    "published": 1,
+    "refused": 1866,
+    "consideredNotChosen": 197,
+    "byRule": {
+      "older than the window": {
+        "count": 1810,
+        "samples": [
+          {
+            "title": "Cuba says drones targeted in US strikes were for defensive use",
+            "source": "BBC News"
+          },
+          {
+            "title": "Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say",
+            "source": "BBC News"
+          },
+          {
+            "title": "Myanmar rings in new year with Rain, the biggest K-pop act to perform since the coup",
+            "source": "BBC News"
+          },
+          {
+            "title": "Celebratory gunfire during Texas new year celebrations leaves one dead and eight hurt",
+            "source": "BBC News"
+          },
+          {
+            "title": "David Miliband warns of 'dangerous' 2027 for world with 'no-one really in charge'",
+            "source": "BBC News"
+          },
+          {
+            "title": "Truck explosion in New York City injures eight people",
+            "source": "BBC News"
+          },
+          {
+            "title": "Rose Bowl halted for first time as tornado and heavy rain slam LA",
+            "source": "BBC News"
+          },
+          {
+            "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 35,
+        "samples": [
+          {
+            "title": "EXCLUSIVE: Iran's security chiefs poised to steer war as Khamenei's fate unclear",
+            "source": "Reuters"
+          },
+          {
+            "title": "Middle East flight cancellations: What travellers need to know",
+            "source": "Euronews.com"
+          },
+          {
+            "title": "EXCLUSIVE: Iran's security chiefs poised to steer war as Khamenei's fate unclear",
+            "source": "Reuters"
+          },
+          {
+            "title": "Crypto panic, uncrewed stealth fighter, G20’s hot dresses: 7 global relations reads",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Telangana NH-65: 3 lakh - 4 lakh vehicles likely on Hyderabad-Vijayawada highway during festive season",
+            "source": "The Hindu"
+          },
+          {
+            "title": "CMP leader expresses dissatisfaction with UDF government in Keralam",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Congress reiterates commitment to Kalyana Karnataka’s comprehensive development",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Assam-Nagaland border tense after houses torched",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "not news": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "What we know about US and Israel's latest strikes on Iran",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump rails against Tehran, Democrats and former presidents after US-Israel strikes on Iran – live",
+            "source": "The Guardian"
+          },
+          {
+            "title": "World reacts to renewed US-Israeli attacks on Iran",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Live Updates: U.S., Israel Reignite Iran War With New Strikes",
+            "source": "WSJ"
+          },
+          {
+            "title": "Live: Trump claims that if Iran had nuclear weapons, it would use them within 24 hours",
+            "source": "France 24"
+          },
+          {
+            "title": "US, Israel-Iran War Live Updates: \"A Historic Conflict Has Begun\": Iran's 'Private Residences' Threat To US-Israel Allies",
+            "source": "NDTV"
+          },
+          {
+            "title": "Cricket Coverage - MUM vs UP, 2nd quarter final Analysis",
+            "source": "Cricinfo"
+          },
+          {
+            "title": "Jumanji: Open World Box Office Collection Day 3",
+            "source": "Sacnilk"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Latest news",
+            "source": "AP News"
+          },
+          {
+            "title": "The masculinity trap",
+            "source": "The Hindu"
+          },
+          {
+            "title": "Black Box: The Chatbots",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Beyond US’ Golden Dome: what China’s reported orbital test means for the space arms race",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Indian Super League: I have pushed myself as much as possible, says Sunil Chhetri",
+            "source": "The Hindu"
+          },
+          {
+            "title": "India vs Zimbabwe ODIs: I had to abide by team decision, says Shreyas on being benched for the Sri Lanka series",
+            "source": "The Hindu"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Biscuits lure, unanswered cries: 3-year-old raped, murdered inside Meerut university; exam underway next",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Delhi’s toxic air cuts life expectancy by nine years, costs economy Rs 35,300 crore annually: IIT-Kgp stu",
+            "source": "The Times of India"
+          },
+          {
+            "title": "In 2020, Dak Prescott committed $1,000,000 to support police community relations following George Floyd’s",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Bengaluru techie quits IT job at 41, turns 13 acres near Magadi into biodiversity farm with 350 plant varieties",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is Debasweta Banik? IAS officer who secured UPSC AIR 14 at 21, now Private Secretary to President Murmu",
+            "source": "Mint"
+          },
+          {
+            "title": "Who is PC Mody? Why did the former CBDT chief leave office as Rajya Sabha Secretary General after over five years?",
+            "source": "Mint"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Human-elephant conflict: Kuvempu University in Karnataka recommends multi-departmental ‘coexistence board’ to tackle conflict",
+            "source": "The Hindu"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 40,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 1,
+    "cna-asia": 9,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 0,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 1,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 30,
+    "gnews-newsminute": 12,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 17,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 26,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "‘We do not support’ strikes on Iran: British PM",
+          "display": "‘We do not support’ strikes on Iran: British PM",
+          "original": "‘We do not support’ strikes on Iran: British PM",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "The Straits Times",
+                "title": "‘We do not support’ strikes on Iran: British PM",
+                "link": "https://www.straitstimes.com/world/europe/we-do-not-support-strikes-on-iran-british-pm",
+                "owner": "SPH Media Trust (government-funded)",
+                "funding": "state",
+                "country": "SG",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "NDTV",
+                "title": "US-Israel Iran War: After Overnight Strikes, Trump's Message To \"Bloodthirsty Iran Dictatorship\"",
+                "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNaHR3Znpic1NweEtqdy05bGlrcEdfalFMUE1SbHM2bFlGaWk1aEduWjc5TUlEX2tmUE5aSVRzRk8zclduUjU4Vmw4Q01sa3I4U2VNRVBydUhIUTdOem9qZnZheEhJQWtnSVpkdFRURnpzOFpxeWkxdTBNWHZiZlpJWTdaeFYta253TDhaTTV4T0dLcjZmdURGaW44VTd2b19RSW5saGo4LVBlTDV3NXdVM2pJQ0c1NTFQUzNjQm5RWXNhMnVlc1NYcUZwYXI?oc=5",
+                "owner": "Adani Group",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Hindustan Times",
+                "title": "‘Doing what other presidents should have done’: Trump says ‘America fighting back’ after fresh US-Israel strikes on Iran",
+                "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOLVAtMkg0MlhXR01Say1ZWjJacXlMdWdhNkk4VlhEVnI3OTNrbjhPejZ5SzU5NnBqVHRBcWRQS1ViVTRPSlpZUE5pTl9tZkdEcjFGRnhrbjRPeXBHZld6aWc3REtRQktRbENTQnJnQkJ4RTh5aFBZTmNZZ0JRb0xYYUtfV1ZiUGlrWGpTSzBtcnc3MmgyVDV4OXdKWDhROElvWUdvQWpUSWlxeWRvaUlGMncyaXdSNUtsR29yMUt6Q21uY19SWkV2MUdCM2pZNjVWcHFRaUJkdWxONHVKNzJhM3lSZjhqdjhtUkJPTjM0OGU1NExROTJfX3lwc09WMHlZNjVrMmZZcHVtZ9IBjwJBVV95cUxPODAtM1lmQjB5Uk1idjE4bkg3MDV0SnowSlR0bjczd2FSUUtQQUNkalk3OFhjeExEWnRPTHkxa1d3eHgycU5YaWxrXzl0VldaeldVT04tTklKcVVrUnNfZGhtVWRvVXU4SGhhd3JfNDFYZHc0RXVwZXlDdXFIZEExWWtRNFVlTDV2VkY2RWhNbEF4WEdQMlVXTnAzZFRuSHNCQTFnRVJ1dXlJWTE5UEc1aFI2WEk4TTFTNEt3NkxYRDJxckJHSWZOdUYxVVlXWEpLTzRyNzRvUmdQR2xhY0hwUVpERGxxM0dQM2RaVGJqQjNQLU1wSnNjWkdsNEt0ZHBGVzE3X0tMejcxUGZ0SVFV?oc=5",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Al Jazeera",
+                "title": "Turkiye tells Iran ready to help restart diplomacy after US-Israeli strikes",
+                "link": "https://www.aljazeera.com/news/2027/1/2/turkiye-tells-iran-ready-to-help-restart-diplomacy-after-us-israeli-strikes?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Business Standard",
+                "title": "Strait of Hormuz shipping grinds to a halt as US-Israel strikes hit Iran",
+                "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPTEE0QUoyNXNUYzZJVURtdWZidVVLUnozSll4NktRRi1lT01oakdfeDZqTnhWNTZBSE43ZjQyMXBxZk03SkhuVGZTZVN2TnZBdDhCbEU3eVViWlRkaHhzMUthTTcyUnI4dDBsdGNxOGRoYjNtcjJHblgzVjlCMVlWeTlkXzV4MmNCLXU5d2drc0RScWVQSm1Pdl82UnlBamlvWHc4WklPTzEyQ0ZtcEkyb1dpS0s1cHRaTDFXVDRsNlVqQlpzQWg1RVJTZ3pPSmRKRF9v0gHYAUFVX3lxTFBkYnJHaGRneGp5S2pXdXVzS1d1RjkwWHZIbGt0OFZHNENCZVY1Ny1ZN1o2eFRVOEVHTVFEa2N2MkhaNU5fNzhKbG5mR19tVW96MWZBTXFQbWRSUUMyYmR2elVqTEtKVmQzbHFWenZKWTZ6T004bTFhck5sN1dXTkUyMU1TTFB5SEJvTjJmMTBIYXNqZDZWVC1GY2VLb3hWMUVHNGJwYkZFdEhvVHZSdy1ZN3JRTjlKZE1NV2wxZkZtaUdlMGFFZFRqMXZZNU9ZR3pKVGtVNjMyeA?oc=5",
+                "owner": "Business Standard Pvt Ltd",
+                "funding": "commercial",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "France 24",
+                "title": "Middle East: Airspace over Iran empties out after US-Israeli strikes",
+                "link": "https://www.france24.com/en/video/20270102-middle-east-airspace-over-iran-empties-out-after-us-israeli-strikes",
+                "owner": "Government of France (France Médias Monde)",
+                "funding": "state",
+                "country": "FR",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              },
+              {
+                "source": "Reuters",
+                "title": "Reaction to renewed US and Israeli strikes on Iran",
+                "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUnkzZnhHeG82bXRIcFMzcUpzQ3o4Nk0ta0xpNGt0eExyQl9CZjBWZ0Z5N3dFbFFtRXZ2WXB0WllBTnBZYXp1ZkVndmR2OEV5c3ZpOGNSU2cwUUx2YllvZ2pDMG9IU0J0czNzbXQwX0RBUmxUQzI3OFA0YUJiX0Fyd09BWlVacWhkaXZ6STFpckdMVmY2QTdEOUdB?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Times of India",
+                "title": "Trump shares map of strikes on 159 Iran locations; Israel says 200 jets joined assault",
+                "link": "https://timesofindia.indiatimes.com/world/middle-east/trump-shares-map-of-strikes-on-159-iran-locations-israel-says-200-jets-joined-assault/articleshow/137247815.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": true
+              }
+            ],
+            "notes": [
+              "The headline keeps this as somebody’s account; Business Standard states it as fact: “Strait of Hormuz shipping grinds to a halt as US-Israel strikes hit Iran”."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · Al Jazeera · NDTV",
+          "sourceNames": [
+            "Reuters",
+            "Al Jazeera",
+            "NDTV",
+            "Hindustan Times",
+            "Business Standard",
+            "France 24",
+            "The Straits Times",
+            "Times of India"
+          ],
+          "corroboration": 8,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "Government of Qatar",
+            "Adani Group",
+            "HT Media / KK Birla family",
+            "Business Standard Pvt Ltd",
+            "Government of France (France Médias Monde)",
+            "SPH Media Trust (government-funded)",
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 8,
+          "countries": [
+            "GB",
+            "QA",
+            "IN",
+            "FR",
+            "SG"
+          ],
+          "fundings": [
+            "trust",
+            "state",
+            "conglomerate",
+            "commercial"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.straitstimes.com/world/europe/we-do-not-support-strikes-on-iran-british-pm",
+          "summary": "Turkish foreign minister expresses concern about attacks by all sides, pushes for dialogue to prevent escalation.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Turkish foreign minister expresses concern about attacks by all sides, pushes for dialogue to prevent escalation.",
+            "As Iran retaliates, Palestinians in the occupied West Bank face missile and debris threats with few shelters."
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNUnkzZnhHeG82bXRIcFMzcUpzQ3o4Nk0ta0xpNGt0eExyQl9CZjBWZ0Z5N3dFbFFtRXZ2WXB0WllBTnBZYXp1ZkVndmR2OEV5c3ZpOGNSU2cwUUx2YllvZ2pDMG9IU0J0czNzbXQwX0RBUmxUQzI3OFA0YUJiX0Fyd09BWlVacWhkaXZ6STFpckdMVmY2QTdEOUdB?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/news/2027/1/2/turkiye-tells-iran-ready-to-help-restart-diplomacy-after-us-israeli-strikes?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/missiles-over-occupied-west-bank-as-iran-retaliates-for-us-israeli-strikes?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNaHR3Znpic1NweEtqdy05bGlrcEdfalFMUE1SbHM2bFlGaWk1aEduWjc5TUlEX2tmUE5aSVRzRk8zclduUjU4Vmw4Q01sa3I4U2VNRVBydUhIUTdOem9qZnZheEhJQWtnSVpkdFRURnpzOFpxeWkxdTBNWHZiZlpJWTdaeFYta253TDhaTTV4T0dLcjZmdURGaW44VTd2b19RSW5saGo4LVBlTDV3NXdVM2pJQ0c1NTFQUzNjQm5RWXNhMnVlc1NYcUZwYXI?oc=5",
+              "source": "NDTV",
+              "feedImage": null
+            }
+          ],
+          "published": "2027-01-02T14:52:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 17.55,
+          "articlePhotoError": "Reuters: the article declares no picture; NDTV: the article declares no picture",
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: Al Jazeera",
+            "license": "publisher",
+            "pageUrl": "https://www.aljazeera.com/news/2027/1/2/turkiye-tells-iran-ready-to-help-restart-diplomacy-after-us-israeli-strikes?traffic_source=rss",
+            "query": "(the article)",
+            "url": "https://www.aljazeera.com/wp-content/uploads/2026/12/getty_6b268c27d1-1797688359.jpg",
+            "size": "3500×2329",
+            "edge": 3500,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “‘We do not support’ strikes on Iran: British PM”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "‘We do not support’ strikes on Iran: British PM",
+          "files": [
+            "data/editions/2027-01-02-breaking-1501/world/1/slide-1.jpg",
+            "data/editions/2027-01-02-breaking-1501/world/1/slide-2.jpg",
+            "data/editions/2027-01-02-breaking-1501/world/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2027-01-02-breaking-1501/world/1/slide-1.jpg",
+          "small": "data/editions/2027-01-02-breaking-1501/world/1/small.jpg",
+          "drawn": "2027-01-02T15:01:35.925Z",
+          "alts": "data/editions/2027-01-02-breaking-1501/world/1/alt.json",
+          "caption": "data/editions/2027-01-02-breaking-1501/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"‘We do not support’ strikes on Iran: British…\" — The headline keeps this as somebody’s account; Business Standard states it as fact: “Strait of Hormuz shipping grinds to a halt as US-Israel strikes hit Iran”.",
+    "Feeds that failed: gnews-india-independent: HTTP 429; newslaundry: answered, with no stories in it",
+    "1 of 1 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
