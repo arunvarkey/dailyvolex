@@ -1,0 +1,1103 @@
+{
+  "id": "2027-01-02-evening",
+  "kind": "daily",
+  "slot": "evening",
+  "builtAt": "2027-01-02T12:02:35.102Z",
+  "pool": 1983,
+  "feedErrors": [
+    "gnews-world: HTTP 429",
+    "gnews-world-gb: HTTP 429",
+    "gnews-nation: HTTP 429",
+    "newslaundry: answered, with no stories in it",
+    "gnews-sports: HTTP 429"
+  ],
+  "refusals": {
+    "read": 1983,
+    "published": 5,
+    "refused": 1071,
+    "consideredNotChosen": 907,
+    "byRule": {
+      "older than the window": {
+        "count": 749,
+        "samples": [
+          {
+            "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
+            "source": "BBC News"
+          },
+          {
+            "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
+            "source": "BBC News"
+          },
+          {
+            "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
+            "source": "BBC News"
+          },
+          {
+            "title": "Actor sues over Grand Theft Auto 6 character's resemblance to him",
+            "source": "BBC News"
+          },
+          {
+            "title": "Trump signs legislation to ban Chinese cars from US market",
+            "source": "BBC News"
+          },
+          {
+            "title": "Tour bus crashes in Turkey, killing 23 and injuring 25",
+            "source": "BBC News"
+          },
+          {
+            "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+            "source": "BBC News"
+          },
+          {
+            "title": "UK woman trafficked to Epstein ranch, New Mexico investigation alleges",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 168,
+        "samples": [
+          {
+            "title": "Myanmar rings in new year with Rain, the biggest K-pop act to perform since the coup",
+            "source": "BBC News"
+          },
+          {
+            "title": "As war drags on, what are Russians' hopes and fears for 2027?",
+            "source": "BBC News"
+          },
+          {
+            "title": "Smokejumping and other unusual career paths to new US Congress",
+            "source": "BBC News"
+          },
+          {
+            "title": "Indian federation 'deeply disappointed' by suspension",
+            "source": "Reuters"
+          },
+          {
+            "title": "Britain advises against travel to Middle Eastern countries",
+            "source": "Reuters"
+          },
+          {
+            "title": "Philip Morris International Inc. (ZYNS.TO)",
+            "source": "Reuters"
+          },
+          {
+            "title": "EMAMt0.BO - | Stock Price & Latest News",
+            "source": "Reuters"
+          },
+          {
+            "title": "Baylor S Micah Gifford apologizes for actions in Texas Bowl brawl",
+            "source": "Reuters"
+          }
+        ]
+      },
+      "not news": {
+        "count": 54,
+        "samples": [
+          {
+            "title": "What we know about US and Israel's latest strikes on Iran",
+            "source": "BBC News"
+          },
+          {
+            "title": "Watch: Moment strikes hit Iran, sending clouds of smoke into sky",
+            "source": "BBC News"
+          },
+          {
+            "title": "PODCAST: US and Israel reignite war on Iran",
+            "source": "Reuters"
+          },
+          {
+            "title": "World reacts to renewed US-Israeli attacks on Iran",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "As US, Israel resume strikes on Iran, what happens next?",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Brighton vs Manchester United LIVE: Premier League",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Photos: Iranians rally against new wave of US and Israeli strikes",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "At least 97 people killed and hundreds wounded in joint US-Israel strikes on Iran, health ministry says – live",
+            "source": "The Guardian"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 38,
+        "samples": [
+          {
+            "title": "- Reuters",
+            "source": "Reuters"
+          },
+          {
+            "title": "Reuters",
+            "source": "Reuters"
+          },
+          {
+            "title": "CPACY.PK",
+            "source": "Reuters"
+          },
+          {
+            "title": "OPEN.N",
+            "source": "Reuters"
+          },
+          {
+            "title": "NFL Scores, News & Stats",
+            "source": "AP News"
+          },
+          {
+            "title": "Cuba",
+            "source": "AP News"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          },
+          {
+            "title": "- AP News",
+            "source": "Associated Press"
+          }
+        ]
+      },
+      "a government’s publicity": {
+        "count": 14,
+        "samples": [
+          {
+            "title": "Minister says new canals ‘remain in consideration’",
+            "source": "Dawn"
+          },
+          {
+            "title": "India Could Get Domestic Alternative To WhatsApp, Telegram This Year: Ashwini Vaishnaw",
+            "source": "NDTV"
+          },
+          {
+            "title": "Big tech platforms could face criminal and financial consequences over online harm: Ashwini Vaishnaw",
+            "source": "The Economic Times"
+          },
+          {
+            "title": "Indian alternative to WhatsApp and Telegram could emerge in 2027: Ashwini Vaishnaw",
+            "source": "The Economic Times"
+          },
+          {
+            "title": "'Can develop 10 alternatives if Twitter pulls out of India': Vaishnaw warns tech giants",
+            "source": "Times of India"
+          },
+          {
+            "title": "We would have 10 solutions ready if Twitter pulls out of India: Union IT Minister",
+            "source": "The Economic Times"
+          },
+          {
+            "title": "PM Modi urges citizens to work together to make India a developed nation before 2047",
+            "source": "News On AIR"
+          },
+          {
+            "title": "Amit Shah Outlines Three-Year Roadmap to Make India Drug-Free by 2029",
+            "source": "News On AIR"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 12,
+        "samples": [
+          {
+            "title": "Meet Vikram Misri, former Foreign Secretary who served three PMs joins Ajit Doval’s team as Additional NSA",
+            "source": "Mint"
+          },
+          {
+            "title": "Tesla Cybercabs block streets in three US cities on New Year’s Eve as driverless robotaxis face unexpected problems",
+            "source": "Mint"
+          },
+          {
+            "title": "Explainer - From deepfake takedowns to age verification: 10 major changes proposed under India's online safety framework",
+            "source": "Mint"
+          },
+          {
+            "title": "US-Iran conflict: Air India diverts 19 flights, cancels Europe, Dubai; IndiGo, Akasa Air halt West Asia ops",
+            "source": "Mint"
+          },
+          {
+            "title": "Iran-US war: Air India to Etihad, full list of airlines affected – Will you get refund? How to to file claims online",
+            "source": "Mint"
+          },
+          {
+            "title": "US-Iran crisis: India issues advisories for citizens in Israel, UAE, Qatar and Oman; check emergency helplines",
+            "source": "Mint"
+          },
+          {
+            "title": "Air India reroutes 10 international flights amid Middle East tensions: Is your flight affected? Check full list here",
+            "source": "Mint"
+          },
+          {
+            "title": "El Niño Storm Overtops Los Angeles Dams, Delays Rose Bowl Game",
+            "source": "Mint"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "Indian nurse Neeraj Datta's murder in Canada: Accused Michael Lavergne was identified as a 'significant t",
+            "source": "The Times of India"
+          },
+          {
+            "title": "As Florida uses robot rabbits to eliminate growing population of Burmese pythons, over the years pythons",
+            "source": "The Times of India"
+          },
+          {
+            "title": "‘Maintain the peaceful status quo’: Taiwan's Lai calls for peace with China, says island must strengthen",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Five states across America have declared emergency after increase in AI-driven cyber attacks: What these",
+            "source": "The Times of India"
+          },
+          {
+            "title": "An Indian-origin student left Dartmouth to build a business and pivoted from music discovery to AI recrui",
+            "source": "The Times of India"
+          },
+          {
+            "title": "After 'urgent call' to banks on AI threats, RBI 'hiring notification'; says: RBI is gearing up to meet th",
+            "source": "The Times of India"
+          },
+          {
+            "title": "'Last chance to watch them in India?' Ex-cricketer weighs in on Virat Kohli, Rohit Sharma ahead of Zimbab",
+            "source": "The Times of India"
+          },
+          {
+            "title": "Alia Bhatt’s ‘Do You Love Me Like A Dog’ from ‘Love & War’ leaves the internet baffled: 'This is so embar",
+            "source": "The Times of India"
+          }
+        ]
+      },
+      "comment, not reporting": {
+        "count": 8,
+        "samples": [
+          {
+            "title": "Analysis: Trump reignites Iran war and readies for fight with Congress",
+            "source": "BBC News"
+          },
+          {
+            "title": "Millions Of Indians, Billions In Remittances: What The Iran War Means For India's Economy",
+            "source": "NDTV Profit"
+          },
+          {
+            "title": "Analysis: Seven months in, multiple governance and political tests await Tamil Nadu CM Vijay in 2027",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Millions Of Indians, Billions In Remittances: What The Iran War Means For India's Economy",
+            "source": "NDTV Profit"
+          },
+          {
+            "title": "Column | The time advantage: How speed and intellectual property reshape business value",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "What India's approach to AI could mean for its economic future",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "How Health Systems Can Demonstrate Responsible AI Governance",
+            "source": "www.hospitalnews.com"
+          },
+          {
+            "title": "Isha Koppikar : I am drawn to characters with grey shades",
+            "source": "Hindustan Times"
+          }
+        ]
+      },
+      "the newsrooms give different figures": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "Central Bank of India reports 19% growth in global business to ₹9.21 lakh crore in Q3",
+            "source": "CNBC TV18"
+          },
+          {
+            "title": "Bank of India’s global business rises 18.48% year-on-year to ₹19.28 lakh crore in Q3 FY27",
+            "source": "CNBC TV18"
+          },
+          {
+            "title": "Indian Bank Q3FY27 update: Total business rises 14.9% to ₹16.43 lakh crore, gross advances up 17.5% - CNBC TV18",
+            "source": "LinkedIn"
+          },
+          {
+            "title": "Indian Bank’s Business Rises 14.9% To Rs 16.43 Lakh Cr In Q3 FY27",
+            "source": "BW Businessworld"
+          },
+          {
+            "title": "UCO Bank Q3 business rises 18.41% to ₹6.56 lakh crore, advances jump 22.95%",
+            "source": "CNBC TV18"
+          },
+          {
+            "title": "Indian Bank Q3FY27 update: Total business rises 14.9% to ₹16.43 lakh crore, gross advances up 17.5%",
+            "source": "CNBC TV18"
+          }
+        ]
+      },
+      "nothing to put under the headline": {
+        "count": 6,
+        "samples": [
+          {
+            "title": "Mann intoxicated by power; will get a jolt from Punjab poll results: Amit Shah",
+            "source": "ThePrint"
+          },
+          {
+            "title": "Saudi Arabia approves $67bn borrowing plan",
+            "source": "Dawn"
+          },
+          {
+            "title": "US Democrats vow to stop Donald Trump's 'war of choice' in Iran",
+            "source": "France 24"
+          },
+          {
+            "title": "Why Trump reignited the Iran war: Closing political window, failed economic squeeze",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "Cuba, Nicaragua depending on China for drone systems, US intelligence says",
+            "source": "Reuters"
+          },
+          {
+            "title": "LTTS bags USD 68.6 mn five-year deal from global enterprise software firm",
+            "source": "ET CIO"
+          }
+        ]
+      },
+      "a newsroom on itself": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
+            "source": "BBC News"
+          },
+          {
+            "title": "The Tribune - TT_01_January_2027 - 2027-01-01 01:16:21",
+            "source": "The Tribune"
+          },
+          {
+            "title": "LiveLaw Supreme Court Annual Digest 2026 - Advocates & Judiciary",
+            "source": "LiveLaw"
+          }
+        ]
+      },
+      "tips or price speculation": {
+        "count": 3,
+        "samples": [
+          {
+            "title": "'Impermeable' by design. Inside Pickaxe Mountain, the Iran nuclear site the US may hit next",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "IT stocks to buy in 2027: Nomura’s top stock picks with up to 67% upside potential",
+            "source": "Economic Times"
+          },
+          {
+            "title": "Cagliari vs Genoa Prediction: Two attacks that have almost stopped scoring: the hosts have one goal in five rounds",
+            "source": "Telecom Asia Sport"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 40,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 0,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 0,
+    "reuters-world-day": 40,
+    "dw-world": 11,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 2,
+    "cna-asia": 7,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 0,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 4,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 28,
+    "gnews-newsminute": 11,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 0,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 15,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 26,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 8,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "india",
+      "label": "INDIA",
+      "stories": [
+        {
+          "headline": "162 Roads, two highways remain closed as snow disruptions persist in Himachal Pradesh",
+          "display": "162 Roads, two highways remain closed as snow disruptions persist in Himachal Pradesh",
+          "original": "162 Roads, two highways remain closed as snow disruptions persist in Himachal Pradesh",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "INDIA",
+          "desk": "india",
+          "framing": {
+            "versions": [
+              {
+                "source": "Hindustan Times",
+                "title": "162 Roads, two highways remain closed as snow disruptions persist in Himachal Pradesh",
+                "link": "https://www.hindustantimes.com/india-news/162-roads-two-highways-remain-closed-as-snow-disruptions-persist-in-himachal-pradesh-101798871378920.html",
+                "owner": "HT Media / KK Birla family",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Tribune",
+                "title": "162 roads, including 2 National Highways, remain blocked in Himachal; fresh snow, rain likely",
+                "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPZ2F3OTc5Vk5wTXB0Q1o1NW0ydUd4Y3JnSEtuaHhLNGw0R0V1TWtwelZHSmY2X2EtN3dqNVRIdk1UT25rOHFkcnJEa3Rzb1dwZFZpaWZHeThNbWFDSFg1RTVMOGphVnJINWxrR2xUekFsZ2daV1RjTXVRQVNWQTF3OWxTU1NjMDd4YTFwbThGU295WHpsYnFJaUdZNlJpSHd6Y1hISXotRXl0YjRkYnlKeEVjSVZGUVBveFRMSmhpTmMxWDdUNHlGTGtXbk9oUdIB0gFBVV95cUxNZTlvQWlvY2V6M3dhdTVMbEo3dWdaSHR1TVdyY05nbTA1d2V0QnJpSFg4Rk8zcExTMi1lT0NpTUJFb1o2N2FxTzUyMHNZM09sVVhLTzZ1MS11bmNlUGNpYl9WWkJRSk1MMFltSGxZMG1KRnpGUTFRbmt1aldsUU5kbHM0ODZhSzcwdjBWM1diRTRxclA5bXJycm53cDNjOHQ5WEg5OUtaaXR3bFI4WHNNWmQzX1ZaYTVTbV9TbDUxLVNSRjVQZFgyOVdzcnhqeVh0N1E?oc=5",
+                "owner": "The Tribune Trust",
+                "funding": "trust",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Hindustan Times · The Tribune",
+          "sourceNames": [
+            "Hindustan Times",
+            "The Tribune"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "HT Media / KK Birla family",
+            "The Tribune Trust"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate",
+            "trust"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "it happened where the readers are"
+          ],
+          "link": "https://www.hindustantimes.com/india-news/162-roads-two-highways-remain-closed-as-snow-disruptions-persist-in-himachal-pradesh-101798871378920.html",
+          "summary": "Disruptions to electricity and water supplies eased from Friday, with 79 transformers and seven water schemes affected, down from 94 and 22.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Disruptions to electricity and water supplies eased from Friday, with 79 transformers and seven water schemes affected, down from 94 and 22.",
+            "The SEOC status report, compiled at 10 AM on Saturday, indicated a marginal improvement in the overall situation compared with Friday evening, when 170 roads, besides two national highways, 94 distribution transformers and 22 water supply schemes were reported disrupted."
+          ],
+          "readFrom": "Hindustan Times",
+          "more": [
+            [
+              "Lahaul and Spiti remained the worst-affected district in terms of road connectivity, accounting for 124 of the 162 blocked roads.",
+              "The district also reported disruptions on both national highways, NH-03 and NH-505, due to snow accumulation and adverse weather conditions.",
+              "According to the SEOC, NH-03 remains closed between Rohtang Pass and Gramphu/Darcha, while NH-505 is closed on the Lossar-Gramphu stretch, affecting connectivity in the high-altitude tribal regions."
+            ],
+            [
+              "Six distribution transformers were also disrupted, including three each in Lahaul and Spiti, with power supply affected in the Dumpti Army Camp area.",
+              "Shimla district reported one road closure in Dodra Kawar, while 27 distribution transformers remained affected, including 25 in Dodra Kawar and two in Rampur.",
+              "The Chamba-Pangi road via Saach remained closed due to snowfall."
+            ]
+          ],
+          "feedImage": "https://www.hindustantimes.com/ht-img/img/2027/01/02/1600x900/logo/_ded745aa-0552-11e7-a2a9-8cc6a4d5973b_1798872759649_R8XD_881521be-ecc6-48ed-bf97-8a461aa440a6_DUWI.JPG",
+          "sources": [
+            {
+              "link": "https://www.hindustantimes.com/india-news/162-roads-two-highways-remain-closed-as-snow-disruptions-persist-in-himachal-pradesh-101798871378920.html",
+              "source": "Hindustan Times",
+              "feedImage": "https://www.hindustantimes.com/ht-img/img/2027/01/02/1600x900/logo/_ded745aa-0552-11e7-a2a9-8cc6a4d5973b_1798872759649_R8XD_881521be-ecc6-48ed-bf97-8a461aa440a6_DUWI.JPG"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPZ2F3OTc5Vk5wTXB0Q1o1NW0ydUd4Y3JnSEtuaHhLNGw0R0V1TWtwelZHSmY2X2EtN3dqNVRIdk1UT25rOHFkcnJEa3Rzb1dwZFZpaWZHeThNbWFDSFg1RTVMOGphVnJINWxrR2xUekFsZ2daV1RjTXVRQVNWQTF3OWxTU1NjMDd4YTFwbThGU295WHpsYnFJaUdZNlJpSHd6Y1hISXotRXl0YjRkYnlKeEVjSVZGUVBveFRMSmhpTmMxWDdUNHlGTGtXbk9oUdIB0gFBVV95cUxNZTlvQWlvY2V6M3dhdTVMbEo3dWdaSHR1TVdyY05nbTA1d2V0QnJpSFg4Rk8zcExTMi1lT0NpTUJFb1o2N2FxTzUyMHNZM09sVVhLTzZ1MS11bmNlUGNpYl9WWkJRSk1MMFltSGxZMG1KRnpGUTFRbmt1aldsUU5kbHM0ODZhSzcwdjBWM1diRTRxclA5bXJycm53cDNjOHQ5WEg5OUtaaXR3bFI4WHNNWmQzX1ZaYTVTbV9TbDUxLVNSRjVQZFgyOVdzcnhqeVh0N1E?oc=5",
+              "source": "The Tribune",
+              "feedImage": null
+            }
+          ],
+          "published": "2027-01-02T07:11:29.000Z",
+          "topic": "india",
+          "section": "india",
+          "tier": "notable",
+          "score": 8.35,
+          "articlePhotoError": "Hindustan Times: the article declares no picture; The Tribune: the article declares no picture",
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed INDIA. It reads: “162 Roads, two highways remain closed as snow disruptions persist in Himachal Pradesh”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "india-1",
+          "story": "162 Roads, two highways remain closed as snow disruptions persist in Himachal Pradesh",
+          "files": [
+            "data/editions/2027-01-02-evening/india/1/slide-1.jpg",
+            "data/editions/2027-01-02-evening/india/1/slide-2.jpg",
+            "data/editions/2027-01-02-evening/india/1/slide-3.jpg",
+            "data/editions/2027-01-02-evening/india/1/slide-4.jpg",
+            "data/editions/2027-01-02-evening/india/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2027-01-02-evening/india/1/slide-1.jpg",
+          "small": "data/editions/2027-01-02-evening/india/1/small.jpg",
+          "drawn": "2027-01-02T12:02:47.360Z",
+          "alts": "data/editions/2027-01-02-evening/india/1/alt.json",
+          "caption": "data/editions/2027-01-02-evening/caption-india-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "label": "INTERNATIONAL",
+      "stories": [
+        {
+          "headline": "6 killed, 20 hurt in latest violence in Bangladesh after ex-premier’s failed bid to end exile",
+          "display": "6 killed, 20 hurt in latest violence in Bangladesh after ex-premier’s failed bid to end exile",
+          "original": "6 killed, 20 hurt in latest violence in Bangladesh after ex-premier’s failed bid to end exile",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "AP News",
+                "title": "6 killed, 20 hurt in latest violence in Bangladesh after ex-premier’s failed bid to end exile",
+                "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNX19aUEM2bC1RcjQ1eFdPUDN5NDVJNE5GeU9MRWkwUTcycVZDZ3FYXzdxTm5TZzJtNHZka2Z5VmFPLXRmYTUxMTZFVC1LMC1nM2NYbUQwNW1EWEZ4TWEyT1JzNGY0eURmeEI1OUNEdUNpTVZKcUN6ekttWlpZU2Ryb0lCa0NOajJlWjFCZGhWMHhSb180YlQ1UA?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "South China Morning Post",
+                "title": "6 killed in Bangladesh clashes after Hasina’s failed bid to return",
+                "link": "https://www.scmp.com/news/asia/south-asia/article/3380105/6-killed-bangladesh-clashes-after-hasinas-failed-bid-return",
+                "owner": "Alibaba Group",
+                "funding": "conglomerate",
+                "country": "HK",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · South China Morning Post",
+          "sourceNames": [
+            "AP News",
+            "South China Morning Post"
+          ],
+          "corroboration": 2,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "Alibaba Group"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "HK"
+          ],
+          "fundings": [
+            "cooperative",
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [
+            "carries a figure people can repeat"
+          ],
+          "passOn": true,
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNX19aUEM2bC1RcjQ1eFdPUDN5NDVJNE5GeU9MRWkwUTcycVZDZ3FYXzdxTm5TZzJtNHZka2Z5VmFPLXRmYTUxMTZFVC1LMC1nM2NYbUQwNW1EWEZ4TWEyT1JzNGY0eURmeEI1OUNEdUNpTVZKcUN6ekttWlpZU2Ryb0lCa0NOajJlWjFCZGhWMHhSb180YlQ1UA?oc=5",
+          "summary": "Security officials in central Bangladesh opened fire on the supporters of deposed prime minister Sheikh Hasina, leaving at least six people dead and 20 others injured, officials and local media reports said on Saturday.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Security officials in central Bangladesh opened fire on the supporters of deposed prime minister Sheikh Hasina, leaving at least six people dead and 20 others injured, officials and local media reports said on Saturday."
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNX19aUEM2bC1RcjQ1eFdPUDN5NDVJNE5GeU9MRWkwUTcycVZDZ3FYXzdxTm5TZzJtNHZka2Z5VmFPLXRmYTUxMTZFVC1LMC1nM2NYbUQwNW1EWEZ4TWEyT1JzNGY0eURmeEI1OUNEdUNpTVZKcUN6ekttWlpZU2Ryb0lCa0NOajJlWjFCZGhWMHhSb180YlQ1UA?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.scmp.com/news/asia/south-asia/article/3380105/6-killed-bangladesh-clashes-after-hasinas-failed-bid-return",
+              "source": "South China Morning Post",
+              "feedImage": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2027/01/02/0773ca51-106f-4b65-b59c-188d9fcbce7e_b71e2a60.jpg?itok=qPOagrFY&v=1798863593"
+            }
+          ],
+          "published": "2027-01-02T09:05:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "lead",
+          "score": 16.05,
+          "photo": {
+            "path": "work/photos/world/photo-world-2.jpg",
+            "credit": "Photo: South China Morning Post",
+            "license": "publisher",
+            "pageUrl": "https://www.scmp.com/news/asia/south-asia/article/3380105/6-killed-bangladesh-clashes-after-hasinas-failed-bid-return",
+            "query": "(the feed)",
+            "url": "https://cdn.i-scmp.com/sites/default/files/styles/1280x720/public/d8/images/canvas/2027/01/02/0773ca51-106f-4b65-b59c-188d9fcbce7e_b71e2a60.jpg?itok=qPOagrFY&v=1798863593",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “6 killed, 20 hurt in latest violence in Bangladesh after ex-premier’s failed bid to end exile”. The card carries the photograph published with the report."
+        },
+        {
+          "headline": "JetBlue flight lands in Florida with nose gear up",
+          "display": "JetBlue flight lands in Florida with nose gear up",
+          "original": "JetBlue flight lands in Florida with nose gear up",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "Reuters",
+                "title": "JetBlue flight lands in Florida with nose gear up",
+                "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPWkF5bHdoMXR0a2VpU0liYnYxaU84eElzdEVvRWVWT25rOXA4dHg0UlAyT241VnBPWTZ2S3FLZzlfcThnQTJZUS1CZC1Da2c4b1Z2OUkxUGEzbmZCQ0lpOVdUUjVfbEtiU3dvSmRhY0pvQVNjWjc2UVpYRHFJdHk2Y2lWRF9WbjhtTV9ZbFIzREVrTTdSNzV3eTZ4MkdjYk54VDFxSjZVT0VYZzlUNXc?oc=5",
+                "owner": "Thomson Reuters (Trust Principles)",
+                "funding": "trust",
+                "country": "GB",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "AP News",
+                "title": "JetBlue plane slides down Florida runway on its nose, echoing 2005 landing in LA involving same jet",
+                "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQbW9EeVlkVjluOEpHaUU4UmVBYUotSnJIMnM1Wm1nWkl0dWpqeDhBRFBFek8yRXVYTmVVZzR5NkZBbE9mUEdNcEVUNGN4a2U2YjYyOGt1T0NJSFRtRUpidF83U3NkRmNiWEE4XzRtaFhDSEZZelhmMmhEYjhSZFY2dUxKclVjS1NObTRpbjBMZDJCV3RlYTRGNFIzOU1CLWlOUG9ReG9BMEdObERodS1MMWwwclZiZw?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "The Guardian",
+                "title": "JetBlue plane slides partially off Florida runway after nose gear failure",
+                "link": "https://www.theguardian.com/us-news/2027/jan/01/jetblue-plane-florida-nose-gear-failure",
+                "owner": "Scott Trust",
+                "funding": "trust",
+                "country": "GB",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Reuters · AP News · The Guardian",
+          "sourceNames": [
+            "Reuters",
+            "AP News",
+            "The Guardian"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "Thomson Reuters (Trust Principles)",
+            "AP (member cooperative)",
+            "Scott Trust"
+          ],
+          "ownerCount": 3,
+          "countries": [
+            "GB",
+            "US"
+          ],
+          "fundings": [
+            "trust",
+            "cooperative"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPWkF5bHdoMXR0a2VpU0liYnYxaU84eElzdEVvRWVWT25rOXA4dHg0UlAyT241VnBPWTZ2S3FLZzlfcThnQTJZUS1CZC1Da2c4b1Z2OUkxUGEzbmZCQ0lpOVdUUjVfbEtiU3dvSmRhY0pvQVNjWjc2UVpYRHFJdHk2Y2lWRF9WbjhtTV9ZbFIzREVrTTdSNzV3eTZ4MkdjYk54VDFxSjZVT0VYZzlUNXc?oc=5",
+          "summary": "JetBlue plane slides down Florida runway on its nose, echoing 2005 landing in LA involving same jet",
+          "summaryFrom": "headline",
+          "details": [
+            "JetBlue plane slides down Florida runway on its nose, echoing 2005 landing in LA involving same jet",
+            "Passengers aboard the Airbus A320 used slides to get off the plane at Fort Lauderdale-Hollywood international airport, the Federal Aviation Administration said."
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPWkF5bHdoMXR0a2VpU0liYnYxaU84eElzdEVvRWVWT25rOXA4dHg0UlAyT241VnBPWTZ2S3FLZzlfcThnQTJZUS1CZC1Da2c4b1Z2OUkxUGEzbmZCQ0lpOVdUUjVfbEtiU3dvSmRhY0pvQVNjWjc2UVpYRHFJdHk2Y2lWRF9WbjhtTV9ZbFIzREVrTTdSNzV3eTZ4MkdjYk54VDFxSjZVT0VYZzlUNXc?oc=5",
+              "source": "Reuters",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQbW9EeVlkVjluOEpHaUU4UmVBYUotSnJIMnM1Wm1nWkl0dWpqeDhBRFBFek8yRXVYTmVVZzR5NkZBbE9mUEdNcEVUNGN4a2U2YjYyOGt1T0NJSFRtRUpidF83U3NkRmNiWEE4XzRtaFhDSEZZelhmMmhEYjhSZFY2dUxKclVjS1NObTRpbjBMZDJCV3RlYTRGNFIzOU1CLWlOUG9ReG9BMEdObERodS1MMWwwclZiZw?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://www.theguardian.com/us-news/2027/jan/01/jetblue-plane-florida-nose-gear-failure",
+              "source": "The Guardian",
+              "feedImage": "https://i.guim.co.uk/img/media/2c1e85aca16b00672f0a4b9766e7defe6d7c8a7d/500_0_5000_4000/master/5000.jpg?width=140&quality=85&auto=format&fit=max&s=57dece08589b6e5333a89b0207b7872d"
+            }
+          ],
+          "published": "2027-01-02T05:22:05.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 9.3,
+          "photoError": "every candidate failed to download (only 2 KB — furniture, not a photograph; HTTP 401)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “JetBlue flight lands in Florida with nose gear up”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "6 killed, 20 hurt in latest violence in Bangladesh after ex-premier’s failed bid to end exile",
+          "files": [
+            "data/editions/2027-01-02-evening/world/1/slide-1.jpg",
+            "data/editions/2027-01-02-evening/world/1/slide-2.jpg",
+            "data/editions/2027-01-02-evening/world/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2027-01-02-evening/world/1/slide-1.jpg",
+          "small": "data/editions/2027-01-02-evening/world/1/small.jpg",
+          "drawn": "2027-01-02T12:02:51.152Z",
+          "alts": "data/editions/2027-01-02-evening/world/1/alt.json",
+          "caption": "data/editions/2027-01-02-evening/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        },
+        {
+          "kind": "carousel",
+          "id": "world-2",
+          "story": "JetBlue flight lands in Florida with nose gear up",
+          "files": [
+            "data/editions/2027-01-02-evening/world/2/slide-1.jpg",
+            "data/editions/2027-01-02-evening/world/2/slide-2.jpg"
+          ],
+          "cover": "data/editions/2027-01-02-evening/world/2/slide-1.jpg",
+          "small": "data/editions/2027-01-02-evening/world/2/small.jpg",
+          "drawn": "2027-01-02T12:02:52.846Z",
+          "alts": "data/editions/2027-01-02-evening/world/2/alt.json",
+          "caption": "data/editions/2027-01-02-evening/caption-world-2.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "label": "SPORTS",
+      "stories": [
+        {
+          "headline": "January transfer window 2027: Targets, clubs, dates and more",
+          "display": "January transfer window 2027: Targets, clubs, dates and more",
+          "original": "January transfer window 2027: Targets, clubs, dates and more",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SPORTS",
+          "desk": "sports",
+          "framing": {
+            "versions": [
+              {
+                "source": "Al Jazeera",
+                "title": "January transfer window 2027: Targets, clubs, dates and more",
+                "link": "https://www.aljazeera.com/sports/2027/1/2/january-transfer-window-football-player-target-signing-dates?traffic_source=rss",
+                "owner": "Government of Qatar",
+                "funding": "state",
+                "country": "QA",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Al Jazeera",
+          "sourceNames": [
+            "Al Jazeera"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Government of Qatar"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "QA"
+          ],
+          "fundings": [
+            "state"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://www.aljazeera.com/sports/2027/1/2/january-transfer-window-football-player-target-signing-dates?traffic_source=rss",
+          "summary": "The January transfer window is here, with clubs in all of Europe’s top five leagues free to do business from Saturday.",
+          "summaryFrom": "article",
+          "details": [
+            "The January transfer window is here, with clubs in all of Europe’s top five leagues free to do business from Saturday."
+          ],
+          "readFrom": "Al Jazeera",
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://www.aljazeera.com/sports/2027/1/2/january-transfer-window-football-player-target-signing-dates?traffic_source=rss",
+              "source": "Al Jazeera",
+              "feedImage": null
+            }
+          ],
+          "published": "2027-01-02T08:10:13.000Z",
+          "topic": "sports",
+          "section": "sports",
+          "tier": "notable",
+          "score": 6.6,
+          "photoError": "no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed SPORTS. It reads: “January transfer window 2027: Targets, clubs, dates and more”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "sports-1",
+          "story": "January transfer window 2027: Targets, clubs, dates and more",
+          "files": [
+            "data/editions/2027-01-02-evening/sports/1/slide-1.jpg",
+            "data/editions/2027-01-02-evening/sports/1/slide-2.jpg",
+            "data/editions/2027-01-02-evening/sports/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2027-01-02-evening/sports/1/slide-1.jpg",
+          "small": "data/editions/2027-01-02-evening/sports/1/small.jpg",
+          "drawn": "2027-01-02T12:02:56.249Z",
+          "alts": "data/editions/2027-01-02-evening/sports/1/alt.json",
+          "caption": "data/editions/2027-01-02-evening/caption-sports-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "label": "SCIENCE & HEALTH",
+      "stories": [
+        {
+          "headline": "Identical artificial reefs off Tasmania attract different fish, study finds",
+          "display": "Identical artificial reefs off Tasmania attract different fish, study finds",
+          "original": "Identical artificial reefs off Tasmania attract different fish, study finds",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "SCIENCE",
+          "desk": "science",
+          "framing": {
+            "versions": [
+              {
+                "source": "Times of India",
+                "title": "Identical artificial reefs off Tasmania attract different fish, study finds",
+                "link": "https://timesofindia.indiatimes.com/science/wildlife/scientists-placed-identical-concrete-modules-at-two-sites-off-tasmania-and-monitored-them-using-underwater-cameras-for-two-years-they-found-16-species-targeted-by-anglers-but-the-reefs-attracted-different-fish/articleshow/137203791.cms",
+                "owner": "Bennett, Coleman & Co",
+                "funding": "conglomerate",
+                "country": "IN",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": []
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "Times of India",
+          "sourceNames": [
+            "Times of India"
+          ],
+          "corroboration": 1,
+          "republishers": [],
+          "owners": [
+            "Bennett, Coleman & Co"
+          ],
+          "ownerCount": 1,
+          "countries": [
+            "IN"
+          ],
+          "fundings": [
+            "conglomerate"
+          ],
+          "unknownOwners": 0,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://timesofindia.indiatimes.com/science/wildlife/scientists-placed-identical-concrete-modules-at-two-sites-off-tasmania-and-monitored-them-using-underwater-cameras-for-two-years-they-found-16-species-targeted-by-anglers-but-the-reefs-attracted-different-fish/articleshow/137203791.cms",
+          "summary": "Researchers tracked two Tasmanian reefs for two years, recording 16 fish species sought by anglers.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Researchers tracked two Tasmanian reefs for two years, recording 16 fish species sought by anglers.",
+            "Turners Beach showed clearer gains in abundance and species richness, while the reefs attracted different fish.",
+            "Floating devices drew reported kingfish, tuna, salmon and shark catches, although only one tagged fish was detected."
+          ],
+          "readFrom": "Times of India",
+          "feedImage": "https://static.toiimg.com/photo/msid-137203836,imgsize-90896.cms",
+          "sources": [
+            {
+              "link": "https://timesofindia.indiatimes.com/science/wildlife/scientists-placed-identical-concrete-modules-at-two-sites-off-tasmania-and-monitored-them-using-underwater-cameras-for-two-years-they-found-16-species-targeted-by-anglers-but-the-reefs-attracted-different-fish/articleshow/137203791.cms",
+              "source": "Times of India",
+              "feedImage": "https://static.toiimg.com/photo/msid-137203836,imgsize-90896.cms"
+            }
+          ],
+          "published": "2027-01-02T11:25:00.000Z",
+          "topic": "science",
+          "section": "science",
+          "tier": "notable",
+          "score": 6.45,
+          "photo": {
+            "path": "work/photos/science/photo-science-2.jpg",
+            "credit": "Photo: Times of India",
+            "license": "publisher",
+            "pageUrl": "https://timesofindia.indiatimes.com/science/wildlife/scientists-placed-identical-concrete-modules-at-two-sites-off-tasmania-and-monitored-them-using-underwater-cameras-for-two-years-they-found-16-species-targeted-by-anglers-but-the-reefs-attracted-different-fish/articleshow/137203791.cms",
+            "query": "(the feed)",
+            "url": "https://static.toiimg.com/photo/msid-137203836,imgsize-90896.cms",
+            "size": "1280×720",
+            "edge": 1280,
+            "from": "article"
+          },
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": null,
+          "alt": "A news card from @dailyvolex, headed SCIENCE. It reads: “Identical artificial reefs off Tasmania attract different fish, study finds”. The card carries the photograph published with the report."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "science-1",
+          "story": "Identical artificial reefs off Tasmania attract different fish, study finds",
+          "files": [
+            "data/editions/2027-01-02-evening/science/1/slide-1.jpg",
+            "data/editions/2027-01-02-evening/science/1/slide-2.jpg",
+            "data/editions/2027-01-02-evening/science/1/slide-3.jpg"
+          ],
+          "cover": "data/editions/2027-01-02-evening/science/1/slide-1.jpg",
+          "small": "data/editions/2027-01-02-evening/science/1/small.jpg",
+          "drawn": "2027-01-02T12:03:00.085Z",
+          "alts": "data/editions/2027-01-02-evening/science/1/alt.json",
+          "caption": "data/editions/2027-01-02-evening/caption-science-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "INDIA: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "INTERNATIONAL: no photo — every candidate failed to download (only 2 KB — furniture, not a photograph; HTTP 401)",
+    "SPORTS: \"January transfer window 2027: Targets, clubs…\" has only ONE newsroom behind it.",
+    "SPORTS: no photo — no newsroom’s photograph of it could be had (searched \"(a newsroom’s photograph)\")",
+    "SCIENCE & HEALTH: \"Identical artificial reefs off Tasmania attr…\" has only ONE newsroom behind it.",
+    "Feeds that failed: gnews-world: HTTP 429; gnews-world-gb: HTTP 429; gnews-nation: HTTP 429; newslaundry: answered, with no stories in it; gnews-sports: HTTP 429",
+    "2 of 5 pictures are the outlets' own photographs, used without a licence and with no credit on the card. A rights holder can issue a takedown against these."
+  ]
+}
