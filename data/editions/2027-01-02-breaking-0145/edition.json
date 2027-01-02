@@ -1,0 +1,407 @@
+{
+  "id": "2027-01-02-breaking-0145",
+  "kind": "breaking",
+  "builtAt": "2027-01-02T01:45:51.031Z",
+  "pool": 2083,
+  "feedErrors": [
+    "barandbench: answered, with no stories in it",
+    "newslaundry: answered, with no stories in it",
+    "gnews-newsminute: answered, with no stories in it"
+  ],
+  "refusals": {
+    "read": 2083,
+    "published": 1,
+    "refused": 1980,
+    "consideredNotChosen": 102,
+    "byRule": {
+      "older than the window": {
+        "count": 1942,
+        "samples": [
+          {
+            "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
+            "source": "BBC News"
+          },
+          {
+            "title": "Inside Havana shipyard targeted by US strikes",
+            "source": "BBC News"
+          },
+          {
+            "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
+            "source": "BBC News"
+          },
+          {
+            "title": "Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say",
+            "source": "BBC News"
+          },
+          {
+            "title": "'Every step we take is a victory': One year on from deadly Swiss ski resort fire",
+            "source": "BBC News"
+          },
+          {
+            "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+            "source": "BBC News"
+          },
+          {
+            "title": "In pictures: World rings in new year with spectacular celebrations",
+            "source": "BBC News"
+          },
+          {
+            "title": "Truck explosion in New York City injures eight people",
+            "source": "BBC News"
+          }
+        ]
+      },
+      "says nothing happened": {
+        "count": 21,
+        "samples": [
+          {
+            "title": "NBA enters 2027 with Wembanyama dominating, the Lakers and Celtics rolling, and maybe some surprises",
+            "source": "AP News"
+          },
+          {
+            "title": "College football | Latest News & Updates",
+            "source": "AP News"
+          },
+          {
+            "title": "'Americans should not travel': US upgrades UAE travel advisory to Level 4 amid Iran-related security threats",
+            "source": "Hindustan Times"
+          },
+          {
+            "title": "Why Britain is in no position to lecture Hong Kong",
+            "source": "South China Morning Post"
+          },
+          {
+            "title": "Explosions heard in Baghdad: correspondents",
+            "source": "Dawn"
+          },
+          {
+            "title": "More Snowfall Expected, Avalanche Threat In Himalayas Is Far From Over",
+            "source": "NDTV"
+          },
+          {
+            "title": "‘Avoid unnecessary travel’: IMD snowfall forecast for next 3 days",
+            "source": "The Indian Express"
+          },
+          {
+            "title": "‘Freebies’ for India Inc have led to gravity-defying wealth accumulation at the top",
+            "source": "Scroll.in"
+          }
+        ]
+      },
+      "not news": {
+        "count": 10,
+        "samples": [
+          {
+            "title": "The US and Israel launch new joint strikes on Iran, Tehran fires missiles, and other Mideast news",
+            "source": "AP News"
+          },
+          {
+            "title": "Iran war live: US, Israel launch fresh air strikes as blasts rock Iran",
+            "source": "Al Jazeera"
+          },
+          {
+            "title": "Middle East crisis live: Trump says US conducted major strikes on Iran",
+            "source": "The Guardian"
+          },
+          {
+            "title": "News in Pics | January 2, 2027: Best photos from around the world",
+            "source": "Deccan Herald"
+          },
+          {
+            "title": "Live updates: U.S., Israel launch new strikes against Iran",
+            "source": "PBS"
+          },
+          {
+            "title": "U.S.-Israel strikes on Iran LIVE updates: Trump says U.S. struck Iran in missile, aerial and drone attack; Iran's guards targeting 'U.S., Israeli targets'",
+            "source": "The Hindu"
+          },
+          {
+            "title": "US, Israel-Iran War Live Updates: Israeli PM Says Iran Strikes Target Nuclear Capacity, Seek Long-Term Change",
+            "source": "NDTV"
+          },
+          {
+            "title": "News in Pics | January 2, 2027: Best photos from around the world",
+            "source": "Deccan Herald"
+          }
+        ]
+      },
+      "too thin to be a headline": {
+        "count": 5,
+        "samples": [
+          {
+            "title": "1",
+            "source": "Dawn"
+          },
+          {
+            "title": "Best of the week",
+            "source": "Livemint"
+          },
+          {
+            "title": "India in Bangladesh Photos",
+            "source": "BCCI"
+          },
+          {
+            "title": "Tarım Kredi Technology",
+            "source": "yespress.io"
+          },
+          {
+            "title": "Fire Set To Resume WNCL",
+            "source": "Queensland Cricket"
+          }
+        ]
+      },
+      "finance feed, not a finance story": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "US-Israel launch strikes targeting Mojtaba Khamenei, key Iranian sites; Islamic Republic vows retaliation",
+            "source": "Mint"
+          }
+        ]
+      },
+      "cut off by its feed": {
+        "count": 1,
+        "samples": [
+          {
+            "title": "Late-night parties celebrating New Year? Changing your bedtime by even 30 minutes can affect your heart h",
+            "source": "The Times of India"
+          }
+        ]
+      }
+    }
+  },
+  "feeds": {
+    "bbc-world": 40,
+    "reuters-world": 40,
+    "ap-world": 40,
+    "aljazeera": 25,
+    "guardian-world": 40,
+    "gnews-world": 40,
+    "gnews-world-topic": 40,
+    "gnews-world-gb": 40,
+    "reuters-world-day": 40,
+    "dw-world": 12,
+    "france24": 24,
+    "npr-world": 10,
+    "cbc-world": 9,
+    "cna-asia": 16,
+    "straitstimes-world": 40,
+    "scmp": 40,
+    "dawn": 40,
+    "thehindu-national": 40,
+    "ndtv-top": 20,
+    "indian-express": 40,
+    "toi-top": 40,
+    "gnews-india": 40,
+    "hindustan-times": 40,
+    "india-today": 20,
+    "news18-india": 40,
+    "theprint-india": 20,
+    "gnews-nation": 40,
+    "pti": 40,
+    "gnews-india-independent": 40,
+    "scroll": 40,
+    "deccanherald-india": 40,
+    "livelaw": 40,
+    "barandbench": 0,
+    "newslaundry": 0,
+    "altnews": 10,
+    "gnews-wire": 8,
+    "gnews-newsminute": 0,
+    "thehindu-business": 40,
+    "mint": 35,
+    "bbc-business": 40,
+    "guardian-business": 40,
+    "gnews-business": 40,
+    "bbc-tech": 21,
+    "gnews-tech": 40,
+    "gnews-science": 40,
+    "gnews-health": 40,
+    "et-markets": 40,
+    "moneycontrol": 4,
+    "gnews-sports": 40,
+    "espncricinfo": 40,
+    "thehindu-sport": 40,
+    "toi-sports": 20,
+    "ht-sports": 17,
+    "bbc-sport": 40,
+    "gnews-cricket": 40,
+    "gnews-entertainment": 40,
+    "thehindu-entertainment": 40,
+    "ht-entertainment": 40,
+    "toi-entertainment": 20,
+    "bbc-entertainment": 25,
+    "thehindu-scitech": 40,
+    "toi-tech": 20,
+    "ht-tech": 7,
+    "bbc-science": 40,
+    "bbc-health": 40,
+    "thehindu-health": 40,
+    "mongabay-india": 20
+  },
+  "learned": null,
+  "sections": [
+    {
+      "id": "world",
+      "label": "WORLD",
+      "stories": [
+        {
+          "headline": "US and Israel launch joint campaign against Iran as unpopular war intensifies anew",
+          "display": "US and Israel launch joint campaign against Iran as unpopular war intensifies anew",
+          "original": "US and Israel launch joint campaign against Iran as unpopular war intensifies anew",
+          "truncated": false,
+          "lostAttribution": false,
+          "usable": true,
+          "category": "WORLD NEWS",
+          "desk": "world",
+          "framing": {
+            "versions": [
+              {
+                "source": "AP News",
+                "title": "US and Israel launch joint campaign against Iran as unpopular war intensifies anew",
+                "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOc1JvUUp3bTFBdDFUY252N3Q1Rl9lMEs2TzlhY2IzbkpjNFZFNVJldklnQXhrYmdlN1FuRWRmd1FvMHdzcDN5ZUF3Wm53R0s3RXF2WmlwYWZfM0kyNzNWdXpJeHY2cW1yZnRlOG13MmtlOHdibjhEbXA2cWlnQWVENWNiOS1lS25HRUNMZV80aw?oc=5",
+                "owner": "AP (member cooperative)",
+                "funding": "cooperative",
+                "country": "US",
+                "used": true,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "Euronews.com",
+                "title": "US and Israel launch joint military operation against Iran",
+                "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOTnRrT2txQnV0dUJPUW5Mb1d6eUhPNWk0b1ZUc2FONEJmTE9nVWNNbEJpeHBIWVRlekdiZTNaLUV4MjlpMVl6dUxzbmdDVHR1QjdrS042QkZtMUcxUEpNdkpGZWVvbVdMa3FnZlFuU2NQUDR6VlZBamhuUDNpRG1velZWcGlPbThtd3lacXNQUXk5Y3NKdFFjc25LaE1qMmszeVNJQmJCb0U3WmsxbGFScG5BNWFCcVRONnB3S3EyenE?oc=5",
+                "owner": null,
+                "funding": "unknown",
+                "country": null,
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              },
+              {
+                "source": "TheWire.in",
+                "title": "US and Israel Launch Joint Campaign Against Iran as War Intensifies Anew",
+                "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNUzdCQ3RiTHRHYW5HSThJcEZFa0VOYzNBS2N5QnZ5eVdodnQzaG83S0JvUzlYT21pWU1WaFA4T19pZkd5ZVY2QnE3VHVTUllpTHNSV2ZsNkdjNjF4M0UtYkIzRXF5My1ZOFFhYUZzaUhIdjE3ak5hcWpYbmQ2SDl1WFAxTUlYMm9jM3lQaE5GWGVtV0FYYUJKRE9DNTNkaXpTUHByc2NGcXp0Vm_SAbABQVVfeXFMTkxkOEJWRWNxaHZUOEtxb1pNdVFjbDlxbVI5NXFTdF9fTUFQdWZCZjRQNW01cHlCdko0c0VoZThZWnd4RVhRa2pSUUZtQ1VLTVpMZkhPUFY2bVJIRWczZzhTd3VyVEUzcUZNa0E3SS1NZS0wTzM0TWo5VXNNMXMtMEktd2pXa0xMc3JmZG9zaWhKZm1JRXFubW9rWlRnMXNwOTBoYUU5aTJjS2VTNkgxR0Y?oc=5",
+                "owner": "Foundation for Independent Journalism",
+                "funding": "reader",
+                "country": "IN",
+                "used": false,
+                "republisher": false,
+                "loaded": [],
+                "claim": false
+              }
+            ],
+            "notes": [
+              "The second card says “massive” — a verdict on the event. It is the outlet’s word."
+            ]
+          },
+          "conflicts": [],
+          "followsUp": null,
+          "source": "AP News · Euronews.com · TheWire.in",
+          "sourceNames": [
+            "AP News",
+            "Euronews.com",
+            "TheWire.in"
+          ],
+          "corroboration": 3,
+          "republishers": [],
+          "owners": [
+            "AP (member cooperative)",
+            "Foundation for Independent Journalism"
+          ],
+          "ownerCount": 2,
+          "countries": [
+            "US",
+            "IN"
+          ],
+          "fundings": [
+            "cooperative",
+            "reader"
+          ],
+          "unknownOwners": 1,
+          "concentration": [],
+          "shareReasons": [],
+          "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOc1JvUUp3bTFBdDFUY252N3Q1Rl9lMEs2TzlhY2IzbkpjNFZFNVJldklnQXhrYmdlN1FuRWRmd1FvMHdzcDN5ZUF3Wm53R0s3RXF2WmlwYWZfM0kyNzNWdXpJeHY2cW1yZnRlOG13MmtlOHdibjhEbXA2cWlnQWVENWNiOS1lS25HRUNMZV80aw?oc=5",
+          "summary": "Iranian state media and eyewitnesses report massive explosions across the country as US and Israel launch Operation True Alliance, also targeting senior Iranian leadership.",
+          "summaryFrom": "standfirst",
+          "details": [
+            "Iranian state media and eyewitnesses report massive explosions across the country as US and Israel launch Operation True Alliance, also targeting senior Iranian leadership.",
+            "Iran’s joint military command confirmed in a statement that Iran is responding to the attacks, stating that Iran would launch a “crushing and decisive response to this aggression” and that the US and Israel would “face severe consequences.”",
+            "Iran’s state-run broadcaster said Iran's military it had fired “the first wave” of missiles toward Israel."
+          ],
+          "readFrom": "Euronews.com",
+          "more": [
+            [
+              "Euronews reporters in Dubai, UAE reported the sound of booms above the city and air raid alerts rang out on mobile phones, urging the public to seek shelter, followed by an all-clear message.",
+              "Shortly after the strikes began, US president Donald Trump announced on his social media that \"this evening, the United States struck the Islamic Republic of Iran in a missile, aerial, and drone attack, the likes of which has rarely been seen in the Modern Day Military Era.\""
+            ],
+            [
+              "Israel's Prime Minister Gadi Eisenkot said the \"joint, massive, and focused operation\" is aimed at Iran's nuclear and military capabilities and that it \"may be a prolonged effort,\" according to the Israeli Prime Minister's Office.",
+              "Ebrahim Azizi, chairman of the National Security and Foreign Policy Commission of the Iranian parliament, warned the US and Israel that \"all your assets will burn\" and that \"you have lit a fire whose flames have no geographical limit.\""
+            ]
+          ],
+          "feedImage": null,
+          "sources": [
+            {
+              "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOc1JvUUp3bTFBdDFUY252N3Q1Rl9lMEs2TzlhY2IzbkpjNFZFNVJldklnQXhrYmdlN1FuRWRmd1FvMHdzcDN5ZUF3Wm53R0s3RXF2WmlwYWZfM0kyNzNWdXpJeHY2cW1yZnRlOG13MmtlOHdibjhEbXA2cWlnQWVENWNiOS1lS25HRUNMZV80aw?oc=5",
+              "source": "AP News",
+              "feedImage": null
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOTnRrT2txQnV0dUJPUW5Mb1d6eUhPNWk0b1ZUc2FONEJmTE9nVWNNbEJpeHBIWVRlekdiZTNaLUV4MjlpMVl6dUxzbmdDVHR1QjdrS042QkZtMUcxUEpNdkpGZWVvbVdMa3FnZlFuU2NQUDR6VlZBamhuUDNpRG1velZWcGlPbThtd3lacXNQUXk5Y3NKdFFjc25LaE1qMmszeVNJQmJCb0U3WmsxbGFScG5BNWFCcVRONnB3S3EyenE?oc=5",
+              "source": "Euronews.com",
+              "feedImage": null,
+              "article": "https://www.euronews.com/2027/01/02/us-and-israel-launch-massive-strikes-across-iran-trump-warns-tehran-against-retaliation"
+            },
+            {
+              "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNUzdCQ3RiTHRHYW5HSThJcEZFa0VOYzNBS2N5QnZ5eVdodnQzaG83S0JvUzlYT21pWU1WaFA4T19pZkd5ZVY2QnE3VHVTUllpTHNSV2ZsNkdjNjF4M0UtYkIzRXF5My1ZOFFhYUZzaUhIdjE3ak5hcWpYbmQ2SDl1WFAxTUlYMm9jM3lQaE5GWGVtV0FYYUJKRE9DNTNkaXpTUHByc2NGcXp0Vm_SAbABQVVfeXFMTkxkOEJWRWNxaHZUOEtxb1pNdVFjbDlxbVI5NXFTdF9fTUFQdWZCZjRQNW01cHlCdko0c0VoZThZWnd4RVhRa2pSUUZtQ1VLTVpMZkhPUFY2bVJIRWczZzhTd3VyVEUzcUZNa0E3SS1NZS0wTzM0TWo5VXNNMXMtMEktd2pXa0xMc3JmZG9zaWhKZm1JRXFubW9rWlRnMXNwOTBoYUU5aTJjS2VTNkgxR0Y?oc=5",
+              "source": "TheWire.in",
+              "feedImage": null
+            }
+          ],
+          "published": "2027-01-02T01:33:00.000Z",
+          "topic": "world",
+          "section": "world",
+          "tier": "notable",
+          "score": 10.05,
+          "articlePhotoError": "AP News: the article declares no picture; TheWire.in: the article declares no picture",
+          "photoError": "every candidate failed to download (HTTP 406)",
+          "photo": null,
+          "layout": "breaking",
+          "stat": null,
+          "backdrop": "editorial",
+          "alt": "A news card from @dailyvolex, headed WORLD NEWS. It reads: “US and Israel launch joint campaign against Iran as unpopular war intensifies anew”."
+        }
+      ],
+      "posts": [
+        {
+          "kind": "carousel",
+          "id": "world-1",
+          "story": "US and Israel launch joint campaign against Iran as unpopular war intensifies anew",
+          "files": [
+            "data/editions/2027-01-02-breaking-0145/world/1/slide-1.jpg",
+            "data/editions/2027-01-02-breaking-0145/world/1/slide-2.jpg",
+            "data/editions/2027-01-02-breaking-0145/world/1/slide-3.jpg",
+            "data/editions/2027-01-02-breaking-0145/world/1/slide-4.jpg",
+            "data/editions/2027-01-02-breaking-0145/world/1/slide-5.jpg"
+          ],
+          "cover": "data/editions/2027-01-02-breaking-0145/world/1/slide-1.jpg",
+          "small": "data/editions/2027-01-02-breaking-0145/world/1/small.jpg",
+          "drawn": "2027-01-02T01:45:59.372Z",
+          "alts": "data/editions/2027-01-02-breaking-0145/world/1/alt.json",
+          "caption": "data/editions/2027-01-02-breaking-0145/caption-world-1.txt",
+          "commentOn": "",
+          "commentFile": "",
+          "theme": "paper"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "\"US and Israel launch joint campaign against …\" — The second card says “massive” — a verdict on the event. It is the outlet’s word.",
+    "no photo — every candidate failed to download (HTTP 406)",
+    "Feeds that failed: barandbench: answered, with no stories in it; newslaundry: answered, with no stories in it; gnews-newsminute: answered, with no stories in it"
+  ]
+}
